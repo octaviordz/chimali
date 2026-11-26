@@ -3,7 +3,6 @@ package com.chimali.di
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.chimali.ChimaliApplication
-import com.chimali.core.bluetooth.di.bluetoothModule
 import com.chimali.core.clipboard.di.ClipboardModule
 import com.chimali.core.common.di.DispatchersModule
 import com.chimali.core.common.di.dataStoreModule
@@ -53,7 +52,6 @@ class VaultPasskeyWiringTest {
                 ClipboardModule().module,
                 databaseModule,
                 coreDataModule,
-                bluetoothModule,
             )
         val featureModules = listOf(Fido2Module().module, onboardingModule, settingsModule, vaultModule)
 
