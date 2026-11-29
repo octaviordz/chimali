@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.integration.RegistrationAuthenticationDataIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T02:16:06.199Z" hostname="LOQ15IRX10-3" time="0.287">
+  <properties/>
+  <testcase name="fixtureCleanup_erasesOwnedIntegrationCryptoBuffers()" classname="com.chimali.fido2.integration.RegistrationAuthenticationDataIntegrationTest" time="0.093"/>
+  <testcase name="authentication succeeds with migrated credential schema()" classname="com.chimali.fido2.integration.RegistrationAuthenticationDataIntegrationTest" time="0.094"/>
+  <testcase name="full registration and authentication flow with real data persistence()" classname="com.chimali.fido2.integration.RegistrationAuthenticationDataIntegrationTest" time="0.098"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

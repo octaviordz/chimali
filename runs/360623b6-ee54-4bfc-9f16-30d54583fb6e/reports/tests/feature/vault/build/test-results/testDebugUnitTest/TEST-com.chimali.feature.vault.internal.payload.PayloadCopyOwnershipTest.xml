@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.feature.vault.internal.payload.PayloadCopyOwnershipTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-28T02:16:16.783Z" hostname="LOQ15IRX10-3" time="0.0">
+  <properties/>
+  <testcase name="payloadCopiesOwnIndependentArraysAndNestedFields" classname="com.chimali.feature.vault.internal.payload.PayloadCopyOwnershipTest" time="0.0"/>
+  <testcase name="customFieldCopyDoesNotShareUnchangedSecretArray" classname="com.chimali.feature.vault.internal.payload.PayloadCopyOwnershipTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

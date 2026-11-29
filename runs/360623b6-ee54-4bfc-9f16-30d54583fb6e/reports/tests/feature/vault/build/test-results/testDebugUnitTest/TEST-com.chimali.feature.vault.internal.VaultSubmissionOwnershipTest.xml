@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.feature.vault.internal.VaultSubmissionOwnershipTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T02:16:16.235Z" hostname="LOQ15IRX10-3" time="0.071">
+  <properties/>
+  <testcase name="failureConsumesEachAttemptAndRetryKeepsIdentityAndEveryDraftField" classname="com.chimali.feature.vault.internal.VaultSubmissionOwnershipTest" time="0.018"/>
+  <testcase name="neverStartedJobAndRejectedDuplicateAreErasedWithoutErasingDraft" classname="com.chimali.feature.vault.internal.VaultSubmissionOwnershipTest" time="0.006"/>
+  <testcase name="submittedDetailCopyIsErasedWhileTheActiveDetailOwnerSurvives" classname="com.chimali.feature.vault.internal.VaultSubmissionOwnershipTest" time="0.012"/>
+  <testcase name="abandonedRefreshCannotOverwriteNewSessionItems" classname="com.chimali.feature.vault.internal.VaultSubmissionOwnershipTest" time="0.015"/>
+  <testcase name="lateSaveCompletionCannotPublishSuccessIntoAnotherSession" classname="com.chimali.feature.vault.internal.VaultSubmissionOwnershipTest" time="0.011"/>
+  <testcase name="cancelledProviderLeavesEditorReadyToRetry" classname="com.chimali.feature.vault.internal.VaultSubmissionOwnershipTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

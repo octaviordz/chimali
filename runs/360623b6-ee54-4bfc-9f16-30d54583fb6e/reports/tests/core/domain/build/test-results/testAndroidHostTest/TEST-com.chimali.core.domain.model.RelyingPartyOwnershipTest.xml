@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.domain.model.RelyingPartyOwnershipTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-28T02:15:33.224Z" hostname="LOQ15IRX10-3" time="0.006">
+  <properties/>
+  <testcase name="model construction failure erases both staged owners()" classname="com.chimali.core.domain.model.RelyingPartyOwnershipTest" time="0.001"/>
+  <testcase name="failed RP construction erases every transferred owner()" classname="com.chimali.core.domain.model.RelyingPartyOwnershipTest" time="0.002"/>
+  <testcase name="RP copy remains live after source disposal and diagnostics redact both owners()" classname="com.chimali.core.domain.model.RelyingPartyOwnershipTest" time="0.001"/>
+  <testcase name="RP copy erases its first staged owner if creating the second fails()" classname="com.chimali.core.domain.model.RelyingPartyOwnershipTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

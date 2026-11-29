@@ -1,0 +1,680 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegistrationPromptViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.presentation.viewmodel</a> &gt; <span class="el_source">RegistrationPromptViewModel.kt</span></div><h1>RegistrationPromptViewModel.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.presentation.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.common.result.DomainError
+import com.chimali.core.common.result.Outcome
+import com.chimali.core.security.api.MasterSeedOwnerKind
+import com.chimali.core.security.api.MasterSeedProvider
+import com.chimali.fido2.domain.model.MakeCredentialOptions
+import com.chimali.fido2.domain.model.MakeCredentialResult
+import com.chimali.fido2.domain.model.PasskeyCredential
+import com.chimali.fido2.domain.model.SensitiveCredentialText
+import com.chimali.fido2.domain.service.UserVerificationService
+import com.chimali.fido2.domain.service.VerificationMethod
+import com.chimali.fido2.domain.usecase.RegisterCredentialUseCase
+import com.chimali.fido2.presentation.error.Fido2ErrorHandler
+import com.chimali.fido2.presentation.navigation.Fido2UiEventBus
+import com.chimali.fido2.util.performance.Fido2OperationTraceContext
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.coroutines.EmptyCoroutineContext
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CompletableJob
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.launch
+import org.koin.android.annotation.KoinViewModel
+
+// ── MVI: Intent (user actions) ────────────────────────────────────────────────
+
+sealed interface RegistrationIntent {
+    /** User approved the registration prompt. */
+    data object ConfirmRegistration : RegistrationIntent
+
+    /** User dismissed or back-pressed the registration prompt. */
+    data object CancelRegistration : RegistrationIntent
+
+    /** User chose to start verification (either biometric or PIN via system). */
+    data object VerifyUser : RegistrationIntent
+
+    /** System verification succeeded. */
+<span class="fc" id="L59">    data class UserVerificationSuccess(</span>
+<span class="fc" id="L60">        val promptId: Long,</span>
+    ) : RegistrationIntent
+
+    /** System verification failed. */
+<span class="fc" id="L64">    data class UserVerificationFailed(</span>
+<span class="fc" id="L65">        val promptId: Long,</span>
+<span class="fc" id="L66">        val message: String,</span>
+    ) : RegistrationIntent
+
+    /** Retry after an error. */
+    data object Retry : RegistrationIntent
+
+    /** ViewModel needs to be initialized with the incoming CTAP2 request. */
+<span class="fc" id="L73">    data class InitRegistration(</span>
+<span class="fc" id="L74">        val options: MakeCredentialOptions,</span>
+    ) : RegistrationIntent
+}
+
+// ── MVI: State ────────────────────────────────────────────────────────────────
+
+sealed interface RegistrationState {
+    /** Initial; not yet received a CTAP2 MakeCredential request. */
+    data object Idle : RegistrationState
+
+    /** Awaiting user confirmation (shows the prompt). */
+<span class="fc" id="L85">    data class AwaitingUserConsent(</span>
+<span class="fc" id="L86">        val rpId: SensitiveCredentialText,</span>
+<span class="fc" id="L87">        val rpName: SensitiveCredentialText,</span>
+<span class="fc" id="L88">        val userName: SensitiveCredentialText,</span>
+<span class="fc" id="L89">        val userDisplayName: SensitiveCredentialText,</span>
+<span class="fc" id="L90">        val availableMethod: VerificationMethod,</span>
+    ) : RegistrationState {
+        /** Erases the presenter-owned RP and account text after the consent state ends. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        fun eraseSensitiveText() {
+<span class="fc" id="L95">            rpId.erase()</span>
+<span class="fc" id="L96">            rpName.erase()</span>
+<span class="fc" id="L97">            userName.erase()</span>
+<span class="fc" id="L98">            userDisplayName.erase()</span>
+<span class="fc" id="L99">        }</span>
+    }
+
+    /** User confirmed; awaiting system verification (Biometric/PIN). */
+    data object AwaitingUserVerification : RegistrationState
+
+    /** Performing cryptographic registration. */
+    data object Processing : RegistrationState
+
+    /** Registration completed successfully. */
+<span class="fc" id="L109">    data class Success(</span>
+<span class="fc" id="L110">        val credential: PasskeyCredential,</span>
+    ) : RegistrationState
+
+    /** Registration failed; may be retried. */
+<span class="fc" id="L114">    data class Error(</span>
+<span class="fc" id="L115">        val message: String,</span>
+<span class="fc" id="L116">        val isRetryable: Boolean = true,</span>
+<span class="fc" id="L117">    ) : RegistrationState</span>
+
+    /** User canceled — presenter should dismiss and notify CTAP2 layer. */
+    data object Cancelled : RegistrationState
+}
+
+/** Transfers a group of newly created mutable text owners only after state construction succeeds. */
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+internal fun &lt;T&gt; withSensitiveTextOwnerCopies(
+    ownerFactories: List&lt;() -&gt; SensitiveCredentialText&gt;,
+    transfer: (List&lt;SensitiveCredentialText&gt;) -&gt; T,
+): T {
+<span class="fc" id="L129">    val owned = arrayOfNulls&lt;SensitiveCredentialText&gt;(ownerFactories.size)</span>
+<span class="fc" id="L130">    var transferred = false</span>
+<span class="fc" id="L131">    try {</span>
+<span class="fc" id="L132">        ownerFactories.forEachIndexed { index, createOwner -&gt; owned[index] = createOwner() }</span>
+<span class="pc bpc" id="L133" title="1 of 4 branches missed.">        val copies = List(owned.size) { index -&gt; requireNotNull(owned[index]) }</span>
+<span class="fc" id="L134">        return transfer(copies).also { transferred = true }</span>
+    } finally {
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">        if (!transferred) {</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">            owned.forEach { it?.erase() }</span>
+        }
+    }
+}
+
+// ── MVI: Side-effects ─────────────────────────────────────────────────────────
+
+sealed interface RegistrationEffect {
+<span class="fc" id="L145">    data class LaunchSystemPrompt(</span>
+<span class="fc" id="L146">        val promptId: Long,</span>
+<span class="pc" id="L147">        val promptTitle: String,</span>
+<span class="pc" id="L148">        val promptSubtitle: String,</span>
+    ) : RegistrationEffect
+
+<span class="fc" id="L151">    data class CancelSystemPrompt(</span>
+<span class="fc" id="L152">        val promptId: Long,</span>
+    ) : RegistrationEffect
+
+    /** Carries only the identifier required by navigation, avoiding a credential-model owner in the effect queue. */
+<span class="fc" id="L156">    data class NavigateToSuccess(</span>
+<span class="fc" id="L157">        val credentialId: String,</span>
+    ) : RegistrationEffect
+
+    data object NavigateBack : RegistrationEffect
+
+<span class="fc" id="L162">    data class ShowSnackbar(</span>
+<span class="pc" id="L163">        val message: String,</span>
+    ) : RegistrationEffect
+}
+
+// ── ViewModel ─────────────────────────────────────────────────────────────────
+
+/**
+ * T062 — MVI ViewModel for the FIDO2 Registration Prompt.
+ *
+ * Receives [RegistrationIntent]s from the UI, updates [RegistrationState], and emits
+ * one-shot [RegistrationEffect]s for navigation/toast side-effects.
+ *
+ * Flow:
+ * 1. CTAP2 layer calls `initRegistration(options)`
+ * 2. VM moves to [RegistrationState.AwaitingUserConsent] and shows the prompt
+ * 3. User confirms → biometric or PIN → [RegistrationState.Processing]
+ * 4. [Fido2Service] performs registration → [RegistrationState.Success] or [RegistrationState.Error]
+ */
+<span class="fc" id="L181">@KoinViewModel</span>
+<span class="fc" id="L182">class RegistrationPromptViewModel(</span>
+<span class="fc" id="L183">    private val registerCredentialUseCase: RegisterCredentialUseCase,</span>
+<span class="fc" id="L184">    private val userVerificationService: UserVerificationService,</span>
+<span class="fc" id="L185">    private val uiEventBus: Fido2UiEventBus,</span>
+<span class="fc" id="L186">    private val masterSeedProvider: MasterSeedProvider,</span>
+) : ViewModel() {
+<span class="fc" id="L188">    private val _state = MutableStateFlow&lt;RegistrationState&gt;(RegistrationState.Idle)</span>
+
+    /** Current registration and user-verification state observed by the consent screen. */
+    @Req(&quot;FR-HID-030&quot;, &quot;FR-AUTH-010&quot;)
+<span class="fc" id="L192">    val state: StateFlow&lt;RegistrationState&gt; = _state.asStateFlow()</span>
+
+<span class="fc" id="L194">    private val _effects = Channel&lt;RegistrationEffect&gt;(Channel.BUFFERED)</span>
+
+    /** One-shot UI effects for prompts, cancellation, navigation and feedback. */
+    @Req(&quot;FR-HID-030&quot;, &quot;FR-AUTH-010&quot;)
+<span class="fc" id="L198">    val effects: Flow&lt;RegistrationEffect&gt; = _effects.receiveAsFlow()</span>
+
+    private var pendingOptions: MakeCredentialOptions? = null
+    private var pendingDeferred: CompletableDeferred&lt;Outcome&lt;MakeCredentialResult, DomainError&gt;&gt;? = null
+    private var pendingUserInteractionCompleted: CompletableDeferred&lt;Unit&gt;? = null
+    private var ceremonyJob: Job? = null
+    private var pendingForegroundJob: Job? = null
+    private var pendingPromptAuthorized = false
+    private var pendingPromptGeneration = 0L
+    private var verificationPromptSequence = 0L
+    private var activeVerificationPromptId: Long? = null
+    private var responseCompletionOwned: AtomicBoolean? = null
+    private var requestWalletGeneration = 0L
+    private var requestGeneration = 0L
+    private var pendingRequestJob: CompletableJob? = null
+    private var pendingTraceContext: Fido2OperationTraceContext? = null
+
+<span class="fc" id="L215">    init {</span>
+<span class="fc" id="L216">        Logger.d { &quot;RegistrationPromptViewModel created — subscribing to event bus&quot; }</span>
+        // Observe event bus for incoming registration requests from transport.
+        // Guard: if we are already showing an error to the user, do NOT let a PC retry
+        // silently overwrite the error screen — the user must dismiss/retry first.
+<span class="fc" id="L220">        uiEventBus.pendingRegistrationRequest</span>
+<span class="fc" id="L221">            .filterNotNull()</span>
+<span class="fc" id="L222">            .onEach { event -&gt;</span>
+<span class="fc" id="L223">                Logger.d { &quot;Registration request received&quot; }</span>
+                // Guard: If we are already processing a ceremony or showing an error,
+                // do NOT let a background retry overwrite our current state/deferred.
+<span class="fc bfc" id="L226" title="All 2 branches covered.">                if (_state.value !is RegistrationState.Idle) {</span>
+<span class="fc" id="L227">                    Logger.d {</span>
+<span class="fc" id="L228">                        &quot;Ignoring incoming RegistrationRequested — current state: ${_state.value::class.simpleName}&quot;</span>
+                    }
+<span class="fc" id="L230">                    return@onEach</span>
+                }
+<span class="pc bpc" id="L232" title="1 of 2 branches missed.">                val ownedOptions = event.claimOptions() ?: return@onEach</span>
+<span class="fc" id="L233">                uiEventBus.clearRegistrationRequest(event.deferred)</span>
+<span class="fc" id="L234">                initRegistration(ownedOptions, event.deferred, event.userInteractionCompleted, event.traceContext)</span>
+<span class="fc" id="L235">            }.launchIn(viewModelScope)</span>
+<span class="fc" id="L236">    }</span>
+
+    // ── Intent dispatch ───────────────────────────────────────────────────────
+
+    /** Applies a UI registration intent and advances or cancels the pending ceremony. */
+    @Req(&quot;FR-HID-030&quot;, &quot;FR-AUTH-010&quot;)
+    fun handleIntent(intent: RegistrationIntent) {
+<span class="fc" id="L243">        when (intent) {</span>
+<span class="fc bfc" id="L244" title="All 2 branches covered.">            is RegistrationIntent.InitRegistration -&gt; initRegistration(intent.options)</span>
+<span class="fc bfc" id="L245" title="All 2 branches covered.">            is RegistrationIntent.ConfirmRegistration -&gt; confirmRegistration()</span>
+<span class="fc bfc" id="L246" title="All 2 branches covered.">            is RegistrationIntent.CancelRegistration -&gt; cancelRegistration()</span>
+<span class="pc bpc" id="L247" title="1 of 2 branches missed.">            is RegistrationIntent.VerifyUser -&gt; startSystemVerification()</span>
+<span class="fc bfc" id="L248" title="All 2 branches covered.">            is RegistrationIntent.UserVerificationSuccess -&gt; {</span>
+<span class="fc bfc" id="L249" title="All 2 branches covered.">                if (consumeVerificationResult(intent.promptId)) {</span>
+<span class="pc bpc" id="L250" title="1 of 2 branches missed.">                    pendingOptions?.let { performRegistration(it, userVerificationPerformed = true) }</span>
+                }
+            }
+<span class="fc bfc" id="L253" title="All 2 branches covered.">            is RegistrationIntent.UserVerificationFailed -&gt; {</span>
+<span class="fc bfc" id="L254" title="All 2 branches covered.">                if (!consumeVerificationResult(intent.promptId)) return</span>
+<span class="fc" id="L255">                finishUserInteraction()</span>
+<span class="fc" id="L256">                val response = pendingDeferred</span>
+<span class="fc" id="L257">                releasePendingOptions()</span>
+<span class="fc" id="L258">                pendingDeferred = null</span>
+<span class="fc" id="L259">                pendingUserInteractionCompleted = null</span>
+<span class="fc" id="L260">                finishPendingForegroundPrompt(authorized = false)</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">                if (!completeResponse(</span>
+<span class="fc" id="L262">                        response,</span>
+<span class="fc" id="L263">                        Outcome.Error(DomainError.OperationDenied(&quot;User verification failed&quot;)),</span>
+                    )
+                ) {
+<span class="fc" id="L266">                    return</span>
+                }
+<span class="pc bpc" id="L268" title="1 of 2 branches missed.">                pendingRequestJob?.complete()</span>
+<span class="fc" id="L269">                pendingRequestJob = null</span>
+<span class="fc" id="L270">                setState(RegistrationState.Error(intent.message))</span>
+<span class="fc" id="L271">                viewModelScope.launch { emit(RegistrationEffect.ShowSnackbar(intent.message)) }</span>
+            }
+<span class="fc" id="L273">            is RegistrationIntent.Retry -&gt; retryRegistration()</span>
+        }
+<span class="fc" id="L275">    }</span>
+
+    // ── Intent handlers ───────────────────────────────────────────────────────
+
+<span class="fc" id="L279">    private fun initRegistration(</span>
+        options: MakeCredentialOptions,
+<span class="fc" id="L281">        response: CompletableDeferred&lt;Outcome&lt;MakeCredentialResult, DomainError&gt;&gt;? = null,</span>
+<span class="fc" id="L282">        userInteraction: CompletableDeferred&lt;Unit&gt;? = null,</span>
+<span class="fc" id="L283">        traceContext: Fido2OperationTraceContext? = null,</span>
+    ) {
+<span class="fc" id="L285">        val previousResponse = pendingDeferred</span>
+<span class="fc" id="L286">        val previousJob = pendingRequestJob</span>
+<span class="fc" id="L287">        releasePendingOptions()</span>
+<span class="fc" id="L288">        finishPendingForegroundPrompt(authorized = false)</span>
+<span class="fc" id="L289">        ceremonyJob = null</span>
+<span class="fc" id="L290">        requestGeneration += 1</span>
+<span class="fc" id="L291">        val generation = requestGeneration</span>
+<span class="fc" id="L292">        val request = Job(viewModelScope.coroutineContext[Job])</span>
+<span class="fc" id="L293">        pendingRequestJob = request</span>
+<span class="fc" id="L294">        requestWalletGeneration = masterSeedProvider.sessionGeneration()</span>
+<span class="fc" id="L295">        pendingOptions = options</span>
+<span class="fc" id="L296">        pendingDeferred = response</span>
+<span class="fc" id="L297">        pendingUserInteractionCompleted = userInteraction</span>
+<span class="fc" id="L298">        pendingTraceContext = traceContext</span>
+<span class="fc" id="L299">        setState(RegistrationState.Idle)</span>
+<span class="fc bfc" id="L300" title="All 2 branches covered.">        previousJob?.cancel(CancellationException(&quot;Registration request was replaced&quot;))</span>
+<span class="fc bfc" id="L301" title="All 4 branches covered.">        if (previousResponse !== response) previousResponse?.cancel()</span>
+<span class="fc" id="L302">        val completionOwned = AtomicBoolean(false)</span>
+<span class="fc" id="L303">        responseCompletionOwned = completionOwned</span>
+<span class="fc bfc" id="L304" title="All 2 branches covered.">        response?.invokeOnCompletion { cause -&gt;</span>
+<span class="fc bfc" id="L305" title="All 4 branches covered.">            if (cause != null || !completionOwned.get()) {</span>
+<span class="fc" id="L306">                request.cancel(CancellationException(&quot;Registration response ended&quot;, cause))</span>
+<span class="fc" id="L307">                viewModelScope.launch { terminateRequest(generation, request) }</span>
+            }
+<span class="fc" id="L309">        }</span>
+<span class="pc bpc" id="L310" title="1 of 2 branches missed.">        if (!isLiveRequest(generation)) return</span>
+<span class="fc" id="L311">        startPendingForegroundPrompt()</span>
+<span class="fc" id="L312">        CoroutineScope(viewModelScope.coroutineContext + request).launch {</span>
+<span class="fc" id="L313">            val availability = userVerificationService.getUserVerificationAvailability()</span>
+<span class="pc bpc" id="L314" title="1 of 2 branches missed.">            if (!isLiveRequest(generation)) return@launch</span>
+<span class="fc" id="L315">            setState(</span>
+<span class="fc" id="L316">                withSensitiveTextOwnerCopies(</span>
+                    ownerFactories =
+<span class="fc" id="L318">                        listOf(</span>
+<span class="fc" id="L319">                            options.rp::copyIdOwner,</span>
+<span class="fc" id="L320">                            options.rp::copyNameOwner,</span>
+<span class="fc" id="L321">                            options.user::copyNameOwner,</span>
+<span class="fc" id="L322">                            options.user::copyDisplayNameOwner,</span>
+                        ),
+                ) { owners -&gt;
+<span class="fc" id="L325">                    RegistrationState.AwaitingUserConsent(</span>
+<span class="fc" id="L326">                        rpId = owners[0],</span>
+<span class="fc" id="L327">                        rpName = owners[1],</span>
+<span class="fc" id="L328">                        userName = owners[2],</span>
+<span class="fc" id="L329">                        userDisplayName = owners[3],</span>
+<span class="fc" id="L330">                        availableMethod = availability.getBestAvailableMethod(),</span>
+<span class="fc" id="L331">                    )</span>
+                },
+            )
+
+            // Fix F — Fallback auto-confirm for UV=NONE capability.
+            // If the device has no biometric/PIN and UV is not strictly required,
+            // we auto-confirm to skip the redundant &quot;Create Passkey&quot; button click.
+<span class="fc bfc" id="L338" title="All 2 branches covered.">            if (availability.getBestAvailableMethod() == VerificationMethod.NONE &amp;&amp;</span>
+<span class="fc bfc" id="L339" title="All 4 branches covered.">                options.authenticatorSelection?.userVerification !=</span>
+<span class="fc" id="L340">                com.chimali.fido2.domain.model.UserVerificationRequirement.REQUIRED</span>
+            ) {
+<span class="fc" id="L342">                Logger.d { &quot;Auto-confirming registration (UV capability: NONE)&quot; }</span>
+<span class="fc" id="L343">                confirmRegistration()</span>
+            }
+<span class="fc" id="L345">        }</span>
+<span class="fc" id="L346">    }</span>
+
+    private fun confirmRegistration() {
+<span class="fc bfc" id="L349" title="All 2 branches covered.">        if (_state.value !is RegistrationState.AwaitingUserConsent) return</span>
+<span class="fc" id="L350">        val generation = requestGeneration</span>
+<span class="pc bpc" id="L351" title="1 of 2 branches missed.">        val request = pendingRequestJob ?: return</span>
+<span class="pc bpc" id="L352" title="1 of 2 branches missed.">        if (!isLiveRequest(generation)) return</span>
+<span class="fc" id="L353">        val options =</span>
+<span class="pc bpc" id="L354" title="1 of 2 branches missed.">            pendingOptions ?: run {</span>
+<span class="nc" id="L355">                setState(RegistrationState.Error(&quot;No pending registration request&quot;, false))</span>
+<span class="nc" id="L356">                return</span>
+            }
+<span class="fc" id="L358">        CoroutineScope(viewModelScope.coroutineContext + request).launch {</span>
+<span class="fc" id="L359">            val availability = userVerificationService.getUserVerificationAvailability()</span>
+<span class="pc bpc" id="L360" title="2 of 4 branches missed.">            if (!isLiveRequest(generation) || pendingOptions !== options) return@launch</span>
+
+<span class="fc bfc" id="L362" title="All 2 branches covered.">            if (availability.getBestAvailableMethod() == VerificationMethod.NONE) {</span>
+                // No UV required / available — proceed without verification
+<span class="fc" id="L364">                performRegistration(options, userVerificationPerformed = false)</span>
+            } else {
+<span class="fc" id="L366">                startSystemVerification()</span>
+            }
+<span class="fc" id="L368">        }</span>
+<span class="fc" id="L369">    }</span>
+
+    private fun startSystemVerification() {
+<span class="pc bpc" id="L372" title="1 of 2 branches missed.">        val options = pendingOptions ?: return</span>
+<span class="pc bpc" id="L373" title="1 of 2 branches missed.">        if (_state.value !is RegistrationState.AwaitingUserConsent) return</span>
+<span class="pc bpc" id="L374" title="2 of 4 branches missed.">        if (activeVerificationPromptId != null || _state.value == RegistrationState.Processing) return</span>
+<span class="fc" id="L375">        val promptId = ++verificationPromptSequence</span>
+<span class="fc" id="L376">        activeVerificationPromptId = promptId</span>
+<span class="fc" id="L377">        setState(RegistrationState.AwaitingUserVerification)</span>
+<span class="fc" id="L378">        viewModelScope.launch {</span>
+<span class="fc" id="L379">            val promptTitle = &quot;Create Passkey&quot;</span>
+<span class="fc" id="L380">            val promptSubtitle = options.rp.name</span>
+<span class="pc bpc" id="L381" title="2 of 4 branches missed.">            if (activeVerificationPromptId == promptId &amp;&amp;</span>
+<span class="pc bpc" id="L382" title="1 of 2 branches missed.">                _state.value == RegistrationState.AwaitingUserVerification</span>
+            ) {
+<span class="fc" id="L384">                emit(RegistrationEffect.LaunchSystemPrompt(promptId, promptTitle, promptSubtitle))</span>
+            }
+<span class="fc" id="L386">        }</span>
+<span class="fc" id="L387">    }</span>
+
+    private fun consumeVerificationResult(promptId: Long): Boolean {
+<span class="fc bfc" id="L390" title="All 2 branches covered.">        if (!isLiveRequest(requestGeneration) ||</span>
+<span class="fc bfc" id="L391" title="All 4 branches covered.">            activeVerificationPromptId != promptId ||</span>
+<span class="pc bpc" id="L392" title="1 of 2 branches missed.">            _state.value != RegistrationState.AwaitingUserVerification</span>
+        ) {
+<span class="fc" id="L394">            return false</span>
+        }
+<span class="fc" id="L396">        activeVerificationPromptId = null</span>
+<span class="fc" id="L397">        return true</span>
+    }
+
+    private fun cancelRegistration() {
+<span class="fc" id="L401">        val request = pendingRequestJob</span>
+<span class="fc" id="L402">        requestGeneration += 1</span>
+<span class="fc" id="L403">        finishUserInteraction()</span>
+<span class="fc bfc" id="L404" title="All 2 branches covered.">        ceremonyJob?.cancel(CancellationException(&quot;Registration was cancelled by the user&quot;))</span>
+<span class="fc" id="L405">        ceremonyJob = null</span>
+<span class="fc" id="L406">        finishPendingForegroundPrompt(authorized = false)</span>
+<span class="fc" id="L407">        releasePendingOptions()</span>
+<span class="fc" id="L408">        pendingRequestJob = null</span>
+<span class="fc" id="L409">        completeResponse(pendingDeferred, Outcome.Error(DomainError.OperationCanceled(&quot;Cancelled by user&quot;)))</span>
+<span class="fc" id="L410">        uiEventBus.clearRegistrationRequest(pendingDeferred)</span>
+<span class="fc" id="L411">        pendingDeferred = null</span>
+<span class="fc" id="L412">        setState(RegistrationState.Cancelled)</span>
+<span class="fc bfc" id="L413" title="All 2 branches covered.">        request?.cancel(CancellationException(&quot;Registration was cancelled by the user&quot;))</span>
+<span class="fc" id="L414">        viewModelScope.launch { emit(RegistrationEffect.NavigateBack) }</span>
+<span class="fc" id="L415">    }</span>
+
+    /** A terminal CTAP request can only be retried through a newly admitted transport request. */
+    private fun retryRegistration() {
+<span class="pc bpc" id="L419" title="1 of 2 branches missed.">        if (isLiveRequest(requestGeneration)) return</span>
+<span class="fc" id="L420">        val next = uiEventBus.currentRegistrationRequest</span>
+<span class="pc bpc" id="L421" title="1 of 4 branches missed.">        if (next != null &amp;&amp; next.deferred.isActive) {</span>
+<span class="pc bpc" id="L422" title="1 of 2 branches missed.">            val ownedOptions = next.claimOptions() ?: return</span>
+<span class="fc" id="L423">            uiEventBus.clearRegistrationRequest(next.deferred)</span>
+<span class="fc" id="L424">            initRegistration(ownedOptions, next.deferred, next.userInteractionCompleted, next.traceContext)</span>
+        } else {
+<span class="fc" id="L426">            releasePendingOptions()</span>
+<span class="fc" id="L427">            setState(RegistrationState.Error(&quot;Start a new request to try again&quot;, false))</span>
+        }
+<span class="fc" id="L429">    }</span>
+
+    private fun performRegistration(
+        options: MakeCredentialOptions,
+        userVerificationPerformed: Boolean,
+    ) {
+<span class="fc" id="L435">        val generation = requestGeneration</span>
+<span class="fc" id="L436">        val admittedWalletGeneration = requestWalletGeneration</span>
+<span class="pc bpc" id="L437" title="1 of 2 branches missed.">        val request = pendingRequestJob ?: return</span>
+<span class="pc bpc" id="L438" title="1 of 2 branches missed.">        if (!isLiveRequest(generation)) return</span>
+<span class="fc" id="L439">        finishUserInteraction()</span>
+<span class="fc" id="L440">        finishPendingForegroundPrompt(authorized = true)</span>
+<span class="fc" id="L441">        setState(RegistrationState.Processing)</span>
+<span class="fc" id="L442">        val responseDeferred = pendingDeferred</span>
+<span class="fc bfc" id="L443" title="All 2 branches covered.">        val traceContext = pendingTraceContext ?: EmptyCoroutineContext</span>
+<span class="fc" id="L444">        val operation =</span>
+<span class="fc" id="L445">            CoroutineScope(</span>
+<span class="fc" id="L446">                viewModelScope.coroutineContext + request + traceContext,</span>
+<span class="fc" id="L447">            ).launch(start = CoroutineStart.LAZY) {</span>
+<span class="fc" id="L448">                currentCoroutineContext().ensureActive()</span>
+<span class="pc bpc" id="L449" title="1 of 2 branches missed.">                if (!isLiveRequest(generation)) return@launch</span>
+<span class="fc" id="L450">                requireCurrentWallet(admittedWalletGeneration)</span>
+<span class="fc" id="L451">                val result =</span>
+<span class="fc" id="L452">                    masterSeedProvider.withSessionOwner(</span>
+<span class="fc" id="L453">                        ownerKind = MasterSeedOwnerKind.AUTHENTICATOR,</span>
+                    ) { ownerGeneration -&gt;
+<span class="fc" id="L455">                        currentCoroutineContext().ensureActive()</span>
+<span class="fc" id="L456">                        requireCurrentWallet(admittedWalletGeneration, ownerGeneration)</span>
+<span class="pc bpc" id="L457" title="1 of 2 branches missed.">                        if (!isLiveRequest(generation)) throw CancellationException(&quot;Registration request ended&quot;)</span>
+<span class="fc" id="L458">                        registerCredentialUseCase(options, userVerificationPerformed)</span>
+                    }
+<span class="pc bpc" id="L460" title="1 of 2 branches missed.">                if (!isLiveRequest(generation)) {</span>
+<span class="nc bnc" id="L461" title="All 6 branches missed.">                    (result as? Outcome.Success)?.data?.eraseSensitiveText()</span>
+<span class="nc" id="L462">                    return@launch</span>
+                }
+
+<span class="fc bfc" id="L465" title="All 2 branches covered.">                if (result is Outcome.Success) {</span>
+<span class="fc" id="L466">                    val makeResult = result.data</span>
+<span class="fc" id="L467">                    val credential = makeResult.credential</span>
+<span class="fc" id="L468">                    val uiCredential = credential.copyWithIndependentSensitiveText()</span>
+
+                    // Complete transport's deferred only on success with the attestation object
+<span class="fc bfc" id="L471" title="All 2 branches covered.">                    if (!completeResponse(</span>
+<span class="fc" id="L472">                            responseDeferred,</span>
+<span class="fc" id="L473">                            Outcome.Success(makeResult),</span>
+                        )
+                    ) {
+<span class="fc" id="L476">                        makeResult.eraseSensitiveText()</span>
+<span class="fc" id="L477">                        uiCredential.eraseSensitiveText()</span>
+<span class="fc" id="L478">                        return@launch</span>
+                    }
+
+<span class="fc" id="L481">                    uiEventBus.clearRegistrationRequest(responseDeferred)</span>
+<span class="fc" id="L482">                    setState(RegistrationState.Success(uiCredential))</span>
+
+                    // Hold the success screen for a moment so the user can read it before
+                    // navigating away. The transport deferred is already resolved above.
+<span class="fc" id="L486">                    delay(SUCCESS_DISPLAY_DURATION)</span>
+<span class="fc" id="L487">                    emit(RegistrationEffect.NavigateToSuccess(uiCredential.id.encoded))</span>
+
+                    // Release request data after the terminal result is shown.
+<span class="fc" id="L490">                    releasePendingOptions()</span>
+<span class="fc" id="L491">                    pendingDeferred = null</span>
+<span class="fc" id="L492">                    pendingUserInteractionCompleted = null</span>
+<span class="pc bpc" id="L493" title="1 of 2 branches missed.">                } else if (result is Outcome.Error) {</span>
+<span class="fc" id="L494">                    val error = result.error</span>
+                    // Complete the transport deferred with the failure so the PC gets a response
+<span class="fc bfc" id="L496" title="All 2 branches covered.">                    if (!completeResponse(</span>
+<span class="fc" id="L497">                            responseDeferred,</span>
+<span class="fc" id="L498">                            result,</span>
+                        )
+                    ) {
+<span class="fc" id="L501">                        return@launch</span>
+                    }
+<span class="fc" id="L503">                    pendingDeferred = null</span>
+<span class="fc" id="L504">                    releasePendingOptions()</span>
+<span class="fc" id="L505">                    pendingUserInteractionCompleted = null</span>
+
+<span class="fc" id="L507">                    Logger.e { &quot;Registration process failed&quot; }</span>
+
+                    // T149 / T152 — delegate error classification to Fido2ErrorHandler
+<span class="fc" id="L510">                    val ui = Fido2ErrorHandler.handle(error)</span>
+<span class="fc" id="L511">                    setState(RegistrationState.Error(ui.message, ui.isRetryable))</span>
+                }
+<span class="fc" id="L513">            }</span>
+<span class="fc" id="L514">        ceremonyJob = operation</span>
+<span class="fc" id="L515">        operation.invokeOnCompletion { cause -&gt;</span>
+<span class="fc bfc" id="L516" title="All 2 branches covered.">            if (cause is CancellationException) {</span>
+<span class="pc bpc" id="L517" title="1 of 2 branches missed.">                responseDeferred?.cancel(cause)</span>
+<span class="fc" id="L518">                request.cancel(cause)</span>
+<span class="fc" id="L519">                viewModelScope.launch { terminateRequest(generation, request) }</span>
+            } else {
+<span class="fc" id="L521">                request.complete()</span>
+            }
+<span class="fc" id="L523">        }</span>
+<span class="fc" id="L524">        operation.start()</span>
+<span class="fc" id="L525">    }</span>
+
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override fun onCleared() {
+<span class="pc bpc" id="L529" title="1 of 2 branches missed.">        pendingRequestJob?.cancel()</span>
+<span class="fc" id="L530">        releasePendingOptions()</span>
+<span class="fc" id="L531">        pendingRequestJob = null</span>
+<span class="fc" id="L532">        finishUserInteraction()</span>
+<span class="fc bfc" id="L533" title="All 2 branches covered.">        ceremonyJob?.cancel()</span>
+<span class="fc" id="L534">        ceremonyJob = null</span>
+<span class="fc" id="L535">        finishPendingForegroundPrompt(authorized = false)</span>
+<span class="fc" id="L536">        eraseStateSensitiveText(_state.value)</span>
+<span class="fc" id="L537">        super.onCleared()</span>
+<span class="fc" id="L538">    }</span>
+
+    /** Releasing a success state ends the ViewModel-owned credential-text lifetime. */
+    private fun setState(next: RegistrationState) {
+<span class="fc bfc" id="L542" title="All 2 branches covered.">        if (_state.value !== next) eraseStateSensitiveText(_state.value)</span>
+<span class="fc" id="L543">        _state.value = next</span>
+<span class="fc" id="L544">    }</span>
+
+    private fun eraseStateSensitiveText(state: RegistrationState) {
+<span class="fc" id="L547">        when (state) {</span>
+<span class="fc bfc" id="L548" title="All 2 branches covered.">            is RegistrationState.AwaitingUserConsent -&gt; state.eraseSensitiveText()</span>
+<span class="fc bfc" id="L549" title="All 2 branches covered.">            is RegistrationState.Success -&gt; state.credential.eraseSensitiveText()</span>
+<span class="fc bfc" id="L550" title="All 2 branches covered.">            RegistrationState.AwaitingUserVerification,</span>
+<span class="fc bfc" id="L551" title="All 2 branches covered.">            RegistrationState.Cancelled,</span>
+<span class="fc bfc" id="L552" title="All 2 branches covered.">            RegistrationState.Idle,</span>
+<span class="fc bfc" id="L553" title="All 2 branches covered.">            RegistrationState.Processing,</span>
+<span class="fc" id="L554">            is RegistrationState.Error,</span>
+<span class="fc" id="L555">            -&gt; Unit</span>
+        }
+<span class="fc" id="L557">    }</span>
+
+    /** Foreground-bound prompt ownership ends before the separate authorized CTAP operation starts. */
+
+    private fun startPendingForegroundPrompt() {
+<span class="fc" id="L562">        cancelActiveSystemPrompt()</span>
+<span class="fc" id="L563">        pendingPromptGeneration += 1</span>
+<span class="fc" id="L564">        val promptGeneration = pendingPromptGeneration</span>
+<span class="fc" id="L565">        pendingPromptAuthorized = false</span>
+<span class="pc bpc" id="L566" title="1 of 2 branches missed.">        pendingForegroundJob?.cancel(CancellationException(&quot;Registration prompt was replaced&quot;))</span>
+<span class="fc" id="L567">        pendingForegroundJob = null</span>
+<span class="fc bfc" id="L568" title="All 2 branches covered.">        if (pendingDeferred == null) return</span>
+<span class="fc" id="L569">        pendingForegroundJob =</span>
+<span class="pc bpc" id="L570" title="1 of 2 branches missed.">            CoroutineScope(viewModelScope.coroutineContext + requireNotNull(pendingRequestJob)).launch {</span>
+<span class="fc" id="L571">                try {</span>
+<span class="pc" id="L572">                    masterSeedProvider.withSessionOwner(</span>
+<span class="fc" id="L573">                        initialize = false,</span>
+<span class="fc" id="L574">                        ownerKind = MasterSeedOwnerKind.FOREGROUND,</span>
+                    ) {
+<span class="pc" id="L576">                        awaitCancellation()</span>
+                    }
+<span class="fc" id="L578">                } catch (cancellation: CancellationException) {</span>
+<span class="pc bpc" id="L579" title="1 of 4 branches missed.">                    if (promptGeneration != pendingPromptGeneration || pendingPromptAuthorized) {</span>
+<span class="fc" id="L580">                        throw cancellation</span>
+                    }
+<span class="fc" id="L582">                    cancelActiveSystemPrompt()</span>
+<span class="pc bpc" id="L583" title="1 of 2 branches missed.">                    pendingRequestJob?.cancel(cancellation)</span>
+<span class="fc" id="L584">                    finishUserInteraction()</span>
+<span class="fc" id="L585">                    val response = pendingDeferred</span>
+<span class="fc" id="L586">                    pendingDeferred = null</span>
+<span class="fc" id="L587">                    pendingUserInteractionCompleted = null</span>
+<span class="fc" id="L588">                    releasePendingOptions()</span>
+<span class="fc" id="L589">                    uiEventBus.clearRegistrationRequest(response)</span>
+<span class="fc" id="L590">                    completeResponse(</span>
+<span class="fc" id="L591">                        response,</span>
+<span class="fc" id="L592">                        Outcome.Error(DomainError.OperationCanceled(&quot;Registration prompt left the foreground&quot;)),</span>
+                    )
+<span class="fc" id="L594">                    setState(RegistrationState.Cancelled)</span>
+                }
+<span class="fc" id="L596">            }</span>
+<span class="fc" id="L597">    }</span>
+
+    private fun finishPendingForegroundPrompt(authorized: Boolean) {
+<span class="fc" id="L600">        cancelActiveSystemPrompt()</span>
+<span class="fc" id="L601">        pendingPromptGeneration += 1</span>
+<span class="fc" id="L602">        pendingPromptAuthorized = authorized</span>
+<span class="fc bfc" id="L603" title="All 2 branches covered.">        pendingForegroundJob?.cancel(CancellationException(&quot;Registration prompt ownership ended&quot;))</span>
+<span class="fc" id="L604">        pendingForegroundJob = null</span>
+<span class="fc" id="L605">    }</span>
+
+    private fun cancelActiveSystemPrompt() {
+<span class="fc bfc" id="L608" title="All 2 branches covered.">        activeVerificationPromptId?.let { _effects.trySend(RegistrationEffect.CancelSystemPrompt(it)) }</span>
+<span class="fc" id="L609">        activeVerificationPromptId = null</span>
+<span class="fc" id="L610">    }</span>
+
+    /** Checks both the admission generation and the generation bound to the authorized owner. */
+<span class="fc" id="L613">    private fun requireCurrentWallet(</span>
+        expected: Long,
+<span class="fc" id="L615">        ownerGeneration: Long = expected,</span>
+    ) {
+<span class="pc bpc" id="L617" title="1 of 4 branches missed.">        if (ownerGeneration != expected || !masterSeedProvider.isSessionGenerationCurrent(expected)) {</span>
+<span class="fc" id="L618">            throw CancellationException(&quot;Wallet session ended before request authorization&quot;)</span>
+        }
+<span class="fc" id="L620">    }</span>
+
+    private fun isLiveRequest(generation: Long): Boolean =
+<span class="pc bpc" id="L623" title="3 of 14 branches missed.">        generation == requestGeneration &amp;&amp; pendingRequestJob?.isActive == true &amp;&amp; pendingDeferred?.isActive != false</span>
+
+    private fun terminateRequest(
+        generation: Long,
+        request: CompletableJob,
+    ) {
+<span class="fc bfc" id="L629" title="All 4 branches covered.">        if (generation != requestGeneration || pendingRequestJob !== request) return</span>
+<span class="fc" id="L630">        val response = pendingDeferred</span>
+<span class="fc" id="L631">        releasePendingOptions()</span>
+<span class="fc" id="L632">        pendingRequestJob = null</span>
+<span class="fc" id="L633">        finishUserInteraction()</span>
+<span class="fc" id="L634">        finishPendingForegroundPrompt(authorized = false)</span>
+<span class="fc" id="L635">        ceremonyJob = null</span>
+<span class="fc" id="L636">        pendingDeferred = null</span>
+<span class="fc" id="L637">        pendingUserInteractionCompleted = null</span>
+<span class="fc" id="L638">        uiEventBus.clearRegistrationRequest(response)</span>
+<span class="fc" id="L639">        setState(RegistrationState.Cancelled)</span>
+<span class="fc" id="L640">        _effects.trySend(RegistrationEffect.NavigateBack)</span>
+<span class="fc" id="L641">    }</span>
+
+    /** Holds option owners until their request parent and every admitted child borrower finish. */
+    private fun releasePendingOptions() {
+<span class="fc bfc" id="L645" title="All 2 branches covered.">        val options = pendingOptions ?: return</span>
+<span class="fc" id="L646">        pendingOptions = null</span>
+<span class="fc" id="L647">        val borrower = pendingRequestJob</span>
+<span class="fc" id="L648">        options.eraseAfter(borrower)</span>
+<span class="fc" id="L649">    }</span>
+
+    /** Marks presenter-owned completion before synchronous deferred listeners can run. */
+    private fun completeResponse(
+        response: CompletableDeferred&lt;Outcome&lt;MakeCredentialResult, DomainError&gt;&gt;?,
+        result: Outcome&lt;MakeCredentialResult, DomainError&gt;,
+    ): Boolean {
+<span class="fc bfc" id="L656" title="All 2 branches covered.">        responseCompletionOwned?.set(true)</span>
+<span class="fc bfc" id="L657" title="All 2 branches covered.">        val completed = response?.complete(result) ?: true</span>
+<span class="fc bfc" id="L658" title="All 2 branches covered.">        if (!completed) {</span>
+<span class="pc bpc" id="L659" title="1 of 2 branches missed.">            pendingRequestJob?.let { request -&gt;</span>
+<span class="fc" id="L660">                request.cancel(CancellationException(&quot;Registration response already ended&quot;))</span>
+<span class="fc" id="L661">                terminateRequest(requestGeneration, request)</span>
+<span class="fc" id="L662">            }</span>
+        }
+<span class="fc" id="L664">        return completed</span>
+    }
+
+    private fun finishUserInteraction() {
+<span class="fc bfc" id="L668" title="All 2 branches covered.">        pendingUserInteractionCompleted?.complete(Unit)</span>
+<span class="fc" id="L669">    }</span>
+
+    private suspend fun emit(effect: RegistrationEffect) {
+<span class="fc" id="L672">        _effects.send(effect)</span>
+<span class="fc" id="L673">    }</span>
+
+    companion object {
+        /** How long the success screen is shown before automatically dismissing. */
+<span class="fc" id="L677">        private val SUCCESS_DISPLAY_DURATION = 2_000.milliseconds</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

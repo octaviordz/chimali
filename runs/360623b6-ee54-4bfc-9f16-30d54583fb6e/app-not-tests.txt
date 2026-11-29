@@ -1,0 +1,2 @@
+com.chimali.LeakCanaryMnemonicOwnerTest
+com.chimali.security.ClipboardObserverIsolationTest

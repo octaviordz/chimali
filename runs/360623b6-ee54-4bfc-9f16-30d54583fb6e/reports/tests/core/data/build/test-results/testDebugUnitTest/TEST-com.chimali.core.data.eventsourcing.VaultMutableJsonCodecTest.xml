@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.data.eventsourcing.VaultMutableJsonCodecTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T02:15:27.757Z" hostname="LOQ15IRX10-3" time="0.017">
+  <properties/>
+  <testcase name="codec handles all JSON string escapes and nested scalar values" classname="com.chimali.core.data.eventsourcing.VaultMutableJsonCodecTest" time="0.002"/>
+  <testcase name="snapshot codec preserves legacy nested JSON and round trips mutable fields" classname="com.chimali.core.data.eventsourcing.VaultMutableJsonCodecTest" time="0.001"/>
+  <testcase name="event codec preserves frozen legacy JSON and decodes it into mutable owners" classname="com.chimali.core.data.eventsourcing.VaultMutableJsonCodecTest" time="0.002"/>
+  <testcase name="malformed JSON encoding syntax escapes and trailing values are rejected safely" classname="com.chimali.core.data.eventsourcing.VaultMutableJsonCodecTest" time="0.002"/>
+  <testcase name="deleted events round trip and unsupported event type is sanitized" classname="com.chimali.core.data.eventsourcing.VaultMutableJsonCodecTest" time="0.001"/>
+  <testcase name="malformed event errors do not retain parser details or input markers" classname="com.chimali.core.data.eventsourcing.VaultMutableJsonCodecTest" time="0.004"/>
+  <testcase name="snapshot codec omits default state fields like legacy serializer" classname="com.chimali.core.data.eventsourcing.VaultMutableJsonCodecTest" time="0.0"/>
+  <testcase name="event and snapshot accessors reject absent and wrongly typed fields" classname="com.chimali.core.data.eventsourcing.VaultMutableJsonCodecTest" time="0.003"/>
+  <testcase name="encoder rejects malformed surrogate input without exposing it" classname="com.chimali.core.data.eventsourcing.VaultMutableJsonCodecTest" time="0.001"/>
+  <testcase name="snapshot codec decodes optional fields and both boolean values" classname="com.chimali.core.data.eventsourcing.VaultMutableJsonCodecTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.domain.eventsourcing.vault.VaultStateOwnershipTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-28T02:15:33.186Z" hostname="LOQ15IRX10-3" time="0.001">
+  <properties/>
+  <testcase name="clear sensitive memory erases title and payload buffers()" classname="com.chimali.core.domain.eventsourcing.vault.VaultStateOwnershipTest" time="0.0"/>
+  <testcase name="state equality compares mutable content and hash code follows equality()" classname="com.chimali.core.domain.eventsourcing.vault.VaultStateOwnershipTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

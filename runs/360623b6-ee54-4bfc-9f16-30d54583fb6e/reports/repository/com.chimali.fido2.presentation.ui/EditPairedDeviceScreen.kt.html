@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EditPairedDeviceScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.presentation.ui</a> &gt; <span class="el_source">EditPairedDeviceScreen.kt</span></div><h1>EditPairedDeviceScreen.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.presentation.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Label
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.chimali.fido2.presentation.ui.components.ChimaliButton
+import com.chimali.fido2.presentation.ui.components.ChimaliOutlinedButton
+import com.chimali.fido2.presentation.viewmodel.PairedDevicesViewModel
+import org.koin.compose.viewmodel.koinViewModel
+
+/**
+ * New Screen for editing a trusted host's alias and managing its record.
+ * Replaces the previous AlertDialog for better UX as requested.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+<span class="pc bpc" id="L45" title="1 of 2 branches missed.">fun EditPairedDeviceScreen(</span>
+    onNavigateUp: () -&gt; Unit,
+<span class="pc bpc" id="L47" title="1 of 2 branches missed.">    modifier: Modifier = Modifier,</span>
+<span class="nc" id="L48">    viewModel: PairedDevicesViewModel = koinViewModel(),</span>
+<span class="pc bpc" id="L49" title="1 of 6 branches missed.">) {</span>
+<span class="fc" id="L50">    val devices by viewModel.pairedDevices.collectAsStateWithLifecycleAndReset(emptyList())</span>
+<span class="fc" id="L51">    val macAddress by viewModel.editingDeviceAddress.collectAsStateWithLifecycleAndReset(null)</span>
+<span class="fc" id="L52">    val device =</span>
+<span class="fc" id="L53">        remember(devices, macAddress) {</span>
+<span class="pc bpc" id="L54" title="2 of 6 branches missed.">            macAddress?.let { address -&gt; devices.find { it.macAddress == address } }</span>
+        }
+
+    // Capture initial alias or empty string
+<span class="fc" id="L58">    var aliasText by remember(device) {</span>
+<span class="fc bfc" id="L59" title="All 4 branches covered.">        mutableStateOf(device?.alias ?: &quot;&quot;)</span>
+    }
+
+<span class="pc bpc" id="L62" title="1 of 2 branches missed.">    val navigateUpAndClear = {</span>
+<span class="nc" id="L63">        aliasText = &quot;&quot;</span>
+<span class="nc" id="L64">        viewModel.clearEditingDevice()</span>
+<span class="nc" id="L65">        onNavigateUp()</span>
+<span class="nc" id="L66">    }</span>
+
+<span class="fc" id="L68">    DisposableEffect(viewModel) {</span>
+<span class="fc" id="L69">        onDispose(viewModel::clearEditingDevice)</span>
+    }
+
+<span class="fc bfc" id="L72" title="All 2 branches covered.">    if (device == null) {</span>
+        // Just show an empty box during the transition back to the list
+<span class="fc" id="L74">        Box(Modifier.fillMaxSize())</span>
+<span class="fc" id="L75">        return</span>
+<span class="fc" id="L76">    }</span>
+
+<span class="fc" id="L78">    Scaffold(</span>
+<span class="fc" id="L79">        modifier = modifier,</span>
+<span class="fc" id="L80">        topBar = {</span>
+<span class="fc" id="L81">            TopAppBar(</span>
+<span class="fc" id="L82">                title = { Text(&quot;Edit Device Alias&quot;) },</span>
+<span class="fc" id="L83">                navigationIcon = {</span>
+<span class="fc" id="L84">                    IconButton(onClick = navigateUpAndClear) {</span>
+<span class="fc" id="L85">                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = &quot;Back&quot;)</span>
+<span class="fc" id="L86">                    }</span>
+<span class="fc" id="L87">                },</span>
+<span class="fc" id="L88">                actions = {</span>
+<span class="fc" id="L89">                    IconButton(</span>
+<span class="fc" id="L90">                        onClick = {</span>
+<span class="nc" id="L91">                            val targetDevice = device</span>
+<span class="nc" id="L92">                            aliasText = &quot;&quot;</span>
+<span class="nc" id="L93">                            viewModel.clearEditingDevice()</span>
+<span class="nc" id="L94">                            onNavigateUp()</span>
+<span class="nc" id="L95">                            viewModel.pendingRemove(targetDevice)</span>
+<span class="nc" id="L96">                        },</span>
+<span class="fc" id="L97">                    ) {</span>
+<span class="fc" id="L98">                        Icon(</span>
+<span class="fc" id="L99">                            imageVector = Icons.Default.Delete,</span>
+<span class="fc" id="L100">                            contentDescription = &quot;Delete device&quot;,</span>
+<span class="fc" id="L101">                            tint = MaterialTheme.colorScheme.error,</span>
+                        )
+<span class="fc" id="L103">                    }</span>
+<span class="fc" id="L104">                },</span>
+            )
+<span class="fc" id="L106">        },</span>
+<span class="fc" id="L107">        bottomBar = {</span>
+<span class="fc" id="L108">            Surface(</span>
+<span class="fc" id="L109">                tonalElevation = 2.dp,</span>
+<span class="fc" id="L110">                shadowElevation = 8.dp,</span>
+<span class="fc" id="L111">            ) {</span>
+<span class="fc" id="L112">                Row(</span>
+                    modifier =
+<span class="fc" id="L114">                        Modifier</span>
+<span class="fc" id="L115">                            .fillMaxWidth()</span>
+<span class="fc" id="L116">                            .padding(16.dp),</span>
+<span class="fc" id="L117">                    horizontalArrangement = Arrangement.spacedBy(12.dp),</span>
+                ) {
+<span class="fc" id="L119">                    ChimaliOutlinedButton(</span>
+<span class="fc" id="L120">                        onClick = navigateUpAndClear,</span>
+<span class="fc" id="L121">                        modifier = Modifier.weight(1f),</span>
+<span class="fc" id="L122">                    ) {</span>
+<span class="fc" id="L123">                        Text(&quot;Cancel&quot;)</span>
+<span class="fc" id="L124">                    }</span>
+<span class="fc" id="L125">                    ChimaliButton(</span>
+<span class="fc" id="L126">                        onClick = {</span>
+<span class="nc bnc" id="L127" title="All 2 branches missed.">                            val aliasToSave = aliasText.ifBlank { null }</span>
+<span class="nc" id="L128">                            aliasText = &quot;&quot;</span>
+<span class="nc" id="L129">                            viewModel.updateAlias(device.macAddress, aliasToSave)</span>
+<span class="nc" id="L130">                            viewModel.clearEditingDevice()</span>
+<span class="nc" id="L131">                            onNavigateUp()</span>
+<span class="nc" id="L132">                        },</span>
+<span class="fc" id="L133">                        modifier = Modifier.weight(1f),</span>
+<span class="fc" id="L134">                    ) {</span>
+<span class="fc" id="L135">                        Text(&quot;Save Changes&quot;)</span>
+<span class="fc" id="L136">                    }</span>
+<span class="fc" id="L137">                }</span>
+<span class="fc" id="L138">            }</span>
+<span class="fc" id="L139">        },</span>
+<span class="fc" id="L140">    ) { padding -&gt;</span>
+<span class="fc" id="L141">        Column(</span>
+            modifier =
+<span class="fc" id="L143">                Modifier</span>
+<span class="fc" id="L144">                    .fillMaxSize()</span>
+<span class="fc" id="L145">                    .padding(padding)</span>
+<span class="fc" id="L146">                    .padding(20.dp),</span>
+<span class="fc" id="L147">            verticalArrangement = Arrangement.spacedBy(24.dp),</span>
+        ) {
+            // Summary Header
+<span class="fc" id="L150">            Card(</span>
+<span class="fc" id="L151">                modifier = Modifier.fillMaxWidth(),</span>
+                colors =
+<span class="fc" id="L153">                    CardDefaults.cardColors(</span>
+<span class="fc" id="L154">                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),</span>
+                    ),
+<span class="fc" id="L156">            ) {</span>
+<span class="fc" id="L157">                Column(modifier = Modifier.padding(16.dp)) {</span>
+<span class="fc" id="L158">                    Text(</span>
+<span class="pc bpc" id="L159" title="1 of 2 branches missed.">                        text = device.name ?: &quot;Unknown Device&quot;,</span>
+<span class="fc" id="L160">                        style = MaterialTheme.typography.titleLarge,</span>
+<span class="fc" id="L161">                        fontWeight = FontWeight.Bold,</span>
+                    )
+<span class="fc" id="L163">                    Text(</span>
+<span class="fc" id="L164">                        text = &quot;MAC: ${device.macAddress}&quot;,</span>
+<span class="fc" id="L165">                        style = MaterialTheme.typography.bodySmall,</span>
+<span class="fc" id="L166">                        color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+                    )
+<span class="fc" id="L168">                }</span>
+<span class="fc" id="L169">            }</span>
+
+            // Alias Input
+<span class="fc" id="L172">            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {</span>
+<span class="fc" id="L173">                Text(</span>
+<span class="fc" id="L174">                    text = &quot;Device Alias&quot;,</span>
+<span class="fc" id="L175">                    style = MaterialTheme.typography.labelLarge,</span>
+<span class="fc" id="L176">                    color = MaterialTheme.colorScheme.primary,</span>
+                )
+<span class="fc" id="L178">                OutlinedTextField(</span>
+<span class="fc" id="L179">                    value = aliasText,</span>
+<span class="fc" id="L180">                    onValueChange = { aliasText = it },</span>
+<span class="pc" id="L181">                    placeholder = { Text(&quot;e.g. Work Computer&quot;) },</span>
+<span class="fc" id="L182">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="fc" id="L183">                    singleLine = true,</span>
+<span class="fc" id="L184">                    shape = MaterialTheme.shapes.medium,</span>
+<span class="fc" id="L185">                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.Label, contentDescription = null) },</span>
+                )
+<span class="fc" id="L187">                Text(</span>
+<span class="fc" id="L188">                    text = &quot;This name is only visible to you inside Chimali.&quot;,</span>
+<span class="fc" id="L189">                    style = MaterialTheme.typography.bodySmall,</span>
+<span class="fc" id="L190">                    color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+                )
+<span class="fc" id="L192">            }</span>
+<span class="fc" id="L193">        }</span>
+<span class="fc" id="L194">    }</span>
+<span class="fc" id="L195">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AndroidClipboardManagerService.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">common</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.clipboard</a> &gt; <span class="el_source">AndroidClipboardManagerService.kt</span></div><h1>AndroidClipboardManagerService.kt</h1><pre class="source lang-java linenums">package com.chimali.core.clipboard
+
+import android.content.ClipData
+import android.content.ClipDescription
+import android.content.ClipboardManager
+import android.content.Context
+import android.os.PersistableBundle
+import android.os.SystemClock
+import com.chimali.core.common.annotation.Req
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import org.koin.core.annotation.Single
+
+private const val OWNERSHIP_TOKEN_KEY = &quot;com.chimali.clipboard.OWNERSHIP_TOKEN&quot;
+private const val SENSITIVE_KEY = ClipDescription.EXTRA_IS_SENSITIVE
+private const val SAFE_CLIP_LABEL = &quot;Password&quot;
+
+private sealed interface OwnershipTokenRead {
+<span class="fc" id="L30">    data class Readable(</span>
+<span class="fc" id="L31">        val token: String?,</span>
+    ) : OwnershipTokenRead
+
+    data object Unavailable : OwnershipTokenRead
+}
+
+<span class="fc" id="L37">@Single(binds = [ClipboardManagerService::class])</span>
+<span class="fc" id="L38">class AndroidClipboardManagerService(</span>
+<span class="fc" id="L39">    private val context: Context,</span>
+) : ClipboardManagerService {
+<span class="pc bpc" id="L41" title="1 of 2 branches missed.">    private val manager by lazy { context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager }</span>
+
+    // Keep the production source private and random. Isolated instrumentation may replace this
+    // field reflectively before a synthetic copy; no production setter or IPC surface is exposed.
+<span class="fc" id="L45">    private var ownershipTokenSource: () -&gt; String = { UUID.randomUUID().toString() }</span>
+<span class="fc" id="L46">    private val scope = CoroutineScope(Dispatchers.Main.immediate)</span>
+<span class="fc" id="L47">    private val owner = Mutex()</span>
+
+    // The synchronous ViewModel disposal handoff can race a terminal callback. Serialize
+    // only receipt disposition here; clipboard operations remain serialized by owner.
+<span class="fc" id="L51">    private val receiptLock = Any()</span>
+    private var nextGeneration = 0L
+<span class="fc" id="L53">    private val jobs = mutableMapOf&lt;Long, Job&gt;()</span>
+<span class="fc" id="L54">    private val tokens = mutableMapOf&lt;Long, String&gt;()</span>
+<span class="fc" id="L55">    private val custodianOwned = ConcurrentHashMap.newKeySet&lt;Long&gt;()</span>
+<span class="fc" id="L56">    private val _cleanupStatuses = MutableStateFlow&lt;Map&lt;Long, ClipboardCleanupStatus&gt;&gt;(emptyMap())</span>
+<span class="fc" id="L57">    override val cleanupStatuses: StateFlow&lt;Map&lt;Long, ClipboardCleanupStatus&gt;&gt; = _cleanupStatuses.asStateFlow()</span>
+
+    @Req(&quot;NFR-SEC-050&quot;, &quot;TR-CLIP-010&quot;)
+    @Suppress(&quot;UNUSED_PARAMETER&quot;) // Caller labels may contain identifying data; the platform label stays fixed.
+    override suspend fun copySensitiveData(
+        label: String,
+        text: CharArray,
+    ): Result&lt;ClipboardCopyReceipt&gt; =
+<span class="fc" id="L65">        owner.withLock {</span>
+<span class="pc bpc" id="L66" title="1 of 2 branches missed.">            val clipboard = manager ?: return@withLock Result.failure(ClipboardError.ClipboardUnavailable())</span>
+<span class="fc" id="L67">            val generation = ++nextGeneration</span>
+<span class="fc" id="L68">            val admitted =</span>
+<span class="fc" id="L69">                synchronized(receiptLock) {</span>
+<span class="fc" id="L70">                    val unconfirmedPending =</span>
+<span class="fc" id="L71">                        _cleanupStatuses.value.keys.any { current -&gt;</span>
+<span class="pc bpc" id="L72" title="1 of 4 branches missed.">                            _cleanupStatuses.value[current]?.outcome == CleanupOutcome.Pending &amp;&amp;</span>
+<span class="fc bfc" id="L73" title="All 2 branches covered.">                                lastPublication[current] == PublicationStatus.Unconfirmed</span>
+                        }
+<span class="pc bpc" id="L75" title="1 of 4 branches missed.">                    if (_cleanupStatuses.value.size &gt;= 2 || unconfirmedPending) {</span>
+<span class="fc" id="L76">                        false</span>
+                    } else {
+<span class="fc" id="L78">                        _cleanupStatuses.value =</span>
+<span class="fc" id="L79">                            _cleanupStatuses.value +</span>
+                            (
+<span class="fc" id="L81">                                generation to</span>
+<span class="fc" id="L82">                                    ClipboardCleanupStatus(</span>
+<span class="fc" id="L83">                                        generation,</span>
+<span class="fc" id="L84">                                        CleanupOutcome.Pending,</span>
+<span class="fc" id="L85">                                        CleanupOrigin.Automatic,</span>
+                                    )
+                            )
+<span class="fc" id="L88">                        true</span>
+<span class="fc" id="L89">                    }</span>
+                }
+<span class="fc bfc" id="L91" title="All 2 branches covered.">            if (!admitted) return@withLock Result.failure(ClipboardError.CopyAdmissionRejected())</span>
+<span class="fc" id="L92">            var publicationReturned = false</span>
+<span class="fc" id="L93">            try {</span>
+<span class="fc" id="L94">                val token = ownershipTokenSource()</span>
+<span class="fc" id="L95">                val clip =</span>
+<span class="fc" id="L96">                    ClipData.newPlainText(SAFE_CLIP_LABEL, String(text)).apply {</span>
+<span class="fc" id="L97">                        description.extras =</span>
+<span class="fc" id="L98">                            PersistableBundle().apply {</span>
+<span class="fc" id="L99">                                putBoolean(SENSITIVE_KEY, true)</span>
+<span class="fc" id="L100">                                putString(OWNERSHIP_TOKEN_KEY, token)</span>
+<span class="fc" id="L101">                            }</span>
+<span class="fc" id="L102">                    }</span>
+<span class="fc" id="L103">                clipboard.setPrimaryClip(clip)</span>
+<span class="fc" id="L104">                publicationReturned = true</span>
+<span class="fc" id="L105">                val copiedAt = SystemClock.elapsedRealtime()</span>
+<span class="fc" id="L106">                val dueAt = copiedAt + CLIPBOARD_CLEANUP_DELAY_MS</span>
+<span class="fc" id="L107">                val confirmed =</span>
+<span class="fc" id="L108">                    try {</span>
+<span class="fc bfc" id="L109" title="All 4 branches covered.">                        (readOwnershipToken(clipboard) as? OwnershipTokenRead.Readable)?.token == token</span>
+<span class="fc" id="L110">                    } catch (cancellation: CancellationException) {</span>
+<span class="fc" id="L111">                        tokens[generation] = token</span>
+<span class="fc" id="L112">                        lastPublication[generation] = PublicationStatus.Unconfirmed</span>
+<span class="fc" id="L113">                        jobs[generation] =</span>
+<span class="fc" id="L114">                            scope.launch {</span>
+<span class="fc" id="L115">                                delay((dueAt - SystemClock.elapsedRealtime()).coerceAtLeast(0))</span>
+<span class="fc" id="L116">                                attemptAutomatic(generation, token)</span>
+<span class="fc" id="L117">                            }</span>
+<span class="pc bpc" id="L118" title="1 of 2 branches missed.">                        jobs[generation]?.invokeOnCompletion { cause -&gt;</span>
+<span class="pc bpc" id="L119" title="1 of 2 branches missed.">                            if (cause is CancellationException) recordInterruptedCleanup(generation, token)</span>
+<span class="fc" id="L120">                        }</span>
+<span class="fc" id="L121">                        transferToCustodian(generation)</span>
+<span class="fc" id="L122">                        throw cancellation</span>
+                    }
+<span class="fc bfc" id="L124" title="All 2 branches covered.">                val publication = if (confirmed) PublicationStatus.MetadataConfirmed else PublicationStatus.Unconfirmed</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">                if (confirmed) {</span>
+<span class="fc" id="L126">                    tokens.keys.toList().forEach { previous -&gt;</span>
+<span class="fc" id="L127">                        tokens.remove(previous)</span>
+<span class="pc bpc" id="L128" title="1 of 2 branches missed.">                        jobs.remove(previous)?.cancel()</span>
+<span class="fc" id="L129">                        lastPublication.remove(previous)</span>
+<span class="fc" id="L130">                        finishReceipt(previous, CleanupOutcome.Superseded, CleanupOrigin.Automatic)</span>
+<span class="fc" id="L131">                    }</span>
+                }
+<span class="fc" id="L133">                tokens[generation] = token</span>
+<span class="fc" id="L134">                lastPublication[generation] = publication</span>
+<span class="fc" id="L135">                jobs[generation] =</span>
+<span class="fc" id="L136">                    scope.launch {</span>
+<span class="fc" id="L137">                        delay((dueAt - SystemClock.elapsedRealtime()).coerceAtLeast(0))</span>
+<span class="fc" id="L138">                        attemptAutomatic(generation, token)</span>
+<span class="fc" id="L139">                    }</span>
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">                jobs[generation]?.invokeOnCompletion { cause -&gt;</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">                    if (cause is CancellationException) recordInterruptedCleanup(generation, token)</span>
+<span class="fc" id="L142">                }</span>
+<span class="fc" id="L143">                Result.success(ClipboardCopyReceipt(generation, dueAt, publication))</span>
+<span class="fc" id="L144">            } catch (cancellation: CancellationException) {</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">                if (!publicationReturned) {</span>
+<span class="fc" id="L146">                    synchronized(receiptLock) {</span>
+<span class="fc" id="L147">                        _cleanupStatuses.value =</span>
+<span class="fc" id="L148">                            _cleanupStatuses.value - generation</span>
+<span class="fc" id="L149">                    }</span>
+                }
+<span class="fc" id="L151">                throw cancellation</span>
+<span class="fc" id="L152">            } catch (_: SecurityException) {</span>
+<span class="fc" id="L153">                synchronized(receiptLock) { _cleanupStatuses.value = _cleanupStatuses.value - generation }</span>
+<span class="fc" id="L154">                Result.failure(ClipboardError.CopyFailed(&quot;clipboard publication rejected&quot;))</span>
+<span class="nc" id="L155">            } catch (_: IllegalStateException) {</span>
+<span class="nc" id="L156">                synchronized(receiptLock) { _cleanupStatuses.value = _cleanupStatuses.value - generation }</span>
+<span class="nc" id="L157">                Result.failure(ClipboardError.CopyFailed(&quot;clipboard publication unavailable&quot;))</span>
+<span class="nc" id="L158">            } catch (_: Exception) {</span>
+<span class="nc" id="L159">                synchronized(receiptLock) { _cleanupStatuses.value = _cleanupStatuses.value - generation }</span>
+<span class="pc" id="L160">                Result.failure(ClipboardError.CopyFailed(&quot;clipboard publication unavailable&quot;))</span>
+<span class="fc" id="L161">            }</span>
+<span class="fc" id="L162">        }</span>
+
+<span class="fc" id="L164">    private val lastPublication = mutableMapOf&lt;Long, PublicationStatus&gt;()</span>
+
+    private suspend fun attemptAutomatic(
+        generation: Long,
+        token: String,
+<span class="fc" id="L169">    ) = owner.withLock {</span>
+<span class="pc bpc" id="L170" title="1 of 2 branches missed.">        if (tokens[generation] != token) return@withLock</span>
+<span class="fc" id="L171">        val clipboard = manager</span>
+<span class="fc" id="L172">        val callbackElapsedMs = SystemClock.elapsedRealtime()</span>
+<span class="fc" id="L173">        val ownership = readOwnershipToken(clipboard)</span>
+<span class="fc" id="L174">        val ownershipCheckElapsedMs = SystemClock.elapsedRealtime()</span>
+<span class="fc" id="L175">        var clearAttemptElapsedMs: Long? = null</span>
+<span class="fc" id="L176">        val outcome =</span>
+<span class="fc" id="L177">            when (ownership) {</span>
+<span class="fc bfc" id="L178" title="All 2 branches covered.">                OwnershipTokenRead.Unavailable -&gt; CleanupOutcome.SkippedOwnershipUnavailable</span>
+<span class="fc" id="L179">                is OwnershipTokenRead.Readable -&gt;</span>
+<span class="fc" id="L180">                    when {</span>
+<span class="fc bfc" id="L181" title="All 4 branches covered.">                        ownership.token == null || ownership.token != token -&gt; CleanupOutcome.SkippedReplaced</span>
+                        else -&gt;
+<span class="fc" id="L183">                            try {</span>
+<span class="fc" id="L184">                                clearAttemptElapsedMs = SystemClock.elapsedRealtime()</span>
+<span class="pc bpc" id="L185" title="1 of 2 branches missed.">                                clipboard?.clearPrimaryClip()</span>
+<span class="fc" id="L186">                                CleanupOutcome.ClearRequestSubmitted</span>
+<span class="nc" id="L187">                            } catch (cancellation: CancellationException) {</span>
+<span class="nc" id="L188">                                throw cancellation</span>
+<span class="fc" id="L189">                            } catch (_: SecurityException) {</span>
+<span class="fc" id="L190">                                CleanupOutcome.ClearRejected</span>
+<span class="nc" id="L191">                            } catch (_: IllegalStateException) {</span>
+<span class="nc" id="L192">                                CleanupOutcome.ClearRejected</span>
+<span class="nc" id="L193">                            } catch (_: Exception) {</span>
+<span class="pc" id="L194">                                CleanupOutcome.ClearRejected</span>
+                            }
+                    }
+            }
+<span class="fc" id="L198">        jobs.remove(generation)</span>
+<span class="fc" id="L199">        tokens.remove(generation)</span>
+<span class="fc" id="L200">        lastPublication.remove(generation)</span>
+<span class="fc" id="L201">        finishReceipt(</span>
+<span class="fc" id="L202">            generation,</span>
+<span class="fc" id="L203">            outcome,</span>
+<span class="fc" id="L204">            CleanupOrigin.Automatic,</span>
+<span class="fc" id="L205">            callbackElapsedMs,</span>
+<span class="fc" id="L206">            ownershipCheckElapsedMs,</span>
+<span class="fc" id="L207">            clearAttemptElapsedMs,</span>
+        )
+<span class="fc" id="L209">    }</span>
+
+    private fun recordInterruptedCleanup(
+        generation: Long,
+        token: String,
+    ) {
+        // A caller may cancel this scheduled job while the app remains alive. Report that
+        // interruption without turning it into a false claim that the clip was removed.
+        // Intentional supersede/manual cancellation removes the token before cancelling.
+<span class="fc" id="L218">        scope.launch {</span>
+<span class="fc" id="L219">            owner.withLock {</span>
+<span class="fc bfc" id="L220" title="All 2 branches covered.">                if (tokens[generation] != token) return@withLock</span>
+<span class="fc" id="L221">                jobs.remove(generation)</span>
+<span class="fc" id="L222">                tokens.remove(generation)</span>
+<span class="fc" id="L223">                lastPublication.remove(generation)</span>
+<span class="fc" id="L224">                finishReceipt(generation, CleanupOutcome.Interrupted, CleanupOrigin.Automatic)</span>
+<span class="fc" id="L225">            }</span>
+<span class="fc" id="L226">        }</span>
+<span class="fc" id="L227">    }</span>
+
+    override suspend fun clearClipboard(): Result&lt;Unit&gt; =
+<span class="fc" id="L230">        owner.withLock {</span>
+<span class="pc bpc" id="L231" title="1 of 2 branches missed.">            val clipboard = manager ?: return@withLock Result.failure(ClipboardError.ClipboardUnavailable())</span>
+<span class="fc" id="L232">            try {</span>
+<span class="fc" id="L233">                clipboard.clearPrimaryClip()</span>
+<span class="fc" id="L234">                tokens.keys.toList().forEach { generation -&gt;</span>
+<span class="fc" id="L235">                    tokens.remove(generation)</span>
+<span class="pc bpc" id="L236" title="1 of 2 branches missed.">                    jobs.remove(generation)?.cancel()</span>
+<span class="fc" id="L237">                    lastPublication.remove(generation)</span>
+<span class="fc" id="L238">                    finishReceipt(generation, CleanupOutcome.ManualClearSubmitted, CleanupOrigin.Manual)</span>
+<span class="fc" id="L239">                }</span>
+<span class="fc" id="L240">                Result.success(Unit)</span>
+<span class="fc" id="L241">            } catch (cancellation: CancellationException) {</span>
+<span class="fc" id="L242">                throw cancellation</span>
+<span class="fc" id="L243">            } catch (_: SecurityException) {</span>
+<span class="fc" id="L244">                Result.failure(ClipboardError.ClearFailed(&quot;clipboard clear rejected&quot;))</span>
+<span class="nc" id="L245">            } catch (_: IllegalStateException) {</span>
+<span class="nc" id="L246">                Result.failure(ClipboardError.ClearFailed(&quot;clipboard clear unavailable&quot;))</span>
+<span class="nc" id="L247">            } catch (_: Exception) {</span>
+<span class="pc" id="L248">                Result.failure(ClipboardError.ClearFailed(&quot;clipboard clear unavailable&quot;))</span>
+<span class="fc" id="L249">            }</span>
+<span class="fc" id="L250">        }</span>
+
+    private fun readOwnershipToken(clipboard: ClipboardManager?): OwnershipTokenRead =
+<span class="fc" id="L253">        try {</span>
+<span class="pc bpc" id="L254" title="1 of 2 branches missed.">            if (clipboard == null) {</span>
+<span class="nc" id="L255">                OwnershipTokenRead.Unavailable</span>
+            } else {
+<span class="fc" id="L257">                val description = clipboard.primaryClipDescription</span>
+<span class="fc bfc" id="L258" title="All 2 branches covered.">                if (description == null) {</span>
+<span class="fc" id="L259">                    OwnershipTokenRead.Unavailable</span>
+                } else {
+<span class="pc bpc" id="L261" title="1 of 2 branches missed.">                    OwnershipTokenRead.Readable(description.extras?.getString(OWNERSHIP_TOKEN_KEY))</span>
+                }
+            }
+<span class="fc" id="L264">        } catch (cancellation: CancellationException) {</span>
+<span class="fc" id="L265">            throw cancellation</span>
+<span class="fc" id="L266">        } catch (_: Exception) {</span>
+<span class="fc" id="L267">            OwnershipTokenRead.Unavailable</span>
+<span class="fc" id="L268">        }</span>
+
+<span class="fc" id="L270">    override fun acknowledge(generation: Long) = releaseTerminal(generation)</span>
+
+    override fun abandon(generation: Long) {
+<span class="pc" id="L273">        synchronized(receiptLock) {</span>
+<span class="pc bpc" id="L274" title="1 of 2 branches missed.">            val current = _cleanupStatuses.value[generation] ?: return</span>
+<span class="pc bpc" id="L275" title="1 of 2 branches missed.">            if (current.outcome != CleanupOutcome.Pending) {</span>
+<span class="fc" id="L276">                setOutcome(generation, CleanupOutcome.Abandoned, current.origin)</span>
+<span class="fc" id="L277">                releaseTerminal(generation)</span>
+            }
+<span class="fc" id="L279">        }</span>
+<span class="fc" id="L280">    }</span>
+
+    override fun transferToCustodian(generation: Long) {
+<span class="fc" id="L283">        synchronized(receiptLock) {</span>
+<span class="fc bfc" id="L284" title="All 2 branches covered.">            val current = _cleanupStatuses.value[generation] ?: return</span>
+<span class="fc bfc" id="L285" title="All 2 branches covered.">            if (current.outcome == CleanupOutcome.Pending) {</span>
+<span class="fc" id="L286">                custodianOwned.add(generation)</span>
+            } else {
+<span class="fc" id="L288">                setOutcome(generation, CleanupOutcome.Abandoned, current.origin)</span>
+<span class="fc" id="L289">                releaseTerminal(generation)</span>
+<span class="fc" id="L290">            }</span>
+        }
+<span class="fc" id="L292">    }</span>
+
+<span class="fc" id="L294">    private fun finishReceipt(</span>
+        generation: Long,
+        outcome: CleanupOutcome,
+        origin: CleanupOrigin,
+<span class="fc" id="L298">        callbackElapsedMs: Long? = null,</span>
+<span class="fc" id="L299">        ownershipCheckElapsedMs: Long? = null,</span>
+<span class="fc" id="L300">        clearAttemptElapsedMs: Long? = null,</span>
+    ) {
+<span class="pc" id="L302">        synchronized(receiptLock) {</span>
+<span class="pc bpc" id="L303" title="1 of 2 branches missed.">            if (_cleanupStatuses.value[generation] == null) return</span>
+<span class="fc bfc" id="L304" title="All 2 branches covered.">            if (custodianOwned.remove(generation)) {</span>
+<span class="fc" id="L305">                setOutcome(generation, CleanupOutcome.Abandoned, origin)</span>
+<span class="fc" id="L306">                releaseTerminal(generation)</span>
+            } else {
+<span class="fc" id="L308">                setOutcome(</span>
+<span class="fc" id="L309">                    generation,</span>
+<span class="fc" id="L310">                    outcome,</span>
+<span class="fc" id="L311">                    origin,</span>
+<span class="fc" id="L312">                    callbackElapsedMs,</span>
+<span class="fc" id="L313">                    ownershipCheckElapsedMs,</span>
+<span class="fc" id="L314">                    clearAttemptElapsedMs,</span>
+                )
+            }
+<span class="fc" id="L317">        }</span>
+<span class="fc" id="L318">    }</span>
+
+    private fun releaseTerminal(generation: Long) {
+<span class="fc" id="L321">        synchronized(receiptLock) {</span>
+<span class="pc bpc" id="L322" title="1 of 4 branches missed.">            if (_cleanupStatuses.value[generation]?.outcome != CleanupOutcome.Pending) {</span>
+<span class="fc" id="L323">                _cleanupStatuses.value = _cleanupStatuses.value - generation</span>
+<span class="fc" id="L324">                custodianOwned.remove(generation)</span>
+            }
+<span class="fc" id="L326">        }</span>
+<span class="fc" id="L327">    }</span>
+
+<span class="fc" id="L329">    private fun setOutcome(</span>
+        generation: Long,
+        outcome: CleanupOutcome,
+        origin: CleanupOrigin,
+<span class="fc" id="L333">        callbackElapsedMs: Long? = null,</span>
+<span class="fc" id="L334">        ownershipCheckElapsedMs: Long? = null,</span>
+<span class="fc" id="L335">        clearAttemptElapsedMs: Long? = null,</span>
+    ) {
+<span class="fc" id="L337">        _cleanupStatuses.value =</span>
+<span class="fc" id="L338">            _cleanupStatuses.value +</span>
+            (
+<span class="fc" id="L340">                generation to</span>
+<span class="fc" id="L341">                    ClipboardCleanupStatus(</span>
+<span class="fc" id="L342">                        generation,</span>
+<span class="fc" id="L343">                        outcome,</span>
+<span class="fc" id="L344">                        origin,</span>
+<span class="fc" id="L345">                        callbackElapsedMs,</span>
+<span class="fc" id="L346">                        ownershipCheckElapsedMs,</span>
+<span class="fc" id="L347">                        clearAttemptElapsedMs,</span>
+                    )
+            )
+<span class="fc" id="L350">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -1,0 +1,887 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BluetoothHidDeviceWrapper.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.bluetooth</a> &gt; <span class="el_source">BluetoothHidDeviceWrapper.kt</span></div><h1>BluetoothHidDeviceWrapper.kt</h1><pre class="source lang-java linenums">@file:Suppress(&quot;SwallowedException&quot;, &quot;MissingPermission&quot;)
+
+package com.chimali.fido2.bluetooth
+
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothHidDevice
+import android.bluetooth.BluetoothHidDeviceAppSdpSettings
+import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothProfile
+import android.content.Context
+import android.content.IntentFilter
+import android.os.Build
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.common.result.exceptionOrNull
+import com.chimali.core.common.result.isSuccess
+import com.chimali.core.common.result.onFailure
+import com.chimali.fido2.domain.exception.Fido2Exception
+import java.util.concurrent.Executors
+import kotlin.coroutines.resume
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelChildren
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
+
+// ── FIDO2 HID report constants ────────────────────────────────────────────────
+
+/*
+ * Report descriptor for a FIDO2 HID authenticator interface.
+ */
+
+// Note: The report count is 0x3E (62 bytes) instead of 64.
+// Bluetooth Classic L2CAP MTU for HID interrupt is capped at 64 bytes.
+// With 1 byte HID header + 1 byte Report ID, the payload must be 62.
+// Windows 11 bthid.sys strictly enforces this and returns ERROR_NOT_SUPPORTED (0x32)
+// if it is asked to fragment an Output Report over L2CAP.
+
+private val FIDO_HID_REPORT_DESCRIPTOR =
+<span class="fc" id="L48">    byteArrayOf(</span>
+        // Usage Page (FIDO Alliance)
+<span class="fc" id="L50">        0x06.toByte(),</span>
+<span class="fc" id="L51">        0xD0.toByte(),</span>
+<span class="fc" id="L52">        0xF1.toByte(),</span>
+        // Usage (FIDO Usage Data In)
+<span class="fc" id="L54">        0x09.toByte(),</span>
+<span class="fc" id="L55">        0x01.toByte(),</span>
+        // Collection (Application)
+<span class="fc" id="L57">        0xA1.toByte(),</span>
+<span class="fc" id="L58">        0x01.toByte(),</span>
+        // ── Input Report ──
+        // Usage (Input Report Data)
+<span class="fc" id="L61">        0x09.toByte(),</span>
+<span class="fc" id="L62">        0x20.toByte(),</span>
+        // Logical Minimum (0)
+<span class="fc" id="L64">        0x15.toByte(),</span>
+<span class="fc" id="L65">        0x00.toByte(),</span>
+        // Logical Maximum (255)
+<span class="fc" id="L67">        0x26.toByte(),</span>
+<span class="fc" id="L68">        0xFF.toByte(),</span>
+<span class="fc" id="L69">        0x00.toByte(),</span>
+        // Report Size (8 bits)
+<span class="fc" id="L71">        0x75.toByte(),</span>
+<span class="fc" id="L72">        0x08.toByte(),</span>
+        // Report Count (62)
+<span class="fc" id="L74">        0x95.toByte(),</span>
+<span class="fc" id="L75">        0x3E.toByte(),</span>
+        // Input (Data, Variable, Absolute)
+<span class="fc" id="L77">        0x81.toByte(),</span>
+<span class="fc" id="L78">        0x02.toByte(),</span>
+        // ── Output Report ──
+        // Usage (Output Report Data)
+<span class="fc" id="L81">        0x09.toByte(),</span>
+<span class="fc" id="L82">        0x21.toByte(),</span>
+        // Logical Minimum (0)
+<span class="fc" id="L84">        0x15.toByte(),</span>
+<span class="fc" id="L85">        0x00.toByte(),</span>
+        // Logical Maximum (255)
+<span class="fc" id="L87">        0x26.toByte(),</span>
+<span class="fc" id="L88">        0xFF.toByte(),</span>
+<span class="fc" id="L89">        0x00.toByte(),</span>
+        // Report Size (8 bits)
+<span class="fc" id="L91">        0x75.toByte(),</span>
+<span class="fc" id="L92">        0x08.toByte(),</span>
+        // Report Count (62)
+<span class="fc" id="L94">        0x95.toByte(),</span>
+<span class="fc" id="L95">        0x3E.toByte(),</span>
+        // Output (Data, Variable, Absolute)
+<span class="fc" id="L97">        0x91.toByte(),</span>
+<span class="fc" id="L98">        0x02.toByte(),</span>
+        // End Collection
+<span class="fc" id="L100">        0xC0.toByte(),</span>
+    )
+
+/**
+ * Payload bytes in each FIDO HID report, matching both report-count fields in the HID descriptor
+ * and [HID_PACKET_SIZE] used by the CTAPHID parser. The HID framing and Bluetooth MTU require this wire size.
+ */
+@Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+internal const val FIDO_HID_REPORT_SIZE = 62
+
+/**
+ * Wraps [BluetoothHidDevice] profile proxy and manages the HID peripheral lifecycle
+ * for the FIDO2 authenticator.
+ *
+ * ## Architecture (Clean Standard Lifecycle)
+ *
+ * This wrapper follows the standard Android BluetoothHidDevice lifecycle:
+ *
+ * 1. **initialize()** — acquire the HID_DEVICE profile proxy via getProfileProxy()
+ * 2. **registerApp()** — call unregisterApp() first (clears stale state), then registerApp()
+ * 3. **onAppStatusChanged(registered=true)** — app is now registered, set Advertising
+ * 4. **onConnectionStateChanged(CONNECTED)** — host connected, verify bond, accept
+ * 5. **unregisterApp() / close()** — cleanup
+ *
+ * ## Diagnostic Logging
+ *
+ * Every lifecycle transition logs:
+ * - getConnectedDevices() snapshot
+ * - getConnectionState() for relevant devices
+ * - Bond state of involved devices
+ * - Current _connectionState value
+ *
+ * This enables diagnosis of connectivity issues without speculative workarounds.
+ */
+<span class="fc" id="L134">@org.koin.core.annotation.Single</span>
+<span class="fc" id="L135">class BluetoothHidDeviceWrapper(</span>
+<span class="fc" id="L136">    private val context: Context,</span>
+) {
+    // ── Bluetooth infrastructure ──────────────────────────────────────────────
+
+<span class="fc" id="L140">    private val bluetoothAdapter: BluetoothAdapter? by lazy {</span>
+<span class="fc bfc" id="L141" title="All 4 branches covered.">        (context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager)?.adapter</span>
+    }
+
+<span class="fc" id="L144">    private val bluetoothStateWaiter = BluetoothAdapterStateWaiter { bluetoothAdapter }</span>
+<span class="fc" id="L145">    private val reportSender = BluetoothHidReportSender()</span>
+
+    /** The HID Device profile proxy, obtained asynchronously from the system. */
+    private var hidDevice: BluetoothHidDevice? = null
+
+    /** Currently connected host device (null if not connected). */
+    @Volatile private var connectedDevice: BluetoothDevice? = null
+
+    @Volatile private var hidSessionGeneration: Long = 0L
+<span class="fc" id="L154">    private val sessionLock = Any()</span>
+
+<span class="fc" id="L156">    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)</span>
+
+    // ── State ─────────────────────────────────────────────────────────────────
+
+<span class="fc" id="L160">    private val _connectionState = MutableStateFlow&lt;HidConnectionState&gt;(HidConnectionState.Idle)</span>
+
+    /** Read-only connection lifecycle published after each synchronized host-session transition. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+<span class="fc" id="L164">    val connectionState: StateFlow&lt;HidConnectionState&gt; = _connectionState.asStateFlow()</span>
+
+    /** Synchronous owner notification before the wrapper admits reports from a new host. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+<span class="pc" id="L168">    internal var onSessionTransition: ((Long, HidConnectionState) -&gt; Unit)? = null</span>
+
+    private fun publishSessionState(state: HidConnectionState) {
+<span class="fc" id="L171">        _connectionState.value = state</span>
+<span class="fc bfc" id="L172" title="All 2 branches covered.">        onSessionTransition?.invoke(hidSessionGeneration, state)</span>
+<span class="fc" id="L173">    }</span>
+
+    private var proactiveConnectJob: Job? = null
+
+    /**
+     * A device whose L2CAP HID channels have opened but whose link-key exchange is still
+     * in progress ([BluetoothDevice.BOND_BONDING]). We defer emitting [HidConnectionState.Connected]
+     * until [BluetoothDevice.ACTION_BOND_STATE_CHANGED] confirms [BluetoothDevice.BOND_BONDED].
+     *
+     * Without this, FIDO2 operations can start on an unencrypted L2CAP channel, which causes
+     * Windows to intermittently fail with 0x8007000d (ERROR_INVALID_DATA).
+     */
+    @Volatile private var pendingBondDevice: BluetoothDevice? = null
+
+    /**
+     * Bounded queue of owned 62-byte report copies. Platform callback arrays are borrowed and
+     * never enqueued directly. Buffered reports are erased if delivery is abandoned or closed.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+<span class="fc" id="L192">    val incomingReports: Channel&lt;IncomingHidReport&gt; =</span>
+<span class="fc" id="L193">        Channel(capacity = 64, onUndeliveredElement = { report -&gt; report.bytes.fill(0) })</span>
+
+    /** Host-test observer for report bytes after queue ownership is established. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+<span class="pc" id="L197">    internal var onIncomingReportOwnedForTest: ((ByteArray) -&gt; Unit)? = null</span>
+
+    /** Erases reports left from a disconnected HID session before another can consume them. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    internal fun discardQueuedIncomingReports() {
+<span class="fc" id="L202">        while (true) {</span>
+<span class="fc bfc" id="L203" title="All 2 branches covered.">            val report = incomingReports.tryReceive().getOrNull() ?: return</span>
+<span class="fc" id="L204">            report.bytes.fill(0)</span>
+        }
+    }
+
+    /** Changes synchronously at host-session boundaries, before StateFlow observers run. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+<span class="fc" id="L210">    internal fun sessionGeneration(): Long = hidSessionGeneration</span>
+
+    /** Reads a consistent state/generation pair for listener-attachment reconciliation. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    internal fun sessionSnapshot(): Pair&lt;Long, HidConnectionState&gt; =
+<span class="fc" id="L215">        synchronized(sessionLock) { hidSessionGeneration to _connectionState.value }</span>
+
+    private fun advanceSessionGeneration() {
+<span class="fc" id="L218">        synchronized(sessionLock) { hidSessionGeneration += 1L }</span>
+<span class="fc" id="L219">    }</span>
+
+    /** Advances the wrapper generation through the production session lock for lifecycle regressions. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+<span class="fc" id="L223">    internal fun advanceSessionGenerationForTest() = advanceSessionGeneration()</span>
+
+    // ── Diagnostic helpers ────────────────────────────────────────────────────
+
+    /**
+     * Logs a diagnostic snapshot of the HID profile state.
+     * Called at every significant lifecycle point for visibility.
+     */
+<span class="fc" id="L231">    private fun logDiagnosticSnapshot() = callbackCoordinator.logDiagnosticSnapshot()</span>
+
+    private val callbackCoordinator =
+<span class="fc" id="L234">        BluetoothHidCallbackCoordinator(</span>
+            owner =
+<span class="fc" id="L236">                object : BluetoothHidCallbackOwner {</span>
+                    override var hidDevice: BluetoothHidDevice?
+<span class="fc" id="L238">                        get() = this@BluetoothHidDeviceWrapper.hidDevice</span>
+                        set(value) {
+<span class="fc" id="L240">                            this@BluetoothHidDeviceWrapper.hidDevice = value</span>
+<span class="fc" id="L241">                        }</span>
+                    override var connectedDevice: BluetoothDevice?
+<span class="fc" id="L243">                        get() = this@BluetoothHidDeviceWrapper.connectedDevice</span>
+                        set(value) {
+<span class="fc" id="L245">                            this@BluetoothHidDeviceWrapper.connectedDevice = value</span>
+<span class="fc" id="L246">                        }</span>
+                    override var pendingBondDevice: BluetoothDevice?
+<span class="fc" id="L248">                        get() = this@BluetoothHidDeviceWrapper.pendingBondDevice</span>
+                        set(value) {
+<span class="fc" id="L250">                            this@BluetoothHidDeviceWrapper.pendingBondDevice = value</span>
+<span class="fc" id="L251">                        }</span>
+                    override var proactiveConnectJob: Job?
+<span class="fc" id="L253">                        get() = this@BluetoothHidDeviceWrapper.proactiveConnectJob</span>
+                        set(value) {
+<span class="fc" id="L255">                            this@BluetoothHidDeviceWrapper.proactiveConnectJob = value</span>
+<span class="fc" id="L256">                        }</span>
+                    override val bluetoothAdapter: BluetoothAdapter?
+<span class="fc" id="L258">                        get() = this@BluetoothHidDeviceWrapper.bluetoothAdapter</span>
+                    override val scope: CoroutineScope
+<span class="nc" id="L260">                        get() = this@BluetoothHidDeviceWrapper.scope</span>
+                    override val sessionLock: Any
+<span class="fc" id="L262">                        get() = this@BluetoothHidDeviceWrapper.sessionLock</span>
+                    override val connectionState: MutableStateFlow&lt;HidConnectionState&gt;
+<span class="fc" id="L264">                        get() = this@BluetoothHidDeviceWrapper._connectionState</span>
+
+<span class="fc" id="L266">                    override fun advanceSessionGeneration() = this@BluetoothHidDeviceWrapper.advanceSessionGeneration()</span>
+
+                    override fun discardQueuedIncomingReports() =
+<span class="fc" id="L269">                        this@BluetoothHidDeviceWrapper.discardQueuedIncomingReports()</span>
+
+                    override fun publishSessionState(state: HidConnectionState) =
+<span class="fc" id="L272">                        this@BluetoothHidDeviceWrapper.publishSessionState(state)</span>
+
+                    override fun acceptConnectedDevice(device: BluetoothDevice) =
+<span class="fc" id="L275">                        this@BluetoothHidDeviceWrapper.acceptConnectedDevice(device)</span>
+
+<span class="nc" id="L277">                    override fun connect(device: BluetoothDevice) = this@BluetoothHidDeviceWrapper.connect(device)</span>
+
+                    override fun enqueueIncomingReportFromDevice(
+                        device: BluetoothDevice,
+                        data: ByteArray,
+<span class="fc" id="L282">                    ) = this@BluetoothHidDeviceWrapper.enqueueIncomingReportFromDevice(device, data)</span>
+                },
+        )
+
+    /** Platform callback retained on the wrapper for lifecycle testing and callback registration. */
+<span class="fc" id="L287">    private val hidCallback = callbackCoordinator.hidCallback</span>
+
+    private var isReceiverRegistered = false
+
+    // ── Callbacks ─────────────────────────────────────────────────────────────
+
+    /**
+     * Completes a device connection: sets [connectedDevice], emits [HidConnectionState.Connected],
+     * and notifies the transport layer.
+     */
+    private fun acceptConnectedDevice(device: BluetoothDevice) {
+<span class="fc" id="L298">        Logger.i { &quot;Accepting connection from paired device&quot; }</span>
+<span class="fc" id="L299">        synchronized(sessionLock) {</span>
+<span class="fc" id="L300">            advanceSessionGeneration()</span>
+<span class="fc" id="L301">            discardQueuedIncomingReports()</span>
+<span class="fc" id="L302">            connectedDevice = device</span>
+<span class="fc" id="L303">            publishSessionState(HidConnectionState.Connected(device))</span>
+<span class="fc" id="L304">        }</span>
+<span class="fc" id="L305">        logDiagnosticSnapshot()</span>
+
+        // &quot;?&quot;? WORKAROUND: Prevent Windows 11 5-second HID timeout &quot;?&quot;?
+        // Windows 11 will aggressively disconnect Bluetooth HID peripherals exactly 5 seconds
+        // after channel open if the peripheral has not transmitted any reports. We fire a 64-byte
+        // report of all zeros (Channel ID 0x00000000). The FIDO spec mandates that packets with
+        // Channel ID 0 MUST be ignored by the host. This effectively acts as a transport-level
+        // keep-alive, proving to the Windows hidclass.sys driver that the device is alive.
+        //
+        // CRITICAL DELAY: We MUST delay this transmission by ~3 seconds. Sending an L2CAP DATA
+        // packet immediately upon channel creation causes the Motorola baseband to violently
+        // crash with hci_status=36 (LMP PDU Not Allowed). 3000ms ensures the link is fully
+        // stabilized (sniff/QoS parameters negotiated) while safely beating the 5000ms timeout.
+        // Delayed readiness packet removed. It causes the Motorola baseband to crash with hci_status=36
+        // because sending un-numbered L2CAP DATA on the Interrupt IN channel while Windows is aborting
+        // the connection is physically rejected by the Link Manager.
+<span class="fc" id="L321">    }</span>
+
+    // ── Public API ────────────────────────────────────────────────────────────
+
+    /**
+     * Must be called once to acquire the [BluetoothHidDevice] profile proxy from the system.
+     *
+     * On some OEM devices (e.g. Asus Zenfone 10), [BluetoothProfile.ServiceListener.onServiceConnected]
+     * is silently never delivered even when [BluetoothAdapter.getProfileProxy] returns true. This can
+     * happen when the Bluetooth daemon is still initializing. We apply the same timeout+retry pattern
+     * used in [registerApp] to handle this gracefully.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+<span class="fc" id="L334">    suspend fun initialize(): Result&lt;Unit&gt; {</span>
+<span class="fc" id="L335">        Logger.d { &quot;initialize() called&quot; }</span>
+<span class="fc bfc" id="L336" title="All 2 branches covered.">        if (hidDevice != null) return Result.success(Unit)</span>
+
+        // Register adapter-state receiver for BT hardware toggle and bond-state changes.
+<span class="pc bpc" id="L339" title="1 of 2 branches missed.">        if (!isReceiverRegistered) {</span>
+<span class="nc" id="L340">            val filter =</span>
+<span class="nc" id="L341">                IntentFilter().apply {</span>
+<span class="nc" id="L342">                    addAction(BluetoothAdapter.ACTION_STATE_CHANGED)</span>
+<span class="nc" id="L343">                    addAction(BluetoothDevice.ACTION_BOND_STATE_CHANGED)</span>
+<span class="nc" id="L344">                    addAction(BluetoothDevice.ACTION_ACL_CONNECTED)</span>
+<span class="nc" id="L345">                }</span>
+            // CRITICAL: On Android 13+ (API 33), system broadcasts like
+            // ACTION_BOND_STATE_CHANGED are silently dropped unless we
+            // register with RECEIVER_EXPORTED. Without this flag, our
+            // proactive connect() on BOND_BONDED never fires.
+<span class="nc bnc" id="L350" title="All 2 branches missed.">            if (android.os.Build.VERSION.SDK_INT &gt;= android.os.Build.VERSION_CODES.TIRAMISU) {</span>
+<span class="nc" id="L351">                context.registerReceiver(callbackCoordinator.bluetoothStateReceiver, filter, Context.RECEIVER_EXPORTED)</span>
+            } else {
+<span class="nc" id="L353">                context.registerReceiver(callbackCoordinator.bluetoothStateReceiver, filter)</span>
+            }
+<span class="nc" id="L355">            isReceiverRegistered = true</span>
+<span class="nc" id="L356">            Logger.d {</span>
+                &quot;BluetoothAdapter state + bond-state receiver registered (exported=&quot; +
+<span class="nc bnc" id="L358" title="All 2 branches missed.">                    &quot;${android.os.Build.VERSION.SDK_INT &gt;= android.os.Build.VERSION_CODES.TIRAMISU})&quot;</span>
+            }
+        }
+
+<span class="fc" id="L362">        var lastException: Exception? = null</span>
+<span class="fc" id="L363">        val cfg = BluetoothHidConfigProvider.config</span>
+<span class="fc" id="L364">        val maxRetries = cfg.initMaxRetries</span>
+<span class="fc" id="L365">        var retryDelay = cfg.initRetryDelay</span>
+
+<span class="pc bpc" id="L367" title="1 of 4 branches missed.">        for (attempt in 1..maxRetries) {</span>
+<span class="fc" id="L368">            Logger.d { &quot;initialize attempt $attempt/$maxRetries&quot; }</span>
+
+<span class="fc" id="L370">            val result =</span>
+<span class="fc" id="L371">                withTimeoutOrNull(cfg.initTimeout) {</span>
+<span class="fc" id="L372">                    suspendCancellableCoroutine { cont -&gt;</span>
+<span class="fc" id="L373">                        callbackCoordinator.initContinuation = cont</span>
+<span class="fc" id="L374">                        try {</span>
+<span class="fc" id="L375">                            Logger.d { &quot;Checking Bluetooth adapter before requesting the HID profile&quot; }</span>
+<span class="fc" id="L376">                            Logger.d { &quot;Calling getProfileProxy for HID_DEVICE...&quot; }</span>
+<span class="fc" id="L377">                            val isSuccess =</span>
+<span class="pc bpc" id="L378" title="1 of 2 branches missed.">                                bluetoothAdapter?.getProfileProxy(</span>
+<span class="fc" id="L379">                                    context,</span>
+<span class="fc" id="L380">                                    callbackCoordinator.serviceListener,</span>
+<span class="fc" id="L381">                                    BluetoothProfile.HID_DEVICE,</span>
+                                )
+<span class="nc" id="L383">                                    ?: false</span>
+<span class="pc bpc" id="L384" title="1 of 2 branches missed.">                            Logger.d { &quot;getProfileProxy returned: $isSuccess&quot; }</span>
+<span class="pc bpc" id="L385" title="1 of 2 branches missed.">                            if (!isSuccess) {</span>
+<span class="fc" id="L386">                                Logger.e {</span>
+<span class="fc" id="L387">                                    &quot;getProfileProxy returned false - &quot; +</span>
+<span class="fc" id="L388">                                        &quot;Bluetooth may be off or profile unsupported&quot;</span>
+                                }
+<span class="fc" id="L390">                                cont.resume(</span>
+<span class="fc" id="L391">                                    Result.failure(</span>
+<span class="fc" id="L392">                                        Fido2Exception.BluetoothException(</span>
+<span class="fc" id="L393">                                            &quot;Failed to request HID proxy. Is Bluetooth on?&quot;,</span>
+                                        ),
+                                    ),
+                                )
+<span class="fc" id="L397">                                callbackCoordinator.initContinuation = null</span>
+                            } else {
+<span class="nc" id="L399">                                Logger.d {</span>
+<span class="nc" id="L400">                                    &quot;getProfileProxy returned true - waiting for onServiceConnected callback...&quot;</span>
+                                }
+                            }
+<span class="nc" id="L403">                        } catch (e: SecurityException) {</span>
+<span class="nc" id="L404">                            Logger.e(</span>
+<span class="nc" id="L405">                                e,</span>
+<span class="nc" id="L406">                            ) { &quot;SecurityException in getProfileProxy - missing BLUETOOTH_CONNECT permission?&quot; }</span>
+<span class="nc" id="L407">                            cont.resume(</span>
+<span class="nc" id="L408">                                Result.failure(</span>
+<span class="nc" id="L409">                                    Fido2Exception.BluetoothPermissionDenied(</span>
+<span class="nc" id="L410">                                        &quot;Bluetooth permission denied&quot;,</span>
+<span class="nc" id="L411">                                        e,</span>
+                                    ),
+                                ),
+                            )
+<span class="nc" id="L415">                            callbackCoordinator.initContinuation = null</span>
+                        }
+<span class="fc" id="L417">                    }</span>
+                }
+
+<span class="fc" id="L420">            when {</span>
+<span class="pc bpc" id="L421" title="1 of 2 branches missed.">                result == null -&gt; {</span>
+<span class="nc" id="L422">                    Logger.e {</span>
+<span class="nc" id="L423">                        &quot;initialize() timed out after ${cfg.initTimeout} - &quot; +</span>
+<span class="nc" id="L424">                            &quot;onServiceConnected never received.&quot;</span>
+                    }
+<span class="nc" id="L426">                    lastException =</span>
+<span class="nc" id="L427">                        Fido2Exception.BluetoothException(</span>
+<span class="nc" id="L428">                            &quot;HID proxy acquisition timed out (onServiceConnected never fired)&quot;,</span>
+                        )
+                }
+
+<span class="pc bpc" id="L432" title="1 of 2 branches missed.">                result.isSuccess -&gt; {</span>
+<span class="nc" id="L433">                    Logger.i { &quot;initialize() succeeded on attempt $attempt&quot; }</span>
+<span class="nc" id="L434">                    return Result.success(Unit)</span>
+                }
+
+                else -&gt; {
+<span class="pc bpc" id="L438" title="1 of 2 branches missed.">                    lastException = result.exceptionOrNull() as? Exception</span>
+<span class="fc" id="L439">                    Logger.w { &quot;initialize() failed on attempt $attempt: operation failure&quot; }</span>
+                    // If it's a permission error, don't retry — user action needed
+<span class="pc bpc" id="L441" title="1 of 2 branches missed.">                    if (lastException is Fido2Exception.BluetoothPermissionDenied) {</span>
+<span class="nc" id="L442">                        return Result.failure(lastException)</span>
+                    }
+                }
+            }
+
+<span class="fc bfc" id="L447" title="All 2 branches covered.">            if (attempt &lt; maxRetries) {</span>
+<span class="fc" id="L448">                Logger.d { &quot;Retrying initialize() in $retryDelay...&quot; }</span>
+<span class="fc" id="L449">                delay(retryDelay)</span>
+<span class="fc" id="L450">                retryDelay *= 2</span>
+            }
+        }
+
+<span class="fc" id="L454">        Logger.e { &quot;initialize() failed after $maxRetries attempts&quot; }</span>
+<span class="fc" id="L455">        return Result.failure(</span>
+<span class="pc bpc" id="L456" title="1 of 2 branches missed.">            lastException ?: Fido2Exception.BluetoothException(&quot;HID proxy acquisition failed after retries&quot;),</span>
+        )
+    }
+
+    /**
+     * Registers the FIDO2 HID application and begins advertising so that a
+     * Bluetooth host can discover and connect to this authenticator.
+     *
+     * ## Standard Lifecycle
+     *
+     * Per Android best practices and AOSP documentation:
+     * 1. Call `unregisterApp()` first to clear any stale registration
+     * 2. Wait briefly for the unregister to propagate
+     * 3. Call `registerApp()` with a fresh callback
+     * 4. Trust `onAppStatusChanged` as the source of truth for registration status
+     *
+     * The `registerApp()` return value only indicates whether the request was
+     * successfully *sent* to the system service, NOT whether registration succeeded.
+     * The actual registration outcome is delivered via `onAppStatusChanged`.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+<span class="fc" id="L477">    suspend fun registerApp(): Result&lt;Unit&gt; {</span>
+<span class="fc" id="L478">        val cfg = BluetoothHidConfigProvider.config</span>
+<span class="fc" id="L479">        val maxRetries = cfg.registerMaxRetries</span>
+<span class="fc" id="L480">        var retryDelay = cfg.registerRetryDelay</span>
+<span class="fc" id="L481">        var lastException: Exception? = null</span>
+
+<span class="pc bpc" id="L483" title="1 of 4 branches missed.">        for (attempt in 1..maxRetries) {</span>
+<span class="fc" id="L484">            Logger.d { &quot;registerApp attempt $attempt/$maxRetries&quot; }</span>
+<span class="fc" id="L485">            logDiagnosticSnapshot()</span>
+
+            // ── Step 0: Ensure Bluetooth is ON ──
+            // If the user just clicked &quot;Allow&quot; on the system prompt, the state might
+            // be STATE_TURNING_ON. We wait up to 5 seconds for it to reach STATE_ON.
+<span class="fc" id="L490">            val bluetoothState = bluetoothStateWaiter.waitForBluetoothToTurnOn()</span>
+
+<span class="fc" id="L492">            val result =</span>
+<span class="fc" id="L493">                withTimeoutOrNull(cfg.registerTimeout) {</span>
+<span class="fc" id="L494">                    suspendCancellableCoroutine&lt;Result&lt;Unit&gt;&gt; { cont -&gt;</span>
+<span class="fc" id="L495">                        val hid = hidDevice</span>
+<span class="pc bpc" id="L496" title="1 of 2 branches missed.">                        if (hid == null) {</span>
+<span class="nc" id="L497">                            cont.resume(</span>
+<span class="nc" id="L498">                                Result.failure(</span>
+<span class="nc" id="L499">                                    Fido2Exception.BluetoothException(&quot;HID_DEVICE profile not yet acquired&quot;),</span>
+                                ),
+                            )
+<span class="nc" id="L502">                            return@suspendCancellableCoroutine</span>
+                        }
+
+<span class="fc bfc" id="L505" title="All 2 branches covered.">                        if (bluetoothState != BluetoothAdapter.STATE_ON) {</span>
+<span class="fc" id="L506">                            Logger.w { &quot;Bluetooth adapter is not ready to register the HID app&quot; }</span>
+<span class="fc" id="L507">                            cont.resume(</span>
+<span class="fc" id="L508">                                Result.failure(</span>
+<span class="fc" id="L509">                                    Fido2Exception.BluetoothException(</span>
+<span class="fc" id="L510">                                        &quot;Bluetooth must be enabled to start the authenticator&quot;,</span>
+                                    ),
+                                ),
+                            )
+<span class="fc" id="L514">                            return@suspendCancellableCoroutine</span>
+                        }
+
+                        // ── Step 1: Clear any stale registration ──
+                        // Best practice: call unregisterApp() before registerApp() to ensure
+                        // no previous app instance (same or different process) holds the
+                        // exclusive HID_DEVICE registration slot.
+<span class="fc" id="L521">                        val staleRegistrationFailure = clearStaleRegistration(hid)</span>
+<span class="fc bfc" id="L522" title="All 2 branches covered.">                        if (staleRegistrationFailure != null) {</span>
+<span class="fc" id="L523">                            cont.resume(</span>
+<span class="fc" id="L524">                                Result.failure(staleRegistrationFailure),</span>
+                            )
+<span class="fc" id="L526">                            return@suspendCancellableCoroutine</span>
+                        }
+
+<span class="fc" id="L529">                        logDiagnosticSnapshot()</span>
+
+                        // ── Step 2: Register with fresh callback ──
+<span class="fc" id="L532">                        val sdpSubclass = BluetoothHidDevice.SUBCLASS1_COMBO</span>
+<span class="fc" id="L533">                        Logger.d { &quot;Step 2: Using SUBCLASS1_COMBO...&quot; }</span>
+
+<span class="fc" id="L535">                        val sdp =</span>
+<span class="fc" id="L536">                            BluetoothHidDeviceAppSdpSettings(</span>
+<span class="fc" id="L537">                                &quot;Chimali Authenticator&quot;,</span>
+<span class="fc" id="L538">                                &quot;FIDO2 Virtual Security Key&quot;,</span>
+<span class="fc" id="L539">                                &quot;Chimali&quot;,</span>
+<span class="fc" id="L540">                                sdpSubclass,</span>
+<span class="fc" id="L541">                                FIDO_HID_REPORT_DESCRIPTOR,</span>
+                            )
+// Wrapper callback that resolves the continuation on app status change
+<span class="fc" id="L544">                        val registrationCallback = callbackCoordinator.createRegistrationCallback(cont)</span>
+
+<span class="fc" id="L546">                        val registerResult =</span>
+<span class="fc" id="L547">                            try {</span>
+<span class="fc" id="L548">                                Logger.d(&quot;Step 3: Calling registerApp with SDP subclass COMBO and null QoS...&quot;)</span>
+<span class="fc" id="L549">                                val isCallSuccessful =</span>
+<span class="fc" id="L550">                                    hid.registerApp(</span>
+<span class="fc" id="L551">                                        sdp,</span>
+<span class="fc" id="L552">                                        null,</span>
+<span class="fc" id="L553">                                        null,</span>
+<span class="fc" id="L554">                                        Executors.newSingleThreadExecutor(),</span>
+<span class="fc" id="L555">                                        registrationCallback,</span>
+                                    )
+<span class="pc bpc" id="L557" title="1 of 2 branches missed.">                                Logger.i { &quot;registerApp() framework return value: $isCallSuccessful&quot; }</span>
+<span class="fc" id="L558">                                isCallSuccessful</span>
+<span class="nc" id="L559">                            } catch (e: SecurityException) {</span>
+<span class="nc" id="L560">                                Logger.e { &quot;SecurityException in registerApp&quot; }</span>
+<span class="nc" id="L561">                                cont.resume(</span>
+<span class="nc" id="L562">                                    Result.failure(</span>
+<span class="nc" id="L563">                                        Fido2Exception.BluetoothPermissionDenied(</span>
+<span class="nc" id="L564">                                            &quot;BLUETOOTH_ADVERTISE permission denied&quot;,</span>
+<span class="nc" id="L565">                                            e,</span>
+                                        ),
+                                    ),
+                                )
+<span class="nc" id="L569">                                return@suspendCancellableCoroutine</span>
+<span class="nc" id="L570">                            } catch (e: IllegalStateException) {</span>
+<span class="nc" id="L571">                                Logger.e { &quot;Unexpected IllegalStateException in registerApp&quot; }</span>
+<span class="nc" id="L572">                                cont.resume(</span>
+<span class="nc" id="L573">                                    Result.failure(</span>
+<span class="nc" id="L574">                                        Fido2Exception.BluetoothException(</span>
+<span class="nc" id="L575">                                            &quot;Unexpected error during app registration: operation failure&quot;,</span>
+                                        ),
+                                    ),
+                                )
+<span class="nc" id="L579">                                return@suspendCancellableCoroutine</span>
+                            }
+
+<span class="fc" id="L582">                        logDiagnosticSnapshot()</span>
+
+<span class="pc bpc" id="L584" title="1 of 2 branches missed.">                        if (!registerResult) {</span>
+                            // registerApp() returned false — the request was not accepted by the
+                            // system service. This typically means another app or stale process
+                            // already holds the exclusive HID_DEVICE registration.
+<span class="nc" id="L588">                            Logger.w(</span>
+<span class="nc" id="L589">                                &quot;registerApp() returned false — system did not accept registration request. &quot; +</span>
+                                    &quot;Another app or stale process may hold the HID_DEVICE slot.&quot;,
+                            )
+                            // The callback may still fire (some OEMs send a courtesy callback).
+                            // We wait for the timeout to expire rather than immediately failing,
+                            // since the callback might still arrive with registered=true.
+                        }
+<span class="fc" id="L596">                    }</span>
+                }
+
+<span class="fc" id="L599">            when {</span>
+<span class="pc bpc" id="L600" title="1 of 6 branches missed.">                result?.isSuccess == true -&gt; {</span>
+<span class="fc" id="L601">                    Logger.i { &quot;registerApp() succeeded on attempt $attempt&quot; }</span>
+<span class="fc" id="L602">                    logDiagnosticSnapshot()</span>
+<span class="fc" id="L603">                    callbackCoordinator.checkExistingConnectionsWhileAdvertising()</span>
+<span class="fc" id="L604">                    return Result.success(Unit)</span>
+                }
+<span class="pc bpc" id="L606" title="1 of 2 branches missed.">                result == null -&gt; {</span>
+<span class="nc" id="L607">                    Logger.e { &quot;registerApp timed out after ${cfg.registerTimeout} on attempt $attempt&quot; }</span>
+<span class="nc" id="L608">                    lastException = Fido2Exception.BluetoothException(&quot;HID registration timed out&quot;)</span>
+<span class="nc" id="L609">                    logDiagnosticSnapshot()</span>
+                }
+                else -&gt; {
+<span class="pc bpc" id="L612" title="1 of 2 branches missed.">                    lastException = result.exceptionOrNull() as? Exception</span>
+<span class="fc" id="L613">                    Logger.w { &quot;registerApp failure on attempt $attempt: operation failure&quot; }</span>
+<span class="fc" id="L614">                    logDiagnosticSnapshot()</span>
+                }
+            }
+
+<span class="fc bfc" id="L618" title="All 2 branches covered.">            if (shouldRetryRegistration(attempt, maxRetries, lastException)) {</span>
+<span class="fc" id="L619">                Logger.d { &quot;Retrying registerApp() in $retryDelay...&quot; }</span>
+<span class="fc" id="L620">                delay(retryDelay)</span>
+<span class="fc" id="L621">                retryDelay *= 2</span>
+<span class="fc bfc" id="L622" title="All 2 branches covered.">                if (retryDelay &gt; cfg.registerRetryMaxDelay) {</span>
+<span class="fc" id="L623">                    retryDelay = cfg.registerRetryMaxDelay</span>
+                }
+            }
+        }
+
+<span class="fc" id="L628">        return Result.failure(</span>
+<span class="pc bpc" id="L629" title="1 of 2 branches missed.">            lastException ?: Fido2Exception.BluetoothException(&quot;HID registration failed after $maxRetries attempts&quot;),</span>
+        )
+    }
+
+    private fun shouldRetryRegistration(
+        attempt: Int,
+        maxRetries: Int,
+        lastException: Exception?,
+<span class="fc bfc" id="L637" title="All 4 branches covered.">    ): Boolean = attempt &lt; maxRetries &amp;&amp; lastException !is Fido2Exception.BluetoothPermissionDenied</span>
+
+    private fun clearStaleRegistration(hid: BluetoothHidDevice): Fido2Exception.BluetoothPermissionDenied? {
+<span class="fc" id="L640">        Logger.d { &quot;Step 1: Calling unregisterApp() to clear any stale registration...&quot; }</span>
+<span class="fc" id="L641">        return try {</span>
+<span class="fc" id="L642">            val isUnregistrationSuccessful = hid.unregisterApp()</span>
+<span class="fc" id="L643">            Logger.d { &quot;unregisterApp() result: $isUnregistrationSuccessful&quot; }</span>
+<span class="fc" id="L644">            null</span>
+<span class="fc" id="L645">        } catch (e: SecurityException) {</span>
+<span class="fc" id="L646">            Logger.e { &quot;unregisterApp() denied by Bluetooth permission before app registration&quot; }</span>
+<span class="fc" id="L647">            Fido2Exception.BluetoothPermissionDenied(</span>
+<span class="fc" id="L648">                &quot;Bluetooth permission denied while clearing stale HID registration&quot;,</span>
+<span class="fc" id="L649">                e,</span>
+            )
+<span class="nc" id="L651">        } catch (_: IllegalStateException) {</span>
+<span class="nc" id="L652">            Logger.w { &quot;unregisterApp() threw (non-fatal, proceeding with registerApp)&quot; }</span>
+<span class="pc" id="L653">            null</span>
+        }
+    }
+
+    /**
+     * Connects to the given paired host device over Bluetooth HID.
+     *
+     * Returns `true` if the connection attempt was successfully initiated, `false` otherwise.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun connect(device: BluetoothDevice): Boolean {
+<span class="fc" id="L664">        val hid = hidDevice</span>
+<span class="pc bpc" id="L665" title="1 of 2 branches missed.">        if (hid == null) {</span>
+<span class="nc" id="L666">            Logger.w { &quot;connect: HID device proxy not available&quot; }</span>
+<span class="nc" id="L667">            return false</span>
+        }
+<span class="fc bfc" id="L669" title="All 2 branches covered.">        if (device.bondState != BluetoothDevice.BOND_BONDED) {</span>
+<span class="fc" id="L670">            Logger.w { &quot;connect: paired device is not bonded&quot; }</span>
+<span class="fc" id="L671">            return false</span>
+        }
+<span class="fc" id="L673">        return try {</span>
+<span class="fc" id="L674">            val initiated = hid.connect(device)</span>
+<span class="fc" id="L675">            Logger.i { &quot;connect(paired device) initiated: $initiated&quot; }</span>
+<span class="fc" id="L676">            initiated</span>
+<span class="nc" id="L677">        } catch (e: SecurityException) {</span>
+<span class="nc" id="L678">            Logger.e { &quot;connect: Bluetooth permission denied for paired device&quot; }</span>
+<span class="nc" id="L679">            false</span>
+<span class="fc" id="L680">        } catch (e: IllegalStateException) {</span>
+<span class="fc" id="L681">            Logger.e { &quot;connect: Bluetooth not available for paired device — operation failure&quot; }</span>
+<span class="fc" id="L682">            false</span>
+        }
+    }
+
+    /**
+     * Connects to a paired host device specified by its MAC address.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun connect(macAddress: String): Boolean {
+<span class="fc" id="L691">        val adapter = bluetoothAdapter</span>
+<span class="pc bpc" id="L692" title="1 of 2 branches missed.">        if (adapter == null) {</span>
+<span class="nc" id="L693">            Logger.w { &quot;connect: BluetoothAdapter not available&quot; }</span>
+<span class="nc" id="L694">            return false</span>
+        }
+<span class="nc" id="L696">        val device =</span>
+<span class="pc bpc" id="L697" title="1 of 2 branches missed.">            try {</span>
+<span class="nc" id="L698">                adapter.getRemoteDevice(macAddress)</span>
+<span class="fc" id="L699">            } catch (e: IllegalArgumentException) {</span>
+<span class="fc" id="L700">                Logger.e { &quot;connect: invalid Bluetooth MAC address&quot; }</span>
+<span class="fc" id="L701">                null</span>
+<span class="fc" id="L702">            } ?: return false</span>
+
+<span class="nc" id="L704">        return connect(device)</span>
+    }
+
+    /**
+     * Sends a raw 62-byte FIDO2 HID report to the connected Bluetooth host.
+     *
+     * @param data Raw report bytes. Must be &lt;= 62 bytes.
+     * The wrapper borrows the array for the synchronous platform send and does not retain or erase it.
+     * @return `true` if the report was dispatched to the BluetoothHidDevice profile,
+     *         `false` if the profile proxy or connected device is unavailable.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+<span class="fc" id="L716">    fun sendReport(data: ByteArray): Boolean = sendReport(data, sessionGeneration())</span>
+
+    /** Sends a borrowed report only while its expected host generation is current. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun sendReport(
+        data: ByteArray,
+        expectedSessionGeneration: Long,
+    ): Boolean =
+<span class="fc" id="L724">        synchronized(sessionLock) {</span>
+<span class="fc bfc" id="L725" title="All 2 branches covered.">            if (expectedSessionGeneration != hidSessionGeneration) {</span>
+<span class="fc" id="L726">                return@synchronized false</span>
+            }
+<span class="fc" id="L728">            sendReportToCurrentHost(data)</span>
+<span class="fc" id="L729">        }</span>
+
+<span class="fc" id="L731">    private fun sendReportToCurrentHost(data: ByteArray): Boolean = reportSender.send(hidDevice, connectedDevice, data)</span>
+
+    /** Unregisters the HID app (stops advertising / disconnects host). */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun unregisterApp() {
+<span class="fc" id="L736">        Logger.d(&quot;unregisterApp() called&quot;)</span>
+<span class="fc" id="L737">        logDiagnosticSnapshot()</span>
+<span class="pc bpc" id="L738" title="1 of 2 branches missed.">        proactiveConnectJob?.cancel()</span>
+<span class="fc" id="L739">        proactiveConnectJob = null</span>
+<span class="fc" id="L740">        try {</span>
+<span class="fc bfc" id="L741" title="All 2 branches covered.">            hidDevice?.unregisterApp()</span>
+<span class="fc" id="L742">        } catch (e: SecurityException) {</span>
+<span class="fc" id="L743">            Logger.e { &quot;unregisterApp: Bluetooth permission denied&quot; }</span>
+        }
+<span class="fc" id="L745">        synchronized(sessionLock) {</span>
+<span class="fc" id="L746">            advanceSessionGeneration()</span>
+<span class="fc" id="L747">            connectedDevice = null</span>
+<span class="fc" id="L748">            pendingBondDevice = null</span>
+<span class="fc" id="L749">            discardQueuedIncomingReports()</span>
+<span class="fc" id="L750">            publishSessionState(HidConnectionState.Idle)</span>
+<span class="fc" id="L751">        }</span>
+<span class="fc" id="L752">        logDiagnosticSnapshot()</span>
+<span class="fc" id="L753">    }</span>
+
+    /** Releases the profile proxy. Should be called from Application.onTerminate. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun close() {
+<span class="fc" id="L758">        Logger.d(&quot;close() called&quot;)</span>
+<span class="pc bpc" id="L759" title="1 of 2 branches missed.">        proactiveConnectJob?.cancel()</span>
+<span class="fc" id="L760">        proactiveConnectJob = null</span>
+<span class="fc" id="L761">        scope.coroutineContext.cancelChildren()</span>
+<span class="fc" id="L762">        unregisterApp()</span>
+<span class="fc bfc" id="L763" title="All 2 branches covered.">        if (isReceiverRegistered) {</span>
+<span class="pc" id="L764">            runCatching { context.unregisterReceiver(callbackCoordinator.bluetoothStateReceiver) }</span>
+<span class="pc bpc" id="L765" title="1 of 2 branches missed.">                .onFailure { Logger.w { &quot;close: failed to unregister BT state receiver: system operation failed&quot; } }</span>
+<span class="fc" id="L766">            isReceiverRegistered = false</span>
+        }
+<span class="fc" id="L768">        try {</span>
+<span class="pc bpc" id="L769" title="1 of 4 branches missed.">            hidDevice?.let { bluetoothAdapter?.closeProfileProxy(BluetoothProfile.HID_DEVICE, it) }</span>
+<span class="nc" id="L770">        } catch (e: SecurityException) {</span>
+<span class="nc" id="L771">            Logger.e { &quot;close: Bluetooth permission denied&quot; }</span>
+        }
+<span class="fc" id="L773">        hidDevice = null</span>
+<span class="fc" id="L774">        discardQueuedIncomingReports()</span>
+        // Cancellation drops any concurrently enqueued buffered reports through the erasing
+        // onUndeliveredElement callback; this wrapper is terminal after close().
+<span class="fc" id="L777">        incomingReports.cancel()</span>
+<span class="fc" id="L778">    }</span>
+
+    /**
+     * Transitions the HID state to [HidConnectionState.Error].
+     * Used to propagate external transport or registration failures to the UI.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun reportError(message: String) {
+<span class="fc" id="L786">        synchronized(sessionLock) {</span>
+<span class="fc" id="L787">            advanceSessionGeneration()</span>
+<span class="fc" id="L788">            connectedDevice = null</span>
+<span class="fc" id="L789">            pendingBondDevice = null</span>
+<span class="fc" id="L790">            discardQueuedIncomingReports()</span>
+<span class="fc" id="L791">            publishSessionState(HidConnectionState.Error(message))</span>
+<span class="fc" id="L792">        }</span>
+<span class="fc" id="L793">    }</span>
+
+    // ── Internal helpers ──────────────────────────────────────────────────────
+
+    /** Copies borrowed platform data into the bounded queue and erases it if admission fails. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    internal fun enqueueIncomingReport(data: ByteArray) {
+<span class="fc" id="L800">        enqueueIncomingReport(data, hidSessionGeneration)</span>
+<span class="fc" id="L801">    }</span>
+
+    /**
+     * Borrows platform callback bytes, copies them only for the active [device] and a correctly sized report, and
+     * enqueues the owned copy. The caller retains its original array; a rejected queued copy is erased immediately.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    internal fun enqueueIncomingReportFromDevice(
+        device: BluetoothDevice,
+        data: ByteArray,
+    ) {
+<span class="fc" id="L812">        synchronized(sessionLock) {</span>
+<span class="fc" id="L813">            val activeDevice = connectedDevice</span>
+            if (
+<span class="fc bfc" id="L815" title="All 2 branches covered.">                activeDevice == null ||</span>
+<span class="fc bfc" id="L816" title="All 2 branches covered.">                activeDevice.address != device.address ||</span>
+<span class="pc bpc" id="L817" title="1 of 2 branches missed.">                _connectionState.value !is HidConnectionState.Connected</span>
+            ) {
+<span class="fc" id="L819">                Logger.w { &quot;Discarding HID report from a host outside the active session&quot; }</span>
+<span class="fc" id="L820">                return</span>
+            }
+<span class="fc" id="L822">            enqueueIncomingReport(data, hidSessionGeneration)</span>
+<span class="fc" id="L823">        }</span>
+<span class="fc" id="L824">    }</span>
+
+    private fun enqueueIncomingReport(
+        data: ByteArray,
+        generation: Long,
+    ) {
+<span class="fc" id="L830">        synchronized(sessionLock) {</span>
+<span class="fc bfc" id="L831" title="All 2 branches covered.">            if (data.size != FIDO_HID_REPORT_SIZE) {</span>
+<span class="fc" id="L832">                Logger.w { &quot;Discarding malformed HID report with ${data.size} bytes&quot; }</span>
+<span class="fc" id="L833">                return</span>
+            }
+<span class="fc" id="L835">            val ownedReport = data.copyOf()</span>
+<span class="fc bfc" id="L836" title="All 2 branches covered.">            onIncomingReportOwnedForTest?.invoke(ownedReport)</span>
+<span class="fc bfc" id="L837" title="All 2 branches covered.">            if (incomingReports.trySend(IncomingHidReport(ownedReport, generation)).isFailure) ownedReport.fill(0)</span>
+<span class="fc" id="L838">        }</span>
+<span class="fc" id="L839">    }</span>
+}
+
+// ── State sealed class ────────────────────────────────────────────────────────
+
+/** Queue-owned callback bytes tagged with the host-session generation that admitted them. */
+<span class="fc" id="L845">@Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)</span>
+<span class="fc" id="L846">data class IncomingHidReport(</span>
+    /** Owned fixed-size report bytes; the queue erases them after consumption or abandonment. */
+<span class="fc" id="L848">    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)</span>
+<span class="fc" id="L849">    val bytes: ByteArray,</span>
+    /** Wrapper generation that admitted the report; stale generations are discarded. */
+<span class="fc" id="L851">    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)</span>
+<span class="fc" id="L852">    val sessionGeneration: Long,</span>
+)
+
+/** Represents the HID peripheral connection lifecycle. */
+@Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+sealed class HidConnectionState {
+    /** Profile proxy acquired but app not yet registered. */
+<span class="fc" id="L859">    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)</span>
+    object Idle : HidConnectionState()
+
+    /** App registered; advertising to Bluetooth hosts. */
+<span class="fc" id="L863">    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)</span>
+    object Advertising : HidConnectionState()
+
+    /** A host is in the process of connecting. */
+<span class="fc" id="L867">    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)</span>
+<span class="fc" id="L868">    data class Connecting(</span>
+<span class="fc" id="L869">        @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)</span>
+<span class="nc" id="L870">        val device: BluetoothDevice,</span>
+    ) : HidConnectionState()
+
+    /** A host is connected and can exchange HID reports. */
+<span class="fc" id="L874">    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)</span>
+<span class="fc" id="L875">    data class Connected(</span>
+<span class="fc" id="L876">        @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)</span>
+<span class="fc" id="L877">        val device: BluetoothDevice,</span>
+    ) : HidConnectionState()
+
+    /** An unrecoverable error occurred. */
+<span class="fc" id="L881">    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)</span>
+<span class="fc" id="L882">    data class Error(</span>
+<span class="fc" id="L883">        @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)</span>
+<span class="fc" id="L884">        val message: String,</span>
+    ) : HidConnectionState()
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

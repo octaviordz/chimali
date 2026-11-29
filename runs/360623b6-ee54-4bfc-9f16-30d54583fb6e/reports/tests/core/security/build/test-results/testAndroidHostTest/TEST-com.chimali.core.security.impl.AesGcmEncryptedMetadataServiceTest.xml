@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-11-28T02:15:36.111Z" hostname="LOQ15IRX10-3" time="0.021">
+  <properties/>
+  <testcase name="encrypted metadata borrows inputs and returns independently owned arrays()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.006"/>
+  <testcase name="encrypt uses unique nonces()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.001"/>
+  <testcase name="tampering with ciphertext fails decryption()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.001"/>
+  <testcase name="encrypt and decrypt with associated data succeeds()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.0"/>
+  <testcase name="clearKey drops key and prevents subsequent encryption and decryption()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.001"/>
+  <testcase name="decrypt without provisioned key fails with illegal state()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.001"/>
+  <testcase name="ciphertext shorter than version and nonce fails with illegal argument()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.001"/>
+  <testcase name="decrypt erases nonce and ciphertext slice after authentication failure()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.001"/>
+  <testcase name="tampering with nonce fails decryption()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.0"/>
+  <testcase name="decrypt fails with different associated data()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.0"/>
+  <testcase name="unsupported version fails decryption()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.0"/>
+  <testcase name="encrypt erases nonce and intermediate ciphertext after assembling caller output()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.001"/>
+  <testcase name="encrypt without provisioned key fails with illegal state()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.001"/>
+  <testcase name="decrypt erases nonce and ciphertext slice after successful decryption()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.001"/>
+  <testcase name="encrypt erases nonce when provider rejects the provisioned key()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.001"/>
+  <testcase name="encrypt and decrypt without associated data succeeds()" classname="com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

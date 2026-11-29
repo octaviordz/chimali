@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.presentation.viewmodel.PairedDevicesViewModelOwnershipTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T02:16:08.458Z" hostname="LOQ15IRX10-3" time="0.116">
+  <properties/>
+  <testcase name="viewModelClearDiscardsBufferedRemovalAddress()" classname="com.chimali.fido2.presentation.viewmodel.PairedDevicesViewModelOwnershipTest" time="0.093"/>
+  <testcase name="selectedEditorAddressClearsOnExitAndViewModelDisposal()" classname="com.chimali.fido2.presentation.viewmodel.PairedDevicesViewModelOwnershipTest" time="0.005"/>
+  <testcase name="removalEventCarriesOnlyAddressNeededByUndoFlow()" classname="com.chimali.fido2.presentation.viewmodel.PairedDevicesViewModelOwnershipTest" time="0.003"/>
+  <testcase name="clearingEditorSelectionPreservesAddressForAdmittedAliasSaveBorrower()" classname="com.chimali.fido2.presentation.viewmodel.PairedDevicesViewModelOwnershipTest" time="0.008"/>
+  <testcase name="pairedDeviceReplayCacheExpiresAfterUiUnsubscribes()" classname="com.chimali.fido2.presentation.viewmodel.PairedDevicesViewModelOwnershipTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

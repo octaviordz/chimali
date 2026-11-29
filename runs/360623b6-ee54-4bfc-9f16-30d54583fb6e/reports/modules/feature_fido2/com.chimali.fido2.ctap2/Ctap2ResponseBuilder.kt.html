@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Ctap2ResponseBuilder.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.ctap2</a> &gt; <span class="el_source">Ctap2ResponseBuilder.kt</span></div><h1>Ctap2ResponseBuilder.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.ctap2
+
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import com.chimali.fido2.bluetooth.CTAPHID_CBOR
+import com.chimali.fido2.bluetooth.CtapHidMessage
+import com.chimali.fido2.bluetooth.HidReportParser
+import com.chimali.fido2.data.crypto.CborCodec
+import com.chimali.fido2.domain.model.AttestationObject
+import com.chimali.fido2.domain.model.AttestationStatement
+import com.chimali.fido2.domain.model.AuthenticatorData
+import com.chimali.fido2.domain.model.PasskeyCredential
+import com.chimali.fido2.domain.service.AuthenticatorInfo
+import org.koin.core.annotation.Single
+
+/** CTAP2 success status byte. */
+internal const val CTAP2_OK: Byte = 0x00
+
+/** CTAP2 status byte for malformed CBOR. */
+internal const val CTAP2_ERR_INVALID_CBOR: Byte = 0x12.toByte()
+
+/** CTAP2 status byte for a missing request parameter. */
+internal const val CTAP2_ERR_MISSING_PARAMETER: Byte = 0x14.toByte()
+
+/** CTAP2 status byte when no credential matches. */
+internal const val CTAP2_ERR_NO_CREDENTIALS: Byte = 0x2E.toByte()
+
+/** CTAP2 status byte when the operation is not allowed. */
+internal const val CTAP2_ERR_NOT_ALLOWED: Byte = 0x36.toByte()
+
+/** CTAP2 status byte for an unsupported algorithm. */
+internal const val CTAP2_ERR_UNSUPPORTED_ALGO: Byte = 0x26.toByte()
+
+/** CTAP2 status byte when the user denies the operation. */
+internal const val CTAP2_ERR_OPERATION_DENIED: Byte = 0x27.toByte()
+
+/** CTAP2 status byte when the credential store is full. */
+internal const val CTAP2_ERR_KEY_STORE_FULL: Byte = 0x28.toByte()
+
+/** CTAP2 status byte when the PIN is blocked. */
+internal const val CTAP2_ERR_PIN_BLOCKED: Byte = 0x32.toByte()
+
+/** CTAP2 status byte for an invalid PIN. */
+internal const val CTAP2_ERR_PIN_INVALID: Byte = 0x31.toByte()
+
+private const val CMD_CBOR_BARE = CTAPHID_CBOR and 0x7F // 0x10
+private const val KEEPALIVE_STATUS_PROCESSING: Byte = 0x01
+private const val FLAG_ATTESTED_CREDENTIAL_DATA = 0x40
+private const val COUNTER_BYTES = 4
+private const val CREDENTIAL_ID_LENGTH_BYTES = 2
+private const val BYTE_MASK = 0xFF
+private const val COUNTER_BYTE_MASK = 0xFFL
+private const val BYTE_SHIFT_24 = 24
+private const val BYTE_SHIFT_16 = 16
+private const val BYTE_SHIFT_8 = 8
+
+/**
+ * Builds properly encoded CTAP2 response [CtapHidMessage]s and their corresponding
+ * 62-byte HID report sequences.
+ *
+ * Each CTAP2 response consists of:
+ *   - 1-byte CTAP2 status code
+ *   - (Optional) CBOR-encoded response body (using the project's CborCodec)
+ */
+<span class="fc" id="L65">@Single</span>
+<span class="fc" id="L66">class Ctap2ResponseBuilder(</span>
+<span class="fc" id="L67">    private val cborCodec: CborCodec,</span>
+<span class="fc" id="L68">    private val hidReportParser: HidReportParser,</span>
+) {
+    companion object {
+        // Response keys (§6.1, §6.4)
+        private const val KEY_FMT = &quot;1&quot;
+        private const val KEY_AUTH_DATA = &quot;2&quot;
+        private const val KEY_ATT_STMT = &quot;3&quot;
+        private const val KEY_VERSIONS = &quot;1&quot;
+        private const val KEY_EXTENSIONS = &quot;2&quot;
+        private const val KEY_AAGUID = &quot;3&quot;
+        private const val KEY_OPTIONS = &quot;4&quot;
+        private const val KEY_MAX_MSG_SIZE = &quot;5&quot;
+        private const val KEY_MAX_CRED_ID_LEN = &quot;8&quot;
+        private const val KEY_TRANSPORTS = &quot;9&quot;
+        private const val KEY_ALGORITHMS = &quot;10&quot;
+
+        // Masks and radix
+        private const val BYTE_MASK = 0xFF
+
+        // Response defaults
+        private const val MAX_MSG_SIZE = 1200L
+        private const val MAX_CRED_ID_LEN = 255L
+        private const val HEX_RADIX = 16
+    }
+
+    // ── MakeCredential response ───────────────────────────────────────────────
+
+    /**
+     * Encodes a successful `authenticatorMakeCredential` response for borrowed [cid] and
+     * [attestation]. Returns owned HID report arrays; encoding failures propagate.
+     * @param cid Borrowed channel identifier; caller retains ownership.
+     * @param attestation Borrowed attestation data to encode.
+     * @return Owned 62-byte HID reports containing CTAP2 success and CBOR data.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-VAL-020&quot;)
+    fun makeCredentialResponse(
+        cid: ByteArray,
+        attestation: AttestationObject,
+    ): List&lt;ByteArray&gt; =
+<span class="fc" id="L107">        withSerializedAuthenticatorData(attestation.authData) { authDataBytes -&gt;</span>
+            // CTAP2 §6.1 integer keys: 1=fmt, 2=authData, 3=attStmt
+<span class="fc" id="L109">            val responseMap: Map&lt;String, Any&gt; =</span>
+<span class="fc" id="L110">                mapOf(</span>
+<span class="fc" id="L111">                    KEY_FMT to attestation.fmt,</span>
+<span class="fc" id="L112">                    KEY_AUTH_DATA to authDataBytes,</span>
+<span class="fc" id="L113">                    KEY_ATT_STMT to serializeAttStmt(attestation.attStmt),</span>
+                )
+<span class="fc" id="L115">            successCborPackets(cid, responseMap)</span>
+<span class="fc" id="L116">        }</span>
+
+    // ── GetInfo response ──────────────────────────────────────────────────────
+
+    /** Builds unframed raw bytes for GetInfo response: status byte (0x00) + CBOR payload. */
+    @Req(&quot;FR-BLE-080&quot;, &quot;TR-BLE-030&quot;, &quot;FR-HID-020&quot;, &quot;FR-VAL-020&quot;)
+<span class="fc" id="L122">    fun buildGetInfoRawPayload(</span>
+        info: AuthenticatorInfo,
+<span class="fc" id="L124">        transport: String = &quot;usb&quot;,</span>
+    ): ByteArray {
+<span class="nc" id="L126">        val responseMap = buildGetInfoResponseMap(info, transport)</span>
+<span class="nc" id="L127">        val encoded = cborCodec.encodeToFido2Format(responseMap)</span>
+<span class="nc" id="L128">        return byteArrayOf(CTAP2_OK) + encoded</span>
+    }
+
+    /** Builds the authenticatorGetInfo response map per CTAP2 §6.4. */
+    @Req(&quot;FR-BLE-080&quot;, &quot;TR-BLE-030&quot;, &quot;FR-HID-020&quot;, &quot;FR-VAL-020&quot;)
+<span class="nc" id="L133">    fun buildGetInfoResponseMap(</span>
+        info: AuthenticatorInfo,
+<span class="nc" id="L135">        transport: String = &quot;usb&quot;,</span>
+    ): Map&lt;String, Any&gt; =
+<span class="fc" id="L137">        mapOf(</span>
+            // versions — include FIDO_2_1 for CTAP2.1 clients
+<span class="fc" id="L139">            KEY_VERSIONS to listOf(&quot;FIDO_2_0&quot;, &quot;FIDO_2_1&quot;),</span>
+            // extensions (FIDO2.1)
+<span class="fc" id="L141">            KEY_EXTENSIONS to listOf(&quot;credProtect&quot;, &quot;hmac-secret&quot;, &quot;minPinLength&quot;),</span>
+            // aaguid: raw ByteArray (16 bytes)
+<span class="fc" id="L143">            KEY_AAGUID to info.aaguid,</span>
+<span class="fc" id="L144">            KEY_OPTIONS to</span>
+                // options
+<span class="fc" id="L146">                mapOf(</span>
+<span class="fc" id="L147">                    &quot;rk&quot; to info.isResidentKeySupported,</span>
+<span class="fc" id="L148">                    &quot;up&quot; to true,</span>
+                    // device has internal UV (biometric)
+<span class="fc" id="L150">                    &quot;uv&quot; to true,</span>
+                    // PIN capability advertised (FIDO2.1)
+<span class="fc" id="L152">                    &quot;clientPin&quot; to true,</span>
+                    // credProtect extension supported (FIDO2.1)
+<span class="fc" id="L154">                    &quot;credProtect&quot; to true,</span>
+                    // not platform-bound
+<span class="fc" id="L156">                    &quot;plat&quot; to false,</span>
+                ),
+            // maxMsgSize
+<span class="fc" id="L159">            KEY_MAX_MSG_SIZE to MAX_MSG_SIZE,</span>
+            // maxCredentialIdLength
+<span class="fc" id="L161">            KEY_MAX_CRED_ID_LEN to MAX_CRED_ID_LEN,</span>
+            // transports — Windows treats HID as USB-like
+<span class="fc" id="L163">            KEY_TRANSPORTS to listOf(transport),</span>
+<span class="fc" id="L164">            KEY_ALGORITHMS to</span>
+                // algorithms
+<span class="fc" id="L166">                listOf(</span>
+<span class="fc" id="L167">                    mapOf(&quot;alg&quot; to PasskeyCredential.COSE_ES256.toLong(), &quot;type&quot; to &quot;public-key&quot;),</span>
+<span class="fc" id="L168">                    mapOf(&quot;alg&quot; to PasskeyCredential.COSE_EDSA.toLong(), &quot;type&quot; to &quot;public-key&quot;),</span>
+<span class="fc" id="L169">                    mapOf(&quot;alg&quot; to PasskeyCredential.COSE_ML_DSA_65.toLong(), &quot;type&quot; to &quot;public-key&quot;),</span>
+                ),
+<span class="fc" id="L171">        )</span>
+
+    @Req(&quot;FR-HID-020&quot;, &quot;FR-VAL-020&quot;)
+    fun getInfoResponse(
+        cid: ByteArray,
+        info: AuthenticatorInfo,
+    ): List&lt;ByteArray&gt; {
+<span class="fc" id="L178">        val responseMap = buildGetInfoResponseMap(info, &quot;usb&quot;)</span>
+<span class="fc" id="L179">        Logger.d {</span>
+            &quot;getInfoResponse: versions=[FIDO_2_0,FIDO_2_1] &quot; +
+<span class="fc" id="L181">                &quot;extensions=[credProtect,hmac-secret,minPinLength] aaguid=${info.aaguid.size}bytes&quot;</span>
+        }
+<span class="fc" id="L183">        return successCborPackets(cid, responseMap)</span>
+    }
+
+    // ── Error response ────────────────────────────────────────────────────────
+
+    /**
+     * Encodes a CTAP2 error response from borrowed [cid] and [statusCode].
+     * Returns owned HID report arrays with a status byte and no body.
+     * @param cid Borrowed channel identifier; caller retains ownership.
+     * @param statusCode CTAP2 status byte to send.
+     * @return Owned 62-byte HID reports containing the error status.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-VAL-020&quot;)
+    fun errorResponse(
+        cid: ByteArray,
+        statusCode: Byte,
+    ): List&lt;ByteArray&gt; {
+<span class="fc" id="L200">        val payload = byteArrayOf(statusCode)</span>
+<span class="fc" id="L201">        val msg = CtapHidMessage(cid, CMD_CBOR_BARE, payload)</span>
+<span class="fc" id="L202">        return hidReportParser.encodeResponse(msg)</span>
+    }
+
+    /**
+     * Encodes a CTAPHID-level error using borrowed [cid] and [errorCode].
+     * Returns owned HID report arrays with the HID ERROR command.
+     * @param cid Borrowed channel identifier; caller retains ownership.
+     * @param errorCode CTAPHID transport error byte to send.
+     * @return Owned 62-byte HID reports containing the transport error.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-VAL-020&quot;)
+    fun hidErrorResponse(
+        cid: ByteArray,
+        errorCode: Byte,
+    ): List&lt;ByteArray&gt; {
+<span class="fc" id="L217">        val msg = hidReportParser.buildErrorResponse(cid, errorCode)</span>
+<span class="fc" id="L218">        return hidReportParser.encodeResponse(msg)</span>
+    }
+
+    // ── KeepAlive ─────────────────────────────────────────────────────────────
+
+    /**
+     * Sends a CTAPHID_KEEPALIVE packet to prevent host timeout.
+     * Borrows [cid] and returns owned HID report arrays.
+     * @param cid Borrowed channel identifier; caller retains ownership.
+     * @param status 0x01 = processing, 0x02 = upneeded (waiting for user presence)
+     * @return Owned 62-byte HID reports containing the progress status.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-VAL-020&quot;)
+<span class="fc" id="L231">    fun keepAliveResponse(</span>
+        cid: ByteArray,
+<span class="fc" id="L233">        status: Byte = KEEPALIVE_STATUS_PROCESSING,</span>
+    ): List&lt;ByteArray&gt; {
+<span class="fc" id="L235">        val msg = hidReportParser.buildKeepAliveResponse(cid, status)</span>
+<span class="fc" id="L236">        return hidReportParser.encodeResponse(msg)</span>
+    }
+
+    // ── Internal helpers ──────────────────────────────────────────────────────
+
+    private fun successCborPackets(
+        cid: ByteArray,
+        responseMap: Map&lt;String, Any&gt;,
+    ): List&lt;ByteArray&gt; {
+<span class="fc" id="L245">        var encoded: ByteArray? = null</span>
+<span class="fc" id="L246">        return try {</span>
+<span class="fc" id="L247">            encoded = cborCodec.encodeToFido2Format(responseMap)</span>
+<span class="pc bpc" id="L248" title="1 of 2 branches missed.">            withCtapSuccessStatus(requireNotNull(encoded)) { payload -&gt;</span>
+<span class="fc" id="L249">                val msg = CtapHidMessage(cid, CMD_CBOR_BARE, payload)</span>
+<span class="fc" id="L250">                hidReportParser.encodeResponse(msg)</span>
+            }
+        } finally {
+<span class="pc bnc" id="L253" title="All 2 branches missed.">            encoded?.fill(0)</span>
+        }
+    }
+
+    /**
+     * Serialises [AttestationStatement] to a map.
+     */
+    private fun serializeAttStmt(attStmt: AttestationStatement): Map&lt;String, Any&gt; {
+<span class="pc bpc" id="L261" title="1 of 2 branches missed.">        if (attStmt.fmt == &quot;none&quot;) return emptyMap()</span>
+
+<span class="nc" id="L263">        val map = mutableMapOf&lt;String, Any&gt;()</span>
+<span class="nc bnc" id="L264" title="All 2 branches missed.">        if (attStmt.fmt == &quot;packed&quot;) {</span>
+<span class="nc" id="L265">            map[&quot;alg&quot;] = attStmt.alg</span>
+            // In packed format, the signature is stored in attCert in our domain model
+<span class="nc bnc" id="L267" title="All 2 branches missed.">            attStmt.attCert?.let { map[&quot;sig&quot;] = it }</span>
+<span class="nc bnc" id="L268" title="All 2 branches missed.">            attStmt.x5c?.let { map[&quot;x5c&quot;] = it }</span>
+        } else {
+            // Future formats (fido-u2f, android-key) can be added here
+<span class="nc bnc" id="L271" title="All 2 branches missed.">            attStmt.attCert?.let { map[&quot;sig&quot;] = it }</span>
+        }
+<span class="nc" id="L273">        return map</span>
+    }
+
+    /**
+     * Provides a human-readable CTAP2 status description for logging.
+     * @param code Status byte to describe.
+     * @return Known label or an unknown label retaining the hexadecimal value.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-VAL-020&quot;)
+    fun statusDescription(code: Byte): String =
+<span class="fc" id="L283">        when (code) {</span>
+<span class="fc bfc" id="L284" title="All 2 branches covered.">            CTAP2_OK -&gt; &quot;CTAP2_OK&quot;</span>
+<span class="fc bfc" id="L285" title="All 2 branches covered.">            CTAP2_ERR_INVALID_CBOR -&gt; &quot;CTAP2_ERR_INVALID_CBOR (0x12)&quot;</span>
+<span class="fc bfc" id="L286" title="All 2 branches covered.">            CTAP2_ERR_MISSING_PARAMETER -&gt; &quot;CTAP2_ERR_MISSING_PARAMETER (0x14)&quot;</span>
+<span class="pc bpc" id="L287" title="1 of 2 branches missed.">            CTAP2_ERR_NO_CREDENTIALS -&gt; &quot;CTAP2_ERR_NO_CREDENTIALS (0x2E)&quot;</span>
+<span class="fc bfc" id="L288" title="All 2 branches covered.">            CTAP2_ERR_NOT_ALLOWED -&gt; &quot;CTAP2_ERR_NOT_ALLOWED (0x36)&quot;</span>
+<span class="pc bpc" id="L289" title="1 of 2 branches missed.">            CTAP2_ERR_UNSUPPORTED_ALGO -&gt; &quot;CTAP2_ERR_UNSUPPORTED_ALGORITHM (0x26)&quot;</span>
+<span class="fc bfc" id="L290" title="All 2 branches covered.">            CTAP2_ERR_OPERATION_DENIED -&gt; &quot;CTAP2_ERR_OPERATION_DENIED (0x27)&quot;</span>
+<span class="fc bfc" id="L291" title="All 2 branches covered.">            CTAP2_ERR_KEY_STORE_FULL -&gt; &quot;CTAP2_ERR_KEY_STORE_FULL (0x28)&quot;</span>
+<span class="pc bpc" id="L292" title="1 of 2 branches missed.">            CTAP2_ERR_PIN_BLOCKED -&gt; &quot;CTAP2_ERR_PIN_BLOCKED (0x32)&quot;</span>
+<span class="pc bpc" id="L293" title="1 of 2 branches missed.">            CTAP2_ERR_PIN_INVALID -&gt; &quot;CTAP2_ERR_PIN_INVALID (0x31)&quot;</span>
+<span class="fc" id="L294">            else -&gt; &quot;UNKNOWN (0x${code.toInt().and(BYTE_MASK).toString(HEX_RADIX).uppercase()})&quot;</span>
+<span class="fc" id="L295">        }</span>
+}
+
+/** Supplies serialized authenticator data for one operation and erases it on every exit. */
+internal fun &lt;T&gt; withSerializedAuthenticatorData(
+    authData: AuthenticatorData,
+    block: (ByteArray) -&gt; T,
+): T {
+<span class="fc" id="L303">    val serialized = serializeAuthenticatorData(authData)</span>
+<span class="fc" id="L304">    return try {</span>
+<span class="fc" id="L305">        block(serialized)</span>
+    } finally {
+<span class="fc" id="L307">        serialized.fill(0)</span>
+    }
+}
+
+/** Serializes authenticator data into one exact-size application-owned array. */
+private fun serializeAuthenticatorData(authData: AuthenticatorData): ByteArray {
+<span class="fc" id="L313">    val includeAttestedData =</span>
+<span class="pc bpc" id="L314" title="4 of 8 branches missed.">        authData.flags.isNotEmpty() &amp;&amp; (authData.flags[0].toInt() and FLAG_ATTESTED_CREDENTIAL_DATA) != 0</span>
+<span class="fc" id="L315">    var size = Math.addExact(Math.addExact(authData.rpIdHash.size, authData.flags.size), COUNTER_BYTES)</span>
+<span class="pc bpc" id="L316" title="1 of 2 branches missed.">    if (includeAttestedData) {</span>
+<span class="fc" id="L317">        size = Math.addExact(size, authData.aaguid.size)</span>
+<span class="fc" id="L318">        size = Math.addExact(size, CREDENTIAL_ID_LENGTH_BYTES)</span>
+<span class="fc" id="L319">        size = Math.addExact(size, authData.credentialId.size)</span>
+<span class="fc" id="L320">        size = Math.addExact(size, authData.publicKey.size)</span>
+    }
+
+<span class="fc" id="L323">    val output = ByteArray(size)</span>
+<span class="fc" id="L324">    var offset = 0</span>
+<span class="fc" id="L325">    var transferred = false</span>
+<span class="fc" id="L326">    try {</span>
+<span class="fc" id="L327">        authData.rpIdHash.copyInto(output, offset)</span>
+<span class="fc" id="L328">        offset += authData.rpIdHash.size</span>
+<span class="fc" id="L329">        authData.flags.copyInto(output, offset)</span>
+<span class="fc" id="L330">        offset += authData.flags.size</span>
+<span class="fc" id="L331">        val counter = authData.counter</span>
+<span class="fc" id="L332">        output[offset++] = ((counter shr BYTE_SHIFT_24) and COUNTER_BYTE_MASK).toByte()</span>
+<span class="fc" id="L333">        output[offset++] = ((counter shr BYTE_SHIFT_16) and COUNTER_BYTE_MASK).toByte()</span>
+<span class="fc" id="L334">        output[offset++] = ((counter shr BYTE_SHIFT_8) and COUNTER_BYTE_MASK).toByte()</span>
+<span class="fc" id="L335">        output[offset++] = (counter and COUNTER_BYTE_MASK).toByte()</span>
+<span class="pc bpc" id="L336" title="1 of 2 branches missed.">        if (includeAttestedData) {</span>
+<span class="fc" id="L337">            authData.aaguid.copyInto(output, offset)</span>
+<span class="fc" id="L338">            offset += authData.aaguid.size</span>
+<span class="fc" id="L339">            val credentialIdLength = authData.credentialId.size</span>
+<span class="fc" id="L340">            output[offset++] = ((credentialIdLength shr BYTE_SHIFT_8) and BYTE_MASK).toByte()</span>
+<span class="fc" id="L341">            output[offset++] = (credentialIdLength and BYTE_MASK).toByte()</span>
+<span class="fc" id="L342">            authData.credentialId.copyInto(output, offset)</span>
+<span class="fc" id="L343">            offset += authData.credentialId.size</span>
+<span class="fc" id="L344">            authData.publicKey.copyInto(output, offset)</span>
+        }
+<span class="fc" id="L346">        transferred = true</span>
+<span class="fc" id="L347">        return output</span>
+    } finally {
+<span class="pc bnc" id="L349" title="All 2 branches missed.">        if (!transferred) output.fill(0)</span>
+    }
+}
+
+/** Adds the CTAP success status for HID encoding and erases the temporary payload on return. */
+internal fun &lt;T&gt; withCtapSuccessStatus(
+    encodedBody: ByteArray,
+    block: (ByteArray) -&gt; T,
+): T {
+<span class="fc" id="L358">    val payload = ByteArray(Math.addExact(encodedBody.size, 1))</span>
+<span class="fc" id="L359">    payload[0] = CTAP2_OK</span>
+<span class="fc" id="L360">    encodedBody.copyInto(payload, 1)</span>
+<span class="fc" id="L361">    return try {</span>
+<span class="fc" id="L362">        block(payload)</span>
+    } finally {
+<span class="fc" id="L364">        payload.fill(0)</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
