@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "review_type": "AcceptedTargetRefresh",
+  "run_id": "0f359071-fb0d-40b3-bb14-f1e77f9076dc",
+  "prior_run_id": "78f8ea3f-4c7a-4500-8079-4a315ee9ec7b",
+  "accepted_at": "2026-11-29T06:17:33Z",
+  "repository": "octaviordz/chimali",
+  "authenticated_owner": "octaviordz",
+  "reviewer_permission": "admin",
+  "target_commit": "f1fd56baf8641cea99edc7fafa8725fdda21044c",
+  "target_tree": "3a41f6da4b81d7d16e3d90afad6f1b0c9d881487",
+  "measurement_fingerprint": "83f0f0889b74c74f2e715b8241aff871b46b0fd839d96e30f7d78ee589ad97a1",
+  "prior_index_digest": "5ba78b2f5c7d77e40274c435d896d46f9d86537631c2437dc4694583ca24466c",
+  "review_record_path": "assessments/0f359071-fb0d-40b3-bb14-f1e77f9076dc/target-refresh-review.json",
+  "review_record_digest": "53b1592ad517fa219577dc5220b099e72debf98c3a545237c453f2b6c923ed9e",
+  "review_verifier_decision_path": "assessments/0f359071-fb0d-40b3-bb14-f1e77f9076dc/target-refresh-verification/decision.json",
+  "review_verifier_decision_digest": "a21b3348e90ebefe460a549effd671769a865e1d7b688e925960da24e1e7a96e",
+  "publisher_verifier_decision_path": "assessments/0f359071-fb0d-40b3-bb14-f1e77f9076dc/publisher-verification-decision.json",
+  "publisher_verifier_decision_digest": "d1475d57376e612258d23f323b9f8074f9b4f77d47bec94807028b71fc5773f8",
+  "publisher_verification_harness": "143a48102d96e3079d1f15f1c4ab9bc4b3d99602",
+  "hosted_check": "Unverified",
+  "reason": "Owner/admin accepts the independently reviewed exact-current-main same-tree target measurement refresh for candidate-compatible T123 verification; hosted integration remains waived and Unverified."
+}

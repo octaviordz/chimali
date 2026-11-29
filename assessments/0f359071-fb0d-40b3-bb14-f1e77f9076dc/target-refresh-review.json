@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "review_type": "AcceptedTargetRefresh",
+  "decision": "ACCEPT",
+  "decision_id": "e9890493-d212-43d6-9d98-b566112ea1f2",
+  "reviewed_at": "2026-11-29T06:15:41Z",
+  "repository": "octaviordz/chimali",
+  "actor": {
+    "authenticated_user": "octaviordz",
+    "permission": "admin",
+    "agent_identity": "",
+    "authorized_user": ""
+  },
+  "authenticated_user": "octaviordz",
+  "permission": "admin",
+  "run_id": "0f359071-fb0d-40b3-bb14-f1e77f9076dc",
+  "manifest_digest": "58b48c9d40d7439f7310e26f847117315d07320ea03b5d32d810cfdbb7e15203",
+  "bundle_digest": "1e1127fca1d666485f5e22f9974bd0bd1bea7a613560c87eb52b8f9830eb2ff6",
+  "target_commit": "f1fd56baf8641cea99edc7fafa8725fdda21044c",
+  "target_tree": "3a41f6da4b81d7d16e3d90afad6f1b0c9d881487",
+  "measurement_fingerprint": "83f0f0889b74c74f2e715b8241aff871b46b0fd839d96e30f7d78ee589ad97a1",
+  "prior_index_digest": "5ba78b2f5c7d77e40274c435d896d46f9d86537631c2437dc4694583ca24466c",
+  "prior_run_id": "78f8ea3f-4c7a-4500-8079-4a315ee9ec7b",
+  "reason": "Owner/admin accepts the independently reviewed exact-current-main same-tree target measurement refresh for candidate-compatible T123 verification; hosted integration remains waived and Unverified.",
+  "verifier_decision_digest": "a21b3348e90ebefe460a549effd671769a865e1d7b688e925960da24e1e7a96e",
+  "verifier_decision_path": "assessments/0f359071-fb0d-40b3-bb14-f1e77f9076dc/target-refresh-verification/decision.json",
+  "hosted_check": "Unverified"
+}
