@@ -1,0 +1,4 @@
+Device serial: emulator-5554
+SDK level: 35
+Observed test XML: TEST-API35-AOSP-AVD.xml
+Target package installed after test: no

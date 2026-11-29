@@ -1,0 +1,3 @@
+2026-11-23T13:13:21.509 E/Fido2: Failed to save paired device
+2026-11-23T13:13:21.514 E/Fido2: Failed to update paired device alias
+2026-11-23T13:13:21.518 E/Fido2: Failed to delete paired device

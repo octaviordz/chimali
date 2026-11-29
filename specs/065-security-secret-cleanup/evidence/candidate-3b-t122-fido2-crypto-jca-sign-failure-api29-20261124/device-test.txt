@@ -1,0 +1,4 @@
+.\gradlew.bat :app:assembleDiagnosticDebug :app:assembleDiagnosticDebugAndroidTest -PchimaliTestBuildType=diagnosticDebug --console=plain --no-daemon
+.\gradlew.bat :app:connectedDiagnosticDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.data.crypto.Fido2CryptoServiceJcaFailureT122ProbeTest -PchimaliTestBuildType=diagnosticDebug --console=plain --no-daemon
+Build: BUILD SUCCESSFUL; targeted instrumentation: BUILD SUCCESSFUL, 1/1 passed
+The test installed a synthetic JCA provider at priority 1; its SHA256withECDSA SignatureSpi engineSign method was reached and threw a marker-bearing SignatureException. The in-test PID-scoped assertion observed only the fixed Credential signing failed diagnostic and confirmed all operation-owned secrets were erased.

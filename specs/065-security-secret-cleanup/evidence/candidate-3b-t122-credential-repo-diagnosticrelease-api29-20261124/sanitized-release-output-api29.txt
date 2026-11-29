@@ -1,0 +1,40 @@
+--------- beginning of main
+--------- beginning of system
+I/T122Capture(24451): PRIVATE_WRITER_BEGIN
+I/T122Capture(24451): 2026-11-23T23:35:12.506 W/Fido2: Failed to persist credential deletion event
+I/T122Capture(24451): 2026-11-23T23:35:12.512 W/Fido2: Failed to persist authentication event
+I/T122Capture(24451): 2026-11-23T23:35:12.530 W/Fido2: Failed to persist authentication event
+I/T122Capture(24451): 2026-11-23T23:35:12.536 E/Fido2: CredentialRepository: Failed to check credential existence
+I/T122Capture(24451): 2026-11-23T23:35:12.542 E/Fido2: CredentialRepository: Failed to update last used timestamp
+I/T122Capture(24451): 2026-11-23T23:35:12.546 E/Fido2: CredentialRepository: Failed to delete credential
+I/T122Capture(24451): 2026-11-23T23:35:12.551 E/Fido2: CredentialRepository: Failed to update credential signing counter
+I/T122Capture(24451): 2026-11-23T23:35:12.556 E/Fido2: CredentialRepository: Failed to read credential signing counter
+I/T122Capture(24451): 2026-11-23T23:35:12.561 E/Fido2: CredentialRepository: Credential creation validation failed
+I/T122Capture(24451): 2026-11-23T23:35:12.569 E/Fido2: CredentialRepository: Failed to save relying party
+I/T122Capture(24451): 2026-11-23T23:35:12.579 E/Fido2: CredentialRepository: Failed to update relying party
+I/T122Capture(24451): 2026-11-23T23:35:12.584 E/Fido2: CredentialRepository: Failed to get RP
+I/T122Capture(24451): 
+I/T122Capture(24451): PRIVATE_WRITER_END
+I/T122Capture(24451): LOGCAT_ASSERTIONS_BEGIN
+I/T122Capture(24451): pid=24451 target_debuggable=false marker_present=false
+I/T122Capture(24451): Failed to persist credential deletion event count=1 before=0
+I/T122Capture(24451): Failed to persist authentication event count=2 before=0
+I/T122Capture(24451): CredentialRepository: Failed to check credential existence count=1 before=0
+I/T122Capture(24451): CredentialRepository: Failed to update last used timestamp count=1 before=0
+I/T122Capture(24451): CredentialRepository: Failed to save relying party count=1 before=0
+I/T122Capture(24451): CredentialRepository: Failed to get RP count=1 before=0
+I/T122Capture(24451): CredentialRepository: Failed to update relying party count=1 before=0
+I/T122Capture(24451): CredentialRepository: Failed to read credential signing counter count=1 before=0
+I/T122Capture(24451): CredentialRepository: Credential creation validation failed count=1 before=0
+I/T122Capture(24451): CredentialRepository: Failed to delete credential count=1 before=0
+I/T122Capture(24451): CredentialRepository: Failed to update credential signing counter count=1 before=0
+I/T122Capture(24451): SQLITE_LOGCAT_BEGIN
+I/T122Capture(24451): pid=24451 lines=8 marker_matches=0
+I/T122Capture(24451): 11-23 23:35:12.535 24451 24473 E SQLiteLog: (1) no such table: passkey_credential
+I/T122Capture(24451): 11-23 23:35:12.541 24451 24473 E SQLiteLog: (1) no such table: passkey_credential
+I/T122Capture(24451): 11-23 23:35:12.546 24451 24473 E SQLiteLog: (1) no such table: passkey_credential
+I/T122Capture(24451): 11-23 23:35:12.555 24451 24473 E SQLiteLog: (1) no such table: passkey_credential
+I/T122Capture(24451): 11-23 23:35:12.561 24451 24473 E SQLiteLog: (1) no such table: passkey_credential
+I/T122Capture(24451): 11-23 23:35:12.568 24451 24473 E SQLiteLog: (1) near "ON": syntax error
+I/T122Capture(24451): 11-23 23:35:12.579 24451 24473 E SQLiteLog: (1) no such table: relying_party
+I/T122Capture(24451): 11-23 23:35:12.583 24451 24473 E SQLiteLog: (1) no such table: relying_party

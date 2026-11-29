@@ -1,0 +1,6 @@
+All assertions passed on both cohorts:
+- Debuggable test target initialized Fido2Initializer-configured Logcat and private writer.
+- Synthetic paired device reached BluetoothHidDeviceWrapper.connect(BluetoothDevice); mocked HID profile returned true.
+- Fixed INFO message `connect(paired device) initiated: true` was found in appended app-private log and process-filtered Logcat.
+- Synthetic address/name marker was absent from both destinations.
+- No physical Bluetooth adapter, system profile, host, or permission path was accessed.

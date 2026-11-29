@@ -1,0 +1,13 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Target variant: diagnosticRelease; applicationId com.chimali.diagnosticrelease
+Target flags: non-debuggable; R8 minified; resources shrunk; development-signed with local devRelease configuration
+Target APK SHA-256: 172BC4F9FD5E03361C3AFDFB2A1123D4D959838E99F84775854208523301AD6F
+Instrumentation APK SHA-256: 2E038520E2792A074683F47D8B08C3007E4156249B1C3B587CD98A31FFB4C43E
+R8 mapping SHA-256: E58CAB1801BFE83822FEF0E15C3B74E38A5C1C637095A232D8933765B3BD197F
+Wrapper source SHA-256: 8248C1176315DB02B90FAA44359831B63355BF6440F8A084911AFDD3158FCC3F
+Temporary instrumentation source SHA-256: C96F8232C9897D44596C0931A0CC88DC79C0C5E9EA5F23517B22CAE37A176F91
+Physical cohort: Mi A2, Android 10 / API 29, adb serial 2ac6876
+Emulator cohort: AOSP Android 15 / API 35, adb serial emulator-5554
+Test source used a synthetic invalid address only. It did not pair or connect a Bluetooth device or modify Bluetooth settings.
+Target and instrumentation package checks after the run found no installed com.chimali.diagnosticrelease packages on either cohort.

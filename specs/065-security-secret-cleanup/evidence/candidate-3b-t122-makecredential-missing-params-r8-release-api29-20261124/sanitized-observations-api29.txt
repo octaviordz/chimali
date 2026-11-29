@@ -1,0 +1,8 @@
+Device: physical Xiaomi Mi A2, Android 10/API 29.
+Target: non-debuggable, R8-minified/resource-shrunk diagnosticRelease package; development-signed with temporary keep rules.
+Synthetic MakeCredential request contained unique RP/user/display markers and deliberately omitted required pubKeyCredParams (0x04).
+Assertion result: CTAP response status 0x12; ceremony lock released.
+Configured app-private file was read during the test. It contained the fixed label "MakeCredential failed with a FIDO2 error".
+The test confirmed the output did not contain the synthetic marker or parser details "Missing pubKeyCredParams" and "Missing user entity".
+No raw app-private diagnostic file was retained. Sanitized Logcat retained separately contains only TestRunner start/finish lines.
+Scope limit: one parser omission/order, one API 29 OEM, one configured private destination; no production signing/mappings or real authenticator/BLE claim.

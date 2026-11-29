@@ -1,0 +1,9 @@
+attempt=4 marker=SEC065_T122_API29_20261128_R04 exit=0 result=PASS
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.258
+
+OK (1 test)
+
+

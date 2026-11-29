@@ -1,0 +1,17 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+attempt=1 result=PASS exit=0
+attempt=2 result=PASS exit=0
+attempt=3 result=PASS exit=0
+attempt=4 result=PASS exit=0
+attempt=5 result=PASS exit=0
+attempt=6 result=PASS exit=0
+attempt=7 result=PASS exit=0
+attempt=8 result=PASS exit=0
+attempt=9 result=PASS exit=0
+attempt=10 result=PASS exit=0
+attempt=11 result=PASS exit=0
+cleanup_absent=2/2
+total=11 passed=11 failed=0 source_sha256=819a8b68650ba10773ddc452fc654b9f693b7208091dd013f36561105a61aa4d api=29 model=Mi_A2 serial=2ac6876 candidate=e70363d947cf8245d59dd750fe6294daf93f0a21 signing=devRelease

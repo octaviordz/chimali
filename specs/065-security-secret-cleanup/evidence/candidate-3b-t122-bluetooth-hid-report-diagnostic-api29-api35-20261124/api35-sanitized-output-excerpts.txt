@@ -1,0 +1,2 @@
+11-24 23:43:32.423  8998  9013 I T122ProbeEvidence: private-writer: 
+11-24 23:43:32.424  8998  9013 I T122ProbeEvidence: product-logcat: D/Fido2   ( 8998): CTAPHID cmd=0x11 payloadLen=6

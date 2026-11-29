@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.transport.BluetoothHidTransportSessionGenerationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-23T05:28:41.006Z" hostname="LOQ15IRX10-3" time="0.122">
+  <properties/>
+  <testcase name="delayed predecessor teardown preserves successor parser channel and control traffic()" classname="com.chimali.fido2.data.transport.BluetoothHidTransportSessionGenerationTest" time="0.122"/>
+  <system-out><![CDATA[Debug: RegistrationPromptViewModel created — subscribing to event bus
+Info: onAppStatusChanged registered=true pluggedDevicePresent=false
+Info: [DIAG] HID diagnostic snapshot captured
+Debug: Advertising for host connections
+Info: Paired device connection state event received
+Info: [DIAG] HID diagnostic snapshot captured
+Info: Paired device connection received
+Info: Accepting connection from paired device
+Info: [DIAG] HID diagnostic snapshot captured
+Info: Bluetooth HID host connected
+Debug: CTAPHID cmd=0x6 payloadLen=8
+Info: CTAPHID_INIT: channel assigned
+Debug: sendReport dispatched len=62 success=true
+Debug: CTAPHID cmd=0x10 payloadLen=2
+Debug: CTAP2 command=0x1
+Info: Paired device connection state event received
+Info: [DIAG] HID diagnostic snapshot captured
+Debug: Device disconnected: paired device
+Info: Paired device connection state event received
+Info: [DIAG] HID diagnostic snapshot captured
+Info: Paired device connection received
+Info: Accepting connection from paired device
+Info: [DIAG] HID diagnostic snapshot captured
+Debug: CTAPHID cmd=0x6 payloadLen=8
+Info: CTAPHID_INIT: channel assigned
+Debug: sendReport dispatched len=62 success=true
+Debug: CTAPHID cmd=0x1 payloadLen=1
+Debug: CTAPHID cmd=0x1 payloadLen=1
+Debug: sendReport dispatched len=62 success=true
+Debug: CTAPHID cmd=0x10 payloadLen=72
+Debug: CTAP2 command=0x1
+Debug: [NFR-PERF-030][local-handoff] MakeCredential = 0ms (Total: 0ms, User: 0ms, HID reports accepted: false)
+Info: Paired device connection state event received
+Info: [DIAG] HID diagnostic snapshot captured
+Debug: Device disconnected: paired device
+Debug: Advertising for host connections
+Warn: LatencyProfiler.end called without matching start
+Info: Paired device connection state event received
+Info: [DIAG] HID diagnostic snapshot captured
+Debug: Device disconnected: paired device
+Debug: disconnect() starting...
+Debug: unregisterApp() called
+Info: [DIAG] HID diagnostic snapshot captured
+Info: [DIAG] HID diagnostic snapshot captured
+Info: BluetoothHidTransport disconnected
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+
+com.chimali.security.LatencyProfilerPhysicalDiagnosticProbeTest:.
+
+Time: 0.176
+
+OK (1 test)
+
+

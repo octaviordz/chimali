@@ -1,0 +1,21 @@
+1382866:com.chimali.core.bluetooth.impl.BluetoothHidAuthenticatorImpl -> et:
+1382867-# {"id":"sourceFile","fileName":"BluetoothHidAuthenticatorImpl.kt"}
+1382868-    android.content.Context context -> a
+1382869-    kotlin.Lazy adapter$delegate -> b
+1382870-    kotlinx.coroutines.flow.MutableStateFlow _state -> c
+1382871-    kotlinx.coroutines.flow.StateFlow state -> d
+1382872-    4:6:void <init>(android.content.Context):51:51 -> <init>
+1382873-    7:8:void <init>(android.content.Context):52:52 -> <init>
+1382874-    9:21:void <init>(android.content.Context):63:63 -> <init>
+1382875-    22:29:void <init>(android.content.Context):72:72 -> <init>
+1382876-    30:35:void <init>(android.content.Context):73:73 -> <init>
+1382877-    36:45:android.bluetooth.BluetoothAdapter getAdapter():63:63 -> <init>
+1382878-    36:45:void initializeProfileProxy():90 -> <init>
+1382879-    36:45:void <init>(android.content.Context):76 -> <init>
+1382880-    46:49:void initializeProfileProxy():90:90 -> <init>
+1382881-    46:49:void <init>(android.content.Context):76 -> <init>
+1382882-    50:67:void initializeProfileProxy():92:92 -> <init>
+1382883-    50:67:void <init>(android.content.Context):76 -> <init>
+1382884-    5:10:void onServiceConnected(int,android.bluetooth.BluetoothProfile):210:210 -> onServiceConnected
+1382885-    1:1:void onServiceDisconnected(int):222:222 -> onServiceDisconnected
+1382886-com.chimali.core.clipboard.AndroidClipboardManagerService -> t7:

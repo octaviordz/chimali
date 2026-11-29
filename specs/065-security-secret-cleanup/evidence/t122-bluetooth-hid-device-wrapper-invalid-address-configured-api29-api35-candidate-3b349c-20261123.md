@@ -1,0 +1,11 @@
+# BluetoothHidDeviceWrapper invalid-address diagnostic on API 29 and API 35 — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production emitter: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidDeviceWrapper.kt`, candidate SHA-256 `8248c1176315db02b90faa44359831b63355bf6440f8a084911afdd3158fcc3f`.
+- Exact-candidate instrumentation source: `evidence/candidate-3b-t122-bluetooth-wrapper-invalid-address-api29-api35-20261123/BluetoothHidDeviceWrapperInvalidAddressConfiguredT122DeviceTest.kt`, SHA-256 `b899160c191fb4c5cc785a435fe59d5dfb8fd3e8431e0e11aa03cb7160f93436`.
+- The test initializes configured writers through `Fido2Initializer`, then injects a mocked Bluetooth adapter that throws `IllegalArgumentException` with a synthetic detail marker when given a synthetic invalid address. It verifies `connect` returns false. No actual Bluetooth adapter or paired-device state is accessed or changed.
+- Procedure: `ANDROID_SERIAL=<device> :feature:fido2:connectedAndroidTest` filtered to `BluetoothHidDeviceWrapperInvalidAddressConfiguredT122DeviceTest`, run separately on each cohort.
+- Physical Xiaomi Mi A2, Android 10/API 29: 1/1 passed. Configured process Logcat contains the fixed `connect: invalid Bluetooth MAC address` label and neither synthetic address nor exception-detail marker. XML SHA-256 `f4855ddb7253d90fd5d843860486a4b085214deb940a2531437080a26f3f311e`.
+- Android 15/API 35 AOSP emulator `emulator-5554`: 1/1 passed with the same Logcat outcome. XML SHA-256 `23bed5cfc26bcd6c37ec3700e883707431b6dd09eacd9187860a84dd13785cab`.
+- Captured Logcat: API 29 `logcat-Mi-A2-API29.txt` SHA-256 `9791981d0d4ad044452acd5c77bce7cb212901d5a568925db13ad02275947dda`; API 35 AVD `logcat-API35-AOSP-emulator.txt` SHA-256 `46bf94d1d03661e359a5888b64db8ea23d6ba78dfeddf1aee64900eaf0747241`.
+- Scope and limits: This covers the invalid-address diagnostic only, through configured debug/test Logcat on two cohorts. The wrapper has other lifecycle/callback diagnostics; physical Bluetooth HID behavior, private/release destinations and crash-log rotation/fallback are not covered by this test. T122 remains open.

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-23T18:37:58" hostname="localhost">
+  <testsuite name="com.chimali.fido2.util.performance.AndroidLookupTraceAsyncT122DeviceProbeTest" tests="1" failures="0" errors="0" skipped="0" time="0.465" timestamp="2026-11-23T18:37:58" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="resumedAndSuspendedEmitFixedCorrelationFields" classname="com.chimali.fido2.util.performance.AndroidLookupTraceAsyncT122DeviceProbeTest" time="0.465" />
+  </testsuite>
+</testsuites>

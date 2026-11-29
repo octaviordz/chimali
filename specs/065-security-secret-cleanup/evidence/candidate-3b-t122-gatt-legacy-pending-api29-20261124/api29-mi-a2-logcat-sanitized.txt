@@ -1,0 +1,1 @@
+11-24 05:47:44.286 20353 20408 W Fido2   : AndroidFidoBleGattServerHost: Legacy GATT notification already pending

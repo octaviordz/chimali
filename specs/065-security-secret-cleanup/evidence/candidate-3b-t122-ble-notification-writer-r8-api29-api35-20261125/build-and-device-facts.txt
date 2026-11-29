@@ -1,0 +1,20 @@
+T122 BLE notification writer queue-overflow diagnosticRelease probe
+
+Frozen candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0; tree ea09d615a0386bf9ac4aef64b3356173d00e0774.
+Command: .\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.BleNotificationWriterDiagnosticReleaseT122Test' --console=plain --no-daemon
+Target package: com.chimali.diagnosticrelease; instrumentation package: com.chimali.test. The target asserted FLAG_DEBUGGABLE=false; diagnosticRelease is R8-minified/resource-shrunk and development-signed.
+
+Physical Mi A2: serial 2ac6876; Android 10/API 29; fingerprint xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys; 1 passed, zero failures/errors/skips.
+Android 15 AOSP ATD emulator: serial emulator-5554; API 35; fingerprint Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys; 1 passed, zero failures/errors/skips.
+
+Frozen BleNotificationWriter source SHA-256: 2F3B4C21CFA5C8675E12A700C128C0DA99D3F4FE0EF2C5641695148FF79F5996
+Probe source SHA-256: 2264179A4B008A1A9B72CCC77E37107F41BFF54D13DF2D953AE9C97C84846748
+Temporary diagnostic R8 probe-rules file SHA-256: 0041672D84DDBF1111389B7FE9BC6D2281D96BF5DB5AEBC23CE6708A2D998CBE
+Target APK SHA-256: CAB8EEF60527128E5CBCB6AA32D2DAD8AD2CA76AADE8578FA1FC9F140A4C04F5
+AndroidTest APK SHA-256: 882CF349E53E89A422643E7C710CA95B10D6893BAA4793FCC710F2C3F9F9967C
+R8 mapping SHA-256: 7A9B863F9B66CEE8CAA58AC15248B7A5203BF08AFB13D7FF49E77E6B9A8856BD
+Mi A2 XML SHA-256: 2877B258EFB3F27CD3B0396916B95A9148007C89495898B0AAF42DECB659A0E3
+API 35 emulator XML SHA-256: F142C6DBE1306851BCAFA2C42C4FEA026AD267E299B8096BA41B9D7884F13556
+Sanitized output SHA-256: E50D082E20CA513F8B6115819DC399E92F97CD8E4665411BF6EF1F664D91370A
+
+The temporary keep rule changed only the diagnosticRelease probe build input and is not retained in the working build configuration. The normal app package was not targeted; all test input was synthetic.

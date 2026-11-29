@@ -1,0 +1,8 @@
+
+com.chimali.security.MnemonicQrScannerDiagnosticT122ProbeTest:.
+
+Time: 0.044
+
+OK (1 test)
+
+

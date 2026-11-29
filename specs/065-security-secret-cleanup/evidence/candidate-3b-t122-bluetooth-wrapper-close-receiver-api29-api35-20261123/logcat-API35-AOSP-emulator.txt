@@ -1,0 +1,7 @@
+Device: AOSP Android 15/API 35 emulator
+Serial: emulator-5554
+Fixed diagnostic observed: True
+Synthetic exception marker observed: False
+Captured relevant Logcat lines:
+W/Fido2   ( 9056): close: failed to unregister BT state receiver: system operation failed
+

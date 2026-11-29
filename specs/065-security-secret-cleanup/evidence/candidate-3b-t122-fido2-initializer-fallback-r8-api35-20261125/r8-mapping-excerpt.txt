@@ -1,0 +1,14 @@
+com.chimali.fido2.Fido2Initializer -> com.chimali.fido2.Fido2Initializer:
+# {"id":"sourceFile","fileName":"Fido2Initializer.kt"}
+    10:32:void <clinit>():21:21 -> <clinit>
+    1:4:void <init>():20:20 -> <init>
+    4:16:void init(android.content.Context):47:47 -> init
+    4:16:void com.chimali.fido2.service.Fido2TransportServiceKt.clearStaleAuthenticationRequestNotification(android.content.Context):47 -> init
+    4:16:void init(android.content.Context):28 -> init
+    17:19:void init(android.content.Context):48:48 -> init
+    17:19:void com.chimali.fido2.service.Fido2TransportServiceKt.clearStaleAuthenticationRequestNotification(android.content.Context):48 -> init
+    17:19:void init(android.content.Context):28 -> init
+    20:24:void init(android.content.Context):30:30 -> init
+    25:40:boolean com.chimali.core.common.BuildVariantKt.isDebug():11:11 -> init
+    25:40:void init(android.content.Context):31 -> init
+    41:53:void init(android.content.Context):32:32 -> init

@@ -1,0 +1,5 @@
+Candidate 3b349c903db7fa495133d29e71d9ebc802980ef0 / ea09d615a0386bf9ac4aef64b3356173d00e0774
+Disposition rows: 56; census rows: 56; unique paths: 56
+Source SHA-256 values, usage IDs, and finding IDs match the census and candidate source inventory: 56/56
+All usage IDs resolve to the corresponding inventory file; mismatches: 0
+Distinct disposition finding IDs present in assessment: 71/71

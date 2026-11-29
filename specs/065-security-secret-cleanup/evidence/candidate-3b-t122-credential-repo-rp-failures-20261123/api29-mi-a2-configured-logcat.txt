@@ -1,0 +1,2 @@
+11-23 14:54:09.370 22941 22963 E Fido2   : CredentialRepository: Failed to save relying party
+11-23 14:54:09.376 22941 22963 E Fido2   : CredentialRepository: Failed to get RP

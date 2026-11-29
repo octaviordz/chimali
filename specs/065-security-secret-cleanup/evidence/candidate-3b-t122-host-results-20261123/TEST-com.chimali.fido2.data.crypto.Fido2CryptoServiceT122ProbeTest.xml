@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.crypto.Fido2CryptoServiceT122ProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-23T09:21:26.390Z" hostname="LOQ15IRX10-3" time="1.803">
+  <properties/>
+  <testcase name="providerExceptionsProduceOnlyFixedCryptoFailureMessages()" classname="com.chimali.fido2.data.crypto.Fido2CryptoServiceT122ProbeTest" time="1.792"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,3 @@
+serial=2ac6876
+model=Mi A2
+api=29

@@ -1,0 +1,1 @@
+adb -s emulator-5554 shell am instrument -w -e class com.chimali.security.BluetoothHidDeviceWrapperFallbackReleaseT122ProbeTest com.chimali.diagnosticrelease.test/androidx.test.runner.AndroidJUnitRunner

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-26T04:46:08" hostname="localhost">
+  <testsuite name="com.chimali.fido2.bluetooth.BluetoothAdapterStateWaiterConfiguredOutputT122ProbeTest" tests="1" failures="0" errors="0" skipped="0" time="2.539" timestamp="2026-11-26T04:46:08" hostname="localhost">
+    <properties>
+      <property name="device" value="AOSP ATD emulator API 35" />
+    </properties>
+    <testcase name="turningOnRetryDiagnosticsUseConfiguredDebugDestinations" classname="com.chimali.fido2.bluetooth.BluetoothAdapterStateWaiterConfiguredOutputT122ProbeTest" time="2.539" />
+  </testsuite>
+</testsuites>

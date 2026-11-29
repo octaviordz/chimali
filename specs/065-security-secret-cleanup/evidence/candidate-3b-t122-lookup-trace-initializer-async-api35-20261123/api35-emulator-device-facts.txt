@@ -1,0 +1,3 @@
+Device: Android AOSP emulator emulator-5554
+Android API: 35
+Build fingerprint: Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys

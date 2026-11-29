@@ -1,0 +1,7 @@
+Device: Xiaomi Mi A2, Android 10/API 29
+Serial: 2ac6876
+Fixed diagnostic observed: True
+Synthetic address marker observed: False
+Captured relevant Logcat lines:
+W/Fido2   (27085): connect: BluetoothAdapter not available
+

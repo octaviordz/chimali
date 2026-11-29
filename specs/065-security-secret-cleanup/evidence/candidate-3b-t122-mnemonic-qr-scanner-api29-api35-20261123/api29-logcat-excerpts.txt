@@ -1,0 +1,4 @@
+E/Fido2   (12091): Camera bind failed
+E/Fido2   (12091): Failed to unbind camera on release
+E/Fido2   (12174): Camera bind failed
+E/Fido2   (12174): Failed to unbind camera on release

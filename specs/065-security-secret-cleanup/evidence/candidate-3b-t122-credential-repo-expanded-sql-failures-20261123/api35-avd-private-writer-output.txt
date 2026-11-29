@@ -1,0 +1,7 @@
+2026-11-23T16:13:51.385720 E/Fido2: CredentialRepository: Failed to delete credential
+2026-11-23T16:13:51.390758 E/Fido2: CredentialRepository: Failed to update credential signing counter
+2026-11-23T16:13:51.397069 E/Fido2: CredentialRepository: Failed to read credential signing counter
+2026-11-23T16:13:51.403747 E/Fido2: CredentialRepository: Credential creation validation failed
+2026-11-23T16:13:51.418157 E/Fido2: CredentialRepository: Failed to save relying party
+2026-11-23T16:13:51.444131 E/Fido2: CredentialRepository: Failed to update relying party
+2026-11-23T16:13:51.450161 E/Fido2: CredentialRepository: Failed to get RP

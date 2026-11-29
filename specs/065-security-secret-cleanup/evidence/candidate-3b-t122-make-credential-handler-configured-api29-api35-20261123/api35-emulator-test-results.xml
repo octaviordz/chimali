@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-23T16:21:31" hostname="localhost">
+  <testsuite name="com.chimali.fido2.ctap2.Ctap2MakeCredentialHandlerConfiguredT122DeviceTest" tests="1" failures="0" errors="0" skipped="0" time="1.110" timestamp="2026-11-23T16:21:31" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="invalidCborDiagnosticUsesFixedConfiguredMessage" classname="com.chimali.fido2.ctap2.Ctap2MakeCredentialHandlerConfiguredT122DeviceTest" time="1.110" />
+  </testsuite>
+</testsuites>

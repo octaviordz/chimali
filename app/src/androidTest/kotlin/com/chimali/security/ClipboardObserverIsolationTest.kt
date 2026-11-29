@@ -2,6 +2,7 @@ package com.chimali.security
 
 import android.os.Process
 import androidx.test.platform.app.InstrumentationRegistry
+import com.chimali.coverage.RoutineCoverageExcluded
 import java.io.FileInputStream
 import java.util.UUID
 import org.json.JSONObject
@@ -12,6 +13,7 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /** Host-controller-driven preflight for observer separation and metadata-only controls. */
+@RoutineCoverageExcluded
 class ClipboardObserverIsolationTest {
     @Test
     fun observerControlsRunOutsideTargetProcessAndExposeOnlyClassification() {

@@ -1,0 +1,12 @@
+serial=2ac6876
+model=Mi_A2
+sdk=29
+release=10
+fingerprint=xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+target_package=com.chimali.diagnosticrelease
+target_non_debuggable=true
+instrumentation_package=com.chimali.diagnosticrelease.test
+instrumentation_result=OK (1 test)
+run_id=SEC065_RUN_DIRECT_SINK_1795495290702
+process_id=17173
+packages_removed=true; no log buffers cleared

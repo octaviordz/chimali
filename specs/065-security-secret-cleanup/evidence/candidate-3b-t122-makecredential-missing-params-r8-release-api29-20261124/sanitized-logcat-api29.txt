@@ -1,0 +1,5 @@
+Sanitized Logcat excerpt retained from the instrumented test run.
+Only Android TestRunner start/finish lines were emitted; the application private diagnostic file was read by the test and is not retained.
+
+11-24 15:45:51.197 30975 30996 I TestRunner: started: missingPublicKeyParametersUsesFixedReleaseDiagnosticWithoutRequestValues(com.chimali.security.Ctap2MakeCredentialMissingParamsReleaseT122ProbeTest)
+11-24 15:45:51.232 30975 30996 I TestRunner: finished: missingPublicKeyParametersUsesFixedReleaseDiagnosticWithoutRequestValues(com.chimali.security.Ctap2MakeCredentialMissingParamsReleaseT122ProbeTest)

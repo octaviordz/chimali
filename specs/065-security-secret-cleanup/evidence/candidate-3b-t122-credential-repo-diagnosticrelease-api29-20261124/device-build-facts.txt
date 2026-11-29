@@ -1,0 +1,16 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Host date: 
+2026-11-24 06:35:13 UTC
+Device: Xiaomi Mi A2, physical, API 
+29
+Device model: 
+Mi A2
+Target package: com.chimali.diagnosticrelease
+Test package: com.chimali.diagnosticrelease.test
+App APK SHA-256: 
+B3D1C6403A6DFD771682D8DF30EE2C93DB94B2DBB180D07BAFB3BF20ACB176F0
+Instrumentation APK SHA-256: 
+4FFB06BC21FFCEA4E953460F0A322797A8F37AFA69D8DF15D88B7E5A630CC7ED
+Probe marker: SEC065_T122_CREDREPO_SQLITE_RELEASE_API29_20261124J
+Probe uses temporary test-only broad keep rules; it is not production R8 evidence.

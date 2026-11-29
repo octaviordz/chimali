@@ -1,0 +1,15 @@
+Build: :app:assembleDiagnosticDebug :app:packageDiagnosticDebugAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticDebug
+adb -s emulator-5554 install -r app-diagnosticDebug.apk
+adb -s emulator-5554 install -r app-diagnosticDebug-androidTest.apk
+adb -s emulator-5554 shell atrace --async_start -a com.chimali.diagnosticdebug sched
+adb -s emulator-5554 shell am instrument -w -e class com.chimali.security.AndroidLookupTraceDeferredTerminalProbeTest com.chimali.diagnosticdebug.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5554 shell run-as com.chimali.diagnosticdebug cat files/sec065-lookup-deferred-terminal.txt
+adb -s emulator-5554 shell atrace --async_stop
+adb -s 2ac6876 install -r app-diagnosticDebug.apk
+adb -s 2ac6876 install -r app-diagnosticDebug-androidTest.apk
+adb -s 2ac6876 shell atrace --async_start -a com.chimali.diagnosticdebug sched
+adb -s 2ac6876 shell am instrument -w -e class com.chimali.security.AndroidLookupTraceDeferredTerminalProbeTest com.chimali.diagnosticdebug.test/androidx.test.runner.AndroidJUnitRunner
+adb -s 2ac6876 shell run-as com.chimali.diagnosticdebug cat files/sec065-lookup-deferred-terminal.txt
+adb -s 2ac6876 shell atrace --async_stop
+Filtered system trace retention: only S/F events for Fido2.Registration.SettingsLookup.Coroutine with synthetic cookie 149.
+Both diagnostic packages uninstalled after each run; package-path verification follows.

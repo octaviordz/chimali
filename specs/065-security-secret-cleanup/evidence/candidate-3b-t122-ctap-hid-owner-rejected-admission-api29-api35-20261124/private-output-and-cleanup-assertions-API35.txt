@@ -1,0 +1,1 @@
+Queue-saturation assertions: exactly one busy callback; the rejected payload/channel were zeroed; all eight admitted requests remained owned until cleanup; private output omitted all markers. Stale-session assertions: no busy callback or handler invocation; payload/channel were zeroed; private output omitted the marker.

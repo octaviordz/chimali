@@ -1,0 +1,3 @@
+Result: JUnit 1/1 passed, zero failures/errors/skips.
+Test assertions passed: legacy migration IOException returned current value 37; legacy value remained present; fixed fallback diagnostic present in configured private log; synthetic marker absent from private log and process Logcat; fixed fallback diagnostic absent from Logcat.
+Scope: diagnosticRelease test package and APK built with temporary test-only R8 keep seams; not a production signing/mapping claim.

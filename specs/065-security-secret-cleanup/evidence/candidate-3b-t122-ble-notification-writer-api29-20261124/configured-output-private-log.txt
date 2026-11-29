@@ -1,0 +1,6 @@
+2026-11-24T13:08:33.085 W/Fido2: BleNotificationWriter: Queue capacity exceeded (0 + 1027 > 1026); aborting session
+2026-11-24T13:08:33.301 E/Fido2: BleNotificationWriter: GATT notification send failed — stalling session
+2026-11-24T13:08:33.313 E/Fido2: BleNotificationWriter: Delivery callback failed
+2026-11-24T13:08:33.329 E/Fido2: BleNotificationWriter: Failed to initiate GATT notification
+2026-11-24T13:08:33.487 E/Fido2: BleNotificationWriter: GATT notification initiation failed
+2026-11-24T13:08:38.644 E/Fido2: BleNotificationWriter: Notification timed out after 5000ms

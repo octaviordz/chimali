@@ -1,0 +1,10 @@
+Build: :app:assembleDiagnosticDebug :app:packageDiagnosticDebugAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticDebug
+adb -s emulator-5554 install -r app-diagnosticDebug.apk and app-diagnosticDebug-androidTest.apk
+adb -s emulator-5554 shell am instrument -w -e class com.chimali.security.AndroidLookupTraceOutcomeProbeTest com.chimali.diagnosticdebug.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5554 shell run-as com.chimali.diagnosticdebug cat files/sec065-lookup-terminal-outcomes.txt
+api35-emulator post-run package path checks: absent
+adb -s 2ac6876 install -r app-diagnosticDebug.apk and app-diagnosticDebug-androidTest.apk
+adb -s 2ac6876 shell am instrument -w -e class com.chimali.security.AndroidLookupTraceOutcomeProbeTest com.chimali.diagnosticdebug.test/androidx.test.runner.AndroidJUnitRunner
+adb -s 2ac6876 shell run-as com.chimali.diagnosticdebug cat files/sec065-lookup-terminal-outcomes.txt
+api29-mi-a2 post-run package path checks: absent
+No Logcat buffer clearing; each synthetic session ID is generated uniquely with System.nanoTime().

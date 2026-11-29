@@ -1,0 +1,2 @@
+2026-11-23T13:46:39.661 E/Fido2: SecurityException in getProfileProxy - missing BLUETOOTH_CONNECT permission?
+2026-11-23T13:46:39.672 E/Fido2: Bluetooth HID transport connection failed

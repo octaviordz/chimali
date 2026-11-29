@@ -1,0 +1,9 @@
+Serial: emulator-5554; API 35 AOSP
+Frozen candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0 / ea09d615a0386bf9ac4aef64b3356173d00e0774
+Attempt: synthetic current-log symlink to /dev/full; direct instrumentation expected the LocalCrashReportingLogWriter sink-write fallback.
+Observed: test failed its branch-specific assertion; the classified fallback was `local log unavailable`, meaning the failure occurred before sink.writeUtf8/flush. The sink-write catch was not exercised.
+This is a probe limitation, not a product behavior failure. The candidate write-failure branch remains Unverified.
+No assertion from this failed attempt is claimed as marker-redaction evidence. Test finally removed its app-private temporary directory.
+Diagnostic app and instrumentation packages were uninstalled after the attempt; normal com.chimali package untouched.
+Production source SHA-256: AC8BB158F7ADE974F93937006A50B839830BE530E11A0EF8B547AF3E43C32036
+Temporary test source SHA-256: D5F62E434419533ADD3DC42684B75FC6C4009840EE968A8F678C55ACBDFB0E55

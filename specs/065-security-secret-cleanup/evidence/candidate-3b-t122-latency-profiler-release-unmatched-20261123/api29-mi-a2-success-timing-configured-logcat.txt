@@ -1,0 +1,1 @@
+D/Fido2   ( 6790): [NFR-PERF-030][local-handoff] MakeCredential = 25ms (Total: 25ms, User: 0ms, HID reports accepted: true)

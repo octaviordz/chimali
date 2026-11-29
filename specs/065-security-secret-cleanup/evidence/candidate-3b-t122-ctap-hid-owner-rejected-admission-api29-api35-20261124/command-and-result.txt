@@ -1,0 +1,5 @@
+Candidate: commit 3b349c903db7fa495133d29e71d9ebc802980ef0 / tree ea09d615a0386bf9ac4aef64b3356173d00e0774.
+Test class: com.chimali.fido2.data.transport.CtapHidRequestOwnerRejectedAdmissionT122ProbeTest
+Tests: queueSaturationReportsBusyAndErasesRejectedOwner; staleGenerationIsSilentlyRejectedAndErasedWithoutBusyResponse.
+API 29: ANDROID_SERIAL=2ac6876; :feature:fido2:connectedAndroidTest filtered to the class; 2 passed, 0 failures/errors/skipped.API 35 AOSP ATD: ANDROID_SERIAL=emulator-5554; same filtered Gradle invocation; 2 passed, 0 failures/errors/skipped.
+Full device Logcat was not retained; per-test captures were searched for markers and the fixed cancellation label, with no matches; sanitized runner boundaries are retained.

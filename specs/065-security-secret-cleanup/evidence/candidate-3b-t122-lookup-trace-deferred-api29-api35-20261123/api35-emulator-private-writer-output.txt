@@ -1,0 +1,8 @@
+2026-11-23T13:10:22.367513 I/Fido2: event=lookup_mapping process_session=SEC065_T122_LOOKUP_DEFERRED_71175366004986 operation_cookie=73 lookup_trace_cookie=109 accepted=true
+2026-11-23T13:10:22.371409 I/Fido2: event=coroutine_resume process_session=SEC065_T122_LOOKUP_DEFERRED_71175366004986 operation_cookie=73 lookup_trace_cookie=109 segment_cookie=149 thread_id=13693 paired=true
+2026-11-23T13:10:22.375374 I/Fido2: event=coroutine_suspend process_session=SEC065_T122_LOOKUP_DEFERRED_71175366004986 operation_cookie=73 lookup_trace_cookie=109 segment_cookie=149 thread_id=13693 paired=true
+2026-11-23T13:10:22.379075 I/Fido2: event=lookup_terminal process_session=SEC065_T122_LOOKUP_DEFERRED_71175366004986 operation_cookie=73 lookup_trace_cookie=109 outcome=returned valid=true complete=true
+I/Fido2   (13678): event=lookup_mapping process_session=SEC065_T122_LOOKUP_DEFERRED_71175366004986 operation_cookie=73 lookup_trace_cookie=109 accepted=true
+I/Fido2   (13678): event=coroutine_resume process_session=SEC065_T122_LOOKUP_DEFERRED_71175366004986 operation_cookie=73 lookup_trace_cookie=109 segment_cookie=149 thread_id=13693 paired=true
+I/Fido2   (13678): event=coroutine_suspend process_session=SEC065_T122_LOOKUP_DEFERRED_71175366004986 operation_cookie=73 lookup_trace_cookie=109 segment_cookie=149 thread_id=13693 paired=true
+I/Fido2   (13678): event=lookup_terminal process_session=SEC065_T122_LOOKUP_DEFERRED_71175366004986 operation_cookie=73 lookup_trace_cookie=109 outcome=returned valid=true complete=true

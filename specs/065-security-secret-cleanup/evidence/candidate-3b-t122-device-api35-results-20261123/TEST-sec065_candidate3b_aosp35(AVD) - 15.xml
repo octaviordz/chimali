@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-23T09:29:18" hostname="localhost">
+  <testsuite name="com.chimali.fido2.util.performance.Fido2InitializerT122DeviceProbeTest" tests="1" failures="0" errors="0" skipped="0" time="0.168" timestamp="2026-11-23T09:29:18" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5556" />
+    </properties>
+    <testcase name="initializedCandidateWritersCaptureSyntheticLookupEvents" classname="com.chimali.fido2.util.performance.Fido2InitializerT122DeviceProbeTest" time="0.168" />
+  </testsuite>
+</testsuites>

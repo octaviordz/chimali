@@ -1,0 +1,6 @@
+Candidate-bound source: commit 3b349c903db7fa495133d29e71d9ebc802980ef0 / tree ea09d615a0386bf9ac4aef64b3356173d00e0774.
+Test: com.chimali.fido2.data.transport.CtapHidRequestOwnerCancellationT122ProbeTest#downstreamCancellationUsesFixedDiagnosticAndErasesRequest
+API 35 AOSP ATD: ANDROID_SERIAL=emulator-5554; .\gradlew.bat :feature:fido2:connectedAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.data.transport.CtapHidRequestOwnerCancellationT122ProbeTest' --console=plain --no-daemon
+Physical Mi A2/API 29: ANDROID_SERIAL=2ac6876; same Gradle invocation.
+Both runs: 1 test passed, 0 failures/errors/skips.
+The only candidate-worktree source addition was this temporary androidTest probe, archived here; production source was not modified.

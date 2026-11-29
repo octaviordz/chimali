@@ -1,0 +1,8 @@
+[2ac6876]
+sdk=29
+release=10
+model=Mi A2
+[emulator-5554]
+sdk=35
+release=15
+model=Android ATD built for x86_64

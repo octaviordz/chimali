@@ -1,0 +1,4 @@
+# Temporary probe rule used only for this isolated diagnosticRelease test.
+-keep class com.chimali.core.database.EncryptedDriverFactory { *; }
+
+The app remained R8-minified and resource-shrunk, but this temporary keep seam is not the exact production R8 mapping or keep configuration. The original rule file was restored after the test.

@@ -1,0 +1,11 @@
+Observed API35 assertions from TEST-API35-AOSP.xml and probe-test.kt:
+- 1 test passed, zero failures/errors/skips.
+- BLUETOOTH_CONNECT was revoked from target com.chimali.diagnosticrelease.
+- Exception outcome is escaped_security_exception.
+- Sanitized stack frame contains android.bluetooth.BluetoothHidDevice.unregisterApp.
+- getProfileProxy permission-denial message absent from newly appended configured private log and target-PID Logcat.
+- Bluetooth HID transport connection-failure message absent from newly appended configured private log and target-PID Logcat.
+- password= absent from newly appended configured private log and target-PID Logcat.
+
+API29: 1 test skipped because BLUETOOTH_CONNECT is a runtime permission only from API31; no API29 behavior is claimed.
+This records a missing-diagnostic/uncaught exception branch; it is not a successful handling claim.

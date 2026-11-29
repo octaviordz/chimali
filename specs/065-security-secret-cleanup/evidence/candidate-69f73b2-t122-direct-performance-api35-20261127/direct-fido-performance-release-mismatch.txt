@@ -1,0 +1,21 @@
+
+com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest:
+Error in directPerformanceLogcatSinkEmitsOnlyFixedOperationAndTimingFields(com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest):
+java.lang.AssertionError: The fixed MakeCredential operation label must reach Logcat
+	at org.junit.Assert.fail(r8-map-id-a4a804da7bfa0008b8e1ebc7689e44622bf7745a548b8f9dea71fb236248623b:11)
+	at org.junit.Assert.assertTrue(r8-map-id-a4a804da7bfa0008b8e1ebc7689e44622bf7745a548b8f9dea71fb236248623b:3)
+	at com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest.directPerformanceLogcatSinkEmitsOnlyFixedOperationAndTimingFields(r8-map-id-a4a804da7bfa0008b8e1ebc7689e44622bf7745a548b8f9dea71fb236248623b:222)
+
+
+Time: 2.972
+There was 1 failure:
+1) directPerformanceLogcatSinkEmitsOnlyFixedOperationAndTimingFields(com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest)
+java.lang.AssertionError: The fixed MakeCredential operation label must reach Logcat
+	at org.junit.Assert.fail(r8-map-id-a4a804da7bfa0008b8e1ebc7689e44622bf7745a548b8f9dea71fb236248623b:11)
+	at org.junit.Assert.assertTrue(r8-map-id-a4a804da7bfa0008b8e1ebc7689e44622bf7745a548b8f9dea71fb236248623b:3)
+	at com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest.directPerformanceLogcatSinkEmitsOnlyFixedOperationAndTimingFields(r8-map-id-a4a804da7bfa0008b8e1ebc7689e44622bf7745a548b8f9dea71fb236248623b:222)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

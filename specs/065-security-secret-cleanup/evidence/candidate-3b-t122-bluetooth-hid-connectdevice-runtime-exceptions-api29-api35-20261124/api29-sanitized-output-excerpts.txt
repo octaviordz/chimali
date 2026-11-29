@@ -1,0 +1,6 @@
+11-24 22:22:07.132 19779 19801 I T122ProbeEvidence: private-writer: 2026-11-24T22:22:07.074 E/Fido2: Bluetooth HID host connection failed
+11-24 22:22:07.136 19779 19801 I T122ProbeEvidence: product-logcat: E/Fido2   (19779): Bluetooth HID host connection failed
+11-24 22:22:07.595 19779 19801 I T122ProbeEvidence: private-writer: 2026-11-24T22:22:07.539 E/Fido2: Bluetooth HID host connection request was invalid
+11-24 22:22:07.596 19779 19801 I T122ProbeEvidence: product-logcat: E/Fido2   (19779): Bluetooth HID host connection request was invalid
+11-24 22:22:07.354 19779 19801 I T122ProbeEvidence: private-writer: 2026-11-24T22:22:07.311 E/Fido2: Bluetooth HID host connection failed
+11-24 22:22:07.356 19779 19801 I T122ProbeEvidence: product-logcat: E/Fido2   (19779): Bluetooth HID host connection failed | I/T122ProbeEvidence(19779): private-writer: 2026-11-24T22:22:07.074 E/Fido2: Bluetooth HID host connection failed | I/T122ProbeEvidence(19779): product-logcat: E/Fido2   (19779): Bluetooth HID host connection failed | E/Fido2   (19779): Bluetooth HID host connection failed

@@ -3,6 +3,7 @@ package com.chimali.fido2.presentation.management
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.ViewModelStore
@@ -110,7 +111,7 @@ class CredentialListScreenTest {
             CredentialListScreen(viewModel = viewModel, onNavigateUp = {})
         }
 
-        composeTestRule.onNodeWithText("No passkeys found.").assertIsDisplayed()
+        composeTestRule.onNodeWithText("No passkeys yet.").assertIsDisplayed()
     }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
@@ -126,8 +127,14 @@ class CredentialListScreenTest {
             CredentialListScreen(viewModel = viewModel, onNavigateUp = {})
         }
 
-        // Wait for coroutines and UI to settle
-        composeTestRule.waitForIdle()
+        // The ViewModel's initial credential load starts after its query debounce; Compose idleness
+        // alone does not wait for that delayed repository result.
+        composeTestRule.waitUntil(timeoutMillis = 5_000) {
+            composeTestRule
+                .onAllNodesWithText("testuser")
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
 
         composeTestRule.onNodeWithText("testuser").assertIsDisplayed()
         composeTestRule.onNodeWithText("example.com").assertIsDisplayed()

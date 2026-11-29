@@ -1,0 +1,2 @@
+AOSP ATD/API 35: configured Logcat observed fixed diagnostic: Discarded request after its wallet owner was fenced
+Synthetic cancellation marker absent, confirmed by instrumentation assertion.

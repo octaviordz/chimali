@@ -1,0 +1,23 @@
+
+com.chimali.security.ProcessTransportSelectionDiagnosticReleaseTest:
+Error in activationFailureUsesConfiguredReleasePrivateWriterOnly(com.chimali.security.ProcessTransportSelectionDiagnosticReleaseTest):
+java.lang.NoClassDefFoundError: Failed resolution of: Lcom/chimali/fido2/data/transport/BluetoothCapabilityChecker;
+	at com.chimali.security.ProcessTransportSelectionDiagnosticReleaseTest.activationFailureUsesConfiguredReleasePrivateWriterOnly(r8-map-id-af19fdea37f86dc80077ab8d83f08f643b72eb1b352fc10459d259bee6e06ee7:1)
+	... 32 trimmed
+Caused by: java.lang.ClassNotFoundException: com.chimali.fido2.data.transport.BluetoothCapabilityChecker
+	... 34 more
+
+
+Time: 0.032
+There was 1 failure:
+1) activationFailureUsesConfiguredReleasePrivateWriterOnly(com.chimali.security.ProcessTransportSelectionDiagnosticReleaseTest)
+java.lang.NoClassDefFoundError: Failed resolution of: Lcom/chimali/fido2/data/transport/BluetoothCapabilityChecker;
+	at com.chimali.security.ProcessTransportSelectionDiagnosticReleaseTest.activationFailureUsesConfiguredReleasePrivateWriterOnly(r8-map-id-af19fdea37f86dc80077ab8d83f08f643b72eb1b352fc10459d259bee6e06ee7:1)
+	... 32 trimmed
+Caused by: java.lang.ClassNotFoundException: com.chimali.fido2.data.transport.BluetoothCapabilityChecker
+	... 34 more
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

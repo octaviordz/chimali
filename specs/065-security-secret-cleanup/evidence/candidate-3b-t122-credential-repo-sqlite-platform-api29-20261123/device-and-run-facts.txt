@@ -1,0 +1,21 @@
+candidate=3b349c903db7fa495133d29e71d9ebc802980ef0
+tree=ea09d615a0386bf9ac4aef64b3356173d00e0774
+serial=2ac6876
+model=Mi A2
+manufacturer=Xiaomi
+sdk=29
+release=10
+fingerprint=xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+synthetic_marker=SEC065_T122_CREDREPO_SQLITE_API29_20261123A
+instrumentation_class=com.chimali.security.CredentialRepositoryAggregateFailureConfiguredT122ProbeTest
+instrumentation_exit=0
+junit=1 test, 0 failures, 0 errors, 0 skipped
+process_pid=20719
+sqlite_log_lines=9
+marker_or_uppercase_hex_matches=0 (asserted in test)
+temporary_app_and_test_packages=absent after Gradle task
+Build command: .\gradlew.bat :app:assembleDiagnosticDebug :app:packageDiagnosticDebugAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticDebug --console=plain
+Run command: .\gradlew.bat :app:connectedDiagnosticDebugAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticDebug '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.CredentialRepositoryAggregateFailureConfiguredT122ProbeTest' '-Pandroid.testInstrumentationRunnerArguments.syntheticMarker=SEC065_T122_CREDREPO_SQLITE_API29_20261123A' --console=plain
+Gradle wrapper=9.6.0
+App APK SHA-256=6F66442BCC02759AA6C73FDE74513C44B7C53747D269D2B8FA2BACF089FDB752
+Instrumentation APK SHA-256=D056409CCF5F2DA27061D1438D48064C1CF2CA9BDAD127EADF006FA6F257BC9E

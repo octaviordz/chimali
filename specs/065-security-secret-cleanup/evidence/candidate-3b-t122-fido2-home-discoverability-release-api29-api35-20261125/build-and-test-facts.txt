@@ -1,0 +1,10 @@
+Variant: diagnosticRelease; non-debuggable, R8-minified and resource-shrunk, development-signed; isolated .diagnosticrelease package.
+Temporary R8 test seam kept Fido2HomeScreenKt methods callable for reflection; the production source was unchanged.
+App APK SHA-256: 2C427EDECB6AE15A26D6180817891DC9C48C17CBD7F23A9130EF86B4B8071E02
+Instrumentation APK SHA-256: 560728D2576FEF6EAA76BC9C478984318541B78BE98D18B3B47A69E71E43D210
+R8 mapping SHA-256: 064E7A41F73AD95071EBC5F29C39B01E56242F4E75EC0E05A04CE8FCDD028026
+Temporary test source SHA-256: D445DF723B8B3B091BE6258602590E022169489F31440229FE87118070CD03A7
+Temporary diagnostic keep-rules file SHA-256: 67F8158BA39343BD983AE815E9DB4775A955AD5A020955AE4038DE76CB33999B
+Gradle: 9.6.0; JVM: Android Studio JBR 25.0.4.
+Invocation: .\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest --console=plain --no-daemon --rerun-tasks -PchimaliTestBuildType=diagnosticRelease -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.Fido2HomeDiscoverabilityReleaseProbeTest
+Gradle result: BUILD SUCCESSFUL; 452 tasks executed; exactly one selected test passed per connected cohort.

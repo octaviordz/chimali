@@ -1,0 +1,14 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Candidate source: app/src/main/kotlin/com/chimali/MainActivity.kt SHA-256 62059B98D1B86964D582004252C348FAE220F7E60DCA742E5296E8241A05AC9E
+Temporary probe source SHA-256: ACA2A91FB8A8D314DA4938B3568BB3DDF7CA4DADE93674110E62867B42D639CF
+Temporary test manifest SHA-256: BA8A6BD5DECAC532E5A8AEA11347EA31E1046DE78E8CF57B792C229774A5FD10
+App build variant/package: diagnosticDebug / com.chimali.diagnosticdebug
+Instrumentation package: com.chimali.diagnosticdebug.test
+App APK SHA-256: 6F66442BCC02759AA6C73FDE74513C44B7C53747D269D2B8FA2BACF089FDB752
+Instrumentation APK SHA-256: 89BE83959DDE9296785D7795B5ACBD0362FD1154AD91708B7A1F86735A5ADFBB
+Command: .\gradlew.bat :app:connectedDiagnosticDebugAndroidTest --no-configuration-cache --console=plain -PchimaliTestBuildType=diagnosticDebug -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.T121MainActivityForegroundOwnerProbeTest
+Android runtime permissions: Bluetooth/location/notification prompts were denied; no permissions were granted for this probe.
+Device 1: physical Xiaomi Mi A2, Android 10, API 29, serial sanitized as Mi A2 API 29.
+Device 2: AOSP Android 15 ATD x86_64 emulator, API 35, serial sanitized as AOSP API 35 emulator.
+Both candidate APK package IDs were removed by Gradle after the run; production package com.chimali remained installed. The probe used no wallet seed or personal data; initialize=false registered owner jobs only, provider.clearSession and job cancellation ran in finally.

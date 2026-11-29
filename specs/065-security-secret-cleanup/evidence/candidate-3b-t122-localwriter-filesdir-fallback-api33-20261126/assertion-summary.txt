@@ -1,0 +1,5 @@
+Cohort: Physical Moto G Stylus 5G (2022), Android 13/API 33
+Result: 1 test passed; zero failures, errors, or skips; test duration 0.116 seconds.
+Assertions: Startup-configured LocalCrashReportingLogWriter encountered a regular-file blocker at the isolated diagnosticRelease package's actual filesDir/logs path. System.err contained the fixed local-log-unavailable fallback and omitted the synthetic marker, app files path, and filesystem error detail. Target-PID Logcat omitted both the marker and CTAPHID_INIT diagnostic.
+Cleanup: Test finally block restored System.err and the prior isolated logs directory. Gradle reported success. pm path for com.chimali.diagnosticrelease returned no installed package after the run.
+No raw Logcat capture, raw System.err capture, or APK binaries are retained.

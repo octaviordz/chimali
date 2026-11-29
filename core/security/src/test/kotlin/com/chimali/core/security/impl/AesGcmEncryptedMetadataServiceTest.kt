@@ -56,6 +56,27 @@ class AesGcmEncryptedMetadataServiceTest {
     }
 
     @Test
+    fun `encrypt erases nonce when provider rejects the provisioned key`() {
+        val invalidKey = ByteArray(15) { 1 }
+        val plaintext = "synthetic-encryption-input".toByteArray()
+        val ownedBuffers = mutableListOf<ByteArray>()
+        service.provisionKey(invalidKey)
+
+        try {
+            assertFailsWith<java.security.InvalidKeyException> {
+                service.encryptObserved(plaintext, null) { ownedBuffers.addAll(it) }
+            }
+
+            assertEquals(1, ownedBuffers.size)
+            assertTrue(ownedBuffers.single().all { it == 0.toByte() })
+            assertArrayEquals("synthetic-encryption-input".toByteArray(), plaintext)
+        } finally {
+            invalidKey.fill(0)
+            plaintext.fill(0)
+        }
+    }
+
+    @Test
     fun `decrypt erases nonce and ciphertext slice after successful decryption`() {
         val plaintext = "synthetic-decrypted-metadata".toByteArray()
         val associatedData = "synthetic-rp-context".toByteArray()

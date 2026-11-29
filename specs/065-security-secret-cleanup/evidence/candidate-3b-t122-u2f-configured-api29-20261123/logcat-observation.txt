@@ -1,0 +1,7 @@
+Device: Xiaomi Mi A2, Android 10/API 29 (serial 2ac6876)
+Filter: process Logcat captured immediately after isolated instrumentation run
+Observed configured Fido2Initializer Logcat output:
+D/Fido2 (21338): CTAPHID_MSG payload length=41
+D/Fido2 (21338): CTAPHID_MSG U2F INS=0xfe unknown — returning SW_INS_NOT_SUPPORTED
+Synthetic APDU payload marker present in filtered Logcat: no
+The emitted length is 4 bytes of APDU header plus the 37-byte synthetic payload; no payload bytes or marker value were emitted.

@@ -1,0 +1,5 @@
+attempt=06 condition=fresh install; first instrumentation invocation
+result=NOT_RUN setup=TARGET_APK_INSTALL_STALLED
+Target: com.chimali.diagnosticrelease.t122probe
+Test: com.chimali.diagnosticrelease.t122probe.test
+The target APK adb install process remained live for over five minutes with near-zero CPU. The handset remained ADB-responsive, awake, and reported 7.8 GB free on /data; PackageManager produced no install log, and pm path returned no installed probe package. The instrumentation command was never reached. The stuck ADB install client was stopped; this is excluded from the deletion timeout denominator.

@@ -1,0 +1,8 @@
+
+com.chimali.security.AndroidLookupTraceInitializerAsyncProbeTest:.
+
+Time: 0.093
+
+OK (1 test)
+
+

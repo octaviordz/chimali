@@ -1,0 +1,3 @@
+11-23 19:53:05.920  9315  9337 I TestRunner: started: migrationWriteFailureLogsFixedFallbackAndPreservesLegacyValue(com.chimali.fido2.data.repository.Fido2SettingsMigrationWriteFailureT122DeviceTest)
+11-23 19:53:07.485  9315  9337 E Fido2   : Failed to read legacy EncryptedSharedPreferences for FIDO2 settings — treating as missing
+11-23 19:53:07.795  9315  9337 I TestRunner: finished: migrationWriteFailureLogsFixedFallbackAndPreservesLegacyValue(com.chimali.fido2.data.repository.Fido2SettingsMigrationWriteFailureT122DeviceTest)

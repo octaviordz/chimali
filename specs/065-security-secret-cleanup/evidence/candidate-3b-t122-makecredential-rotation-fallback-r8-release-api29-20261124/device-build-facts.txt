@@ -1,0 +1,10 @@
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Target: com.chimali.diagnosticrelease; diagnosticRelease, non-debuggable, R8-minified/resource-shrunk, development-signed; not production delivery.
+Target APK SHA-256: 677b583607cb2d4ae9a4821e64da0e755a1576cebea94803a9885671ec5a5f61
+Instrumentation APK SHA-256: f5d19042595ea6f3130f1b6042b16b98828a32317c8a55f01bcd87c7fd502d90
+Temporary test-only keep rules preserve Fido2Initializer, Ctap2MakeCredentialHandler, CborCodec, HidReportParser, Fido2UiEventBus, CeremonyLock, and RawCtapResult for reflective invocation. These target classes are not fully obfuscated; the remainder of the app target is R8-minified. Exact keep rules and relevant mapping lines are retained.
+Device: Xiaomi Mi A2 (jasmine_sprout), Android 10/API 29, MIUI V11.0.28.0.QDIMIXM, build fingerprint xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+Test: com.chimali.security.Ctap2MakeCredentialFallbackReleaseT122ProbeTest#handlerFailureUsesRotatedPrivateFileThenFixedStderrFallback
+Result: 1 passed, 0 failed/errors/skipped, 0.152 s.
+Handler source SHA-256: c0df52db3df34eebdc53395e123848b1422e4d0380809ed7cd3ae258350172d0

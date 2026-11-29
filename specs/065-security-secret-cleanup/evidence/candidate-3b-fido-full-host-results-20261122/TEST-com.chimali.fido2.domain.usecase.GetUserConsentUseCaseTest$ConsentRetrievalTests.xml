@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentRetrievalTests" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-23T05:28:42.836Z" hostname="LOQ15IRX10-3" time="0.079">
+  <properties/>
+  <testcase name="should retrieve consent records by rp id()" classname="com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentRetrievalTests" time="0.056"/>
+  <testcase name="should erase accepted consent owner when downstream collector fails()" classname="com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentRetrievalTests" time="0.006"/>
+  <testcase name="should retrieve consent records by time range()" classname="com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentRetrievalTests" time="0.005"/>
+  <testcase name="should retrieve consent records by operation type()" classname="com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentRetrievalTests" time="0.003"/>
+  <testcase name="should retrieve recent consent records()" classname="com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentRetrievalTests" time="0.003"/>
+  <testcase name="should retrieve consent records by credential id()" classname="com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentRetrievalTests" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

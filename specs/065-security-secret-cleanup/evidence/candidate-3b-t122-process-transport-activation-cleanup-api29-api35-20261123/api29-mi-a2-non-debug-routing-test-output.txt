@@ -1,0 +1,8 @@
+
+com.chimali.fido2.data.transport.ProcessTransportSelectionActivationTimeoutConfiguredT122DeviceTest:.
+
+Time: 0.293
+
+OK (1 test)
+
+

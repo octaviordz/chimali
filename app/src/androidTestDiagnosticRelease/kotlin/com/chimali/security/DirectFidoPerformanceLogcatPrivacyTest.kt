@@ -1,10 +1,12 @@
 package com.chimali.security
 
+import android.content.pm.ApplicationInfo
 import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.chimali.core.common.isDebug
 import com.chimali.fido2.util.performance.BaselineMeasurements
 import com.chimali.fido2.util.performance.LatencyOperation
 import java.util.Base64
@@ -13,12 +15,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Exercises BaselineMeasurements' direct Android Log sink in the debuggable target process. */
+/** Verifies BaselineMeasurements suppresses its direct Android Log sink in diagnosticRelease. */
 @RunWith(AndroidJUnit4::class)
 class DirectFidoPerformanceLogcatPrivacyTest {
     @Test
-    fun directPerformanceLogcatSinkEmitsOnlyFixedOperationAndTimingFields() {
+    fun diagnosticReleaseSuppressesDirectPerformanceLogcat() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val context = instrumentation.targetContext
+        val targetDebuggable = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+        assertFalse("diagnosticRelease target must not be debuggable", targetDebuggable)
+        assertFalse("diagnosticRelease isDebug branch must be false", isDebug)
         val runId = "SEC065_RUN_DIRECT_SINK_${System.currentTimeMillis()}"
         val marker = "SEC065_PACKET_MARKER_${System.currentTimeMillis()}"
         val packet = marker.encodeToByteArray()
@@ -43,10 +49,11 @@ class DirectFidoPerformanceLogcatPrivacyTest {
             assertTrue("Direct-sink capture must contain its start marker", beginIndex >= 0)
             assertTrue("Direct-sink capture must contain its end marker", endIndex > beginIndex)
             val emittedSegment = logOutput.substring(beginIndex + begin.length, endIndex)
-            assertTrue(
-                "The fixed MakeCredential operation label must reach Logcat",
+            assertFalse(
+                "diagnosticRelease must suppress the direct MakeCredential Logcat record",
                 emittedSegment.contains("operation=MakeCredential"),
             )
+            assertFalse("diagnosticRelease must suppress direct timing fields", emittedSegment.contains("total_ns="))
             assertFalse("Raw synthetic packet text must not reach Logcat", emittedSegment.contains(marker))
             assertFalse("Base64 synthetic packet text must not reach Logcat", emittedSegment.contains(encodedMarker))
             assertFalse("Hex synthetic packet text must not reach Logcat", emittedSegment.contains(hexMarker))
@@ -69,8 +76,8 @@ class DirectFidoPerformanceLogcatPrivacyTest {
                     disconnectStartIndex + disconnectBegin.length,
                     disconnectEndIndex,
                 )
-            assertTrue(
-                "The fixed incomplete reason must reach Logcat",
+            assertFalse(
+                "diagnosticRelease must suppress the direct incomplete-disconnect Logcat record",
                 disconnectSegment.contains("incomplete=true reason=disconnect"),
             )
             assertFalse(

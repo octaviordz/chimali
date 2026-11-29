@@ -1,0 +1,8 @@
+11-23 10:11:43.687  2890  2933 I TestRunner: started: activationAndCleanupFailuresUseFixedConfiguredDiagnostics(com.chimali.fido2.data.transport.ProcessTransportSelectionActivationFailureConfiguredT122DeviceTest)
+11-23 10:11:43.845  2890  2933 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 10:11:43.854  2890  2951 D Fido2   : BouncyCastle warm-up START
+11-23 10:11:43.856  2890  2951 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 10:11:43.882  2890  2933 E Fido2   : ProcessTransportSelection: Selected transport failed to start
+11-23 10:11:43.904  2890  2933 E Fido2   : ProcessTransportSelection: Transport cleanup threw during activation failure
+11-23 10:11:43.911  2890  2933 E Fido2   : ProcessTransportSelection: Transport cleanup reported failure
+11-23 10:11:43.924  2890  2933 I TestRunner: finished: activationAndCleanupFailuresUseFixedConfiguredDiagnostics(com.chimali.fido2.data.transport.ProcessTransportSelectionActivationFailureConfiguredT122DeviceTest)

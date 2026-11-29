@@ -1,0 +1,5 @@
+Device: Android AOSP emulator emulator-5554
+Android API: 35
+Build fingerprint: Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Device test XML: TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml
+Test APK SHA-256: 3FF4229517162412AEB8DC33FE4EE97DDAF94B4F0262829D827174AED0088A85

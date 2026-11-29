@@ -1,0 +1,8 @@
+Assertions passed on both device cohorts:
+- The synthetic CTAPHID_INIT warning rotated an oversized configured current crash log and appeared in the new current file.
+- The previous current file was retained as the rotated backup with the synthetic fixture prefix.
+- The warning contained neither the synthetic nonce nor the allocated channel ID in current output, rotated backup, or process-scoped Logcat.
+- One encoded CTAPHID_INIT response traversed the production report queue and reached the mocked BluetoothHidDeviceWrapper.sendReport callback. The decoded protocol response echoed the request nonce and carried a non-broadcast allocated CID.
+- The test restored the pre-existing current and backup private-log bytes in its finally cleanup.
+
+Only fixed diagnostic labels and cohort outcomes are retained. The test response bytes, synthetic nonce, generated CID, and log fixture are not included in this bundle.

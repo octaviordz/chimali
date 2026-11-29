@@ -1,0 +1,6 @@
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0 / tree ea09d615a0386bf9ac4aef64b3356173d00e0774
+Device: AOSP ATD Android 15/API 35 emulator, emulator-5554; 1/1 passed.
+The emulator Bluetooth adapter was disabled before the run and restored to ON afterward. API 33 Moto remained ON and skipped. The Mi A2/API 29 run did not produce a result because a Play Protect installation dialog stalled the multi-device Gradle run.
+The instrumentation assertion confirmed a fixed initialization timeout message was appended to the diagnostic app private log and absent from PID-scoped Logcat. Initialization returned failure.
+Diagnostic target is minified, resource-shrunk, non-debuggable and development-signed. A temporary R8 keep rule preserved BluetoothHidDeviceWrapper for instrumentation; this is not production R8/signing evidence.
+No real Bluetooth HID host, production signed APK, raw Logcat, or private log contents were retained.

@@ -1,0 +1,8 @@
+
+com.chimali.security.MainActivityPermissionDiagnosticInstrumentedTest:.
+
+Time: 2.354
+
+OK (1 test)
+
+

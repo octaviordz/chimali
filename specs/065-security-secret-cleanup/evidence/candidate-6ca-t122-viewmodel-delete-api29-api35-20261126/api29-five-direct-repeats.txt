@@ -1,0 +1,63 @@
+TARGET_SHA256=8B8A0DDAB7D2D21258005B00F350F95185C53A7913D4638C4870431F12BC4493
+TEST_SHA256=87B148C3DBF2486FF117D4818205B96ABCD34DA63C381D919CBE68E9090CD8BF
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+RUN 1
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:
+Error in deleteFailureUsesFixedConfiguredDiagnostic(com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest):
+java.lang.AssertionError: The ViewModel exposes only its fixed error expected:<Failed to delete credential> but was:<null>
+	at org.junit.Assert.fail(r8-map-id-33534d531262275fa1892371027caf2d587c17be21beb0c37ed652277250fb62:11)
+	at org.junit.Assert.failNotEquals(r8-map-id-33534d531262275fa1892371027caf2d587c17be21beb0c37ed652277250fb62:5)
+	at org.junit.Assert.assertEquals(r8-map-id-33534d531262275fa1892371027caf2d587c17be21beb0c37ed652277250fb62:30)
+	at com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest.deleteFailureUsesFixedConfiguredDiagnostic(r8-map-id-33534d531262275fa1892371027caf2d587c17be21beb0c37ed652277250fb62:240)
+
+
+Time: 10.055
+There was 1 failure:
+1) deleteFailureUsesFixedConfiguredDiagnostic(com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest)
+java.lang.AssertionError: The ViewModel exposes only its fixed error expected:<Failed to delete credential> but was:<null>
+	at org.junit.Assert.fail(r8-map-id-33534d531262275fa1892371027caf2d587c17be21beb0c37ed652277250fb62:11)
+	at org.junit.Assert.failNotEquals(r8-map-id-33534d531262275fa1892371027caf2d587c17be21beb0c37ed652277250fb62:5)
+	at org.junit.Assert.assertEquals(r8-map-id-33534d531262275fa1892371027caf2d587c17be21beb0c37ed652277250fb62:30)
+	at com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest.deleteFailureUsesFixedConfiguredDiagnostic(r8-map-id-33534d531262275fa1892371027caf2d587c17be21beb0c37ed652277250fb62:240)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+EXIT=0
+RUN 2
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.253
+
+OK (1 test)
+EXIT=0
+RUN 3
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.255
+
+OK (1 test)
+EXIT=0
+RUN 4
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.253
+
+OK (1 test)
+EXIT=0
+RUN 5
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.268
+
+OK (1 test)
+EXIT=0
+Success
+Success

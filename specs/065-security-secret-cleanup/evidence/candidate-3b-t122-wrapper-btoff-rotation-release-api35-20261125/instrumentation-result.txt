@@ -1,0 +1,8 @@
+
+com.chimali.security.BluetoothHidDeviceWrapperRotationReleaseT122ProbeTest:.
+
+Time: 18.167
+
+OK (1 test)
+
+

@@ -1,0 +1,10 @@
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Target: com.chimali.diagnosticrelease; diagnosticRelease build, non-debuggable, R8-minified and resource-shrunk; development signing; not production delivery.
+Test APK: app-diagnosticRelease-androidTest.apk; SHA-256 24dadcbf25b459205a23809502eb3e6bcb5bdda137a32de066eaa4a14a8c7082
+Target APK SHA-256: 677b583607cb2d4ae9a4821e64da0e755a1576cebea94803a9885671ec5a5f61
+Temporary test-only keep rules and R8 mapping excerpt are shared with `candidate-3b-t122-makecredential-invalid-cbor-r8-release-api29-20261124/`; they preserve the handler and direct reflection dependencies. The handler and those dependencies are not fully obfuscated in this test; the rest of the target is R8-minified.
+Device: Xiaomi Mi A2 (jasmine_sprout), Android 10/API 29, MIUI V11.0.28.0.QDIMIXM, build fingerprint xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+Test: com.chimali.security.Ctap2MakeCredentialUnsupportedAlgorithmReleaseT122ProbeTest#unsupportedAlgorithmFailureUsesConfiguredReleaseWriter
+Result: 1 passed, 0 failed/errors/skipped, 0.030 s.
+Candidate handler source SHA-256: c0df52db3df34eebdc53395e123848b1422e4d0380809ed7cd3ae258350172d0

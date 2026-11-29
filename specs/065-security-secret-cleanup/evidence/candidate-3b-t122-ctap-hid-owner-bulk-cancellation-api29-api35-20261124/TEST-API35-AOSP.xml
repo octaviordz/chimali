@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-25T03:54:18" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.CtapHidRequestOwnerBulkCancellationT122ProbeTest" tests="2" failures="0" errors="0" skipped="0" time="0.132" timestamp="2026-11-25T03:54:18" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="cancelAllJoinsAndErasesEveryActiveRequestWithoutLoggingSyntheticValues" classname="com.chimali.fido2.data.transport.CtapHidRequestOwnerBulkCancellationT122ProbeTest" time="0.116" />
+    <testcase name="generationCancellationErasesOnlyItsRequestWithoutLoggingSyntheticValue" classname="com.chimali.fido2.data.transport.CtapHidRequestOwnerBulkCancellationT122ProbeTest" time="0.016" />
+  </testsuite>
+</testsuites>

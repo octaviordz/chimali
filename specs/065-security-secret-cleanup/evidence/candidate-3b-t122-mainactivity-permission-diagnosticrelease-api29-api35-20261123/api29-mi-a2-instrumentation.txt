@@ -1,0 +1,12 @@
+
+com.chimali.security.MainActivityPermissionDiagnosticReleaseProbeTest:SEC065_SANITIZED_PERMISSION_OUTPUT_BEGIN
+
+Some startup permissions were denied at startup.
+
+SEC065_SANITIZED_PERMISSION_OUTPUT_END.
+
+Time: 0.09
+
+OK (1 test)
+
+

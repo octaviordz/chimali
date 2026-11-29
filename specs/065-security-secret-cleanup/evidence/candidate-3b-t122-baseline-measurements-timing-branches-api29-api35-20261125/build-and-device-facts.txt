@@ -1,0 +1,14 @@
+Frozen candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Frozen candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Production source: feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/BaselineMeasurements.kt
+Production source SHA-256: 50F7AB766B915C76EBEA8C08CD56205FA76F37F2056CEF68BD6D13B1AF0F0119
+Probe source SHA-256: EF72B83978E12D8A8A7997EA37A7B587A4829AB355CAB71D15460CF0A0395966
+Diagnostic probe ProGuard rules SHA-256: A9C65913A980F263CEB835DA89563402C0DDBA85675BCBDC5A2C660D171D2721
+App APK application ID: com.chimali.diagnosticrelease
+App APK SHA-256: 33F9E1DF11E7F0FD6D6A233FC3FF0FF2204210DA55E853580876246387B4A6B3
+Instrumentation APK application ID: com.chimali.diagnosticrelease.test
+Instrumentation APK SHA-256: C9A2DA605C16D1D53B494D1677BCFBF5BB3A0B9B7BBDAF9C284F171CC6F98B67
+Build command: .\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest --no-daemon --no-configuration-cache --console=plain '-PchimaliTestBuildType=diagnosticRelease' '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.DirectFidoPerformanceTimingBranchesPrivacyProbeTest'
+Result: focused test passed 1/1 on physical Mi A2/API 29 and 1/1 on AOSP API 35 emulator; 0 failures/errors/skips on either device.
+Target variant: diagnosticRelease; non-debuggable, R8-minified/resource-shrunk, development-signed with diagnostic test keep rules; not exact production signing/mapping evidence.
+No Android permission prompts or personal/wallet data were used. Synthetic packet markers were checked only in process-scoped Logcat. Gradle removed diagnostic app and instrumentation packages after the run.

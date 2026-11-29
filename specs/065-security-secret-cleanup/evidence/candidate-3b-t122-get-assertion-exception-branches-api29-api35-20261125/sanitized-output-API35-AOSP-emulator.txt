@@ -1,0 +1,6 @@
+11-25 03:27:06.984 13852 13867 E Fido2   : GetAssertion failed with a FIDO2 error
+11-25 03:27:07.142 13852 13867 E Fido2   : GetAssertion rejected an invalid parameter
+11-25 03:27:07.357 13852 13867 E Fido2   : GetAssertion failed with a FIDO2 error
+11-25 03:27:07.516 13852 13867 E Fido2   : GetAssertion failed with an I/O error
+11-25 03:27:07.641 13852 13867 E Fido2   : GetAssertion rejected an invalid argument
+11-25 03:27:07.772 13852 13867 E Fido2   : GetAssertion encountered an invalid state

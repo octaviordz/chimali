@@ -1,0 +1,14 @@
+Frozen product candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Frozen product candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Physical device: motorola moto g stylus 5G (2022), Android 13, API 33
+Target variant: diagnosticRelease (non-debuggable, R8-minified, development-signed)
+Instrumentation variant: diagnosticReleaseAndroidTest
+Test selector: com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest#configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures
+syntheticMarker: SEC065_SECRET_MOTO_ROTATION_FALLBACK_20261125
+syntheticRunId: SEC065_RUN_MOTO_ROTATION_FALLBACK_20261125
+test source SHA-256 (unchanged from candidate): 7E4704C37E2173A861613F8FFBD1DE2D37C87CE803AAFDFC54F90E857F94BF67
+target APK SHA-256: E6D8283A7A002EB3FC892B25FCAAA03D6797783BB4EE8AD4D56784D26DD2DEEB
+instrumentation APK SHA-256: 0C1F97A033D323E0027737C079EE52EB940E98BFF82E19BAD186D4526BDC5886
+Gradle result: BUILD SUCCESSFUL; 452 actionable tasks, 10 executed, 442 up-to-date
+Focused test result: 1 passed, 0 failed, 0 errors, 0 skipped
+No test-source patch or production-source change was made.

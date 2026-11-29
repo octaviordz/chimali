@@ -1,0 +1,1 @@
+11-24 03:49:49.454  9133  9165 W Fido2   : BleGattTransport: Notification stalled for 5 seconds; aborting session

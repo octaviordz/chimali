@@ -1,0 +1,10 @@
+# AuthenticationPromptViewModel configured Logcat — candidate 3b — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production source: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/AuthenticationPromptViewModel.kt`, SHA-256 `caca42b81dbf662cc570095d24d9e4622af7e7cff54eac5842d39bbc5f7d3d7a`.
+- Temporary instrumentation source: `t122-probe-sources-candidate-3b349c-20261123/AuthenticationPromptConfiguredT122ProbeTest.kt`, SHA-256 `42aa6aeefe01fffe0181a28a159fb38b12e490422e4ebce8afe9285c8e32419f`.
+- Command: `:feature:fido2:connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.AuthenticationPromptConfiguredT122ProbeTest --console=plain --no-daemon` with `ANDROID_SERIAL=emulator-5554` (Windows; Gradle 9.6.0; API 35 AOSP AVD).
+- Result: 1/1 passed. The probe initialized the candidate `Fido2Initializer` writers, dispatched a first synthetic authentication request to move the candidate ViewModel out of Idle, then dispatched a second request to reach the incoming-request guard. Process-filtered Logcat contained the fixed guard label and omitted both synthetic RP IDs. Deferred requests were cancelled and ViewModel-owned text cleared in `finally`.
+- Retained XML: `candidate-3b-t122-device-api35-results-20261123/TEST-AuthenticationPromptConfiguredT122ProbeTest.xml`, SHA-256 `54af5c5c7e6b6840b005dd6d82a60abbf6b0e53d588151ded3d73bea3c1ebf37`.
+- Retained Logcat test transcript: `candidate-3b-t122-device-api35-results-20261123/logcat-AuthenticationPromptConfiguredT122ProbeTest.txt`, SHA-256 `d3ed9360075e7129325dc5c91ca19c2305fc586f98b544cd9e474dffffa71411`.
+- Scope: API 35 AOSP debug/test Logcat only for the incoming-request guard. Auto-confirm has separate host evidence. General failure paths, release routing, private-file routing and physical/OEM behavior remain UnVerified. The temporary source was removed from the candidate; the test package was absent after the run.

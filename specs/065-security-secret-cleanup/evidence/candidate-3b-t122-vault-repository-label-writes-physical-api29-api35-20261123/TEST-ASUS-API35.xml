@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="3" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-23T13:43:45" hostname="localhost">
+  <testsuite name="com.chimali.feature.vault.internal.VaultRepositoryLabelWritesT122ProbeTest" tests="3" failures="0" errors="0" skipped="0" time="0.676" timestamp="2026-11-23T13:43:45" hostname="localhost">
+    <properties>
+      <property name="device" value="R7AIB7002901AZ3" />
+    </properties>
+    <testcase name="setLabelsSqlFailureUsesFixedDiagnostic" classname="com.chimali.feature.vault.internal.VaultRepositoryLabelWritesT122ProbeTest" time="0.298" />
+    <testcase name="deleteLabelSqlFailureUsesFixedDiagnostic" classname="com.chimali.feature.vault.internal.VaultRepositoryLabelWritesT122ProbeTest" time="0.214" />
+    <testcase name="createLabelSqlFailureUsesFixedDiagnostic" classname="com.chimali.feature.vault.internal.VaultRepositoryLabelWritesT122ProbeTest" time="0.164" />
+  </testsuite>
+</testsuites>

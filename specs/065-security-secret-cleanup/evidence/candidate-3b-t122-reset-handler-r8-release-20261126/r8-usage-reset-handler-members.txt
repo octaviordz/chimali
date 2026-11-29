@@ -1,0 +1,6 @@
+16463:com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandler:
+16464-    public static final int $stable
+16465-    private static final byte CTAP2_ERR_PROCESSING
+16466-    private static final byte CTAP2_OK
+16467-    private final com.chimali.fido2.domain.usecase.ResetAuthenticatorUseCase resetAuthenticatorUseCase
+16468-    public final java.lang.Object handle(byte[],kotlin.coroutines.Continuation)

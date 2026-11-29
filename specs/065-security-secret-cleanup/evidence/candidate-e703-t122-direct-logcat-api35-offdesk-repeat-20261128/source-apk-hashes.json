@@ -1,0 +1,37 @@
+[
+  {
+    "path": "app\\build\\outputs\\apk\\diagnosticDebug\\app-diagnosticDebug.apk",
+    "sha256": "5f92386b1ff62d9e5af27b63dd6cedacc3b9e53c9f8a46f70d13e91146d3381b",
+    "bytes": 125271142
+  },
+  {
+    "path": "app\\build\\outputs\\apk\\androidTest\\diagnosticDebug\\app-diagnosticDebug-androidTest.apk",
+    "sha256": "c0690bf7726e093c405d6738c5195058ff6eb198eb46c0e45e53bd10c7c97853",
+    "bytes": 4210955
+  },
+  {
+    "path": "app\\build\\outputs\\apk\\diagnosticRelease\\app-diagnosticRelease.apk",
+    "sha256": "00f26491133ea38958ca88fd4de1f9048992d7b00deea3e99f5a0c3e6ab2b014",
+    "bytes": 62941500
+  },
+  {
+    "path": "app\\build\\outputs\\apk\\androidTest\\diagnosticRelease\\app-diagnosticRelease-androidTest.apk",
+    "sha256": "6c6d521d32927d861f8e8f415fc91e6a15dfcf21d656be448eedf276a857122d",
+    "bytes": 3119320
+  },
+  {
+    "path": "app\\src\\androidTestDiagnosticDebug\\kotlin\\com\\chimali\\security\\DirectFidoPerformanceLogcatPrivacyTest.kt",
+    "sha256": "908ed1cf86fef7bc1d25be268d7d55c124626cf60ef0f49112dfb030aa17b31f",
+    "bytes": 4936
+  },
+  {
+    "path": "app\\src\\androidTestDiagnosticRelease\\kotlin\\com\\chimali\\security\\DirectFidoPerformanceLogcatPrivacyTest.kt",
+    "sha256": "56a11542acb7513b96f22c8baa65877c135d8fb50b382b3417c3d7d153917d0e",
+    "bytes": 5491
+  },
+  {
+    "path": "feature\\fido2\\src\\androidMain\\kotlin\\com\\chimali\\fido2\\util\\performance\\BaselineMeasurements.kt",
+    "sha256": "9f56c17a105a83799f559909b90248981d87cc47a625a923343b1dd0f081f840",
+    "bytes": 7276
+  }
+]

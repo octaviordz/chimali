@@ -1,0 +1,1 @@
+.\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease "-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.BluetoothHidDeviceWrapperDiagnosticReleaseProxyUnavailableT122Test"

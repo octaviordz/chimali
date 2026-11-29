@@ -1,0 +1,2 @@
+E/Fido2   (29877): NordicBleAdvertiserController: Failed to start advertising
+E/Fido2   (29877): NordicBleAdvertiserController: Advertising failed or interrupted

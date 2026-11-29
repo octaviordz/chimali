@@ -1,0 +1,8 @@
+11-24 07:35:21.963 29997 30012 I SEC065-T122-NW-CAPTURE: PRIVATE_FILE: 2026-11-24T07:35:16.871915 W/Fido2: BleNotificationWriter: Queue capacity exceeded (1026 + 68 > 1026); aborting session
+11-24 07:35:21.963 29997 30012 I SEC065-T122-NW-CAPTURE: PRIVATE_FILE: 2026-11-24T07:35:16.891003 E/Fido2: BleNotificationWriter: Delivery callback failed
+11-24 07:35:21.964 29997 30012 I SEC065-T122-NW-CAPTURE: PRIVATE_FILE: 2026-11-24T07:35:21.900134 E/Fido2: BleNotificationWriter: Notification timed out after 5000ms
+11-24 07:35:21.964 29997 30012 I SEC065-T122-NW-CAPTURE: PROCESS_LOGCAT: BleNotificationWriter: Coalesced keepalive in queue
+11-24 07:35:21.964 29997 30012 I SEC065-T122-NW-CAPTURE: PROCESS_LOGCAT: BleNotificationWriter: Keepalive suppressed during response delivery
+11-24 07:35:21.964 29997 30012 I SEC065-T122-NW-CAPTURE: PROCESS_LOGCAT: BleNotificationWriter: Queue capacity exceeded (1026 + 68 > 1026); aborting session
+11-24 07:35:21.967 29997 30012 I SEC065-T122-NW-CAPTURE: PROCESS_LOGCAT: BleNotificationWriter: Delivery callback failed
+11-24 07:35:21.967 29997 30012 I SEC065-T122-NW-CAPTURE: PROCESS_LOGCAT: BleNotificationWriter: Notification timed out after 5000ms

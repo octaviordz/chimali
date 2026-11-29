@@ -1,0 +1,18 @@
+[
+  {
+    "sha256": "d037873cf66de271c0be536a87ba7acd43b3d6622aa4bd9d4dfd82cfbd35155a",
+    "path": "app/build.gradle.kts"
+  },
+  {
+    "path": "app/src/androidTestDiagnosticDebug/kotlin/com/chimali/security/DirectFidoPerformanceLogcatPrivacyTest.kt",
+    "sha256": "908ed1cf86fef7bc1d25be268d7d55c124626cf60ef0f49112dfb030aa17b31f"
+  },
+  {
+    "path": "app/src/androidTestDiagnosticRelease/kotlin/com/chimali/security/DirectFidoPerformanceLogcatPrivacyTest.kt",
+    "sha256": "56a11542acb7513b96f22c8baa65877c135d8fb50b382b3417c3d7d153917d0e"
+  },
+  {
+    "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/BaselineMeasurements.kt",
+    "sha256": "9f56c17a105a83799f559909b90248981d87cc47a625a923343b1dd0f081f840"
+  }
+]

@@ -1,0 +1,2 @@
+E/Fido2   (17031): SecurityException in getProfileProxy - missing BLUETOOTH_CONNECT permission?
+E/Fido2   (17031): Bluetooth HID transport connection failed

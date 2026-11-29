@@ -1,0 +1,20 @@
+11-23 10:02:41.104  1913  1952 I TestRunner: started: preferenceReadFailureUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.transport.ProcessTransportSelectionReadFailureConfiguredT122DeviceTest)
+11-23 10:02:41.176  1913  1952 W mali.fido2.tes: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (greylist, reflection, allowed)
+11-23 10:02:41.192   767  2916 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-23 10:02:41.193   767  2916 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK ON
+11-23 10:02:41.194   767  2916 D vendor.qti.bluetooth@1.0-wake_lock: Acquire wakelock is acquired 
+11-23 10:02:41.194   767  2916 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-23 10:02:41.195  2251  2919 V bt_stack: [VERBOSE1:btm_ble_gap.cc(1847)] btm_ble_process_adv_addr: bda=01:fc:3c:c6:c4:0b
+11-23 10:02:41.195  2251  2919 V bt_stack: [VERBOSE1:btm_inq.cc(1019)] BTM_InqDbRead: bd addr 01:fc:3c:c6:c4:0b
+11-23 10:02:41.235   767  2916 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-23 10:02:41.235   767  2916 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK OFF
+11-23 10:02:41.315  1913  1953 E Perf    : Fail to get file list com.chimali.fido2.test
+11-23 10:02:41.316  1913  1953 E Perf    : getFolderSize() : Exception_1 = java.lang.NullPointerException: Attempt to get length of null array
+11-23 10:02:41.316  1913  1953 E Perf    : Fail to get file list com.chimali.fido2.test
+11-23 10:02:41.317  1913  1953 E Perf    : getFolderSize() : Exception_1 = java.lang.NullPointerException: Attempt to get length of null array
+11-23 10:02:41.385   767  2837 D vendor.qti.bluetooth@1.0-wake_lock: Release wakelock is released 
+11-23 10:02:41.420  1913  1952 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 10:02:41.432  1913  1955 D Fido2   : BouncyCastle warm-up START
+11-23 10:02:41.436  1913  1955 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 10:02:41.460  1913  1952 E Fido2   : ProcessTransportSelection: Unable to read saved transport preference
+11-23 10:02:41.486  1913  1952 I TestRunner: finished: preferenceReadFailureUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.transport.ProcessTransportSelectionReadFailureConfiguredT122DeviceTest)

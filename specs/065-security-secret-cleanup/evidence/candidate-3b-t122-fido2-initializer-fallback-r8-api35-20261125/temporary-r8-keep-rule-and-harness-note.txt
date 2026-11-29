@@ -1,0 +1,4 @@
+# Temporary test-only R8 rule used for this probe
+-keep class com.chimali.fido2.Fido2Initializer { *; }
+
+The rule preserved the Kotlin singleton API so the minified diagnosticRelease target could be invoked from its separate instrumentation APK. The first attempt without this keep seam failed before reaching assertions with NoSuchFieldError for the R8-removed INSTANCE field. No product source changed.

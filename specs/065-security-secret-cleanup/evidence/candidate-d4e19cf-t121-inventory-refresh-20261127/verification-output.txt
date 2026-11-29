@@ -1,0 +1,4 @@
+Candidate=d4e19cf78dcd48493c5caa4f723254215688f754 / e2a53476a4fad0f2debffc944a435103b001e5a4
+Modules=14; inventory files=734; usages/worklist rows=637
+Reviewed dispositions carried forward=626; changed-source rows pending=11; removed source rows=0
+Blank-boundary subset=497; source hashes and reciprocal links=verified; duplicate/missing rows=0

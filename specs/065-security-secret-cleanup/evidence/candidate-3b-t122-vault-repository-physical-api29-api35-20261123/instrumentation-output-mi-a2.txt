@@ -1,0 +1,8 @@
+
+com.chimali.feature.vault.internal.VaultRepositoryConfiguredT122ProbeTest:.
+
+Time: 0.466
+
+OK (1 test)
+
+

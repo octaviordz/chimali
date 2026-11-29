@@ -1,0 +1,2 @@
+E/Fido2   (28920): SecurityException in getProfileProxy - missing BLUETOOTH_CONNECT permission?
+E/Fido2   (28920): java.lang.Throwable: [throwable details omitted]

@@ -1,0 +1,4 @@
+2026-11-23T15:28:22.106 W/Fido2: Skipping malformed credential metadata
+2026-11-23T15:28:22.125 W/Fido2: Skipping malformed credential metadata
+2026-11-23T15:28:22.149 W/Fido2: CredentialRepository: Rejected malformed credential summary
+2026-11-23T15:28:22.156 W/Fido2: CredentialRepository: Rejected malformed credential summary query

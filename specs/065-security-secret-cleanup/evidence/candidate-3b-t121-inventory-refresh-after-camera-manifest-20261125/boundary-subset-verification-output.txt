@@ -1,0 +1,4 @@
+Candidate=3b349c903db7fa495133d29e71d9ebc802980ef0
+FullRows=640; no-boundary source rows=501; subset rows=501
+Unique subset IDs=501; source/metadata mismatches=0; nonblank reviewer fields=0
+No-boundary subset SHA256=D59CC29E8C2F1EA834A4398F63F6A426EE454331E0502BFBC14C8D2B6DD38926

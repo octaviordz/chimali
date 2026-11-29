@@ -1,0 +1,2 @@
+com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapper -> st:
+com.chimali.fido2.data.transport.BluetoothHidTransportImpl -> ru:

@@ -1,0 +1,7 @@
+Device: ASUS AI2302, Android 15/API 35
+Serial: R7AIB7002901AZ3
+Fixed diagnostic observed: True
+Synthetic exception marker observed: False
+Captured relevant Logcat lines:
+E/Fido2   (11329): RawCtapOperation: GetInfo failed; returning CTAP2_ERR_OTHER
+

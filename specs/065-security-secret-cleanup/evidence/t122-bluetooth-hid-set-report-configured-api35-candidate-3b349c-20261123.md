@@ -1,0 +1,9 @@
+# Bluetooth HID SET_REPORT callback diagnostic on API 35 emulator — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production emitter: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidCallbackCoordinator.kt`, candidate SHA-256 `0c72c0e9e6c8648daf5fece98d85208435c83664cce6e6e9544945a70bda91fc`.
+- Exact-candidate instrumentation source: `evidence/candidate-3b-t122-hid-set-report-configured-api35-20261123/BluetoothHidSetReportConfiguredT122DeviceTest.kt`, SHA-256 `412B83191EC42BB8EEB9EF62B04F2CD3487D22A514B8E8E194944A7A61819565`. It invokes `onSetReport` with synthetic address, report identifiers and payload; payload bytes are zeroed in `finally`.
+- Procedure: `:feature:fido2:connectedAndroidTest` filtered to `BluetoothHidSetReportConfiguredT122DeviceTest`, test application ID `com.chimali.fido2.t122setreport35`; Android 15/API 35 AOSP emulator `dev35_aosp_atd_x86_64_Pixel_2 (AVD)`.
+- Result: 1/1 passed. Configured process Logcat emitted only `onSetReport received payloadLen=44`; synthetic host address and payload marker were absent. The exact filtered observation is retained at `evidence/candidate-3b-t122-hid-set-report-configured-api35-20261123/logcat-observation.txt`.
+- XML: `evidence/candidate-3b-t122-hid-set-report-configured-api35-20261123/TEST-API35-AVD.xml`, SHA-256 `91CA4F0B3B70D37074A004E0E8D471107AFA9E0686A949E46A065A5F82E4EE64`.
+- Scope: SET_REPORT logging path only; mocked owner does not prove real HID delivery or queue behavior. Together with physical API 29 evidence, this tests two Android cohorts, but other callback paths, release routing, physical API 35/OEM behavior and fallback/rotation remain UnVerified; T122 remains open. Temporary source was removed from the frozen candidate worktree after archiving.

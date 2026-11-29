@@ -1,0 +1,3 @@
+Command: .\gradlew.bat :app:assembleDiagnosticDebug :app:assembleDiagnosticDebugAndroidTest -PchimaliTestBuildType=diagnosticDebug --console=plain --no-daemon
+Result: BUILD SUCCESSFUL in 10s.
+Tasks: 284 actionable tasks; 8 executed, 276 up-to-date.

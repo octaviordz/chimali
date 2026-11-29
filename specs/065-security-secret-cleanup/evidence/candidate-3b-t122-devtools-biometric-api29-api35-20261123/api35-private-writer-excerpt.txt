@@ -1,0 +1,3 @@
+2026-11-23T13:32:55.697984 W/Fido2: Biometric error received
+2026-11-23T13:34:35.242712 W/Fido2: Biometric error received
+2026-11-23T13:36:11.925598 W/Fido2: Biometric error received

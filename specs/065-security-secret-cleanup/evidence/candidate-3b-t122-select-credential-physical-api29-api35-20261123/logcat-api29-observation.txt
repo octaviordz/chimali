@@ -1,0 +1,5 @@
+Device: Xiaomi Mi A2, Android 10/API 29 (serial 2ac6876)
+Fido2Initializer-configured process Logcat:
+D/Fido2 (22626): Multiple credential candidates; selecting most recently used
+D/Fido2 (22626): Most recently used credential selected
+Synthetic RP association marker present in these diagnostic lines: no

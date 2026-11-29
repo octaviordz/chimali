@@ -1,0 +1,4 @@
+I/Fido2   ( 9974): event=lookup_mapping process_session=SEC065_T122_LOOKUP_DEFERRED_107260323434342 operation_cookie=73 lookup_trace_cookie=109 accepted=true
+I/Fido2   ( 9974): event=coroutine_resume process_session=SEC065_T122_LOOKUP_DEFERRED_107260323434342 operation_cookie=73 lookup_trace_cookie=109 segment_cookie=149 thread_id=9997 paired=true
+I/Fido2   ( 9974): event=coroutine_suspend process_session=SEC065_T122_LOOKUP_DEFERRED_107260323434342 operation_cookie=73 lookup_trace_cookie=109 segment_cookie=149 thread_id=9997 paired=true
+I/Fido2   ( 9974): event=lookup_terminal process_session=SEC065_T122_LOOKUP_DEFERRED_107260323434342 operation_cookie=73 lookup_trace_cookie=109 outcome=returned valid=true complete=true

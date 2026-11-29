@@ -557,6 +557,41 @@ internal class BluetoothHidTransportLifecycleTest : BluetoothHidTransportLifecyc
         }
 
     @Test
+    @Req("FR-008", "FR-009", "FR-HID-010", "FR-VAL-020")
+    fun `stale unregister permission result fails transport with fixed diagnostic`() =
+        runTest {
+            withFixture("connection-error") { fixture ->
+                val marker = "synthetic-stale-unregister-permission-detail"
+                val diagnostics = CapturedDiagnostics()
+                coEvery { fixture.wrapper.initialize() } returns Result.success(Unit)
+                coEvery {
+                    fixture.wrapper.registerApp()
+                } returns
+                    Result.failure(
+                        Fido2Exception.BluetoothPermissionDenied(
+                            "Bluetooth permission denied while clearing stale HID registration",
+                            SecurityException(marker),
+                        ),
+                    )
+
+                try {
+                    val result = fixture.transport.connect()
+
+                    assertTrue(result.isFailure)
+                    assertEquals(
+                        "Bluetooth permission denied while clearing stale HID registration",
+                        result.exceptionOrNull()?.message,
+                    )
+                    verify(exactly = 1) { fixture.wrapper.reportError("HID connection failed") }
+                    assertTrue(diagnostics.containsMessage("Bluetooth HID transport connection failed"))
+                    diagnostics.assertNoSensitiveValues(marker)
+                } finally {
+                    diagnostics.close()
+                }
+            }
+        }
+
+    @Test
     @Req("FR-HID-010", "FR-VAL-020")
     fun `connect device diagnostics omit attempted peer address`() =
         runTest {

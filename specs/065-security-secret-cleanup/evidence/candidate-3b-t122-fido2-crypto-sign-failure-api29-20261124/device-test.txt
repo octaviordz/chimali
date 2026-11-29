@@ -1,0 +1,4 @@
+.\gradlew.bat :app:assembleDiagnosticDebug :app:assembleDiagnosticDebugAndroidTest -PchimaliTestBuildType=diagnosticDebug --console=plain --no-daemon
+.\gradlew.bat :app:connectedDiagnosticDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.data.crypto.Fido2CryptoServiceSigningFailureT122ProbeTest -PchimaliTestBuildType=diagnosticDebug --console=plain --no-daemon
+Build: BUILD SUCCESSFUL; targeted instrumentation: BUILD SUCCESSFUL, 1/1 passed
+Synthetic marker was supplied as both the signing input and injected GeneralSecurityException message; in-test PID-scoped Logcat assertions found the fixed diagnostic and omitted the marker. The operation-owned seed, parent private key and child factor were zeroed.

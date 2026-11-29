@@ -1,0 +1,2 @@
+Result: 1/1 passed on Android ATD AOSP emulator / Android 15 / API 35.
+Assertions passed: BluetoothAdapter.ERROR returned; fixed permission-denied warning present in configured private-file append; synthetic exception marker absent from private output and target process Logcat; target Logcat diagnostic message delta = 0.

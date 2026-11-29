@@ -1,0 +1,2 @@
+11-24 13:44:52.858 21155 21181 W Fido2   : MakeCredential: Authenticator is busy with another ceremony — returning CHANNEL_BUSY
+11-24 13:44:52.892 21155 21181 I SEC065-T122-MakeCredential: PRIVATE_FILE_ENTRY:2026-11-24T13:44:52.859 W/Fido2: MakeCredential: Authenticator is busy with another ceremony — returning CHANNEL_BUSY

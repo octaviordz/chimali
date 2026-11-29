@@ -1,0 +1,5 @@
+11-24 13:53:17.919 22185 22208 D Fido2   : MakeCredential request admitted
+11-24 13:53:17.926 22185 22208 I Fido2   : Algorithm negotiation: RP requested [-7], selected COSE alg -7 (ES256)
+11-24 13:53:17.951 22185 22208 D Fido2   : Dispatching RegistrationRequested event to UI
+11-24 13:53:17.954 22185 22208 D Fido2   : Event dispatched — awaiting user response via deferred
+11-24 13:53:17.979 22185 22208 I SEC065-T122-MakeCredential: PRIVATE_FILE_ENTRY:2026-11-24T13:53:17.926 I/Fido2: Algorithm negotiation: RP requested [-7], selected COSE alg -7 (ES256)

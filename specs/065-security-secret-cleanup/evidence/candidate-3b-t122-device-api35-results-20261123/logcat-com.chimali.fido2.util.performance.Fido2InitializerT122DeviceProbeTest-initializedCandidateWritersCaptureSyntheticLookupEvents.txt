@@ -1,0 +1,8 @@
+11-23 03:29:18.099  1686  1701 I TestRunner: started: initializedCandidateWritersCaptureSyntheticLookupEvents(com.chimali.fido2.util.performance.Fido2InitializerT122DeviceProbeTest)
+11-23 03:29:18.138  1686  1701 W mali.fido2.test: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (unsupported, reflection, allowed)
+11-23 03:29:18.228  1686  1701 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 03:29:18.244  1686  1701 I Fido2   : event=lookup_mapping process_session=SEC065_T122_INIT_LOOKUP_20261123_C8E1 operation_cookie=81 lookup_trace_cookie=123 accepted=true
+11-23 03:29:18.244  1686  1704 D Fido2   : BouncyCastle warm-up START
+11-23 03:29:18.246  1686  1704 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 03:29:18.269  1686  1701 I Fido2   : event=lookup_terminal process_session=SEC065_T122_INIT_LOOKUP_20261123_C8E1 operation_cookie=81 lookup_trace_cookie=123 outcome=failed valid=true complete=true
+11-23 03:29:18.278  1686  1701 I TestRunner: finished: initializedCandidateWritersCaptureSyntheticLookupEvents(com.chimali.fido2.util.performance.Fido2InitializerT122DeviceProbeTest)

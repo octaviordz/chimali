@@ -1,0 +1,9 @@
+# CTAPHID request owner failure diagnostic on API 29 and API 35 — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production emitter: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/CtapHidRequestOwner.kt`, candidate SHA-256 `6b2e0689ee25518f8d03baeb84a13afe9d98c2c7343e1ce9dd3ddb84589692b8`.
+- Exact-candidate instrumentation source: `evidence/candidate-3b-t122-ctap-hid-request-owner-api29-api35-20261123/CtapHidRequestOwnerConfiguredT122DeviceTest.kt`, SHA-256 `1B8DDA0D1698E5D410F555E3DA56C8F523A9AB241CAF5D0CC6FA43A64DAC28F5`. It injects a synthetic handler exception, asserts no busy response, checks the private crash log has the fixed label but not exception details, and verifies request payload and channel bytes are cleared.
+- Procedure: `:feature:fido2:connectedAndroidTest` filtered to `CtapHidRequestOwnerConfiguredT122DeviceTest`, using `Fido2Initializer` configured writers.
+- Physical Xiaomi Mi A2, Android 10/API 29: 1/1 passed. Configured Logcat emitted only `CTAPHID request handler failed`; the synthetic exception marker was absent. XML SHA-256 `9FA6EA86CFCCFCF50215E6C815BFFE7BD5D1A384107D460F9BED351BF6C20A9E`.
+- Android 15/API 35 AOSP emulator `dev35_aosp_atd_x86_64_Pixel_2 (AVD)`: 1/1 passed with the same fixed Logcat output and marker omission. XML SHA-256 `65B66597474CDBF3D9F0CDBF517C3A2E03AE425F8E7C8992B488AA606A0C0625`.
+- Scope: Synthetic handler-exception path through configured debug/test Logcat and private crash log on two cohorts. Cancellation, queue saturation/stale-session branches, release routing, rotation/fallback and physical API 35/OEM behavior remain UnVerified; T122 remains open. Temporary source was removed from the frozen candidate worktree after archiving.

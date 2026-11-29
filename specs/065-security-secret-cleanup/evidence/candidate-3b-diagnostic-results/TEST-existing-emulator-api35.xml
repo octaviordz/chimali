@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-23T02:56:18" hostname="localhost">
+  <testsuite name="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" tests="2" failures="0" errors="0" skipped="0" time="0.242" timestamp="2026-11-23T02:56:18" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="configuredWritersRedactSyntheticValuesAndOmitThrowableDetails" classname="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" time="0.228" />
+    <testcase name="configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures" classname="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" time="0.014" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-11-29T08:23:01.715Z" hostname="LOQ15IRX10-3" time="0.577">
+  <properties/>
+  <testcase name="[1] verify" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.021"/>
+  <testcase name="[2] cancel" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.007"/>
+  <testcase name="[3] replacement" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.007"/>
+  <testcase name="[4] teardown" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.008"/>
+  <testcase name="disposed presenter options remain owned until cancelled registration child joins()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.019"/>
+  <testcase name="duplicate success and stale failure cannot interrupt a processing registration()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.025"/>
+  <testcase name="cancelled pending response cannot authorize registration on immediate dispatch()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.023"/>
+  <testcase name="cancelled request cannot be revived by delayed verification availability()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.02"/>
+  <testcase name="request dispatch and cancellation diagnostics omit RP and account input()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.014"/>
+  <testcase name="cancelled CTAP registration response cancels its ViewModel owner()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.018"/>
+  <testcase name="replaced request options remain owned until cancelled registration child joins()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.018"/>
+  <testcase name="registration carries its request trace identity into the use case()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.013"/>
+  <testcase name="foreground loss cancels pending verification and completes CTAP without starting registration()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.013"/>
+  <testcase name="external terminal error cancels pending verification ownership()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.018"/>
+  <testcase name="partial prompt state owner creation erases owners not transferred()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.005"/>
+  <testcase name="[1] cancel" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.122"/>
+  <testcase name="[2] external-cancel" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.053"/>
+  <testcase name="[3] external-error" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.02"/>
+  <testcase name="retry cannot revive a completed registration request()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.024"/>
+  <testcase name="late verification after wallet fencing cannot enter a new registration owner()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.019"/>
+  <testcase name="stale verification callback cannot authorize replacement registration()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.012"/>
+  <testcase name="successful transport result and UI state own independent credential metadata()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.014"/>
+  <testcase name="obsolete presenter cleanup preserves a waiting successor request()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.016"/>
+  <testcase name="[1] success" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.026"/>
+  <testcase name="[2] error" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.018"/>
+  <testcase name="[3] verification-failed" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="0.012"/>
+  <system-out><![CDATA[Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: Registration request received
+Debug: Ignoring incoming RegistrationRequested — current state: Cancelled
+Error: Registration process failed
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: Registration request received
+Debug: Ignoring incoming RegistrationRequested — current state: Cancelled
+Error: Registration process failed
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: Registration request received
+Debug: Ignoring incoming RegistrationRequested — current state: Cancelled
+Error: Registration process failed
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Error: Registration process failed
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: Registration request received
+Debug: Ignoring incoming RegistrationRequested — current state: AwaitingUserConsent
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+Debug: RegistrationPromptViewModel created — subscribing to event bus
+Debug: Registration request received
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

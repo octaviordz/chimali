@@ -1,0 +1,7 @@
+Observed through passing test assertions on non-debuggable diagnosticRelease:
+- Synthetic registration UI event failed with OperationDenied and returned CTAP status 0x27.
+- Event completion/cleanup completed and CeremonyLock was released.
+- Fido2Initializer-configured private file contained the fixed message: Registration failed or was cancelled.
+- Private output contained offered algorithm metadata (-7) and credProtect policy=3.
+- Synthetic RP, user, display-name, credential and OperationDenied error markers were absent.
+- No raw private file or unsanitized device Logcat is retained; test source and JUnit XML preserve the assertions.

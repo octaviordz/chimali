@@ -1,0 +1,5 @@
+JUnit result: 1/1 passed; zero failures/errors/skips.
+Setup: Fido2Initializer configured the production debug/test writers and completed the normal BC warm-up. The isolated probe temporarily substituted a missing EC provider implementation in the registered BC provider's service map, directly confirmed KeyPairGenerator.getInstance threw NoSuchAlgorithmException (GeneralSecurityException), then called WarmUpHelper.warmUpBouncyCastle(). The original service was restored in finally.
+Output assertions: exactly one fixed non-fatal failure warning reached the configured private writer and process-filtered Logcat; the synthetic provider/exception marker was absent from both.
+Isolation: unique test application ID com.chimali.t122warmupfailure20261123. No Bluetooth, external account or user credential was used. Gradle removes the test package after execution.
+Raw Logcat was not retained because the generated path exceeds the Windows shell reader limit; process-filtered assertions ran in-test on both devices.

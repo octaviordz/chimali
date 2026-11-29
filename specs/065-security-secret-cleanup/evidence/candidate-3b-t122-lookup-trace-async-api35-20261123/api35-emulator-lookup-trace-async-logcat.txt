@@ -1,0 +1,3 @@
+I/Fido2   (12882): event=coroutine_resume process_session=SEC065_T122_ASYNC_TRACE_20261123_R1_F1A7 operation_cookie=73 lookup_trace_cookie=109 segment_cookie=149 thread_id=12897 paired=true
+I/Fido2   (12882): event=coroutine_suspend process_session=SEC065_T122_ASYNC_TRACE_20261123_R1_F1A7 operation_cookie=73 lookup_trace_cookie=109 segment_cookie=149 thread_id=12897 paired=true
+I/Fido2   (12882): event=lookup_terminal process_session=SEC065_T122_ASYNC_TRACE_20261123_R1_F1A7 operation_cookie=73 lookup_trace_cookie=109 outcome=returned valid=true complete=true

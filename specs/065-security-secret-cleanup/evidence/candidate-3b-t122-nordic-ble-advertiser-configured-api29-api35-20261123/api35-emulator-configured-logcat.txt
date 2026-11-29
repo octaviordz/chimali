@@ -1,0 +1,2 @@
+E/Fido2   (10048): NordicBleAdvertiserController: Failed to start advertising
+E/Fido2   (10048): NordicBleAdvertiserController: Advertising failed or interrupted

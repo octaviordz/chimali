@@ -1,0 +1,1 @@
+11-24 03:43:49.701  8698  8721 W Fido2   : BleGattTransport: Busy; rejecting overlapping CMD_MSG

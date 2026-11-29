@@ -1,0 +1,8 @@
+11-23 04:35:07.163  3532  3547 I TestRunner: started: initializerWarmupUsesConfiguredWritersWithoutProviderDescription(com.chimali.fido2.Fido2ConfiguredBouncyCastleT122ProbeTest)
+11-23 04:35:07.185  3532  3547 W mali.fido2.test: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (unsupported, reflection, allowed)
+11-23 04:35:07.215  3532  3547 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 04:35:07.223  3532  3550 D Fido2   : BouncyCastle warm-up START
+11-23 04:35:07.225  3532  3550 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 04:35:07.325  3532  3547 I UiAutomation: Initialized for user 0 on display 0
+11-23 04:35:07.334  3532  3552 V UiAutomation: Init UiAutomation@1a14422[id=9, displayId=0, flags=0]
+11-23 04:35:07.480  3532  3547 I TestRunner: finished: initializerWarmupUsesConfiguredWritersWithoutProviderDescription(com.chimali.fido2.Fido2ConfiguredBouncyCastleT122ProbeTest)

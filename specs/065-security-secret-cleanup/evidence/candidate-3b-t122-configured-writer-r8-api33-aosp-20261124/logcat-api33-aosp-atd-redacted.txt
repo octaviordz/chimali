@@ -1,0 +1,3 @@
+TIME PID PID I TestRunner: started: configuredWritersRedactSyntheticValuesAndOmitThrowableDetails(com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest)
+TIME PID PID V UiAutomation: Init UiAutomation@951e25f[id=1, flags=0]
+TIME PID PID I TestRunner: finished: configuredWritersRedactSyntheticValuesAndOmitThrowableDetails(com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest)

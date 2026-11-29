@@ -1,0 +1,6 @@
+Emulator serial: emulator-5554 (AOSP ATD Android 15/API 35).
+Before test: Bluetooth state ON; global bluetooth_on=1.
+Before instrumentation: `adb shell svc bluetooth disable`; command returned `disable: Success`; subsequent Bluetooth-manager state was OFF and global bluetooth_on=0.
+After test: `adb shell svc bluetooth enable`; command returned `enable: Success`; subsequent Bluetooth-manager state was ON and mEnable=true.
+Physical Moto G Stylus 5G (2022)/API 33 remained Bluetooth ON and skipped.
+Physical Mi A2/API 29 did not produce a test result because the connected multi-device run was blocked by a Play Protect installation dialog.

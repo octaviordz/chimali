@@ -1,0 +1,3 @@
+I/System.out(14806): E/Fido2   (14806): Failed to save paired device
+I/System.out(14806): E/Fido2   (14806): Failed to update paired device alias
+I/System.out(14806): E/Fido2   (14806): Failed to delete paired device

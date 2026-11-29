@@ -1,0 +1,10 @@
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Candidate handler source SHA-256: c0df52db3df34eebdc53395e123848b1422e4d0380809ed7cd3ae258350172d0
+Target: com.chimali.diagnosticrelease; diagnosticRelease; non-debuggable; R8-minified/resource-shrunk; development-signed; not production delivery.
+Target APK SHA-256: 0991706EE4CF9BD6E86B1EA3A919A20E14B3A7E1094D87D7CCAD45333A115D5B
+Instrumentation APK SHA-256: 3D50C02489EEB9C607EC22EAFD79A06D6F37C9BF95CB6362A5F6764CF8F40E82
+Device: Xiaomi Mi A2 (jasmine_sprout), Android 10/API 29, MIUI V11.0.28.0.QDIMIXM, build fingerprint xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+Command: .\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest '-PchimaliTestBuildType=diagnosticRelease' '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.Ctap2MakeCredentialMissingParamsReleaseT122ProbeTest' --console=plain --no-daemon; ANDROID_SERIAL=2ac6876
+Test: Ctap2MakeCredentialMissingParamsReleaseT122ProbeTest#missingPublicKeyParametersUsesFixedReleaseDiagnosticWithoutRequestValues
+Result: 1 passed, 0 failed/errors/skipped, 0.025 seconds; timestamp 2026-11-24T22:45:51 local test-runner time.

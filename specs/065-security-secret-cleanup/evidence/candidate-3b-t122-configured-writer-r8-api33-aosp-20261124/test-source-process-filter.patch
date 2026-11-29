@@ -1,0 +1,16 @@
+diff --git a/app/src/androidTest/kotlin/com/chimali/security/ConfiguredFidoDiagnosticPrivacyTest.kt b/app/src/androidTest/kotlin/com/chimali/security/ConfiguredFidoDiagnosticPrivacyTest.kt
+index 96403e2d..5b52f663 100644
+--- a/app/src/androidTest/kotlin/com/chimali/security/ConfiguredFidoDiagnosticPrivacyTest.kt
++++ b/app/src/androidTest/kotlin/com/chimali/security/ConfiguredFidoDiagnosticPrivacyTest.kt
+@@ -202,7 +202,10 @@ class ConfiguredFidoDiagnosticPrivacyTest {
+     private fun Context.fidoCrashLogFile() = filesDir.resolve("logs").resolve("fido2_crash_log.txt")
+ 
+     private fun android.app.Instrumentation.readFilteredLogcat(runId: String): String {
+-        val descriptor = uiAutomation.executeShellCommand("logcat -d -t 500 -v brief")
++        // Restrict observations to the process that emits the configured diagnostic. The
++        // instrumentation command can appear in adbd's own log stream with its arguments.
++        val processId = android.os.Process.myPid()
++        val descriptor = uiAutomation.executeShellCommand("logcat -d --pid=$processId -t 500 -v brief")
+         return ParcelFileDescriptor
+             .AutoCloseInputStream(descriptor)
+             .bufferedReader()

@@ -1,0 +1,1 @@
+E/Fido2   ( 9909): GetInfo failed; returning protocol error

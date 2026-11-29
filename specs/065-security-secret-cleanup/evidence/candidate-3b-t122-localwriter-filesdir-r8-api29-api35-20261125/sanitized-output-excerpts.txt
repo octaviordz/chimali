@@ -1,0 +1,11 @@
+Mi A2 / Android 10 (API 29), diagnosticRelease instrumentation:
+T122ProbeEvidence: actual diagnosticRelease filesDir fallback assertions passed; synthetic markers absent from fallback and process Logcat
+TestRunner: finished startupConfiguredWriterUsesFixedFallbackWhenIsolatedAppLogsPathIsUnavailable
+Result: 1 test, 0 failures, 0 errors, 0 skipped.
+
+Assertions executed by the probe on both cohorts:
+- captured System.err contained the fixed local-log-unavailable fallback;
+- captured fallback omitted the synthetic marker, app files path, and filesystem exception detail;
+- process Logcat omitted the synthetic marker and CTAPHID_INIT message.
+
+API 29 and API 35 test reports each record one passing test with zero failures, errors, or skips. The API 29 excerpt above is from the retained Android test Logcat. The assertions' captured System.err text is not persisted.

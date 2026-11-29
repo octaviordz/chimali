@@ -1,0 +1,5 @@
+2026-11-24 Mi A2 API 29 candidate-3b MakeCredential timeout probe
+E/Fido2: MakeCredential timed out after 120000ms
+PRIVATE_FILE_ENTRY: E/Fido2: MakeCredential timed out after 120000ms
+Assertions in retained test: timeout status 0x2F; registration deferred cancelled; event cleanup completed; CeremonyLock released; request identity markers absent from private output and PID-filtered Logcat; registration-failure/cancellation label absent from PID-filtered Logcat.
+Synthetic RP/user/display/credential marker values and per-run begin/end markers intentionally omitted.

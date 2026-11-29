@@ -1,0 +1,7 @@
+Device: dev35_aosp_atd_x86_64_Pixel_2 (Android 15, API 35; emulator-5554)
+Filter: process logcat captured immediately after the isolated instrumentation run
+Observed configured Fido2Initializer Logcat output:
+D/Fido2 ( 7515): CTAPHID_MSG payload length=41
+D/Fido2 ( 7515): CTAPHID_MSG U2F INS=0xfe unknown — returning SW_INS_NOT_SUPPORTED
+Synthetic APDU payload marker present in filtered Logcat: no
+The test's payload-length diagnostic is consistent with a 4-byte APDU header plus 37-byte synthetic payload; no payload bytes or marker value were emitted.

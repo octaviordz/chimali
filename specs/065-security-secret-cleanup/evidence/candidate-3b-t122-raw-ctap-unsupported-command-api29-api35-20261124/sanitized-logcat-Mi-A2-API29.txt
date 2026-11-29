@@ -1,0 +1,1 @@
+11-24 03:38:52.660  8306  8328 W Fido2   : Unsupported CTAP2 command: 0x7e

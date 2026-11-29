@@ -1,0 +1,49 @@
+1402196:com.chimali.fido2.Fido2Initializer -> com.chimali.fido2.Fido2Initializer:
+1402197-# {"id":"sourceFile","fileName":"Fido2Initializer.kt"}
+1402198-    10:32:void <clinit>():21:21 -> <clinit>
+1402199-    1:4:void <init>():20:20 -> <init>
+--
+1407176:com.chimali.fido2.ctap2.Ctap2MakeCredentialHandler -> com.chimali.fido2.ctap2.Ctap2MakeCredentialHandler:
+1407177-# {"id":"sourceFile","fileName":"Ctap2MakeCredentialHandler.kt"}
+1407178-    com.chimali.fido2.ctap2.Ctap2MakeCredentialHandler$Companion Companion -> Companion
+1407179-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lah0;"}
+--
+1408497:com.chimali.fido2.data.crypto.CborCodec -> com.chimali.fido2.data.crypto.CborCodec:
+1408498-# {"id":"sourceFile","fileName":"CborCodec.kt"}
+1408499-    com.chimali.fido2.data.crypto.CborCodec$Companion Companion -> Companion
+1408500-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lk20;"}
+--
+1424845:com.chimali.fido2.data.transport.RawCtapResult -> com.chimali.fido2.data.transport.RawCtapResult:
+1424846-# {"id":"sourceFile","fileName":"RawCtapOperation.kt"}
+1424847-    4:6:void <init>(byte[],boolean):23:23 -> <init>
+1424848-    7:8:void <init>(byte[],boolean):25:25 -> <init>
+--
+1427448:com.chimali.fido2.domain.service.CeremonyLock -> com.chimali.fido2.domain.service.CeremonyLock:
+1427449-# {"id":"sourceFile","fileName":"CeremonyLock.kt"}
+1427450-    1:6:void <init>():11:11 -> <init>
+1427451-    7:13:void <init>():13:13 -> <init>
+--
+1433032:com.chimali.fido2.presentation.navigation.Fido2UiEventBus -> com.chimali.fido2.presentation.navigation.Fido2UiEventBus:
+1433033-# {"id":"sourceFile","fileName":"Fido2UiEventBus.kt"}
+1433034-    1:6:void <init>():23:23 -> <init>
+1433035-    7:12:void <init>():27:27 -> <init>
+--
+1688873:org.koin.ksp.generated._KSP_ComChimaliFido2Ctap2Ctap2MakeCredentialHandler -> org.koin.ksp.generated._KSP_ComChimaliFido2Ctap2Ctap2MakeCredentialHandler:
+1688874-# {"id":"sourceFile","fileName":"KoinMeta-de295710.kt"}
+1688875-    1:4:void <init>():44:44 -> <init>
+1688876-org.koin.ksp.generated._KSP_ComChimaliFido2Ctap2Ctap2ResetAuthenticatorHandler -> org.koin.ksp.generated._KSP_ComChimaliFido2Ctap2Ctap2ResetAuthenticatorHandler:
+--
+1688882:org.koin.ksp.generated._KSP_ComChimaliFido2DataCryptoCborCodec -> org.koin.ksp.generated._KSP_ComChimaliFido2DataCryptoCborCodec:
+1688883-# {"id":"sourceFile","fileName":"KoinMeta-de295710.kt"}
+1688884-    1:4:void <init>():50:50 -> <init>
+1688885-org.koin.ksp.generated._KSP_ComChimaliFido2DataCryptoClientDataHashService -> org.koin.ksp.generated._KSP_ComChimaliFido2DataCryptoClientDataHashService:
+--
+1688972:org.koin.ksp.generated._KSP_ComChimaliFido2DomainServiceCeremonyLock -> org.koin.ksp.generated._KSP_ComChimaliFido2DomainServiceCeremonyLock:
+1688973-# {"id":"sourceFile","fileName":"KoinMeta-de295710.kt"}
+1688974-    1:4:void <init>():108:108 -> <init>
+1688975-org.koin.ksp.generated._KSP_ComChimaliFido2DomainServiceImplFido2ServiceImpl -> org.koin.ksp.generated._KSP_ComChimaliFido2DomainServiceImplFido2ServiceImpl:
+--
+1689017:org.koin.ksp.generated._KSP_ComChimaliFido2PresentationNavigationFido2UiEventBus -> org.koin.ksp.generated._KSP_ComChimaliFido2PresentationNavigationFido2UiEventBus:
+1689018-# {"id":"sourceFile","fileName":"KoinMeta-de295710.kt"}
+1689019-    1:4:void <init>():118:118 -> <init>
+1689020-org.koin.ksp.generated._KSP_ComChimaliFido2PresentationViewmodelAuthenticationPromptViewModel -> org.koin.ksp.generated._KSP_ComChimaliFido2PresentationViewmodelAuthenticationPromptViewModel:

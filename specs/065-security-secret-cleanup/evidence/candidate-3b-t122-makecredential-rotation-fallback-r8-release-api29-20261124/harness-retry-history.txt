@@ -1,0 +1,4 @@
+R8 harness retry history:
+1. 2026-11-24 21:32:13: failed with NoSuchFieldError for INSTANCE in an R8-renamed class while the probe had no temporary keep rules. The inspected failure named `v01`.
+2. 2026-11-24 21:34:41: after removing a direct initializer call, failed with ClassNotFoundException for the source name CborCodec; the inspected mapping showed source classes renamed to `v01`, `fh0`, and `n20`.
+3. After adding explicit test-only keep rules for the initializer, handler and dependencies, the corrected rotation/fallback probe passed 1/1. The failed Gradle XML outputs were overwritten by the passing rerun and are not retained; this summary records the observed failure types and timestamps, not copied raw reports.

@@ -1,0 +1,8 @@
+Device: Xiaomi Mi A2, Android 10/API 29
+Serial: 2ac6876
+Fixed diagnostic observed: True
+Synthetic exception marker observed: False
+Captured relevant Logcat lines:
+E/Fido2   (23635): RawCtapOperation: GetInfo failed; returning CTAP2_ERR_OTHER
+E/Fido2   (23856): RawCtapOperation: GetInfo failed; returning CTAP2_ERR_OTHER
+

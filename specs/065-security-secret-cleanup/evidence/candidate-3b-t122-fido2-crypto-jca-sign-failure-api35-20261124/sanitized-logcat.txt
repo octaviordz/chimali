@@ -1,0 +1,2 @@
+11-24 03:46:04.627 25784 25799 E         : Credential signing failed
+The filtered post-run Logcat contained no SEC065_T122_JCA_SIGNATURE_EXCEPTION_ marker.

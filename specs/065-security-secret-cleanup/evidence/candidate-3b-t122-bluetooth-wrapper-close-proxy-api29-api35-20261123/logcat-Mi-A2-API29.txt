@@ -1,0 +1,7 @@
+Device: Xiaomi Mi A2, Android 10/API 29
+Serial: 2ac6876
+Fixed diagnostic observed: True
+Synthetic exception marker observed: False
+Captured relevant Logcat lines:
+E/Fido2   (26105): close: Bluetooth permission denied
+

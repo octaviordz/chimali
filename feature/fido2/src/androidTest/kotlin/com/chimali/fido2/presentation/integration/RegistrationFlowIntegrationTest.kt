@@ -47,7 +47,6 @@ class RegistrationFlowIntegrationTest {
 
     @After
     fun clearRegistrationFixtures() {
-        composeRule.setContent {}
         credentialFixture?.let { credential ->
             credential.eraseSensitiveText()
             credential.aaguid.fill(0)
@@ -131,7 +130,7 @@ class RegistrationFlowIntegrationTest {
             com.chimali.fido2.domain.model.PasskeyCredential.createTest(
                 id =
                     com.chimali.core.domain.valueobject.CredentialId
-                        .fromEncoded("cred-1"),
+                        .fromEncoded("MDEyMzQ1Njc4OWFiY2RlZg"),
                 rpId =
                     com.chimali.core.domain.valueobject
                         .RpId("example.com"),

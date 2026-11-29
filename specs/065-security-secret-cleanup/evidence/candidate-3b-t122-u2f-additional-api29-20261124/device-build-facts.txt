@@ -1,0 +1,5 @@
+ro.product.model=Mi A2
+ro.product.device=jasmine_sprout
+ro.build.version.release=10
+ro.build.version.sdk=29
+ro.build.fingerprint=xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys

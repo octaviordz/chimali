@@ -1,0 +1,5 @@
+Device: dev35_aosp_atd_x86_64_Pixel_2 (Android 15/API 35; emulator-5554)
+Fido2Initializer-configured process Logcat:
+E/Fido2 (8228): CTAPHID request handler failed
+Synthetic handler-exception marker present: no
+Instrumentation passed 1/1; it also verified the configured private crash log contains the fixed label without the marker and that request payload/channel bytes are zeroed.

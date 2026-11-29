@@ -1,0 +1,19 @@
+{
+  "candidate_commit": "e70363d947cf8245d59dd750fe6294daf93f0a21",
+  "candidate_tree": "b747e9416aa3f8e4b15e1e7a47862649e86e01f6",
+  "candidate_run_id": "360623b6-ee54-4bfc-9f16-30d54583fb6e",
+  "candidate_bundle_sha256": "29d4e6dc3edfa23725df2937ff7c16b7230ed7cf35f6359f5af6ee8598176a40",
+  "candidate_bundle_root": "D:\\temp\\sec065-t123-candidate-main-v3-20261128\\360623b6-ee54-4bfc-9f16-30d54583fb6e",
+  "report_directory": "D:\\temp\\sec065-t123-candidate-main-v3-20261128\\360623b6-ee54-4bfc-9f16-30d54583fb6e\\reports\\tests",
+  "report_files": 266,
+  "suites": 297,
+  "tests": 1902.0,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "unresolved_gap_rows": 347,
+  "mapped_usage_rows": 85,
+  "mapped_suite_count": 65,
+  "unique_mapped_test_cases": 687,
+  "mapping_semantics": "Evidence-id reference to suite execution only; no semantic outcome, independent review, or historical gap is closed."
+}

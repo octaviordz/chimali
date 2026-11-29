@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="1" time="0.000" timestamp="2026-11-26T01:47:18" hostname="localhost">
+  <testsuite name="com.chimali.security.BluetoothHidDeviceWrapperBluetoothOffReleaseT122ProbeTest" tests="1" failures="0" errors="0" skipped="1" time="0.022" timestamp="2026-11-26T01:47:18" hostname="localhost">
+    <properties>
+      <property name="device" value="ZY22G3FJSX" />
+    </properties>
+    <testcase name="initializeWithBluetoothOffEmitsFixedReleaseDiagnosticToPrivateFileOnly" classname="com.chimali.security.BluetoothHidDeviceWrapperBluetoothOffReleaseT122ProbeTest" time="0.022">
+      <skipped>org.junit.AssumptionViolatedException: run only while this device's Bluetooth adapter is off
+	at org.junit.Assume.assumeTrue(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:15)
+	at com.chimali.security.BluetoothHidDeviceWrapperBluetoothOffReleaseT122ProbeTest$initializeWithBluetoothOffEmitsFixedReleaseDiagnosticToPrivateFileOnly$1.invokeSuspend(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:125)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(r8-map-id-dbb69a934413169068490aee24e7ca131cfdf36ed666cdcb4e07a3614ffa358a:11)
+	at kotlinx.coroutines.DispatchedTask.run(r8-map-id-dbb69a934413169068490aee24e7ca131cfdf36ed666cdcb4e07a3614ffa358a:118)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(r8-map-id-dbb69a934413169068490aee24e7ca131cfdf36ed666cdcb4e07a3614ffa358a:19)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(r8-map-id-dbb69a934413169068490aee24e7ca131cfdf36ed666cdcb4e07a3614ffa358a:24)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(r8-map-id-dbb69a934413169068490aee24e7ca131cfdf36ed666cdcb4e07a3614ffa358a:15)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-85e55e26e65e15ed33967b87c4ea65b196c74049:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(r8-map-id-dbb69a934413169068490aee24e7ca131cfdf36ed666cdcb4e07a3614ffa358a:40)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-85e55e26e65e15ed33967b87c4ea65b196c74049:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(r8-map-id-dbb69a934413169068490aee24e7ca131cfdf36ed666cdcb4e07a3614ffa358a:1)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-85e55e26e65e15ed33967b87c4ea65b196c74049:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(r8-map-id-dbb69a934413169068490aee24e7ca131cfdf36ed666cdcb4e07a3614ffa358a:7)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-85e55e26e65e15ed33967b87c4ea65b196c74049:1)
+	at com.chimali.security.BluetoothHidDeviceWrapperBluetoothOffReleaseT122ProbeTest.initializeWithBluetoothOffEmitsFixedReleaseDiagnosticToPrivateFileOnly(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:8)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:11)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:1)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:6)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:8)
+	at org.junit.runners.ParentRunner$3.evaluate(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:3)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:9)
+	at org.junit.runners.ParentRunner.runLeaf(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:9)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:20)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:24)
+	at org.junit.runners.ParentRunner$4.run(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:7)
+	at org.junit.runners.ParentRunner$1.schedule(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:1)
+	at org.junit.runners.ParentRunner.runChildren(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:26)
+	at org.junit.runners.ParentRunner.access$100(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:1)
+	at org.junit.runners.ParentRunner$2.evaluate(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:5)
+	at org.junit.runners.ParentRunner$3.evaluate(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:3)
+	at org.junit.runners.ParentRunner.run(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:17)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:3)
+	at org.junit.runners.Suite.runChild(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:7)
+	at org.junit.runners.Suite.runChild(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:3)
+	at org.junit.runners.ParentRunner$4.run(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:7)
+	at org.junit.runners.ParentRunner$1.schedule(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:1)
+	at org.junit.runners.ParentRunner.runChildren(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:26)
+	at org.junit.runners.ParentRunner.access$100(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:1)
+	at org.junit.runners.ParentRunner$2.evaluate(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:5)
+	at org.junit.runners.ParentRunner$3.evaluate(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:3)
+	at org.junit.runners.ParentRunner.run(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:17)
+	at org.junit.runner.JUnitCore.run(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:26)
+	at org.junit.runner.JUnitCore.run(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:44)
+	at androidx.test.internal.runner.TestExecutor.execute(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:9)
+	at androidx.test.internal.runner.TestExecutor.execute(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:72)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(r8-map-id-b8d6a30dde4d51cf09c49e08194f824081c7c83c2fa6b8cf6a0fc7d3d351ce63:132)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2479)
+</skipped>
+    </testcase>
+  </testsuite>
+</testsuites>

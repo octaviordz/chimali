@@ -1,0 +1,5 @@
+Physical Xiaomi Mi A2/API 29; synthetic CTAP2 MakeCredential map has clientDataHash and RP fields but omits required user (0x03) and pubKeyCredParams (0x04).
+Handler returned CTAP status 0x12; ceremony lock release assertion passed.
+Configured private writer contained the fixed label "MakeCredential failed with a FIDO2 error".
+Synthetic RP-name marker and parser-detail strings "Missing user entity" and "Missing pubKeyCredParams" were absent.
+Assertions only; no raw private log or unsanitized Logcat retained.

@@ -1,0 +1,4 @@
+11-24 07:11:02.063 28889 28941 E Fido2   : Transport connect failed
+11-24 07:11:02.134 28889 28934 I T122ProbeEvidence: private-writer: 2026-11-24T07:11:02.063 E/Fido2: Transport connect failed
+11-24 07:11:02.486 28889 28934 I T122ProbeEvidence: product-logcat: E/Fido2   (28889): Transport connect failed
+11-24 07:11:02.486 28889 28934 I T122ProbeEvidence: I/T122ProbeEvidence(28889): private-writer: 2026-11-24T07:11:02.063 E/Fido2: Transport connect failed

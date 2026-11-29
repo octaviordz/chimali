@@ -1,0 +1,5 @@
+11-24 05:45:19.426 28323 28338 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-24 05:45:19.439 28323 28342 D Fido2   : BouncyCastle warm-up START
+11-24 05:45:19.448 28323 28342 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-24 05:45:21.378 28323 28342 D Fido2   : BouncyCastle warm-up DONE: 1.938684295s
+11-24 05:45:23.217 28323 28338 E Fido2   : Bluetooth permission denied when starting advertisement

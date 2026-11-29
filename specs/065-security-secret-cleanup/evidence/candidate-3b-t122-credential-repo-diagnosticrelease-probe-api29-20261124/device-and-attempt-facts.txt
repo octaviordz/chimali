@@ -1,0 +1,18 @@
+candidate=3b349c903db7fa495133d29e71d9ebc802980ef0
+tree=ea09d615a0386bf9ac4aef64b3356173d00e0774
+serial=2ac6876
+model=Mi A2
+manufacturer=Xiaomi
+sdk=29
+release=10
+fingerprint=xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+synthetic_marker=SEC065_T122_CREDREPO_SQLITE_RELEASE_API29_20261124C
+instrumentation_class=com.chimali.security.CredentialRepositoryAggregateFailureConfiguredT122ProbeTest
+final_attempt=NoSuchMethodError: Outcome.getError() during test linkage; zero diagnostic assertions completed
+first_attempt=NoClassDefFoundError: AndroidSqliteDriver absent from minified target APK
+second_attempt=NoSuchMethodError: Fido2Database.getSchema() in separately minified target/test pair
+third_attempt=NoSuchMethodError: Outcome.getError() in separately minified target/test pair
+app_package=com.chimali.diagnosticrelease; test_package=com.chimali.diagnosticrelease.test
+packages_absent_after_run=true
+candidate_product_sources_modified=false
+candidate_app_proguard_file_restored=true

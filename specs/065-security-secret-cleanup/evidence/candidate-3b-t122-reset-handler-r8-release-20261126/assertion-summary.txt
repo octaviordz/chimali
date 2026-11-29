@@ -1,0 +1,7 @@
+# R8 reset-handler reachability summary — candidate 3b
+
+- Candidate source: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2ResetAuthenticatorHandler.kt`, SHA-256 `e28f5881b3b4feaff7eba24a7f2aff60e6823f16c391f1b3bb6691961c2b0b30`.
+- Release R8 usage lists the handler's `handle(byte[], Continuation)` method and stored use-case field among removed members.
+- The release mapping retains the class name mapping and companion static initialization, but no `handle` method mapping. This is consistent with generated DI type metadata remaining while the uncalled handler behavior is pruned.
+- Candidate-wide tracked Kotlin search still finds no production consumer or `handle()` call.
+- This narrows T122 applicability for this source in the release artifact. It does not establish overall reset safety, user-presence checks, a production command route, or runtime behavior.

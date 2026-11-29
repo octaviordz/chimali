@@ -1,0 +1,2 @@
+11-23 05:19:30.117  6046  6061 W Fido2   : GetAssertion: Authenticator is busy with another ceremony — returning CHANNEL_BUSY
+11-23 05:19:30.130  6046  6061 E Fido2   : GetAssertion failed with an I/O error

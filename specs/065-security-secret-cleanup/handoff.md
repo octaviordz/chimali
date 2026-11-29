@@ -1,0 +1,302 @@
+# Handoff — Feature 065 Coverage Gate (T123)
+
+**Updated:** 2026-11-28
+**Status:** Paused at the user's request; T123 remains open and unchecked.
+**Current objective:** Finish the applicable local coverage checks for the assessed candidate, retain exact candidate-bound evidence in evidence/regression.md, and keep hosted execution recorded as waived/Unverified. Do not claim T123 complete without a compatible accepted-baseline comparison and valid regression result.
+
+## Current candidate and run
+
+- Candidate checkout: D:\temp\chimali-sec065-candidate-70
+- Branch / HEAD: codex/sec065-candidate-70 / 8e95571209878b93733339b7896a184ce2aa7523
+- Candidate tree: 5e323b7ca7d71974a5942039732d24130ee86e45
+- Target commit: f1fd56baf8641cea99edc7fafa8725fdda21044c
+- API 35 emulator: emulator-5554 (Android ATD x86_64)
+- Latest candidate bundle: D:\temp\sec065-t123-candidate-main-v1-20261127\4d9f5cb4-2399-4f47-abcf-00269e1778c4
+- Latest candidate run: 4d9f5cb4-2399-4f47-abcf-00269e1778c4, captured 2026-11-28 00:10:41–00:17:24 UTC.
+- Latest exact-main target run: 0f359071-fb0d-40b3-bb14-f1e77f9076dc in D:\temp\sec065-t123-target-main-v1-20261127.
+- Latest continuation details and hashes: see the “Continuation checkpoint — 2026-11-28” section below.
+
+Candidate collection completed; 296 suites / 1,892 tests passed, no failures/errors/skips. All configured Tier 1, Tier 2, and repository floors passed. Repository instructions were 106,088 covered / 50,464 missed (67.765%). The floor-only verifier reports its expected overall failure when a Candidate run has no comparison bundle.
+
+## Baseline comparison and blocker
+
+The trusted local index D:\octav\coverage-local-validation\baselines\current.json binds target/tree fa93a40... / 5c0ed87..., accepted run 0251dac6-c603-4de9-ad19-e0784460e8ec, bundle digest b02174bb....
+
+Comparing the candidate to that exact accepted run returns **Incompatible**. Its measurement fingerprint and harness digests differ; compiler/host JVM inventories are incomplete; it contains an additional :core:bluetooth production and host-test module; and its routine exclusion records differ. The verifier also prints lower ratios for core-domain branches and core-data instructions/branches. These are not valid regression findings because compatibility failed.
+
+A same-harness recapture of target fa93a40... was attempted in a temporary detached worktree, but failed before device preparation or tests: :core:bluetooth [src/main/kotlin] has no reviewed production variant in the candidate policy. No target bundle was produced. This is the immediate blocker: the target source inventory and candidate policy/harness do not agree, so a valid same-profile target comparison cannot be established by rerunning the current command.
+
+Attempt details:
+
+- Candidate harness: D:\temp\chimali-sec065-candidate-70 at f573d64...
+- Temporary target worktree: D:\temp\chimali-t123-target-fa93-f573 (detached at fa93a40...; keep until the investigation is finished, then remove with git worktree remove and prune its registration).
+- Failed target capture run: 9a20d6c9-a1ed-4859-978e-e13bb4102871; failure: unmapped :core:bluetooth [src/main/kotlin] production scope.
+- Candidate floor-only decision: D:\temp\sec065-t123-f573d64e\assessment-floor-only\decision.json.
+- Candidate vs accepted-index decision: D:\temp\sec065-t123-f573d64e\assessment-canonical-index\decision.json.
+- A comparison against the older 064-current-main-comparison index was also tried; it was incompatible and is not authoritative for the current coverage-local-validation index.
+
+Suggested path to closure is a trusted solution that gives both target and candidate the same reviewed module inventory, variant mapping, harness, measurement profile, and exclusion policy. Depending on the intended treatment of the deleted Bluetooth module, that may require a policy/harness amendment followed by fresh candidate and target captures, or a different exact assessed candidate. Do not patch the accepted index or treat an incompatible comparison as passing. Any new baseline refresh still requires the established review and promotion process. Hosted integration remains waived/UnVerified under the existing owner authorization.
+
+## Artifact integrity
+
+SHA-256 values for the completed candidate capture and verifier outputs:
+
+| Artifact | SHA-256 |
+|---|---|
+| Candidate manifest.json | 2a6e1e0c045628215ec656d1f554b401f38635a18076939f6f2ea4b69c66e56b |
+| Candidate inventory.json | 95fa95d75100679bb822368c7e91b76e2ff84f100243d45dd0bf685149b15fab |
+| Candidate counters.json | b230974ce4efb0ce24099a2a8c1d76ba0a0f2656c2b7af6598ccfeb39a26d28e |
+| Floor-only decision | 55c46f519c9a9e76a659f71fd60d8f5c53e039c696bcab8aba5ebdec09109fc4 |
+| Comparison decision | 0328ede983901c53ca013b4442d8ce64b2973f26474cf4a79077f840b077d3fd |
+| Accepted index file | c78b80a5f0d237c54fc1b84fba5fa2ba6d6912ad8f7346761d639d76fb1963a2 |
+
+## Task checklist and workspace cautions
+
+- T123: **unchecked**. Collection, tests, and floors are complete; compatible regression comparison and hosted integration disposition remain open/UnVerified.
+- T121 and T122: remain unchecked where listed in tasks.md; do not infer their completion from T123 coverage evidence.
+- Other task checkboxes already marked [X] in tasks.md are existing recorded completions. Do not mark unresolved work complete to make the handoff look finished.
+- The main checkout D:\octav\source\repos\Chimali is on lab/or/chimali and contains a large staged Feature 065 change set. Preserve those staged changes; do not reset, clean, unstage, or commit unrelated work.
+- The candidate-70 checkout is clean at the recorded commit. Keep it until T123 is either completed or deliberately handed off.
+- The user’s standing request is to clean up worktrees after work is complete. Remove the temporary target worktree and any now-unused checkout only after evidence/review no longer depends on it.
+- The separate codex/unvetted/* deletion-only branch cleanup request was previously audited with no deletion-only candidate found. Re-audit before deleting anything; no branch was removed.
+
+## Existing governing instructions
+
+Read specs/058-enforce-coverage-targets/plan.md before continuing. Preserve exact revision binding, complete required workloads, immutable evidence, compatibility checks, and the documented hosted-runner waiver. Synthetic/local coverage results do not establish hosted enforcement.
+
+
+## Continuation update — 2026-11-27
+
+The prior blocker saying the same-harness target could not be captured because :core:bluetooth was unmapped is superseded. An isolated harness branch now maps this historical module for comparison-only accounting and verifies its Git-proven deletion. The changed-path receipt is created before APK preparation, so both the preparatory and measured Gradle builds receive the same exact receipt.
+
+Current isolated harness: D:\temp\chimali-t123-removed-module, branch codex/t123-removed-module-scope, HEAD b3a08aba03a4d55397a34740f29cd8323e305086. The working tree was clean after commit. Policy suite: 543 passed, 0 failed; repository local pre-commit checks passed.
+
+Fresh exact-candidate run:
+- Candidate f573d64e71396d08019965ea75256dd21d4b6e58 / tree baa7be5e885e651f37d584e145bf5c5879d32ce8.
+- Run 26562380-c54f-430b-8abd-e4f0e2b0cb8b, complete; 1,892/1,892 passed across 296 suites; all floors passed; repository instruction coverage 67.765%.
+- Bundle: D:\temp\sec065-t123-candidate-refresh-20261127\26562380-c54f-430b-8abd-e4f0e2b0cb8b.
+
+Fresh same-tree target run:
+- Target/source fa93a40cf34f6e130f7e4c79a4b55886d9afe9f2 / tree 5c0ed87b07424a3e572bc7328d1136caa2786280.
+- Run 7ad17bee-2a70-4cdc-b63f-d01004119b8d, complete; 1,269/1,269 passed across 202 suites.
+- Target refresh Failed current policy floors: :core:bluetooth 0%, :core:ui 0%, :feature:onboarding 16.417%, :feature:settings 0%. The verifier additionally records an empty changed-path-list argument error. No baseline promotion occurred.
+- Bundle: D:\temp\sec065-t123-target-refresh-20261127\7ad17bee-2a70-4cdc-b63f-d01004119b8d.
+
+The accepted index comparison remains Incompatible; no lower ratio is a valid regression claim. The fresh target/candidate pair also fails measurement compatibility because the target runtime profile contains three extra :core:bluetooth compiler/test task records, although device, toolchain version fields, policy, harness digests, and harness commit match. The policy currently hashes those per-task identities into its cross-scope fingerprint. A future reviewed harness correction would normalize the runtime fingerprint while preserving exact task inventory validation, then recapture both runs.
+
+Even after that correction, the target refresh cannot be accepted until the owner resolves the four Tier 2 floor failures for this already-accepted historical target. Do not bypass floors or edit baselines/current.json to force acceptance. The hosted-runner waiver remains active and hosted execution is Unverified.
+
+Full commands, results, decisions and SHA-256 values are in evidence/t123-matched-harness-api35-f573-20261127.md. The corresponding summary is appended to evidence/regression.md and evidence/index.md. T123 remains unchecked; T121 and T122 remain untouched and unchecked.
+
+## Continuation checkpoint — 2026-11-28
+
+The user asked to pause and hand this work to another session. This update records the latest completed local captures and the remaining T123 gate. Do not infer T123 completion from passing capture workloads or coverage floors.
+
+### Completed in this continuation
+
+- Captured the exact current protected `main` target `f1fd56baf8641cea99edc7fafa8725fdda21044c` / tree `3a41f6da4b81d7d16e3d90afad6f1b0c9d881487` with the clean isolated harness `143a48102d96e3079d1f15f1c4ab9bc4b3d99602` on API 35 emulator `emulator-5554`.
+- Trusted target-refresh verification is eligible: collection Complete, tests Passed, floors Passed. Owner review and publication were not performed.
+- Captured candidate `8e95571209878b93733339b7896a184ce2aa7523` / tree as a Candidate bound to target `f1fd56b...`, using the same harness and device. Collection Complete; 297 suites / 1,900 test cases passed, with no failures, errors or skips; all policy floors passed. Repository instructions: 106,480 covered / 50,072 missed (68.016%).
+- The candidate adds codec edge-case tests and mutable-state ownership tests and is a local descendant of current `main`. Candidate commit was created only in the isolated candidate checkout; no push or main-checkout commit was made.
+- Resolved the live protected remote `swe/coverage-evidence` branch read-only. Its current accepted index is already bound to current `main` `f1fd56b...` / tree `3a41f6d...`, run `78f8ea3f-4c7a-4500-8079-4a315ee9ec7b`, bundle digest `d8f8613fe0e5df247ad7314f2eb1d94db95b677c31369598b7d5917fce450c64`. The local cache at `D:\octav\coverage-local-validation\baselines\current.json` is stale and still names `fa93a40...`; it was not changed. An isolated copy of the remote accepted index and immutable bundle was extracted under `D:\temp\sec065-t123-live-baseline-f1fd-20261128` and the bundle digest was verified.
+
+### Exact fresh capture evidence
+
+Target capture:
+
+- Run `0f359071-fb0d-40b3-bb14-f1e77f9076dc`; bundle `D:\temp\sec065-t123-target-main-v1-20261127\0f359071-fb0d-40b3-bb14-f1e77f9076dc`.
+- 219 suites / 1,347 tests passed; repository instructions 75,384 covered / 57,677 missed. Verifier decision: `D:\temp\sec065-t123-target-main-v1-20261127\assessments\0f359071-fb0d-40b3-bb14-f1e77f9076dc-target-refresh\decision.json`; `baseline_refresh_ready=true`, floors Passed.
+- Bundle digest `1e1127fca1d666485f5e22f9974bd0bd1bea7a613560c87eb52b8f9830eb2ff6`; manifest SHA-256 `58b48c9d40d7439f7310e26f847117315d07320ea03b5d32d810cfdbb7e15203`; counters `27c96df63503adc6caeb1cd17f6ca61a1e74445c27cb4c2954ceedc02bf74953`; inventory `9b83d7169bd1992f42694857037444e949a17339ce10776641daaefbfb8a935c`; changed paths `4bd5433f5f04d8063963bcb40d0ce12c18b044bbc9519c0b991f3704d37455a8`; decision `D7EA8E0E6ED214CF81DFB1058FDAEC0660940B8DBDC4F9CA710077606112032B`.
+
+Candidate capture:
+
+- Run `4d9f5cb4-2399-4f47-abcf-00269e1778c4`; bundle `D:\temp\sec065-t123-candidate-main-v1-20261127\4d9f5cb4-2399-4f47-abcf-00269e1778c4`.
+- Candidate `8e95571209878b93733339b7896a184ce2aa7523`, target `f1fd56b...`; 297 suites / 1,900 tests passed, no failures, errors or skips; floors Passed; repository instructions 106,480 / 50,072 = 68.016%.
+- Bundle digest `b20f8eea020cb23a64ed2a9b0bfcc66d575f3cfb1f9034544f0553c1435737aa`; manifest `5351b0bbc0ccbbfc800220437371b4cb9adbc266457cd9a4e9c5a616fbbc306e`; counters `3e1db3044308a92182dadb24da7ac131806cada37443b87e26d4d30010383175`; inventory `95fa95d75100679bb822368c7e91b76e2ff84f100243d45dd0bf685149b15fab`; changed paths `a5abe515307cf34d913567129431ed4a009504f12e025c638c10a4edbb72642a`.
+- Both fresh captures have measurement fingerprint `83f0f0889b74c74f2e715b8241aff871b46b0fd839d96e30f7d78ee589ad97a1` and harness `143a481...`.
+
+### Remaining T123 gates and next steps
+
+1. The candidate was verified against the live remote accepted index and exact accepted run. The verifier correctly reports Compatibility Incompatible because the accepted run uses the older measurement fingerprint `d242e5d...` and harness `b1a5461...`, while the fresh captures use fingerprint `83f0f0...` and harness `143a481...`. It also reports a `:core:security` branch ratio below its accepted value (65.122% vs 66.839%). Since the profiles are incompatible, the accepted-index decision is not a valid regression adjudication.
+2. As a separate provisional exact-pair check, target run `0f359071...` and candidate run `4d9f5cb4...` do share fingerprint and harness. Applying the verifier's exact ratio rule shows `:core:security` branch coverage decreased from 66.839% to 65.122%; all other Tier 1 instruction/branch ratios were non-decreasing. All current floors pass. This strict regression must be understood/remediated before considering the candidate gate passed; do not present the provisional pair as an accepted-baseline decision.
+3. The class-level deltas are in `:core:security`: `AesGcmEncryptedMetadataService` branch ratio 100% to 83.33%, and `Bip39MasterSeedGenerator` 73.33% to 69.53%. The latter's method `entropyToMnemonic` fell from 12/14 to 13/22 branches after new exception-safe buffer cleanup. Test the exceptional cleanup paths, including encryption initialization failure for AES-GCM and a deterministic phrase-construction failure after allocation for BIP39, without weakening coverage policy. The relevant sources/tests are in the candidate checkout `D:\temp\chimali-sec065-candidate-70`.
+4. The fresh target run is eligible for same-tree profile refresh; the protected accepted index points at the same current `main` tree, so the earlier “index is stale vs main” blocker is resolved. The fresh run has not been owner-reviewed or published. After the code/coverage remediation and candidate recapture, have the repository owner review the exact target run through `tools/coverage/review-target-baseline-refresh.ps1`, then publish only through the guarded `publish.ps1 -RefreshAcceptedTarget` flow. Do not edit or replace `current.json` manually.
+5. Re-capture the updated candidate against target `f1fd56b...` using the same pinned harness/device, resolve the protected remote accepted bundle, and run the trusted verifier with the now-aligned accepted index. Preserve all immutable run bundles and decisions.
+6. Hosted integration remains waived/Unverified. Keep T123 unchecked until all locally applicable gates and the exact accepted-baseline comparison pass; record the waiver as Unverified. T121 and T122 are outside this continuation and must stay unchanged.
+
+### Continue from these checkouts and preserve state
+
+- Candidate checkout: `D:\temp\chimali-sec065-candidate-70`, branch `codex/sec065-candidate-70`, clean at `8e95571209878b93733339b7896a184ce2aa7523` when paused. Keep for test remediation.
+- Trusted harness: `D:\temp\chimali-t123-removed-module`, branch `codex/t123-removed-module-scope`, commit `143a48102d96e3079d1f15f1c4ab9bc4b3d99602`, clean. Keep pinned and unchanged during candidate edits.
+- Target checkout: `D:\temp\chimali-t123-target-f1fd`, detached at `f1fd56b...`, clean. Its capture is sealed; remove only when no longer useful and the run bundle remains intact.
+- The main checkout `D:\octav\source\repos\Chimali` has extensive pre-existing staged Feature 065 changes. Preserve its index and working tree; do not reset, clean, stage, or commit unrelated changes. Only edit the handoff/evidence files as needed and keep T123 unchecked.
+- Local accepted-index cache is stale at `D:\octav\coverage-local-validation\baselines\current.json`; live remote index is current and was copied for reference to `D:\temp\sec065-t123-live-baseline-f1fd-20261128`. Never treat the stale local index as live accepted state or mutate either index by hand.
+- Temporary capture bundles and assessment files are under `D:\temp\sec065-t123-target-main-v1-20261127`, `D:\temp\sec065-t123-candidate-main-v1-20261127`, and `D:\temp\sec065-t123-live-baseline-f1fd-20261128`. Keep them through remediation/review. Clean up only task-created checkouts after T123 reaches a settled state; do not delete evidence bundles.
+
+## Task status at handoff
+
+- T123: **unchecked / incomplete**. Fresh current-main target and candidate captures completed, tests and floors passed, but candidate strict branch regression remains and accepted measurement profile needs owner-reviewed refresh before an authoritative compatible comparison.
+- T121 / T122: **unchanged**; do not mark complete based on this work.
+
+## Reboot checkpoint — 2026-11-28
+
+The user requested another pause before rebooting. Work resumed after the prior checkpoint and made focused candidate edits, but the full candidate recapture has not started.
+
+### Current candidate worktree state
+
+- Checkout: `D:\temp\chimali-sec065-candidate-70`, branch `codex/sec065-candidate-70`, base commit `8e95571209878b93733339b7896a184ce2aa7523`.
+- Three modified, uncommitted files (no staging or commit):
+  - `core/security/src/androidMain/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGenerator.kt`: added internal word-list loader and phrase allocator seams to exercise phrase-construction failure cleanup deterministically.
+  - `core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGeneratorTest.kt`: added a synthetic word-list failure after phrase allocation/partial copy and asserts the captured phrase array is zeroed.
+  - `core/security/src/test/kotlin/com/chimali/core/security/impl/AesGcmEncryptedMetadataServiceTest.kt`: added an invalid AES key initialization failure case and asserts the allocated nonce is zeroed.
+- Focused command passed: `:core:security:testAndroidHostTest :core:security:ktlintCheck` (Gradle 9.6.0, pinned cache at `D:\octav\source\repos\.worktrees\chimali\ofrenda\.tmp\coverage-target-gradle-home`). This includes the new tests.
+- Default `git diff --check` flags the CRLF terminators on the added lines as trailing whitespace. Byte inspection confirmed the file and its tracked Git blob both use CRLF; this is not a line-ending mismatch. Verify with `git -c core.whitespace=cr-at-eol diff --check` (or an equivalent CRLF-aware check) before committing.
+- `adb devices -l` showed API 35 emulator `emulator-5554` available at the checkpoint. Recheck after reboot.
+
+### Resume steps
+
+1. Re-open this handoff and inspect the candidate status/diff before changing anything. Preserve the three edits; no candidate commit was made.
+2. Resolve the `git diff --check` line-ending issue while keeping the source diff limited to the intended edits; rerun focused tests/lint if that normalization changes source.
+3. If the synthetic failure tests pass and the diff is clean, create a local candidate commit (the user previously authorized local freeze commits; no push). Then run the complete Feature 058 candidate capture against target `f1fd56baf8641cea99edc7fafa8725fdda21044c` using trusted harness commit `143a48102d96e3079d1f15f1c4ab9bc4b3d99602` and API 35 emulator `emulator-5554`.
+4. Verify whether the `:core:security` branch ratio is now non-decreasing against the already sealed exact-main target run `0f359071-fb0d-40b3-bb14-f1e77f9076dc`. The prior exact-pair baseline was 66.839%; candidate was 65.122%. Keep the accepted remote index untouched until owner review and guarded refresh publication.
+5. The exact current target capture remains refresh-eligible, and the protected remote index points to the same tree, but the owner review/publish flow was not run. Do not accept or publish a baseline refresh without explicit owner review of the exact target run.
+6. Update this handoff after the recapture. Do not change `tasks.md` to mark T123 complete unless a compatible accepted-baseline decision passes; hosted integration remains waived/Unverified. Leave T121/T122 unchanged.
+
+The previous exact captures, protected remote accepted-baseline copy, full hashes, and current branch/index cautions are documented in the preceding “Continuation checkpoint — 2026-11-28” section.
+
+## Continuation checkpoint - candidate strict regression gate passed (2026-11-27)
+
+Candidate-only BIP-39 cleanup refactor is frozen at `e70363d947cf8245d59dd750fe6294daf93f0a21` on `codex/sec065-candidate-70`; full local CI and pre-commit checks passed. Fresh capture `360623b6-ee54-4bfc-9f16-30d54583fb6e` completed with 1,902/1,902 tests across 297 suites and all configured coverage floors passed. Exact integer comparison to same-profile fresh target `0f359071-fb0d-40b3-bb14-f1e77f9076dc` is non-decreasing for instruction and branch coverage in every applicable Tier 1 module. Core security is now 273/408 branches (66.912%) vs target 258/386 (66.839%).
+
+The trusted accepted-index decision remains Incompatible because the accepted run uses an older measurement fingerprint/harness. The exact-main target refresh is Eligible, but still needs owner review and guarded publication before canonical candidate verification can pass. New documents: `evidence/t123-coverage-candidate-e70363d9-run-360623b6-20261128.md` and `evidence/t123-target-baseline-refresh-review-packet-run-0f359071-20261128.md`. No index publication occurred; hosted integration remains waived/Unverified; T123 stays unchecked. Leave T121 and T122 unchanged.
+
+## Authoritative resume status — 2026-11-28
+
+This section supersedes the older T123 checkpoint text above where it conflicts with later evidence. The old checkpoint saying candidate changes were uncommitted and the `:core:security` branch regression remained unresolved is stale.
+
+- Candidate worktree `D:\temp\chimali-sec065-candidate-70` is clean at `e70363d947cf8245d59dd750fe6294daf93f0a21` (`codex/sec065-candidate-70`). Its full local CI/pre-commit and focused security checks passed.
+- Candidate capture `360623b6-ee54-4bfc-9f16-30d54583fb6e` completed 1,902/1,902 tests across 297 suites; all configured floors passed. Its exact integer Tier 1 instruction/branch comparison to fresh current-main target `0f359071-fb0d-40b3-bb14-f1e77f9076dc` is non-decreasing, including `:core:security` branches at 273/408 (66.912%) vs 258/386 (66.839%). The captured artifacts and hashes are in `evidence/t123-coverage-candidate-e70363d9-run-360623b6-20261128.md`.
+- Harness checkout `D:\temp\chimali-t123-removed-module` is clean at `143a48102d96e3079d1f15f1c4ab9bc4b3d99602`; target checkout `D:\temp\chimali-t123-target-f1fd` is clean at `f1fd56baf8641cea99edc7fafa8725fdda21044c`.
+- The accepted remote index still references the same protected-main tree but an older measurement fingerprint and harness. The fresh target run is eligible for same-tree refresh, but the review packet `evidence/t123-target-baseline-refresh-review-packet-run-0f359071-20261128.md` remains `Pending`. No accepted-index publication has occurred.
+- Next gate: obtain and record the owner/reviewer disposition for that exact target-refresh packet. If accepted, use only the trusted `review-target-baseline-refresh.ps1` and guarded `publish.ps1 -RefreshAcceptedTarget` workflows, then rerun the canonical verifier against the refreshed live accepted index. Do not edit the index manually. If rejected or qualified, preserve that result and resolve according to the verifier; do not mark T123 complete on the provisional pair alone.
+- Hosted integration remains waived/Unverified. T123 is still unchecked. T121 and T122 remain unchecked and outside this T123 continuation. The current Feature 065 task list therefore has exactly these three open tasks; no other task checkbox was changed in this resume.
+- A separate T122 source carry-forward audit now compares all 56 production-source paths in the reviewed e4 matrix against candidate e703: all 56 are equivalent (55 unchanged blobs and the removed Bluetooth implementation absent in both). The candidate-70 API 35 direct-Logcat probe and exact source/test/build identity through e703 are retained in `evidence/t122-source-equivalence-and-candidate70-logcat-review-candidate-e70363d9-20261128.md`; this is supplemental evidence only and still needs reviewer disposition. T122 remains open for remaining runtime/emitter gates.
+- T121's original 348-row historical gap register was cross-referenced against the reconciled candidate-e4 worklist. One row, `U-CORE-CREDENTIAL-ID-COMPARE-001`, now has candidate-e4 4/4 host evidence and independent Accept-with-limitation review, so 347 rows still explicitly require e4 outcome re-execution. The row's provider/native, production-signed, heap/process, and JCA/JIT limits remain open. See `evidence/t121-gap-register-crosswalk-candidate-e4-20261128.md`; T121 remains unchecked.
+- Main checkout has extensive pre-existing staged Feature 065 changes. Preserve the index; do not stage or commit from it. Keep candidate/harness/target worktrees and sealed evidence bundles until T123 reaches a settled state, then clean only task-created checkouts that are no longer needed.
+
+## Continuation checkpoint — 2026-11-28 (T121 e703 refresh packet ready)
+
+- Current frozen candidate: `D:\temp\chimali-sec065-candidate-70`, commit `e70363d947cf8245d59dd750fe6294daf93f0a21`, tree `b747e9416aa3f8e4b15e1e7a47862649e86e01f6`; checkout was clean during generation and verification.
+- Candidate-e703 T121 sidecar: `evidence/candidate-e703-t121-inventory-refresh-20261128/`. Reviewer packet: `t121-independent-review-refresh-packet-candidate-e70363d9-20261128.md`.
+- Refreshed sidecar inventory contains 732 files / 638 usages across 13 modules. Sixteen existing usage rows have source changes and all reviewer response fields are blank. 621 unchanged e4 source dispositions remain recorded but explicitly await independent candidate-e703 carry-forward confirmation. One new test usage, `U-CORE-VAULT-STATE-OWNERSHIP-TEST-001`, is pending review; new annotation marker file is assessed as no relevant usage. The 498-row blank-boundary subset is included. Twelve of the 16 changed-source rows overlap historical gaps; nine map to seven passing suites (40 cases), including six direct test-source classes and three production-source test links. A broader exact-class scan maps 25 of 347 unresolved gaps to 24 suites / 75 passing cases; 42 test-source rows have no matching XML and 280 production/non-test rows are not directly mapped. Full crosswalk and verification are in `t121-e703-historical-gap-test-execution-map.csv`, `verification-output.txt`, and `historical-gap-map-verification.txt` with its verifier script. These are execution mappings, not assertion/outcome closure.
+- Structural verifier passed exact candidate commit/tree and clean status, module list, all source hashes, reciprocal links, unique ID parity, changed-row blank review fields, subset parity, and retained XML result 2/2. No product tests were run for this packet. XML is from existing candidate e703 coverage run `360623b6-ee54-4bfc-9f16-30d54583fb6e`.
+- The source refresh is not semantic approval. The 347 unresolved historical e4 outcome gaps remain open, as do applicable provider/native, platform/OEM, heap/process, production-signed runtime and terminal-outcome gaps. T121 remains unchecked until reviewer dispositions and evidence follow-through.
+- SHA-256 manifest: `evidence/candidate-e703-t121-inventory-refresh-20261128/SHA256SUMS.txt`. Structural output: `.../verification-output.txt`.
+- T122 remains unchecked; candidate-e703 source equivalence is supplemental and awaits independent carry-forward review. T123 remains unchecked; exact-current-main target refresh packet for run `0f359071-fb0d-40b3-bb14-f1e77f9076dc` is still owner-pending. Do not publish a refreshed accepted coverage index without explicit review disposition.
+- Main checkout has extensive staged Feature 065 changes. Preserve the index; do not stage, commit, reset, or clean task data from this checkout. Remove only task-created worktrees after corresponding evidence is settled.
+## Continuation checkpoint — 2026-11-28 (T122 exact-candidate direct Logcat)
+
+- Exact frozen candidate e703 (`e70363d947cf8245d59dd750fe6294daf93f0a21`, tree `b747e9416aa3f8e4b15e1e7a47862649e86e01f6`) now has fresh API 35 AOSP emulator direct-Logcat evidence for `diagnosticDebug` and non-debuggable `diagnosticRelease`.
+- Both `DirectFidoPerformanceLogcatPrivacyTest` runs passed 1/1. Debug observed fixed operation/timing and disconnect records; release suppressed those direct records; raw/Base64/hex synthetic packet markers were absent. No user data used.
+- Built with Gradle 9.6.0 and its D:-hosted JDK 21 daemon. Four isolated test package IDs were uninstalled after use and confirmed absent. Candidate checkout remains clean.
+- Full details, APK/source SHA-256 values, build and instrumentation outputs: `evidence/candidate-e703-t122-direct-logcat-api35-20261128/README.md`; manifest: `SHA256SUMS.txt`.
+- This closes only one direct Logcat path on API 35; T122 remains open for API 29 intermittent timeout explanation, live HID, remaining configured emitters/destinations/failure paths, production signing/runtime and independent candidate review.
+- T121 candidate-e703 independent review remains pending; its packet includes a 12-row historic-gap execution map (9 rows map to 7 passing suites; 3 no report). T123 target-refresh owner packet remains pending. Preserve the e703 candidate worktree until these reviews/evidence are settled.
+## Resume verification — 2026-11-27
+
+- Resumed the active Feature 065 work. The evidence manifest for `evidence/candidate-e703-t121-inventory-refresh-20261128/` currently has 19 entries and all 19 hashes match.
+- Re-ran `verify-t121-e703-review-worklist.ps1` against clean candidate `D:\temp\chimali-sec065-candidate-70` at commit `e70363d947cf8245d59dd750fe6294daf93f0a21` / tree `b747e9416aa3f8e4b15e1e7a47862649e86e01f6`: PASS (13 modules, 732 files, 638 usages/worklist rows, 498 blank-boundary rows; 16 changed-source reviews, 621 carry-forward confirmations, and one new usage remain pending; VaultState XML 2/2).
+- Re-ran `verify-t121-e703-historical-gap-map.ps1`: PASS (347 exact unresolved IDs/source hashes; 25 rows mapped to 24 suites / 75 passing tests; mapping is execution evidence only and closes no semantic outcome gap).
+- `adb devices -l` currently shows only API 35 emulator `emulator-5554`; no physical API 29 handset is connected. The e703 T122 direct-Logcat diagnostic probes remain complete as documented, but reviewer carry-forward is pending.
+- Historical handoff note (superseded 2026-11-28): T121 and T122 e703 review packets were pending at that checkpoint. T121 is now complete with accepted limitations; the independent T122 e703 carry-forward/direct-Logcat review is complete with limitations; the T123 target packet is independently accepted with limitations, while authenticated owner/admin acceptance and publication remain pending.
+- `tasks.md` still has exactly T121, T122, and T123 unchecked. Do not mark them complete without their remaining review/runtime/owner gates. Preserve all staged and unstaged state in the main checkout. Keep `D:\temp\chimali-sec065-candidate-70` while the candidate-bound work remains open; do not clean it yet.
+
+## T121 full-capture evidence-ID mapping — 2026-11-27
+
+- Inspected the retained exact e703 capture bundle `D:\temp\sec065-t123-candidate-main-v3-20261128\360623b6-ee54-4bfc-9f16-30d54583fb6e` (bundle SHA-256 `29d4e6dc3edfa23725df2937ff7c16b7230ed7cf35f6359f5af6ee8598176a40`). It contains 266 JUnit XML files / 297 unique suites / 1,902 tests, with zero failures, errors or skips.
+- Added a reproducible name cross-reference between each of the 347 still-open historical-gap usages' recorded `evidence_ids` and exact simple-name suite tokens in that complete capture. It records 102 usage/suite links: 85 unique unresolved usages, 65 suites and 687 unique passing test cases. The map verifies exact e703 source paths/hashes, recorded evidence references, report SHA-256 values, and run/candidate identity.
+- This is execution evidence only. It does not confirm assertion adequacy or close any historical owner/outcome gap; all 347 remain open. The earlier narrower source-class method remains 25 usages / 24 suites / 75 tests. The two counts use different linkage rules and are separately documented.
+- New record: `evidence/candidate-e703-t121-inventory-refresh-20261128/t121-e703-evidence-id-capture-report-map.md`; CSVs, generation identity, and verifier are in the same sidecar. The full suite reports remain in the existing external run bundle (not copied).
+- The sidecar contains 30 hash-pinned files; all manifest entries currently verify. Candidate e703 remains clean. No tests were rerun, candidate files changed, or baseline/reviewer states modified. T121/T122/T123 remain unchecked pending substantive review/evidence/owner gates.
+
+## T122 full-capture source-matrix cross-reference — 2026-11-27
+
+- Reconciled all 56 production-source paths in the reviewed T122 matrix to the existing e4-to-e703 Git-blob comparison; all remain equivalent. The matrix has 72 usage-ID references; 71 remain active in e703 and one Bluetooth HID owner row is retired with the removed implementation.
+- The already pinned e703 full-capture evidence-ID map links 39 active T122 usage IDs across 34 of 56 matrix source rows to 37 passing suites / 485 unique cases (47 usage/suite links); 22 matrix rows have no exact suite-name match in the full e703 report index (rows 2, 3, 4, 6, 8–12, 14, 18–20, 23, 27, 42–44, 48–49, 55 and 56; row 56 is the removed HID implementation); those rows nevertheless cite 89 existing evidence files and all 89 are present.
+- Added `evidence/verify-t122-e703-capture-report-crosswalk.ps1`, its generated report-link CSV, 22-row unmatched-report worklist, and verification output. It validates matrix/source path parity, clean candidate identity, all 56 source states/hashes, full-run report digests and counts. The T122 source-equivalence packet and evidence index were updated with this limited result.
+- These test names and pass counts do not establish that the suites cover the T122 emitters, destinations, sensitive transformations or failure behavior. T122 remains open for independent disposition, production-signing/runtime, live HID, API 29 behavior, and remaining destination/emitter coverage. No new product tests were run.
+
+## T122 changed-test-source capture audit — 2026-11-27
+
+- Compared four T122-related diagnostic test-source paths between clean reviewed e4 and clean candidate e703. The configured-writer Android test and FIDO notification device test changed; both have exact e703 full-capture reports with 2/2 passing tests. The direct `BaselineMeasurements` Logcat debug source is unchanged; its diagnosticRelease variant changed. Both diagnostic variants have separate exact-e703 API35 1/1 passing probe outputs.
+- Added `evidence/t122-e703-changed-test-source-capture-audit.md` and a reproducible source/blob/report verifier plus CSV. Full report SHA-256 values, test-source Git blob IDs, and e703 source hashes are pinned. The e703 packet and evidence index now reference the audit.
+- These runs do not by themselves establish all T122 emitter/destination/failure outcomes, production signing, physical/API29 behavior, or independent carry-forward. T122 remains open; no tests were rerun during this audit.
+
+## T121 changed/new usage capture cross-reference — 2026-11-27
+
+- Mapped all 17 rows from the e703 T121 review delta to exact e4/e703 source hashes and current report identities. Fourteen usage rows map to 14 suites / 101 passing cases; one direct Logcat diagnosticRelease 1/1 probe is explicitly separate; three rows have no exact report-name match (`U-APP-MNEMONIC-LEAK-TEST-001`, `U-CLIP-OBSERVER-ISOLATION-TEST-001`, and `U-FIDO-AUTH-CHOOSER-SCREEN-OWNER-001`).
+- Added `t121-e703-changed-usage-capture-map.md`, its CSV, generation/verification output and script to the candidate-e703 sidecar. The script verifies clean e4/e703 identities, prior/current source hashes and exact run/probe report digests. No tests were run to create this map; it consumes retained reports.
+- The 16 changed existing dispositions still require independent reassessment; the new VaultState usage still needs review. The three missing report names do not prove lack of indirect exercise. T121 remains unchecked.
+## T121 changed/new usage capture cross-reference — 2026-11-27
+
+- Mapped all 17 rows from the e703 T121 review delta to exact e4/e703 source hashes and retained report identities. Fourteen usage rows map to 14 suites / 101 passing cases; a direct Logcat diagnosticRelease 1/1 probe is explicitly separate; three rows have no exact report-name match (`U-APP-MNEMONIC-LEAK-TEST-001`, `U-CLIP-OBSERVER-ISOLATION-TEST-001`, `U-FIDO-AUTH-CHOOSER-SCREEN-OWNER-001`).
+- Added the map, CSV, verification output, and generator to the e703 sidecar. The verifier confirms clean e4/e703 checkouts, source hashes, candidate identity, report digests and counts. All 30 sidecar manifest entries match.
+- Updated the latest T121 evidence-index row with the refreshed packet and sidecar digests. `git diff --check` passes for `evidence/index.md`, `handoff.md`, and `tasks.md`; the candidate worktree remains clean.
+- Execution mapping does not close semantic review. The 16 changed existing dispositions need independent reassessment, the new VaultState usage needs review, and all 347 historical owner/outcome gaps remain open. T121 remains unchecked. T122 and T123 also remain unchecked; see their candidate-review and owner/runtime gates above.
+## T122 API 29 deletion retry source-identity supplement — 2026-11-27
+
+- Confirmed T122 matrix row 54 `CredentialManagementViewModel.kt` is source-identical between e4 and e703 (Git blob `f2e3ad033770caec21026ba9670393d60b893c35`; e703 SHA-256 `819a8b68650ba10773ddc452fc654b9f693b7208091dd013f36561105a61aa4d`), matching the API 29 follow-up's candidate-6ca source hash.
+- Updated the candidate-e703 T122 reviewer packet and evidence-index row with the prior physical Mi A2/API 29 synthetic retry: one intermittent state timeout in the original five direct repeats; the enhanced diagnostic variant then passed 11/11 without reproducing the failure. The initial failure remains unexplained.
+- The retry was on candidate 6ca with an isolated diagnostic build, temporary R8 keep rules and a development signing key. It is source-identity support, not an e703 run or production-R8/signing evidence. ADB currently exposes only the API 35 emulator, so fresh physical API 29 diagnosis is unavailable.
+- Candidate-e703 T122 independent disposition remains pending. T122 is unchecked; do not treat source identity or the later passes as closing row 54 or the original failure.
+
+## T122 source-name test cross-reference — 2026-11-27
+
+- Inspected the 22 T122 matrix rows without exact evidence-ID suite-name matches. Added `evidence/verify-t122-e703-source-name-test-crosswalk.ps1` and generated a supplemental map for same-module test sources through exact same-package filename/token matches or fully-qualified type imports, with exact JUnit suite names/nested prefixes.
+- The crosswalk links 16 rows to 44 unique passing candidate-e703 suites / 392 unique tests. It verifies e703 source and test hashes, the 56-row source-equivalence register, and each report hash in retained capture `360623b6-ee54-4bfc-9f16-30d54583fb6e`.
+- This is execution traceability only; the suites' assertions still need row-level assessment, and the remaining 11 rows have no match under this naming rule. It closes no emitter, destination, failure-path or terminal-outcome gap. No product tests were run.
+- Updated the candidate-e703 T122 reviewer packet and evidence index. The packet now includes the API 29 deletion retry/source-identity supplement from the preceding checkpoint. Candidate e703 remains clean; T122 remains unchecked pending reviewer disposition and remaining runtime/coverage evidence.
+## T121 independent review completed — 2026-11-28
+
+- The candidate-e703 reviewer disposition is recorded in `evidence/candidate-e703-t121-inventory-refresh-20261128/t121-independent-review-refresh-packet-candidate-e70363d9-20261128.md`: Independent Security Reviewer (Antigravity session 65bf4670), 2026-11-28, **Accept with limitation for all 638 usage rows**.
+- The 638-row worklist has complete reviewer dispositions and rationale fields: 621 unchanged-row carry-forwards confirmed, 16 changed existing rows reassessed, and one new VaultState usage accepted with limitations. The packet also records `RoutineCoverageExcluded.kt` as “No relevant usage / Accept.”
+- Verified clean e703 candidate identity (`e70363d947cf8245d59dd750fe6294daf93f0a21` / tree `b747e9416aa3f8e4b15e1e7a47862649e86e01f6`), all 732 source hashes, all 638 worklist source/usage links, all required review fields, and exact 498-row blank-boundary subset membership and review-field parity. All sidecar manifest hashes match.
+- The reviewer explicitly leaves 347 historical owner/outcome gaps and provider/native, ART/JVM heap, production-signed release, SystemUI/lock-screen/OEM, and excluded-test run limits open. T121 asks these gaps to be identified and left open where unresolved; its reconciliation and review disposition are complete with those limitations.
+- Updated both T121 evidence-index entries to current packet/worklist/subset/manifest hashes and recorded `Accept with limitation`; marked T121 complete with accepted limitations. T122 and T123 remain open.
+
+## T122 candidate-e703 review and local follow-through — 2026-11-28
+
+- The independent reviewer completed candidate-e703 review in `evidence/t122-source-equivalence-and-candidate70-logcat-review-candidate-e70363d9-20261128.md`: all 56 source-row dispositions carry forward (2 Accept, 54 Accept with limitation); the exact-e703 API 35 direct-Logcat probes are accepted with limitations. This is a completed review disposition, not T122 completion.
+- Corrected stale “review pending” language in that packet and the changed-test capture audit. The API 29 retry remains unresolved: one of five single-delete attempts timed out without diagnostic state; a subsequent diagnostic variant passed 11/11 without reproducing it. Current ADB has only API 35 emulator `emulator-5554`, so physical API 29 diagnosis cannot be done now.
+- The retained T123 exact-e703 run report (`evidence/t123-coverage-candidate-e70363d9-run-360623b6-20261128.md`) records a compatible target comparison, 1,902/1,902 passing tests, configured floors passed, and eligible target ratios non-decreasing. This supports closing the candidate-bound coverage-comparison evidence item by cross-reference; it does not close T123 publication/owner gates.
+- Rebuilt and reran the exact-candidate e703 direct-Logcat probes on the available API 35 emulator while the user was away: diagnosticDebug 1/1 and non-debuggable diagnosticRelease 1/1. APK/source hashes matched prior evidence, all four isolated package IDs were removed and verified absent, and no normal Chimali package was touched. Record: `evidence/candidate-e703-t122-direct-logcat-api35-offdesk-repeat-20261128/README.md`.
+- The physical Mi A2 reconnected as Android 10/API 29. On a temporary build worktree at exact e703, the synthetic deletion probe's smoke run and 11/11 repeated sequences passed; the intermittent timeout did not recur. Source identity matched the e703 inventory. Isolated packages were removed and verified absent; normal app packages were untouched. Initial R8 seam failures occurred before test execution and are archived separately, excluded from the deletion count. The successful build used a broad temporary keep seam and dev signing, so production R8/signing remain unverified; preserve the prior one-in-five failure as unexplained. Evidence: `evidence/candidate-e703-t122-api29-delete-rerun-20261128/README.md`. T122 remains open; this supplemental run awaits independent reviewer disposition.
+
+## T123 target-refresh review completed — 2026-11-28
+
+- The target packet now records an independent reviewer disposition of **Accept with limitation** for the same-tree target refresh. I independently confirmed the packet's manifest, counters, inventory and refresh-decision hashes, plus the sealed bundle digest and exact main commit/tree/harness binding.
+- This reviewer is not the repository owner/admin and has no publication authority. The trusted `review-target-baseline-refresh.ps1` workflow requires an authenticated repository owner with admin permission to accept; the guarded `publish.ps1 -RefreshAcceptedTarget` step then publishes the accepted index. Neither step has run, and `current.json` remains unchanged.
+- After any owner/admin refresh and publication, run the trusted canonical candidate verifier against the newly accepted index. Keep T123 unchecked until that passes and applicable gates are dispositioned. Hosted integration remains Unverified by waiver.
+- T122 remains unchecked for the unexplained API 29 timeout, live Bluetooth/HID interaction, production-signed release and physical/OEM destinations, assertion-level reconciliation of emitters/failure branches and current/rotated/fallback outputs, and the waived hosted run. The API 29 repeat passed 11/11 without reproducing the original failure. The exact candidate worktree remains `D:\temp\chimali-sec065-candidate-70`; preserve it until remaining candidate-bound evidence is resolved. Main checkout has extensive staged changes; do not commit, reset, clean, or alter staging without an explicit request.
+
+## T122 API 29 cold first-run repeat — 2026-11-28
+
+- Physical Mi A2/API 29, exact e703 production source hash unchanged: five fresh APK-install cycles passed on the first instrumentation invocation; the earlier first-run 10-second state timeout was not reproduced.
+- A sixth APK installation stalled before instrumentation for over five minutes; the device remained responsive and no probe package was installed. It is explicitly excluded as setup-only.
+- New evidence: `evidence/candidate-e703-t122-api29-cold-first-run-20261128/README.md`; its ten-entry manifest verifies. The focused reviewer packet now requests review of this series and the prior 11/11 post-smoke series.
+- Temporary worktree removed; both isolated probe package IDs absent. T122 remains open pending independent disposition and the stated runtime limitations.
+## T122 overall disposition packet — 2026-11-28
+
+- The focused API 29 reviewer packet now requests two decisions: adequacy of the 11/11 post-smoke and 5/5 first-after-install evidence, and whether T122 may close with the enumerated residuals retained as Unverified.
+- It lists live HID, production signing/R8, OEM destinations, five active rows without a suite-name crosswalk, hosted waiver, and T123 canonical baseline publication separately. It explicitly prevents treating T122 closure as overall release acceptance.
+- Reviewer packet SHA-256 is recorded in `evidence/index.md`; T122 remains unchecked until independent disposition.
+## T122 independent disposition recorded — 2026-11-29
+
+- The reviewer updated `evidence/t122-api29-deletion-repeat-review-candidate-e70363d9-20261128.md`; verified SHA-256 `3c7011f643a64e133e0ee810ed01f35b18ba8f2141e1551f47db696969f07a0a`.
+- Row 54 API 29 evidence: Accept with limitation. Overall T122: Complete with limitations.
+- The reviewer leaves six residuals explicitly Unverified/Unresolved and states this is not overall release acceptance. T122 is checked complete; T123 remains open pending owner/admin accepted-baseline refresh, guarded publication, and canonical verification.
+## Final T123 completion — 2026-11-29
+
+T123 is complete with limitations. The independently accepted exact-main target refresh for run `0f359071-fb0d-40b3-bb14-f1e77f9076dc` was owner/admin accepted through the trusted workflow and published to `swe/coverage-evidence` with verified read-back (archive commit `f1a7c3d3b803c4ae955cc8b9fd64d9ac53919d0d`). Candidate run `360623b6-ee54-4bfc-9f16-30d54583fb6e` was separately published with verified read-back (archive commit `763f3106d4244199dcf6aa6fd0368b7b888e811b`). The final canonical candidate verifier reported collection/tests/floors Passed, compatibility Compatible, regression Passed, `overall_passed=true`, and no unmet reasons. Hosted integration remains waived and Unverified; this is not overall release acceptance.
+
+Detailed final commands, workload, publication receipts, artifact hashes and the reconstructed candidate capture invocation are in `evidence/regression.md` and `evidence/t123-completion-20261129/t123-completion-record.md`. The sealed capture manifest did not retain its invocation (`invocation: null`); the command is explicitly documented as reconstructed from the immutable run identity, clean source checkout, target, harness, device and output path. Both clean temporary T123 source worktrees were removed after use; their Git branches and published evidence remain intact.

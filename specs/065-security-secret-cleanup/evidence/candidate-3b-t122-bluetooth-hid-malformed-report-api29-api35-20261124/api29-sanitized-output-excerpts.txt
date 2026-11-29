@@ -1,0 +1,2 @@
+11-24 22:48:46.813 21589 21611 I T122ProbeEvidence: private-writer: 2026-11-24T22:48:46.589 E/Fido2: Bluetooth HID report parsing failed
+11-24 22:48:46.815 21589 21611 I T122ProbeEvidence: product-logcat: E/Fido2   (21589): Bluetooth HID report parsing failed

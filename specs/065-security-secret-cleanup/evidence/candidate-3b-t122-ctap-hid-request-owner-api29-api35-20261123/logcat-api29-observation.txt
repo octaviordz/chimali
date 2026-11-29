@@ -1,0 +1,5 @@
+Device: Xiaomi Mi A2, Android 10/API 29 (serial 2ac6876)
+Fido2Initializer-configured process Logcat:
+E/Fido2 (23143): CTAPHID request handler failed
+Synthetic handler-exception marker present: no
+Instrumentation passed 1/1; it also verified the configured private crash log contains the fixed label without the marker and that request payload/channel bytes are zeroed.

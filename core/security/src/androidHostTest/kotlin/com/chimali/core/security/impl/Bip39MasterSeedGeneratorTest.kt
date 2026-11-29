@@ -1,6 +1,7 @@
 package com.chimali.core.security.impl
 
 import com.chimali.core.security.memory.ErasableCharBuffer
+import java.util.AbstractList
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
@@ -265,6 +266,40 @@ class Bip39MasterSeedGeneratorTest {
                 mnemonic.fill('\u0000')
             }
         } finally {
+            entropy.fill(0)
+        }
+    }
+
+    /** @see NFR-SEC-041 and TR-AUTH-031 */
+    @Test
+    fun `entropy conversion erases partially constructed phrase when word lookup fails`() {
+        var wordLookups = 0
+        var allocatedPhrase: CharArray? = null
+        val failingWordList =
+            object : AbstractList<String>() {
+                override val size: Int = 2048
+
+                override fun get(index: Int): String {
+                    wordLookups++
+                    if (wordLookups == 26) error("synthetic word lookup failure")
+                    return "abandon"
+                }
+            }
+        val failingGenerator =
+            Bip39MasterSeedGenerator(
+                MutableNfkdNormalizer { source, destination -> source.forEach(destination::append) },
+                wordListLoader = { failingWordList },
+                phraseFactory = { size -> CharArray(size).also { allocatedPhrase = it } },
+            )
+        val entropy = ByteArray(32)
+
+        try {
+            assertFailsWith<IllegalStateException> { failingGenerator.entropyToMnemonic(entropy) }
+            val observedPhrase = assertNotNull(allocatedPhrase)
+            assertTrue(wordLookups > 24, "failure must occur after the phrase allocation and first word copy")
+            assertContentEquals(CharArray(observedPhrase.size), observedPhrase)
+        } finally {
+            allocatedPhrase?.fill('\u0000')
             entropy.fill(0)
         }
     }

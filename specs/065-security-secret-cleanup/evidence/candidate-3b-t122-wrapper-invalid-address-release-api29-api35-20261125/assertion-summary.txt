@@ -1,0 +1,7 @@
+PASS: diagnosticRelease target was verified non-debuggable by the test assertion.
+PASS: wrapper.connect(syntheticInvalidAddress) returned false through the invalid-address catch branch.
+PASS: fixed ERROR text "connect: invalid Bluetooth MAC address" was appended to the configured app-private log.
+PASS: the unique synthetic address marker was absent from the appended private-log content.
+PASS: the fixed ERROR text and marker were absent from target-PID Logcat.
+PASS: 1/1 on physical Mi A2/API 29 and 1/1 on AOSP emulator/API 35; zero failures, errors, or skips.
+Raw Logcat and private log contents were checked in-memory and not retained.

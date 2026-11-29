@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T08:50:21" hostname="localhost">
+  <testsuite name="com.chimali.security.T122DiagnosticReleaseSameDexProbeTest" tests="1" failures="1" errors="0" skipped="0" time="0.136" timestamp="2026-11-24T08:50:21" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="aggregateFailureDiagnosticsSurviveDiagnosticReleaseR8" classname="com.chimali.security.T122DiagnosticReleaseSameDexProbeTest" time="0.136">
+      <failure>java.lang.AssertionError: Consent fixture must be constructed before repository invocation; validation kind=rp_id_validation, plain RP regex=true, sensitive RP regex=false
+	at org.junit.Assert.fail(r8-map-id-57f1ee596e87c42a8f20fa187bd37d079d6d932292a9228ba7dc33da9e86c5c4:11)
+	at org.junit.Assert.assertTrue(r8-map-id-57f1ee596e87c42a8f20fa187bd37d079d6d932292a9228ba7dc33da9e86c5c4:3)
+	at com.chimali.security.T122DiagnosticReleaseSameDexProbeTest.aggregateFailureDiagnosticsSurviveDiagnosticReleaseR8(r8-map-id-57f1ee596e87c42a8f20fa187bd37d079d6d932292a9228ba7dc33da9e86c5c4:174)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

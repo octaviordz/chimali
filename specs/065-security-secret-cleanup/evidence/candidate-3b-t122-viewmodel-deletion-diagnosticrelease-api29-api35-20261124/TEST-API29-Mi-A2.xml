@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T17:35:16" hostname="localhost">
+  <testsuite name="com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest" tests="1" failures="1" errors="0" skipped="0" time="10.137" timestamp="2026-11-24T17:35:16" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="deleteFailureUsesFixedConfiguredDiagnostic" classname="com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest" time="10.137">
+      <failure>java.lang.AssertionError: Delete-all state uses its fixed error expected:&lt;Failed to delete all credentials&gt; but was:&lt;null&gt;
+	at org.junit.Assert.fail(r8-map-id-dc6e9053e9bb4578fd50c10c5ea2f02473c5c2481552a2e015622ed5492da5ec:11)
+	at org.junit.Assert.failNotEquals(r8-map-id-dc6e9053e9bb4578fd50c10c5ea2f02473c5c2481552a2e015622ed5492da5ec:5)
+	at org.junit.Assert.assertEquals(r8-map-id-dc6e9053e9bb4578fd50c10c5ea2f02473c5c2481552a2e015622ed5492da5ec:30)
+	at com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest.deleteFailureUsesFixedConfiguredDiagnostic(r8-map-id-dc6e9053e9bb4578fd50c10c5ea2f02473c5c2481552a2e015622ed5492da5ec:334)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,7 @@
+ADB serial: emulator-5554
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Variant: diagnosticRelease (non-debuggable release-derived target)
+Test: CrashLogRotationFailureT122ProbeTest; 1 test passed
+Observed runner result: OK (1 test)
+Synthetic non-empty backup directory forced log-rotation failure; test asserted fixed stderr message, no marker/path/exception details, and redacted current-file output. Temporary run directory is deleted in finally.

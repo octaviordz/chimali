@@ -1,0 +1,52 @@
+[
+  {
+    "run": 1,
+    "pass": true,
+    "output": "\ncom.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.\n\nTime: 0.266\n\nOK (1 test)\n\n"
+  },
+  {
+    "run": 2,
+    "pass": true,
+    "output": "\ncom.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.\n\nTime: 0.24\n\nOK (1 test)\n\n"
+  },
+  {
+    "run": 3,
+    "pass": true,
+    "output": "\ncom.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.\n\nTime: 0.249\n\nOK (1 test)\n\n"
+  },
+  {
+    "run": 4,
+    "pass": true,
+    "output": "\ncom.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.\n\nTime: 0.253\n\nOK (1 test)\n\n"
+  },
+  {
+    "run": 5,
+    "pass": true,
+    "output": "\ncom.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.\n\nTime: 0.24\n\nOK (1 test)\n\n"
+  },
+  {
+    "run": 6,
+    "pass": true,
+    "output": "\ncom.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.\n\nTime: 0.244\n\nOK (1 test)\n\n"
+  },
+  {
+    "run": 7,
+    "pass": true,
+    "output": "\ncom.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.\n\nTime: 0.243\n\nOK (1 test)\n\n"
+  },
+  {
+    "run": 8,
+    "pass": true,
+    "output": "\ncom.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.\n\nTime: 0.248\n\nOK (1 test)\n\n"
+  },
+  {
+    "run": 9,
+    "pass": true,
+    "output": "\ncom.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.\n\nTime: 0.235\n\nOK (1 test)\n\n"
+  },
+  {
+    "run": 10,
+    "pass": true,
+    "output": "\ncom.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.\n\nTime: 0.253\n\nOK (1 test)\n\n"
+  }
+]

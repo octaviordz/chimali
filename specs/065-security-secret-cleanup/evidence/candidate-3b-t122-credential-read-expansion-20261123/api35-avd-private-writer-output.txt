@@ -1,0 +1,12 @@
+2026-11-23T16:22:21.027107 E/Fido2: CredentialRepository: Failed to get paged credentials
+2026-11-23T16:22:21.039823 E/Fido2: CredentialRepository: Failed to get paged credentials for RP
+2026-11-23T16:22:21.047466 E/Fido2: CredentialRepository: Failed to get credential summaries for RP
+2026-11-23T16:22:21.049526 E/Fido2: CredentialRepository: Failed to get credential count for RP
+2026-11-23T16:22:21.054251 E/Fido2: CredentialRepository: Failed to get credentials for RP
+2026-11-23T16:22:21.059607 E/Fido2: CredentialRepository: Failed to get credentials by RP ID
+2026-11-23T16:22:21.063836 E/Fido2: CredentialRepository: Failed to get credentials by user ID
+2026-11-23T16:22:21.067923 E/Fido2: CredentialRepository: Failed to get all credentials
+2026-11-23T16:22:21.072618 E/Fido2: CredentialRepository: Credential search failed
+2026-11-23T16:22:21.081198 E/Fido2: CredentialRepository: Failed to get recently unused credentials
+2026-11-23T16:22:21.088477 E/Fido2: CredentialRepository: Failed to get credentials requiring UV
+2026-11-23T16:22:21.092486 E/Fido2: CredentialRepository: Failed to get expired credentials

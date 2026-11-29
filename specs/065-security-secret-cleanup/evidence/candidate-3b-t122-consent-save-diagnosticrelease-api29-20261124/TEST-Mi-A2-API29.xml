@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T23:44:10" hostname="localhost">
+  <testsuite name="com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest" tests="1" failures="0" errors="0" skipped="0" time="0.021" timestamp="2026-11-24T23:44:10" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="sqlDriverFailureUsesFixedConfiguredReleaseDiagnostic" classname="com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest" time="0.021" />
+  </testsuite>
+</testsuites>

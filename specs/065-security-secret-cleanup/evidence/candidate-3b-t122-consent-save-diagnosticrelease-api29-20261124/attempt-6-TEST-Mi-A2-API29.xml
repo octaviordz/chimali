@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T23:36:20" hostname="localhost">
+  <testsuite name="com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest" tests="1" failures="1" errors="0" skipped="0" time="0.025" timestamp="2026-11-24T23:36:20" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="sqlDriverFailureUsesFixedConfiguredReleaseDiagnostic" classname="com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest" time="0.025">
+      <failure>java.lang.UnsupportedOperationException: Unexpected SQL driver operation: z
+	at yr4.s(r8-map-id-26886633a31b5f6293661ff7f2f8e01e3d7fa3733260c58ac3b3b7b1a46ed97b:3)
+	at com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest$sqlDriverFailureUsesFixedConfiguredReleaseDiagnostic$1.invokeSuspend$lambda$0(r8-map-id-26886633a31b5f6293661ff7f2f8e01e3d7fa3733260c58ac3b3b7b1a46ed97b:171)
+	at com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest$sqlDriverFailureUsesFixedConfiguredReleaseDiagnostic$1.a(r8-map-id-26886633a31b5f6293661ff7f2f8e01e3d7fa3733260c58ac3b3b7b1a46ed97b:3)
+	at com.chimali.security.a.invoke(r8-map-id-26886633a31b5f6293661ff7f2f8e01e3d7fa3733260c58ac3b3b7b1a46ed97b:3)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1006)
+	at $Proxy4.z(Unknown Source)
+	at com.chimali.fido2.data.database.UserConsentRecordQueries.insert(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:56)
+	at com.chimali.fido2.data.dao.UserConsentRecordDao.insertConsent(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:103)
+	at com.chimali.fido2.data.repository.CredentialRepositoryImpl.saveUserConsent(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:3)
+	at com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest$sqlDriverFailureUsesFixedConfiguredReleaseDiagnostic$1.invokeSuspend(r8-map-id-26886633a31b5f6293661ff7f2f8e01e3d7fa3733260c58ac3b3b7b1a46ed97b:283)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:11)
+	at kotlinx.coroutines.DispatchedTask.run(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:118)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:19)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:24)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:15)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:40)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:1)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:7)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest.sqlDriverFailureUsesFixedConfiguredReleaseDiagnostic(r8-map-id-26886633a31b5f6293661ff7f2f8e01e3d7fa3733260c58ac3b3b7b1a46ed97b:8)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

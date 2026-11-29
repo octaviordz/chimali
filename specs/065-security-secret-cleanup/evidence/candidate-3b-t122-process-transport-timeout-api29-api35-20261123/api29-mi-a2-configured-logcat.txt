@@ -1,0 +1,7 @@
+11-23 10:06:55.284  2326  2364 I TestRunner: started: snapshotTimeoutUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.transport.ProcessTransportSelectionSnapshotTimeoutConfiguredT122DeviceTest)
+11-23 10:06:55.352  2326  2364 W mali.fido2.tes: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (greylist, reflection, allowed)
+11-23 10:06:55.459  2326  2364 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 10:06:55.474  2326  2370 D Fido2   : BouncyCastle warm-up START
+11-23 10:06:55.477  2326  2370 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 10:06:55.555  2326  2364 W Fido2   : ProcessTransportSelection: Initial preference snapshot timed out
+11-23 10:06:55.613  2326  2364 I TestRunner: finished: snapshotTimeoutUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.transport.ProcessTransportSelectionSnapshotTimeoutConfiguredT122DeviceTest)

@@ -1,0 +1,10 @@
+# T122 BleNotificationWriter configured diagnostic evidence — 2026-11-23
+
+- Frozen candidate commit/tree: `3b349c903db7fa495133d29e71d9ebc802980ef0` / `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production source: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/BleNotificationWriter.kt`, SHA-256 `2f3b4c21cfa5c8675e12a700c128c0da99d3f4fe0ef2c5641695148ff79f5996`.
+- Temporary exact-candidate instrumentation source: `evidence/candidate-3b-t122-ble-notification-writer-configured-api29-api35-20261123/configured-probe-source.kt`, SHA-256 `2C2262B5E9B9627EA1EA633CF2A22FFC2B934035E0C120D9983A2C63BCF072DB`.
+- Probe uses synthetic packet bytes and no real Bluetooth/GATT operation. It injects a synthetic `SecurityException` from the notification initiation callback and separately reports a failed notification acknowledgment. It verifies both callbacks stall the expected session generation, both fixed diagnostics reach the initializer-configured private debug log, and the synthetic exception marker does not appear in that log.
+- Physical Xiaomi Mi A2, Android 10/API 29: 1/1 instrumentation test passed. XML SHA-256 `EE298F6C2592FCA72556AEAB2B6F3DED8EC20D26BFD33D6FCD3C1A137796AB85`; filtered Logcat SHA-256 `4930A14C1DE8AF75C0A83EDEF5302C283FCB4F15666E227D45BEFEA421DDA91D`.
+- Android 15/API 35 AOSP emulator: 1/1 instrumentation test passed. XML SHA-256 `3B7DD89DA945933AF8ADF2B5AFC0E2FEC698BC7A69143E2A2AE9B4F18E18179E`; filtered Logcat SHA-256 `5A6BA3C620DB5991368F90B938383D66BD99458F8533C72C59DB0271563E8F0D`.
+- Both process-filtered Logcat captures contain the fixed `GATT notification initiation failed` and `GATT notification send failed — stalling session` messages; the synthetic exception marker is absent. The private-log assertions passed on each device.
+- Limits: covers the two injected notification failure branches in debug/test configuration only. It does not exercise real GATT behavior, release routing, other writer branches, log rotation/fallback, or OEM variation. T122 remains open.

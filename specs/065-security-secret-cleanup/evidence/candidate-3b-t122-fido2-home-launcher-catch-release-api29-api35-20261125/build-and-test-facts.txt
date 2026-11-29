@@ -1,0 +1,11 @@
+Variant: non-debuggable, R8-minified/resource-shrunk diagnosticRelease, development-signed, isolated .diagnosticrelease package.
+The test exercises the exact candidate catch function with a synthetic throwing ActivityResultLauncher. It does not invoke the OS discoverability activity.
+Temporary R8 keep seams preserve Fido2HomeScreenKt for reflection and AndroidX ActivityResultLauncher method signatures; this is not production R8 mapping/signing evidence.
+App APK SHA-256: 4A651A6D949404EB1BD7471487C4A8B6F6586FAF409FD41860A2ED9A8CEC594E
+Instrumentation APK SHA-256: 4A48CB0BB2BD44AC99070A94D2F7EFCEAE78A66391D24D647FD1AEB4F5D2F541
+R8 mapping SHA-256: 35A7D40EF3BFD03D71576814058F18536F07C3B8F2B652D804ADFB701AD901A9
+Temporary instrumentation source SHA-256: BB9271348F0FF89C01488F9151D358B464C60716D7CC1A3CC97540DA5B1C7AA0
+Temporary diagnostic R8 rule file SHA-256: 160C7725D9AD22AD36F42E639ED11E33A411AF66BBCEF0F4A16493F79B791C2F
+Gradle 9.6.0 / Android Studio JBR 25.0.4.
+Invocation: .\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest --console=plain --no-daemon -PchimaliTestBuildType=diagnosticRelease -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.Fido2HomeDiscoverabilityReleaseProbeTest
+BUILD SUCCESSFUL; 452 tasks; 2 tests passed per cohort.

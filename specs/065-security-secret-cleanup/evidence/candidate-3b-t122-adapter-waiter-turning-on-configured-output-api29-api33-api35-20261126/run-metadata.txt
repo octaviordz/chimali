@@ -1,0 +1,10 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Gradle task: :feature:fido2:connectedAndroidDeviceTest
+Runner selector: com.chimali.fido2.bluetooth.BluetoothAdapterStateWaiterConfiguredOutputT122ProbeTest
+Gradle options: --max-workers=1
+Result: BUILD SUCCESSFUL; 123 actionable tasks; 9 executed; 114 up-to-date.
+Test result: 1/1 passed on each of Mi A2 API 29, Moto G Stylus 5G (2022) API 33, and AOSP ATD emulator API 35.
+Probe: injected the synthetic state sequence TURNING_ON, TURNING_ON, ON into the exact candidate BluetoothAdapterStateWaiter. It confirmed exactly three state reads, both fixed DEBUG messages in the configured PrivacyScrubbingLogWriter(LogcatWriter()) output for the instrumentation PID, and no DEBUG append to the configured INFO-and-higher LocalCrashReportingLogWriter file.
+State and scope: all adapter values were mocked; device Bluetooth settings were not queried or changed. This was the feature module's AndroidDeviceTest task using candidate androidMain code and the test runner; it was not an app diagnosticRelease or production-signed/R8 runtime test. No live Bluetooth/HID behavior is claimed.
+Raw full Logcat captures and APK binaries are not retained. Device serials were removed from the sanitized JUnit XMLs.

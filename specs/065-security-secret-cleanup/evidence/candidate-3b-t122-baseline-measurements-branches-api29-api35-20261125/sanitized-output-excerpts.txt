@@ -1,0 +1,9 @@
+Mi A2 / Android 10 / API 29 (process-scoped Logcat; timestamp/PID removed)
+operation=MakeCredential operation_id=1 total_ns=306667 user_ns=0 processing_ns=167917 internal_ns=167917 internal_budget=NOT_EVALUATED system_ns=306667 reports_accepted=false user_window_open=false
+operation=GetAssertion operation_id=2 total_ns=132292 user_ns=0 processing_ns=80833 internal_ns=unavailable internal_budget=NOT_EVALUATED system_ns=132292 reports_accepted=true user_window_open=true
+
+AOSP Android 15 / API 35 emulator (process-scoped Logcat; timestamp/PID removed)
+operation=MakeCredential operation_id=1 total_ns=75400 user_ns=0 processing_ns=44855 internal_ns=44855 internal_budget=NOT_EVALUATED system_ns=75400 reports_accepted=false user_window_open=false
+operation=GetAssertion operation_id=2 total_ns=24946 user_ns=0 processing_ns=17200 internal_ns=unavailable internal_budget=NOT_EVALUATED system_ns=24946 reports_accepted=true user_window_open=true
+
+The probe independently asserted that raw, Base64, and hexadecimal forms of both synthetic packet markers were absent from each corresponding output segment.

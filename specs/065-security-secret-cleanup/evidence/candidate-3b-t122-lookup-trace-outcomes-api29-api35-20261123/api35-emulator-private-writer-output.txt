@@ -1,0 +1,10 @@
+2026-11-23T13:06:31.713809 I/Fido2: event=lookup_mapping process_session=SEC065_T122_LOOKUP_TERMINAL_70944712430047 operation_cookie=73 lookup_trace_cookie=109 accepted=true
+2026-11-23T13:06:31.715403 I/Fido2: event=lookup_terminal process_session=SEC065_T122_LOOKUP_TERMINAL_70944712430047 operation_cookie=73 lookup_trace_cookie=109 outcome=cancelled valid=true complete=true
+2026-11-23T13:06:31.717156 I/Fido2: event=lookup_mapping process_session=SEC065_T122_LOOKUP_TERMINAL_70944712430047 operation_cookie=74 lookup_trace_cookie=109 accepted=true
+2026-11-23T13:06:31.718794 I/Fido2: event=lookup_terminal process_session=SEC065_T122_LOOKUP_TERMINAL_70944712430047 operation_cookie=74 lookup_trace_cookie=109 outcome=failed valid=true complete=true
+LOGCAT_BEGIN
+I/Fido2   (13573): event=lookup_mapping process_session=SEC065_T122_LOOKUP_TERMINAL_70944712430047 operation_cookie=73 lookup_trace_cookie=109 accepted=true
+I/Fido2   (13573): event=lookup_terminal process_session=SEC065_T122_LOOKUP_TERMINAL_70944712430047 operation_cookie=73 lookup_trace_cookie=109 outcome=cancelled valid=true complete=true
+I/Fido2   (13573): event=lookup_mapping process_session=SEC065_T122_LOOKUP_TERMINAL_70944712430047 operation_cookie=74 lookup_trace_cookie=109 accepted=true
+I/Fido2   (13573): event=lookup_terminal process_session=SEC065_T122_LOOKUP_TERMINAL_70944712430047 operation_cookie=74 lookup_trace_cookie=109 outcome=failed valid=true complete=true
+Trace.isEnabled=false

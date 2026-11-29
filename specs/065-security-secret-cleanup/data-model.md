@@ -10,7 +10,7 @@ Validation: each file has exactly one current disposition. A no-relevant-usage d
 
 ## AssessedUsage
 
-Fields: stable audit ID; inventory file and symbol/line; classification ID(s); boundary ID(s), if any; stable BRD/TRD requirement IDs; fields/categories; representation and conversions; application owner; borrowers; ownership-transfer rule; purpose; persistence/logging restrictions; acquisition/terminal events; evidence IDs; finding IDs; assessor/date/revision.
+Fields: stable audit ID; inventory file and symbol/line; classification ID(s); boundary ID(s), if any; stable BRD/TRD requirement IDs; fields/categories; representation and conversions; application owner; borrowers; ownership-transfer rule; purpose; persistence/logging restrictions; acquisition/terminal events; evidence IDs; finding IDs; assessor/date/revision. `revision` identifies the exact assessed commit/tree and build identity. When an owner row is reassessed, optional append-only `revision_history` entries preserve its prior revision, status and evidence references instead of overwriting that provenance.
 
 Relationships: a file has zero or more usages; a usage has one or more cleanup obligations and may share canonical classification/boundary entries. Record ephemeral conversion sites separately from long-lived owners. Classifying a value as public metadata never grants permission to log it.
 

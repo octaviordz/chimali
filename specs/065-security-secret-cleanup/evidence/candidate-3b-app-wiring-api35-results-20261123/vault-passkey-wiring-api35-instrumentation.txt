@@ -1,0 +1,17 @@
+Feature 065 candidate 3b app wiring instrumentation result
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Device: isolated sec065_candidate3b_aosp35 AOSP emulator, Android API 35, serial emulator-5580
+AVD preparation: launched with -wipe-data; only this serial was targeted.
+Target variant: diagnosticRelease, release-derived test package with test-only diagnostic seam; not a product-signing/release identity claim.
+App APK SHA-256: 1E0F00E51089C2FE01B8684115ABFC4505E8EBC7E33436B7757E960B43D9300F
+Instrumentation APK SHA-256: 0C1F97A033D323E0027737C079EE52EB940E98BFF82E19BAD186D4526BDC5886
+Invocation: adb -s emulator-5580 shell am instrument -w -e class com.chimali.di.VaultPasskeyWiringTest com.chimali.diagnosticrelease.test/androidx.test.runner.AndroidJUnitRunner
+Observed test output:
+com.chimali.di.VaultPasskeyWiringTest:...
+Time: 0.691
+OK (3 tests)
+Instrumentation exit code: 0
+The three class methods cover module-order graph creation, qualified Vault/passkey service separation, and synthetic Vault/passkey persistence with deletion cleanup in finally. The test includes ClipboardModule in both core/feature module orders but does not resolve ClipboardManagerService directly.
+Cleanup: uninstalled com.chimali.diagnosticrelease.test and com.chimali.diagnosticrelease; verified neither package remained. No physical phone or normal com.chimali package was targeted.
+Limits: does not exercise password copy, clipboard ownership/timer behavior, clipboard service resolution, device lock/process death, platform clipboard preview, or iOS/runtime behavior. The synthetic test datastore was on the fresh isolated AVD.

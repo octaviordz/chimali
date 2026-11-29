@@ -1,0 +1,8 @@
+
+com.chimali.security.PairedDeviceRepositoryDiagnosticT122ProbeTest:.
+
+Time: 0.228
+
+OK (1 test)
+
+

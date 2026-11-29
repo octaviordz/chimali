@@ -1,0 +1,12 @@
+
+com.chimali.security.AndroidLookupTraceApi29ReleaseDispositionT122ProbeTest:SEC065_API29_TRACE_DISABLED_BEGIN
+Trace.isEnabled=false
+private_correlation_records=0
+process_marker_present=false
+SEC065_API29_TRACE_DISABLED_END.
+
+Time: 0.076
+
+OK (1 test)
+
+

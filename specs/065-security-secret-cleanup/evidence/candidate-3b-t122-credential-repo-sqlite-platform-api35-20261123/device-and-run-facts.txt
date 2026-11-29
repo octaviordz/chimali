@@ -1,0 +1,13 @@
+serial=emulator-5554
+model=Android ATD built for x86_64
+manufacturer=unknown
+sdk=35
+release=15
+fingerprint=Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+marker=SEC065_T122_CREDREPO_SQLITE_PLATFORM_20261123C
+instrumentation_exit=0
+instrumentation=OK (1 test)
+sqlite_summary=pid=25258 lines=14 marker_matches=0
+probe_source_sha256=ACACC1CEBAFABA658CB2C7727024B3DF3501E9CF801150B7D5DA2A6790F70A72
+app_apk_sha256=A49805A6BBEE62FA89C86C169D017C711DC57B55E98A8D80BCDED4CC6BCE7E63
+test_apk_sha256=FA49454C7FB0F9840BB92151EF53E74A7FDC682920D83138FFB6CF405A25B833

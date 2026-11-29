@@ -1,0 +1,10 @@
+1408364:com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandler -> ih0:
+1408365-# {"id":"sourceFile","fileName":"Ctap2ResetAuthenticatorHandler.kt"}
+1408366-    com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandler$Companion Companion -> Companion
+1408367-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lhh0;"}
+1408368-    3:5:void com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandler$Companion.<init>():19:19 -> <clinit>
+1408369-    3:5:void com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandler$Companion.<init>(kotlin.jvm.internal.DefaultConstructorMarker):0 -> <clinit>
+1408370-    3:5:void <clinit>():0 -> <clinit>
+1408371-    6:8:void <clinit>():0:0 -> <clinit>
+1408372-com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandler$Companion -> hh0:
+1408373-# {"id":"sourceFile","fileName":"Ctap2ResetAuthenticatorHandler.kt"}

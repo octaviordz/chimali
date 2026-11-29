@@ -1,0 +1,10 @@
+Relevant R8 mapping identities (preserved with explicit test-only keep rules):
+com.chimali.fido2.Fido2Initializer -> com.chimali.fido2.Fido2Initializer:
+com.chimali.fido2.bluetooth.HidReportParser -> com.chimali.fido2.bluetooth.HidReportParser:
+com.chimali.fido2.ctap2.Ctap2MakeCredentialHandler -> com.chimali.fido2.ctap2.Ctap2MakeCredentialHandler:
+com.chimali.fido2.data.crypto.CborCodec -> com.chimali.fido2.data.crypto.CborCodec:
+com.chimali.fido2.data.transport.RawCtapResult -> com.chimali.fido2.data.transport.RawCtapResult:
+com.chimali.fido2.domain.service.CeremonyLock -> com.chimali.fido2.domain.service.CeremonyLock:
+com.chimali.fido2.presentation.navigation.Fido2UiEventBus -> com.chimali.fido2.presentation.navigation.Fido2UiEventBus:
+Relevant mapped member:
+    39:413:java.lang.Object handleRaw(byte[],kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):175:175 -> e

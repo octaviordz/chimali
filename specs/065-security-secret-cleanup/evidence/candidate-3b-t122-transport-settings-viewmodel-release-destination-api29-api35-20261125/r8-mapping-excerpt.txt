@@ -1,0 +1,25 @@
+> D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447790:com.chimali.fido2.presentation.viewmodel.TransportSettingsViewModel -> com.chimali.fido2.presentation.viewmodel.TransportSettingsViewModel:
+  D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447791:# {"id":"sourceFile","fileName":"TransportSettingsViewModel.kt"}
+  D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447792:    7:9:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):41:41 -> <init>
+  D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447793:    10:11:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):44:44 -> <init>
+  D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447794:    12:13:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):45:45 -> <init>
+  D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447795:    14:33:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):47:47 -> <init>
+  D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447796:    34:42:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):48:48 -> <init>
+  D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447797:    43:48:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):49:49 -> <init>
+  D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447798:    49:54:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):50:50 -> <init>
+  D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447799:    55:70:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):53:53 -> <init>
+  D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447800:    71:74:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):58:58 -> <init>
+  D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447801:    1:5:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):41:41 -> access$canChangePreference
+  D:\octav\source\repos\Chimali\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1447802:    1:5:boolean access$canChangePreference(com.chimali.fido2.presentation.viewmodel.TransportSettingsViewModel,com.chimali.fido2.presentation.viewmodel.TransportSettingsState):41 -> access$canChangePreference
+# {"id":"sourceFile","fileName":"TransportSettingsViewModel.kt"}
+    7:9:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):41:41 -> <init>
+    10:11:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):44:44 -> <init>
+    12:13:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):45:45 -> <init>
+    14:33:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):47:47 -> <init>
+    34:42:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):48:48 -> <init>
+    43:48:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):49:49 -> <init>
+    49:54:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):50:50 -> <init>
+    55:70:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):53:53 -> <init>
+    71:74:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):58:58 -> <init>
+    1:5:void <init>(com.chimali.fido2.domain.repository.Fido2SettingsRepository,com.chimali.fido2.data.transport.ProcessTransportSelection):41:41 -> access$canChangePreference
+    1:5:boolean access$canChangePreference(com.chimali.fido2.presentation.viewmodel.TransportSettingsViewModel,com.chimali.fido2.presentation.viewmodel.TransportSettingsState):41 -> access$canChangePreference

@@ -1,0 +1,11 @@
+API 29 — physical Xiaomi Mi A2 (Android 10)
+Test: candidateParserFailureReachesCurrentFileAfterConfiguredRotation — passed (4.215 s)
+Observed: configured private log rotated the oversized current file; the new current file contained only the fixed parser-failure diagnostic in the captured excerpt. Process Logcat contained the same fixed diagnostic.
+Marker check: synthetic marker 534543303635 absent from current and rotated output and process Logcat.
+
+API 35 — Android 15 AOSP emulator (not a physical ASUS device)
+Test: candidateParserFailureReachesCurrentFileAfterConfiguredRotation — passed (2.018 s)
+Observed: configured private log rotated the oversized current file; the new current file contained only the fixed parser-failure diagnostic in the captured excerpt. Process Logcat contained the same fixed diagnostic.
+Marker check: synthetic marker 534543303635 absent from current and rotated output and process Logcat.
+
+Both runs restored the app-private current and backup log files in the test finally block. Raw logcat and private app logs were not retained.

@@ -1,0 +1,3 @@
+11-23 05:15:49.307  5901  5916 D Fido2   : PRF output derived
+11-23 05:15:49.309  5901  5916 W Fido2   : PRF output unavailable; optional extension omitted
+11-23 05:15:49.315  5901  5916 W Fido2   : PRF second output unavailable; omitting optional output

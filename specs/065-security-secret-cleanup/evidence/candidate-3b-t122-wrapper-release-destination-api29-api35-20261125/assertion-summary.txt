@@ -1,0 +1,7 @@
+TEST ASSERTIONS (all passed, 1/1 on both cohorts):
+- Target application verified non-debuggable.
+- Synthetic no-adapter branch returned false using a ContextWrapper that returned null for BLUETOOTH_SERVICE.
+- App-private log delta contained the fixed warning: connect: BluetoothAdapter not available.
+- App-private log delta omitted the unique synthetic marker.
+- Target-PID Logcat query omitted both the fixed warning and marker.
+- Raw Logcat is not retained; the test queried it inside the target process and retained boolean assertions only.

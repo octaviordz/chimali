@@ -18,6 +18,7 @@ import com.chimali.core.security.api.MasterSeedProvider
 import com.chimali.core.security.impl.AesGcmEncryptedMetadataService
 import com.chimali.core.security.impl.Bip39MasterSeedGenerator
 import com.chimali.core.security.impl.HmacMetadataLookupTokenService
+import com.chimali.coverage.RoutineCoverageExcluded
 import com.chimali.feature.vault.api.VaultIntent
 import com.chimali.feature.vault.api.VaultItem
 import com.chimali.feature.vault.api.VaultService
@@ -65,6 +66,7 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /** LeakCanary and gated heap checks for synthetic mnemonic and passkey-owner teardown paths. */
+@RoutineCoverageExcluded
 class LeakCanaryMnemonicOwnerTest {
     private companion object {
         const val TEST_TIMEOUT_MILLIS = 30_000L

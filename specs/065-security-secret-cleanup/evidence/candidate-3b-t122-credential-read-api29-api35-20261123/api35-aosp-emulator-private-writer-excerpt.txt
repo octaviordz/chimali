@@ -1,0 +1,3 @@
+2026-11-23T14:36:21.878414 E/Fido2: CredentialRepository: Failed to get credential by ID
+2026-11-23T14:36:21.882295 E/Fido2: CredentialRepository: Failed to get credentials for RP
+2026-11-23T14:36:21.883994 E/Fido2: CredentialRepository: Failed to read credential signing counter

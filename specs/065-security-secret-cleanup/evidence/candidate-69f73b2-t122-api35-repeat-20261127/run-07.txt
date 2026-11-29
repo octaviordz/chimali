@@ -1,0 +1,8 @@
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 1.035
+
+OK (1 test)
+
+

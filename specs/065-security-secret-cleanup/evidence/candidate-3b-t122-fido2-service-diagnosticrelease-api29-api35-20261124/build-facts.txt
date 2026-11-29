@@ -1,0 +1,12 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Production service source SHA-256: 49b53662bd1eb2af38236e1c6ce3ea68970e93172819bf4ebe4c6009a4481006
+Build type: diagnosticRelease; inherits release, is non-debuggable, enables R8 minification and resource shrinking
+Build/test command: :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.T122TransportServiceDiagnosticReleaseProbeTest
+Probe source set: app/src/diagnosticRelease plus app/src/androidTest; same-DEX provider controls dependency injection and service start; AndroidTest calls the isolated non-exported provider
+Production service component class name remains in manifest/mapping; R8 mapping excerpt confirms CredentialRepositoryImpl -> re0 and Fido2Database -> jz0
+Target APK SHA-256: DF341C564D7357D82FDECF0087782136D26B63F3E4844E5B7C62EAE7712C57DF
+AndroidTest APK SHA-256: CC242DD49412B016BEC4E1CCB64F93A74E50EEACD6E61E3DA43D6B49A038EEB0
+Full diagnosticRelease mapping SHA-256: 04C6B79F7D25A1EBD58365E9AA3AE64F690CB1C9A22D41A81C651FC4661EBA22
+Target flags: test asserted target_debuggable=false on both cohorts
+Scope: release-derived R8/minified test target, not product signing or ordinary product APK reachability; probe provider changes this isolated variant's reachability graph

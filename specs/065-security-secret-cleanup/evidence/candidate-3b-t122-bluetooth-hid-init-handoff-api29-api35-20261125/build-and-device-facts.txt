@@ -1,0 +1,8 @@
+Frozen product candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Host: Windows PowerShell; Gradle 9.6.0
+Task: :feature:fido2:connectedAndroidTest, filtered to BluetoothHidTransportInitHandoffDiagnosticT122ProbeTest
+Cohort 1: physical Xiaomi Mi A2, Android 10 / API 29
+Cohort 2: AOSP emulator, Android 15 / API 35, x86_64
+Target path: debug/test AndroidDeviceTest; no release/R8 claim.
+Temporary instrumentation test only; no product source changes.

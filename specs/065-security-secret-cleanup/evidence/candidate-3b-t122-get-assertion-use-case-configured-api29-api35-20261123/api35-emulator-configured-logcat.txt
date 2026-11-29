@@ -1,0 +1,2 @@
+D/Fido2   (10328): GetAssertion processing started
+W/Fido2   (10328): Failed to persist assertion sign count

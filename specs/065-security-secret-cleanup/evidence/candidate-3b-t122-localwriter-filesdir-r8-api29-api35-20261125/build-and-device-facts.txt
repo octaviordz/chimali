@@ -1,0 +1,24 @@
+# Build and device facts
+
+- Frozen candidate: commit 3b349c903db7fa495133d29e71d9ebc802980ef0; tree ea09d615a0386bf9ac4aef64b3356173d00e0774.
+- Product implementation sources compared against the candidate: no changes under app/src/main, core, or feature/fido2/src/androidMain.
+- Runtime target: app build type diagnosticRelease; isolated application ID com.chimali.diagnosticrelease; non-debuggable; R8-minified and resource-shrunk; development signed. This is a diagnostic target, not a production-signed APK.
+- Existing diagnostic ProGuard file SHA-256: A9C65913A980F263CEB835DA89563402C0DDBA85675BCBDC5A2C660D171D2721. It preserves BaselineMeasurements for another diagnostic probe; no temporary keep rule was added for this test.
+- Gradle 9.6.0; launcher JDK 25.0.5.1; daemon JDK 21.
+- Test class: LocalWriterActualFilesDirFallbackDiagnosticReleaseT122ProbeTest; SHA-256 852B66C7A018D978048A59B006EBDB2DB524261B4920E26A243B1267324F5FC1.
+- Production Fido2Initializer.kt SHA-256: 8B352B6AAFF0F3682E53336E8513B1B45DE9E2810B6771A05335619C94E8C5DB.
+- Production LocalCrashReportingLogWriter.kt SHA-256: AC8BB158F7ADE974F93937006A50B839830BE530E11A0EF8B547AF3E43C32036.
+- Production AndroidLogDirectoryProvider.kt SHA-256: A6F3DF2A9B09570AEE889F69279D120AA497EC2B726B7A1ED14E14244D420977.
+- DiagnosticRelease app APK SHA-256: 0F4C28D699F4904FEE5AE584205CFDC83C18329D55BE4E6A8F34061DBC4BD8DD.
+- DiagnosticRelease instrumentation APK SHA-256: DD75E4EBD1F1F3193B0E75359E286810002D80A60872BEF2E12A3A0466EF03D6.
+
+Successful command for each device (ANDROID_SERIAL set to that device):
+
+    .\\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.LocalWriterActualFilesDirFallbackDiagnosticReleaseT122ProbeTest --no-configuration-cache
+
+Cohorts and retained test reports:
+- Physical Xiaomi Mi A2, serial 2ac6876, Android 10/API 29: 1/1 passed; TEST-Mi-A2-API29.xml SHA-256 49A7A3D71D415619E787A16B0A8989556D41350BD0B3DE593DCDFB56EFBCFCAE.
+- Android ATD AOSP emulator, serial emulator-5554, Android 15/API 35: 1/1 passed; TEST-API35-AOSP-emulator.xml SHA-256 410F58D1F669F1901139FC24CDDB76C9152C698DDAF3B2A80C296DC62E5C89FF.
+- Both cohorts exercised the same app/test APK hashes listed above. The test wrote only a synthetic diagnostic marker.
+- Play Protect displayed its send-for-check prompt during the first API 29 install. The selected option was Don't send; no APK was uploaded. The rerun passed.
+- After both runs, neither connected device listed the isolated diagnosticRelease app or test package. The test restored System.err and its prior logs directory in finally; the app data belonged only to the isolated package.

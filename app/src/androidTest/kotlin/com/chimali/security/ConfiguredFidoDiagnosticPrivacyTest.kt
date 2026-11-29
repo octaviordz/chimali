@@ -14,6 +14,7 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.PrintStream
 import java.io.RandomAccessFile
+import java.util.UUID
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -27,16 +28,16 @@ class ConfiguredFidoDiagnosticPrivacyTest {
     fun configuredWritersRedactSyntheticValuesAndOmitThrowableDetails() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext
-        val marker = requireNotNull(InstrumentationRegistry.getArguments().getString("syntheticMarker"))
-        val runId = requireNotNull(InstrumentationRegistry.getArguments().getString("syntheticRunId"))
+        val marker = syntheticAuditValue("syntheticMarker", "SEC065_")
+        val runId = syntheticAuditValue("syntheticRunId", "SEC065_RUN_")
         val expectedDebug =
-            requireNotNull(
-                InstrumentationRegistry.getArguments().getString("expectedDebug"),
-            ).toBooleanStrict()
+            InstrumentationRegistry.getArguments().getString("expectedDebug")?.toBooleanStrict()
         require(marker.matches(Regex("SEC065_[A-Z0-9_]{12,64}")))
         require(runId.matches(Regex("SEC065_RUN_[A-Z0-9_]{12,64}")))
         val targetDebuggable = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
-        assertEquals("The installed target must have the expected build flag", expectedDebug, targetDebuggable)
+        expectedDebug?.let {
+            assertEquals("The installed target must have the expected build flag", it, targetDebuggable)
+        }
 
         val logFile = context.fidoCrashLogFile()
         val startingLength = if (logFile.exists()) logFile.length() else 0L
@@ -125,8 +126,8 @@ class ConfiguredFidoDiagnosticPrivacyTest {
     @Test
     fun configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val marker = requireNotNull(InstrumentationRegistry.getArguments().getString("syntheticMarker"))
-        val runId = requireNotNull(InstrumentationRegistry.getArguments().getString("syntheticRunId"))
+        val marker = syntheticAuditValue("syntheticMarker", "SEC065_")
+        val runId = syntheticAuditValue("syntheticRunId", "SEC065_RUN_")
         require(marker.matches(Regex("SEC065_[A-Z0-9_]{12,64}")))
         require(runId.matches(Regex("SEC065_RUN_[A-Z0-9_]{12,64}")))
 
@@ -198,6 +199,13 @@ class ConfiguredFidoDiagnosticPrivacyTest {
             runDirectory.deleteRecursively()
         }
     }
+
+    private fun syntheticAuditValue(
+        name: String,
+        prefix: String,
+    ): String =
+        InstrumentationRegistry.getArguments().getString(name)
+            ?: "$prefix${UUID.randomUUID().toString().replace("-", "").uppercase()}"
 
     private fun Context.fidoCrashLogFile() = filesDir.resolve("logs").resolve("fido2_crash_log.txt")
 

@@ -1,0 +1,4 @@
+AOSP ATD Android 15/API 35 emulator serial emulator-5554.
+Bluetooth was disabled with `svc bluetooth disable` for the test and restored to ON afterward.
+The diagnostic app package is isolated (`com.chimali.diagnosticrelease`); the test used only synthetic filler and sentinel text in its private crash log.
+No physical device was targeted; raw private log and Logcat contents were not retained.

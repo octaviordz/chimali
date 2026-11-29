@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-25T04:00:06" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.CtapHidRequestOwnerRejectedAdmissionT122ProbeTest" tests="2" failures="0" errors="0" skipped="0" time="0.150" timestamp="2026-11-25T04:00:06" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="queueSaturationReportsBusyAndErasesRejectedOwner" classname="com.chimali.fido2.data.transport.CtapHidRequestOwnerRejectedAdmissionT122ProbeTest" time="0.120" />
+    <testcase name="staleGenerationIsSilentlyRejectedAndErasedWithoutBusyResponse" classname="com.chimali.fido2.data.transport.CtapHidRequestOwnerRejectedAdmissionT122ProbeTest" time="0.030" />
+  </testsuite>
+</testsuites>

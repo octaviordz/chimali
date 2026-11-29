@@ -1,0 +1,9 @@
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Target package: com.chimali.t122mcapi29 (isolated instrumentation target)
+Device: Xiaomi Mi A2 (jasmine_sprout), Android 10, API 29, MIUI V11.0.28.0.QDIMIXM, build fingerprint xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+Test: com.chimali.fido2.ctap2.MakeCredentialTimeoutT122DeviceTest#handlerTimeoutEmitsFixedDurationAndReturnsTimeoutStatus
+Test duration: 120.359 s; 1 passed, 0 failed, 0 skipped
+Candidate production handler SHA-256: c0df52db3df34eebdc53395e123848b1422e4d0380809ed7cd3ae258350172d0
+Instrumentation APK SHA-256: 7bd423b77948d60d90d0d46ebfdc9ab790e7aa7bf0ed03b07f0b27593b534ebc
+Instrumentation variant: androidDeviceTest; package above; test-only target, not release APK

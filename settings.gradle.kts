@@ -21,7 +21,6 @@ rootProject.name = "Chimali"
 include(":app")
 include(":core:common")
 include(":core:security")
-include(":core:bluetooth")
 include(":core:database")
 include(":core:data")
 include(":core:domain")

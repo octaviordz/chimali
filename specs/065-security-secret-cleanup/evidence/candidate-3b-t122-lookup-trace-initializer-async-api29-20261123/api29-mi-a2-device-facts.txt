@@ -1,0 +1,4 @@
+Device: physical Xiaomi Mi A2
+Serial: 2ac6876
+Android API: 29
+Build fingerprint: xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys

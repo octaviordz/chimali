@@ -1,0 +1,8 @@
+
+com.chimali.security.Fido2HomeDiscoverabilityDiagnosticT122ProbeTest:.
+
+Time: 0.054
+
+OK (1 test)
+
+

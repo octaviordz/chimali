@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-23T10:21:59.221Z" hostname="LOQ15IRX10-3" time="1.351">
+  <properties/>
+  <testcase name="authentication auto-confirm diagnostic excludes synthetic rp and failure values()" classname="com.chimali.fido2.integration.RegistrationOwnerIntegrationTest" time="1.319"/>
+  <system-out><![CDATA[Debug: RegistrationPromptViewModel created — subscribing to event bus
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,6 @@
+Device: Xiaomi Mi A2, Android 10/API 29 (serial 2ac6876)
+Filter: process Logcat captured immediately after isolated instrumentation run
+Observed configured Fido2Initializer Logcat output:
+I/Fido2 (21596): [DIAG] HID diagnostic snapshot captured
+Synthetic host address marker present in filtered Logcat: no
+Instrumentation asserted the app-private crash log contains the fixed snapshot label and omits the synthetic paired-host address.

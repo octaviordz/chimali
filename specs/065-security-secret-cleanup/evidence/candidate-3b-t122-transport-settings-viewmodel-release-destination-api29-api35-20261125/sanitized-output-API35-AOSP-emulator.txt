@@ -1,0 +1,4 @@
+Android ATD AOSP emulator / API 35 — test runner: 2 passed, 0 failed/errors/skipped.
+Settings read IOException: fixed private-file warning observed; state was read_failed; unique synthetic exception marker absent from private output and target Logcat; no matching target diagnostic Logcat delta.
+Settings save IOException: fixed private-file warning observed; state was write_failed; unique synthetic exception marker absent from private output and target Logcat; no matching target diagnostic Logcat delta.
+Raw log contents intentionally not retained.

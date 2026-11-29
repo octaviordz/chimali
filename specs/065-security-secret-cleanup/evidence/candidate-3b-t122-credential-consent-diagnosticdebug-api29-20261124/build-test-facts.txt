@@ -1,0 +1,4 @@
+command=:app:assembleDiagnosticDebug :app:assembleDiagnosticDebugAndroidTest -PchimaliTestBuildType=diagnosticDebug --console=plain --no-daemon
+result=BUILD SUCCESSFUL
+instrumentation_command=:app:connectedDiagnosticDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.SensitiveTextRpValidationDiagnosticTest -PchimaliTestBuildType=diagnosticDebug --console=plain --no-daemon
+instrumentation_result=1 test, 0 failures, 0 errors, 0 skipped

@@ -1,0 +1,4 @@
+serial=2ac6876
+model=Mi A2
+android_release=10
+api_level=29

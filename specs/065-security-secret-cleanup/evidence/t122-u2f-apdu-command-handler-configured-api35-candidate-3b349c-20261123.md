@@ -1,0 +1,9 @@
+# U2F APDU diagnostic on configured Android destination — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production emitter: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/U2fApduCommandHandler.kt`, candidate SHA-256 `b1398deb49827e5a57f6cce1f66d77b7cd0d3a552ce8d41725a0e22f24f95df7`.
+- Temporary exact-candidate instrumentation source: `evidence/candidate-3b-t122-u2f-configured-api35-20261123/U2fApduConfiguredT122DeviceTest.kt`, SHA-256 `1C25D95B08B58D0468E2E4C3B3516F48356D4B438B8548D4500CAF41C1F932BB`. It initializes the production `Fido2Initializer`, sends an unknown U2F instruction with a synthetic payload marker, and zeros the payload in `finally`.
+- Procedure: `:feature:fido2:connectedAndroidTest` filtered to `U2fApduConfiguredT122DeviceTest`, with test application ID `com.chimali.fido2.t122u2f`; Android API 35 AOSP emulator `dev35_aosp_atd_x86_64_Pixel_2 (AVD)`.
+- Result: 1/1 passed. Process Logcat captured the configured fixed diagnostics `CTAPHID_MSG payload length=41` and `CTAPHID_MSG U2F INS=0xfe unknown — returning SW_INS_NOT_SUPPORTED`; the synthetic APDU marker was absent. The retained filtered observation is `evidence/candidate-3b-t122-u2f-configured-api35-20261123/logcat-observation.txt`.
+- XML: `evidence/candidate-3b-t122-u2f-configured-api35-20261123/TEST-API35-AVD.xml`, SHA-256 `D5CBE45C17F976F573084985B1E1151EEB5E1E008B42E818CAFCD0F795883747`.
+- Scope: The unknown-INS branch now has exact-candidate configured debug/test Logcat evidence on one API 35 emulator. Other U2F branches, release routing, private-file behavior for debug-only messages, physical/OEM destinations and transport interaction remain UnVerified; T122 stays open. The test source was removed from the frozen candidate worktree after archiving.

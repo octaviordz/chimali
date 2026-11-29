@@ -1,0 +1,2 @@
+11-24 09:29:00.285   945  1003 I T122ProbeEvidence: permission-rejected private-fixed-count=1
+11-24 09:29:00.286   945  1003 I T122ProbeEvidence: permission-rejected target-logcat-fixed-count=0

@@ -1,0 +1,11 @@
+Frozen candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Gradle: 9.6.0; launcher JDK 25.0.5.1; daemon JDK 21
+Command: .\\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.LocalWriterActualFilesDirFallbackDiagnosticReleaseT122ProbeTest --no-configuration-cache --max-workers=1
+Device selector: ANDROID_SERIAL=ZY22G3FJSX for one physical device run; not retained in sanitized result XML.
+Device: Physical Moto G Stylus 5G (2022), Android 13/API 33.
+Target: com.chimali.diagnosticrelease, non-debuggable, R8-minified and resource-shrunk diagnosticRelease; development-signed. No temporary keep rule for the exercised LocalCrashReportingLogWriter.
+Test source SHA-256: 852B66C7A018D978048A59B006EBDB2DB524261B4920E26A243B1267324F5FC1
+Target APK SHA-256 (hash only; binary not retained): E6D8283A7A002EB3FC892B25FCAAA03D6797783BB4EE8AD4D56784D26DD2DEEB
+Instrumentation APK SHA-256 (hash only; binary not retained): DD75E4EBD1F1F3193B0E75359E286810002D80A60872BEF2E12A3A0466EF03D6
+Candidate implementation sources under app/src/main, core and feature/fido2/src/androidMain remain at the frozen candidate; only temporary androidTest source was added and will be removed after evidence capture.

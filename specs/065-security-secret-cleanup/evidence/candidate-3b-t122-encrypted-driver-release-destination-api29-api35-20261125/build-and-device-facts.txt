@@ -1,0 +1,14 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+EncryptedDriverFactory production source matched frozen candidate
+Target: non-debuggable release-derived R8/resource-shrunk development-signed diagnosticRelease app
+Application startup: ChimaliApplication initialized Koin and Fido2Initializer; test resolved EncryptedDriverFactory from real Koin graph
+Invocation: .\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.EncryptedDriverFactoryReleaseDestinationT122ProbeTest' --console=plain --no-daemon
+Synthetic unique database filename and file were removed with possible SQLite sidecars in test finally block
+Temporary R8 keep seam preserved EncryptedDriverFactory for test invocation and was removed afterward
+Physical device serial: 2ac6876
+Mi A2 SDK: 29
+Mi A2 model: Mi A2
+Emulator serial: emulator-5554
+Emulator SDK: 35
+Emulator model: Android ATD built for x86_64

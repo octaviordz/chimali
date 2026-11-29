@@ -1,0 +1,369 @@
+
+> Configure project :app
+WARNING: BuildType 'shrunkDebug' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+Add android.sync.suppressAgpWarnings=DEBUGGABLE_AND_MINIFIED_ENABLED to the gradle.properties file to suppress this warning.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDiagnosticDebugBuild UP-TO-DATE
+> Task :app:mergeDiagnosticDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDiagnosticDebugBuildConfig
+> Task :app:generateDiagnosticDebugResources
+> Task :app:packageDiagnosticDebugResources
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :core:common:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
+> Task :core:data:preDebugBuild UP-TO-DATE
+> Task :core:data:processDebugNavigationResources UP-TO-DATE
+> Task :core:database:preBuild UP-TO-DATE
+> Task :core:database:preDebugBuild UP-TO-DATE
+> Task :core:database:processDebugNavigationResources UP-TO-DATE
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :core:domain:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :core:security:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :core:ui:preDebugBuild UP-TO-DATE
+> Task :core:ui:processDebugNavigationResources UP-TO-DATE
+> Task :feature:authenticator:preBuild UP-TO-DATE
+> Task :feature:authenticator:preDebugBuild UP-TO-DATE
+> Task :feature:authenticator:processDebugNavigationResources UP-TO-DATE
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :feature:onboarding:preBuild UP-TO-DATE
+> Task :feature:onboarding:preDebugBuild UP-TO-DATE
+> Task :feature:onboarding:processDebugNavigationResources UP-TO-DATE
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :feature:settings:preDebugBuild UP-TO-DATE
+> Task :feature:settings:processDebugNavigationResources UP-TO-DATE
+> Task :feature:vault:preBuild UP-TO-DATE
+> Task :feature:vault:preDebugBuild UP-TO-DATE
+> Task :feature:vault:processDebugNavigationResources UP-TO-DATE
+> Task :app:processDiagnosticDebugNavigationResources
+> Task :app:parseDiagnosticDebugLocalResources
+> Task :core:common:kmpPartiallyResolvedDependenciesChecker
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDiagnosticDebugRFile
+> Task :core:common:kspAndroidMain UP-TO-DATE
+> Task :core:common:compileAndroidMain UP-TO-DATE
+> Task :core:common:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:data:generateDebugResources UP-TO-DATE
+> Task :core:data:packageDebugResources UP-TO-DATE
+> Task :core:data:parseDebugLocalResources UP-TO-DATE
+> Task :core:data:generateDebugRFile UP-TO-DATE
+> Task :core:database:generateDebugResources UP-TO-DATE
+> Task :core:database:packageDebugResources UP-TO-DATE
+> Task :core:database:parseDebugLocalResources UP-TO-DATE
+> Task :core:database:generateDebugRFile UP-TO-DATE
+> Task :core:database:generateDebugVaultDatabaseInterface UP-TO-DATE
+> Task :core:security:kmpPartiallyResolvedDependenciesChecker
+> Task :core:security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:security:kspAndroidMain UP-TO-DATE
+> Task :core:security:compileAndroidMain UP-TO-DATE
+> Task :core:security:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:database:compileDebugKotlin UP-TO-DATE
+> Task :core:database:javaPreCompileDebug UP-TO-DATE
+> Task :core:database:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:database:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:domain:kmpPartiallyResolvedDependenciesChecker
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:domain:kspAndroidMain UP-TO-DATE
+> Task :core:domain:compileAndroidMain UP-TO-DATE
+> Task :core:domain:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:data:compileDebugKotlin UP-TO-DATE
+> Task :core:data:javaPreCompileDebug UP-TO-DATE
+> Task :core:data:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:data:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:ui:generateDebugResources UP-TO-DATE
+> Task :core:ui:packageDebugResources UP-TO-DATE
+> Task :core:ui:parseDebugLocalResources UP-TO-DATE
+> Task :core:ui:generateDebugRFile UP-TO-DATE
+> Task :core:ui:compileDebugKotlin UP-TO-DATE
+> Task :core:ui:javaPreCompileDebug UP-TO-DATE
+> Task :core:ui:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:ui:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:authenticator:generateDebugResources UP-TO-DATE
+> Task :feature:authenticator:packageDebugResources UP-TO-DATE
+> Task :feature:authenticator:parseDebugLocalResources UP-TO-DATE
+> Task :feature:authenticator:generateDebugRFile UP-TO-DATE
+> Task :feature:authenticator:compileDebugKotlin NO-SOURCE
+> Task :feature:authenticator:javaPreCompileDebug UP-TO-DATE
+> Task :feature:authenticator:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:authenticator:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:database:preReleaseBuild UP-TO-DATE
+> Task :core:database:generateReleaseResources UP-TO-DATE
+> Task :core:database:packageReleaseResources UP-TO-DATE
+> Task :core:database:processReleaseNavigationResources UP-TO-DATE
+> Task :core:database:parseReleaseLocalResources UP-TO-DATE
+> Task :core:database:generateReleaseRFile UP-TO-DATE
+> Task :core:database:generateReleaseVaultDatabaseInterface UP-TO-DATE
+> Task :core:database:compileReleaseKotlin UP-TO-DATE
+> Task :core:database:javaPreCompileRelease UP-TO-DATE
+> Task :core:database:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:database:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :core:ui:preReleaseBuild UP-TO-DATE
+> Task :core:ui:generateReleaseResources UP-TO-DATE
+> Task :core:ui:packageReleaseResources UP-TO-DATE
+> Task :core:ui:processReleaseNavigationResources UP-TO-DATE
+> Task :core:ui:parseReleaseLocalResources UP-TO-DATE
+> Task :core:ui:generateReleaseRFile UP-TO-DATE
+> Task :core:ui:compileReleaseKotlin UP-TO-DATE
+> Task :core:ui:javaPreCompileRelease UP-TO-DATE
+> Task :core:ui:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:ui:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:fido2:kmpPartiallyResolvedDependenciesChecker
+> Task :feature:fido2:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForCommonMain SKIPPED
+> Task :feature:fido2:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :feature:fido2:copyAndroidMainComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :feature:fido2:packageAndroidMainResources UP-TO-DATE
+> Task :feature:fido2:parseAndroidMainLocalResources UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainRFile UP-TO-DATE
+> Task :feature:fido2:generateCommonMainFido2DatabaseInterface UP-TO-DATE
+> Task :feature:fido2:generateComposeResClass SKIPPED
+> Task :feature:fido2:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :feature:fido2:kspAndroidMain UP-TO-DATE
+> Task :feature:fido2:compileAndroidMain UP-TO-DATE
+> Task :feature:fido2:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :feature:onboarding:generateDebugResources UP-TO-DATE
+> Task :feature:onboarding:packageDebugResources UP-TO-DATE
+> Task :feature:onboarding:parseDebugLocalResources UP-TO-DATE
+> Task :feature:onboarding:generateDebugRFile UP-TO-DATE
+> Task :feature:onboarding:compileDebugKotlin UP-TO-DATE
+> Task :feature:onboarding:javaPreCompileDebug UP-TO-DATE
+> Task :feature:onboarding:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:onboarding:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:settings:generateDebugResources UP-TO-DATE
+> Task :feature:settings:packageDebugResources UP-TO-DATE
+> Task :feature:settings:parseDebugLocalResources UP-TO-DATE
+> Task :feature:settings:generateDebugRFile UP-TO-DATE
+> Task :feature:settings:compileDebugKotlin UP-TO-DATE
+> Task :feature:settings:javaPreCompileDebug UP-TO-DATE
+> Task :feature:settings:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:settings:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:vault:generateDebugResources UP-TO-DATE
+> Task :feature:vault:packageDebugResources UP-TO-DATE
+> Task :feature:vault:parseDebugLocalResources UP-TO-DATE
+> Task :feature:vault:generateDebugRFile UP-TO-DATE
+> Task :feature:vault:kspDebugKotlin UP-TO-DATE
+> Task :feature:vault:compileDebugKotlin UP-TO-DATE
+> Task :feature:vault:javaPreCompileDebug UP-TO-DATE
+> Task :feature:vault:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:vault:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:generateDiagnosticDebugAssets UP-TO-DATE
+> Task :core:data:generateDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileDiagnosticDebug
+> Task :core:data:mergeDebugAssets
+> Task :core:database:generateDebugAssets UP-TO-DATE
+> Task :core:database:mergeDebugAssets
+> Task :core:ui:generateDebugAssets UP-TO-DATE
+> Task :core:ui:mergeDebugAssets
+> Task :feature:authenticator:generateDebugAssets UP-TO-DATE
+> Task :feature:authenticator:mergeDebugAssets
+> Task :feature:fido2:generateAndroidMainAssets UP-TO-DATE
+> Task :feature:fido2:mergeAndroidMainAssets UP-TO-DATE
+> Task :feature:onboarding:generateDebugAssets UP-TO-DATE
+> Task :feature:onboarding:mergeDebugAssets
+> Task :feature:settings:generateDebugAssets UP-TO-DATE
+> Task :feature:settings:mergeDebugAssets
+> Task :feature:vault:generateDebugAssets UP-TO-DATE
+> Task :feature:vault:mergeDebugAssets
+> Task :app:mergeDiagnosticDebugAssets
+> Task :app:compressDiagnosticDebugAssets
+> Task :app:generateDiagnosticDebugGlobalSynthetics
+> Task :core:common:processAndroidMainJavaRes UP-TO-DATE
+> Task :core:data:processDebugJavaRes UP-TO-DATE
+> Task :core:database:processDebugJavaRes UP-TO-DATE
+> Task :core:domain:processAndroidMainJavaRes UP-TO-DATE
+> Task :core:security:processAndroidMainJavaRes UP-TO-DATE
+> Task :core:ui:processDebugJavaRes UP-TO-DATE
+> Task :feature:authenticator:processDebugJavaRes NO-SOURCE
+> Task :feature:fido2:processAndroidMainJavaRes UP-TO-DATE
+> Task :feature:onboarding:processDebugJavaRes UP-TO-DATE
+> Task :feature:settings:processDebugJavaRes UP-TO-DATE
+> Task :feature:vault:processDebugJavaRes UP-TO-DATE
+> Task :app:desugarDiagnosticDebugFileDependencies
+> Task :feature:authenticator:bundleLibRuntimeToDirDebug
+> Task :core:common:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :app:checkDiagnosticDebugDuplicateClasses
+> Task :core:data:writeDebugAarMetadata
+> Task :core:database:writeDebugAarMetadata
+> Task :core:ui:bundleLibRuntimeToDirDebug
+> Task :feature:settings:bundleLibRuntimeToDirDebug
+> Task :core:data:bundleLibRuntimeToDirDebug
+> Task :feature:onboarding:bundleLibRuntimeToDirDebug
+> Task :core:database:bundleLibRuntimeToDirDebug
+> Task :core:domain:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :core:security:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :core:ui:writeDebugAarMetadata
+> Task :feature:fido2:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :feature:authenticator:writeDebugAarMetadata
+> Task :feature:onboarding:writeDebugAarMetadata
+> Task :feature:settings:writeDebugAarMetadata
+> Task :feature:vault:writeDebugAarMetadata
+> Task :app:mapDiagnosticDebugSourceSetPaths
+> Task :app:compileDiagnosticDebugNavigationResources
+> Task :app:checkDiagnosticDebugAarMetadata
+> Task :core:common:bundleLibRuntimeToDirAndroidMain
+> Task :core:security:bundleLibRuntimeToDirAndroidMain
+> Task :core:domain:bundleLibRuntimeToDirAndroidMain
+> Task :feature:vault:bundleLibRuntimeToDirDebug
+> Task :app:compileDiagnosticDebugKotlin
+> Task :app:mergeDiagnosticDebugResources
+> Task :app:compileDiagnosticDebugJavaWithJavac
+> Task :app:processDiagnosticDebugJavaRes
+> Task :app:createDiagnosticDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDiagnosticDebug
+> Task :core:common:processAndroidMainManifest UP-TO-DATE
+> Task :core:data:extractDeepLinksDebug
+> Task :core:database:extractDeepLinksDebug
+> Task :core:domain:processAndroidMainManifest UP-TO-DATE
+> Task :core:security:processAndroidMainManifest UP-TO-DATE
+> Task :core:ui:extractDeepLinksDebug
+> Task :core:database:processDebugManifest
+> Task :core:data:processDebugManifest
+> Task :feature:authenticator:extractDeepLinksDebug
+> Task :feature:fido2:processAndroidMainManifest UP-TO-DATE
+> Task :feature:onboarding:extractDeepLinksDebug
+> Task :feature:authenticator:processDebugManifest
+> Task :core:ui:processDebugManifest
+> Task :app:mergeDiagnosticDebugJavaResource
+> Task :app:mergeExtDexDiagnosticDebug
+> Task :feature:fido2:bundleLibRuntimeToDirAndroidMain
+> Task :feature:settings:extractDeepLinksDebug
+> Task :feature:onboarding:processDebugManifest
+> Task :feature:vault:extractDeepLinksDebug
+> Task :core:data:mapDebugSourceSetPaths
+> Task :feature:settings:processDebugManifest
+> Task :core:data:compileDebugLibraryResources
+> Task :core:database:mapDebugSourceSetPaths
+> Task :feature:vault:processDebugManifest
+> Task :core:database:compileDebugLibraryResources
+> Task :app:processDiagnosticDebugMainManifest
+> Task :app:processDiagnosticDebugManifest
+> Task :core:ui:mapDebugSourceSetPaths
+> Task :feature:authenticator:mapDebugSourceSetPaths
+> Task :core:ui:compileDebugLibraryResources
+> Task :feature:fido2:mapAndroidMainSourceSetPaths UP-TO-DATE
+> Task :feature:authenticator:compileDebugLibraryResources
+> Task :feature:fido2:compileAndroidMainLibraryResources UP-TO-DATE
+> Task :feature:onboarding:mapDebugSourceSetPaths
+> Task :feature:onboarding:compileDebugLibraryResources
+> Task :feature:settings:mapDebugSourceSetPaths
+> Task :feature:settings:compileDebugLibraryResources
+> Task :feature:vault:mapDebugSourceSetPaths
+> Task :feature:vault:compileDebugLibraryResources
+> Task :app:mergeDiagnosticDebugJniLibFolders
+> Task :core:common:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :core:common:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:common:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :core:data:mergeDebugJniLibFolders
+> Task :core:data:mergeDebugNativeLibs NO-SOURCE
+> Task :core:data:copyDebugJniLibsProjectOnly
+> Task :core:database:mergeDebugJniLibFolders
+> Task :core:database:mergeDebugNativeLibs NO-SOURCE
+> Task :core:database:copyDebugJniLibsProjectOnly
+> Task :core:domain:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :core:domain:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:domain:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :core:security:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :core:security:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:security:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :core:ui:mergeDebugJniLibFolders
+> Task :core:ui:mergeDebugNativeLibs NO-SOURCE
+> Task :core:ui:copyDebugJniLibsProjectOnly
+> Task :feature:authenticator:mergeDebugJniLibFolders
+> Task :feature:authenticator:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:fido2:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :feature:authenticator:copyDebugJniLibsProjectOnly
+> Task :feature:fido2:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :feature:fido2:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :feature:onboarding:mergeDebugJniLibFolders
+> Task :feature:onboarding:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:onboarding:copyDebugJniLibsProjectOnly
+> Task :feature:settings:mergeDebugJniLibFolders
+> Task :feature:settings:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:settings:copyDebugJniLibsProjectOnly
+> Task :feature:vault:mergeDebugJniLibFolders
+> Task :feature:vault:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:vault:copyDebugJniLibsProjectOnly
+> Task :app:validateSigningDiagnosticDebug
+> Task :app:writeDiagnosticDebugAppMetadata
+> Task :app:writeDiagnosticDebugSigningConfigVersions
+> Task :app:preDiagnosticDebugAndroidTestBuild SKIPPED
+> Task :app:mergeDiagnosticDebugAndroidTestManifest
+> Task :app:processDiagnosticDebugAndroidTestManifest
+> Task :app:generateDiagnosticDebugAndroidTestBuildConfig
+> Task :app:generateDiagnosticDebugAndroidTestResources
+> Task :app:packageDiagnosticDebugAndroidTestResources
+> Task :app:processDiagnosticDebugAndroidTestNavigationResources
+> Task :app:mergeDiagnosticDebugNativeLibs
+> Task :app:parseDiagnosticDebugAndroidTestLocalResources
+> Task :app:processDiagnosticDebugManifestForPackage
+> Task :app:javaPreCompileDiagnosticDebugAndroidTest
+> Task :app:generateDiagnosticDebugAndroidTestRFile
+
+> Task :app:stripDiagnosticDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libsqlitejdbc.so, libsurface_util_jni.so. Run with --info option to learn more.
+
+> Task :app:generateDiagnosticDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeDiagnosticDebugAndroidTestAssets
+> Task :app:compressDiagnosticDebugAndroidTestAssets
+> Task :app:generateDiagnosticDebugAndroidTestGlobalSynthetics
+> Task :app:checkDiagnosticDebugAndroidTestDuplicateClasses
+> Task :app:desugarDiagnosticDebugAndroidTestFileDependencies
+> Task :app:checkDiagnosticDebugAndroidTestAarMetadata
+> Task :app:mapDiagnosticDebugAndroidTestSourceSetPaths
+> Task :app:compileDiagnosticDebugAndroidTestNavigationResources
+> Task :app:processDiagnosticDebugResources
+> Task :app:mergeExtDexDiagnosticDebugAndroidTest
+> Task :app:mergeDiagnosticDebugAndroidTestResources
+> Task :app:dexBuilderDiagnosticDebug
+> Task :app:bundleDiagnosticDebugClassesToCompileJar
+> Task :app:mergeProjectDexDiagnosticDebug
+> Task :app:mergeDiagnosticDebugAndroidTestJniLibFolders
+> Task :app:mergeDiagnosticDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripDiagnosticDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningDiagnosticDebugAndroidTest
+> Task :app:writeDiagnosticDebugAndroidTestSigningConfigVersions
+> Task :app:processDiagnosticDebugAndroidTestResources
+
+> Task :app:compileDiagnosticDebugAndroidTestKotlin
+w: file:///D:/temp/chimali-sec065-candidate-70/app/src/androidTest/kotlin/com/chimali/StartupTest.kt:16:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/chimali-sec065-candidate-70/app/src/androidTest/kotlin/com/chimali/navigation/AppShellWithOverlayTest.kt:26:23 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+
+> Task :app:compileDiagnosticDebugAndroidTestJavaWithJavac
+> Task :app:processDiagnosticDebugAndroidTestJavaRes
+> Task :app:mergeDiagnosticDebugAndroidTestJavaResource
+> Task :app:dexBuilderDiagnosticDebugAndroidTest
+> Task :app:mergeProjectDexDiagnosticDebugAndroidTest
+> Task :app:mergeLibDexDiagnosticDebugAndroidTest
+> Task :app:packageDiagnosticDebugAndroidTest
+> Task :app:createDiagnosticDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleDiagnosticDebugAndroidTest
+> Task :app:mergeLibDexDiagnosticDebug
+> Task :app:packageDiagnosticDebug
+> Task :app:createDiagnosticDebugApkListingFileRedirect
+> Task :app:assembleDiagnosticDebug
+
+[Incubating] Problems report is available at: file:///D:/temp/chimali-sec065-candidate-70/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 26s
+266 actionable tasks: 142 executed, 124 up-to-date

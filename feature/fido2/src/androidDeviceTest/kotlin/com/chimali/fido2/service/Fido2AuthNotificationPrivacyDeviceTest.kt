@@ -93,7 +93,7 @@ class Fido2AuthNotificationPrivacyDeviceTest {
             assertTrue(
                 "Fresh-process cleanup left notifications active: " +
                     remainingAuthenticationNotifications.joinToString { "${it.packageName}/${it.id}/${it.tag}" },
-                remainingAuthenticationNotifications.isEmpty(),
+                awaitAuthenticationNotification(notificationManager, shouldBeActive = false),
             )
         } finally {
             notificationManager.cancel(AUTH_REQUEST_NOTIFICATION_ID)

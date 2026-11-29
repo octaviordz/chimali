@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.common.datastore.UserPreferencesSerializerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-23T05:33:37.754Z" hostname="LOQ15IRX10-3" time="0.019">
+  <properties/>
+  <testcase name="testTransportRoundTripSerialization()" classname="com.chimali.core.common.datastore.UserPreferencesSerializerTest" time="0.009"/>
+  <testcase name="testUnrelatedFieldPreservation()" classname="com.chimali.core.common.datastore.UserPreferencesSerializerTest" time="0.002"/>
+  <testcase name="testSerializationAndDeserialization()" classname="com.chimali.core.common.datastore.UserPreferencesSerializerTest" time="0.003"/>
+  <testcase name="testDefaultValue()" classname="com.chimali.core.common.datastore.UserPreferencesSerializerTest" time="0.0"/>
+  <testcase name="testLosslessUnknownTransportSerialization()" classname="com.chimali.core.common.datastore.UserPreferencesSerializerTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

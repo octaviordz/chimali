@@ -1,0 +1,5 @@
+serial=emulator-5554
+model=Android ATD built for x86_64
+android_release=15
+api_level=35
+build_fingerprint=Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys

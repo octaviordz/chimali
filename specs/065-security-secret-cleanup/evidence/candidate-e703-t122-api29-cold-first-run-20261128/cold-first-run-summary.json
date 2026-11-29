@@ -1,0 +1,32 @@
+[
+  {
+    "attempt": 1,
+    "condition": "fresh install; first instrumentation invocation",
+    "result": "PASS",
+    "junit_test": "CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest"
+  },
+  {
+    "attempt": 2,
+    "condition": "fresh install; first instrumentation invocation",
+    "result": "PASS",
+    "junit_test": "CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest"
+  },
+  {
+    "attempt": 3,
+    "condition": "fresh install; first instrumentation invocation",
+    "result": "PASS",
+    "junit_test": "CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest"
+  },
+  {
+    "attempt": 4,
+    "condition": "fresh install; first instrumentation invocation",
+    "result": "PASS",
+    "junit_test": "CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest"
+  },
+  {
+    "attempt": 5,
+    "condition": "fresh install; first instrumentation invocation",
+    "result": "PASS",
+    "junit_test": "CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest"
+  }
+]

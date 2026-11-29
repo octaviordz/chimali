@@ -1,0 +1,10 @@
+# BouncyCastleLoader configured destinations — candidate 3b — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production source: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoader.kt`, SHA-256 `fc24d454dc6132fbf62900b5c90880826d2005ad0dec736de41730edca8a17f8`.
+- Temporary instrumentation source: `t122-probe-sources-candidate-3b349c-20261123/Fido2ConfiguredBouncyCastleT122ProbeTest.kt`, SHA-256 `5d6621a9d817b4e24d2cd4d9ae599baff65adaec14d1c6a62c812501643025bc`.
+- Command: `:feature:fido2:connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.Fido2ConfiguredBouncyCastleT122ProbeTest --console=plain --no-daemon` with `ANDROID_SERIAL=emulator-5554` (Windows; Gradle 9.6.0; API 35 AOSP AVD).
+- Result: 1/1 passed. The test inserted a synthetic BC provider description, called `Fido2Initializer.init` and observed the resulting `WarmUpHelper` provider replacement diagnostic in the initializer-configured private crash log and process-filtered Android Logcat. It required the fixed replacement label and excluded the synthetic description in both destinations; the original BC provider was restored in `finally`.
+- Retained XML: `candidate-3b-t122-device-api35-results-20261123/TEST-Fido2ConfiguredBouncyCastleT122ProbeTest.xml`, SHA-256 `299570e1cbfe055c0cbfb4d2a6b0f6f5be0505a3e0c522b67998fbe627ca4349`.
+- Retained Logcat test transcript: `candidate-3b-t122-device-api35-results-20261123/logcat-Fido2ConfiguredBouncyCastleT122ProbeTest.txt`, SHA-256 `d6319afac18bb27bea7252c81330823208372a85a30a0b13036f12cee941a016`.
+- Scope: API 35 AOSP debug/test runtime only. This proves the initializer-configured Logcat and private-file routes for the BouncyCastle warm-up diagnostic. It does not establish release routing or physical/OEM behavior. The temporary instrumentation source was removed from the candidate; its test package was absent after the run.

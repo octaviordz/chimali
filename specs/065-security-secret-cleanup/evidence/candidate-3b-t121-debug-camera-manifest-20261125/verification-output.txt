@@ -1,0 +1,5 @@
+Candidate=3b349c903db7fa495133d29e71d9ebc802980ef0 tree=ea09d615a0386bf9ac4aef64b3356173d00e0774
+Command=./gradlew.bat :app:processReleaseMainManifest :app:processDebugMainManifest --no-daemon --console=plain
+Debug: camera_permission=True camera_feature=True required=false sha256=8DB32CF00A9699EBD34C50A08CA966AF3ED39F6FD2C5899B20B6FC9664D3BDDA
+Release: camera_permission=False camera_feature=False sha256=EB30C3F34283AD6099BC24910024B5A33D9A965F7F472A5B4A08CBFB729C1F8A
+Source app/src/debug/AndroidManifest.xml sha256=62F1852626000D6FD41393FDF39EA368332A6A44200FAF1F22B6945D66362FC9

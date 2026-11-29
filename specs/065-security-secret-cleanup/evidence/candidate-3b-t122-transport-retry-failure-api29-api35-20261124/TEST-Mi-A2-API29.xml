@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T14:17:32" hostname="localhost">
+  <testsuite name="com.chimali.fido2.service.T122TransportServiceRetryFailureConfiguredProbeTest" tests="1" failures="0" errors="0" skipped="0" time="0.525" timestamp="2026-11-24T14:17:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="retryCleanupAndReconnectFailuresUseConfiguredSanitizedDestinations" classname="com.chimali.fido2.service.T122TransportServiceRetryFailureConfiguredProbeTest" time="0.525" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,2 @@
+11-24 03:58:36.948 10491 10514 E Fido2   : BleNotificationWriter: Failed to initiate GATT notification
+11-24 03:58:36.957 10491 10514 W Fido2   : BleGattTransport: Notification stalled for 5 seconds; aborting session

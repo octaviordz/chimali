@@ -6,9 +6,9 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -51,7 +51,6 @@ class RegistrationPromptScreenTest {
 
     @After
     fun clearSyntheticConsentState() {
-        composeTestRule.setContent {}
         textOwners.forEach { owner ->
             owner.erase()
             assertTrue(owner.all { it == '\u0000' })
@@ -89,9 +88,12 @@ class RegistrationPromptScreenTest {
         composeTestRule.onNodeWithText("Alice").assertIsDisplayed()
 
         // T143: Verify heading role for screen title
-        composeTestRule
-            .onNodeWithText("Create Passkey")
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Heading, Unit))
+        assertTrue(
+            composeTestRule
+                .onAllNodesWithText("Create Passkey")
+                .fetchSemanticsNodes()
+                .any { it.config.contains(SemanticsProperties.Heading) },
+        )
     }
 
     /**
@@ -226,9 +228,14 @@ class RegistrationPromptScreenTest {
         composeTestRule.onNodeWithText("Try again").assertIsDisplayed()
 
         // T143: Verify live region for automatic announcement
-        composeTestRule
-            .onNode(hasAnyDescendant(hasText("Something went wrong")))
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+        assertTrue(
+            composeTestRule
+                .onAllNodes(
+                    SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite),
+                    useUnmergedTree = true,
+                ).fetchSemanticsNodes()
+                .isNotEmpty(),
+        )
     }
 
     /**

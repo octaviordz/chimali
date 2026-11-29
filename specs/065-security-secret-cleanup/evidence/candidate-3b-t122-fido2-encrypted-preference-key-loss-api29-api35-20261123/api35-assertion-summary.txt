@@ -1,0 +1,5 @@
+JUnit result: 1/1 passed; zero failures/errors/skips.
+Provider control: after removing the synthetic AndroidKeyStore master key, recreating the same isolated alias, and reopening the old encrypted preference file, EncryptedSharedPreferences threw Tink InvalidProtocolBufferException (an IOException). The test asserts this type directly.
+Repository behavior: Fido2SettingsRepositoryImpl returned the current DataStore value (37), emitted exactly one fixed fallback diagnostic to configured private output and process-filtered Logcat, and emitted no synthetic marker. The marker was stored as an encrypted preference key alongside the synthetic count before key loss.
+Cleanup: the test removed its synthetic shared-preference file and test-created AndroidKeyStore alias; Gradle removed the unique instrumentation target package. ADB package-list checks on API 29 and API 35 confirmed no package matching the unique test ID remained.
+Raw Logcat was not retained because the Gradle test artifact has a Windows path longer than the shell reader limit; in-test process-filtered assertions passed on both runs.

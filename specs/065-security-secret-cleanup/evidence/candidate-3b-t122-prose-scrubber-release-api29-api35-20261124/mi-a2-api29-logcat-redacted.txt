@@ -1,0 +1,2 @@
+TIME PID PID I TestRunner: started: proseSensitiveValuesAreRedactedInConfiguredReleaseFileAndOmittedFromLogcat(com.chimali.security.T122ProseScrubberDiagnosticTest)
+TIME PID PID I TestRunner: finished: proseSensitiveValuesAreRedactedInConfiguredReleaseFileAndOmittedFromLogcat(com.chimali.security.T122ProseScrubberDiagnosticTest)

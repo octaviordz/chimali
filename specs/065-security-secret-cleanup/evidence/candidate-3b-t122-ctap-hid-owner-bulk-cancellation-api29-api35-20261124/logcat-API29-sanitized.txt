@@ -1,0 +1,4 @@
+11-24 20:53:05.638 14154 14177 I TestRunner: started: cancelAllJoinsAndErasesEveryActiveRequestWithoutLoggingSyntheticValues(com.chimali.fido2.data.transport.CtapHidRequestOwnerBulkCancellationT122ProbeTest)
+11-24 20:53:05.815 14154 14177 I TestRunner: finished: cancelAllJoinsAndErasesEveryActiveRequestWithoutLoggingSyntheticValues(com.chimali.fido2.data.transport.CtapHidRequestOwnerBulkCancellationT122ProbeTest)
+11-24 20:53:05.822 14154 14177 I TestRunner: started: generationCancellationErasesOnlyItsRequestWithoutLoggingSyntheticValue(com.chimali.fido2.data.transport.CtapHidRequestOwnerBulkCancellationT122ProbeTest)
+11-24 20:53:05.832 14154 14177 I TestRunner: finished: generationCancellationErasesOnlyItsRequestWithoutLoggingSyntheticValue(com.chimali.fido2.data.transport.CtapHidRequestOwnerBulkCancellationT122ProbeTest)

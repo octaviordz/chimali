@@ -1,0 +1,21 @@
+# Keep the direct performance-log sink callable by the release-derived instrumentation probe.
+# The rest of the target remains minified/optimized; this target is test-only and not shippable.
+-keep class com.chimali.fido2.util.performance.BaselineMeasurements { *; }
+-keep class com.chimali.fido2.Fido2Initializer { *; }
+-keep class com.chimali.fido2.data.repository.CredentialRepositoryImpl { *; }
+-keep class com.chimali.fido2.data.dao.** { *; }
+-keep class com.chimali.fido2.data.crypto.PublicKeyDecoder { *; }
+-keep interface com.chimali.core.domain.eventsourcing.AggregateService { *; }
+-keep class com.chimali.core.domain.eventsourcing.passkey.** { *; }
+-keep class com.chimali.core.domain.model.UserConsentRecord { *; }
+-keep interface com.chimali.fido2.domain.repository.CredentialRepository { *; }
+-keep class com.chimali.core.domain.time.TimeProvider { *; }
+-keep class com.chimali.core.common.result.** { *; }
+-keep class com.chimali.fido2.data.service.CredentialMetadataProtectionService { *; }
+-keep class com.chimali.fido2.data.database.** { *; }
+-keep class com.chimali.core.security.api.** { *; }
+-keep class com.chimali.core.domain.model.SensitiveText { *; }
+-keep class com.chimali.core.domain.model.SensitiveText$Companion { *; }
+-keep enum com.chimali.core.domain.model.ConsentOperationType { *; }
+-keep class kotlinx.datetime.Instant { *; }
+-keep class org.koin.core.context.GlobalContext { *; }

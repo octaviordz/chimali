@@ -1,0 +1,6 @@
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0 / tree ea09d615a0386bf9ac4aef64b3356173d00e0774
+Physical device: Xiaomi Mi A2, Android 10/API 29
+Emulator: AOSP Android ATD x86_64, Android 15/API 35
+Both connected cohorts ran the single selected test method, 1/1 each.
+After the task, package checks found neither com.chimali.diagnosticrelease nor com.chimali.diagnosticrelease.test installed on either cohort.
+The normal com.chimali package was not targeted.

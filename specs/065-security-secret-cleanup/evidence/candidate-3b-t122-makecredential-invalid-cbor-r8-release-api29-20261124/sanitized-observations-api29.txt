@@ -1,0 +1,5 @@
+Observed through test assertions on the non-debuggable diagnosticRelease target:
+- The candidate MakeCredential handler returned CTAP invalid-CBOR status 0x12.
+- Fido2Initializer-configured private crash output contained the fixed message: MakeCredential failed with a FIDO2 error.
+- The synthetic marker embedded after the malformed CBOR prefix was absent from the private output.
+- No raw private log or unsanitized device Logcat is retained; the JUnit report and probe source preserve the assertions.

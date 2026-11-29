@@ -1,0 +1,16 @@
+TARGET_SHA256=8B8A0DDAB7D2D21258005B00F350F95185C53A7913D4638C4870431F12BC4493
+TEST_SHA256=4B2A1DB8BB3FE89205B990A91636D7AFA63F701776DDED132C2D8D6C4D2B13BE
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+RUN 1 after package install
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.275
+
+OK (1 test)
+SHELL_EXIT=0
+Success
+Success

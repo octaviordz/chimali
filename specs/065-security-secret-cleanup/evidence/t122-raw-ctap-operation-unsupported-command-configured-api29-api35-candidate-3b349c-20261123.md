@@ -1,0 +1,11 @@
+# RawCtapOperation unsupported-command diagnostic on API 29 and API 35 — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production emitter: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/RawCtapOperation.kt`, candidate SHA-256 `b1a391de2388bd2c948cd25ee366fd0ba0efa992609e7f00531f5bf098e873dc`.
+- Exact-candidate instrumentation source: `evidence/candidate-3b-t122-raw-ctap-unsupported-api29-api35-20261123/RawCtapOperationConfiguredT122DeviceTest.kt`, SHA-256 `a273cb11279b5ebb952ddfaffeba613a23f7031f0c4b921c01a0d4626dffe452`.
+- The test sends unsupported command `0xA5` followed by synthetic request-payload marker `SEC065_T122_RAW_UNSUPPORTED_PAYLOAD_20261123_A5F2`, verifies `CTAP2_ERR_UNSUPPORTED_CMD` is preserved, and initializes the configured writers with `Fido2Initializer`.
+- Procedure: `ANDROID_SERIAL=<device> :feature:fido2:connectedAndroidTest` filtered to `RawCtapOperationConfiguredT122DeviceTest`; API 29 and API 35 runs were isolated to one device each.
+- Physical Xiaomi Mi A2, Android 10/API 29: 1/1 passed. Configured process Logcat contains `Unsupported CTAP2 command: 0xa5` and no synthetic payload marker. XML SHA-256 `64d1caf71413db840ea7721c79cd2157e49b33422b078adfc7fadc54234c3ccc`.
+- Android 15/API 35 AOSP emulator `emulator-5554`: 1/1 passed with the same Logcat result. XML SHA-256 `63d5499a5ad422348bd4bfc06953fa77ab374e3fb4504a7d6752380dc5cbbd31`.
+- Captured Logcat: API 29 `logcat-Mi-A2-API29.txt` SHA-256 `cd0978decc62688a4d253408e5ea2d4132a706b144e217217241114b9555e5af`; API 35 AVD `logcat-API35-AOSP-emulator.txt` SHA-256 `864a11744d5edad4f87ceee729e15bd58bd506c6fa98719af088b1d695b7ad13`.
+- Scope and limits: Covers the unsupported-command warning emission and return status on these two cohorts through configured debug/test Logcat. This warning-level message is below the configured private crash writer's INFO threshold; no private-file assertion is made. Request-byte erasure, other failure behavior, release routing, crash rotation/fallback and direct sinks remain outside this probe. Together with the GetInfo failure probe, both `RawCtapOperation` logger call sites have a targeted runtime probe; T122 remains open for the broader emitter inventory and destination matrix.

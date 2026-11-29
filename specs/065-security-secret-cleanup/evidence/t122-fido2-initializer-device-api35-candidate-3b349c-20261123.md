@@ -1,0 +1,12 @@
+# Fido2Initializer configured diagnostic output — candidate 3b, API 35 — 2026-11-23
+
+- Candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0`, tree `ea09d615a0386bf9ac4aef64b3356173d00e0774` (frozen checkout remained clean after the probe).
+- Candidate production source identities: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/Fido2Initializer.kt`, SHA-256 `8b352b6aaff0f3682e53336e8513b1b45de9e2810b6771a05335619c94e8c5db`; `AndroidLookupTraceEventSink.kt`, SHA-256 `3c60b71de8a090fa92c2e2e79f583dbdc36400df126332fc95ec17a8c311c0b4`.
+- Probe source: `t122-probe-sources-candidate-3b349c-20261123/Fido2InitializerT122DeviceProbeTest.kt`, SHA-256 `F3E956F2AE1C41DCD5F89FA7EE3625F87B509C3694DB272A94DE954175118833`.
+- Device: isolated AOSP API 35 AVD `sec065_candidate3b_aosp35`, serial `emulator-5556`.
+- Command: `ANDROID_SERIAL=emulator-5556 .\gradlew.bat :feature:fido2:connectedAndroidDeviceTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.util.performance.Fido2InitializerT122DeviceProbeTest`.
+- Result: 1/1 passed. The test invoked `Fido2Initializer.init(targetContext)`, emitted synthetic mapping and terminal lookup events through `AndroidLookupTraceEventSink`, then verified those entries in the configured private `filesDir/logs/fido2_crash_log.txt` output. The test-specific Logcat excerpt also observed those entries under tag `Fido2`, showing the configured debug `PrivacyScrubbingLogWriter(LogcatWriter())` route.
+- Retained test XML: `candidate-3b-t122-device-api35-results-20261123/TEST-sec065_candidate3b_aosp35(AVD) - 15.xml`, SHA-256 `71B7E68427B968A83BCFE5C6EA26C221B75FF15E83DB620B70090265EC98F47C`.
+- Retained per-test Logcat excerpt: `candidate-3b-t122-device-api35-results-20261123/logcat-com.chimali.fido2.util.performance.Fido2InitializerT122DeviceProbeTest-initializedCandidateWritersCaptureSyntheticLookupEvents.txt`, SHA-256 `5D7076B086A3CCEAAD1E4F30399D88BA7368BEF50DC6DB07D20951C4A41DC70D`.
+- Test APK SHA-256: `C1B62D209DBC5C15D6AF68FB3FA9B2C7E64093161CEE8C8CF28060488A02394D`.
+- Limits: this establishes the debug instrumentation package's initializer-configured private file and Logcat paths on an isolated AOSP API 35 emulator. It does not establish release-variant initialization, OEM/physical behavior, asynchronous Trace callback behavior, or file rotation/fallback behavior through this initializer. Synthetic values only; no user data, user app package, or existing logs were cleared. The test package was absent after the run and the isolated AVD was shut down.

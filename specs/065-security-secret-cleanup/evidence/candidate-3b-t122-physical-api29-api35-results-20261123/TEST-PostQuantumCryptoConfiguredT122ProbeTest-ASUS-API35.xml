@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-23T11:54:22" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.crypto.PostQuantumCryptoConfiguredT122ProbeTest" tests="1" failures="0" errors="0" skipped="0" time="0.967" timestamp="2026-11-23T11:54:22" hostname="localhost">
+    <properties>
+      <property name="device" value="R7AIB7002901AZ3" />
+    </properties>
+    <testcase name="unavailableProviderFailuresUseConfiguredLogcatWithoutMarkers" classname="com.chimali.fido2.data.crypto.PostQuantumCryptoConfiguredT122ProbeTest" time="0.967" />
+  </testsuite>
+</testsuites>

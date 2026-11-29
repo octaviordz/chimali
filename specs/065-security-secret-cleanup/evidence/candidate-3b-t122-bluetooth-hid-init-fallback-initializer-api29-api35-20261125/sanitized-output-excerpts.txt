@@ -1,0 +1,13 @@
+Candidate 3b CTAPHID_INIT private-writer fallback through Fido2Initializer.
+
+Mi A2 / Android 10 / API 29 (physical): 1/1 passed, 0 failures/errors/skips.
+D Fido2: FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+I Fido2: CTAPHID_INIT: channel assigned
+I T122ProbeEvidence: Fido2Initializer installed writers; INIT diagnostic reached configured Logcat; assertion-verified fallback: CrashReportingWriter: local log unavailable; synthetic markers absent
+
+Android ATD AOSP emulator / Android 15 / API 35: 1/1 passed, 0 failures/errors/skips.
+D Fido2: FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+I Fido2: CTAPHID_INIT: channel assigned
+I T122ProbeEvidence: Fido2Initializer installed writers; INIT diagnostic reached configured Logcat; assertion-verified fallback: CrashReportingWriter: local log unavailable; synthetic markers absent
+
+The instrumentation test asserted that the synthetic INIT nonce, blocked-path marker, isolated path, exception text, and nonce in Logcat were absent. Exact process IDs and timestamps are intentionally omitted from these excerpts.

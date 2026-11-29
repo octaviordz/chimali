@@ -1,0 +1,1 @@
+W/Fido2   (10469): BleSessionOwner: Rejected second host while a session is active

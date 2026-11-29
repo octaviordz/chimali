@@ -1,0 +1,125 @@
+1445629:com.chimali.fido2.util.performance.AndroidLookupTraceEventSink -> u8:
+1445630-# {"id":"sourceFile","fileName":"AndroidLookupTraceEventSink.kt"}
+1445631-    com.chimali.fido2.util.performance.AndroidLookupTraceEventSink INSTANCE -> a
+1445632-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lu8;"}
+1445633-    co.touchlab.kermit.Logger logger -> b
+1445634-    3:5:void <init>():22:22 -> <clinit>
+1445635-    3:5:void <clinit>():0 -> <clinit>
+1445636-    6:7:void <clinit>():0:0 -> <clinit>
+1445637-    8:18:void <clinit>():25:25 -> <clinit>
+1445638-    1:4:void emit(java.lang.String):103:103 -> a
+1445639-    5:8:void emit(java.lang.String):108:108 -> a
+1445640-    9:10:void emit(java.lang.String):109:109 -> a
+1445641-    11:25:void emit(java.lang.String):110:110 -> a
+1445642-    26:28:void emit(java.lang.String):111:111 -> a
+1445643-    29:45:void emit(java.lang.String):103:103 -> a
+1445644-    1:2:java.lang.String com.chimali.fido2.util.performance.Fido2OperationTraceContext.getProcessSession():12:12 -> b
+1445645-    1:2:void mapping(com.chimali.fido2.util.performance.Fido2OperationTraceContext,int,boolean):34 -> b
+1445646-      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+1445647-      # {"id":"com.android.tools.r8.residualsignature","signature":"(La11;IZ)V"}
+1445648-    3:4:int com.chimali.fido2.util.performance.Fido2OperationTraceContext.getOperationCookie():13:13 -> b
+1445649-    3:4:void mapping(com.chimali.fido2.util.performance.Fido2OperationTraceContext,int,boolean):35 -> b
+1445650-    5:42:void mapping(com.chimali.fido2.util.performance.Fido2OperationTraceContext,int,boolean):35:35 -> b
+1445651-    43:46:void mapping(com.chimali.fido2.util.performance.Fido2OperationTraceContext,int,boolean):33:33 -> b
+1445652-    6:10:void suspended(com.chimali.fido2.util.performance.Fido2OperationTraceContext,int,long,boolean):62:62 -> c
+1445653-      # {"id":"com.android.tools.r8.residualsignature","signature":"(La11;IJZ)V"}
+1446062:com.chimali.fido2.util.performance.Fido2OperationTraceContext -> a11:
+1446063-# {"id":"sourceFile","fileName":"Fido2OperationTraceContext.kt"}
+1446064-    java.lang.String processSession -> c
+1446065-    int operationCookie -> e
+1446066-    com.chimali.fido2.util.performance.LookupTraceCorrelation correlation -> v
+1446067-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lkj;"}
+1446068-    com.chimali.fido2.util.performance.Fido2OperationTraceContext$Key Key -> w
+1446069-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lz01;"}
+1446070-    3:5:void com.chimali.fido2.util.performance.Fido2OperationTraceContext$Key.<init>():17:17 -> <clinit>
+1446071-    3:5:void com.chimali.fido2.util.performance.Fido2OperationTraceContext$Key.<init>(kotlin.jvm.internal.DefaultConstructorMarker):0 -> <clinit>
+1446072-    3:5:void <clinit>():0 -> <clinit>
+1446073-    6:8:void <clinit>():0:0 -> <clinit>
+1446074-    4:5:void <init>(java.lang.String,int):14:14 -> <init>
+1446075-    6:8:void <init>(java.lang.String,int):11:11 -> <init>
+1446076-    9:10:void <init>(java.lang.String,int):12:12 -> <init>
+1446077-    11:12:void <init>(java.lang.String,int):13:13 -> <init>
+1446078-    13:14:void <init>(java.lang.String,int):15:15 -> <init>
+1446079-    15:17:void com.chimali.fido2.util.performance.LookupTraceCorrelation.<init>():29:29 -> <init>
+1446080-    15:17:void <init>(java.lang.String,int):15 -> <init>
+1446081-    18:23:void com.chimali.fido2.util.performance.LookupTraceCorrelation.<init>():31:31 -> <init>
+1446082-    18:23:void <init>(java.lang.String,int):15 -> <init>
+1446083-    24:29:void com.chimali.fido2.util.performance.LookupTraceCorrelation.<init>():32:32 -> <init>
+1446084-    24:29:void <init>(java.lang.String,int):15 -> <init>
+1446085-    30:35:void com.chimali.fido2.util.performance.LookupTraceCorrelation.<init>():36:36 -> <init>
+1446086-    30:35:void <init>(java.lang.String,int):15 -> <init>
+1445890:com.chimali.fido2.util.performance.CoroutineTraceLifecycle -> dc0:
+1445891-# {"id":"sourceFile","fileName":"CoroutineTraceLifecycle.kt"}
+1445892-    com.chimali.fido2.util.performance.Fido2OperationTraceContext operationContext -> c
+1445893-      # {"id":"com.android.tools.r8.residualsignature","signature":"La11;"}
+1445894-    java.util.concurrent.atomic.AtomicInteger nextTraceCookie -> e
+1445895-    com.chimali.fido2.util.performance.CoroutineTraceEventSink eventSink -> v
+1445896-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lac0;"}
+1445897-    kotlin.jvm.functions.Function0 threadIdProvider -> w
+1445898-    com.chimali.fido2.util.performance.CoroutineTraceLifecycle$Key Key -> x
+1445899-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lbc0;"}
+1445900-    3:5:void com.chimali.fido2.util.performance.CoroutineTraceLifecycle$Key.<init>():43:43 -> <clinit>
+1445901-    3:5:void com.chimali.fido2.util.performance.CoroutineTraceLifecycle$Key.<init>(kotlin.jvm.internal.DefaultConstructorMarker):0 -> <clinit>
+1445902-    3:5:void <clinit>():0 -> <clinit>
+1445903-    6:8:void <clinit>():0:0 -> <clinit>
+1445904-    3:8:void <init>(com.chimali.fido2.util.performance.Fido2OperationTraceContext,java.util.concurrent.atomic.AtomicInteger,com.chimali.fido2.util.performance.CoroutineTraceEventSink,kotlin.jvm.functions.Function0,int,kotlin.jvm.internal.DefaultConstructorMarker):34:34 -> <init>
+1445905-      # {"id":"com.android.tools.r8.residualsignature","signature":"(La11;Ljava/util/concurrent/atomic/AtomicInteger;)V"}
+1445906-    9:11:void <init>(com.chimali.fido2.util.performance.Fido2OperationTraceContext,java.util.concurrent.atomic.AtomicInteger,com.chimali.fido2.util.performance.CoroutineTraceEventSink,kotlin.jvm.functions.Function0):0:0 -> <init>
+1445907-    9:11:void <init>(com.chimali.fido2.util.performance.Fido2OperationTraceContext,java.util.concurrent.atomic.AtomicInteger,com.chimali.fido2.util.performance.CoroutineTraceEventSink,kotlin.jvm.functions.Function0,int,kotlin.jvm.internal.DefaultConstructorMarker):30 -> <init>
+1445908-    12:13:void <init>(com.chimali.fido2.util.performance.Fido2OperationTraceContext,java.util.concurrent.atomic.AtomicInteger,com.chimali.fido2.util.performance.CoroutineTraceEventSink,kotlin.jvm.functions.Function0):35:35 -> <init>
+1445909-    12:13:void <init>(com.chimali.fido2.util.performance.Fido2OperationTraceContext,java.util.concurrent.atomic.AtomicInteger,com.chimali.fido2.util.performance.CoroutineTraceEventSink,kotlin.jvm.functions.Function0,int,kotlin.jvm.internal.DefaultConstructorMarker):30 -> <init>
+1445910-    14:16:void <init>(com.chimali.fido2.util.performance.Fido2OperationTraceContext,java.util.concurrent.atomic.AtomicInteger,com.chimali.fido2.util.performance.CoroutineTraceEventSink,kotlin.jvm.functions.Function0):30:30 -> <init>
+1445911-    14:16:void <init>(com.chimali.fido2.util.performance.Fido2OperationTraceContext,java.util.concurrent.atomic.AtomicInteger,com.chimali.fido2.util.performance.CoroutineTraceEventSink,kotlin.jvm.functions.Function0,int,kotlin.jvm.internal.DefaultConstructorMarker):30 -> <init>
+1445912-    17:18:void <init>(com.chimali.fido2.util.performance.Fido2OperationTraceContext,java.util.concurrent.atomic.AtomicInteger,com.chimali.fido2.util.performance.CoroutineTraceEventSink,kotlin.jvm.functions.Function0):31:31 -> <init>
+1445913-    17:18:void <init>(com.chimali.fido2.util.performance.Fido2OperationTraceContext,java.util.concurrent.atomic.AtomicInteger,com.chimali.fido2.util.performance.CoroutineTraceEventSink,kotlin.jvm.functions.Function0,int,kotlin.jvm.internal.DefaultConstructorMarker):30 -> <init>
+1445914-    19:20:void <init>(com.chimali.fido2.util.performance.Fido2OperationTraceContext,java.util.concurrent.atomic.AtomicInteger,com.chimali.fido2.util.performance.CoroutineTraceEventSink,kotlin.jvm.functions.Function0):32:32 -> <init>
+1446227:com.chimali.fido2.util.performance.LookupTraceOutcome -> sp1:
+1446228-# {"id":"sourceFile","fileName":"AndroidLookupTraceEventSink.kt"}
+1446229-    java.lang.String label -> c
+1446230-    com.chimali.fido2.util.performance.LookupTraceOutcome RETURNED -> e
+1446231-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lsp1;"}
+1446232-    com.chimali.fido2.util.performance.LookupTraceOutcome CANCELLED -> v
+1446233-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lsp1;"}
+1446234-    com.chimali.fido2.util.performance.LookupTraceOutcome FAILED -> w
+1446235-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lsp1;"}
+1446236-    com.chimali.fido2.util.performance.LookupTraceOutcome[] $VALUES -> x
+1446237-      # {"id":"com.android.tools.r8.residualsignature","signature":"[Lsp1;"}
+1446238-    kotlin.enums.EnumEntries $ENTRIES -> y
+1446239-    1:12:void <clinit>():12:12 -> <clinit>
+1446240-    13:24:void <clinit>():13:13 -> <clinit>
+1446241-    25:36:void <clinit>():14:14 -> <clinit>
+1446242-    37:40:com.chimali.fido2.util.performance.LookupTraceOutcome[] $values():0:0 -> <clinit>
+1446243-    37:40:void <clinit>():14 -> <clinit>
+1446244-    41:49:void <clinit>():14:14 -> <clinit>
+1446245-    1:3:void <init>(java.lang.String,int,java.lang.String):9:9 -> <init>
+1446246-    4:6:void <init>(java.lang.String,int,java.lang.String):10:10 -> <init>
+1446247-    1:9:com.chimali.fido2.util.performance.LookupTraceOutcome valueOf(java.lang.String):0:0 -> valueOf
+1446248-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/String;)Lsp1;"}
+1446249-    1:9:com.chimali.fido2.util.performance.LookupTraceOutcome[] values():0:0 -> values
+1446250-      # {"id":"com.android.tools.r8.residualsignature","signature":"()[Lsp1;"}
+1446251-com.chimali.fido2.util.performance.PerformanceTrace -> ma2:
+1446251:com.chimali.fido2.util.performance.PerformanceTrace -> ma2:
+1446252-# {"id":"sourceFile","fileName":"PerformanceTrace.kt"}
+1446253-    com.chimali.fido2.util.performance.PerformanceTrace INSTANCE -> a
+1446254-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lma2;"}
+1446255-    java.util.concurrent.atomic.AtomicInteger nextCookie -> b
+1446256-    3:5:void <init>():12:12 -> <clinit>
+1446257-    3:5:void <clinit>():0 -> <clinit>
+1446258-    6:7:void <clinit>():0:0 -> <clinit>
+1446259-    8:16:void <clinit>():13:13 -> <clinit>
+1446260-    31:119:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):16:16 -> a
+1446261-    120:125:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):21:21 -> a
+1446262-    126:144:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):22:22 -> a
+1446263-    145:160:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):27:27 -> a
+1446264-    161:164:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):98:98 -> a
+1446265-    165:176:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):28:28 -> a
+1446266-    177:206:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):33:33 -> a
+1446267-    207:210:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):35:35 -> a
+1446268-    211:212:com.chimali.fido2.util.performance.LookupTraceCorrelation com.chimali.fido2.util.performance.Fido2OperationTraceContext.getCorrelation():15:15 -> a
+1446269-    211:212:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):36 -> a
+1446270-      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+1446271-    213:215:boolean com.chimali.fido2.util.performance.LookupTraceCorrelation.recordLookupCookie(int):0:0 -> a
+1446272-    213:215:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):36 -> a
+1446273-      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+1446274-    216:231:boolean com.chimali.fido2.util.performance.LookupTraceCorrelation.recordLookupCookie(int):49:49 -> a
+1446275-    216:231:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):36 -> a

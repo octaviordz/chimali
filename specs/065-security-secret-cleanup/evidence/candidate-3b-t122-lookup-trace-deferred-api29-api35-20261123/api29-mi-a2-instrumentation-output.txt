@@ -1,0 +1,8 @@
+
+com.chimali.security.AndroidLookupTraceDeferredTerminalProbeTest:.
+
+Time: 0.198
+
+OK (1 test)
+
+

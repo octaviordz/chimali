@@ -1,0 +1,2 @@
+8aeef8f0f8edcff99872e54583c83f9de1172d9fafe2717587a805c65253331b  mainactivity-permission-direct-logcat-run-a.txt
+62312332a9e77fab2ea656f8ae3e497ef38e64cfff5b3655fd43eea2ddd75f6b  configured-fido-diagnostic-privacy-run-b.txt

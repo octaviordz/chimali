@@ -1,0 +1,15 @@
+pid=25258 lines=14 marker_matches=0
+11-23 22:25:28.199 25258 25274 E SQLiteLog: (1) no such table: passkey_credential in "SELECT passkey_credential.id, passkey_credential.created_at, passkey_credential.last_used_at, passkey_credential.updated_at, passkey_credential.aaguid, passkey_credential.
+11-23 22:25:28.202 25258 25274 E SQLiteLog: (1) no such table: passkey_credential in "SELECT sign_count FROM passkey_credential WHERE id = ?"
+11-23 22:25:28.204 25258 25274 E SQLiteLog: (1) no such table: passkey_credential in "DELETE FROM passkey_credential WHERE id = ?"
+11-23 22:25:28.209 25258 25274 E SQLiteLog: (1) no such table: passkey_credential in "UPDATE passkey_credential SET sign_count = ?, updated_at = MAX(updated_at + 1, CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER)) WHERE id = ?"
+11-23 22:25:28.211 25258 25274 E SQLiteLog: (1) no such table: passkey_credential in "SELECT sign_count FROM passkey_credential WHERE id = ?"
+11-23 22:25:28.215 25258 25274 E SQLiteLog: (1) no such table: passkey_credential in "SELECT passkey_credential.id, passkey_credential.created_at, passkey_credential.last_used_at, passkey_credential.updated_at, passkey_credential.aaguid, passkey_credential.
+11-23 22:25:28.227 25258 25274 E SQLiteLog: (1) no such table: relying_party in "UPDATE relying_party
+11-23 22:25:28.227 25258 25274 E SQLiteLog: SET last_used_at = CASE
+11-23 22:25:28.227 25258 25274 E SQLiteLog:         WHEN ? IS NULL THEN last_used_at
+11-23 22:25:28.227 25258 25274 E SQLiteLog:         WHEN last_used_at IS NULL THEN ?
+11-23 22:25:28.227 25258 25274 E SQLiteLog:         ELSE MAX(last_used_at, ?)
+11-23 22:25:28.227 25258 25274 E SQLiteLog:     END,
+11-23 22:25:28.227 25258 25274 E SQLiteLog:     cr
+11-23 22:25:28.229 25258 25274 E SQLiteLog: (1) no such table: relying_party in "SELECT relying_party.id, relying_party.created_at, relying_party.last_used_at, relying_party.updated_at, relying_party.credential_count, relying_party.encrypted_metadata, relyi

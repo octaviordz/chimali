@@ -1,0 +1,12 @@
+Feature 065 T122 FIDO2 transport ACTION_STOP lifecycle probe
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Production service source SHA-256: 49b53662bd1eb2af38236e1c6ce3ea68970e93172819bf4ebe4c6009a4481006
+Target APK SHA-256: D433FE296B23976E0992EFD1373CF05B78088C3EE05EA3745C84949B67DA74C5
+AndroidTest APK SHA-256: C56F3417086F3ABA339EC0E86BD326126A67E692DE0B1B4BFEE98A2C0FE39E29
+R8 mapping SHA-256: E25234062F1E99C1992AE0BE6E697FF1381BE6794E9ED6E854F733C2FDA27011
+Target build: diagnosticRelease; non-debuggable, R8-minified and resource-shrunk; isolated diagnostic package; development signing.
+Command: .\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.T122TransportServiceDiagnosticReleaseSuccessProbeTest' --console=plain --no-daemon
+API29 physical Xiaomi Mi A2: 1/1 passed. API35 AOSP Android ATD x86_64 emulator: 1/1 passed.
+Test assertions: successful synthetic connect; foreground notification ID 1001 observable before stop; ACTION_STOP invokes disconnect; ActivityManager reports the service stopped; NotificationManager no longer reports the foreground notification; fixed active message reaches private writer and appears zero times in target process Logcat; password= absent.
+Provider uses a same-DEX synthetic transport and diagnostic package; development signing differs from production. No actual Bluetooth adapter/peer is used. Service liveness uses ActivityManager.getRunningServices scoped to the target app; notification lifecycle uses the service foreground notification ID 1001. No broader OEM or production package/signing claim.

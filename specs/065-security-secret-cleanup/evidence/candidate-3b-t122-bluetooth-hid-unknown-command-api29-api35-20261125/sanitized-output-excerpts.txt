@@ -1,0 +1,10 @@
+API 29 — physical Xiaomi Mi A2 (Android 10)
+Test: unknownHidCommandEmitsFixedWarningWithoutChannelOrPayload — passed (see retained XML report).
+Observed: actual candidate processReport() path parsed a synthetic unknown CTAPHID command (0x23) on a registered synthetic channel. The fixed warning “Unknown CTAPHID command 0x23” appeared in configured private output and process Logcat.
+Marker check: synthetic channel ID 21436508 and payload hex 534543303635 absent from both checked destinations.
+
+API 35 — Android 15 AOSP emulator
+Test: unknownHidCommandEmitsFixedWarningWithoutChannelOrPayload — passed (see retained XML report).
+Observed and marker check: same result as API 29.
+
+Wrapper/session state and channel were synthetic; no Bluetooth device/profile or radio was accessed. Raw private logs and full raw Logcat were not retained.

@@ -1,0 +1,10 @@
+API 29 — physical Xiaomi Mi A2 (Android 10)
+Test: unsupportedCtap2CommandEmitsFixedWarningWithoutChannelOrPayload — passed (see retained XML).
+Observed: a synthetic CTAPHID_CBOR message with unsupported CTAP2 command 0x7E passed through the candidate parser, dispatcher and request owner. The fixed warning “Unsupported CTAP2 command 0x7e” appeared in configured private output and process Logcat.
+Marker check: channel ID 21436509 and payload hex 534543303635 absent from checked outputs.
+
+API 35 — Android 15 AOSP emulator
+Test: unsupportedCtap2CommandEmitsFixedWarningWithoutChannelOrPayload — passed (see retained XML).
+Observed and marker check: same result as API 29.
+
+Channel/session and wrapper were synthetic; no Bluetooth adapter, profile, host or radio was accessed. Raw private logs and full raw Logcat were not retained.

@@ -1,0 +1,11 @@
+API 29 — physical Xiaomi Mi A2 (Android 10)
+Test: cancellingCallerJobDuringHostConnectPreservesJobCancellationAndOmitsMarkerFromLogs — passed (3.100 s)
+Observed: actual caller Job was cancelled while candidate transport startup awaited the mocked wrapper initialize() call. The Job remained cancelled. The transport returned a fixed Fido2Exception.TransportException message, “Failed to start HID transport”; the fixed “Bluetooth HID host connection failed” diagnostic appeared in configured private output and process Logcat.
+Marker check: cancellation message marker SEC065_T122_ACTUAL_JOB_CANCELLATION_MARKER_20261125 absent from checked outputs.
+
+API 35 — Android 15 AOSP emulator
+Test: cancellingCallerJobDuringHostConnectPreservesJobCancellationAndOmitsMarkerFromLogs — passed (2.311 s)
+Observed: same behavior as API 29.
+Marker check: cancellation message marker absent from checked outputs.
+
+The wrapper and suspended initialize() result are synthetic; no Bluetooth device/profile or real profile acquisition was exercised. Raw private logs and full raw Logcat were not retained.

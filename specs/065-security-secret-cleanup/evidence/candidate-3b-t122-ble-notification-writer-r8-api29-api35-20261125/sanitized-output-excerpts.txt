@@ -1,0 +1,9 @@
+Candidate 3b T122 BLE notification writer — diagnosticRelease assertions
+
+Physical Mi A2 / API 29:
+  ASSERTIONS privateWarningPresent=true releaseLogcatWarningPresent=false packetMarkersPresent=false debuggable=false
+
+API 35 AOSP emulator:
+  ASSERTIONS privateWarningPresent=true releaseLogcatWarningPresent=false packetMarkersPresent=false debuggable=false
+
+The test emits unique BEGIN/END markers to delimit process Logcat, but those marker lines are omitted here. The captured interval contained no BleNotificationWriter warning. The private-file assertion found the fixed `BleNotificationWriter: Queue capacity exceeded` label and found no raw, Base64, or hex representation of the synthetic packet marker.

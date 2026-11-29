@@ -1,0 +1,3 @@
+11-24 22:56:22.725  7868  7883 I T122ProbeEvidence: private-writer: 2026-11-24T22:56:22.717031 E/Fido2: Bluetooth HID transport disconnect failed
+11-24 22:56:22.769  7868  7883 I T122ProbeEvidence: product-logcat: E/Fido2   ( 7868): Bluetooth HID transport disconnect failed
+11-24 22:56:22.769  7868  7883 I T122ProbeEvidence: I/T122ProbeEvidence( 7868): private-writer: 2026-11-24T22:56:22.717031 E/Fido2: Bluetooth HID transport disconnect failed

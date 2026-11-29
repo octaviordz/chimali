@@ -1,0 +1,12 @@
+Frozen candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Variant: diagnosticRelease; non-debuggable, R8/resource-shrunk, development-signed; not production-signed
+Task: :app:connectedDiagnosticReleaseAndroidTest
+Properties: -PchimaliTestBuildType=diagnosticRelease -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.BluetoothHidDeviceWrapperDiagnosticReleaseT122ProbeTest
+Cohorts: physical Mi A2 Android 10/API 29 (2ac6876); AOSP ATD emulator Android 15/API 35 (emulator-5554)
+Result: 1/1 passed on each device; no failures/errors/skips. Fixed WARN reached app-private file; marker absent from appended file content; warning and marker absent from PID-filtered target Logcat.
+Test used synthetic marker only and a ContextWrapper that returned null for BLUETOOTH_SERVICE; no Bluetooth adapter/profile/permission/system state was queried or changed.
+Wrapper source SHA-256: 8248C1176315DB02B90FAA44359831B63355BF6440F8A084911AFDD3158FCC3F
+Probe source SHA-256: 1EA7CC5C93FCDCF28E17FD84664CB22DA728188280F52F6A388C3619A3483318
+Application APK SHA-256: 172BC4F9FD5E03361C3AFDFB2A1123D4D959838E99F84775854208523301AD6F
+Instrumentation APK SHA-256: 74E396670DDB96215332A4614C8A14987FC1E74DB0DD94DE37899BF3C7682B8C

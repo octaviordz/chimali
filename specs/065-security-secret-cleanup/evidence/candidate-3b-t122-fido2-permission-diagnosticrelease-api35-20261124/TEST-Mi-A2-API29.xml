@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="1" time="0.000" timestamp="2026-11-24T15:29:11" hostname="localhost">
+  <testsuite name="com.chimali.security.T122TransportPermissionDiagnosticReleaseProbeTest" tests="1" failures="0" errors="0" skipped="1" time="0.016" timestamp="2026-11-24T15:29:11" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="deniedBluetoothPermissionUsesFixedPrivateDiagnostic" classname="com.chimali.security.T122TransportPermissionDiagnosticReleaseProbeTest" time="0.016">
+      <skipped>org.junit.AssumptionViolatedException: Bluetooth connect runtime permission applies from Android 12
+	at org.junit.Assume.assumeTrue(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:15)
+	at com.chimali.security.T122TransportPermissionDiagnosticReleaseProbeTest.deniedBluetoothPermissionUsesFixedPrivateDiagnostic(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:29)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:11)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:1)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:6)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:8)
+	at org.junit.runners.ParentRunner$3.evaluate(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:3)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:9)
+	at org.junit.runners.ParentRunner.runLeaf(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:9)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:20)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:24)
+	at org.junit.runners.ParentRunner$4.run(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:7)
+	at org.junit.runners.ParentRunner$1.schedule(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:1)
+	at org.junit.runners.ParentRunner.runChildren(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:26)
+	at org.junit.runners.ParentRunner.access$100(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:1)
+	at org.junit.runners.ParentRunner$2.evaluate(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:5)
+	at org.junit.runners.ParentRunner$3.evaluate(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:3)
+	at org.junit.runners.ParentRunner.run(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:17)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:3)
+	at org.junit.runners.Suite.runChild(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:7)
+	at org.junit.runners.Suite.runChild(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:3)
+	at org.junit.runners.ParentRunner$4.run(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:7)
+	at org.junit.runners.ParentRunner$1.schedule(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:1)
+	at org.junit.runners.ParentRunner.runChildren(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:26)
+	at org.junit.runners.ParentRunner.access$100(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:1)
+	at org.junit.runners.ParentRunner$2.evaluate(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:5)
+	at org.junit.runners.ParentRunner$3.evaluate(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:3)
+	at org.junit.runners.ParentRunner.run(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:17)
+	at org.junit.runner.JUnitCore.run(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:26)
+	at org.junit.runner.JUnitCore.run(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:44)
+	at androidx.test.internal.runner.TestExecutor.execute(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:9)
+	at androidx.test.internal.runner.TestExecutor.execute(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:72)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(r8-map-id-44f99fd2d9f02c62180857c654c3a2a2ed36f55410a310cbedf9422871994293:132)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2202)
+</skipped>
+    </testcase>
+  </testsuite>
+</testsuites>

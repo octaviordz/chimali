@@ -1,0 +1,8 @@
+Device: Xiaomi Mi A2, Android 10/API 29 (serial 2ac6876)
+Configured process Logcat:
+E/Fido2 (23394): Transport connect failed
+W/Fido2 (23394): Transport disconnect failed
+W/Fido2 (23394): Transport cleanup before retry failed
+E/Fido2 (23394): Transport retry failed
+Synthetic exception marker present: no
+Instrumentation also asserted all four fixed labels in the configured private crash log and absence of the marker.

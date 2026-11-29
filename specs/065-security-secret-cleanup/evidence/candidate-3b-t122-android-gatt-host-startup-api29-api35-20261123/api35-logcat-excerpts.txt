@@ -1,0 +1,2 @@
+E/Fido2   (14901): AndroidFidoBleGattServerHost: GATT server startup failed
+E/Fido2   (14956): AndroidFidoBleGattServerHost: GATT server startup failed

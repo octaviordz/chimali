@@ -1,0 +1,11 @@
+# Keep the direct performance-log sink callable by the release-derived instrumentation probe.
+# The rest of the target remains minified/optimized; this target is test-only and not shippable.
+-keep class com.chimali.fido2.util.performance.BaselineMeasurements { *; }
+-keep class com.chimali.fido2.Fido2Initializer { *; }
+-keep class com.chimali.fido2.ctap2.Ctap2MakeCredentialHandler { *; }
+-keep class com.chimali.fido2.data.crypto.CborCodec { *; }
+-keep class com.chimali.fido2.bluetooth.HidReportParser { *; }
+-keep class com.chimali.fido2.presentation.navigation.Fido2UiEventBus { *; }
+-keep class com.chimali.fido2.domain.service.CeremonyLock { *; }
+-keep class com.chimali.fido2.data.transport.RawCtapResult { *; }
+-keep class com.chimali.core.common.result.** { *; }

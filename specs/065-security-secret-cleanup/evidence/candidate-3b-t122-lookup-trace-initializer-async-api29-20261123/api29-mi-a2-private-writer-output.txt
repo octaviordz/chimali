@@ -1,0 +1,5 @@
+2026-11-23T11:46:58.651 I/Fido2: event=lookup_mapping process_session=SEC065_T122_APP_ASYNC_20261123_R2_B2D4 operation_cookie=73 lookup_trace_cookie=109 accepted=true
+2026-11-23T11:46:58.656 I/Fido2: event=coroutine_resume process_session=SEC065_T122_APP_ASYNC_20261123_R2_B2D4 operation_cookie=73 lookup_trace_cookie=109 segment_cookie=149 thread_id=8244 paired=true
+2026-11-23T11:46:58.660 I/Fido2: event=coroutine_suspend process_session=SEC065_T122_APP_ASYNC_20261123_R2_B2D4 operation_cookie=73 lookup_trace_cookie=109 segment_cookie=149 thread_id=8244 paired=true
+2026-11-23T11:46:58.666 I/Fido2: event=lookup_terminal process_session=SEC065_T122_APP_ASYNC_20261123_R2_B2D4 operation_cookie=73 lookup_trace_cookie=109 outcome=returned valid=true complete=true
+Trace.isEnabled=false

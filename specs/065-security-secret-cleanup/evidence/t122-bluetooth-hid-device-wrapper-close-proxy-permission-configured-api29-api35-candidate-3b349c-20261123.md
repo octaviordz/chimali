@@ -1,0 +1,11 @@
+# BluetoothHidDeviceWrapper profile-proxy close permission failure on API 29 and API 35 — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production emitter: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidDeviceWrapper.kt`, candidate SHA-256 `8248c1176315db02b90faa44359831b63355bf6440f8a084911afdd3158fcc3f`.
+- Exact-candidate instrumentation source: `evidence/candidate-3b-t122-bluetooth-wrapper-close-proxy-api29-api35-20261123/BluetoothHidDeviceWrapperCloseProxyPermissionConfiguredT122DeviceTest.kt`, SHA-256 `8bd65b2ca26eabe4850edab007c79796dc8439bed574955f392fbe41e7cdb574`.
+- The test initializes configured writers through `Fido2Initializer`, then injects a mocked Bluetooth adapter whose `closeProfileProxy()` throws a synthetic `SecurityException`. It invokes `close()`, checks that the fixed diagnostic reaches the private crash log without exception detail, and verifies that the wrapper releases its profile-proxy reference. No real adapter/profile call is made.
+- Procedure: `ANDROID_SERIAL=<device> :feature:fido2:connectedAndroidTest` filtered to `BluetoothHidDeviceWrapperCloseProxyPermissionConfiguredT122DeviceTest`, run separately on each cohort.
+- Physical Xiaomi Mi A2, Android 10/API 29: 1/1 passed. The private-log assertion passed; configured process Logcat showed the fixed permission diagnostic. XML SHA-256 `dae87d9eb8f0f253a017b4c32d2c4ad2218d19c7489cf636564f1dcfa2405cf0`.
+- Android 15/API 35 AOSP emulator `emulator-5554`: 1/1 passed with the same assertions and Logcat outcome. XML SHA-256 `cf5e35cf11de967aaa79b786f2dd8bbdad9ba7ae54e2bebd64946923da4664ab`.
+- Captured Logcat: API 29 `logcat-Mi-A2-API29.txt` SHA-256 `26129924861acf76bbd1b6eaa915963e9f14dff24c6f1dcb442428d16d2a419f`; API 35 AVD `logcat-API35-AOSP-emulator.txt` SHA-256 `2b0d72c7dd31e567471b58936e88941304f4ea51d84691086ead9b0f886a3905`.
+- Scope and limits: Covers only the `closeProfileProxy()` permission-failure branch through configured debug/test Logcat and private crash log on these cohorts. Other wrapper diagnostics, actual HID behavior, release routing, and rotation/fallback remain UnVerified. T122 remains open.

@@ -1,0 +1,13 @@
+# Device and build facts
+
+- Candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0`; tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Physical device: Xiaomi Mi A2 / product `jasmine` / Android 10 / API 29 / serial `2ac6876`.
+- App target: `com.chimali.diagnosticrelease`, `diagnosticRelease`, non-debuggable assertion passed.
+- Test package: `com.chimali.diagnosticrelease.test`.
+- Test APK: SHA-256 `2FED3EC973CF5EF6FEFADBFD526645BB53753BA995169AFE827D246465329AA6`.
+- Target APK: SHA-256 `867DC6C6270C17542662D3C125DCA6FE5ED34110E4E3BA585A86E845489B9C2F`.
+- Probe source: SHA-256 `1ADB7485442253116D82205F078D6799D4BC00808CEE0D694D6CBB98813B48B1`.
+- Test-only ProGuard file used for the build: SHA-256 `17D12D49C721CC1A05A549B45D35614E5149CB9B1DE91AB4AC493B3E649EA4D5`.
+- Candidate ViewModel source SHA-256: `819A8B68650BA10773DDC452FC654B9F693B7208091DD013F36561105A61AA4D`.
+- Each of five direct API 29 instrumentation executions returned `OK (1 test)`; elapsed test times: 0.270, 0.282, 0.245, 0.282 and 0.264 seconds.
+- Cleanup check: no package matching `com.chimali.diagnosticrelease` remained on either connected device.

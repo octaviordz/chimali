@@ -1,0 +1,20 @@
+15209:com.chimali.core.bluetooth.impl.BluetoothHidAuthenticatorImpl:
+15210-    public static final com.chimali.core.bluetooth.impl.BluetoothHidAuthenticatorImpl$Companion Companion
+15211-    private static final java.lang.String TAG
+15212-    private android.bluetooth.BluetoothHidDevice hidDevice
+15213-    public static final synthetic kotlinx.coroutines.flow.MutableStateFlow access$get_state$p(com.chimali.core.bluetooth.impl.BluetoothHidAuthenticatorImpl)
+15214-    public kotlinx.coroutines.flow.StateFlow getState()
+15215-    public void sendConfirmation()
+15216-    private static final java.lang.String sendConfirmation$lambda$0()
+15217-    public void startAdvertising()
+15218-    private static final java.lang.String startAdvertising$lambda$0()
+15219-    public void stop()
+15220-com.chimali.core.bluetooth.util.BluetoothHidConstants
+15221-com.chimali.core.clipboard.AndroidClipboardManagerServiceKt
+--
+75586:com.chimali.core.bluetooth.impl.BluetoothHidAuthenticatorImpl:
+75587-    static void <clinit>()
+75588-com.chimali.core.clipboard.AndroidClipboardManagerService$attemptAutomatic$1:
+75589-    public int I$0
+75590-com.chimali.core.clipboard.AndroidClipboardManagerService$clearClipboard$1:
+75591-    public int I$0

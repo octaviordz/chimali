@@ -1,0 +1,4 @@
+Attempt 1: Failed before handler invocation with NoSuchMethodError for CredentialId.Companion.fromByteArray. The release target kept CredentialId but not its Kotlin Companion; the initial harness rules were incomplete. Preserved XML: first-harness-attempt-TEST-Mi-A2-API29.xml.
+Attempt 2: Reached successful CTAP response, event completion and lock-release assertions. Failed only because the harness expected a debug-level payload diagnostic in the release-configured private writer. It also established that the configured writer emitted the info-level algorithm-negotiation line. Preserved XML: second-harness-attempt-TEST-Mi-A2-API29.xml.
+Attempt 3: Passed after keeping the required Kotlin Companion types and correcting the expected release log level. Final XML: TEST-Mi-A2-API29.xml.
+All attempts used synthetic data on the same physical API 29 device; the earlier harness failures are retained and not presented as product failures.

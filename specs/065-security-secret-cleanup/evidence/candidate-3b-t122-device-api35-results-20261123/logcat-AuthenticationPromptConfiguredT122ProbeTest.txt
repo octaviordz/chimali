@@ -1,0 +1,34 @@
+11-23 04:44:19.832  3967  3982 I TestRunner: started: incomingRequestGuardUsesConfiguredLogcatWithoutRpDetails(com.chimali.fido2.AuthenticationPromptConfiguredT122ProbeTest)
+11-23 04:44:19.852  3967  3982 W mali.fido2.test: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (unsupported, reflection, allowed)
+11-23 04:44:19.883  3967  3982 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 04:44:19.891  3967  3985 D Fido2   : BouncyCastle warm-up START
+11-23 04:44:19.893  3967  3985 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 04:44:19.895  3967  3982 W System.err: SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+11-23 04:44:19.895  3967  3982 W System.err: SLF4J: Defaulting to no-operation (NOP) logger implementation
+11-23 04:44:19.895  3967  3982 W System.err: SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+11-23 04:44:19.907  3967  3982 D nativeloader: Load libmockkjvmtiagent.so using ns clns-7 from class loader (caller=<unknown>): ok
+11-23 04:44:19.910  3967  3982 W mali.fido2.test: DexFile /data/user/0/com.chimali.fido2.test/cache/mockk-boot1247780906810568038.jar is in boot class path but is not in a known location
+11-23 04:44:19.910  3967  3982 W mali.fido2.test: Accessing hidden method Ldalvik/system/VMDebug;->allowHiddenApiReflectionFrom(Ljava/lang/Class;)V (unsupported, reflection, allowed)
+11-23 04:44:20.568  3967  3971 I mali.fido2.test: Compiler allocated 4434KB to compile void kotlin.reflect.jvm.internal.impl.metadata.ProtoBuf$Class.<init>(kotlin.reflect.jvm.internal.impl.protobuf.CodedInputStream, kotlin.reflect.jvm.internal.impl.protobuf.ExtensionRegistryLite)
+11-23 04:44:20.596  3967  3982 W mali.fido2.test: Accessing hidden field Ljava/lang/Object;->shadow$_monitor_:I (max-target-o, linking, denied)
+11-23 04:44:20.596  3967  3982 W mali.fido2.test: Accessing hidden method Ljava/lang/Object;->identityHashCodeNative(Ljava/lang/Object;)I (max-target-o, linking, denied)
+11-23 04:44:20.596  3967  3982 W mali.fido2.test: Accessing hidden method Ljava/lang/Object;->internalClone()Ljava/lang/Object; (max-target-o, linking, denied)
+11-23 04:44:20.600  3967  3982 W mali.fido2.test: Accessing hidden field Ljava/lang/Object;->shadow$_klass_:Ljava/lang/Class; (max-target-o, linking, denied)
+11-23 04:44:20.772   891   891 D CarrierSvcBindHelper: onPackageModified: com.chimali.fido2.test
+11-23 04:44:20.773   891   891 D CarrierSvcBindHelper: No carrier app for: 0
+11-23 04:44:20.783   565   665 I RoleService: Granting default roles...
+11-23 04:44:20.784  1016  1029 I PermissionControllerServiceImpl: Updating user sensitive for uid 10154
+11-23 04:44:20.787   891   891 E SmsApplication: com.android.fakesystemapp lost android:receive_wap_push:  (fixing)
+11-23 04:44:20.788   891   891 E SmsApplication: com.android.fakesystemapp lost android:read_cell_broadcasts:  (fixing)
+11-23 04:44:20.793   891   891 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+11-23 04:44:20.796   891  1198 D ImsResolver: maybeAddedImsService, packageName: com.chimali.fido2.test
+11-23 04:44:20.800   565   837 E DocumentManagerRoleBehavior: There should be exactly one documenter; found 0: matches=[]
+11-23 04:44:20.803   565   837 W Role    : Cannot get ApplicationInfo for default holder: com.android.dialer
+11-23 04:44:20.804   565   837 W Role    : Cannot get ApplicationInfo for default holder: com.android.systemui
+11-23 04:44:20.806   565   837 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.android.devicelockcontroller, role: android.app.role.SYSTEM_FINANCED_DEVICE_CONTROLLER
+11-23 04:44:20.881  3967  3982 W ziparchive: Unable to open '/data/user/0/com.chimali.fido2.test/app_dxmaker_cache/Generated_219554883.dm': No such file or directory
+11-23 04:44:20.904  3967  3982 W ziparchive: Unable to open '/data/user/0/com.chimali.fido2.test/app_dxmaker_cache/Generated_-354896457.dm': No such file or directory
+11-23 04:44:21.074  3967  3982 I UiAutomation: Initialized for user 0 on display 0
+11-23 04:44:21.081  3967  3988 V UiAutomation: Init UiAutomation@6f0cda7[id=12, displayId=0, flags=0]
+11-23 04:44:21.142  3967  3967 D Fido2   : Ignoring incoming AuthenticationRequested — current state: AwaitingUserConsent
+11-23 04:44:21.224  3967  3982 I TestRunner: finished: incomingRequestGuardUsesConfiguredLogcatWithoutRpDetails(com.chimali.fido2.AuthenticationPromptConfiguredT122ProbeTest)

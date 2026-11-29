@@ -1,0 +1,11 @@
+# Ctap2ResponseBuilder GetInfo configured Logcat on physical devices — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production source: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2ResponseBuilder.kt`, SHA-256 `455b95ea1c4b3f705bfcd1942016e9323175491955ae13a9c8f6f673e870c917`.
+- Probe source: `t122-probe-sources-candidate-3b349c-20261123/Ctap2ResponseBuilderConfiguredT122ProbeTest.kt`, SHA-256 `66be8706986ed64d501cf55c9aeac48247e16887cda7718482c4b771e31d3026`.
+- Exact command on each device: `ANDROID_SERIAL=<connected device> .\gradlew.bat :feature:fido2:connectedAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.ctap2.Ctap2ResponseBuilderConfiguredT122ProbeTest' --console=plain --no-daemon`.
+- Mi A2 Android 10/API 29 and ASUS AI2302 Android 15/API 35: 1/1 passed on each. A synthetic authenticator-info object supplied marker AAGUID bytes, serial, firmware, and version values. The fixed GetInfo message, including the AAGUID length (`16bytes`), appeared in process-filtered Logcat; all markers were absent.
+- Scope: this covers only the GetInfo source callsite and configured debug/test Logcat on these physical devices. Other response-builder methods, release routing, private-file output, and other devices remain UnVerified.
+- Mi A2 XML: `candidate-3b-t122-physical-api29-api35-results-20261123/TEST-Ctap2ResponseBuilderConfiguredT122ProbeTest-Mi-A2-API29.xml` (SHA-256 `977ab0689684975e84aeee1cb4832cfcaa4e1eee4daa0f5097a6f5264ba17d41`); sanitized Logcat line: `candidate-3b-t122-physical-api29-api35-results-20261123/logcat-Ctap2ResponseBuilderConfiguredT122ProbeTest-Mi-A2-API29.txt` (SHA-256 `6f996d89265bf399465135d93678dedb022670229fbb265ce7cc83753ded9c1a`).
+- ASUS XML: `candidate-3b-t122-physical-api29-api35-results-20261123/TEST-Ctap2ResponseBuilderConfiguredT122ProbeTest-ASUS-API35.xml` (SHA-256 `25d4e15464a4c57adca7411970f97a3ae35cada7c2949d09fd62edbe0fcabdde`); sanitized Logcat line: `candidate-3b-t122-physical-api29-api35-results-20261123/logcat-Ctap2ResponseBuilderConfiguredT122ProbeTest-ASUS-API35.txt` (SHA-256 `580918481200bcdd10c005f79178ff85a544f39b0b047b6992dd9cb228b3fc12`).
+- T122 remains open; this is one source-specific callsite and destination cohort.

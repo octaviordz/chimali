@@ -1,0 +1,8 @@
+Device: dev35_aosp_atd_x86_64_Pixel_2 (Android 15/API 35; emulator-5554)
+Configured process Logcat:
+E/Fido2 (8362): Transport connect failed
+W/Fido2 (8362): Transport disconnect failed
+W/Fido2 (8362): Transport cleanup before retry failed
+E/Fido2 (8362): Transport retry failed
+Synthetic exception marker present: no
+Instrumentation also asserted all four fixed labels in the configured private crash log and absence of the marker.

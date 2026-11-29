@@ -1,0 +1,5 @@
+# Sanitized process Logcat excerpt — Mi A2/API 29
+
+The probe asserted that this was a new fixed diagnostic from the test process, that the synthetic exception marker was absent from process Logcat, and that the fallback count came from the in-memory DataStore.
+
+11-23 19:29:23.021  7390  7412 E Fido2   : Failed to read legacy EncryptedSharedPreferences for FIDO2 settings — treating as missing

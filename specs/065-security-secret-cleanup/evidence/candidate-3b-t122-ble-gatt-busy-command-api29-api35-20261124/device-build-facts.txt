@@ -1,0 +1,8 @@
+Frozen candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Frozen tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Command: gradlew :app:connectedDiagnosticDebugAndroidTest -PchimaliTestBuildType=diagnosticDebug -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.BleGattBusyCommandDiagnosticT122ProbeTest
+DiagnosticDebug target APK SHA-256: A49805A6BBEE62FA89C86C169D017C711DC57B55E98A8D80BCDED4CC6BCE7E63
+DiagnosticDebug instrumentation APK SHA-256: 1913CBCA419FBE632D76805E6C0A4ECCB0E16279260976CCF546402DDBA5CB1D
+Fake RawCtapOperation suspends the first CTAP command; fake advertiser/GATT sender and null device lookup; no real radio/peer.
+Mi A2 API 29: manufacturer=Xiaomi; model=Mi A2; Android=10; API=29; target package present after run=False
+API 35 AOSP emulator: manufacturer=unknown; model=Android ATD built for x86_64; Android=15; API=35; target package present after run=False

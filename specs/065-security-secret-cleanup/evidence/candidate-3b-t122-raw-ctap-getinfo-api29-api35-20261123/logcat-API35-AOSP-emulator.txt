@@ -1,0 +1,7 @@
+Device: AOSP Android 15/API 35 emulator
+Serial: emulator-5554
+Fixed diagnostic observed: True
+Synthetic exception marker observed: False
+Captured relevant Logcat lines:
+E/Fido2   ( 8494): RawCtapOperation: GetInfo failed; returning CTAP2_ERR_OTHER
+

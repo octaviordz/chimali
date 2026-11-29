@@ -1,0 +1,13 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Exact production source: Ctap2GetAssertionHandler.kt and CborCodec.kt matched frozen candidate before probe
+Target variant: app diagnosticRelease (release-derived, non-debuggable, R8-minified, resource-shrunk, development signed)
+Application startup: ChimaliApplication initialized Koin and Fido2Initializer; test resolved Ctap2GetAssertionHandler from the real Koin graph
+Invocation: .\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.GetAssertionReleaseDestinationT122ProbeTest' --console=plain --no-daemon
+Temporary R8 keep seam: app/proguard-rules-diagnostic-probe.pro retained Ctap2GetAssertionHandler for test invocation; restored after test
+Physical device serial: 2ac6876
+Mi A2 SDK: 29
+Mi A2 model: Mi A2
+Emulator serial: emulator-5554
+Emulator SDK: 35
+Emulator model: Android ATD built for x86_64

@@ -1,0 +1,4 @@
+Test log: logcat-com.chimali.fido2.data.repository.Fido2SettingsLegacyReadConfiguredT122DeviceTest-generalSecurityFailureLogsOnlyTheFixedFallbackDiagnostic.txt
+11-23 19:42:47.745  8146  8169 E Fido2   : Failed to read legacy EncryptedSharedPreferences for FIDO2 settings — treating as missing
+Test log: logcat-com.chimali.fido2.data.repository.Fido2SettingsLegacyReadConfiguredT122DeviceTest-ioFailureLogsOnlyTheFixedFallbackDiagnostic.txt
+11-23 19:42:48.626  8146  8169 E Fido2   : Failed to read legacy EncryptedSharedPreferences for FIDO2 settings — treating as missing

@@ -1,0 +1,248 @@
+{
+  "run_id": "03f3ae95-cc54-44e9-8f2c-f363669bd035",
+  "schema_version": "1.0",
+  "policy_id": "chimali-coverage-v1",
+  "measurement_fingerprint": "97a70834f4e27f2fb7e97bba8bbcfbe1909c60b88a4384a9effa26ad83fbb7af",
+  "toolchain": {
+    "java": "unknown",
+    "gradle": "9.6.0",
+    "android_gradle_plugin": "9.5.1",
+    "kotlin": "2.3.21",
+    "jacoco": "0.8.15",
+    "runtime": null,
+    "launcher_java": "25.0.5.1"
+  },
+  "purpose": "Candidate",
+  "timestamps": {
+    "start_utc": "2026-11-25T11:00:45Z",
+    "end_utc": "2026-11-25T11:06:16Z",
+    "display_date": "2026-11-25 05:06:16 -06:00"
+  },
+  "git": {
+    "source_commit": "3b349c903db7fa495133d29e71d9ebc802980ef0",
+    "source_tree": "ea09d615a0386bf9ac4aef64b3356173d00e0774",
+    "target_commit": "99b2dd619625be9ac84f52e2fc976e83ea6dc6d8",
+    "initial_target_ref": null,
+    "clean_preflight": true,
+    "clean_postflight": true
+  },
+  "harness": {
+    "revision": "df6b7fe052b50d8807bc88d47b64d3fbf12eb4bb",
+    "tree": "05a5e4b30366951f5fbf742343aada277aadc6a3",
+    "clean": true,
+    "file_sha256": {
+      "tools/coverage/capture.ps1": "303180166e01f71f0539934f13740e609632b9129bf2caff1cd44b621984af37",
+      "tools/coverage/coverage-common.ps1": "01fdc523fbea524bcae6ba651b62467c27c7dab715635959923c4b0f331b8ae8",
+      "tools/integration-ci.ps1": "1b6c26ac35064390f61a4fb166fc98f8715007ad96f268a8aceb40ed384ffe4e",
+      "tools/local-ci.ps1": "b95041c27faf02fe7496481d25ac62c6b1ff4d4f90968134e007ab4fd2018028",
+      "tools/hdk-coverage.init.gradle": "7019c8eee9de2d81d42cd2883469d32e02befead049404237ed479824d6012cf",
+      "tools/coverage/policy.json": "e49bbe216b79ec8b79c258a679bea988a3cc2e9cec373d9999dd9bb4008c1989",
+      "tools/coverage/validate-policy.ps1": "9dfb9d279023c472478d602b5f362f6be1c16d8a1d83c3d74f1826b54ea57718",
+      "tools/coverage/verify.ps1": "018acfa18697ec8e8c3fdc22c8a01e2ee8cc43c60c18c9908bb15f6bec3e6994",
+      ".github/workflows/coverage.yml": "e890c350f67a7ba2beda882b00b9b829ac4b5c92e15b87ef613493940ca67d83",
+      ".github/workflows/coverage-report.yml": "97808ebafe64a3e82d22cb7d800da23a9a6c9e3a55e6c3f5f26474431eeec97d",
+      "tools/coverage/report.ps1": "a40ba549991f1392e39d90786ca4eac6a2a3512d9b7ca9d5b3c84ac14f8d3e4d",
+      "tools/coverage/validate-candidate-tree.ps1": "6fc4dce85196eb429895895e585399ad9d674a724fe1c9edef81df238731c5e8",
+      "tools/coverage/validate-live-candidate.ps1": "0dcbb8428f9191fb3cdb1f5bb02e925296c624751fae93fb6b053058e052db7a",
+      "tools/coverage/validate-live-pr-target.ps1": "a074ac18bf4c049dcf9556c77e4c171ec8dd600579b6b4390689c9abcad001d6",
+      "tools/coverage/validate-workflow-run.ps1": "a53ccc76593c85d8722570a09fbf031d0e041c7a3c9c0d53199b9af535390398",
+      "tools/coverage/validate-integration-event.ps1": "622d8b09ba6faf51103968ece104c88b0d1def64df836d814a5b2eee2472c85a",
+      "tools/coverage/resolve-accepted-baseline.ps1": "244ecd2676a6f41e812b2c52b99af3d43e31e9106e7c38c14520620126168526",
+      "tools/coverage/publish.ps1": "b68bb1f3c05a8d3f459d5c7d20da31703a887ec1d02433c2fdd18703c6adfda9",
+      "tools/coverage/request-target-recaptures.ps1": "6a190db6c521e4b12e45c49203fddd37d2ea144e237a34187add40827274f656",
+      "tools/coverage/validate-dispatched-candidate.ps1": "fb9c1ed39504b49ab16710076e838aea14242f84bff21db845c893f9e9e0581a"
+    }
+  },
+  "device": {
+    "device_serial": "emulator-5554",
+    "device_online": true,
+    "model": "Android ATD built for x86_64",
+    "api_level": "35",
+    "abi": "x86_64",
+    "pre_run_app_data_reset": {
+      "package_name": "com.chimali.shrunk",
+      "action": "install_exact_apk_then_pm_clear_before_capture",
+      "outcome": "InstalledAndCleared",
+      "install_output": "Performing Streamed Install\nSuccess",
+      "clear_output": "Success"
+    }
+  },
+  "decisions": {
+    "collection": "Incomplete",
+    "tests": "Failed",
+    "floors": "Unverified",
+    "comparison_compatibility": "Compatible",
+    "regression": "Unverified",
+    "publication": "Pending",
+    "integration": "Unverified"
+  },
+  "collection_errors": [
+    "Gradle canonical counters are missing: D:\\octav\\source\\repos\\.worktrees\\chimali\\sec065-t123-candidate-3b349c\\build\\reports\\hdk-coverage\\counters.json",
+    "Gradle production inventory is missing: D:\\octav\\source\\repos\\.worktrees\\chimali\\sec065-t123-candidate-3b349c\\build\\reports\\hdk-coverage\\production-inventory.json",
+    "Cannot resolve a unique safe Gradle project directory for :app from production inventory",
+    "Cannot resolve a unique safe Gradle project directory for :core:common from production inventory",
+    "Cannot resolve a unique safe Gradle project directory for :core:data from production inventory",
+    "Cannot resolve a unique safe Gradle project directory for :core:database from production inventory",
+    "Cannot resolve a unique safe Gradle project directory for :core:domain from production inventory",
+    "Cannot resolve a unique safe Gradle project directory for :core:security from production inventory",
+    "Cannot resolve a unique safe Gradle project directory for :feature:authenticator from production inventory",
+    "Canonical JaCoCo analysis is required for authenticator zero-scope disposition",
+    "Cannot resolve a unique safe Gradle project directory for :feature:fido2 from production inventory",
+    "Repository aggregate report is missing: D:\\octav\\source\\repos\\.worktrees\\chimali\\sec065-t123-candidate-3b349c\\build\\reports\\hdk-coverage\\repository.xml",
+    "Cannot retain execution files because canonical JaCoCo counters are missing",
+    "Gradle workload metadata is unavailable for task-owned JUnit collection",
+    "Captured run :core:security has missing or unsupported disposition",
+    "Captured run :core:security is missing report or retained-class inventory binding",
+    "Captured run :core:domain has missing or unsupported disposition",
+    "Captured run :core:domain is missing report or retained-class inventory binding",
+    "Captured run :core:data has missing or unsupported disposition",
+    "Captured run :core:data is missing report or retained-class inventory binding",
+    "Captured run :feature:fido2 has missing or unsupported disposition",
+    "Captured run :feature:fido2 is missing report or retained-class inventory binding",
+    "Captured run :feature:authenticator is missing report or retained-class inventory binding",
+    "Captured run :core:database has missing or unsupported disposition",
+    "Captured run :core:database is missing report or retained-class inventory binding",
+    "Captured run :core:common has missing or unsupported disposition",
+    "Captured run :core:common is missing report or retained-class inventory binding",
+    "Captured run :app has missing or unsupported disposition",
+    "Captured run :app is missing report or retained-class inventory binding",
+    "Captured repository instruction aggregate denominator is zero",
+    "Executed workload did not report its measured JVM/compiler runtime identities",
+    "Gradle coverage workload failed",
+    "No JUnit test suite results were captured"
+  ],
+  "suites": [],
+  "workload": null,
+  "execution_files": [],
+  "production_inventory_digest": "",
+  "trusted_reporter_binding": null,
+  "evidence_records": [
+    {
+      "requirement": "FR-001",
+      "scope": ":app",
+      "revision": "3b349c903db7fa495133d29e71d9ebc802980ef0",
+      "named_procedure": "hdkHostCoverage",
+      "environment": "Windows 10.0.26300.0 / JVM 25.0.5.1 / Android SDK platforms android-36.1,android-37.0 / Device emulator-5554",
+      "expected_observed_result": "Captured coverage: instructions 0 covered / 0 missed; disposition Missing",
+      "date": "2026-11-25",
+      "limitations": "Host unit and connected tests executed with JaCoCo 0.8.15",
+      "status": "Failed",
+      "artifact_link": "reports/modules/app.xml"
+    },
+    {
+      "requirement": "FR-001",
+      "scope": ":core:common",
+      "revision": "3b349c903db7fa495133d29e71d9ebc802980ef0",
+      "named_procedure": "hdkHostCoverage",
+      "environment": "Windows 10.0.26300.0 / JVM 25.0.5.1 / Android SDK platforms android-36.1,android-37.0 / Device emulator-5554",
+      "expected_observed_result": "Captured coverage: instructions 0 covered / 0 missed; disposition Missing",
+      "date": "2026-11-25",
+      "limitations": "Host unit and connected tests executed with JaCoCo 0.8.15",
+      "status": "Failed",
+      "artifact_link": "reports/modules/core_common.xml"
+    },
+    {
+      "requirement": "NFR-ARCH-050",
+      "scope": ":core:data",
+      "revision": "3b349c903db7fa495133d29e71d9ebc802980ef0",
+      "named_procedure": "hdkHostCoverage",
+      "environment": "Windows 10.0.26300.0 / JVM 25.0.5.1 / Android SDK platforms android-36.1,android-37.0 / Device emulator-5554",
+      "expected_observed_result": "Captured coverage: instructions 0 covered / 0 missed; disposition Missing",
+      "date": "2026-11-25",
+      "limitations": "Host unit and connected tests executed with JaCoCo 0.8.15",
+      "status": "Failed",
+      "artifact_link": "reports/modules/core_data.xml"
+    },
+    {
+      "requirement": "FR-001",
+      "scope": ":core:database",
+      "revision": "3b349c903db7fa495133d29e71d9ebc802980ef0",
+      "named_procedure": "hdkHostCoverage",
+      "environment": "Windows 10.0.26300.0 / JVM 25.0.5.1 / Android SDK platforms android-36.1,android-37.0 / Device emulator-5554",
+      "expected_observed_result": "Captured coverage: instructions 0 covered / 0 missed; disposition Missing",
+      "date": "2026-11-25",
+      "limitations": "Host unit and connected tests executed with JaCoCo 0.8.15",
+      "status": "Failed",
+      "artifact_link": "reports/modules/core_database.xml"
+    },
+    {
+      "requirement": "NFR-SEC-041",
+      "scope": ":core:domain",
+      "revision": "3b349c903db7fa495133d29e71d9ebc802980ef0",
+      "named_procedure": "hdkHostCoverage",
+      "environment": "Windows 10.0.26300.0 / JVM 25.0.5.1 / Android SDK platforms android-36.1,android-37.0 / Device emulator-5554",
+      "expected_observed_result": "Captured coverage: instructions 0 covered / 0 missed; disposition Missing",
+      "date": "2026-11-25",
+      "limitations": "Host unit and connected tests executed with JaCoCo 0.8.15",
+      "status": "Failed",
+      "artifact_link": "reports/modules/core_domain.xml"
+    },
+    {
+      "requirement": "FR-006",
+      "scope": ":core:security",
+      "revision": "3b349c903db7fa495133d29e71d9ebc802980ef0",
+      "named_procedure": "hdkHostCoverage",
+      "environment": "Windows 10.0.26300.0 / JVM 25.0.5.1 / Android SDK platforms android-36.1,android-37.0 / Device emulator-5554",
+      "expected_observed_result": "Captured coverage: instructions 0 covered / 0 missed; disposition Missing",
+      "date": "2026-11-25",
+      "limitations": "Host unit and connected tests executed with JaCoCo 0.8.15",
+      "status": "Failed",
+      "artifact_link": "reports/modules/core_security.xml"
+    },
+    {
+      "requirement": "FR-001",
+      "scope": ":feature:authenticator",
+      "revision": "3b349c903db7fa495133d29e71d9ebc802980ef0",
+      "named_procedure": "hdkHostCoverage",
+      "environment": "Windows 10.0.26300.0 / JVM 25.0.5.1 / Android SDK platforms android-36.1,android-37.0 / Device emulator-5554",
+      "expected_observed_result": "Captured coverage: instructions 0 covered / 0 missed; disposition NotApplicable",
+      "date": "2026-11-25",
+      "limitations": "Host unit and connected tests executed with JaCoCo 0.8.15",
+      "status": "Failed",
+      "artifact_link": "reports/modules/feature_authenticator.xml"
+    },
+    {
+      "requirement": "TR-AUTH-031",
+      "scope": ":feature:fido2",
+      "revision": "3b349c903db7fa495133d29e71d9ebc802980ef0",
+      "named_procedure": "hdkHostCoverage",
+      "environment": "Windows 10.0.26300.0 / JVM 25.0.5.1 / Android SDK platforms android-36.1,android-37.0 / Device emulator-5554",
+      "expected_observed_result": "Captured coverage: instructions 0 covered / 0 missed; disposition Missing",
+      "date": "2026-11-25",
+      "limitations": "Host unit and connected tests executed with JaCoCo 0.8.15",
+      "status": "Failed",
+      "artifact_link": "reports/modules/feature_fido2.xml"
+    },
+    {
+      "requirement": "FR-001",
+      "scope": ":repository",
+      "revision": "3b349c903db7fa495133d29e71d9ebc802980ef0",
+      "named_procedure": "hdkHostCoverage",
+      "environment": "Windows 10.0.26300.0 / JVM 25.0.5.1 / Android SDK platforms android-36.1,android-37.0 / Device emulator-5554",
+      "expected_observed_result": "Repository aggregate: instructions 0 covered / 0 missed",
+      "date": "2026-11-25",
+      "limitations": "Repository aggregate over all production projects",
+      "status": "Failed",
+      "artifact_link": "reports/repository.xml"
+    }
+  ],
+  "zero_count_proofs": [],
+  "artifacts": [
+    {
+      "path": "changed-paths.txt",
+      "sha256": "57543923d0d8699e3f7a5d0b19f80e32d74bff3519efd6ba136714f4eba08d39"
+    },
+    {
+      "path": "counters.json",
+      "sha256": "2c56e0eb08cc53c30b8f79a3ad4863166d7974ffcd13e3ff55fd1759367dec3c"
+    },
+    {
+      "path": "fido2-not-tests.txt",
+      "sha256": "df32fa64d738ec096bcb49e76daa7dff63fa957d5a25e890bbb9a560506d26cf"
+    },
+    {
+      "path": "summary.md",
+      "sha256": "57a40c64192b653926bee874a4198bce48f195f339126effddb4383864b30542"
+    }
+  ]
+}

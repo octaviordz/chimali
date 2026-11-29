@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider
+            android:name="com.chimali.security.T122TransportPermissionReleaseProbeProvider"
+            android:authorities="${applicationId}.t122permissionprobe"
+            android:exported="true" />
+    </application>
+</manifest>

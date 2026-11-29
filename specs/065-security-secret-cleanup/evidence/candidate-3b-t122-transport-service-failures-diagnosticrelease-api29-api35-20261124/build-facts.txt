@@ -1,0 +1,20 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Production Fido2TransportService SHA-256: 49b53662bd1eb2af38236e1c6ce3ea68970e93172819bf4ebe4c6009a4481006
+Gradle command: :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.T122TransportFailureDiagnosticReleaseProbeTest --console=plain --no-daemon
+Variant: release-derived, non-debuggable, R8-minified/resource-shrunk diagnosticRelease. Provider/test add synthetic branch reachability, package identity is diagnosticrelease, signing is development/test and not production.
+Devices: physical Xiaomi Mi A2/Android 10/API 29 (2ac6876); Android 15/API 35 AOSP ATD emulator (emulator-5554).
+Procedure A: ACTION_START uses a synthetic connect failure; ACTION_RETRY uses synthetic disconnect failure and reconnect failure. Expected fixed diagnostics: Transport connect failed; Transport cleanup before retry failed; Transport retry failed.
+Procedure B: ACTION_START connect succeeds; ACTION_STOP synthetic disconnect fails. Expected fixed diagnostic: Transport disconnect failed.
+Result: Both tests passed on each device (2/2 per cohort, zero failures/errors/skips). All expected messages reached the target app-private writer. Each expected message occurred zero times in target-process Logcat. Synthetic exception marker and password text were absent from private output and target Logcat.
+Target APK SHA-256: 3188F854E8E29CEBCA2D9B89272F37F9FFFDB4D761B5226FB28FC0A12BF722C9
+AndroidTest APK SHA-256: C0FBEF83BC5D1AECABAD08DB129DD9FC287DF63C0F9E13A0A2B05BD0D408AAE1
+R8 mapping SHA-256: 9307AFDD0AD0C90DEC307CE96EE3A6A68F57DEC462189996A172D59E767B89E8
+Provider source SHA-256: 8FDDF003170AEF3BC2BD857D74B0EE3258DC636B6178C52FCFEB52EDB017794C
+Test source SHA-256: DB4FD486D0A941F9BE0007F91E2DBD904664219153BECBF78899904553460B34
+Diagnostic manifest SHA-256: A4221647F4DAAC2F632E02B67AA9FB2ABA2F2283DE7306BE35F850F64C16D29F
+API 29 XML SHA-256: 61960168C7D40274A87B388AD3BC407E6F47541EA8ADEB78149CE6BB3E8DD71D
+API 35 XML SHA-256: 724DD0E43AC24CB65A76C4636172FAC24D342DB77C6EBF3744B369D33AA3A897
+API 29 test-tagged excerpt SHA-256: 2B25D3E80777A7159884DD79A5A778B68BACE2332F120F5E47DA62FED7319991
+API 35 test-tagged excerpt SHA-256: E6A182FC6C305C6227F808728436353EA1B09D38515198A3F1B485317BBCAD1B
+R8 mapping excerpt SHA-256: 2E7FB5B346C8C9CA1D8459CEA1844A56E129E5BCCA1F01A67E74949398C813C3

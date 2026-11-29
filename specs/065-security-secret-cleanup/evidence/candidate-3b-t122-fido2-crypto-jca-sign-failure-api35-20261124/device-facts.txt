@@ -1,0 +1,7 @@
+Device: Android Test Device AOSP emulator, dev35_aosp_atd_x86_64_Pixel_2 (AVD)
+Android release: 15
+API level: 35
+ADB serial: emulator-5554
+Target variant: diagnosticDebug; package com.chimali.diagnosticdebug
+Instrumentation result: 1 test, 0 failures, 0 errors
+Post-run cleanup: diagnosticDebug package absent from installed package list

@@ -1,0 +1,23 @@
+T122 diagnosticRelease Bluetooth transport stale-unregister probe
+
+Frozen candidate: commit 3b349c903db7fa495133d29e71d9ebc802980ef0; tree ea09d615a0386bf9ac4aef64b3356173d00e0774.
+Command: .\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.T122BluetoothHidTransportDiagnosticReleaseProbeTest' --console=plain --no-daemon
+
+Target package: com.chimali.diagnosticrelease; test asserted FLAG_DEBUGGABLE=false. diagnosticRelease uses R8 and resource shrinking; development signing. The exported provider is diagnostic-only and enables calls from the separate AndroidTest package. Probe source and merged manifest are retained here. Product source/manifest were not modified.
+
+API35: emulator-5554, Android ATD x86_64, Android 15/API 35, fingerprint Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys; 1 passed, zero failures/errors/skips.
+API29: serial 2ac6876, physical Xiaomi Mi A2, Android 10/API 29, fingerprint xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys; 1 test, zero failures/errors, 1 skip because BLUETOOTH_CONNECT runtime permission applies from API31.
+
+API35: revoking BLUETOOTH_CONNECT let the fresh wrapper reach BluetoothHidDevice.unregisterApp(); SecurityException escaped actual BluetoothHidTransportImpl.connect(). Test captured only class/method stack frames (not exception message) and asserted unregisterApp. Neither fixed wrapper getProfileProxy permission label nor transport connection-failure label appeared in the configured private log or target-PID Logcat. The test also asserted password= absent from both checked outputs. This records an unhandled/missing-diagnostic branch, not successful permission handling.
+
+Target APK SHA-256: 64AC7A5108DF2AC120205C9FFE52AB5B61E562AFA6754832FBB0E3C0C2C985D0
+AndroidTest APK SHA-256: 6BF4C52C1D000BE5564A459A1D87C6561FE9F4AB53DAAE388244873FC1B07A88
+R8 mapping SHA-256: EA6E79BF726EFFB3D129154E5540CC36A07D24458608508BD0695520CB0C8039
+Frozen production source SHA-256: CA80FD7ED6499831A90C44A4C9F50209766DB7746FE533BDCFE77784A445E488
+Probe provider SHA-256: 731486E3BACFE79397DC41A74A03E253F4B87E515DB9D89C865DF8DCA647FD10
+Probe test SHA-256: 20AA33870B7873CE3752655309D6851A0A0A86D902A5179E428B5449E40EC09F
+API35 XML SHA-256: 1876D43E0BA2AC239FE5E34E6C5E3671E500093D5415E182C8B15BD4C8A2086D
+API29 XML SHA-256: 63028E5CBA812A94A3B69175A7686C49305975ECB16AF4572003E7F642AFA2BA
+Merged manifest SHA-256: 054E098F3C212D47471A5A74B24B6F167EC96F260FB97F165B4E18B990802E41
+R8 excerpt SHA-256: 268ADCCDE7C22C1FFAC7AC41231E62C404810DCB104A274135DE16AFBE80D9F1
+Sanitized observations SHA-256: 346513DFAAE070DDE8232651050510225A6D7ED5D44B051D6A87731ED9F24805

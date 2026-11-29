@@ -1,0 +1,13 @@
+Candidate commit=b41c83873dc8d0757b7c63cdc245e6c86aa46e50
+Candidate tree=ee52684caf24655f8609de90aecf211e3bad02a4
+Candidate worktree clean=True
+Configured modules=14
+Inventory files=733 (removed stale paths=4)
+Inventory usages=637 (removed stale usages=4)
+Worklist rows=637; unique usage IDs=637
+Blank-boundary subset rows=497
+Inventory SHA-256=0bf7b7ae24fb5f769a1ad410c0ea144ba72b6bc9a2d36e845789bbb60c0f48b8
+Worklist SHA-256=861f6bea4fb2510773149a6e6d109fbb4afb6a0559e81f15e855e0554f355991
+Boundary-subset SHA-256=02b73e4041a60ca962b1b984bf14a0a6a00ccb6b38f992fce6a885c3d8711140
+Removed source paths=core/bluetooth/src/main/kotlin/com/chimali/core/bluetooth/api/BluetoothHidAuthenticator.kt, core/bluetooth/src/main/kotlin/com/chimali/core/bluetooth/di/BluetoothModule.kt, core/bluetooth/src/main/kotlin/com/chimali/core/bluetooth/impl/BluetoothHidAuthenticatorImpl.kt, core/bluetooth/src/test/kotlin/com/chimali/core/bluetooth/impl/BluetoothHidAuthenticatorImplTest.kt
+Remaining unmatched review IDs=none

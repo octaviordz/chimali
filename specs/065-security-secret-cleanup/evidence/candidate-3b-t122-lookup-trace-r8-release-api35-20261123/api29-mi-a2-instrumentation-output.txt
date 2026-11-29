@@ -1,0 +1,21 @@
+
+com.chimali.security.AndroidLookupTraceR8MappedReleaseProbeTest:
+Error in minifiedLookupSectionWritesAndPairsAsyncMarkers(com.chimali.security.AndroidLookupTraceR8MappedReleaseProbeTest):
+java.lang.AssertionError: Tracing must be active in the release target
+	at org.junit.Assert.fail(r8-map-id-f66a0f87f4bc27ac6694300f2c38e9f75c7234e3c2f3e9a88a49b4dc424c01c4:11)
+	at org.junit.Assert.assertTrue(r8-map-id-f66a0f87f4bc27ac6694300f2c38e9f75c7234e3c2f3e9a88a49b4dc424c01c4:3)
+	at com.chimali.security.AndroidLookupTraceR8MappedReleaseProbeTest.minifiedLookupSectionWritesAndPairsAsyncMarkers(r8-map-id-f66a0f87f4bc27ac6694300f2c38e9f75c7234e3c2f3e9a88a49b4dc424c01c4:168)
+
+
+Time: 0.027
+There was 1 failure:
+1) minifiedLookupSectionWritesAndPairsAsyncMarkers(com.chimali.security.AndroidLookupTraceR8MappedReleaseProbeTest)
+java.lang.AssertionError: Tracing must be active in the release target
+	at org.junit.Assert.fail(r8-map-id-f66a0f87f4bc27ac6694300f2c38e9f75c7234e3c2f3e9a88a49b4dc424c01c4:11)
+	at org.junit.Assert.assertTrue(r8-map-id-f66a0f87f4bc27ac6694300f2c38e9f75c7234e3c2f3e9a88a49b4dc424c01c4:3)
+	at com.chimali.security.AndroidLookupTraceR8MappedReleaseProbeTest.minifiedLookupSectionWritesAndPairsAsyncMarkers(r8-map-id-f66a0f87f4bc27ac6694300f2c38e9f75c7234e3c2f3e9a88a49b4dc424c01c4:168)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

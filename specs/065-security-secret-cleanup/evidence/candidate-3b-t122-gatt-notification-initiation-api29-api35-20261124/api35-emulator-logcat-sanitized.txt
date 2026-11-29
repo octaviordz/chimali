@@ -1,0 +1,1 @@
+11-24 06:29:00.686 29076 29091 W Fido2   : AndroidFidoBleGattServerHost: GATT notification initiation failed

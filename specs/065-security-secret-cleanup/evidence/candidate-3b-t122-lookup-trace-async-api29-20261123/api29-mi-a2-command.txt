@@ -1,0 +1,2 @@
+$env:ANDROID_SERIAL=2ac6876
+.\gradlew.bat :feature:fido2:connectedAndroidDeviceTest --no-daemon -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.util.performance.AndroidLookupTraceAsyncT122DeviceProbeTest

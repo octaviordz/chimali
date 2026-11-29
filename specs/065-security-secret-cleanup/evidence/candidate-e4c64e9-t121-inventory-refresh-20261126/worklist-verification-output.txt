@@ -1,0 +1,8 @@
+Candidate=e4c64e947bc9d06740c30068d764570d536a2a39 / a8acf6c59230d2a6e69de89d35aaba65d08acabc
+Inventory files=730; usages=637; missing/hash errors=0; bidirectional link errors=0
+Worklist rows=637; duplicate=0; missing=0; extra=0; metadata/reviewer errors=0
+Blank-boundary expected=497; subset=497; missing=0; subset errors=0
+Reviewer fields populated=0
+Inventory SHA-256=435481669F795BCA0E132B122042B9721C943192B3A013FFC386642D01C43D82
+Worklist SHA-256=8F55474B4B1F09F68DD976C69DDB801CCA5FA3A33617019A73B6264D3F569658
+Boundary subset SHA-256=8D92A247D036437506D253CE34B1A52A90C87C2B5468655737F46BFDCE08AE81

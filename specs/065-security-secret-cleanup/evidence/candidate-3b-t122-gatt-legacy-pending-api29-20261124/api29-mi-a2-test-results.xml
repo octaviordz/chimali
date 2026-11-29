@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T12:47:44" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.AndroidGattHostLegacyNotificationPendingT122DeviceTest" tests="1" failures="0" errors="0" skipped="0" time="6.358" timestamp="2026-11-24T12:47:44" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="duplicatePendingNotificationKeepsFirstValueAndScrubsDiagnostic" classname="com.chimali.fido2.data.transport.AndroidGattHostLegacyNotificationPendingT122DeviceTest" time="6.358" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,10 @@
+Candidate 3b direct performance Logcat sink probe — 2026-11-22
+
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0 / tree ea09d615a0386bf9ac4aef64b3356173d00e0774
+Device: physical Moto G Stylus 5G (2022), Android 13/API 33, ADB serial ZY22G3FJSX
+Invocation: serial-scoped `am instrument` for DirectFidoPerformanceLogcatPrivacyTest.directPerformanceLogcatSinkEmitsOnlyFixedOperationAndTimingFields
+App APK SHA-256: 1E0F00E51089C2FE01B8684115ABFC4505E8EBC7E33436B7757E960B43D9300F
+Instrumentation APK SHA-256: 0C1F97A033D323E0027737C079EE52EB940E98BFF82E19BAD186D4526BDC5886
+Result: OK (1 test); the test's process-filtered Logcat assertions required the fixed MakeCredential label and disconnect reason and rejected raw, Base64 and hex synthetic packet markers. The test's finally block zeroes its packet byte array.
+
+Only this serial was targeted. Both diagnostic packages were removed after the run and a follow-up package-list check confirmed they are absent; the normal `com.chimali` package remained installed. No app data or Logcat buffers were cleared. No clipboard content was accessed. No raw Logcat was retained.

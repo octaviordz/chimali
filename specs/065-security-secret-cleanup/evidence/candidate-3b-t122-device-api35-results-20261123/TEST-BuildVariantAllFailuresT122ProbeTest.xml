@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-23T11:06:15" hostname="localhost">
+  <testsuite name="com.chimali.core.common.BuildVariantAllFailuresT122ProbeTest" tests="1" failures="1" errors="0" skipped="0" time="5.138" timestamp="2026-11-23T11:06:15" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="allReflectionFailureDiagnosticsReachLogcatWithoutSyntheticDetails" classname="com.chimali.core.common.BuildVariantAllFailuresT122ProbeTest" time="5.138">
+      <failure>java.lang.AssertionError: Missing configured Logcat message: Failed to determine build variant via reflection: access denied
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.chimali.core.common.BuildVariantAllFailuresT122ProbeTest.allReflectionFailureDiagnosticsReachLogcatWithoutSyntheticDetails(BuildVariantAllFailuresT122ProbeTest.kt:56)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,9 @@
+# Temporary R8 keep rules used only for failed instrumentation attempts. None remain in the candidate worktree.
+-keep class app.cash.sqldelight.driver.android.** { *; }
+-keep class com.chimali.fido2.data.repository.CredentialRepositoryImpl { *; }
+-keep class com.chimali.fido2.data.database.Fido2Database { *; }
+-keep class com.chimali.fido2.data.database.** { *; }
+-keep class com.chimali.fido2.data.dao.** { *; }
+-keep class com.chimali.fido2.data.crypto.PublicKeyDecoder { *; }
+-keep class com.chimali.fido2.data.service.CredentialMetadataProtectionService { *; }
+-keep class com.chimali.core.domain.** { *; }

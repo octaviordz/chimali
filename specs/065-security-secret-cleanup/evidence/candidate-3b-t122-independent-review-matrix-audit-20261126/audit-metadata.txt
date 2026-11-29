@@ -1,0 +1,5 @@
+Date=2026-11-26
+Candidate=3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree=ea09d615a0386bf9ac4aef64b3356173d00e0774
+Review completion reported by owner on 2026-11-26. Reviewer name/role are not recorded in the matrix.
+Scope=56 row completeness, disposition taxonomy, rationale presence, and local evidence-link targets; not semantic correctness

@@ -1,0 +1,1 @@
+PASS candidate=e70363d947cf8245d59dd750fe6294daf93f0a21 tree=b747e9416aa3f8e4b15e1e7a47862649e86e01f6; unresolved IDs=347 exact; source paths and current hashes=347 exact; test-source rows=67; direct suite matches=25; unmatched test-source rows=42; non-test rows=280; unique suites=24; passing cases=75; retained report/source pins verified; mapped failures/errors/skips=0.

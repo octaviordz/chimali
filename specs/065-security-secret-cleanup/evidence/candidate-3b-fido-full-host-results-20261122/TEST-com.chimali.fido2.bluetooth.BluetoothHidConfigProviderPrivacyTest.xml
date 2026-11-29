@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.bluetooth.BluetoothHidConfigProviderPrivacyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-23T05:28:22.928Z" hostname="LOQ15IRX10-3" time="0.002">
+  <properties/>
+  <testcase name="configuration resolution does not emit local manufacturer or model()" classname="com.chimali.fido2.bluetooth.BluetoothHidConfigProviderPrivacyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

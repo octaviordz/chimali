@@ -1,0 +1,5 @@
+Device: dev35_aosp_atd_x86_64_Pixel_2 (Android 15/API 35; emulator-5554)
+Fido2Initializer-configured process Logcat:
+D/Fido2 (7952): Multiple credential candidates; selecting most recently used
+D/Fido2 (7952): Most recently used credential selected
+Synthetic RP association marker present in these diagnostic lines: no

@@ -1,0 +1,8 @@
+
+com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest:.
+
+Time: 0.012
+
+OK (1 test)
+
+

@@ -1,0 +1,12 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Task build: .\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.TransportSettingsViewModelReleaseDestinationT122ProbeTest' --console=plain --no-daemon
+Target source SHA-256: 76d06ad872a9f20578905a2d92ac7bbd97cd99d56c77b9b8ff0ae3664f086b30
+Probe source SHA-256: B2DA535C45F1EEDBE60115EB2F3C37BFAEDBACA974F55E922B21A909A94F362B
+DiagnosticRelease APK SHA-256: F8B2E6B2E62CD2B4973E0E71EA6CFAECC9594292DD3E3CB3E0E1A605EF7EC84D
+Instrumentation APK SHA-256: 7DC4B8B858339DC44F3863F7F3C0EAD6324D2EA666B7424C8CE17D00EE9CB2AC
+Device A: physical Xiaomi Mi A2; serial 2ac6876; Android 10; API 29; 2 tests, 2 passed, 0 failed, 0 errors, 0 skipped.
+Device B: Android ATD AOSP emulator; serial emulator-5554; Android 15; API 35; 2 tests, 2 passed, 0 failed, 0 errors, 0 skipped.
+Build type: non-debuggable, R8-minified/resource-shrunk diagnosticRelease; development signed. Temporary keep seam listed separately.
+First API 29 attempt: failed before assertions with ClassCastException because R8 renamed the Fido2SettingsRepository interface referenced by the test stub. Temporary interface/collaborator keeps were added; rerun passed. The API 35 run passed with the same temporary seam.
+No raw logs/private log contents retained. Sanitized summaries below report only assertion outcomes and marker absence.

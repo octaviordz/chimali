@@ -1,0 +1,6 @@
+11-24 05:59:45.775 28497 28513 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-24 05:59:45.791 28497 28517 D Fido2   : BouncyCastle warm-up START
+11-24 05:59:45.794 28497 28517 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-24 05:59:48.390 28497 28517 D Fido2   : BouncyCastle warm-up DONE: 2.598974327s
+11-24 05:59:49.406 28497 28513 D Fido2   : App registered and advertising
+11-24 05:59:49.406 28497 28513 D Fido2   : Sending confirmation (skeleton)

@@ -1,0 +1,32 @@
+[
+  {
+    "path": "app\\build\\outputs\\apk\\diagnosticRelease\\app-diagnosticRelease.apk",
+    "sha256": "5054382aa176e5cf66eb19f5eefcaff3c4b9aa09a84100e63ced5111b3c68408",
+    "bytes": 64220328
+  },
+  {
+    "path": "app\\build\\outputs\\apk\\androidTest\\diagnosticRelease\\app-diagnosticRelease-androidTest.apk",
+    "sha256": "75c8b43d35e268334975f2752092e08d64b820a2359460cad1d27f8777ec1c8b",
+    "bytes": 3127004
+  },
+  {
+    "path": "app\\src\\androidTestDiagnosticRelease\\kotlin\\com\\chimali\\security\\CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest.kt",
+    "sha256": "9285c2dc407f79237ea5789ef6dc7a25b6a1c180f925ff3283801e8bcaf265ee",
+    "bytes": 7946
+  },
+  {
+    "path": "app\\build.gradle.kts",
+    "sha256": "fd652fec287f8683006650110c318d03101eaf0725183da62f899967eb9eeae3",
+    "bytes": 7960
+  },
+  {
+    "path": "app\\proguard-rules-t122-delete-probe.pro",
+    "sha256": "ee30bf8d61b5b25cf52f36620ecb44955724e8be500a17cac50a3478ee69060f",
+    "bytes": 403
+  },
+  {
+    "path": "feature\\fido2\\src\\androidMain\\kotlin\\com\\chimali\\fido2\\presentation\\management\\CredentialManagementViewModel.kt",
+    "sha256": "819a8b68650ba10773ddc452fc654b9f693b7208091dd013f36561105a61aa4d",
+    "bytes": 25989
+  }
+]

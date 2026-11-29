@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="3" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-25T05:21:56" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.BluetoothHidTransportConnectDeviceRuntimeExceptionT122ProbeTest" tests="3" failures="0" errors="0" skipped="0" time="2.159" timestamp="2026-11-25T05:21:56" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="hostConnectCancellationIsConvertedToFailureAndNotPropagated" classname="com.chimali.fido2.data.transport.BluetoothHidTransportConnectDeviceRuntimeExceptionT122ProbeTest" time="1.897" />
+    <testcase name="hostConnectIllegalStateEmitsFixedConfiguredDiagnostics" classname="com.chimali.fido2.data.transport.BluetoothHidTransportConnectDeviceRuntimeExceptionT122ProbeTest" time="0.179" />
+    <testcase name="hostConnectIllegalArgumentEmitsFixedConfiguredDiagnostics" classname="com.chimali.fido2.data.transport.BluetoothHidTransportConnectDeviceRuntimeExceptionT122ProbeTest" time="0.083" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.feature.vault.internal.crypto.VaultCryptoOwnershipTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-23T05:33:39.594Z" hostname="LOQ15IRX10-3" time="0.083">
+  <properties/>
+  <testcase name="cancellationAndProviderFailurePreserveOwnershipForEveryType" classname="com.chimali.feature.vault.internal.crypto.VaultCryptoOwnershipTest" time="0.017"/>
+  <testcase name="rejectedEncryptionErasesAllocatedPlaintextForEveryType" classname="com.chimali.feature.vault.internal.crypto.VaultCryptoOwnershipTest" time="0.007"/>
+  <testcase name="decryptFailuresReturnSafeErrorsAndEraseTheAcquiredKey" classname="com.chimali.feature.vault.internal.crypto.VaultCryptoOwnershipTest" time="0.006"/>
+  <testcase name="successAndEncryptionFailureEraseInputsKeysPlaintextAndScratchForEveryType" classname="com.chimali.feature.vault.internal.crypto.VaultCryptoOwnershipTest" time="0.012"/>
+  <testcase name="encryptedOutputIsErasedWhenOutputConstructionFails" classname="com.chimali.feature.vault.internal.crypto.VaultCryptoOwnershipTest" time="0.005"/>
+  <testcase name="cancellationDuringReturnDeliveryErasesProducedPayloadForEveryType" classname="com.chimali.feature.vault.internal.crypto.VaultCryptoOwnershipTest" time="0.014"/>
+  <testcase name="keyFailureAllocatesNoSerializedPlaintextAndErasesEverySubmittedField" classname="com.chimali.feature.vault.internal.crypto.VaultCryptoOwnershipTest" time="0.006"/>
+  <testcase name="cancelledQueuedDecryptionDoesNotAcquireKeyOrPublishPayload" classname="com.chimali.feature.vault.internal.crypto.VaultCryptoOwnershipTest" time="0.007"/>
+  <testcase name="cancellationDuringEncryptionReturnDeliveryErasesStagedVaultItemForEveryType" classname="com.chimali.feature.vault.internal.crypto.VaultCryptoOwnershipTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

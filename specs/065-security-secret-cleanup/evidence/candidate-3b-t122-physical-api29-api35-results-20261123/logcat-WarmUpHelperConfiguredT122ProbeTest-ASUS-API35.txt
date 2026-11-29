@@ -1,0 +1,2 @@
+11-23 11:57:54.294  6564  6581 D Fido2   : BouncyCastle warm-up START
+11-23 11:57:54.758  6564  6581 D Fido2   : BouncyCastle warm-up DONE: 464.316510ms

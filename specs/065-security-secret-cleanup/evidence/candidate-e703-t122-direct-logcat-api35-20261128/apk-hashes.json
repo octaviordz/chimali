@@ -1,0 +1,22 @@
+[
+  {
+    "path": "app/build/outputs/apk/diagnosticDebug/app-diagnosticDebug.apk",
+    "sha256": "5f92386b1ff62d9e5af27b63dd6cedacc3b9e53c9f8a46f70d13e91146d3381b",
+    "bytes": 125271142
+  },
+  {
+    "path": "app/build/outputs/apk/androidTest/diagnosticDebug/app-diagnosticDebug-androidTest.apk",
+    "sha256": "c0690bf7726e093c405d6738c5195058ff6eb198eb46c0e45e53bd10c7c97853",
+    "bytes": 4210955
+  },
+  {
+    "path": "app/build/outputs/apk/diagnosticRelease/app-diagnosticRelease.apk",
+    "sha256": "00f26491133ea38958ca88fd4de1f9048992d7b00deea3e99f5a0c3e6ab2b014",
+    "bytes": 62941500
+  },
+  {
+    "path": "app/build/outputs/apk/androidTest/diagnosticRelease/app-diagnosticRelease-androidTest.apk",
+    "sha256": "6c6d521d32927d861f8e8f415fc91e6a15dfcf21d656be448eedf276a857122d",
+    "bytes": 3119320
+  }
+]

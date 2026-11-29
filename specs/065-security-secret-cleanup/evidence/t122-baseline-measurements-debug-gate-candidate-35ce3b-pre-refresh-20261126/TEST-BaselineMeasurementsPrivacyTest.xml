@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.util.performance.BaselineMeasurementsPrivacyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-26T16:09:49.521Z" hostname="LOQ15IRX10-3" time="1.119">
+  <properties/>
+  <testcase name="direct Android timing output uses the fixed operation label()" classname="com.chimali.fido2.util.performance.BaselineMeasurementsPrivacyTest" time="1.072"/>
+  <testcase name="disconnect diagnostic is suppressed outside debug builds()" classname="com.chimali.fido2.util.performance.BaselineMeasurementsPrivacyTest" time="0.034"/>
+  <system-out><![CDATA[Error: Failed to determine build variant via reflection: ActivityThread class not found
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

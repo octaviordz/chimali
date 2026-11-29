@@ -1,0 +1,11 @@
+Frozen candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Task: :feature:fido2:connectedAndroidTest
+Runner filter: com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperInfoDestinationT122Test
+Target: debuggable Android device-test application; candidate production code is unchanged; no release/R8 claim.
+Cohorts: physical Mi A2 Android 10/API 29 (2ac6876); AOSP ATD emulator Android 15/API 35 (emulator-5554)
+Result: 1/1 passed per device; zero failures/errors/skips.
+Wrapper source SHA-256: 8248C1176315DB02B90FAA44359831B63355BF6440F8A084911AFDD3158FCC3F
+Probe source SHA-256: 946FDD80A99C24E88405DA662EBDB61C88A88D435FC3BD26A3369DA98AD55830
+Android device-test APK SHA-256: 2D46BA6BA40ECB7E7A2DB066F94B76A162F5C045FB420F5C09E39E719C821179
+Synthetic paired device and mocked BluetoothHidDevice; no real adapter/profile/permission/connection request.

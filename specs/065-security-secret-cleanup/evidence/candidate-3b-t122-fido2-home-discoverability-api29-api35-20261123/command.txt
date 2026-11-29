@@ -1,0 +1,4 @@
+Build: .\gradlew.bat :app:assembleDiagnosticDebug :app:packageDiagnosticDebugAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticDebug
+Run: adb -s <serial> install -r app/build/outputs/apk/diagnosticDebug/app-diagnosticDebug.apk
+Run: adb -s <serial> install -r app/build/outputs/apk/androidTest/diagnosticDebug/app-diagnosticDebug-androidTest.apk
+Run: adb -s <serial> shell am instrument -w -e class com.chimali.security.Fido2HomeDiscoverabilityDiagnosticT122ProbeTest com.chimali.diagnosticdebug.test/androidx.test.runner.AndroidJUnitRunner

@@ -1,0 +1,9 @@
+Exit=0
+
+com.chimali.security.BleNotificationWriterConfiguredOutputT122Test:.
+
+Time: 5.729
+
+OK (1 test)
+
+

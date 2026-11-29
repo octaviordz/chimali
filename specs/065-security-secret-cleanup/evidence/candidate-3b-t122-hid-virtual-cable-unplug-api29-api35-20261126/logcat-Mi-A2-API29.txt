@@ -1,0 +1,1 @@
+11-26 01:52:54.794  4764  4786 D Fido2   : onVirtualCableUnplug device=paired device

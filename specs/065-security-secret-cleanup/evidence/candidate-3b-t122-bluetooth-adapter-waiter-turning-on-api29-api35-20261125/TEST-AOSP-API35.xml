@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-25T16:39:50" hostname="localhost">
+  <testsuite name="com.chimali.fido2.bluetooth.BluetoothAdapterStateWaiterTurningOnT122ProbeTest" tests="1" failures="0" errors="0" skipped="0" time="2.288" timestamp="2026-11-25T16:39:50" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="turningOnRetriesLogOnlyBoundedFixedFieldsAndReturnFinalState" classname="com.chimali.fido2.bluetooth.BluetoothAdapterStateWaiterTurningOnT122ProbeTest" time="2.288" />
+  </testsuite>
+</testsuites>

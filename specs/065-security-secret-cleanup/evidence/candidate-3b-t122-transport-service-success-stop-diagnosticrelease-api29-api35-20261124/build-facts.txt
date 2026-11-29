@@ -1,0 +1,18 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Gradle command: :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.T122TransportServiceDiagnosticReleaseSuccessProbeTest --console=plain --no-daemon
+Variant: release-derived, R8-minified and resource-shrunk; target FLAG_DEBUGGABLE was asserted false; diagnostic package identity, test-only same-DEX provider, development signing.
+Devices: physical Xiaomi Mi A2/Android 10/API 29 (2ac6876); Android 15/API 35 AOSP ATD emulator (emulator-5554).
+Procedure: synthetic transport connect returned success; actual Fido2TransportService emitted its fixed active INFO message; ACTION_STOP called synthetic disconnect, which returned success. Probe awaited both connect and disconnect invocation. The service termination itself was not asserted.
+Result: 1/1 passed per device, zero failures/errors/skips. Test asserts fixed active message in private output and zero target-process Logcat occurrences. No synthetic secret or exception was supplied; test also checks `password=` absence.
+Target APK SHA-256: D95822BE0B8BF5B8C55F0609141C7F1A3F6F9ED7A925CFB833A9D9D3FE6E20B2
+AndroidTest APK SHA-256: 81E814028438DD87F2E7C3B0FA1D634B9CEDBE7A7531477E07B00AE7892EBFEC
+R8 mapping SHA-256: BCFB37DBEEE82A333DC023E27882CBEA491D57C4CDB20710234AB3B5DFB7BADD
+Provider source SHA-256: 7A5A22630E31C326D04BE3CE532D38C6AD369DEFB54261F5ED68401C980B0F85
+Test source SHA-256: 1F2A64CF082A6051B48D5FB3AEE2BAD4952AC776A87DA7874D8D27AC41B19012
+Diagnostic manifest SHA-256: 272AD2941D79B389C086FD0D3611CE8E9430C0D17851685F269955A7036B4A95
+API 29 XML SHA-256: C961B9E3C24FB955882682AB470447E96E6294FDDE245DA51748D7CB2956BD82
+API 35 XML SHA-256: C7EDF87379CFA9CD812CCCF1C07A18E1F1F685845ADB406007356C9F4D5E6475
+API 29 test-tagged output excerpt SHA-256: 98376B0EA2AE1F22851943396A1E7D1F62E86F6DFAEFD7DFAACD08B82BC01D7C
+API 35 test-tagged output excerpt SHA-256: 19C69ED26F1515DC5A4D2ABB77BEB433FB612A19B1203750FE3A20AD8FC66F66
+R8 mapping excerpt SHA-256: 2E7FB5B346C8C9CA1D8459CEA1844A56E129E5BCCA1F01A67E74949398C813C3

@@ -1,0 +1,5 @@
+Frozen candidate 3b349c903db7fa495133d29e71d9ebc802980ef0 / tree ea09d615a0386bf9ac4aef64b3356173d00e0774.
+Physical cohort: Xiaomi Mi A2, Android 10/API 29; one selected test class, 2/2 passed.
+Emulator cohort: AOSP Android ATD x86_64, Android 15/API 35; one selected test class, 2/2 passed.
+Both helper-only and synthetic ActivityResultLauncher catch-path tests passed on each cohort.
+Afterward, neither com.chimali.diagnosticrelease nor com.chimali.diagnosticrelease.test remained installed; normal com.chimali was not targeted.

@@ -1,0 +1,16 @@
+com.chimali.fido2.ctap2.Ctap2GetAssertionHandler -> com.chimali.fido2.ctap2.Ctap2GetAssertionHandler:
+# {"id":"sourceFile","fileName":"Ctap2GetAssertionHandler.kt"}
+    com.chimali.fido2.ctap2.Ctap2GetAssertionHandler$Companion Companion -> Companion
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lug0;"}
+    com.chimali.fido2.data.crypto.CborCodec cborCodec -> cborCodec
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ln20;"}
+    com.chimali.fido2.domain.service.CeremonyLock ceremonyLock -> ceremonyLock
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lr20;"}
+    com.chimali.fido2.domain.usecase.GetAssertionUseCase getAssertionUseCase -> getAssertionUseCase
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Le91;"}
+    com.chimali.fido2.bluetooth.HidReportParser hidReportParser -> hidReportParser
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lib1;"}
+    com.chimali.fido2.data.crypto.HmacSecretProcessor hmacSecretProcessor -> hmacSecretProcessor
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lbc1;"}
+    com.chimali.fido2.data.crypto.PrfKeyDerivation prfKeyDerivation -> prfKeyDerivation
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Loc2;"}

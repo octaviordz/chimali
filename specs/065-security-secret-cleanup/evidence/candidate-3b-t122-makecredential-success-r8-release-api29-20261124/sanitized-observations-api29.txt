@@ -1,0 +1,6 @@
+Physical Xiaomi Mi A2/API 29; synthetic successful RegistrationRequested event and synthetic self-attested result.
+Handler returned CTAP status 0x00 with non-empty encoded attestation bytes; user-interaction completion and ceremony-lock release assertions passed.
+Configured private writer contained the bounded algorithm-negotiation line, showing that the writer was active.
+The debug-level "MakeCredential response ready payloadLen=" line was absent from the release-configured private writer.
+Synthetic marker, RP name, user name/display name, and request credential marker were absent from configured private output.
+Assertions only; no raw private log or unsanitized Logcat retained.

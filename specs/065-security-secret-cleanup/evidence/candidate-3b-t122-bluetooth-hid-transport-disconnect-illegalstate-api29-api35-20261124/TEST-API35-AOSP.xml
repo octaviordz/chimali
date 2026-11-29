@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-25T04:56:23" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.BluetoothHidTransportDisconnectIllegalStateT122ProbeTest" tests="1" failures="0" errors="0" skipped="0" time="1.929" timestamp="2026-11-25T04:56:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="unregisterIllegalStateEmitsOnlyFixedConfiguredDiagnostics" classname="com.chimali.fido2.data.transport.BluetoothHidTransportDisconnectIllegalStateT122ProbeTest" time="1.929" />
+  </testsuite>
+</testsuites>

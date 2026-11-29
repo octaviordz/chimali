@@ -1,0 +1,7 @@
+Build: :app:assembleDiagnosticRelease :app:packageDiagnosticReleaseAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticRelease. No sink or lifecycle keep rules were added.
+adb -s emulator-5554 install -r app-diagnosticRelease.apk and app-diagnosticRelease-androidTest.apk
+adb -s emulator-5554 shell atrace --async_start -a com.chimali.diagnosticrelease sched
+adb -s emulator-5554 shell am instrument -w -e class com.chimali.security.AndroidLookupTraceR8MappedReleaseProbeTest com.chimali.diagnosticrelease.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5554 shell atrace --async_stop
+Retain only fixed SettingsLookup and SettingsLookup.Coroutine S/F trace records; full system trace discarded.
+Uninstall com.chimali.diagnosticrelease and com.chimali.diagnosticrelease.test.

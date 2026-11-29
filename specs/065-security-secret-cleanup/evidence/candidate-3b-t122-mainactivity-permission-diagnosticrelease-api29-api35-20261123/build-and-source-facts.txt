@@ -1,0 +1,11 @@
+command=:app:assembleDiagnosticRelease :app:packageDiagnosticReleaseAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticRelease --console=plain
+candidate_commit=3b349c903db7fa495133d29e71d9ebc802980ef0
+candidate_tree=ea09d615a0386bf9ac4aef64b3356173d00e0774
+target_variant=diagnosticRelease
+instrumentation_runner=AndroidJUnitRunner
+instrumentation_test=com.chimali.security.MainActivityPermissionDiagnosticReleaseProbeTest#deniedPermissionWarningOmitsSyntheticKeyFromLogcat
+target_apk_sha256=0F4C28D699F4904FEE5AE584205CFDC83C18329D55BE4E6A8F34061DBC4BD8DD
+instrumentation_apk_sha256=F3D920E1E83F2DBD4A60C3F41BB750F91FC3E40B6B51F0755404AC8148924B2D
+target_manifest_facts=Non-debuggable diagnostic target; development signing; instrumentation-only test variant.
+result_api29=OK (1 test); packages uninstalled
+result_api35=OK (1 test); packages uninstalled

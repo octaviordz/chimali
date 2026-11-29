@@ -1,0 +1,17 @@
+{
+  "run_id": "03f3ae95-cc54-44e9-8f2c-f363669bd035",
+  "evaluated_at": "2026-11-25T11:08:46Z",
+  "decisions": {
+    "collection": "Incomplete",
+    "tests": "Unverified",
+    "floors": "Unverified",
+    "comparison_compatibility": "Missing",
+    "regression": "Unverified",
+    "publication": "Pending",
+    "integration": "Failed"
+  },
+  "overall_passed": false,
+  "unmet_reasons": [
+    "Manifest schema validation failed: Required artifact missing from manifest: inventory.json; Required artifact missing from manifest: reports/repository.xml; Required artifact missing from manifest: reports/modules/core_security.xml; Required artifact missing from manifest: reports/modules/core_domain.xml; Required artifact missing from manifest: reports/modules/core_data.xml; Required artifact missing from manifest: reports/modules/feature_fido2.xml; Required artifact missing from manifest: reports/modules/feature_authenticator.xml; Required artifact missing from manifest: reports/modules/core_database.xml; Required artifact missing from manifest: reports/modules/core_common.xml; Required artifact missing from manifest: reports/modules/app.xml; No retained JUnit XML artifact is listed; No retained execution-data artifact is listed; Evidence artifact reference is not in the artifact manifest: reports/modules/app.xml; Evidence artifact reference is not in the artifact manifest: reports/modules/core_common.xml; Evidence artifact reference is not in the artifact manifest: reports/modules/core_data.xml; Evidence artifact reference is not in the artifact manifest: reports/modules/core_database.xml; Evidence artifact reference is not in the artifact manifest: reports/modules/core_domain.xml; Evidence artifact reference is not in the artifact manifest: reports/modules/core_security.xml; Evidence artifact reference is not in the artifact manifest: reports/modules/feature_authenticator.xml; Evidence artifact reference is not in the artifact manifest: reports/modules/feature_fido2.xml; Evidence artifact reference is not in the artifact manifest: reports/repository.xml; Missing expected suite records; Missing required host/device workload task evidence"
+  ]
+}

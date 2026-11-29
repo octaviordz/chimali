@@ -1,0 +1,4 @@
+11-24 08:17:59.323 31540 31560 E Fido2   : Transport connect failed
+11-24 08:17:59.398 31540 31560 E Fido2   : Transport retry failed
+11-24 08:17:59.451 31540 31556 I T122ProbeEvidence: private-writer: 2026-11-24T08:17:59.328802 E/Fido2: Transport connect failed | 2026-11-24T08:17:59.386548 W/Fido2: Transport cleanup before retry failed | 2026-11-24T08:17:59.398442 E/Fido2: Transport retry failed
+11-24 08:17:59.480 31540 31556 I T122ProbeEvidence: product-logcat: E/Fido2   (31540): Transport connect failed | W/Fido2   (31540): Transport cleanup before retry failed | E/Fido2   (31540): Transport retry failed | I/T122ProbeEvidence(31540): private-writer: 2026-11-24T08:17:59.328802 E/Fido2: Transport connect failed | 2026-11-24T08:17:59.386548 W/Fido2: Transport cleanup before retry failed | 2026-11-24T08:17:59.398442 E/Fido2: Transport retry failed

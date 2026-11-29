@@ -1,0 +1,6 @@
+Device: dev35_aosp_atd_x86_64_Pixel_2 (Android 15, API 35; emulator-5554)
+Filter: process Logcat captured immediately after isolated instrumentation run
+Observed configured Fido2Initializer Logcat output:
+E/Fido2 ( 7665): Failed to send HID report
+Synthetic driver exception marker present in filtered Logcat: no
+The instrumentation assertions also verified that the configured private crash log contained the fixed failure label and omitted the synthetic exception detail; enqueueAndAwait returned false.

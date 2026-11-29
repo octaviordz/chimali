@@ -1,0 +1,5 @@
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0 / tree ea09d615a0386bf9ac4aef64b3356173d00e0774
+Production source: feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/CtapHidRequestOwner.kt; SHA-256 6b2e0689ee25518f8d03baeb84a13afe9d98c2c7343e1ce9dd3ddb84589692b8.
+Test source SHA-256: CC8B6A012AE6C4F45E505A1BFF2A3222EDE6A8591F9E392710A8EB59A617933C.
+Physical Xiaomi Mi A2: Android 10/API 29; fingerprint xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys.
+Test target: :feature:fido2 Android device-test variant; debug/test instrumentation, not diagnosticRelease or production signing.API 35 AOSP ATD emulator: Android 15/API 35; fingerprint Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys.

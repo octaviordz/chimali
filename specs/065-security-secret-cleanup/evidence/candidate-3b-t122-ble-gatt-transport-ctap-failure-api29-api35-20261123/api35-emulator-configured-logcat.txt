@@ -1,0 +1,15 @@
+11-23 10:49:27.892 11143 11158 I TestRunner: started: ctapHandlerFailureUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.transport.BleGattTransportCtapFailureConfiguredT122DeviceTest)
+11-23 10:49:27.892   345   394 I netd    : tetherGetStats() -> {[]} <0.22ms>
+11-23 10:49:27.911 11143 11158 W mali.fido2.test: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (unsupported, reflection, allowed)
+11-23 10:49:27.940 11143 11158 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 10:49:27.944 11143 11161 D Fido2   : BouncyCastle warm-up START
+11-23 10:49:27.952 11143 11161 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 10:49:27.960 11143 11158 I Fido2   : BleSessionOwner: FIDO2 revision 0x20 selected
+11-23 10:49:27.969 11143 11158 D Fido2   : BleSessionOwner: Notifications enabled=true
+11-23 10:49:27.978 11143 11158 D Fido2   : FIDO BLE diagnostic started operation=GetInfo
+11-23 10:49:27.978 11143 11158 E Fido2   : BleGattTransport: CTAP operation failed; returning CTAP2_ERR_OTHER
+11-23 10:49:27.983 11143 11158 E Fido2   : BleNotificationWriter: Failed to initiate GATT notification
+11-23 10:49:27.988 11143 11158 I Fido2   : FIDO BLE diagnostic completed operation=GetInfo elapsedMs=10 terminalNotificationAcknowledged=false
+11-23 10:49:27.990 11143 11158 W Fido2   : BleGattTransport: Notification stalled for 5 seconds; aborting session
+11-23 10:49:27.994 11143 11158 D Fido2   : BleSessionOwner: Disconnected, session generation incremented to 2
+11-23 10:49:28.009 11143 11158 I TestRunner: finished: ctapHandlerFailureUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.transport.BleGattTransportCtapFailureConfiguredT122DeviceTest)

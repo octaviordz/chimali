@@ -1,0 +1,9 @@
+Device serial: 2ac6876
+Model: Mi A2
+Android release: 10
+API level: 29
+Build fingerprint: xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+Target package: com.chimali.diagnosticrelease
+Test package: com.chimali.diagnosticrelease.test
+Target APK SHA-256: 148D3F65248F09746302D04230F4A092CEB05BCC0BFD5B9CE9C0623594863B79
+Test APK SHA-256: 5C163B1859C4E0DCC7F7164F17FC343EB92ED272C7DCD46A4450FD48E08815B9

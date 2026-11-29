@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-26T07:39:38" hostname="localhost">
+  <testsuite name="com.chimali.security.CredentialRepositoryResetDiagnosticDebugT122ProbeTest" tests="1" failures="0" errors="0" skipped="0" time="0.178" timestamp="2026-11-26T07:39:38" hostname="localhost"><testcase name="resetSqlFailureUsesFixedConfiguredDiagnostics" classname="com.chimali.security.CredentialRepositoryResetDiagnosticDebugT122ProbeTest" time="0.178" />
+  </testsuite>
+</testsuites>

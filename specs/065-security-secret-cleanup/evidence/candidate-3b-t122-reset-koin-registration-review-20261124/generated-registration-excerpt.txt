@@ -1,0 +1,27 @@
+T122 generated Koin binding and production-call census
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+
+Candidate source equality check:
+git diff --exit-code 3b349c903db7fa495133d29e71d9ebc802980ef0 --
+  feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2ResetAuthenticatorHandler.kt
+  feature/fido2/src/androidMain/kotlin/com/chimali/fido2/di/Fido2Module.kt
+  app/src/main/kotlin/com/chimali/ChimaliApplication.kt
+Result: exit 0; all three tracked files equal candidate 3b.
+
+KSP-generated provider, Fido2ModuleGencom$chimali$fido2$di.kt:13:
+single() { _ -> com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandler(resetAuthenticatorUseCase=get())}
+
+Production module inclusion, app/src/main/kotlin/com/chimali/ChimaliApplication.kt:115:
+Fido2Module().module,
+
+Tracked candidate Kotlin references:
+feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/SimulatedLatencyAssessmentTest.kt:52:
+  "Ctap2ResetAuthenticatorHandler and ResetAuthenticatorUseCase"
+feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2ResetAuthenticatorHandler.kt:16:
+  class declaration
+feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/SimulatedAssessmentFixture.kt:16,253:
+  import and synthetic performance-fixture construction
+
+Interpretation:
+The generated Koin provider is registered in the production application module, so the handler class is DI-registered and can be resolved. The reference census contains no production consumer that resolves the handler or invokes handle(). Registration is not execution; no current production CTAPHID route reaches either Logger call. The existing no-production-output disposition concerns diagnostic execution, not class/provider reachability. Future routing remains gated on the source-documented user-presence and power-up checks.

@@ -1,0 +1,1 @@
+.\gradlew.bat :feature:fido2:connectedAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperInfoDestinationT122Test'

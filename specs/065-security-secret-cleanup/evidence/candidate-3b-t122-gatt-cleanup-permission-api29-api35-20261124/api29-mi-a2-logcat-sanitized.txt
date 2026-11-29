@@ -1,0 +1,1 @@
+11-24 06:00:35.056 24355 24378 W Fido2   : AndroidFidoBleGattServerHost: Permission lost during GATT cleanup

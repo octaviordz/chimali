@@ -1,0 +1,10 @@
+serial=2ac6876
+model=Mi A2
+manufacturer=Xiaomi
+sdk=29
+release=10
+fingerprint=xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+target_package=com.chimali.diagnosticrelease
+instrumentation_package=com.chimali.diagnosticrelease.test
+result=OK (1 test)
+diagnostic packages uninstalled; no log buffers cleared

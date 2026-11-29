@@ -1,0 +1,12 @@
+diff --git a/feature/fido2/build.gradle.kts b/feature/fido2/build.gradle.kts
+index 0fdcf52f..9e3f4c46 100644
+--- a/feature/fido2/build.gradle.kts
++++ b/feature/fido2/build.gradle.kts
+@@ -185,6 +185,7 @@ kotlin {
+             // Keep the legacy Android instrumentation sources in the active KMP device-test target.
+             kotlin.srcDir("src/androidTest/kotlin")
+             dependencies {
++                implementation(project(":core:bluetooth"))
+                 implementation(libs.androidx.test.ext.junit)
+                 implementation(libs.androidx.test.runner)
+                 implementation(libs.androidx.test.monitor)

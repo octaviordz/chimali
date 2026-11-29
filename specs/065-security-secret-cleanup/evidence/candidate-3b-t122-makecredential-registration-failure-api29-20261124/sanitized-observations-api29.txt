@@ -1,0 +1,10 @@
+11-24 13:49:11.910 21784 21806 D Fido2   : MakeCredential request admitted
+11-24 13:49:11.916 21784 21806 I Fido2   : Algorithm negotiation: RP requested [-7], selected COSE alg -7 (ES256)
+11-24 13:49:11.921 21784 21806 I Fido2   : MakeCredential: credProtect policy=3 (1=optional,2=uvOptional,3=uvRequired)
+11-24 13:49:11.931 21784 21806 D Fido2   : Dispatching RegistrationRequested event to UI
+11-24 13:49:11.933 21784 21806 D Fido2   : Event dispatched — awaiting user response via deferred
+11-24 13:49:11.947 21784 21806 D Fido2   : Deferred resolved — success=false failed=true
+11-24 13:49:11.948 21784 21806 E Fido2   : Registration failed or was cancelled
+11-24 13:49:11.967 21784 21806 I SEC065-T122-MakeCredential: PRIVATE_FILE_ENTRY:2026-11-24T13:49:11.917 I/Fido2: Algorithm negotiation: RP requested [-7], selected COSE alg -7 (ES256)
+11-24 13:49:11.967 21784 21806 I SEC065-T122-MakeCredential: PRIVATE_FILE_ENTRY:2026-11-24T13:49:11.922 I/Fido2: MakeCredential: credProtect policy=3 (1=optional,2=uvOptional,3=uvRequired)
+11-24 13:49:11.967 21784 21806 I SEC065-T122-MakeCredential: PRIVATE_FILE_ENTRY:2026-11-24T13:49:11.948 E/Fido2: Registration failed or was cancelled

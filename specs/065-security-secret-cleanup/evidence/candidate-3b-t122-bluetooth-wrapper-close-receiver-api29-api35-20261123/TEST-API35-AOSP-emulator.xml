@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-23T15:34:33" hostname="localhost">
+  <testsuite name="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperCloseReceiverFailureConfiguredT122DeviceTest" tests="1" failures="0" errors="0" skipped="0" time="2.801" timestamp="2026-11-23T15:34:33" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="receiverCleanupFailureUsesFixedConfiguredDiagnostic" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperCloseReceiverFailureConfiguredT122DeviceTest" time="2.801" />
+  </testsuite>
+</testsuites>

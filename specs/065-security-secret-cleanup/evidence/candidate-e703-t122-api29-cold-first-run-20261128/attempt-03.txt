@@ -1,0 +1,12 @@
+attempt=03 marker=SEC065_E703_COLD_FIRST_03 condition=first_instrumentation_invocation_after_install
+TARGET_INSTALL: Performing Streamed Install Success
+TEST_INSTALL: Performing Streamed Install Success
+INSTRUMENT_EXIT=0
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.26
+
+OK (1 test)
+
+

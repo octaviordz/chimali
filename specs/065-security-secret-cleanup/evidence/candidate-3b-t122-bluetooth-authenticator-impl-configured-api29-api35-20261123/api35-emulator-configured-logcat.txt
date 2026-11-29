@@ -1,0 +1,1 @@
+E/Fido2   ( 9770): Bluetooth permission denied on init

@@ -1,0 +1,8 @@
+adb -s emulator-5554 install -r app/build/outputs/apk/diagnosticDebug/app-diagnosticDebug.apk
+adb -s emulator-5554 install -r app/build/outputs/apk/androidTest/diagnosticDebug/app-diagnosticDebug-androidTest.apk
+adb -s emulator-5554 shell atrace --async_start -a com.chimali.diagnosticdebug sched
+adb -s emulator-5554 shell am instrument -w -e class com.chimali.security.AndroidLookupTraceEnabledProbeTest com.chimali.diagnosticdebug.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5554 shell run-as com.chimali.diagnosticdebug cat files/sec065-lookup-trace-initializer-async.txt
+adb -s emulator-5554 shell atrace --async_stop
+Filter retained trace output to only S/F records for Fido2.Registration.SettingsLookup.Coroutine.
+gradlew.bat :app:assembleDiagnosticDebug :app:packageDiagnosticDebugAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticDebug (run in frozen candidate checkout)

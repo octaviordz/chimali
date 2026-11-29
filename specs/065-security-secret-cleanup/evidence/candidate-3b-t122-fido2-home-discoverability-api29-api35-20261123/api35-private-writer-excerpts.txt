@@ -1,0 +1,2 @@
+2026-11-23T13:47:34.580284 E/Fido2: Fido2HomeScreen: SecurityException launching discoverability
+2026-11-23T13:48:03.483664 E/Fido2: Fido2HomeScreen: SecurityException launching discoverability

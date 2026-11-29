@@ -1,0 +1,38 @@
+I/T122SameDexCapture(25996): PRIVATE_WRITER_BEGIN
+I/T122SameDexCapture(25996): 2026-11-23T23:57:07.346 W/Fido2: Failed to persist credential deletion event
+I/T122SameDexCapture(25996): 2026-11-23T23:57:07.352 W/Fido2: Failed to persist authentication event
+I/T122SameDexCapture(25996): 2026-11-23T23:57:07.373 W/Fido2: Failed to persist authentication event
+I/T122SameDexCapture(25996): 2026-11-23T23:57:07.381 E/Fido2: CredentialRepository: Failed to check credential existence
+I/T122SameDexCapture(25996): 2026-11-23T23:57:07.386 E/Fido2: CredentialRepository: Failed to update last used timestamp
+I/T122SameDexCapture(25996): 2026-11-23T23:57:07.389 E/Fido2: CredentialRepository: Failed to delete credential
+I/T122SameDexCapture(25996): 2026-11-23T23:57:07.391 E/Fido2: CredentialRepository: Failed to update credential signing counter
+I/T122SameDexCapture(25996): 2026-11-23T23:57:07.394 E/Fido2: CredentialRepository: Failed to read credential signing counter
+I/T122SameDexCapture(25996): 2026-11-23T23:57:07.397 E/Fido2: CredentialRepository: Credential creation validation failed
+I/T122SameDexCapture(25996): 2026-11-23T23:57:07.403 E/Fido2: CredentialRepository: Failed to save relying party
+I/T122SameDexCapture(25996): 2026-11-23T23:57:07.410 E/Fido2: CredentialRepository: Failed to update relying party
+I/T122SameDexCapture(25996): 2026-11-23T23:57:07.413 E/Fido2: CredentialRepository: Failed to get RP
+I/T122SameDexCapture(25996): 
+I/T122SameDexCapture(25996): PRIVATE_WRITER_END
+I/T122SameDexCapture(25996): LOGCAT_BEGIN
+I/T122SameDexCapture(25996): pid=25996 target_debuggable=false fido_tag_lines=0 marker_present=false
+I/T122SameDexCapture(25996): Failed to persist credential deletion event present=false
+I/T122SameDexCapture(25996): Failed to persist authentication event present=false
+I/T122SameDexCapture(25996): CredentialRepository: Failed to check credential existence present=false
+I/T122SameDexCapture(25996): CredentialRepository: Failed to update last used timestamp present=false
+I/T122SameDexCapture(25996): CredentialRepository: Failed to save relying party present=false
+I/T122SameDexCapture(25996): CredentialRepository: Failed to get RP present=false
+I/T122SameDexCapture(25996): CredentialRepository: Failed to update relying party present=false
+I/T122SameDexCapture(25996): CredentialRepository: Failed to read credential signing counter present=false
+I/T122SameDexCapture(25996): CredentialRepository: Credential creation validation failed present=false
+I/T122SameDexCapture(25996): CredentialRepository: Failed to delete credential present=false
+I/T122SameDexCapture(25996): CredentialRepository: Failed to update credential signing counter present=false
+I/T122SameDexCapture(25996): SQLITE_LOGCAT_BEGIN
+I/T122SameDexCapture(25996): pid=25996 lines=8 marker_matches=0
+I/T122SameDexCapture(25996): 11-23 23:57:07.379 25996 26017 E SQLiteLog: (1) no such table: passkey_credential
+I/T122SameDexCapture(25996): 11-23 23:57:07.385 25996 26017 E SQLiteLog: (1) no such table: passkey_credential
+I/T122SameDexCapture(25996): 11-23 23:57:07.388 25996 26017 E SQLiteLog: (1) no such table: passkey_credential
+I/T122SameDexCapture(25996): 11-23 23:57:07.394 25996 26017 E SQLiteLog: (1) no such table: passkey_credential
+I/T122SameDexCapture(25996): 11-23 23:57:07.397 25996 26017 E SQLiteLog: (1) no such table: passkey_credential
+I/T122SameDexCapture(25996): 11-23 23:57:07.403 25996 26017 E SQLiteLog: (1) near "ON": syntax error
+I/T122SameDexCapture(25996): 11-23 23:57:07.409 25996 26017 E SQLiteLog: (1) no such table: relying_party
+I/T122SameDexCapture(25996): 11-23 23:57:07.412 25996 26017 E SQLiteLog: (1) no such table: relying_party

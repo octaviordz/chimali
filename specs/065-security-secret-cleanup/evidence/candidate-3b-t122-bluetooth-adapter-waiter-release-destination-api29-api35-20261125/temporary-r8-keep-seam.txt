@@ -1,0 +1,3 @@
+# Temporary diagnostic-only R8 seam used to invoke the internal adapter waiter through reflection.
+-keep class com.chimali.fido2.bluetooth.BluetoothAdapterStateWaiter { *; }
+The rule was removed after both cohorts passed. This alters minification for the tested class; no exact production R8 behavior is claimed.

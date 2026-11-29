@@ -1,0 +1,10 @@
+Device: Xiaomi Mi A2 (physical)
+Android release: 
+10
+API level: 
+29
+Security patch: 
+2021-07-01
+Build: 
+QKQ1.190910.002 V11.0.28.0.QDIMIXM
+ADB serial intentionally omitted.

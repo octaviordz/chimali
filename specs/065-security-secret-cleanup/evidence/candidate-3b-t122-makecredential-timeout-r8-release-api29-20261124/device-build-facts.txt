@@ -1,0 +1,10 @@
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Target: com.chimali.diagnosticrelease; diagnosticRelease, non-debuggable, R8-minified/resource-shrunk, development-signed; not production delivery.
+Target APK SHA-256: 1b1dee3862c0e8d7a017eb5fa630098e7b00783d05ac137ac359e060a0341376
+Instrumentation APK SHA-256: 53c4849d8e4a81077aed252a100ba660e0935baa77354eba1c1c82c190f6805f
+Temporary test-only keep rules preserve the initializer, handler, event/event-result types and direct dependencies for reflective test access. These target classes are not fully obfuscated; the rest of the app is R8-minified. Exact rules and relevant mapping lines are retained.
+Device: Xiaomi Mi A2 (jasmine_sprout), Android 10/API 29, MIUI V11.0.28.0.QDIMIXM, build fingerprint xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+Test: com.chimali.security.Ctap2MakeCredentialTimeoutReleaseT122ProbeTest#handlerDefaultTimeoutUsesConfiguredReleaseWriterAndCleansUp
+Result: 1 passed, 0 failed/errors/skipped, 120.080 s.
+Candidate handler source SHA-256: c0df52db3df34eebdc53395e123848b1422e4d0380809ed7cd3ae258350172d0

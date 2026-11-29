@@ -1,0 +1,1 @@
+11-23 11:49:42.382  1835  1855 D Fido2   : Wallet root initialized

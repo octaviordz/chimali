@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.crypto.PostQuantumCryptoT122ProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-23T09:59:56.596Z" hostname="LOQ15IRX10-3" time="0.432">
+  <properties/>
+  <testcase name="unavailableProviderFailuresEmitFixedDiagnosticsOnly()" classname="com.chimali.fido2.data.crypto.PostQuantumCryptoT122ProbeTest" time="0.42"/>
+  <system-out><![CDATA[Info: Registering bundled BouncyCastle provider (replacing existing: false)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

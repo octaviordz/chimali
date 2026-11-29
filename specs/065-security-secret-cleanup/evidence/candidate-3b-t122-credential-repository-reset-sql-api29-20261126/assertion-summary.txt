@@ -1,0 +1,6 @@
+Cohort: Physical Xiaomi Mi A2, Android 10/API 29.
+Result: 1 instrumentation test passed; zero failures, errors, or skips.
+Fixture: In-memory Android SQLite database, one synthetic relying-party row, and a temporary SQLite trigger that raises a marker-bearing abort during reset metadata deletion. No user database or stored account was used.
+Assertions: CredentialRepositoryImpl.resetAuthenticator() returned the fixed DatabaseError text with null cause; configured Fido2Initializer private output contained the fixed reset failure diagnostic and omitted the synthetic marker; PID-scoped process Logcat omitted the marker.
+Cleanup: The in-memory SQLite driver was closed. The isolated com.chimali.diagnosticdebug package and instrumentation package were absent after the run. The normal com.chimali package remained installed and was not replaced.
+No raw private log file or complete device Logcat is retained; only the bounded sanitized test log excerpt is included.

@@ -1,0 +1,7 @@
+# Temporary probe rule used only for this isolated diagnosticRelease test.
+-keep class com.chimali.fido2.ctap2.Ctap2GetAssertionHandler { *; }
+
+Existing rule retained in app/proguard-rules-diagnostic-probe.pro:
+-keep class com.chimali.fido2.util.performance.BaselineMeasurements { *; }
+
+The temporary handler keep seam made the test-visible method callable across R8 mapping. Therefore the app remained minified/resource-shrunk, but this is not the exact production R8 mapping or keep configuration.

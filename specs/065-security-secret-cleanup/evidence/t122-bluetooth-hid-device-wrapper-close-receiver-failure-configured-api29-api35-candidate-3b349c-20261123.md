@@ -1,0 +1,11 @@
+# BluetoothHidDeviceWrapper receiver-cleanup failure on API 29 and API 35 — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production emitter: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidDeviceWrapper.kt`, candidate SHA-256 `8248c1176315db02b90faa44359831b63355bf6440f8a084911afdd3158fcc3f`.
+- Exact-candidate instrumentation source: `evidence/candidate-3b-t122-bluetooth-wrapper-close-receiver-api29-api35-20261123/BluetoothHidDeviceWrapperCloseReceiverFailureConfiguredT122DeviceTest.kt`, SHA-256 `3d2295e61dd9a5349a8d3827c225f589c2ba54d4e0b8bcfe6ae2bd2e2eb9215d`.
+- The test initializes the configured writers with `Fido2Initializer`, injects a mocked Context whose `unregisterReceiver` throws a synthetic `IllegalArgumentException`, and provides mocked adapter/profile objects. It calls `close()` and verifies the fixed cleanup diagnostic appears in the private crash log, the exception detail is absent, and the wrapper marks the receiver cleanup complete. No real receiver or Bluetooth profile is touched.
+- Procedure: `ANDROID_SERIAL=<device> :feature:fido2:connectedAndroidTest` filtered to `BluetoothHidDeviceWrapperCloseReceiverFailureConfiguredT122DeviceTest`, separately on each cohort.
+- Physical Xiaomi Mi A2, Android 10/API 29: 1/1 passed. Private-log assertion passed; configured process Logcat contains the fixed fallback label and no synthetic exception marker. XML SHA-256 `4106a02d2b0ec03b8417241160df4d95da269aff22b8001cb0b20d0fd2092a65`.
+- Android 15/API 35 AOSP emulator `emulator-5554`: 1/1 passed with the same assertions and Logcat outcome. XML SHA-256 `14e60fb4dc461f11d505f27770d18db43e15070eb7bdb841b71bd85650553530`.
+- Captured Logcat: API 29 `logcat-Mi-A2-API29.txt` SHA-256 `74f3f8974011efd9670eb0e34b4ab986b74b6c70c74ec7877444b0b5abec662f`; API 35 AVD `logcat-API35-AOSP-emulator.txt` SHA-256 `56d71b6f97a6e3fe7ff14f587cab1a5a2ede231a0dbb12fee353e9df0cd803d0`.
+- Scope and limits: Covers only the receiver-cleanup fallback in `close()` through configured debug/test Logcat and private crash log on these cohorts. Other wrapper lifecycle/callback branches, release routing, actual HID profile behavior, and rotation/fallback remain UnVerified. T122 remains open.

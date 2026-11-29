@@ -1,0 +1,5 @@
+11-24 05:18:35.482 17655 17677 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-24 05:18:35.496 17655 17682 D Fido2   : BouncyCastle warm-up START
+11-24 05:18:35.499 17655 17682 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-24 05:18:37.193 17655 17682 D Fido2   : BouncyCastle warm-up DONE: 1.697883280s
+11-24 05:18:41.032 17655 17677 W Fido2   : AndroidFidoBleGattServerHost: GATT notification callback failed

@@ -1,0 +1,7 @@
+Device: AOSP Android 15/API 35 emulator
+Serial: emulator-5554
+Fixed diagnostic observed: True
+Synthetic address/detail marker observed: False
+Captured relevant Logcat lines:
+E/Fido2   ( 8778): connect: invalid Bluetooth MAC address
+

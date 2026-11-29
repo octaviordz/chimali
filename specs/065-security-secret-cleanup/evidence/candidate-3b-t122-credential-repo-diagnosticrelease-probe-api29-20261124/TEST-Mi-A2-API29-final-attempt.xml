@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T06:15:54" hostname="localhost">
+  <testsuite name="com.chimali.security.CredentialRepositoryAggregateFailureConfiguredT122ProbeTest" tests="1" failures="1" errors="0" skipped="0" time="0.110" timestamp="2026-11-24T06:15:54" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="aggregateFailuresEmitOnlyFixedConfiguredDiagnostics" classname="com.chimali.security.CredentialRepositoryAggregateFailureConfiguredT122ProbeTest" time="0.110">
+      <failure>java.lang.NoSuchMethodError: No virtual method getError()Ltq0; in class Lu42; or its super classes (declaration of 'u42' appears in /data/app/com.chimali.diagnosticrelease-gsgK2B101V9hw6iBG6yAaQ==/base.apk!classes2.dex)
+	at com.chimali.security.CredentialRepositoryAggregateFailureConfiguredT122ProbeTest.assertFailureDoesNotExposeMarker(r8-map-id-3abfd17e7366729644877f7c18596f0f0e69b25c5e5630eb0801bebdec38717e:13)
+	at com.chimali.security.CredentialRepositoryAggregateFailureConfiguredT122ProbeTest.access$assertFailureDoesNotExposeMarker(r8-map-id-3abfd17e7366729644877f7c18596f0f0e69b25c5e5630eb0801bebdec38717e:1)
+	at com.chimali.security.CredentialRepositoryAggregateFailureConfiguredT122ProbeTest$aggregateFailuresEmitOnlyFixedConfiguredDiagnostics$1.invokeSuspend(r8-map-id-3abfd17e7366729644877f7c18596f0f0e69b25c5e5630eb0801bebdec38717e:38)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(r8-map-id-d18c0393dccf4b1911217eeae32ba808cca23cb1ee4ee008ea2ebe9eb1eb2f2d:11)
+	at kotlinx.coroutines.DispatchedTask.run(r8-map-id-d18c0393dccf4b1911217eeae32ba808cca23cb1ee4ee008ea2ebe9eb1eb2f2d:118)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(r8-map-id-d18c0393dccf4b1911217eeae32ba808cca23cb1ee4ee008ea2ebe9eb1eb2f2d:19)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(r8-map-id-d18c0393dccf4b1911217eeae32ba808cca23cb1ee4ee008ea2ebe9eb1eb2f2d:24)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(r8-map-id-d18c0393dccf4b1911217eeae32ba808cca23cb1ee4ee008ea2ebe9eb1eb2f2d:15)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(r8-map-id-d18c0393dccf4b1911217eeae32ba808cca23cb1ee4ee008ea2ebe9eb1eb2f2d:40)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(r8-map-id-d18c0393dccf4b1911217eeae32ba808cca23cb1ee4ee008ea2ebe9eb1eb2f2d:1)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(r8-map-id-d18c0393dccf4b1911217eeae32ba808cca23cb1ee4ee008ea2ebe9eb1eb2f2d:7)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.chimali.security.CredentialRepositoryAggregateFailureConfiguredT122ProbeTest.aggregateFailuresEmitOnlyFixedConfiguredDiagnostics(r8-map-id-3abfd17e7366729644877f7c18596f0f0e69b25c5e5630eb0801bebdec38717e:8)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

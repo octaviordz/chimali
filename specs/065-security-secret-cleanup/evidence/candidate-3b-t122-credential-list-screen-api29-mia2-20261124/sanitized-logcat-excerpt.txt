@@ -1,0 +1,1 @@
+11-24 08:47:58.057  2818  2818 D Fido2   : CredentialList: Biometric prompt fallback/dismissed

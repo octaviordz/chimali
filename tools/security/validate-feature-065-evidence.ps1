@@ -35,7 +35,7 @@ function Get-DeclaredCandidateRevision([string]$RevisionCell, [string]$ExpectedR
     if ($RevisionCell -match '(?i)dirty|exploratory|historical|no frozen candidate|pre-rebase') { return '' }
     $match = [regex]::Match(
         $RevisionCell.Trim(),
-        '^(?:(?:freeze|frozen)\s+candidate|candidate(?:\s+commit)?)\s+`?(?<candidate>[0-9a-fA-F]{40})`?(?=$|[\s/;(])|^`?(?<candidate>[0-9a-fA-F]{40})`?$'
+        '(?i)^(?:(?:freeze|frozen)\s+candidate|candidate(?:\s+commit)?)\s+`?(?<candidate>[0-9a-fA-F]{40})`?(?=$|[\s/;(])|^`?(?<candidate>[0-9a-fA-F]{40})`?$'
     )
     if (-not $match.Success) { return '' }
     $declaredRevision = $match.Groups['candidate'].Value
@@ -67,6 +67,10 @@ $candidateDeclaration = Get-DeclaredCandidateRevision "frozen candidate $reposit
 if ($candidateDeclaration -ine $repositoryHead) {
     throw 'Validator self-check failed: an explicit matching candidate declaration was not recognized.'
 }
+$capitalizedCandidateDeclaration = Get-DeclaredCandidateRevision "Candidate ``$repositoryHead`` / tree synthetic" $repositoryHead
+if ($capitalizedCandidateDeclaration -ine $repositoryHead) {
+    throw 'Validator self-check failed: a capitalized candidate declaration was not recognized.'
+}
 $repositoryTree = Get-CanonicalCommitTree $repositoryHead
 $treeDeclaration = Get-DeclaredCandidateTree "frozen candidate ``$repositoryHead`` / tree ``$repositoryTree``"
 if (-not $repositoryTree -or $treeDeclaration -ine $repositoryTree) {
@@ -91,7 +95,14 @@ $featurePath = [IO.Path]::GetFullPath((Join-Path $RepositoryRoot $FeatureRelativ
 $indexPath = Join-Path $featurePath 'evidence/index.md'
 $reportPath = Join-Path $RepositoryRoot $ReportRelativePath
 $hashManifestPath = Join-Path $featurePath 'evidence/evidence-validation.hashes.txt'
-$allowedStatuses = @('Passed', 'Failed', 'Deferred', 'Unverified', 'Satisfied', 'Needs correction', 'Pending approval')
+$allowedStatuses = @(
+    'Passed', 'Failed', 'Deferred', 'Unverified', 'Satisfied', 'Needs correction', 'Pending approval',
+    # Documentary review and closure dispositions are distinct from runtime test results.
+    'Accept with limitation',
+    'Accepted with limitation (independent reviewer)',
+    'Complete with limitations',
+    'Complete with limitations (independent reviewer)'
+)
 
 function Get-EvidenceCells([string]$Line) {
     $parts = $Line.Split('|')
@@ -112,10 +123,10 @@ function Get-ArtifactCandidates([string]$ArtifactCell) {
     $paths = [Collections.Generic.List[string]]::new()
     foreach ($segment in ($ArtifactCell -split ';')) {
         if ($segment -match '\]\(https?://[^)]+\)') { continue }
-        $codeSpans = [regex]::Matches($segment, '`([^`]+)`')
+        $codeSpans = [regex]::Matches($segment, '(?<ticks>`{1,2})(?<value>[^`]+?)\k<ticks>')
         if ($codeSpans.Count -gt 0) {
             foreach ($span in $codeSpans) {
-                $value = $span.Groups[1].Value.Trim()
+                $value = $span.Groups['value'].Value.Trim()
                 if ($value -match '[/\\]' -and $value -notmatch '^[0-9a-fA-F]{32,}$') { $paths.Add($value) }
             }
             continue
@@ -129,7 +140,7 @@ function Get-ArtifactCandidates([string]$ArtifactCell) {
 
 function Get-ExpectedArtifactDigests([string]$ArtifactCell) {
     $declarations = [Collections.Generic.List[object]]::new()
-    $pattern = '`(?<path>[^`]+)`\s*\(SHA-256\s+`(?<hash>[0-9a-fA-F]{64})`\)'
+    $pattern = '(?<ticks>`{1,2})(?<path>[^`]+?)\k<ticks>\s*\(SHA-256\s+\k<ticks>(?<hash>[0-9a-fA-F]{64})\k<ticks>\)'
     foreach ($match in [regex]::Matches($ArtifactCell, $pattern)) {
         $declarations.Add([pscustomobject]@{
             Path = $match.Groups['path'].Value.Trim()
@@ -142,7 +153,18 @@ function Get-ExpectedArtifactDigests([string]$ArtifactCell) {
 function Test-ClipboardControllerMarkers([string]$Path) {
     # Scan the complete artifact with bounded memory. Prefix-only detection lets
     # oversized reports hide their schema after the inspection window.
-    $markers = @('"runId"', '"case"', '"targetOutcome"', '"observation"')
+    # Match JSON object members, not bare string literals in validator/source code.
+    # This keeps the validator itself eligible as supporting evidence while still
+    # detecting renamed JSON records and malformed JSON containing field syntax.
+    $prefixReader = [IO.StreamReader]::new($Path, [Text.Encoding]::UTF8, $true)
+    try {
+        $first = -1
+        while (($next = $prefixReader.Read()) -ge 0) {
+            if (-not [char]::IsWhiteSpace([char]$next)) { $first = $next; break }
+        }
+        if ($first -ne [int][char]'{') { return $false }
+    } finally { $prefixReader.Dispose() }
+    $markers = @('"runId"\s*:', '"case"\s*:', '"targetOutcome"\s*:', '"observation"\s*:')
     $found = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     $reader = [IO.StreamReader]::new($Path, [Text.Encoding]::UTF8, $true)
     try {
@@ -150,7 +172,7 @@ function Test-ClipboardControllerMarkers([string]$Path) {
         $carry = ''
         while (($count = $reader.Read($buffer, 0, $buffer.Length)) -gt 0) {
             $chunk = $carry + [string]::new($buffer, 0, $count)
-            foreach ($marker in $markers) { if ($chunk.Contains($marker)) { $null = $found.Add($marker) } }
+            foreach ($marker in $markers) { if ([regex]::IsMatch($chunk, $marker)) { $null = $found.Add($marker) } }
             if ($found.Count -eq $markers.Count) { return $true }
             $carry = $chunk.Substring([Math]::Max(0, $chunk.Length - 32))
         }
@@ -161,15 +183,19 @@ function Test-ClipboardControllerMarkers([string]$Path) {
 function Get-DeclaredArtifactPurpose([string]$ArtifactCell, [string]$Path) {
     # Candidate evidence must bind one recognized purpose to the exact path.
     # Multiple/conflicting declarations are ambiguous and therefore invalid.
-    $purposes = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $declarations = [Collections.Generic.List[string]]::new()
     foreach ($segment in ($ArtifactCell -split ';')) {
-        $purposeMatch = [regex]::Match($segment, '(?i)\[(clipboard-controller|supporting-evidence)\]')
-        if (-not $purposeMatch.Success) { continue }
-        $pathMatches = @([regex]::Matches($segment, '`([^`]+)`') | Where-Object { $_.Groups[1].Value.Trim() -ieq $Path })
-        if ($pathMatches.Count -eq 1) { $null = $purposes.Add($purposeMatch.Groups[1].Value.ToLowerInvariant()) }
+        $pathMatches = @([regex]::Matches($segment, '(?<ticks>`{1,2})(?<path>[^`]+?)\k<ticks>') | Where-Object { $_.Groups['path'].Value.Trim() -ieq $Path })
+        if ($pathMatches.Count -eq 0) { continue }
+
+        $purposeMatches = [regex]::Matches($segment, '(?i)\[(clipboard-controller|supporting-evidence)\]')
+        # Count declarations, rather than distinct values: duplicate labels and
+        # conflicting labels in the same path segment are both ambiguous.
+        if ($pathMatches.Count -ne 1 -or $purposeMatches.Count -ne 1) { return '' }
+        $declarations.Add($purposeMatches[0].Groups[1].Value.ToLowerInvariant())
     }
-    if ($purposes.Count -ne 1) { return '' }
-    return @($purposes)[0]
+    if ($declarations.Count -ne 1) { return '' }
+    return $declarations[0]
 }
 
 function Get-RecordErrors([string[]]$Cells, [string]$CurrentCandidate, [bool]$ValidateArtifacts = $true) {
@@ -196,6 +222,14 @@ function Get-RecordErrors([string[]]$Cells, [string]$CurrentCandidate, [bool]$Va
             $Cells[2] -match '(?i)dirty exploratory|no frozen candidate|exploratory worktree' -or
             $Cells[2] -notmatch "(?<![0-9a-fA-F])$([regex]::Escape($CurrentCandidate))(?![0-9a-fA-F])")) {
         $errors.Add('revision is exploratory or does not identify the exact required frozen candidate')
+    }
+    if ($CurrentCandidate) {
+        foreach ($digestDeclaration in [regex]::Matches($Cells[9], '(?i)\(\s*SHA-256\b(?<value>[^)]*)\)')) {
+            if ($digestDeclaration.Groups['value'].Value.Trim() -notmatch '^(?<ticks>`{1,2})[0-9a-fA-F]{64}\k<ticks>$') {
+                $errors.Add('artifact SHA-256 declaration is malformed')
+                break
+            }
+        }
     }
     if ($CurrentCandidate -and $Cells[8] -in @('Passed', 'Satisfied')) {
         $declaredDigests = @(Get-ExpectedArtifactDigests $Cells[9])
@@ -305,6 +339,12 @@ $validSynthetic = @('FR-TEST', 'Synthetic record', 'candidate-abc', 'SyntheticPr
 $invalidExamples = [Collections.Generic.List[object]]::new()
 $null = $invalidExamples.Add((Assert-SyntheticRejection 'missing required field' @($validSynthetic | ForEach-Object -Begin { $n = 0 } -Process { if ($n++ -ne 5) { $_ } }) ''))
 $null = $invalidExamples.Add((Assert-SyntheticRejection 'non-taxonomy status' @($validSynthetic[0..7] + @('Passed (test)') + $validSynthetic[9]) ''))
+$documentaryStatusSynthetic = @($validSynthetic[0..7] + @('Complete with limitations') + @('synthetic documentary disposition'))
+$documentaryStatusSynthetic[2] = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+$documentaryStatusErrors = @(Get-RecordErrors $documentaryStatusSynthetic 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' $false)
+if ($documentaryStatusErrors.Count -gt 0) {
+    throw "A recognized documentary closure status was rejected: $($documentaryStatusErrors -join '; ')"
+}
 $null = $invalidExamples.Add((Assert-SyntheticRejection 'empty workload marked Passed' @($validSynthetic[0..4] + @('Empty workload: zero tests executed') + $validSynthetic[6..9]) ''))
 $null = $invalidExamples.Add((Assert-SyntheticRejection 'documentary status on runtime procedure' @($validSynthetic[0..2] + @(':app:connectedReleaseAndroidTest') + $validSynthetic[4..7] + @('Satisfied') + $validSynthetic[9]) ''))
 $null = $invalidExamples.Add((Assert-SyntheticRejection 'stale candidate identity' $validSynthetic 'different-candidate'))
@@ -321,6 +361,11 @@ try {
     if (@(Get-RecordErrors $validDigestSynthetic $syntheticCandidate).Count -gt 0) {
         throw 'Synthetic candidate artifact with a matching declared digest was rejected.'
     }
+    $doubleBacktickDigestSynthetic = $validDigestSynthetic.Clone()
+    $doubleBacktickDigestSynthetic[9] = $digestArtifactCell.Replace('`', '``')
+    if (@(Get-RecordErrors $doubleBacktickDigestSynthetic $syntheticCandidate).Count -gt 0) {
+        throw 'Synthetic candidate artifact with a matching double-backtick digest was rejected.'
+    }
     Set-Content -LiteralPath $temporaryDigestArtifact -Value 'same path, changed synthetic content' -NoNewline -Encoding utf8
     $null = $invalidExamples.Add((Assert-SyntheticRejection 'changed artifact at the same declared path' $validDigestSynthetic $syntheticCandidate))
 } finally {
@@ -329,6 +374,17 @@ try {
 $unPinnedCandidateSynthetic = $validSynthetic.Clone()
 $unPinnedCandidateSynthetic[2] = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
 $null = $invalidExamples.Add((Assert-SyntheticRejection 'candidate Passed record without expected digest' $unPinnedCandidateSynthetic 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'))
+$malformedDigestArtifact = Join-Path ([IO.Path]::GetTempPath()) "feature-065-malformed-digest-$([guid]::NewGuid().ToString('N')).txt"
+try {
+    Set-Content -LiteralPath $malformedDigestArtifact -Value 'synthetic artifact for malformed digest declaration' -NoNewline -Encoding utf8
+    $malformedDigestSynthetic = $validSynthetic.Clone()
+    $malformedDigestSynthetic[2] = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+    $malformedDigestSynthetic[8] = 'Unverified'
+    $malformedDigestSynthetic[9] = '[supporting-evidence] ``' + $malformedDigestArtifact + '`` (SHA-256 ``$reportHash``)'
+    $null = $invalidExamples.Add((Assert-SyntheticRejection 'placeholder digest on an Unverified candidate record' $malformedDigestSynthetic 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'))
+} finally {
+    if (Test-Path -LiteralPath $malformedDigestArtifact) { Remove-Item -LiteralPath $malformedDigestArtifact -Force }
+}
 $exploratorySynthetic = $validSynthetic.Clone()
 $exploratorySynthetic[2] = 'dirty exploratory worktree; no frozen candidate'
 $null = $invalidExamples.Add((Assert-SyntheticRejection 'exploratory record offered as candidate proof' $exploratorySynthetic 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'))
@@ -338,6 +394,7 @@ $oversizedClipboardArtifact = $null
 $malformedClipboardArtifact = $null
 $lateMarkerArtifact = $null
 $validLargeArtifact = $null
+$validatorSourceArtifact = $null
 try {
     Set-Content -LiteralPath $simulatedClipboardArtifact -Value '{"executionMode":"simulated","runId":"synthetic","case":"manual-clear","targetOutcome":{},"observation":{}}' -NoNewline -Encoding utf8
     $physicalSubstitution = @('FR-TEST','Synthetic data','candidate-abc','Controller artifact','Test fixture','Synthetic result','2026-11-15','Simulation','Passed',$simulatedClipboardArtifact)
@@ -437,6 +494,35 @@ try {
     $physicalDigest = (Get-FileHash -LiteralPath $physicalArtifact -Algorithm SHA256).Hash.ToLowerInvariant()
     $physicalRecord[9] = '[clipboard-controller] `' + $physicalArtifact + '` (SHA-256 `' + $physicalDigest + '`)'
     if (@(Get-RecordErrors $physicalRecord $syntheticCandidate).Count -gt 0) { throw 'Eligible physical controller evidence was rejected by candidate validation.' }
+
+    # The validator source contains JSON-key patterns as PowerShell literals, not a
+    # clipboard-controller record. Exercise it through candidate record validation.
+    $validatorSourceArtifact = Join-Path ([IO.Path]::GetTempPath()) "validator-source-$([guid]::NewGuid().ToString('N')).ps1"
+    Copy-Item -LiteralPath $PSCommandPath -Destination $validatorSourceArtifact
+    $validatorSourceRecord = $physicalRecord.Clone()
+    $validatorSourceDigest = (Get-FileHash -LiteralPath $validatorSourceArtifact -Algorithm SHA256).Hash.ToLowerInvariant()
+    $validatorSourceRecord[9] = '[supporting-evidence] `' + $validatorSourceArtifact + '` (SHA-256 `' + $validatorSourceDigest + '`)'
+    if (@(Get-RecordErrors $validatorSourceRecord $syntheticCandidate).Count -gt 0) {
+        throw 'The validator source was misclassified as a malformed clipboard controller artifact.'
+    }
+
+    $ambiguousPurposeRecord = $physicalSubstitution.Clone()
+    $ambiguousPurposeRecord[2] = $syntheticCandidate
+    $ambiguousPurposeRecord[9] = '[clipboard-controller] [supporting-evidence] `' + $physicalArtifact + '` (SHA-256 `' + $physicalDigest + '`)'
+    $ambiguousPurposeErrors = @(Get-RecordErrors $ambiguousPurposeRecord $syntheticCandidate)
+    if (-not ($ambiguousPurposeErrors -match 'candidate artifact purpose is missing, ambiguous, or not bound to this exact path')) {
+        throw 'Conflicting purpose labels for one candidate artifact were accepted.'
+    }
+    $null = $invalidExamples.Add([pscustomobject]@{ Example = 'candidate artifact with conflicting purposes'; Rejected = $true; Reason = ($ambiguousPurposeErrors -join '; ') })
+
+    $duplicatePurposeRecord = $physicalSubstitution.Clone()
+    $duplicatePurposeRecord[2] = $syntheticCandidate
+    $duplicatePurposeRecord[9] = '[clipboard-controller] `' + $physicalArtifact + '` (SHA-256 `' + $physicalDigest + '`); [clipboard-controller] `' + $physicalArtifact + '` (SHA-256 `' + $physicalDigest + '`)'
+    $duplicatePurposeErrors = @(Get-RecordErrors $duplicatePurposeRecord $syntheticCandidate)
+    if (-not ($duplicatePurposeErrors -match 'candidate artifact purpose is missing, ambiguous, or not bound to this exact path')) {
+        throw 'Duplicate purpose declarations for one candidate artifact were accepted as unambiguous.'
+    }
+    $null = $invalidExamples.Add([pscustomobject]@{ Example = 'candidate artifact with duplicate purpose declarations'; Rejected = $true; Reason = ($duplicatePurposeErrors -join '; ') })
 } finally {
     Remove-Item -LiteralPath $simulatedClipboardArtifact -Force -ErrorAction SilentlyContinue
     if ($oversizedClipboardArtifact) { Remove-Item -LiteralPath $oversizedClipboardArtifact -Force -ErrorAction SilentlyContinue }
@@ -447,6 +533,7 @@ try {
     if ($unlabeledMalformedArtifact) { Remove-Item -LiteralPath $unlabeledMalformedArtifact -Force -ErrorAction SilentlyContinue }
     if ($validLargeArtifact) { Remove-Item -LiteralPath $validLargeArtifact -Force -ErrorAction SilentlyContinue }
     if ($physicalArtifact) { Remove-Item -LiteralPath $physicalArtifact -Force -ErrorAction SilentlyContinue }
+    if ($validatorSourceArtifact) { Remove-Item -LiteralPath $validatorSourceArtifact -Force -ErrorAction SilentlyContinue }
 }
 
 $allLines = Get-Content -LiteralPath $indexPath
@@ -559,6 +646,7 @@ if ($errorsByRow.Count -eq 0) {
 
 $reportDirectory = Split-Path -Parent $reportPath
 New-Item -ItemType Directory -Path $reportDirectory -Force | Out-Null
-Set-Content -LiteralPath $reportPath -Value $report -Encoding utf8
+$reportText = (@($report | ForEach-Object { $_.TrimEnd() }) -join "`n") + "`n"
+[IO.File]::WriteAllText($reportPath, $reportText, [Text.UTF8Encoding]::new($false))
 Write-Output "Records=$($records.Count) Errors=$($errorsByRow.Count) ArtifactHashes=$artifactCount SyntheticRejections=$($invalidExamples.Count) Report=$reportPath"
 if ($errorsByRow.Count -gt 0) { exit 1 }

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T23:23:33" hostname="localhost">
+  <testsuite name="com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest" tests="1" failures="1" errors="0" skipped="0" time="1.153" timestamp="2026-11-24T23:23:33" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="duplicateConsentSqlFailureUsesFixedConfiguredReleaseDiagnostic" classname="com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest" time="1.153">
+      <failure>com.chimali.core.security.api.MetadataLookupKeyUnavailableException: Metadata lookup key unavailable
+	at rb1.generateToken(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:103)
+	at com.chimali.fido2.data.service.CredentialMetadataProtectionService.getRpIdIndex(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:8)
+	at com.chimali.fido2.data.dao.UserConsentRecordDao.insertConsent(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:21)
+	at com.chimali.fido2.data.repository.CredentialRepositoryImpl.saveUserConsent(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:3)
+	at com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest$duplicateConsentSqlFailureUsesFixedConfiguredReleaseDiagnostic$1.invokeSuspend(r8-map-id-ec020b7ace6012d6ff18d6be1d2e0eef4d8b8be5ef1a1589cbe774ac9d35902d:36)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:11)
+	at kotlinx.coroutines.DispatchedTask.run(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:118)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:19)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:24)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:15)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:40)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:1)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(r8-map-id-6521aca0ac24be20be8201730ad67b595474de2e0126d1ee7830d86e4bccc964:7)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest.duplicateConsentSqlFailureUsesFixedConfiguredReleaseDiagnostic(r8-map-id-ec020b7ace6012d6ff18d6be1d2e0eef4d8b8be5ef1a1589cbe774ac9d35902d:8)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

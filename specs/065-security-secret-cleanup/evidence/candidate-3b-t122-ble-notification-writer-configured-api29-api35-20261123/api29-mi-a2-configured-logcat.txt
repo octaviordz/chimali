@@ -1,0 +1,12 @@
+11-23 09:36:29.841 31471 31493 I TestRunner: started: initiationAndAcknowledgementFailuresUseFixedConfiguredDiagnostics(com.chimali.fido2.data.transport.BleNotificationWriterConfiguredT122DeviceTest)
+11-23 09:36:29.915 31471 31493 W mali.fido2.tes: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (greylist, reflection, allowed)
+11-23 09:36:30.309 31471 31493 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 09:36:30.320 31471 31496 D Fido2   : BouncyCastle warm-up START
+11-23 09:36:30.322 31471 31496 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 09:36:30.334 31471 31493 E Fido2   : BleNotificationWriter: GATT notification initiation failed
+11-23 09:36:30.371 31471 31493 E Fido2   : BleNotificationWriter: GATT notification send failed — stalling session
+11-23 09:36:30.385   767  2916 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-23 09:36:30.385   767  2916 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK ON
+11-23 09:36:30.386   767  2916 D vendor.qti.bluetooth@1.0-wake_lock: Acquire wakelock is acquired 
+11-23 09:36:30.386   767  2916 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-23 09:36:30.387 31471 31493 I TestRunner: finished: initiationAndAcknowledgementFailuresUseFixedConfiguredDiagnostics(com.chimali.fido2.data.transport.BleNotificationWriterConfiguredT122DeviceTest)

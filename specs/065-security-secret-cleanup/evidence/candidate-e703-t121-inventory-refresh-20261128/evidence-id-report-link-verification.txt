@@ -1,0 +1,1 @@
+PASS candidate=e70363d947cf8245d59dd750fe6294daf93f0a21 run=360623b6-ee54-4bfc-9f16-30d54583fb6e; indexed report files=266, suites=297, passing tests=1902; unresolved historical gaps=347; exact evidence-id-linked usage rows=85 via 65 suites / 687 unique test cases; report hashes, source pins, evidence references, and execution-only scope verified. No semantic gaps are closed.

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T12:54:49" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.AndroidGattHostServiceRegistrationTimeoutT122DeviceTest" tests="1" failures="0" errors="0" skipped="0" time="10.651" timestamp="2026-11-24T12:54:49" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="missingServiceAddedCallbackUsesFixedConfiguredDiagnostic" classname="com.chimali.fido2.data.transport.AndroidGattHostServiceRegistrationTimeoutT122DeviceTest" time="10.651" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,11 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Successful invocation: .\gradlew.bat :core:common:connectedAndroidDeviceTest --console=plain --no-daemon
+Gradle: 9.6.0
+Candidate worktree source: clean frozen candidate checkout; only ignored build outputs were produced.
+Android test APK applicationId and instrumentation target: com.chimali.core.common.test
+Android test APK SHA-256: 581AF969B5925933B78E4A6EB31250F57DBA12D16F4E2105138604272485967A (15,712,857 bytes)
+Result: EncryptionWrapperTest.testEncryptionAndDecryption passed 1/1 on physical Xiaomi Mi A2 / Android 10 / API 29 and 1/1 on AOSP Android ATD x86_64 emulator / Android 15 / API 35; zero failures and skips.
+Test package after run: com.chimali.core.common.test absent on both devices. Production package com.chimali remained installed on both.
+Device serials in the original local HTML report were replaced by model/API labels in device-test-report-sanitized.html. No raw Logcat files are included.
+The test's data was synthetic. It exercised successful encryption/decryption only; no production Chimali data was read or changed.

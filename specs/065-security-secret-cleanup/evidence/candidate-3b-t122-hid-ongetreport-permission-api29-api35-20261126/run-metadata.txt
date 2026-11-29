@@ -1,0 +1,11 @@
+Candidate commit=3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree=ea09d615a0386bf9ac4aef64b3356173d00e0774
+Candidate worktree temporary test changes removed after capture; HEAD and tracked source tree remain candidate-equal.
+Temporary test class=com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorPermissionT122DeviceTest
+Command=:feature:fido2:connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorPermissionT122DeviceTest --no-daemon
+Physical run serial=2ac6876; device=Mi A2; Android=10; API=29; result=1/1 passed.
+Emulator run serial=emulator-5554; device=Android ATD x86_64; Android=15; API=35; result=1/1 passed.
+Test APK sha256=6987DE207E7681A908D0A9E3294856AF20A78DE609920CD2FFFDFC3B70309A42; size=163255542 bytes; produced in ignored candidate-worktree build output and not copied into this evidence bundle.
+Logcat captured after each run using the instrumentation target process PID and Fido2 tag; retained excerpts contain only the fixed permission-denial diagnostic and no synthetic host/exception markers.
+Test asserted the fixed diagnostic was appended to Fido2Initializer-configured private output while unique synthetic host-address and SecurityException-message markers were absent from appended output.
+No product source was modified. Temporary test source was archived here and removed from candidate worktree. No app data or log buffers were cleared.

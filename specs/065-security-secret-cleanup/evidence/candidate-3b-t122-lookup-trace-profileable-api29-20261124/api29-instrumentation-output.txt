@@ -1,0 +1,14 @@
+
+com.chimali.security.AndroidLookupTraceApi29EnabledT122ProbeTest:SEC065_API29_TRACE_ENABLED_BEGIN
+2026-11-24T11:52:54.917 I/Fido2: event=lookup_mapping process_session=SEC065_T122_R8_LOOKUP_ENABLED_192567853139039 operation_cookie=73 lookup_trace_cookie=1 accepted=true
+2026-11-24T11:52:54.923 I/Fido2: event=coroutine_resume process_session=SEC065_T122_R8_LOOKUP_ENABLED_192567853139039 operation_cookie=73 lookup_trace_cookie=1 segment_cookie=2 thread_id=14561 paired=true
+2026-11-24T11:52:54.928 I/Fido2: event=coroutine_suspend process_session=SEC065_T122_R8_LOOKUP_ENABLED_192567853139039 operation_cookie=73 lookup_trace_cookie=1 segment_cookie=2 thread_id=14561 paired=true
+2026-11-24T11:52:54.933 I/Fido2: event=lookup_terminal process_session=SEC065_T122_R8_LOOKUP_ENABLED_192567853139039 operation_cookie=73 lookup_trace_cookie=1 outcome=returned valid=true complete=true
+process_logcat_records=0
+SEC065_API29_TRACE_ENABLED_END.
+
+Time: 0.211
+
+OK (1 test)
+
+

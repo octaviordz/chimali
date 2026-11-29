@@ -1,0 +1,1 @@
+11-23 13:11:57.300 18978 19035 E         : Failed to determine build variant via reflection: access denied

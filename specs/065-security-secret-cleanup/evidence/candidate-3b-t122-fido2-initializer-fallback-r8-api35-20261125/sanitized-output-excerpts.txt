@@ -1,0 +1,10 @@
+Candidate 3b diagnosticRelease Fido2Initializer fallback probe; API 35 AOSP emulator.
+
+I T122ProbeEvidence: diagnosticRelease initializer fallback assertion passed; synthetic markers absent from fallback and process Logcat
+
+Instrumentation assertions verified that System.err contained only `CrashReportingWriter: local log unavailable` for the expected fallback; nonce marker, isolated filesystem path, exception detail, and marker-bearing CTAPHID_INIT message were absent. The non-debuggable configured writer did not expose the marker-bearing message or fixed CTAPHID_INIT diagnostic to process Logcat. Process IDs and timestamps were removed from this excerpt.
+
+Physical Xiaomi Mi A2 / Android 10 / API 29: 1/1 passed, 0 failures/errors/skips.
+I T122ProbeEvidence: diagnosticRelease initializer fallback assertion passed; synthetic markers absent from fallback and process Logcat
+
+The test asserted that the synthetic marker, isolated path, and exception detail were absent from captured System.err and process Logcat. Process IDs and timestamps are omitted.

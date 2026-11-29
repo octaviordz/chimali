@@ -1,0 +1,12 @@
+11-23 15:09:46.656 24059 24104 E Fido2   : CredentialRepository: Failed to read credential signing counter
+11-23 15:09:46.673 24059 24104 E Fido2   : CredentialRepository: Credential creation validation failed
+11-23 15:09:46.699 24059 24104 E Fido2   : CredentialRepository: Failed to save relying party
+11-23 15:09:46.733 24059 24104 E Fido2   : CredentialRepository: Failed to update relying party
+11-23 15:09:46.747 24059 24104 E Fido2   : CredentialRepository: Failed to get RP
+11-23 15:13:41.356 24388 24411 E Fido2   : CredentialRepository: Failed to delete credential
+11-23 15:13:41.364 24388 24411 E Fido2   : CredentialRepository: Failed to update credential signing counter
+11-23 15:13:41.371 24388 24411 E Fido2   : CredentialRepository: Failed to read credential signing counter
+11-23 15:13:41.379 24388 24411 E Fido2   : CredentialRepository: Credential creation validation failed
+11-23 15:13:41.397 24388 24411 E Fido2   : CredentialRepository: Failed to save relying party
+11-23 15:13:41.430 24388 24411 E Fido2   : CredentialRepository: Failed to update relying party
+11-23 15:13:41.438 24388 24411 E Fido2   : CredentialRepository: Failed to get RP

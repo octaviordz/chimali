@@ -1,0 +1,13 @@
+Feature 065 T122 permission-rejection diagnosticRelease probe
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Production service source SHA-256: 49b53662bd1eb2af38236e1c6ce3ea68970e93172819bf4ebe4c6009a4481006
+Target APK SHA-256: 9944FC5207CC68C196C14799536BB5D0161C20C7D6A2B71C7C9DF932A8C7F9EE
+AndroidTest APK SHA-256: 268E7F5612306F2E6A6149B0246EE6CC607B38FB916E44F0388D597A97D246E2
+R8 mapping SHA-256: 26FF22AA24520332DA91450D70075F48F17A4BAD047E6A057E552688A07B063E
+Target build: diagnosticRelease; non-debuggable, R8-minified and resource-shrunk; isolated diagnostic package; development signing.
+Command: .\gradlew.bat :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease '-Pandroid.injected.device.serial=emulator-5554' '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.T122TransportPermissionDiagnosticReleaseProbeTest' --console=plain --no-daemon
+Command built successfully; connected task ran API35 emulator and Mi A2/API29. API35: 1/1 passed. API29: 1 skipped because runtime BLUETOOTH_CONNECT permission applies only from API 31.
+API35 device: Android ATD built for x86_64; API 35 / Android 15; fingerprint Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys.
+The test revoked only the diagnostic target package's BLUETOOTH_CONNECT permission and restored it in finally if it had been granted before the test. Gradle removed the diagnostic test packages after completion. The probe used a normal service start so the permission-rejection branch could stop without the foreground-start deadline.
+No real Bluetooth adapter/peer was accessed. This does not establish production package/signing, physical API35/OEM, service termination or notification removal.

@@ -1,0 +1,3 @@
+# T122 temporary test seam: keep source-level selector APIs reachable to release instrumentation.
+-keep class com.chimali.fido2.data.transport.** { *; }
+-keep class com.chimali.fido2.domain.repository.** { *; }

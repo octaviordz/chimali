@@ -1,0 +1,17 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Comparison target: lab/or/main at 99b2dd619625be9ac84f52e2fc976e83ea6dc6d8
+Coverage harness commit: df6b7fe052b50d8807bc88d47b64d3fbf12eb4bb (separate, clean harness-only commit correcting production-source census to skip variant Android test source sets; measured product candidate remained 3b349c90)
+Harness init-script SHA-256: 7019C8EEE9DE2D81D42CD2883469D32E02BEFEAD049404237ED479824D6012CF
+Device: Android ATD AOSP emulator, serial emulator-5554, API 35, x86_64. Coverage policy minimum is API 35; physical Mi A2/API 29 was rejected at preflight before any tests ran.
+Capture procedure: tools/coverage/capture.ps1 -RepositoryRoot <clean candidate worktree> -SourceRevision 3b349c903db7fa495133d29e71d9ebc802980ef0 -Purpose Candidate -TargetRevision 99b2dd619625be9ac84f52e2fc976e83ea6dc6d8 -HarnessRoot <clean df6b7fe0 harness worktree> -DeviceSerial emulator-5554 -OutputRoot D:\octav\coverage-evidence\sec065-T123-20261125
+Gradle invocation issued by capture: .\gradlew.bat --no-configuration-cache -I <harness>\tools\hdk-coverage.init.gradle --project-prop coverageHarnessRoot=<harness> --project-prop coverageFidoNotTestFile=<device-private filter path> --project-prop kotlin.compiler.execution.strategy=in-process hdkHostCoverage hdkCoverageAnalyze
+Device workload result: feature:fido2:connectedAndroidDeviceTest ran 87 cases: 63 passed, 24 failed, 0 errors, 0 skipped. Failure groups: 20 Compose cases failed because Activity content was already set; 2 UI assertions failed; 1 invalid credential-id fixture failed Base64URL validation; 1 notification cleanup assertion failed. See retained XML for exact case outcomes.
+Additional collection failure: Android/Gradle failed to pull a FIDO2 latency JSON from the device because the expected host output path was not a directory. Gradle marked the device task failed. Canonical counters, production inventory, repository report, retained execution data, and task-owned JUnit collection were unavailable; the run is Collection=Incomplete, not a valid coverage measurement. The generated zero counters are not evidence of zero coverage.
+Coverage verifier: tools/coverage/verify.ps1 run against the captured bundle and policy; decision is FAIL/Incomplete due missing required inventory/reports/JUnit/execution artifacts.
+An earlier direct Gradle attempt against the frozen harness failed before tests because coverageFidoNotTestFile was required. A candidate-capture attempt with API 29 was rejected at capability preflight (policy minimum API 35), before test execution.
+No product source, product tests, coverage policy, or frozen candidate was changed. Existing hosted-runner waiver remains in force; hosted workflow/runner was not started.
+
+Original external capture bundle: D:\octav\coverage-evidence\sec065-T123-20261125\03f3ae95-cc54-44e9-8f2c-f363669bd035
+
+Post-run cleanup: pm clear --user 0 com.chimali.shrunk returned Success; cmd notification list showed no active notification for com.chimali.fido2.test or com.chimali.shrunk; production package com.chimali remained installed.

@@ -1,0 +1,2 @@
+TIME PID PID I TestRunner: started: configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures(com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest)
+TIME PID PID I TestRunner: finished: configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures(com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest)

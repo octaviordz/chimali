@@ -1,0 +1,8 @@
+11-23 09:42:22.974 31731 31753 I TestRunner: started: unavailableBluetoothFailureUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.transport.BleGattTransportUnavailableConfiguredT122DeviceTest)
+11-23 09:42:23.030 31731 31753 W mali.fido2.tes: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (greylist, reflection, allowed)
+11-23 09:42:23.114   767  2837 D vendor.qti.bluetooth@1.0-wake_lock: Release wakelock is released 
+11-23 09:42:23.130 31731 31753 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 09:42:23.144 31731 31758 D Fido2   : BouncyCastle warm-up START
+11-23 09:42:23.147 31731 31758 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 09:42:23.160 31731 31753 E Fido2   : BleGattTransport: Bluetooth became unavailable during an active BLE session
+11-23 09:42:23.190 31731 31753 I TestRunner: finished: unavailableBluetoothFailureUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.transport.BleGattTransportUnavailableConfiguredT122DeviceTest)

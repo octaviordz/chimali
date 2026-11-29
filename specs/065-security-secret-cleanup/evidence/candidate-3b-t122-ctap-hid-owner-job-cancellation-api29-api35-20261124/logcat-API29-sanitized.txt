@@ -1,0 +1,2 @@
+11-24 20:45:01.074 13794 13817 I TestRunner: started: requestJobCancellationErasesRequestWithoutLoggingSyntheticValue(com.chimali.fido2.data.transport.CtapHidRequestOwnerJobCancellationT122ProbeTest)
+11-24 20:45:02.405 13794 13817 I TestRunner: finished: requestJobCancellationErasesRequestWithoutLoggingSyntheticValue(com.chimali.fido2.data.transport.CtapHidRequestOwnerJobCancellationT122ProbeTest)

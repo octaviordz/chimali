@@ -1,0 +1,722 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="92" failures="33" errors="0" skipped="7" time="0.000" timestamp="2026-11-26T15:50:32" hostname="localhost">
+  <testsuite name="com.chimali.fido2.Fido2SettingsMigrationTest" tests="1" failures="0" errors="0" skipped="0" time="1.623" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="testMigrationFromEncryptedSharedPreferencesToDataStore" classname="com.chimali.fido2.Fido2SettingsMigrationTest" time="1.623" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.CredentialPersistenceCeremonyTest" tests="2" failures="0" errors="0" skipped="0" time="10.048" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="persistentCeremoniesRecoverForEverySupportedSignatureAlgorithm" classname="com.chimali.fido2.data.crypto.CredentialPersistenceCeremonyTest" time="7.550" />
+    <testcase name="p256RegistrationAndAssertionRecoverFromEncryptedEventAndProjectionStores" classname="com.chimali.fido2.data.crypto.CredentialPersistenceCeremonyTest" time="2.498" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.CredentialProcessRestartTest" tests="3" failures="0" errors="0" skipped="0" time="0.025" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="cleanSyntheticRestartFixture" classname="com.chimali.fido2.data.crypto.CredentialProcessRestartTest" time="0.005" />
+    <testcase name="recoverAndSignAfterOperatingSystemProcessRestart" classname="com.chimali.fido2.data.crypto.CredentialProcessRestartTest" time="0.006" />
+    <testcase name="prepareSyntheticCredentialForRestartRecovery" classname="com.chimali.fido2.data.crypto.CredentialProcessRestartTest" time="0.014" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" tests="7" failures="0" errors="0" skipped="0" time="6.062" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="foregroundOwnerCanEndWhileAuthenticatorOwnerKeepsWalletSessionAlive" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.496" />
+    <testcase name="replacingEncryptedWalletFencesAdmittedAndroidProviderOwner" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.630" />
+    <testcase name="androidProvidersGenerateAndVerifyAllSupportedCredentialSignatures" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="1.193" />
+    <testcase name="encryptedProjectionReplacementRollsBackEarlierDeletionWhenInsertFails" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.990" />
+    <testcase name="severeMemoryTrimLevelsFenceWalletOwnersAndPermitEncryptedReconstruction" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="1.278" />
+    <testcase name="emptyEncryptedRecoveryStoreInitializesAndReconstructsTheSameWalletAndDatabase" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="1.096" />
+    <testcase name="generationFenceDiscardsSynchronousP256DerivationResult" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.379" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" tests="6" failures="0" errors="0" skipped="0" time="5.626" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="legacyValueTakesPrecedenceAndMigrationPreservesUnrelatedPreferences" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.854" />
+    <testcase name="concurrentCurrentValueLookupsReturnTheStoredValue" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.869" />
+    <testcase name="concurrentLegacyMigrationPreservesTheValueAndRemovesTheLegacyKey" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="1.004" />
+    <testcase name="unavailableLegacyPreferencesFallBackToTheCurrentDataStoreValue" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.769" />
+    <testcase name="defaultAndCurrentValuesRemainStableAcrossRepositoryInstances" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="1.245" />
+    <testcase name="failedMigrationWriteLeavesLegacyValueAvailableForRetry" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.885" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.BluetoothHidTransportDisconnectDeviceTest" tests="1" failures="0" errors="0" skipped="0" time="0.525" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="hidDisconnectCancelsPendingAuthenticationAndErasesTheProductionWalletOwner" classname="com.chimali.fido2.data.transport.BluetoothHidTransportDisconnectDeviceTest" time="0.525" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest" tests="1" failures="1" errors="0" skipped="0" time="12.258" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="activeAuthenticatorAdvertisesTheFidoServiceUuid" classname="com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest" time="12.258">
+      <failure>java.lang.AssertionError: Observed 0 nearby BLE results, but no device advertised 0000fffd-0000-1000-8000-00805f9b34fb within 12000ms
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest.activeAuthenticatorAdvertisesTheFidoServiceUuid(FidoBleAdvertiserDiscoveryDeviceTest.kt:95)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.FidoBlePhysicalCorpusClientDeviceTest" tests="1" failures="0" errors="0" skipped="1" time="0.043" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="authenticatedAsusCentralComparesPhysicalCorpusAndTwoHundredFiftySuccessors" classname="com.chimali.fido2.data.transport.FidoBlePhysicalCorpusClientDeviceTest" time="0.043">
+      <skipped>org.junit.AssumptionViolatedException: Set runFidoBlePhysicalCorpusClient=true only on the separate Android GATT central.
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.data.transport.FidoBlePhysicalCorpusClientDeviceTest$authenticatedAsusCentralComparesPhysicalCorpusAndTwoHundredFiftySuccessors$1.invokeSuspend(FidoBlePhysicalCorpusClientDeviceTest.kt:57)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.data.transport.FidoBlePhysicalCorpusClientDeviceTest.authenticatedAsusCentralComparesPhysicalCorpusAndTwoHundredFiftySuccessors(FidoBlePhysicalCorpusClientDeviceTest.kt:56)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:299)
+	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:293)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.lang.Thread.run(Thread.java:919)
+</skipped>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest" tests="2" failures="0" errors="0" skipped="2" time="0.043" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="authenticatedRemoteGattLinkTransportsCorpusAndInterruptedRequestRecovery" classname="com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest" time="0.031">
+      <skipped>org.junit.AssumptionViolatedException: Set runFidoBlePhysicalCorpusServer=true only on the ASUS FIDO BLE test endpoint.
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest$authenticatedRemoteGattLinkTransportsCorpusAndInterruptedRequestRecovery$1.invokeSuspend(FidoBleReconnectStressDeviceTest.kt:146)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest.authenticatedRemoteGattLinkTransportsCorpusAndInterruptedRequestRecovery(FidoBleReconnectStressDeviceTest.kt:145)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:299)
+	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:293)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.lang.Thread.run(Thread.java:919)
+</skipped>
+    </testcase>
+    <testcase name="remoteFidoGattServiceSupportsFiftyDiscoverDisconnectReconnectCycles" classname="com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest" time="0.012">
+      <skipped>org.junit.AssumptionViolatedException: Set runFidoBleReconnectStress=true when running this test on one selected phone with a separate FIDO BLE advertiser; the regular connected suite should not initiate this multi-device stress run.
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest.remoteFidoGattServiceSupportsFiftyDiscoverDisconnectReconnectCycles(FidoBleReconnectStressDeviceTest.kt:81)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:299)
+	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:293)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.lang.Thread.run(Thread.java:919)
+</skipped>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" tests="4" failures="0" errors="0" skipped="0" time="2.855" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="controlPointAndNotificationConfigurationRequireMitmEncryption" classname="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" time="0.025" />
+    <testcase name="androidGattHostRegistersBothServicesBeforeReportingReady" classname="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" time="0.129" />
+    <testcase name="deviceInformationServiceExposesGenericReadableProductCharacteristics" classname="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" time="0.009" />
+    <testcase name="pairingFailureRejectsControlPointWriteBeforePacketAdmission" classname="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" time="2.692" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.NordicBleLegacyAdvertisingDeviceTest" tests="1" failures="0" errors="0" skipped="0" time="0.107" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="connectableLegacyAdvertisingStartsOnApi28Plus" classname="com.chimali.fido2.data.transport.NordicBleLegacyAdvertisingDeviceTest" time="0.107" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.domain.service.impl.UserVerificationServiceDeviceTest" tests="2" failures="0" errors="0" skipped="0" time="0.037" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="fidoPromptConfigurationBuildsForThisAndroidVersion" classname="com.chimali.fido2.domain.service.impl.UserVerificationServiceDeviceTest" time="0.009" />
+    <testcase name="deviceCredentialAvailabilityMatchesAndroidPlatformSupport" classname="com.chimali.fido2.domain.service.impl.UserVerificationServiceDeviceTest" time="0.028" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.performance.AndroidMeasurementReportTest" tests="5" failures="0" errors="0" skipped="0" time="0.193" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="performanceFailureAndIncompleteEvidenceRemainVisibleTogether" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.062" />
+    <testcase name="thresholdEqualityIsDeviceFailAndRetainsMeasurements" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.046" />
+    <testcase name="orphanedOperationAssessmentMakesReportIncomplete" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.009" />
+    <testcase name="missingContinuityEvidenceRemainsIncomplete" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.044" />
+    <testcase name="deviceReportPassesOnlyWhenEveryOccurrenceIsBelowBudget" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.032" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.performance.AndroidSimulatedLatencyAssessmentTest" tests="1" failures="0" errors="0" skipped="0" time="17.728" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="runAndroidSimulatedAssessmentAndPersistSyntheticEvidence" classname="com.chimali.fido2.performance.AndroidSimulatedLatencyAssessmentTest" time="17.728" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.performance.AndroidTimingAssessmentTest" tests="4" failures="0" errors="0" skipped="0" time="0.007" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="realPrimaryAndElapsedRealtimeClocksProduceRetainedDeltas" classname="com.chimali.fido2.performance.AndroidTimingAssessmentTest" time="0.002" />
+    <testcase name="overlappingExclusionsAreSubtractedOnlyOnce" classname="com.chimali.fido2.performance.AndroidTimingAssessmentTest" time="0.001" />
+    <testcase name="boundaryDivergenceIsValidAndUnavailableSourceIsIncomplete" classname="com.chimali.fido2.performance.AndroidTimingAssessmentTest" time="0.003" />
+    <testcase name="divergenceBeyondFiveMillisecondsIsIncompleteInEitherDirection" classname="com.chimali.fido2.performance.AndroidTimingAssessmentTest" time="0.001" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest" tests="4" failures="4" errors="0" skipped="0" time="4.851" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="fullFlow_consentToProcessingShowsProgressIndicator" classname="com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest" time="2.661">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@413a5ef has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest.clearRegistrationFixtures(RegistrationFlowIntegrationTest.kt:50)
+</failure>
+    </testcase>
+    <testcase name="cancelFlow_dismissesAndCallsOnCancel" classname="com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest" time="0.871">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@7daad1 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest.clearRegistrationFixtures(RegistrationFlowIntegrationTest.kt:50)
+</failure>
+    </testcase>
+    <testcase name="errorRetryFlow_showsRetryButtonAndErrorsAreRecoverable" classname="com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest" time="0.746">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@a74ed6b has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest.clearRegistrationFixtures(RegistrationFlowIntegrationTest.kt:50)
+</failure>
+    </testcase>
+    <testcase name="successStateDisplaysPasskeyCreatedMessage" classname="com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest" time="0.573">
+      <failure>java.lang.IllegalArgumentException: CredentialId must be valid Base64URL
+	at com.chimali.core.domain.valueobject.CredentialId$Companion.decodeAndValidate(CredentialId.kt:116)
+	at com.chimali.core.domain.valueobject.CredentialId$Companion.withDecodedBytes$domain(CredentialId.kt:100)
+	at com.chimali.core.domain.valueobject.CredentialId$Companion.fromEncoded-2Px2Dz4(CredentialId.kt:92)
+	at com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest.successStateDisplaysPasskeyCreatedMessage(RegistrationFlowIntegrationTest.kt:134)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.management.CredentialListScreenTest" tests="3" failures="1" errors="0" skipped="0" time="4.663" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="screen_displaysEmptyState_whenNoCredentials" classname="com.chimali.fido2.presentation.management.CredentialListScreenTest" time="1.625">
+      <failure>java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'No passkeys found.' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.chimali.fido2.presentation.management.CredentialListScreenTest.screen_displaysEmptyState_whenNoCredentials(CredentialListScreenTest.kt:113)
+</failure>
+    </testcase>
+    <testcase name="screen_displaysCredentials_whenAvailable" classname="com.chimali.fido2.presentation.management.CredentialListScreenTest" time="1.379" />
+    <testcase name="screen_showsDeleteDialog_whenDeleteIconClicked" classname="com.chimali.fido2.presentation.management.CredentialListScreenTest" time="1.659" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" tests="7" failures="7" errors="0" skipped="0" time="4.952" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="awaitingBiometric_showsVerifyingIdentity" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.674">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@d08878f has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest.clearSyntheticConsentState(AuthenticationPromptScreenTest.kt:48)
+</failure>
+    </testcase>
+    <testcase name="awaitingUserConsent_displaysRpIdAndConfirmButton" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.757">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@9737aaa has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest.clearSyntheticConsentState(AuthenticationPromptScreenTest.kt:48)
+</failure>
+    </testcase>
+    <testcase name="processingState_showsProgressIndicator" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.686">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@8c77a5c has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest.clearSyntheticConsentState(AuthenticationPromptScreenTest.kt:48)
+</failure>
+    </testcase>
+    <testcase name="awaitingUserConsent_showsMultiplePasskeysHint" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.711">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@cfe91c6 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest.clearSyntheticConsentState(AuthenticationPromptScreenTest.kt:48)
+</failure>
+    </testcase>
+    <testcase name="successState_showsSignedInMessage" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.694">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@86bda56 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest.clearSyntheticConsentState(AuthenticationPromptScreenTest.kt:48)
+</failure>
+    </testcase>
+    <testcase name="errorState_showsErrorMessageAndRetryButton" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.778">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@7b156c7 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest.clearSyntheticConsentState(AuthenticationPromptScreenTest.kt:48)
+</failure>
+    </testcase>
+    <testcase name="nonRetryableError_hidesRetryButton" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.652">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@15a1f67 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest.clearSyntheticConsentState(AuthenticationPromptScreenTest.kt:48)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" tests="9" failures="8" errors="0" skipped="0" time="7.855" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="pairedDeviceWithoutAliasUsesFallbackNameAndIconClass" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.791">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@2939537 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest.disposeSyntheticDeviceUi(AuthenticatorDashboardComponentsTest.kt:39)
+</failure>
+    </testcase>
+    <testcase name="transportButtonUsesStartAndStopLabelsAndInvokesToggle" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="1.442">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@5b70261 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest.disposeSyntheticDeviceUi(AuthenticatorDashboardComponentsTest.kt:39)
+</failure>
+    </testcase>
+    <testcase name="emptyPairedDeviceListHidesTheDevicesHeading" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.585">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@188e50c has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest.disposeSyntheticDeviceUi(AuthenticatorDashboardComponentsTest.kt:39)
+</failure>
+    </testcase>
+    <testcase name="pairedDeviceRowsRenderNamesAndInvokeEditAndConnectActions" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.911">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@64d7899 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest.disposeSyntheticDeviceUi(AuthenticatorDashboardComponentsTest.kt:39)
+</failure>
+    </testcase>
+    <testcase name="pairingRecoveryDialogExposesBluetoothSettingsAndRetryActions" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.975">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@6258ed7 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest.disposeSyntheticDeviceUi(AuthenticatorDashboardComponentsTest.kt:39)
+</failure>
+    </testcase>
+    <testcase name="pairedDeviceIconFallbackAndWearableClassesAreRendered" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.858">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@7902b15 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest.disposeSyntheticDeviceUi(AuthenticatorDashboardComponentsTest.kt:39)
+</failure>
+    </testcase>
+    <testcase name="statusIndicatorRendersEveryConnectionStateAndAdvertisingMode" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="1.145">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@1996778 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest.disposeSyntheticDeviceUi(AuthenticatorDashboardComponentsTest.kt:39)
+</failure>
+    </testcase>
+    <testcase name="pairingHelpButtonInvokesItsAccessibleAction" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.611">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@6f9c202 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest.disposeSyntheticDeviceUi(AuthenticatorDashboardComponentsTest.kt:39)
+</failure>
+    </testcase>
+    <testcase name="pairingHelpIsAvailableWhenBleIsIdleAdvertisingOrErrored" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.537" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.CredentialDisplayNameTest" tests="2" failures="2" errors="0" skipped="0" time="1.195" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="displayName_64ByteAscii_rendersWithoutTruncation" classname="com.chimali.fido2.presentation.ui.CredentialDisplayNameTest" time="0.597">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@839bc4 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.CredentialDisplayNameTest.disposeSyntheticDisplayNames(CredentialDisplayNameTest.kt:28)
+</failure>
+    </testcase>
+    <testcase name="twoCredentials_differingAfterPosition32_areDisplayedDistinctly" classname="com.chimali.fido2.presentation.ui.CredentialDisplayNameTest" time="0.598">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@935da17 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.CredentialDisplayNameTest.disposeSyntheticDisplayNames(CredentialDisplayNameTest.kt:28)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" tests="6" failures="0" errors="0" skipped="0" time="28.847" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="masterSeedScreenRevealsAfterAuthenticationAndErasesOnDisposal" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="1.738" />
+    <testcase name="manualRecoveryDisablesImeLearningAutofillAndExtractedText" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="3.572" />
+    <testcase name="mnemonicGridItemsHaveMergedDescendants" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="1.208" />
+    <testcase name="qrHideAndClearUseExplicitUserActions" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="1.995" />
+    <testcase name="devToolsTitlesHaveHeadingRole" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="0.742" />
+    <testcase name="manualRecoveryTransfersOneMutablePhraseBuffer" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="19.592" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.EditPairedDeviceScreenLifecycleTest" tests="1" failures="0" errors="0" skipped="0" time="3.676" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="clearsUnsubmittedAliasDraftWhenStoppedAndRestoresPersistedAliasOnResume" classname="com.chimali.fido2.presentation.ui.EditPairedDeviceScreenLifecycleTest" time="3.676" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.LifecycleClearedStateTest" tests="1" failures="0" errors="0" skipped="0" time="2.716" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="stopsDisplayingAndReleasesLastStateValueWhenLifecycleStops" classname="com.chimali.fido2.presentation.ui.LifecycleClearedStateTest" time="2.716" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.PairedDevicesSectionLifecycleTest" tests="1" failures="0" errors="0" skipped="0" time="2.757" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="stoppingScreenCancelsRemovalSnackbarAndRestoresDevice" classname="com.chimali.fido2.presentation.ui.PairedDevicesSectionLifecycleTest" time="2.757" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" tests="8" failures="8" errors="0" skipped="0" time="5.439" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="showsRpNameAndUserNameInConsentState" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.767">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@1ec2238 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest.clearSyntheticConsentState(RegistrationPromptScreenTest.kt:54)
+</failure>
+    </testcase>
+    <testcase name="showsErrorMessageInErrorState" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.702">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@4a9eb3e has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest.clearSyntheticConsentState(RegistrationPromptScreenTest.kt:54)
+</failure>
+    </testcase>
+    <testcase name="showsCreatePasskeyButtonAndCancelButtonInConsentState" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.717">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@d4cff0c has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest.clearSyntheticConsentState(RegistrationPromptScreenTest.kt:54)
+</failure>
+    </testcase>
+    <testcase name="rpAndUserCardsHaveMergedDescendantsForTalkBack" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.656">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@b49e15a has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest.clearSyntheticConsentState(RegistrationPromptScreenTest.kt:54)
+</failure>
+    </testcase>
+    <testcase name="hidesRetryButtonForNonRetryableErrors" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.639">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@ecadcd8 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest.clearSyntheticConsentState(RegistrationPromptScreenTest.kt:54)
+</failure>
+    </testcase>
+    <testcase name="cancelButtonClickTriggersOnCancelCallback" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.672">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@6f15a26 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest.clearSyntheticConsentState(RegistrationPromptScreenTest.kt:54)
+</failure>
+    </testcase>
+    <testcase name="confirmButtonClickTriggersOnConfirmCallback" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.676">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@24fbd76 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest.clearSyntheticConsentState(RegistrationPromptScreenTest.kt:54)
+</failure>
+    </testcase>
+    <testcase name="showsProgressIndicatorInProcessingState" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.610">
+      <failure>java.lang.IllegalStateException: androidx.activity.ComponentActivity@2227581 has already set content. If you have populated the Activity with a ComposeView, make sure to call setContent on that ComposeView instead of on the test rule; and make sure that that call to `setContent {}` is done after the ComposeTestRule has run
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.setContent(ComposeUiTest.android.kt:922)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.setContent(AndroidComposeTestRule.android.kt:524)
+	at com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest.clearSyntheticConsentState(RegistrationPromptScreenTest.kt:54)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.TransportSettingsDuringCeremonyTest" tests="2" failures="0" errors="0" skipped="0" time="1.427" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="registrationConsentOpensTransportSettingsWithoutConfirmingOrCancelling" classname="com.chimali.fido2.presentation.ui.TransportSettingsDuringCeremonyTest" time="0.730" />
+    <testcase name="authenticationConsentOpensTransportSettingsWithoutConfirmingOrCancelling" classname="com.chimali.fido2.presentation.ui.TransportSettingsDuringCeremonyTest" time="0.697" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest" tests="2" failures="1" errors="0" skipped="0" time="0.028" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="cleanupRemovesSyntheticAuthenticationNotificationFromAndroidManager" classname="com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest" time="0.007">
+      <failure>java.lang.AssertionError: Fresh-process cleanup left notifications active: com.chimali.fido2.test/1002/null
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest.cleanupRemovesSyntheticAuthenticationNotificationFromAndroidManager(Fido2AuthNotificationPrivacyDeviceTest.kt:93)
+</failure>
+    </testcase>
+    <testcase name="authenticationNotificationUsesRedactedPublicVersion" classname="com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest" time="0.021" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.util.performance.EmpiricalCalibrationDeviceTest" tests="1" failures="0" errors="0" skipped="1" time="0.017" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="collectOneIndependentStatisticalHoldoutSession" classname="com.chimali.fido2.util.performance.EmpiricalCalibrationDeviceTest" time="0.017">
+      <skipped>org.junit.AssumptionViolatedException: Start Perfetto with com.chimali.fido2.test in atrace_apps
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.util.performance.EmpiricalCalibrationDeviceTest$collectOneIndependentStatisticalHoldoutSession$1.invokeSuspend(EmpiricalCalibrationDeviceTest.kt:31)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.util.performance.EmpiricalCalibrationDeviceTest.collectOneIndependentStatisticalHoldoutSession(EmpiricalCalibrationDeviceTest.kt:26)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2202)
+</skipped>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.util.performance.FilteredMeasurementPilotDeviceTest" tests="1" failures="0" errors="0" skipped="1" time="0.007" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="collectOnePilotSession" classname="com.chimali.fido2.util.performance.FilteredMeasurementPilotDeviceTest" time="0.007">
+      <skipped>org.junit.AssumptionViolatedException: Android Q and enabled tracing required
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.util.performance.FilteredMeasurementPilotDeviceTest$collectOnePilotSession$1.invokeSuspend(FilteredMeasurementPilotDeviceTest.kt:25)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.util.performance.FilteredMeasurementPilotDeviceTest.collectOnePilotSession(FilteredMeasurementPilotDeviceTest.kt:24)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2202)
+</skipped>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.util.performance.LowerOverheadControlExplorationDeviceTest" tests="1" failures="1" errors="0" skipped="0" time="0.009" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="collectMatchedControls" classname="com.chimali.fido2.util.performance.LowerOverheadControlExplorationDeviceTest" time="0.009">
+      <failure>java.lang.IllegalStateException: Android Q and enabled tracing required
+	at com.chimali.fido2.util.performance.LowerOverheadControlExplorationDeviceTest$collectMatchedControls$1.invokeSuspend(LowerOverheadControlExplorationDeviceTest.kt:28)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.util.performance.LowerOverheadControlExplorationDeviceTest.collectMatchedControls(LowerOverheadControlExplorationDeviceTest.kt:27)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.util.performance.PerformanceTraceDeviceTest" tests="1" failures="0" errors="0" skipped="1" time="0.009" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="syntheticLookupEmitsAndPairsAndroidTraceLifecycleWhenTracingIsEnabled" classname="com.chimali.fido2.util.performance.PerformanceTraceDeviceTest" time="0.009">
+      <skipped>org.junit.AssumptionViolatedException: Start Perfetto with this test app in atrace_apps
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.util.performance.PerformanceTraceDeviceTest$syntheticLookupEmitsAndPairsAndroidTraceLifecycleWhenTracingIsEnabled$1.invokeSuspend(PerformanceTraceDeviceTest.kt:26)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.util.performance.PerformanceTraceDeviceTest.syntheticLookupEmitsAndPairsAndroidTraceLifecycleWhenTracingIsEnabled(PerformanceTraceDeviceTest.kt:21)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2202)
+</skipped>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.util.performance.TraceOverheadExplorationDeviceTest" tests="1" failures="0" errors="0" skipped="1" time="0.009" timestamp="2026-11-26T15:50:32" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="collectMatchedControls" classname="com.chimali.fido2.util.performance.TraceOverheadExplorationDeviceTest" time="0.009">
+      <skipped>org.junit.AssumptionViolatedException: Android Q and enabled tracing required
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.util.performance.TraceOverheadExplorationDeviceTest$collectMatchedControls$1.invokeSuspend(TraceOverheadExplorationDeviceTest.kt:25)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.util.performance.TraceOverheadExplorationDeviceTest.collectMatchedControls(TraceOverheadExplorationDeviceTest.kt:24)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2202)
+</skipped>
+    </testcase>
+  </testsuite>
+</testsuites>

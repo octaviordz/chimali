@@ -1,0 +1,5 @@
+TIME PID PID I TestRunner: started: proseSensitiveValuesAreRedactedInConfiguredDebugFileAndLogcat(com.chimali.security.T122ProseScrubberDiagnosticTest)
+TIME PID PID I Fido2   : SEC065 run=SEC065_RUN_PROSE_SYNTH_20261124 password=[REDACTED]
+TIME PID PID W Fido2   : SEC065 run=SEC065_RUN_PROSE_SYNTH_20261124 seed=[REDACTED]
+TIME PID PID E SELinux : avc:  denied  { find } for interface=vendor.qti.hardware.servicetracker::IServicetracker sid=u:r:system_server:s0 pid=1664 scontext=u:r:system_server:s0 tcontext=u:object_r:default_android_hwservice:s0 tclass=hwservice_manager permissive=0
+TIME PID PID I TestRunner: finished: proseSensitiveValuesAreRedactedInConfiguredDebugFileAndLogcat(com.chimali.security.T122ProseScrubberDiagnosticTest)

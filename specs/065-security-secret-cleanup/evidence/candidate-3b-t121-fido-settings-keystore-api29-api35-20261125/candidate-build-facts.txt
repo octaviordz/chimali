@@ -1,0 +1,10 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Source test: feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/repository/Fido2SettingsRepositoryTest.kt
+Source test SHA-256: 65E599DFA0CFC3A76E9C734E1CC6C5DA5B3B1EACCE1EC7E1A667116242387623
+APK: feature/fido2/build/outputs/apk/androidTest/fido2-androidTest.apk
+APK applicationId and instrumentation target: com.chimali.fido2.test
+APK SHA-256: 78FD10F7EC8ED42714450EEC533115A904584AC955ADFAB37D231D5DE470C0ED
+APK size: 163,205,324 bytes
+
+The instrumentation target was absent before install on both devices. The test APK is isolated from production package com.chimali. All test-runner cases passed; the APK was then uninstalled on both devices and package absence was verified.

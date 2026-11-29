@@ -1,0 +1,3 @@
+     56 files/logs/fido2_crash_log.txt
+5898568 files/logs/fido2_crash_log.bak
+5898624 total

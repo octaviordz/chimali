@@ -1,0 +1,5 @@
+Build: :app:assembleDiagnosticRelease :app:packageDiagnosticReleaseAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticRelease. No sink or lifecycle keep rules were added.
+adb -s 2ac6876 shell atrace --async_start -a com.chimali.diagnosticrelease sched
+adb -s 2ac6876 shell am instrument -w -e class com.chimali.security.AndroidLookupTraceR8MappedReleaseProbeTest com.chimali.diagnosticrelease.test/androidx.test.runner.AndroidJUnitRunner
+adb -s 2ac6876 shell atrace --async_stop
+Uninstall com.chimali.diagnosticrelease and com.chimali.diagnosticrelease.test.

@@ -1,0 +1,10 @@
+API 29 — physical Xiaomi Mi A2 (Android 10)
+Test: initChannelAssignmentDiagnosticOmitsBroadcastChannelAndNonce — passed (see retained XML).
+Observed: a synthetic CTAPHID_INIT request with an eight-byte synthetic nonce passed through the candidate parser, processReport(), and INIT dispatcher. The fixed “CTAPHID_INIT: channel assigned” message appeared in configured private output and process Logcat.
+Marker check: broadcast CID FFFFFFFF and nonce hex 5345433036357A7A absent from both checked destinations.
+
+API 35 — Android 15 AOSP emulator
+Test: initChannelAssignmentDiagnosticOmitsBroadcastChannelAndNonce — passed (see retained XML).
+Observed and marker check: same result as API 29.
+
+The host request and session were synthetic; the transport had no active HID sender, so response handoff is not claimed. No Bluetooth adapter, profile, host or radio was accessed. Raw private logs and full raw Logcat were not retained.

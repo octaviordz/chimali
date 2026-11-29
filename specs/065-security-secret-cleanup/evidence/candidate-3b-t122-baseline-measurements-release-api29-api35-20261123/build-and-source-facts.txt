@@ -1,0 +1,8 @@
+Build command: .\gradlew.bat :app:assembleDiagnosticRelease :app:packageDiagnosticReleaseAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticRelease --console=plain
+App APK SHA-256: 0F4C28D699F4904FEE5AE584205CFDC83C18329D55BE4E6A8F34061DBC4BD8DD
+Instrumentation APK SHA-256: 0C1F97A033D323E0027737C079EE52EB940E98BFF82E19BAD186D4526BDC5886
+Probe source SHA-256: 908ED1CF86FEF7BC1D25BE268D7D55C124626CF60EF0F49112DFB030AA17B31F
+Instrumentation: com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest#directPerformanceLogcatSinkEmitsOnlyFixedOperationAndTimingFields
+
+Production source SHA-256: 50F7AB766B915C76EBEA8C08CD56205FA76F37F2056CEF68BD6D13B1AF0F0119
+Manifest check: apkanalyzer manifest print app/build/outputs/apk/diagnosticRelease/app-diagnosticRelease.apk (no android:debuggable attribute; Android default is false)

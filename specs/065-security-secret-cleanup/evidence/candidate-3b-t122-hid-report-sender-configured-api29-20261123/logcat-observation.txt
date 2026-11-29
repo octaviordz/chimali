@@ -1,0 +1,6 @@
+Device: Xiaomi Mi A2, Android 10/API 29 (serial 2ac6876)
+Filter: process Logcat captured immediately after isolated instrumentation run
+Observed configured Fido2Initializer Logcat output:
+E/Fido2 (21116): Failed to send HID report
+Synthetic driver exception marker present in filtered Logcat: no
+The instrumentation assertions also verified that the app-private crash log contained the fixed failure label and omitted the synthetic exception detail; enqueueAndAwait returned false.

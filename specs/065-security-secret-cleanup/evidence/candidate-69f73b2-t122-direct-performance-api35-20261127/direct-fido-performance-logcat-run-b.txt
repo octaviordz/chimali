@@ -1,0 +1,8 @@
+
+com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest:.
+
+Time: 1.568
+
+OK (1 test)
+
+

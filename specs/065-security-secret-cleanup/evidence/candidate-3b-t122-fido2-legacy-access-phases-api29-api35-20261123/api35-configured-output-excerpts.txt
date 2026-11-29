@@ -1,0 +1,3 @@
+11-23 21:27:10.991 23809 23824 I TestRunner: started: containsFailureUsesFixedFallbackAndInvalidatesCache(com.chimali.fido2.data.repository.Fido2SettingsLegacyAccessPhasesT122DeviceTest)
+11-23 21:27:11.361 23809 23824 E Fido2   : Failed to read legacy EncryptedSharedPreferences for FIDO2 settings — treating as missing
+11-23 21:27:11.727 23809 23824 I TestRunner: finished: containsFailureUsesFixedFallbackAndInvalidatesCache(com.chimali.fido2.data.repository.Fido2SettingsLegacyAccessPhasesT122DeviceTest)

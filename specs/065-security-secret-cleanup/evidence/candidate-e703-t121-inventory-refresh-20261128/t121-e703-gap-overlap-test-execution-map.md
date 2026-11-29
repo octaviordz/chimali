@@ -1,0 +1,7 @@
+# Candidate-e703 test execution mapping for T121 changed historical-gap rows
+
+The refreshed T121 delta contains 12 existing usages that overlap the historical gap register. The full candidate-e703 Feature 058 capture `360623b6-ee54-4bfc-9f16-30d54583fb6e` includes matching execution reports for nine of those 12 usage rows (seven unique suites, 40 reported cases, all passing), while three have no matching suite XML in the retained bundle. Detailed IDs, source hashes, suite mapping, environment, and per-report hash are in `t121-e703-gap-overlap-test-execution-map.csv`.
+
+This is a test-execution crosswalk only. It does **not** satisfy the missing independent owner/outcome review, assertion adequacy, production runtime, heap/provider/native, OEM, or terminal-event evidence for the 347-row gap set. Rows with no matching report remain without current-candidate execution evidence in this capture. Rows with a matching suite remain open for reviewer confirmation that the specific source usage and asserted behavior address the recorded gap.
+
+The connected report is the candidate capture's FIDO2 API 35 emulator report; SHA-256 18b7bd3c56ba743983d477142ced6f85f9d3e230d949ca1558636b5fa30c94ff. It includes the mapped FIDO2 suites and reports zero failures/errors/skips. The host report for BIP39 master seed generation reports 14 tests and zero failures/errors/skips; SHA-256 51782eec3f55a183617a2d6b6521b8b1b21cdb80c62734d9f5677062e2eed198. Both are copied into this review sidecar. No tests were run to create this mapping.

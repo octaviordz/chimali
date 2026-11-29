@@ -1,0 +1,4 @@
+11-24 09:11:37.467 32622 32636 I T122ProbeEvidence: scenario=retryFailures private-fixed-count=3
+11-24 09:11:37.467 32622 32636 I T122ProbeEvidence: scenario=retryFailures target-logcat-fixed-count=0
+11-24 09:11:37.407 32622 32636 I T122ProbeEvidence: scenario=stopDisconnectFailure private-fixed-count=1
+11-24 09:11:37.407 32622 32636 I T122ProbeEvidence: scenario=stopDisconnectFailure target-logcat-fixed-count=0

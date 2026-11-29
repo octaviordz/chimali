@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T15:11:38" hostname="localhost">
+  <testsuite name="com.chimali.security.T122TransportFailureDiagnosticReleaseProbeTest" tests="2" failures="0" errors="0" skipped="0" time="0.177" timestamp="2026-11-24T15:11:38" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="stopDisconnectFailureStaysPrivateAndFixed" classname="com.chimali.security.T122TransportFailureDiagnosticReleaseProbeTest" time="0.123" />
+    <testcase name="retryCleanupAndReconnectFailuresStayPrivateAndFixed" classname="com.chimali.security.T122TransportFailureDiagnosticReleaseProbeTest" time="0.054" />
+  </testsuite>
+</testsuites>

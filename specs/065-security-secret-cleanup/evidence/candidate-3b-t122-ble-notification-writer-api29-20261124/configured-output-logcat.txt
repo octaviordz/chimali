@@ -1,0 +1,13 @@
+Run ID: SEC065_RUN_T122_BLE_WRITER_1795550913074
+PID: 18498
+
+11-24 13:08:33.081 18498 18521 I SEC065-T122-BleWriter: SEC065_RUN_T122_BLE_WRITER_1795550913074-BEGIN
+11-24 13:08:33.085 18498 18521 W Fido2   : BleNotificationWriter: Queue capacity exceeded (0 + 1027 > 1026); aborting session
+11-24 13:08:33.094 18498 18521 D Fido2   : BleNotificationWriter: Coalesced keepalive in queue
+11-24 13:08:33.094 18498 18521 D Fido2   : BleNotificationWriter: Keepalive suppressed during response delivery
+11-24 13:08:33.300 18498 18521 E Fido2   : BleNotificationWriter: GATT notification send failed — stalling session
+11-24 13:08:33.312 18498 18521 E Fido2   : BleNotificationWriter: Delivery callback failed
+11-24 13:08:33.329 18498 18533 E Fido2   : BleNotificationWriter: Failed to initiate GATT notification
+11-24 13:08:33.486 18498 18532 E Fido2   : BleNotificationWriter: GATT notification initiation failed
+11-24 13:08:38.644 18498 18524 E Fido2   : BleNotificationWriter: Notification timed out after 5000ms
+11-24 13:08:38.656 18498 18521 I SEC065-T122-BleWriter: SEC065_RUN_T122_BLE_WRITER_1795550913074-END

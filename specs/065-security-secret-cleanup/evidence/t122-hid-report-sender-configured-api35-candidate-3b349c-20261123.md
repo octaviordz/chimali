@@ -1,0 +1,9 @@
+# HID report sender diagnostic on configured Android destinations — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production emitter: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/HidReportSender.kt`, candidate SHA-256 `5cd0b00d1562499476aea397dc440d3e97d64b424dc82f53b24c03c43acc639b`.
+- Temporary exact-candidate instrumentation source: `evidence/candidate-3b-t122-hid-report-sender-configured-api35-20261123/HidReportSenderConfiguredT122DeviceTest.kt`, SHA-256 `A90A1B6BBE49522F92B0F8AA1D87247EE9852A6E1A1030BD73D52A74EE3F9347`. The injected `IOException` includes a synthetic detail marker; `enqueueAndAwait` must return false, the configured private log must contain the fixed error label without the marker, and cleanup stops the sender and scope.
+- Procedure: `:feature:fido2:connectedAndroidTest` filtered to `HidReportSenderConfiguredT122DeviceTest`, with test application ID `com.chimali.fido2.t122hid`; Android API 35 AOSP emulator `dev35_aosp_atd_x86_64_Pixel_2 (AVD)`.
+- Result: 1/1 passed. `Fido2Initializer` configured Logcat emitted only `Failed to send HID report`; the synthetic exception detail was absent. In-test assertions verified the same fixed-label/marker-absence properties in the app-private crash log.
+- XML: `evidence/candidate-3b-t122-hid-report-sender-configured-api35-20261123/TEST-API35-AVD.xml`, SHA-256 `E78DBCFA8127596CB620E6C5CE76A1B4339AECF04AD006BFA9FD8EFC77A6BB4E`.
+- Scope: Driver exception handling is covered through configured debug/test Logcat and private-file writers on one API 35 emulator. Bluetooth HID hardware, other queue/session outcomes, release routing, rotation/fallback and physical/OEM behavior remain UnVerified; T122 remains open. Temporary source was removed from the frozen candidate worktree after archiving.

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T12:41:17" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.AndroidGattHostRegistrationFailureT122DeviceTest" tests="2" failures="0" errors="0" skipped="0" time="5.363" timestamp="2026-11-24T12:41:17" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="addServiceFalseUsesFixedConfiguredStartupDiagnostic" classname="com.chimali.fido2.data.transport.AndroidGattHostRegistrationFailureT122DeviceTest" time="5.263" />
+    <testcase name="failedServiceAddedStatusUsesFixedConfiguredStartupDiagnostic" classname="com.chimali.fido2.data.transport.AndroidGattHostRegistrationFailureT122DeviceTest" time="0.100" />
+  </testsuite>
+</testsuites>

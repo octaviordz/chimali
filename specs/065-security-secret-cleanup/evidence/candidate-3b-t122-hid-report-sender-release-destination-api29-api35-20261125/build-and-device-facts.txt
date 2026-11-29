@@ -1,0 +1,12 @@
+Frozen candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Variant: diagnosticRelease (R8-minified, non-debuggable, resource-shrunk, development-signed diagnostic target; not production-signed)
+Task: :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.BluetoothHidReportSenderDiagnosticReleaseT122ProbeTest
+Devices: Mi A2 Android 10/API 29 (2ac6876); AOSP Android 15/API 35 emulator (emulator-5554)
+Result: 1/1 passed per device, no failures/errors/skips.
+Application APK SHA-256: fd031684ab1b8c740bde28876914d17eeda24b7889bf439d1b44b4f6e19cad7a
+Instrumentation APK SHA-256: f648fdfc54e17815d18c26aede430ed971d38a14cde3ec74eca18e209b52e156
+Candidate BluetoothHidReportSender.kt SHA-256: c649136713b365ca23a536f1e365143edf662b9cf691548551e01d98c680bfae
+Candidate Fido2Initializer.kt SHA-256: 8b352b6aaff0f3682e53336e8513b1b45de9e2810b6771a05335619c94e8c5db
+Candidate ChimaliApplication.kt SHA-256: be99800640df71415b346bed5b7972551e2a9839b37001188542b3df2349f7c5
+Temporary diagnostic R8 keep seams appended for BluetoothHidReportSender and Fido2Initializer to preserve the reflection probe target. Do not treat mapping behavior as the unmodified product shrink configuration.

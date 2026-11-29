@@ -1,0 +1,7 @@
+Sanitized failure summary from TEST-feature-fido2-androidDeviceTest-API35.xml:
+Total: 87 tests; 63 passed; 24 failed; 0 errors; 0 skipped.
+20 failures: Compose tests throw IllegalStateException because Activity content was already set.
+2 failures: Compose UI assertions did not find expected text.
+1 failure: synthetic credential ID fixture rejected as invalid Base64URL.
+1 failure: notification cleanup assertion still found a test notification.
+This summary is not a coverage pass; the complete test XML is retained alongside it.

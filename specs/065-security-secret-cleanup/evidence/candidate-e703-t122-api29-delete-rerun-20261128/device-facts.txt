@@ -1,0 +1,6 @@
+device=Mi A2
+adb_serial=2ac6876
+api_level=29
+android_release=10
+build_fingerprint=xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+security_patch=2021-07-01

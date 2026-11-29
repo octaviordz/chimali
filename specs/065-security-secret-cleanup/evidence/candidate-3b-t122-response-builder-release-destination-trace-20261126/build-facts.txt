@@ -1,0 +1,6 @@
+Candidate=3b349c903db7fa495133d29e71d9ebc802980ef0
+BuildCommand=./gradlew.bat :app:assembleRelease --no-daemon --console=plain
+BuildResult=BUILD SUCCESSFUL; release tasks UP-TO-DATE against the clean frozen-candidate checkout
+ReleaseAPK_SHA256=383BCDF4D4FE22D1397BA63566E943BBE7F7B34EABB2E447F59FF424A1C98F42
+ReleaseSigning=devRelease, not production signing
+Runtime=No APK installed or executed for this static trace

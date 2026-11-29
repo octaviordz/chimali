@@ -1,0 +1,1 @@
+11-23 13:18:20.293 20272 20352 E         : VaultRepositoryImpl: Aggregate execution failed while saving vault item

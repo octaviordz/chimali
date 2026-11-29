@@ -1,0 +1,8 @@
+11-23 09:57:26.893  1160  1245 I TestRunner: started: datastoreWriteFailureUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.repository.Fido2SettingsRepositoryConfiguredT122DeviceTest)
+11-23 09:57:26.902   767  2837 D vendor.qti.bluetooth@1.0-wake_lock: Release wakelock is released 
+11-23 09:57:26.937  1160  1245 W mali.fido2.tes: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (greylist, reflection, allowed)
+11-23 09:57:27.044  1160  1245 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 09:57:27.068  1160  1259 D Fido2   : BouncyCastle warm-up START
+11-23 09:57:27.072  1160  1259 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 09:57:27.083  1160  1245 E Fido2   : Failed to update transport preference
+11-23 09:57:27.108  1160  1245 I TestRunner: finished: datastoreWriteFailureUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.repository.Fido2SettingsRepositoryConfiguredT122DeviceTest)

@@ -1,0 +1,10 @@
+# Crash-writer fixed fallback output on physical devices — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Candidate source identities: `LocalCrashReportingLogWriter.kt` SHA-256 `ac8bb158f7ade974f93937006a50b839830be530e11a0ef8b547af3e43c32036`; `PrivacyScrubbingLogWriter.kt` `a85df698762a984a2eaf5d76f25b4312dc7535b79c79e8f3c91d38e6839e8518`; `PrivacyLogScrubber.kt` `b5105885eca0fcde0109fe8cfdc44f118837a25a888ca2f6720a5ef6059f7e48`.
+- Exact temporary probe source: `candidate-3b-t122-crash-log-fallback-api29-20261123/LocalCrashReportingFallbackT122ProbeTest.kt`, SHA-256 `EA2DA3DC26027C000ABF7E7DDC206B74E37B9A0A1DFB930B800A095A5A7EFC36`. It initialized Fido2 logging, directly exercised the same privacy wrapper and local writer with synthetic password/PIN messages plus synthetic throwables, and captured the writer's `System.err` fallback stream inside the isolated app process.
+- Two failure conditions were forced: a file path whose parent was a regular file, and a non-empty backup directory that caused rotation to fail. The observed fallback contained only fixed messages (`local log unavailable` or `write failed`, plus `log rotation failed`); it contained no synthetic marker, raw field text, throwable details or filesystem path. The failed-rotation case still wrote a privacy-scrubbed message to the current log.
+- Mi A2, Android 10/API 29: targeted instrumentation passed 1/1; output SHA-256 `6EB6A9DC9D0D3EC4E924CAD42C0AC1F4D633E986106664A4A6C05E9E40B61560`.
+- ASUS AI2302, Android 15/API 35: targeted instrumentation passed 1/1; output SHA-256 `A1EA5EEA6C871AF80A2C198150BF54F71D2A152F8C2FE9498D0692AF3908762B`.
+- Both runs used `com.chimali.fido2.t122fallback`, a unique temporary test package that was uninstalled after the run. No normal Chimali package or user logs were changed.
+- Scope is the fixed local-writer fallback path under two synthetic I/O failures on these debug/test devices. It does not cover release routing, asynchronous fallback behavior, or other emitters and sinks in T122.

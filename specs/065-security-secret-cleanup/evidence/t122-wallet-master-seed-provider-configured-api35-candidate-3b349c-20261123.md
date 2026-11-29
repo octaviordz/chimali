@@ -1,0 +1,9 @@
+# WalletMasterSeedProvider configured Logcat probe — 2026-11-23
+
+- Frozen product candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0; tree ea09d615a0386bf9ac4aef64b3356173d00e0774.
+- Production source: feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt, SHA-256 987ee0baa4ff9d2ade6285dd6e4152507bae1835ee55e0e3221fd72d4434f57e.
+- Probe: API 35 AOSP emulator dev35_aosp_atd_x86_64_Pixel_2 (AVD), Android debug/test instrumentation. Fido2Initializer.init configured the candidate logger; the test performed synthetic wallet initialization, read process-scoped Logcat and asserted that the fixed Wallet root initialized label appeared while the mnemonic and seed hex/Base64 markers did not.
+- Result: 1/1 passed. This covers the successful initialization diagnostic on this configured debug/test Logcat path only. It does not establish failure branches, release routing, physical/OEM output or private-file behavior.
+- Exact invocation: ANDROID_SERIAL=emulator-5554 .\gradlew.bat :feature:fido2:connectedAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.WalletMasterSeedConfiguredT122ProbeTest' --console=plain --no-daemon.
+- The temporary instrumentation source was removed from the candidate after capture; no product source was changed. Test source SHA-256 BF9C8A2ED9567CE6CAF4A0376F898696F30CDDC6AF60D0C856BE8E06B58C2684; JUnit XML SHA-256 EA7C85FF43ABCC04F17104016F89C8931D8D28173779270C8853ADD0BA7DF5DA; sanitized matching Logcat line SHA-256 AC082D80818D83182A6E99B4527C128E4C79C6D96C054FBFE7A718DE4FDC76D3.
+- Evidence: candidate-3b-t122-device-api35-results-20261123/TEST-WalletMasterSeedConfiguredT122ProbeTest.xml, candidate-3b-t122-device-api35-results-20261123/logcat-WalletMasterSeedConfiguredT122ProbeTest.txt, and t122-probe-sources-candidate-3b349c-20261123/WalletMasterSeedConfiguredT122ProbeTest.kt.

@@ -1,0 +1,2 @@
+2026-11-23T14:02:31.321255 E/Fido2: AndroidFidoBleGattServerHost: GATT server startup failed
+2026-11-23T14:03:01.296220 E/Fido2: AndroidFidoBleGattServerHost: GATT server startup failed

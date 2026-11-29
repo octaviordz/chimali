@@ -1,0 +1,3 @@
+E/Fido2   (15653): CredentialRepository: Failed to get credential by ID
+E/Fido2   (15653): CredentialRepository: Failed to get credentials for RP
+E/Fido2   (15653): CredentialRepository: Failed to read credential signing counter

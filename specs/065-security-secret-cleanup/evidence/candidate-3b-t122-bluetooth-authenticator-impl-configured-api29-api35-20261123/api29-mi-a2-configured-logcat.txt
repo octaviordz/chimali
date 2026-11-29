@@ -1,0 +1,1 @@
+E/Fido2   (29245): Bluetooth permission denied on init

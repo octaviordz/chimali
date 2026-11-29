@@ -1,0 +1,4 @@
+Build: .\gradlew.bat :app:assembleDiagnosticDebug :app:assembleDiagnosticDebugAndroidTest -PchimaliTestBuildType=diagnosticDebug --console=plain --no-daemon
+Device run: $env:ANDROID_SERIAL=2ac6876; .\gradlew.bat :app:connectedDiagnosticDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.MakeCredentialResponseEncodingT122ProbeTest -PchimaliTestBuildType=diagnosticDebug --console=plain --no-daemon
+Build result: BUILD SUCCESSFUL (9s); instrumentation result: BUILD SUCCESSFUL (32s), 1/1 test passed
+The initial attempt expected the DEBUG messages in the private crash file and failed at that invalid assertion before checking Logcat. The corrected probe checks the actual DEBUG Logcat route; retained failed-attempt output is diagnostic only and is not counted as a product failure.

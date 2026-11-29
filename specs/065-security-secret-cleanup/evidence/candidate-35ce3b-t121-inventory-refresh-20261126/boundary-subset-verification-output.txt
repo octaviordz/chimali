@@ -1,0 +1,4 @@
+Candidate=35ce3b6b156bb33be842a360be3e918d6972eda3
+Full rows=641; expected blank-boundary rows=501; subset rows=501; unique subset IDs=501
+Copied metadata mismatches=0; nonblank boundaries=0; populated reviewer fields=0
+Subset SHA-256=0CDEAD066488EB80953D64DC73E2F830542148D5D7EABFC5CCFFCA0C178A7303

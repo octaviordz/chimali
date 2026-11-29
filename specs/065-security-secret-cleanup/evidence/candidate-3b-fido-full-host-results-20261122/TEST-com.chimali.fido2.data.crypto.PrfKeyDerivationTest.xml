@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.crypto.PrfKeyDerivationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-23T05:28:28.171Z" hostname="LOQ15IRX10-3" time="0.03">
+  <properties/>
+  <testcase name="derive_returnsNull_whenSeedUnavailable()" classname="com.chimali.fido2.data.crypto.PrfKeyDerivationTest" time="0.003"/>
+  <testcase name="deriveAll_returnsNull_whenSeedUnavailable_T049()" classname="com.chimali.fido2.data.crypto.PrfKeyDerivationTest" time="0.002"/>
+  <testcase name="deriveAll_dualSalt_returnsBothOutputs()" classname="com.chimali.fido2.data.crypto.PrfKeyDerivationTest" time="0.004"/>
+  <testcase name="deriveAll erases output one when deriving output two is cancelled()" classname="com.chimali.fido2.data.crypto.PrfKeyDerivationTest" time="0.003"/>
+  <testcase name="deriveAll_toCborMap_hasIntegerKeys()" classname="com.chimali.fido2.data.crypto.PrfKeyDerivationTest" time="0.004"/>
+  <testcase name="deriveAll_singleSalt_returnsOutput1Only()" classname="com.chimali.fido2.data.crypto.PrfKeyDerivationTest" time="0.002"/>
+  <testcase name="derive and deriveAll diagnostics omit credential identifiers()" classname="com.chimali.fido2.data.crypto.PrfKeyDerivationTest" time="0.003"/>
+  <testcase name="derive_outputIs32Bytes()" classname="com.chimali.fido2.data.crypto.PrfKeyDerivationTest" time="0.004"/>
+  <testcase name="derive_isDeterministic()" classname="com.chimali.fido2.data.crypto.PrfKeyDerivationTest" time="0.004"/>
+  <system-out><![CDATA[Warn: (PrfKeyDerivation) PRF output unavailable; optional extension omitted
+Debug: (PrfKeyDerivation) PRF output derived
+Debug: (PrfKeyDerivation) PRF output derived
+Debug: (PrfKeyDerivation) PRF output derived
+Debug: (PrfKeyDerivation) PRF output derived
+Debug: (PrfKeyDerivation) PRF output derived
+Debug: (PrfKeyDerivation) PRF output derived
+Debug: (PrfKeyDerivation) PRF output derived
+Debug: (PrfKeyDerivation) PRF output derived
+Debug: (PrfKeyDerivation) PRF output derived
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

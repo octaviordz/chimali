@@ -1,0 +1,3 @@
+11-23 05:28:34.795  6857  6880 W Fido2   : hmac-secret=[REDACTED]
+11-23 05:28:36.014  6857  6880 W Fido2   : hmac-secret=[REDACTED]
+11-23 05:28:37.253  6857  6880 W Fido2   : hmac-secret=[REDACTED]

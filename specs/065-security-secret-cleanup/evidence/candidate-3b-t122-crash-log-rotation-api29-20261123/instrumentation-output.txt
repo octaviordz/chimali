@@ -1,0 +1,8 @@
+
+com.chimali.fido2.util.logging.LocalCrashReportingRotationConfiguredT122ProbeTest:.
+
+Time: 11.648
+
+OK (1 test)
+
+

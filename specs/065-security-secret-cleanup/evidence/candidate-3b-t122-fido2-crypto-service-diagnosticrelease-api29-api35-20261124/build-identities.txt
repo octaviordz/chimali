@@ -1,0 +1,6 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Diagnostic-release target APK SHA-256: 461CA08D3FF3D0674AB0E4749422DC8880FA08BA10768149B1651610CAB58B8B
+Diagnostic-release instrumentation APK SHA-256: 95E7043352DA2148D97E85A32555315116C4AC07897AE4C31849466860C85480
+Temporary-seam R8 mapping SHA-256: D672ED8BD11C0CB5B8DE458B1A482756F90D0C8E5866BE8FD2BC6B3588E23DEC
+Temporary diagnostic keep rules were used to keep private-call test seams reachable. These APK and mapping identities are not the ordinary production R8/signing configuration.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.domain.model.GetAssertionOptionsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-29T08:58:39.037Z" hostname="LOQ15IRX10-3" time="0.008">
+  <properties/>
+  <testcase name="request exposes no immutable RP ID compatibility getter()" classname="com.chimali.fido2.domain.model.GetAssertionOptionsTest" time="0.0"/>
+  <testcase name="text boundary accessor borrows current owner contents()" classname="com.chimali.fido2.domain.model.GetAssertionOptionsTest" time="0.001"/>
+  <testcase name="copy owns an independent erasable RP identifier()" classname="com.chimali.fido2.domain.model.GetAssertionOptionsTest" time="0.003"/>
+  <testcase name="invalid construction and copies erase new owners while preserving borrowed source()" classname="com.chimali.fido2.domain.model.GetAssertionOptionsTest" time="0.003"/>
+  <testcase name="getSafeTimeout clamps values correctly()" classname="com.chimali.fido2.domain.model.GetAssertionOptionsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Current HEAD: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Production source: feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2GetAssertionHandler.kt
+Production source SHA-256: 380D96C0F38BF60375B5C34BB0A88D6D9627B479B32016610540A66786C5EBD9
+Retained probe source: specs/065-security-secret-cleanup/evidence/t122-probe-sources-candidate-3b349c-20261123/Ctap2GetAssertionMoreBranchesT122ProbeTest.kt
+Probe source SHA-256: 0969FC7A1E63291FD6C2866DCC9AE4B8328760630DBC8562237C89FE768BFFC1
+KMP device-test build variant: debug/test; this is not release evidence.
+Instrumentation APK SHA-256: 5A0BF65D3E97A5D3CC7844AF28E2B817F0FE616CF112B2A87E045F4C9BCF58BC
+Invocation: ANDROID_SERIAL=2ac6876 .\gradlew.bat :feature:fido2:connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.Ctap2GetAssertionMoreBranchesT122ProbeTest --console=plain --no-daemon
+Result: BUILD SUCCESSFUL; one test, zero failures, zero errors, zero skips.
+Assertions: CHANNEL_BUSY and generic I/O failure responses checked; fixed diagnostics present; synthetic RP and IOException markers absent from process Logcat.

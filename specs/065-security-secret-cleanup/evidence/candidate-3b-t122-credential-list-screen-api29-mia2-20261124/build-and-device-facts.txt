@@ -1,0 +1,11 @@
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Production source: feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialListScreen.kt
+Production source SHA-256: 2d495c79c04ca5dead70afcbced0178b8c93cc2d8fc03d187419c1514695475b
+Probe test source SHA-256: a22a0ddb769ec11d9d819db43b9cb756c10a5cc2185a84aeadd966ba6f5dabea
+Command: $env:ANDROID_SERIAL='2ac6876'; .\gradlew.bat :feature:fido2:connectedAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.presentation.management.CredentialListScreenTest#biometricFallbackUsesConfiguredLogcatWithoutCredentialMarkers' --console=plain --no-daemon
+Result: 1/1 passed on physical Xiaomi Mi A2, Android 10/API 29.
+The test initialized Fido2Initializer, displayed the synthetic credential delete prompt, tapped Delete and then Use PIN instead, and asserted a new fixed fallback diagnostic appeared in process-filtered Logcat. It asserted the fixture username and RP ID were absent from that process's output.
+AndroidTest APK SHA-256: 2FB40B604A8EAEDF5B9D53EFCEE76E6FF27F56201BE3BEB29CCFEBB8939F1FAC
+Device fingerprint: xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+Scope: physical API29 configured Logcat only for this one UI branch. No private-file, diagnosticRelease, production-signing, additional UI branch or other-OEM claim.

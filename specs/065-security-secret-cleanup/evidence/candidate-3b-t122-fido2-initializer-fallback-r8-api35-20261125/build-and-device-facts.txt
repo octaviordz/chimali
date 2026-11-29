@@ -1,0 +1,12 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Variant: diagnosticRelease; non-debuggable, R8-minified, resource-shrunk, development-signed, isolated package identity com.chimali.diagnosticrelease.
+Temporary test-only rule: -keep class com.chimali.fido2.Fido2Initializer { *; }; exact production R8 mapping is not claimed.
+Application APK SHA-256: A2667A553AADF48922A4550AD4789AC0CA1EB1C7A6EC03B87C2C5D3E6D0E3FB3
+Android test APK SHA-256: 97B057F52ED1B8D3AB2EE8D02A14D66723878F07845DE8E97DF40671A585CD0B
+Command: :app:connectedDiagnosticReleaseAndroidTest --console=plain --no-daemon --no-configuration-cache --no-problems-report --max-workers=1 -PchimaliTestBuildType=diagnosticRelease -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.Fido2InitializerFallbackDiagnosticReleaseT122ProbeTest
+
+Android ATD AOSP emulator: Android 15/API 35; fingerprint Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys; 1/1 passed, 0 failures/errors/skips.
+Physical Xiaomi Mi A2: Android 10/API 29; fingerprint xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys; 1/1 passed, 0 failures/errors/skips.
+
+The first Mi A2 installation attempt displayed Google Play Protect's request to send the APK for a security check. The choice Don't send was selected; the APK was not sent. The rerun completed successfully. The isolated com.chimali.diagnosticrelease and com.chimali.diagnosticrelease.test packages were absent after test cleanup on both devices.

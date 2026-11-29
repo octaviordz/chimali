@@ -1,0 +1,7 @@
+Observed through passing assertions on the non-debuggable diagnosticRelease target:
+- A synthetic caller cancellation was injected after RegistrationRequested reached the event bus.
+- Cancellation propagated; deferred cancellation and event cleanup completed; CeremonyLock was released.
+- The cancellation cause marker was absent from configured private output.
+- Neither `MakeCredential timed out after` nor `Registration failed or was cancelled` appeared.
+- Synthetic RP/user/display/credential markers were absent.
+- No raw private log or unsanitized device Logcat is retained; test source and JUnit XML preserve assertions.

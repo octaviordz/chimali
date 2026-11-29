@@ -1,0 +1,85 @@
+{
+  "candidate": "69f73b2e4f4b65f6f53f61f948cc3585588fa85e",
+  "candidate_tree": "6a28c41d99581b7d54fb8af2eae30d193f449793",
+  "device_serial": "emulator-5554",
+  "api_level": 35,
+  "target_package": "com.chimali.diagnosticrelease.t122probe",
+  "instrumentation_package": "com.chimali.diagnosticrelease.t122probe.test",
+  "target_apk_sha256": "874E9A8E8645E2503A6D54F13C2D80E0676F746D45E139452BCE8E8C8CD9CD22",
+  "instrumentation_apk_sha256": "FF35E874850E0BEC916E9A982BECC196CF2FC529FAFBC7DF3EC6D2AD2D7293DA",
+  "r8_configuration_sha256": "7F3C881709F04E0FABDD54DA43AB8F63B74D6D3D58737875A42595F85598D814",
+  "r8_mapping_sha256": "50B5077CF23A7CBD19AC2BD99325436FA7ACFECEDB20A69F5035FC4459CDE536",
+  "temporary_keep_rule": "CredentialManagement*",
+  "install_target": "Performing Streamed Install Success",
+  "install_test": "Performing Streamed Install Success",
+  "runs": [
+    {
+      "iteration": 1,
+      "marker": "SEC065_T122_FINAL_API35_C69C_01_20261127",
+      "exit_code": 0,
+      "passed": true,
+      "output_file": "run-01.txt"
+    },
+    {
+      "iteration": 2,
+      "marker": "SEC065_T122_FINAL_API35_C69C_02_20261127",
+      "exit_code": 0,
+      "passed": true,
+      "output_file": "run-02.txt"
+    },
+    {
+      "iteration": 3,
+      "marker": "SEC065_T122_FINAL_API35_C69C_03_20261127",
+      "exit_code": 0,
+      "passed": true,
+      "output_file": "run-03.txt"
+    },
+    {
+      "iteration": 4,
+      "marker": "SEC065_T122_FINAL_API35_C69C_04_20261127",
+      "exit_code": 0,
+      "passed": true,
+      "output_file": "run-04.txt"
+    },
+    {
+      "iteration": 5,
+      "marker": "SEC065_T122_FINAL_API35_C69C_05_20261127",
+      "exit_code": 0,
+      "passed": true,
+      "output_file": "run-05.txt"
+    },
+    {
+      "iteration": 6,
+      "marker": "SEC065_T122_FINAL_API35_C69C_06_20261127",
+      "exit_code": 0,
+      "passed": true,
+      "output_file": "run-06.txt"
+    },
+    {
+      "iteration": 7,
+      "marker": "SEC065_T122_FINAL_API35_C69C_07_20261127",
+      "exit_code": 0,
+      "passed": true,
+      "output_file": "run-07.txt"
+    },
+    {
+      "iteration": 8,
+      "marker": "SEC065_T122_FINAL_API35_C69C_08_20261127",
+      "exit_code": 0,
+      "passed": true,
+      "output_file": "run-08.txt"
+    },
+    {
+      "iteration": 9,
+      "marker": "SEC065_T122_FINAL_API35_C69C_09_20261127",
+      "exit_code": 0,
+      "passed": false,
+      "output_file": "run-09.txt"
+    }
+  ],
+  "uninstall_instrumentation": "Success",
+  "uninstall_instrumentation_exit": 0,
+  "uninstall_target": "Success",
+  "uninstall_target_exit": 0,
+  "isolated_packages_remaining": []
+}

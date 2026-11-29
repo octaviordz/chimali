@@ -1,0 +1,7 @@
+Passing test observations on the non-debuggable diagnosticRelease target:
+- A synthetic MakeCredential invalid-CBOR request returned status 0x12.
+- Before invocation, the current crash log contained synthetic filler beyond the 5 MiB threshold. The handler error rotated that file to fido2_crash_log.bak and appended the fixed message `MakeCredential failed with a FIDO2 error` to the new current file.
+- The raw request marker was absent from the new current file.
+- A second invocation with `filesDir/logs` replaced by a regular file returned status 0x12 and emitted only `CrashReportingWriter: local log unavailable` to captured System.err.
+- Direct fallback omitted the request marker, malformed-request detail and synthetic filesystem path.
+- The rotated filler was synthetic test data, not application or user content.

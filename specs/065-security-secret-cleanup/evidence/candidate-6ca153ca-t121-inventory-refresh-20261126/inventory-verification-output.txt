@@ -1,0 +1,57 @@
+Candidate commit=6ca153ca3531c3336c007eec15ed63df2d21285f
+Candidate tree=93d837dcb5244afc3714b30745d7e13efdd2ab2e
+Inventory SHA-256=BB0F04C61DD5ACFE101D218D3B76042992124F481440875225CF4656A7BA8704
+Configured inventory modules=14; settings modules=14; module differences=0
+Duplicate source paths=0
+Inventory files=737; missing in frozen candidate=0; source-hash mismatches=0
+Usage rows=641; usage/file link errors=0; missing owner/classification=0
+Canonical classifications=23; used classifications=22; invalid references=0
+Canonical boundaries=18; used boundaries=17; invalid references included above=0
+Candidate-revision usages=2; historical-revision usages=639
+Prior outcome-gap register rows=348; still historical=347; now candidate-revision=1; current historical rows absent from prior gap register=292
+Promoted from prior gap register=U-FIDO-PERF-DIRECT-LOG-OWNER-001
+Dormant unused classifications=CLS-VAULT-004
+Dormant unused boundaries=BND-UI-004
+Classification | active usages | statuses with open/unverified language | evidence IDs with test/assertion cue
+CLS-ERR-001 | 99 | 82 | 73
+CLS-FIDO-001 | 189 | 174 | 133
+CLS-FIDO-002 | 205 | 185 | 138
+CLS-FIDO-003 | 4 | 4 | 2
+CLS-FIDO-004 | 63 | 57 | 33
+CLS-FIDO-005 | 15 | 15 | 15
+CLS-FIDO-006 | 27 | 19 | 6
+CLS-FIDO-007 | 11 | 11 | 9
+CLS-FIDO-008 | 38 | 33 | 33
+CLS-FIDO-009 | 17 | 15 | 5
+CLS-FIDO-010 | 2 | 2 | 1
+CLS-KEY-001 | 48 | 40 | 19
+CLS-KEY-002 | 19 | 17 | 11
+CLS-KEY-003 | 52 | 50 | 34
+CLS-KEY-004 | 19 | 18 | 11
+CLS-KEY-005 | 11 | 10 | 7
+CLS-KEY-006 | 5 | 3 | 4
+CLS-PLATFORM-001 | 7 | 4 | 3
+CLS-PLATFORM-002 | 7 | 6 | 3
+CLS-VAULT-001 | 125 | 112 | 65
+CLS-VAULT-002 | 31 | 26 | 21
+CLS-VAULT-003 | 64 | 55 | 42
+CLS-VAULT-004 | 0 | 0 | 0
+Boundary | active usages | statuses with open/unverified language | evidence IDs with test/assertion cue
+BND-ERR-001 | 43 | 36 | 32
+BND-SYS-001 | 1 | 1 | 1
+BND-SYS-002 | 1 | 1 | 1
+BND-SYS-003 | 2 | 2 | 2
+BND-UI-001 | 21 | 17 | 7
+BND-UI-002 | 18 | 16 | 1
+BND-UI-003 | 4 | 4 | 1
+BND-UI-004 | 0 | 0 | 0
+BND-UI-005 | 13 | 9 | 3
+BND-UI-006 | 4 | 3 | 1
+BND-UI-007 | 4 | 4 | 1
+BND-UI-008 | 9 | 8 | 3
+BND-UI-009 | 11 | 11 | 5
+BND-UI-010 | 4 | 1 | 1
+BND-UI-011 | 4 | 4 | 2
+BND-UI-012 | 3 | 3 | 2
+BND-UI-013 | 1 | 1 | 0
+BND-UI-014 | 3 | 3 | 2

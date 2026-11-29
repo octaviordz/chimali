@@ -1,0 +1,8 @@
+.\gradlew.bat :app:assembleDiagnosticRelease :app:packageDiagnosticReleaseAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticRelease --console=plain
+adb -s 2ac6876 push app\build\outputs\apk\diagnosticRelease\app-diagnosticRelease.apk /data/local/tmp/sec065-t122-api29-profileable-diagnosticRelease.apk
+adb -s 2ac6876 shell pm install -r /data/local/tmp/sec065-t122-api29-profileable-diagnosticRelease.apk
+adb -s 2ac6876 push app\build\outputs\apk\androidTest\diagnosticRelease\app-diagnosticRelease-androidTest.apk /data/local/tmp/sec065-t122-api29-trace-androidTest.apk
+adb -s 2ac6876 shell pm install -r /data/local/tmp/sec065-t122-api29-trace-androidTest.apk
+adb -s 2ac6876 shell atrace --async_start -b 4096 -a com.chimali.diagnosticrelease sched
+adb -s 2ac6876 shell am instrument -w -e class com.chimali.security.AndroidLookupTraceApi29EnabledT122ProbeTest#api29TraceEnabledReleaseEmitsLookupCorrelation com.chimali.diagnosticrelease.test/androidx.test.runner.AndroidJUnitRunner
+adb -s 2ac6876 shell atrace --async_stop

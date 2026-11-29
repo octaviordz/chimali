@@ -1,0 +1,17 @@
+com.chimali.fido2.util.performance.Fido2OperationTraceContext -> a11:
+    java.lang.String processSession -> c
+    int operationCookie -> e
+com.chimali.fido2.util.performance.PerformanceTrace -> ma2:
+    31:119:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):16:16 -> a
+    120:125:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):21:21 -> a
+    126:144:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):22:22 -> a
+    145:160:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):27:27 -> a
+    161:164:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):98:98 -> a
+    165:176:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):28:28 -> a
+    177:206:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):33:33 -> a
+    207:210:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):35:35 -> a
+    211:212:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):36 -> a
+    213:215:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):36 -> a
+    216:231:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):36 -> a
+    232:233:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):36 -> a
+    234:236:java.lang.Object section(java.lang.String,kotlin.jvm.functions.Function1,kotlin.coroutines.Continuation):36 -> a

@@ -1,0 +1,7 @@
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Mi A2: API 29
+Emulator: API 35
+Diagnostic debug APK SHA-256: A49805A6BBEE62FA89C86C169D017C711DC57B55E98A8D80BCDED4CC6BCE7E63
+A synthetic BluetoothDevice handle was created for 02:00:00:00:65:27. Fake GATT sender returned false for notification initiation; no BLE connection or peer was used.
+Assertions: both fixed messages appeared in configured private output; synthetic raw and hex markers absent.

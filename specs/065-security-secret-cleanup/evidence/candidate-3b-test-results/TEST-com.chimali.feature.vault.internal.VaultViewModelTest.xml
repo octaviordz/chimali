@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.feature.vault.internal.VaultViewModelTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-11-23T01:58:21.044Z" hostname="LOQ15IRX10-3" time="0.22">
+  <properties/>
+  <testcase name="decryptItem decrypts password and updates state" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.015"/>
+  <testcase name="password save persists selected labels" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.013"/>
+  <testcase name="retrying an edit preserves the existing identity" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.015"/>
+  <testcase name="savePassword encrypts and saves item" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.013"/>
+  <testcase name="copy password reports failure when clipboard service fails" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.008"/>
+  <testcase name="decryptItem loads existing labels for edit" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.013"/>
+  <testcase name="decryptItem clears fetched records and decrypted payload after selection becomes stale" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.01"/>
+  <testcase name="scheduled clear rejection reports cleanup unconfirmed and acknowledges receipt" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.011"/>
+  <testcase name="saveSecureNote and decryptSecureNote work as expected" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.016"/>
+  <testcase name="list response completing after background cleanup is erased instead of restored" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.012"/>
+  <testcase name="cancellation during password save is not converted to failure" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.006"/>
+  <testcase name="clearing ViewModel erases list item buffers" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.011"/>
+  <testcase name="failed password save retains error state for retry" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.008"/>
+  <testcase name="saveCreditCard and decryptCreditCard work as expected" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.017"/>
+  <testcase name="clearing list items for background erases buffers and removes state references" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.009"/>
+  <testcase name="duplicate password saves are ignored while first save is pending" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.01"/>
+  <testcase name="copy password reports success only after clipboard service succeeds" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.014"/>
+  <testcase name="deleteItem calls vaultService deleteItem and clears selection" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.008"/>
+  <testcase name="decryptItem clears unselected records and clears selected record when detail closes" classname="com.chimali.feature.vault.internal.VaultViewModelTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

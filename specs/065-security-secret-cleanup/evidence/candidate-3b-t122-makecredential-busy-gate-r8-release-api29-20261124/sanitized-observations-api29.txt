@@ -1,0 +1,6 @@
+Observed through passing assertions on the non-debuggable diagnosticRelease target:
+- A synthetic prior CeremonyLock owner caused the handler to return CTAP status 0x06 without parsing request bytes.
+- The existing owner remained locked through the busy response and was released by test cleanup.
+- Fido2Initializer-configured private output contained only the fixed busy warning for the exercised branch.
+- The synthetic marker appended to request bytes was absent from the private output.
+- No raw private log or unsanitized device Logcat is retained; test source and JUnit XML preserve the assertions.

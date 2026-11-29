@@ -1,0 +1,7 @@
+11-23 10:56:34.515 11280 11296 I TestRunner: started: datastoreWriteFailureUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.repository.Fido2SettingsRepositoryConfiguredT122DeviceTest)
+11-23 10:56:34.535 11280 11296 W mali.fido2.test: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (unsupported, reflection, allowed)
+11-23 10:56:34.567 11280 11296 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 10:56:34.574 11280 11299 D Fido2   : BouncyCastle warm-up START
+11-23 10:56:34.577 11280 11299 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 10:56:34.585 11280 11296 E Fido2   : Failed to update transport preference
+11-23 10:56:34.593 11280 11296 I TestRunner: finished: datastoreWriteFailureUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.repository.Fido2SettingsRepositoryConfiguredT122DeviceTest)

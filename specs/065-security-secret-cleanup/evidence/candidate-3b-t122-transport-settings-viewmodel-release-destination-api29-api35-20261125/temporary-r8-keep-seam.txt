@@ -1,0 +1,10 @@
+Temporary additions to app/proguard-rules-diagnostic-probe.pro for this probe (removed after evidence capture):
+-keep class com.chimali.fido2.presentation.viewmodel.TransportSettingsViewModel { *; }
+-keep class com.chimali.fido2.presentation.viewmodel.TransportSettingsState { *; }
+-keep class com.chimali.fido2.data.transport.ProcessTransportSelection { *; }
+-keep interface com.chimali.fido2.domain.repository.** { *; }
+-keep class com.chimali.fido2.domain.repository.** { *; }
+-keep interface com.chimali.fido2.data.transport.BluetoothCapabilityChecker { *; }
+-keep interface com.chimali.fido2.data.transport.CapabilityCheckResult { *; }
+
+The pre-existing BaselineMeasurements keep rule was not added by this probe. The temporary rules preserve test invocation/linkage and alter optimized behavior for the retained types; they do not prove exact production R8 mapping.

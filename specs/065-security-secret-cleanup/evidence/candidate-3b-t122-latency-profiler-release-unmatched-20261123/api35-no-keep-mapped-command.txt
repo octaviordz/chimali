@@ -1,0 +1,3 @@
+adb -s emulator-5554 install -r app/build/outputs/apk/diagnosticRelease/app-diagnosticRelease.apk
+adb -s emulator-5554 install -r app/build/outputs/apk/androidTest/diagnosticRelease/app-diagnosticRelease-androidTest.apk
+adb -s emulator-5554 shell am instrument -w -e class com.chimali.security.LatencyProfilerMappedDiagnosticReleaseProbeTest -e profilerClass jl1 -e operationClass il1 -e getAssertionField v com.chimali.diagnosticrelease.test/androidx.test.runner.AndroidJUnitRunner

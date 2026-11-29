@@ -1,0 +1,7 @@
+TIME PID PID I TestRunner: started: proseSensitiveValuesAreRedactedInConfiguredDebugFileAndLogcat(com.chimali.security.T122ProseScrubberDiagnosticTest)
+TIME PID PID I netd    : tetherGetStats() -> {[]} <1.31ms>
+TIME PID PID I Fido2   : SEC065 run=SEC065_RUN_PROSE_SYNTH_20261124 password=[REDACTED]
+TIME PID PID W Fido2   : SEC065 run=SEC065_RUN_PROSE_SYNTH_20261124 seed=[REDACTED]
+TIME PID PID I UiAutomation: Initialized for user 0 on display 0
+TIME PID PID V UiAutomation: Init UiAutomation@60d41a2[id=161, displayId=0, flags=0]
+TIME PID PID I TestRunner: finished: proseSensitiveValuesAreRedactedInConfiguredDebugFileAndLogcat(com.chimali.security.T122ProseScrubberDiagnosticTest)

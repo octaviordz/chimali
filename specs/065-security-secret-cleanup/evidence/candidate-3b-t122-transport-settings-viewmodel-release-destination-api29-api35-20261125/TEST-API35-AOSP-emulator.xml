@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-25T10:44:40" hostname="localhost">
+  <testsuite name="com.chimali.security.TransportSettingsViewModelReleaseDestinationT122ProbeTest" tests="2" failures="0" errors="0" skipped="0" time="0.378" timestamp="2026-11-25T10:44:40" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="saveFailureUsesConfiguredPrivateWriterAndOmitsExceptionDetail" classname="com.chimali.security.TransportSettingsViewModelReleaseDestinationT122ProbeTest" time="0.286" />
+    <testcase name="readFailureUsesConfiguredPrivateWriterAndOmitsExceptionDetail" classname="com.chimali.security.TransportSettingsViewModelReleaseDestinationT122ProbeTest" time="0.092" />
+  </testsuite>
+</testsuites>

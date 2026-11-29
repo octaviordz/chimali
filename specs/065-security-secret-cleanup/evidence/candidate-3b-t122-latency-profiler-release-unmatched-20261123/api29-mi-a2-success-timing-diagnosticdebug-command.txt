@@ -1,0 +1,4 @@
+adb -s 2ac6876 install -r app/build/outputs/apk/diagnosticDebug/app-diagnosticDebug.apk
+adb -s 2ac6876 install -r app/build/outputs/apk/androidTest/diagnosticDebug/app-diagnosticDebug-androidTest.apk
+adb -s 2ac6876 shell am instrument -w -e class com.chimali.security.LatencyProfilerPhysicalDiagnosticProbeTest com.chimali.diagnosticdebug.test/androidx.test.runner.AndroidJUnitRunner
+adb -s 2ac6876 shell run-as com.chimali.diagnosticdebug cat files/security-audit-latency-profiler-logcat.txt

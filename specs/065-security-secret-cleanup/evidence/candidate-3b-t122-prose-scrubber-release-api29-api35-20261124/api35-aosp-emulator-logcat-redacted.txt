@@ -1,0 +1,4 @@
+TIME PID PID I TestRunner: started: proseSensitiveValuesAreRedactedInConfiguredReleaseFileAndOmittedFromLogcat(com.chimali.security.T122ProseScrubberDiagnosticTest)
+TIME PID PID I UiAutomation: Initialized for user 0 on display 0
+TIME PID PID V UiAutomation: Init UiAutomation@4ae6978[id=162, displayId=0, flags=0]
+TIME PID PID I TestRunner: finished: proseSensitiveValuesAreRedactedInConfiguredReleaseFileAndOmittedFromLogcat(com.chimali.security.T122ProseScrubberDiagnosticTest)

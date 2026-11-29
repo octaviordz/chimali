@@ -1,0 +1,4 @@
+11-24 20:59:02.787 14895 14930 I TestRunner: started: queueSaturationReportsBusyAndErasesRejectedOwner(com.chimali.fido2.data.transport.CtapHidRequestOwnerRejectedAdmissionT122ProbeTest)
+11-24 20:59:02.977 14895 14930 I TestRunner: finished: queueSaturationReportsBusyAndErasesRejectedOwner(com.chimali.fido2.data.transport.CtapHidRequestOwnerRejectedAdmissionT122ProbeTest)
+11-24 20:59:02.983 14895 14930 I TestRunner: started: staleGenerationIsSilentlyRejectedAndErasedWithoutBusyResponse(com.chimali.fido2.data.transport.CtapHidRequestOwnerRejectedAdmissionT122ProbeTest)
+11-24 20:59:02.992 14895 14930 I TestRunner: finished: staleGenerationIsSilentlyRejectedAndErasedWithoutBusyResponse(com.chimali.fido2.data.transport.CtapHidRequestOwnerRejectedAdmissionT122ProbeTest)

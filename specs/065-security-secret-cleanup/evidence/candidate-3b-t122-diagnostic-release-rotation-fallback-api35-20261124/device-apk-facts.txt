@@ -1,0 +1,10 @@
+Device: Android ATD built for x86_64
+API: 35
+Target package: com.chimali.diagnosticrelease
+Instrumentation package: com.chimali.diagnosticrelease.test
+Target APK SHA-256: 0F4C28D699F4904FEE5AE584205CFDC83C18329D55BE4E6A8F34061DBC4BD8DD
+Instrumentation APK SHA-256: 0C1F97A033D323E0027737C079EE52EB940E98BFF82E19BAD186D4526BDC5886
+ApplicationInfo.FLAG_DEBUGGABLE: false (asserted by test)
+Test assertions: release writer startup record and synthetic INFO/WARN/ERROR output reached app-private file in redacted form; throwable details omitted; run ID and marker absent from Logcat; active and rotated files held redacted records; fallback stderr message remained fixed and omitted markers, path and exception details; temporary test directory removed by finally.
+Cleanup: both diagnostic packages uninstalled and verified absent; normal com.chimali package untouched.
+Test source SHA-256: 7E4704C37E2173A861613F8FFBD1DE2D37C87CE803AAFDFC54F90E857F94BF67

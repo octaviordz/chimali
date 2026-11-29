@@ -1,0 +1,3 @@
+adb -s <serial> install -r app/build/outputs/apk/diagnosticDebug/app-diagnosticDebug.apk
+adb -s <serial> install -r app/build/outputs/apk/androidTest/diagnosticDebug/app-diagnosticDebug-androidTest.apk
+adb -s <serial> shell am instrument -w -e class com.chimali.security.DevToolsBiometricDiagnosticT122ProbeTest com.chimali.diagnosticdebug.test/androidx.test.runner.AndroidJUnitRunner

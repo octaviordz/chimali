@@ -1,0 +1,5 @@
+.\gradlew.bat :app:assembleDiagnosticDebug :app:packageDiagnosticDebugAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticDebug
+adb -s 2ac6876 install -r app/build/outputs/apk/diagnosticDebug/app-diagnosticDebug.apk
+adb -s 2ac6876 install -r app/build/outputs/apk/androidTest/diagnosticDebug/app-diagnosticDebug-androidTest.apk
+adb -s 2ac6876 shell am instrument -w -e class com.chimali.security.PairedDeviceRepositoryDiagnosticT122ProbeTest com.chimali.diagnosticdebug.test/androidx.test.runner.AndroidJUnitRunner
+Repeat install and instrumentation commands for emulator-5554

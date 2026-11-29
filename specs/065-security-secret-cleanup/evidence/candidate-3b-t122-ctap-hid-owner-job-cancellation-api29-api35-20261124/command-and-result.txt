@@ -1,0 +1,7 @@
+Candidate-bound source: commit 3b349c903db7fa495133d29e71d9ebc802980ef0 / tree ea09d615a0386bf9ac4aef64b3356173d00e0774.
+Test: com.chimali.fido2.data.transport.CtapHidRequestOwnerJobCancellationT122ProbeTest#requestJobCancellationErasesRequestWithoutLoggingSyntheticValue
+API 29: ANDROID_SERIAL=2ac6876; :feature:fido2:connectedAndroidTest filtered to the test class; 1 passed, 0 failures/errors/skipped.
+API 35 AOSP ATD: ANDROID_SERIAL=emulator-5554; same Gradle invocation; 1 passed, 0 failures/errors/skipped.
+The instrumentation source was temporary and archived here; production source was not modified.
+Gradle invocation: .\gradlew.bat :feature:fido2:connectedAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.data.transport.CtapHidRequestOwnerJobCancellationT122ProbeTest' --console=plain --no-daemon.
+The Gradle per-test Logcat captures were searched for the synthetic marker and downstream-cancellation label; neither matched on either cohort. Full device Logcat was not retained; only sanitized test-runner boundaries are included.

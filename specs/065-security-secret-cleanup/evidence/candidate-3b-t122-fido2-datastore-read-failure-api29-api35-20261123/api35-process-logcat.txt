@@ -1,0 +1,2 @@
+11-23 20:47:24.899 22540 22555 I TestRunner: started: dataStoreReadFailurePropagatesWithoutLoggingFailureDetails(com.chimali.fido2.data.repository.Fido2SettingsDataStoreReadFailureT122DeviceTest)
+11-23 20:47:25.634 22540 22555 I TestRunner: finished: dataStoreReadFailurePropagatesWithoutLoggingFailureDetails(com.chimali.fido2.data.repository.Fido2SettingsDataStoreReadFailureT122DeviceTest)

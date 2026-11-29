@@ -1,0 +1,4 @@
+.\gradlew.bat :app:assembleDiagnosticRelease :app:packageDiagnosticReleaseAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticRelease --console=plain
+adb -s 2ac6876 shell am instrument -w -e class com.chimali.security.AndroidLookupTraceApi29ReleaseDispositionT122ProbeTest#api29NonProfileableReleaseSkipsCorrelationWhenTracingIsDisabled com.chimali.diagnosticrelease.test/androidx.test.runner.AndroidJUnitRunner
+Manifest check: apkanalyzer manifest application-id app/build/outputs/apk/diagnosticRelease/app-diagnosticRelease.apk
+Manifest check: apkanalyzer manifest print app/build/outputs/apk/diagnosticRelease/app-diagnosticRelease.apk (no android:debuggable or profileable element)

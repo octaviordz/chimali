@@ -1,0 +1,4 @@
+AOSP ATD Android 15/API 35 emulator serial emulator-5554.
+Bluetooth was ON before and after the test; temporarily disabled during instrumentation and restored to ON afterward.
+Isolated diagnostic app and instrumentation packages were uninstalled after testing.
+The test used a regular-file blocker at the isolated app filesDir/logs and synthetic marker content only. Raw private log and Logcat contents were not retained.

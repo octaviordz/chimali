@@ -1,0 +1,27 @@
+
+> D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405632:com.chimali.fido2.bluetooth.BluetoothHidReportSender -> 
+com.chimali.fido2.bluetooth.BluetoothHidReportSender:
+  D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405633:# {"id":"sourceFile","fileName":"BluetoothHidReportSender.kt"}
+  D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405634:    1:4:void <init>():18:18 -> <init>
+  D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405635:    10:11:boolean 
+send(android.bluetooth.BluetoothHidDevice,android.bluetooth.BluetoothDevice,byte[]):31:31 -> send
+  D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405636:    12:15:void 
+co.touchlab.kermit.Logger.v$default(co.touchlab.kermit.Logger,java.lang.Throwable,java.lang.String,kotlin.jvm.functions.Function0,int,java.lang.Object):77:77 -> send
+  D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405637:    12:15:boolean 
+send(android.bluetooth.BluetoothHidDevice,android.bluetooth.BluetoothDevice,byte[]):31 -> send
+  D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405638:    16:17:void 
+co.touchlab.kermit.Logger.v$default(co.touchlab.kermit.Logger,java.lang.Throwable,java.lang.String,kotlin.jvm.functions.Function0,int,java.lang.Object):78:78 -> send
+  D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405639:    16:17:boolean 
+send(android.bluetooth.BluetoothHidDevice,android.bluetooth.BluetoothDevice,byte[]):31 -> send
+  D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405640:    18:23:boolean 
+send(android.bluetooth.BluetoothHidDevice,android.bluetooth.BluetoothDevice,byte[]):0:0 -> send
+  D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405641:      # 
+{"id":"com.android.tools.r8.outlineCallsite","positions":{"1":173,"5":175,"9":178},"outline":"Lmn1;f(Lco/touchlab/kermit/Logger$Companion;Lco/touchlab/kermit/Severity;)I"}
+  D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405642:    24:31:void 
+co.touchlab.kermit.BaseLogger.log(co.touchlab.kermit.Severity,java.lang.String,java.lang.Throwable,java.lang.String):55:55 -> send
+  D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405643:    24:31:boolean 
+send(android.bluetooth.BluetoothHidDevice,android.bluetooth.BluetoothDevice,byte[]):31 -> send
+  D:\octav\source\repos\.worktrees\chimali\sec065-t123-candidate-3b349c\app\build\outputs\mapping\diagnosticRelease\mapping.txt:1405644:    32:33:boolean 
+send(android.bluetooth.BluetoothHidDevice,android.bluetooth.BluetoothDevice,byte[]):35:35 -> send
+
+

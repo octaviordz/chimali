@@ -1,0 +1,6 @@
+Observed through passing assertions on the non-debuggable diagnosticRelease target:
+- A synthetic supported-algorithm registration event was left unanswered through the handler's default 120-second timeout.
+- Handler returned CTAP status 0x2F; registration deferred was cancelled; event cleanup completed; ceremony lock released.
+- Fido2Initializer-configured private writer contained `MakeCredential timed out after 120000ms`.
+- Synthetic RP/user/display/credential markers were absent from the private output.
+- This is handler timeout, not caller cancellation. No raw private log or unsanitized device Logcat is retained; source and JUnit XML preserve the assertions.

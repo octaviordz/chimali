@@ -1,0 +1,10 @@
+# Credential-management search failure diagnostics — candidate 3b
+
+- Date: 2026-11-23.
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0`; tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Candidate production source: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModel.kt`, SHA-256 `819A8B68650BA10773DDC452FC654B9F693B7208091DD013F36561105A61AA4D`.
+- Diagnostic APK SHA-256: `531E83C7CCF93313F9785F189FD675F626590CB01D3B3BD844B9B3ED8806B30B`; instrumentation APK SHA-256: `A7315F9CA26FE1DD72ED4D14A9BC4409D83F20C7ACE5B924B09D27C7D059C3BD`. The test APK used temporary MockK Android and duplicate-license exclusions in `app/build.gradle.kts`; those test-only edits were removed after capture. The candidate checkout was restored clean.
+- Method: the test instantiates the real `CredentialManagementViewModel` with mocked use cases, allows the initial empty page load, then submits a marker-bearing synthetic search query. The mocked search flow throws `IOException(marker)`. Assertions confirm the UI state contains only `Credential search failed`, and that the same fixed diagnostic reaches the configured private file and process Logcat without the query/exception marker. The ViewModel is cleared after the probe.
+- Build: `.\gradlew.bat :app:assembleDiagnosticDebug :app:packageDiagnosticDebugAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticDebug` succeeded with the temporary test dependency and license-resource exclusions.
+- Device runs: `CredentialManagementViewModelConfiguredT122ProbeTest` passed 1/1 on physical Xiaomi Mi A2 / Android 10 / API 29 and 1/1 on API 35 AOSP emulator. The fixed message appeared in both configured destinations on each cohort; the marker was absent.
+- Scope: debounced search `IOException` only, debug/test configured writers, API 29 and API 35. Other management errors, deletion/Undo/pending-removal emissions, release/rotation/fallback and other platform versions remain UnVerified. T122 remains open.

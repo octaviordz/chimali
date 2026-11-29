@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-25T07:23:19" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.BluetoothHidTransportInitHandoffDiagnosticT122ProbeTest" tests="1" failures="0" errors="0" skipped="0" time="2.241" timestamp="2026-11-25T07:23:19" hostname="localhost">
+    <properties>
+      <property name="device" value="API35 AOSP emulator" />
+    </properties>
+    <testcase name="initDiagnosticRemainsRedactedWhileResponseIsHandedToSender" classname="com.chimali.fido2.data.transport.BluetoothHidTransportInitHandoffDiagnosticT122ProbeTest" time="2.241" />
+  </testsuite>
+</testsuites>

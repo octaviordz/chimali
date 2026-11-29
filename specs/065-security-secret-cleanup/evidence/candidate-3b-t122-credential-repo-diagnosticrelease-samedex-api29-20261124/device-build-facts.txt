@@ -1,0 +1,17 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Host date: 
+2026-11-24 06:57:08 UTC
+Device: physical Xiaomi Mi A2, Android 
+10
+ / API 
+29
+Target: com.chimali.diagnosticrelease; instrumentation: com.chimali.diagnosticrelease.test
+Build command: ./gradlew -PchimaliTestBuildType=diagnosticRelease :app:assembleDiagnosticRelease :app:assembleDiagnosticReleaseAndroidTest
+Target flags: test result reported target_debuggable=false
+Build: diagnosticRelease inherits release; isMinifyEnabled=true; isShrinkResources=true; broad temporary test-only keep rules were not added. A temporary manifest-declared same-DEX provider and its source reachability are part of this probe build.
+App APK SHA-256: 
+B305DC8F861FE4278CB6684DB5AA3038EB5627847DCC2A619E183026A7C73822
+Instrumentation APK SHA-256: 
+764FC309B21B22B11749FA9869335E8D86B97171C4BED5176FFB21F305B51331
+The source/provider/manifest test seam is temporary and is not included in the frozen candidate.

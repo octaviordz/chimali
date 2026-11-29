@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="15" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-28T02:15:12" hostname="localhost">
+  <testsuite name="com.chimali.CredentialCryptoProviderTest" tests="3" failures="0" errors="0" skipped="0" time="0.620" timestamp="2026-11-28T02:15:12" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="es256PublicKeyRoundTripAndSignature" classname="com.chimali.CredentialCryptoProviderTest" time="0.487" />
+    <testcase name="ed25519PublicKeyRoundTripAndSignature" classname="com.chimali.CredentialCryptoProviderTest" time="0.040" />
+    <testcase name="mlDsa65PublicKeyRoundTripAndSignature" classname="com.chimali.CredentialCryptoProviderTest" time="0.093" />
+  </testsuite>
+  <testsuite name="com.chimali.ProductionAppProcessRestartTest" tests="2" failures="0" errors="0" skipped="0" time="0.004" timestamp="2026-11-28T02:15:12" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="recoverAndSignInFreshProductionAppProcess" classname="com.chimali.ProductionAppProcessRestartTest" time="0.003" />
+    <testcase name="registerSyntheticCredentialInProductionAppProcess" classname="com.chimali.ProductionAppProcessRestartTest" time="0.001" />
+  </testsuite>
+  <testsuite name="com.chimali.StartupTest" tests="1" failures="0" errors="0" skipped="0" time="1.136" timestamp="2026-11-28T02:15:12" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="appCreatesAndAttachesComposeContentOnStartup" classname="com.chimali.StartupTest" time="1.136" />
+  </testsuite>
+  <testsuite name="com.chimali.WalletSessionMemoryPressureCallbackTest" tests="1" failures="0" errors="0" skipped="0" time="0.045" timestamp="2026-11-28T02:15:12" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="severeAndroidTrimCallbacksFenceTheProductionWalletGeneration" classname="com.chimali.WalletSessionMemoryPressureCallbackTest" time="0.045" />
+  </testsuite>
+  <testsuite name="com.chimali.di.VaultPasskeyWiringTest" tests="3" failures="0" errors="0" skipped="0" time="0.906" timestamp="2026-11-28T02:15:12" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="productionGraphKeepsVaultAndPasskeyAggregatesQualified" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.206" />
+    <testcase name="productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.006" />
+    <testcase name="productionGraphPersistsVaultTypesAndPasskeyIndependently" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.694" />
+  </testsuite>
+  <testsuite name="com.chimali.navigation.AppShellWithOverlayTest" tests="2" failures="0" errors="0" skipped="0" time="2.715" timestamp="2026-11-28T02:15:12" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="systemBackClosesSettingsAndRestoresPendingCeremonyPrompt" classname="com.chimali.navigation.AppShellWithOverlayTest" time="1.454" />
+    <testcase name="ceremonyRequestDismissesSettingsWithoutDisposingMainShell" classname="com.chimali.navigation.AppShellWithOverlayTest" time="1.261" />
+  </testsuite>
+  <testsuite name="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" tests="2" failures="0" errors="0" skipped="0" time="0.040" timestamp="2026-11-28T02:15:12" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="configuredWritersRedactSyntheticValuesAndOmitThrowableDetails" classname="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" time="0.033" />
+    <testcase name="configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures" classname="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" time="0.007" />
+  </testsuite>
+  <testsuite name="com.chimali.security.MainActivityPermissionDiagnosticInstrumentedTest" tests="1" failures="0" errors="0" skipped="0" time="0.018" timestamp="2026-11-28T02:15:12" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="deniedPermissionWarningOmitsSyntheticKeyFromLogcat" classname="com.chimali.security.MainActivityPermissionDiagnosticInstrumentedTest" time="0.018" />
+  </testsuite>
+</testsuites>

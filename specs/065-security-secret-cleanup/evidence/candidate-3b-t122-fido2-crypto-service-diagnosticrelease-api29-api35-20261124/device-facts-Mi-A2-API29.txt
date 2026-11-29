@@ -1,0 +1,4 @@
+Device serial: 2ac6876
+SDK level: 29
+Observed test XML: TEST-Mi-A2-API29.xml
+Target package installed after test: no

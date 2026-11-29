@@ -1,0 +1,6 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Invocation: :feature:fido2:connectedAndroidDeviceTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperInitializeFalseT122ProbeTest'
+Mi A2 serial 2ac6876: Android 10 / API 29 / xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+AOSP ATD emulator serial emulator-5554: Android 15 / API 35 / Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+The probe intercepts BLUETOOTH_SERVICE with a synthetic BluetoothManager and BluetoothAdapter mock; adapter state is fixed to STATE_ON and getProfileProxy returns false. It does not query, pair, connect, or modify physical Bluetooth state.

@@ -1,0 +1,6 @@
+target_apk=package: name='com.chimali.diagnosticrelease' versionCode='1' versionName='0.1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+test_apk=package: name='com.chimali.diagnosticrelease.test' versionCode='' versionName='' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+test_target=      A: android:targetPackage(0x01010021)="com.chimali.diagnosticrelease" (Raw: "com.chimali.diagnosticrelease")
+target_manifest_debuggable=
+installed_target_flags=    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]     privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+variant=diagnosticRelease; minifyEnabled=true; shrinkResources=true; R8 minify task completed

@@ -1,0 +1,17 @@
+candidate=3b349c903db7fa495133d29e71d9ebc802980ef0
+tree=ea09d615a0386bf9ac4aef64b3356173d00e0774
+device_serial=2ac6876
+manufacturer=Xiaomi
+model=Mi A2
+android=10
+sdk=29
+fingerprint=xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+target_apk_sha256=5D9ADDB7C7843E4C8B1FE2070F0E30852BEC13FB4937E685C53922C3F2C83402
+instrumentation_apk_sha256=EB67D5B78AC4A9A24BF856C880A9BB3933E523FAB7277116E888BBECE615F3A4
+r8_mapping_sha256=C0DE6C2F56621A47868DAA248592D056BEFC95AF33E1F07551D306AAE804F9FB
+probe_source_sha256=F9A2081F88A43AF538B1FF6B6FAED012ED6B8F020F81130A4D90CEFB97A020FC
+test_only_profileable_manifest_sha256=815B94C385CF933D361F563E746903AC45905D8412D18C0544F57067C47E5286
+debuggable_manifest_entry=
+profileable_manifest_entry=        <profileable             android:shell="true" />
+trace_tag_flags_after_stop=0
+product_source_equal_candidate=true

@@ -1,0 +1,4 @@
+serial=emulator-5554
+model=Android ATD built for x86_64
+android_release=15
+api_level=35

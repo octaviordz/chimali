@@ -1,0 +1,9 @@
+Candidate=3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree=ea09d615a0386bf9ac4aef64b3356173d00e0774
+Command=./gradlew.bat :app:assembleRelease --no-daemon --console=plain
+BuildResult=BUILD SUCCESSFUL; release tasks were UP-TO-DATE against this clean candidate checkout
+APKSHA256=383BCDF4D4FE22D1397BA63566E943BBE7F7B34EABB2E447F59FF424A1C98F42
+MappingSHA256=1A75990EA8E84E933A44C93489AAB2223E17064DDE725CA854660816828BDF68
+UsageSHA256=8FEB36F4B992DE92E95484E30ED0F4559FCE9960A209A034A0964CD0757D1A08
+Signing=The frozen app build configuration selects devRelease; this is not production signing
+Runtime=Not installed or executed on a device

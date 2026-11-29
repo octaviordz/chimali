@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="3" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T03:27:13" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.repository.Fido2SettingsLegacyAccessPhasesT122DeviceTest" tests="3" failures="0" errors="0" skipped="0" time="2.114" timestamp="2026-11-24T03:27:13" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="legacyValueReadFailureUsesFixedFallbackAndInvalidatesCache" classname="com.chimali.fido2.data.repository.Fido2SettingsLegacyAccessPhasesT122DeviceTest" time="0.760" />
+    <testcase name="containsFailureUsesFixedFallbackAndInvalidatesCache" classname="com.chimali.fido2.data.repository.Fido2SettingsLegacyAccessPhasesT122DeviceTest" time="0.736" />
+    <testcase name="legacyRemovalCommitFailureUsesFixedFallbackAndInvalidatesCache" classname="com.chimali.fido2.data.repository.Fido2SettingsLegacyAccessPhasesT122DeviceTest" time="0.618" />
+  </testsuite>
+</testsuites>

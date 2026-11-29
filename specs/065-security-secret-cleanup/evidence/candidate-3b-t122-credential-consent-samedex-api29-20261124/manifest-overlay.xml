@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider
+            android:name="com.chimali.security.T122DiagnosticProbeProvider"
+            android:authorities="${applicationId}.t122probe"
+            android:exported="false" />
+    </application>
+</manifest>

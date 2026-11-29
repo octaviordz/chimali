@@ -1,0 +1,11 @@
+serial=2ac6876
+model=Mi A2
+manufacturer=Xiaomi
+sdk=29
+release=10
+fingerprint=xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+target_apk_sha256=0F4C28D699F4904FEE5AE584205CFDC83C18329D55BE4E6A8F34061DBC4BD8DD
+instrumentation_apk_sha256=0C1F97A033D323E0027737C079EE52EB940E98BFF82E19BAD186D4526BDC5886
+result=Passed 1/1 per test; diagnostic packages removed; no log buffers cleared
+target_package_absent=true
+instrumentation_package_absent=true

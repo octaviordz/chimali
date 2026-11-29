@@ -1,0 +1,5 @@
+11-23 03:12:12.412  1899  1914 I TestRunner: started: emitSyntheticLookupCorrelationToAndroidLogcat(com.chimali.fido2.util.performance.AndroidLookupTraceEventSinkT122DeviceProbeTest)
+11-23 03:12:12.422   381   381 I netd    : tetherGetStats() -> {[]} <0.52ms>
+11-23 03:12:12.440  1899  1914 I Fido2   : event=lookup_mapping process_session=SEC065_T122_LOOKUP_SINK_20261123_A7D3 operation_cookie=73 lookup_trace_cookie=109 accepted=true
+11-23 03:12:12.441  1899  1914 I Fido2   : event=lookup_terminal process_session=SEC065_T122_LOOKUP_SINK_20261123_A7D3 operation_cookie=73 lookup_trace_cookie=109 outcome=failed valid=true complete=true
+11-23 03:12:12.442  1899  1914 I TestRunner: finished: emitSyntheticLookupCorrelationToAndroidLogcat(com.chimali.fido2.util.performance.AndroidLookupTraceEventSinkT122DeviceProbeTest)

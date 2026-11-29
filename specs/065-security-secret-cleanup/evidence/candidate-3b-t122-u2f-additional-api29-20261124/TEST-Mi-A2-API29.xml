@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T20:23:16" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.U2fApduAdditionalRoutesT122DeviceTest" tests="1" failures="0" errors="0" skipped="0" time="0.635" timestamp="2026-11-24T20:23:16" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="commandRoutesEmitFixedDiagnosticsAndTransferOnlyDeclaredCborData" classname="com.chimali.fido2.data.transport.U2fApduAdditionalRoutesT122DeviceTest" time="0.635" />
+  </testsuite>
+</testsuites>

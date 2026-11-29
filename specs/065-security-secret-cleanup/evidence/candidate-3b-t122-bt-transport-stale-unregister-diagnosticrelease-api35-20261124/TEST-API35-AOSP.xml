@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T16:26:42" hostname="localhost">
+  <testsuite name="com.chimali.security.T122BluetoothHidTransportDiagnosticReleaseProbeTest" tests="1" failures="0" errors="0" skipped="0" time="0.273" timestamp="2026-11-24T16:26:42" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="realTransportConnectPermissionFailureUsesFixedReleaseDiagnostic" classname="com.chimali.security.T122BluetoothHidTransportDiagnosticReleaseProbeTest" time="0.273" />
+  </testsuite>
+</testsuites>

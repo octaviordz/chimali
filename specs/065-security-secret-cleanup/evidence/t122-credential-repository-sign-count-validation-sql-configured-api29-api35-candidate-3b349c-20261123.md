@@ -1,0 +1,10 @@
+# CredentialRepositoryImpl sign-count and creation-validation SQL diagnostics — candidate 3b
+
+- Candidate: frozen commit `3b349c903db7fa495133d29e71d9ebc802980ef0`; tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production source: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImpl.kt`; SHA-256 `789b70cb0e5a6573bdf6cf5fdb14d2af9a76b0b7836502f6b3a4a102fe4a627c`.
+- Probe: `evidence/candidate-3b-t122-credential-repo-sql-failures-20261123/probe-source.kt`; SHA-256 `5dc0cd1500d41e8cd1376c33333b2252c82fb2f0bce955f275c0dc67e9226211`.
+- Build: `:app:assembleDiagnosticDebug :app:packageDiagnosticDebugAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticDebug`; passed. App APK SHA-256 `6f66442bcc02759aa6c73fde74513c44b7c53747d269d2b8fa2bacf089fdb752`; instrumentation APK SHA-256 `a6e2f159d8659b0b704fac70857afc83b098049c7a5ac478c6c654396ff745ec`.
+- Procedure: the in-memory SQLDelight database backs the real repository. After dropping only `passkey_credential`, the probe invokes `getSignCount` and `validateCredentialCreationForText`. Existing aggregate, relying-party save/update/read and last-used/existence branches are repeated in the same run. Synthetic identifiers and RP name use the test marker.
+- Cohorts: physical Xiaomi Mi A2/API 29 and API 35 AOSP Android ATD x86_64 emulator. Both runs passed 1/1; runner output, device/package facts, exact source, and sanitized configured-output captures are retained in the evidence directory.
+- Assertions: sign-count lookup returns the fixed `Failed to read credential signing counter` error; creation validation returns fixed storage wording. The fixed diagnostics appear in the configured private writer and Fido2 Logcat; the synthetic marker is absent from returned outcomes and app-writer output.
+- Limits: no production source changed. This covers only the named branches, debug/test configured writers, and two cohorts. Android's separate SQLite system logging was not captured/adjudicated; release routing, rotation/fallback, remaining repository branches, and additional OEMs remain UnVerified. T122 remains open.

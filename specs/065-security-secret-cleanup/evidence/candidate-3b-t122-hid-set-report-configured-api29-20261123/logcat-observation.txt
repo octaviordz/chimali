@@ -1,0 +1,6 @@
+Device: Xiaomi Mi A2, Android 10/API 29 (serial 2ac6876)
+Instrumentation test: BluetoothHidSetReportConfiguredT122DeviceTest, 1/1 passed
+Process Logcat observation:
+D/Fido2 (21836): onSetReport received payloadLen=44
+Synthetic host address, report ID and payload marker present in the observed diagnostic: no
+The callback received synthetic type 0x22, report ID 0x51, address marker 02:65:12:2A:29:88, and payload marker SEC065_T122_HID_REPORT_PAYLOAD_20261123_88AB. The emitted line recorded only the payload length.

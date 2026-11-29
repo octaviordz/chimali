@@ -1,0 +1,8 @@
+
+com.chimali.fido2.data.crypto.HmacSecretProcessorMalformedInputConfiguredT122ProbeTest:.
+
+Time: 2.838
+
+OK (1 test)
+
+

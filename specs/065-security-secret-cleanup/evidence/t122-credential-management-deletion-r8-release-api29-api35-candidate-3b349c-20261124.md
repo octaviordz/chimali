@@ -1,0 +1,22 @@
+# Credential management deletion failures in release-derived builds — candidate 3b
+
+- Candidate: commit `3b349c903db7fa495133d29e71d9ebc802980ef0`; tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production source: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModel.kt`; SHA-256 `819a8b68650ba10773ddc452fc654b9f693b7208091dd013f36561105a61aa4d`.
+- Target: non-debuggable, R8-minified and resource-shrunk `diagnosticRelease`, diagnostic package identity and development signing. It is not a production-signed delivery build.
+- Probe: test-only synthetic `CredentialRepository` Java proxy drove the real ViewModel through `ConfirmDelete`, `ConfirmDeleteAll` and `CommitDelete`. Marker-bearing `DomainError` failures were used; no database, production credential, or Bluetooth operation was involved. The test asserts the target is non-debuggable and checks fixed state, configured private-file output and marker absence.
+- R8 test seam: preserves the ViewModel package, use cases, repository interface, `CredentialId` and result classes so the separately minified instrumentation APK can call the diagnostic target. These rules alter optimization for exercised code and are not production mappings. They were restored after the probe.
+- Composite-probe APK SHA-256: app `F8AB25E72BE71B11FFD6CA9ACF8F61CF5749B2639BD63201C289F9BEE72D8A56`; instrumentation `1F1053B3FF8F6C7BC9FA3BECF91A2F2EDB411720BAB0794F83E4C30B35342F94`.
+- Isolated API 29 suite APK SHA-256: app `F8AB25E72BE71B11FFD6CA9ACF8F61CF5749B2639BD63201C289F9BEE72D8A56`; instrumentation `2D85276EFC3487668EBF586F271C787283513F2A6BF144B34B4ECFE1ECAF010F`.
+
+## Observations
+
+| Cohort | Result | Evidence |
+|---|---|---|
+| Physical Xiaomi Mi A2 / API 29 | The initial composite test did not complete: its non-debuggable and single-delete state/private-file assertions passed, but delete-all did not reach the expected error state within 10 seconds. A follow-up isolated suite passed 3/3. A later composite retry added a repository-call ledger and passed five consecutive direct instrumentation runs; each run asserted single-delete, delete-all and pending-removal calls in order, fixed state/private-file output, and marker absence. The earlier failure remains unexplained and is retained; the retries show it was not reproduced in this cohort. | Initial composite result: `candidate-3b-t122-viewmodel-deletion-diagnosticrelease-api29-api35-20261124/TEST-API29-Mi-A2.xml` (SHA-256 `B1B4820CFB8794C3570E9418A02A8F4E47514763BBAA03797C93CC2A34A7728F`); isolated result: `candidate-3b-t122-viewmodel-deletion-diagnosticrelease-api29-api35-20261124/isolated-api29-instrumentation.txt` (SHA-256 `8AD42C2F26E67DC7FD2EA2F70AE220B1AAD238F126C751DCF296D15817E6B81F`); retry bundle: `candidate-3b-t122-viewmodel-sequence-retry-api29-20261124/` |
+| Android 15 / API 35 AOSP ATD emulator | 1/1 passed. All three fixed state/private-file diagnostics were observed; the synthetic marker was absent from private output and app-process Logcat. The non-debuggable assertion passed. | `candidate-3b-t122-viewmodel-deletion-diagnosticrelease-api29-api35-20261124/TEST-API35-AOSP.xml` (SHA-256 `DFF65D2EA57113A6BD67327761E92370559DAEEA19464ABA089ADA97305EF4B1`) |
+
+The exact composite and isolated probe sources and test-only keep rules are retained in the adjacent bundles. The release logger contract verified by successful runs is private-file output; fixed diagnostic labels are not expected in release app-process Logcat. The API 29 composite failure is retained as an unexplained, non-reproduced result; it is not interpreted as a product diagnostic leak. The individual API 29 delete-all result is separately observed and passed.
+
+## Scope limits
+
+This adds successful release-derived per-branch deletion observations on both named Android cohorts and five passing API 29 composite retries, while preserving the earlier unexplained API 29 failure. It does not establish ordinary product-package reachability, production signing or mappings, release rotation/fallback, OEM behavior, or all ViewModel outcomes. The single earlier failure is not enough to diagnose the combined procedure as unstable or to dismiss it as a harness issue. Existing API 29/API 35 debug/test probes still cover all three deletion branches. T122 remains open pending the broader emitter/destination reconciliation and independent semantic review.

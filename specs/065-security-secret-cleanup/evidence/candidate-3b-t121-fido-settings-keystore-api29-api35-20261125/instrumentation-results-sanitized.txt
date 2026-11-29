@@ -1,0 +1,17 @@
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0 / tree ea09d615a0386bf9ac4aef64b3356173d00e0774
+Class: com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest
+Instrumentation command on each device: adb shell am instrument -w -e class com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest com.chimali.fido2.test/androidx.test.runner.AndroidJUnitRunner
+
+Physical Xiaomi Mi A2 / Android 10 / API 29:
+  6 tests; 0 failures; OK (6 tests); test runner elapsed 8.744 seconds.
+
+AOSP Android ATD x86_64 emulator / Android 15 / API 35:
+  6 tests; 0 failures; OK (6 tests); test runner elapsed 1.937 seconds.
+
+Package installation and cleanup:
+  Test APK install succeeded on both cohorts.
+  Test package com.chimali.fido2.test uninstalled successfully on both cohorts after execution.
+  Post-run package lookup found com.chimali.fido2.test absent on both devices.
+  Production package com.chimali remained installed on both devices.
+
+Device serials are omitted; labels identify each cohort. The six test cases use synthetic settings, UUID-scoped files and test-package Keystore state.

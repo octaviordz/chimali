@@ -1,0 +1,9 @@
+Candidate=3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree=ea09d615a0386bf9ac4aef64b3356173d00e0774
+CandidateProductFile=feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/BleNotificationWriter.kt
+CandidateProductFileSHA256=2F3B4C21CFA5C8675E12A700C128C0DA99D3F4FE0EF2C5641695148FF79F5996
+TemporaryTestOnlyEdit=feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BleNotificationWriterDiagnosticPrivacyT122Test.kt
+Command=./gradlew.bat :feature:fido2:testAndroidHostTest --no-daemon --console=plain --tests=*BleNotificationWriterDiagnosticPrivacyT122Test*
+GradleWrapper=9.6.0
+Result=BUILD SUCCESSFUL; 1 targeted test passed
+Environment=Windows host test; no Android device was used

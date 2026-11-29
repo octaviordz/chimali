@@ -1,0 +1,10 @@
+Candidate commit=3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree=ea09d615a0386bf9ac4aef64b3356173d00e0774
+Inventory SHA-256=69F6AB8C2D7AEB62A5E6669607ECEDA27ADACE5AC498AAB0CAB2CE08C45F60A2
+Worklist SHA-256=F7236DA494B5304DE7B28FEB8B1323979FB4CA400F895EEFCF3FECA86CA3F65D
+Rows with candidate supplemental evidence=4
+Inventory usages=640; worklist rows=640
+Candidate-revision rows=297; historical-revision rows=343
+Duplicate worklist IDs=0; missing usages=0; extra usages=0
+Source path/hash mismatches=0; copied metadata mismatches=0
+Nonblank reviewer fields=0

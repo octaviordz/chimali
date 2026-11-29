@@ -1,0 +1,6 @@
+Assertions passed on both device cohorts:
+- Candidate CTAPHID_INIT emitted its fixed diagnostic through configured Logcat.
+- AndroidLogDirectoryProvider resolved the ordinary logs child path beneath an isolated test Context.filesDir. The test made that child a regular file, then exercised a private-writer append failure.
+- The private writer emitted only its fixed System.err fallback; nonce/path markers and exception detail were absent from captured fallback and checked process Logcat.
+
+The test root is under app cache and was deleted in finally cleanup. System.err and Kermit writers were restored. Only fixed diagnostic strings and cohort results are retained; no raw fallback stream, nonce, or path marker is included.

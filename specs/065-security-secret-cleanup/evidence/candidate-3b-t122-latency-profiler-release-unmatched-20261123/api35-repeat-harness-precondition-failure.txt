@@ -1,0 +1,21 @@
+
+com.chimali.security.LatencyProfilerDiagnosticReleaseProbeTest:
+Error in unmatchedEndWritesOnlyTheFixedDiagnosticToTheConfiguredPrivateFile(com.chimali.security.LatencyProfilerDiagnosticReleaseProbeTest):
+java.lang.AssertionError: Probe precondition: no matching warning already present
+	at org.junit.Assert.fail(r8-map-id-031fbff9089e473e8387b73f916bde7b2c4a7abe60bf2d76ea8942780f7e2837:11)
+	at org.junit.Assert.assertTrue(r8-map-id-031fbff9089e473e8387b73f916bde7b2c4a7abe60bf2d76ea8942780f7e2837:3)
+	at com.chimali.security.LatencyProfilerDiagnosticReleaseProbeTest.unmatchedEndWritesOnlyTheFixedDiagnosticToTheConfiguredPrivateFile(r8-map-id-031fbff9089e473e8387b73f916bde7b2c4a7abe60bf2d76ea8942780f7e2837:39)
+
+
+Time: 0.01
+There was 1 failure:
+1) unmatchedEndWritesOnlyTheFixedDiagnosticToTheConfiguredPrivateFile(com.chimali.security.LatencyProfilerDiagnosticReleaseProbeTest)
+java.lang.AssertionError: Probe precondition: no matching warning already present
+	at org.junit.Assert.fail(r8-map-id-031fbff9089e473e8387b73f916bde7b2c4a7abe60bf2d76ea8942780f7e2837:11)
+	at org.junit.Assert.assertTrue(r8-map-id-031fbff9089e473e8387b73f916bde7b2c4a7abe60bf2d76ea8942780f7e2837:3)
+	at com.chimali.security.LatencyProfilerDiagnosticReleaseProbeTest.unmatchedEndWritesOnlyTheFixedDiagnosticToTheConfiguredPrivateFile(r8-map-id-031fbff9089e473e8387b73f916bde7b2c4a7abe60bf2d76ea8942780f7e2837:39)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

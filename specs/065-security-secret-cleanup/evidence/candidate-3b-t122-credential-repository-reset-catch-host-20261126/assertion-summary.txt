@@ -1,0 +1,6 @@
+Candidate product source: feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImpl.kt, unchanged at frozen candidate 3b.
+Probe: CredentialRepositoryImplTest.CredentialManagementTests[8] reset.
+Synthetic input: SQLException text/cause containing synthetic-private-marker.
+Result: the exact resetAuthenticator SQL catch returned fixed DatabaseError text, no cause, emitted the fixed "CredentialRepository: Failed to reset authenticator" Kermit message, and did not emit the synthetic marker.
+Test mechanism: empty synthetic credential flow; mocked RelyingPartyDao.clearAuthenticatorMetadata throws android.database.SQLException. No real database failure occurred.
+Scope: host Kermit writer only; no configured Android destination, release/R8 execution, production signing, physical device, database/provider path, or full authenticator-reset workflow is established.

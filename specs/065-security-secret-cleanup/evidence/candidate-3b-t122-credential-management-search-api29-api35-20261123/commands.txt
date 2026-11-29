@@ -1,0 +1,6 @@
+.\gradlew.bat :app:assembleDiagnosticDebug :app:packageDiagnosticDebugAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticDebug
+adb -s 2ac6876 install -r app/build/outputs/apk/diagnosticDebug/app-diagnosticDebug.apk
+adb -s 2ac6876 install -r app/build/outputs/apk/androidTest/diagnosticDebug/app-diagnosticDebug-androidTest.apk
+adb -s 2ac6876 shell am instrument -w -e class com.chimali.security.CredentialManagementViewModelConfiguredT122ProbeTest com.chimali.diagnosticdebug.test/androidx.test.runner.AndroidJUnitRunner
+Repeat install and instrumentation for emulator-5554
+Temporary androidTestImplementation(libs.mockk.android) and duplicate-license exclusions used only for test APK packaging

@@ -1,0 +1,9 @@
+# SelectCredentialUseCase configured diagnostic destinations — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production emitter: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/SelectCredentialUseCase.kt`, candidate SHA-256 `65044c1a0f7b83eb6c61d29fd99151453a6e22d4ff4341b9572a3af558329e21`.
+- Exact-candidate instrumentation source: `evidence/candidate-3b-t122-select-credential-physical-api29-api35-20261123/SelectCredentialConfiguredT122DeviceTest.kt`, SHA-256 `178DD9AC48EC8F3F8F7591806E89F06C6F0CDC03F73DBE4B832E526071806DE7`. It creates two synthetic candidate summaries containing a synthetic RP association, asserts the most recently used owner is selected, and erases owned summary text and source ID byte arrays in `finally`.
+- Procedure: `:feature:fido2:connectedAndroidTest` filtered to `SelectCredentialConfiguredT122DeviceTest`, using `Fido2Initializer` and the exact candidate's test application ID.
+- Physical Xiaomi Mi A2, Android 10/API 29: 1/1 passed. Configured process Logcat emitted `Multiple credential candidates; selecting most recently used` and `Most recently used credential selected`; the synthetic RP marker was absent. XML SHA-256 `7BF795F2CDAB17666982A84C1AA9F7DE0C7E4605E16CA726305805CF3886141B`.
+- Android 15/API 35 AOSP emulator `dev35_aosp_atd_x86_64_Pixel_2 (AVD)`: 1/1 passed with the same two fixed messages and no RP marker. XML SHA-256 `7E0832D9D2E58229C05CA5C6C360F8C6C5F152A881D63BF03CF1EEB3BC58157D`.
+- Scope: Multiple-candidate selection path and debug/test Logcat only. Empty/single-candidate branches, release/private-file routing and other configured destinations remain UnVerified; T122 remains open. Temporary source was removed from the frozen candidate worktree after archiving.

@@ -1,0 +1,2 @@
+11-23 21:15:04.873 23471 23485 I TestRunner: started: migrationWriteFailureUsesPrivateReleaseWriterOnly(com.chimali.security.Fido2SettingsMigrationWriteFailureReleaseT122DeviceTest)
+11-23 21:15:05.063 23471 23485 I TestRunner: finished: migrationWriteFailureUsesPrivateReleaseWriterOnly(com.chimali.security.Fido2SettingsMigrationWriteFailureReleaseT122DeviceTest)

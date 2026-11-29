@@ -1,0 +1,8 @@
+
+com.chimali.security.LatencyProfilerMappedDiagnosticReleaseProbeTest:.
+
+Time: 0.128
+
+OK (1 test)
+
+

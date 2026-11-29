@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.common.result.FunctionalCatchingPrivacyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-23T05:33:37.774Z" hostname="LOQ15IRX10-3" time="0.018">
+  <properties/>
+  <testcase name="runCatchingOutcomeRethrowsFatalErrorWithoutMappingIt()" classname="com.chimali.core.common.result.FunctionalCatchingPrivacyTest" time="0.002"/>
+  <testcase name="cancellationIsRethrownWithoutWrapping()" classname="com.chimali.core.common.result.FunctionalCatchingPrivacyTest" time="0.003"/>
+  <testcase name="fatalErrorIsRethrownWithoutWrapping()" classname="com.chimali.core.common.result.FunctionalCatchingPrivacyTest" time="0.002"/>
+  <testcase name="failureUsesFixedMessageWithoutRetainingThrowable()" classname="com.chimali.core.common.result.FunctionalCatchingPrivacyTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

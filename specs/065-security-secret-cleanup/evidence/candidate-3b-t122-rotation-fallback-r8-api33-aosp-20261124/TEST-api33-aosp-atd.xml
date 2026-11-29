@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-25T03:09:12" hostname="localhost">
+  <testsuite name="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" tests="1" failures="0" errors="0" skipped="0" time="0.003" timestamp="2026-11-25T03:09:12" hostname="localhost">
+    <properties>
+      <property name="device" value="api33-aosp-atd" />
+    </properties>
+    <testcase name="configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures" classname="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" time="0.003" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T23:04:47" hostname="localhost">
+  <testsuite name="com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest" tests="1" failures="1" errors="0" skipped="0" time="0.688" timestamp="2026-11-24T23:04:47" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="sqlExceptionUsesFixedDiagnosticAndErrorInConfiguredReleaseWriter" classname="com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest" time="0.688">
+      <failure>java.lang.IncompatibleClassChangeError: The method 'com.chimali.core.domain.model.SensitiveText gv2.a(java.lang.CharSequence)' was expected to be of type virtual but instead was found to be of type static (declaration of 'com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest' appears in /data/app/com.chimali.diagnosticrelease.test-9AAAQjOx5ITrnkR500PFbw==/base.apk)
+	at com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest.newSyntheticConsent(r8-map-id-c86efe028803cc1b81a47958e43390474e7e2ba42beef733a538c73f673dcd27:63)
+	at com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest.access$newSyntheticConsent(r8-map-id-c86efe028803cc1b81a47958e43390474e7e2ba42beef733a538c73f673dcd27:1)
+	at com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest$sqlExceptionUsesFixedDiagnosticAndErrorInConfiguredReleaseWriter$1.invokeSuspend(r8-map-id-c86efe028803cc1b81a47958e43390474e7e2ba42beef733a538c73f673dcd27:156)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(r8-map-id-638b6e5724dc52442af6c1bc7d6f3922338e9dd178f4b2a9a4a8b0bf9285ab5d:11)
+	at kotlinx.coroutines.DispatchedTask.run(r8-map-id-638b6e5724dc52442af6c1bc7d6f3922338e9dd178f4b2a9a4a8b0bf9285ab5d:118)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(r8-map-id-638b6e5724dc52442af6c1bc7d6f3922338e9dd178f4b2a9a4a8b0bf9285ab5d:19)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(r8-map-id-638b6e5724dc52442af6c1bc7d6f3922338e9dd178f4b2a9a4a8b0bf9285ab5d:24)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(r8-map-id-638b6e5724dc52442af6c1bc7d6f3922338e9dd178f4b2a9a4a8b0bf9285ab5d:15)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(r8-map-id-638b6e5724dc52442af6c1bc7d6f3922338e9dd178f4b2a9a4a8b0bf9285ab5d:40)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(r8-map-id-638b6e5724dc52442af6c1bc7d6f3922338e9dd178f4b2a9a4a8b0bf9285ab5d:1)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(r8-map-id-638b6e5724dc52442af6c1bc7d6f3922338e9dd178f4b2a9a4a8b0bf9285ab5d:7)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.chimali.security.CredentialRepositoryConsentReleaseT122ProbeTest.sqlExceptionUsesFixedDiagnosticAndErrorInConfiguredReleaseWriter(r8-map-id-c86efe028803cc1b81a47958e43390474e7e2ba42beef733a538c73f673dcd27:8)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

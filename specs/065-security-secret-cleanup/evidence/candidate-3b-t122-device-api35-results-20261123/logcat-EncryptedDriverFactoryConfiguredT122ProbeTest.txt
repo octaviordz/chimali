@@ -1,0 +1,1 @@
+11-23 05:38:32.803  7057  7072 W Fido2   : Database integrity check failed

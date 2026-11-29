@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.transport.NordicBleAdvertiserControllerTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-23T05:28:41.766Z" hostname="LOQ15IRX10-3" time="0.155">
+  <properties/>
+  <testcase name="startFailureDiagnosticsOmitExceptionContentAndKeepOriginalFailureResult()" classname="com.chimali.fido2.data.transport.NordicBleAdvertiserControllerTest" time="0.005"/>
+  <testcase name="factoryFailuresReturnRetryableStartupFailureAndCleanUpObserver()" classname="com.chimali.fido2.data.transport.NordicBleAdvertiserControllerTest" time="0.008"/>
+  <testcase name="Bluetooth state remains monitored after advertising stops for a GATT connection()" classname="com.chimali.fido2.data.transport.NordicBleAdvertiserControllerTest" time="0.085"/>
+  <testcase name="failedStartEventReturnsFailureAndStopsFlow()" classname="com.chimali.fido2.data.transport.NordicBleAdvertiserControllerTest" time="0.002"/>
+  <testcase name="bluetoothTurningOffReportsUnexpectedAdvertisingFailureAndStopsAdvertiser()" classname="com.chimali.fido2.data.transport.NordicBleAdvertiserControllerTest" time="0.005"/>
+  <testcase name="startIsIdempotentWhileTheNordicFlowIsActive()" classname="com.chimali.fido2.data.transport.NordicBleAdvertiserControllerTest" time="0.002"/>
+  <testcase name="collectsNordicFlowAndWaitsForSuccessfulStartBeforeReturning()" classname="com.chimali.fido2.data.transport.NordicBleAdvertiserControllerTest" time="0.002"/>
+  <testcase name="stoppedEventAfterSuccessfulStartReportsOneFailure()" classname="com.chimali.fido2.data.transport.NordicBleAdvertiserControllerTest" time="0.041"/>
+  <testcase name="completedFlowAfterSuccessfulStartReportsUnexpectedFailure()" classname="com.chimali.fido2.data.transport.NordicBleAdvertiserControllerTest" time="0.003"/>
+  <system-out><![CDATA[Error: NordicBleAdvertiserController: Failed to start advertising
+Error: NordicBleAdvertiserController: Failed to start advertising
+Error: NordicBleAdvertiserController: Failed to start advertising
+Error: NordicBleAdvertiserController: Advertising failed or interrupted
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

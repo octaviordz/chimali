@@ -1,0 +1,6 @@
+Device: dev35_aosp_atd_x86_64_Pixel_2 (Android 15, API 35; emulator-5554)
+Instrumentation test: BluetoothHidSetReportConfiguredT122DeviceTest, 1/1 passed
+Process Logcat observation:
+D/Fido2 ( 7812): onSetReport received payloadLen=44
+Synthetic host address and payload markers present in the observed diagnostic: no
+The callback received synthetic type 0x22, report ID 0x51, address marker 02:65:12:2A:29:88, and payload marker SEC065_T122_HID_REPORT_PAYLOAD_20261123_88AB. The emitted line recorded only the payload length.

@@ -4,6 +4,7 @@ import android.os.Build
 import android.os.Trace
 import android.util.Log
 import com.chimali.core.common.annotation.Req
+import com.chimali.core.common.isDebug
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
@@ -128,15 +129,17 @@ object BaselineMeasurements {
                 else -> "OVER_BUDGET"
             }
         operation.closeTrace()
-        // println is deliberately distinct from the stripped v/d/i/w/e logging methods.
-        Log.println(
-            Log.INFO,
-            TAG,
-            "operation=${operation.name} operation_id=${operation.cookie} total_ns=$totalNs user_ns=$userNs " +
-                "processing_ns=${operation.processingNs} internal_ns=${internalNs ?: "unavailable"} " +
-                "internal_budget=$internalBudget system_ns=${maxOf(0L, totalNs - userNs)} " +
-                "reports_accepted=${response.accepted.get()} user_window_open=$userWindowOpen",
-        )
+        if (isDebug) {
+            // println is deliberately distinct from the stripped v/d/i/w/e logging methods.
+            Log.println(
+                Log.INFO,
+                TAG,
+                "operation=${operation.name} operation_id=${operation.cookie} total_ns=$totalNs user_ns=$userNs " +
+                    "processing_ns=${operation.processingNs} internal_ns=${internalNs ?: "unavailable"} " +
+                    "internal_budget=$internalBudget system_ns=${maxOf(0L, totalNs - userNs)} " +
+                    "reports_accepted=${response.accepted.get()} user_window_open=$userWindowOpen",
+            )
+        }
     }
 
     /** Mark interrupted measurements incomplete and release references on disconnect. */
@@ -146,7 +149,7 @@ object BaselineMeasurements {
         operations.clear()
         reports.clear()
         incomplete.distinct().forEach { it.closeTrace() }
-        if (incomplete.isNotEmpty()) Log.println(Log.INFO, TAG, "incomplete=true reason=disconnect")
+        if (isDebug && incomplete.isNotEmpty()) Log.println(Log.INFO, TAG, "incomplete=true reason=disconnect")
     }
 }
 

@@ -1,0 +1,1 @@
+11-26 01:38:28.394  2535  2568 E Fido2   : onGetReport: BLUETOOTH_CONNECT permission denied

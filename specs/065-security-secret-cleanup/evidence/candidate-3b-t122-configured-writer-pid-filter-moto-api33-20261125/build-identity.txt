@@ -1,0 +1,18 @@
+Frozen product candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Frozen product candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Physical device: motorola moto g stylus 5G (2022), Android 13, API 33
+Target variant: diagnosticRelease (non-debuggable, R8 minified, development-signed)
+Instrumentation variant: diagnosticReleaseAndroidTest
+Test selector: com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest#configuredWritersRedactSyntheticValuesAndOmitThrowableDetails
+syntheticMarker: SEC065_SECRET_SYNTHETIC_MARKER_3B_PID_FILTER_MOTO_RERUN2_20261125
+syntheticRunId: SEC065_RUN_CANDIDATE_3B_PID_FILTER_MOTO_RERUN2_20261125
+expectedDebug: false
+patched instrumentation source SHA-256: 9205699A087F49A19DDE47798B407244A2254CF0B09C6BF984F831BFED3EC73E
+candidate instrumentation source SHA-256 after restoration: 7E4704C37E2173A861613F8FFBD1DE2D37C87CE803AAFDFC54F90E857F94BF67
+test-only patch SHA-256: EFB776C50501C113888FCD0D2E69DD82101EFC63BCA8EDC77C5768E84E0B5065
+target APK SHA-256: E6D8283A7A002EB3FC892B25FCAAA03D6797783BB4EE8AD4D56784D26DD2DEEB
+instrumentation APK SHA-256: 00CE049A48DD9FCDAC6ABF3281A8D33C35993010CC7CA358B388473098CE132E
+Gradle run: BUILD SUCCESSFUL; 452 actionable tasks, 7 executed, 445 up-to-date
+Result: 1 test, 0 failures, 0 errors, 0 skipped
+
+The first default-heap attempt terminated at R8 before test execution because the JVM could not reserve native memory. The captured successful rerun used a 2 GiB Gradle heap and in-process Kotlin compilation. The test-only instrumentation patch was reversed after the run; the frozen candidate test source is restored to the recorded SHA-256 above.

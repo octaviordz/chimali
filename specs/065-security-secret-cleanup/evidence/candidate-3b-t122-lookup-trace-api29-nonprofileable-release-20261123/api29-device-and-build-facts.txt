@@ -1,0 +1,26 @@
+Candidate=3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree=ea09d615a0386bf9ac4aef64b3356173d00e0774
+serial=2ac6876
+model=Mi_A2
+manufacturer=Xiaomi
+Android=10
+sdk=29
+fingerprint=
+xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys
+target_package=com.chimali.diagnosticrelease
+instrumentation_package=com.chimali.diagnosticrelease.test
+target_non_debuggable=asserted by instrumentation
+target_profileable_tag=absent from apkanalyzer manifest print
+Trace.isEnabled=false
+private correlation record count=0
+process Logcat synthetic session present=false
+app_apk_sha256=
+0F4C28D699F4904FEE5AE584205CFDC83C18329D55BE4E6A8F34061DBC4BD8DD
+instrumentation_apk_sha256=
+8C582E9EE55BCBC965FE4E74D3E7C1667AEEDEC89B214C50F5EED62C846B8EFB
+r8_mapping_sha256=
+C0DE6C2F56621A47868DAA248592D056BEFC95AF33E1F07551D306AAE804F9FB
+probe_source_sha256=
+182B599AC59A87CD1D04FF665AA163D273FE4C63F3A7A67988C2F94802F8D643
+result=OK (1 test)
+diagnostic app and instrumentation packages uninstalled; no log buffers cleared

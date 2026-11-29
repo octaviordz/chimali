@@ -1,0 +1,8 @@
+
+com.chimali.security.BluetoothHidTransportConfiguredT122ProbeTest:.
+
+Time: 0.747
+
+OK (1 test)
+
+

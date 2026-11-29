@@ -1,0 +1,8 @@
+11-23 11:01:47.670 11417 11431 I TestRunner: started: preferenceReadFailureUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.transport.ProcessTransportSelectionReadFailureConfiguredT122DeviceTest)
+11-23 11:01:47.675   345   394 I netd    : tetherGetStats() -> {[]} <0.21ms>
+11-23 11:01:47.692 11417 11431 W mali.fido2.test: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (unsupported, reflection, allowed)
+11-23 11:01:47.713 11417 11431 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 11:01:47.717 11417 11434 D Fido2   : BouncyCastle warm-up START
+11-23 11:01:47.717 11417 11434 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 11:01:47.726 11417 11431 E Fido2   : ProcessTransportSelection: Unable to read saved transport preference
+11-23 11:01:47.754 11417 11431 I TestRunner: finished: preferenceReadFailureUsesFixedConfiguredDiagnostic(com.chimali.fido2.data.transport.ProcessTransportSelectionReadFailureConfiguredT122DeviceTest)

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" tests="43" skipped="0" failures="0" errors="0" timestamp="2026-11-23T04:31:54.789Z" hostname="LOQ15IRX10-3" time="2.613">
+  <properties/>
+  <testcase name="only matching completed bond admits a deferred host()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.672"/>
+  <testcase name="advertising discovery filters peripherals and unconfirmed host links()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.237"/>
+  <testcase name="only HID proxy acquisition completes and clears initialization()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.033"/>
+  <testcase name="[1] true, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.024"/>
+  <testcase name="[2] false, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.009"/>
+  <testcase name="[3] true, true" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.006"/>
+  <testcase name="[4] false, true" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.004"/>
+  <testcase name="[1] available" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.063"/>
+  <testcase name="[2] missing" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.014"/>
+  <testcase name="[3] denied" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.011"/>
+  <testcase name="[1] true, true, true" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.01"/>
+  <testcase name="[2] true, false, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.006"/>
+  <testcase name="[3] false, true, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.005"/>
+  <testcase name="[4] false, false, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.004"/>
+  <testcase name="diagnostic snapshot does not query or emit paired device state()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.079"/>
+  <testcase name="callbackScenario0_nominalSequential_succeedsCleanly()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.007"/>
+  <testcase name="replacement schedule and direct connection cancel obsolete reconnects()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.008"/>
+  <testcase name="[1] true, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.009"/>
+  <testcase name="[2] true, true" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.005"/>
+  <testcase name="[3] false, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.004"/>
+  <testcase name="callbackScenario1_mechanismA_staleEventBeforeCurrent_recordsInterference()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.005"/>
+  <testcase name="callbackScenario3_control_genuineFailure_resolvesWithFailure()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.003"/>
+  <testcase name="late proxy callback clears canceled initialization without resuming it()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.004"/>
+  <testcase name="[1] true, 12, true" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.008"/>
+  <testcase name="[2] false, 12, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.007"/>
+  <testcase name="[3] true, 10, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.006"/>
+  <testcase name="[4] true, 11, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.006"/>
+  <testcase name="diagnostic snapshot does not emit paired device addresses()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.035"/>
+  <testcase name="connection and bond diagnostics omit platform state numbers()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.007"/>
+  <testcase name="[1] computer, bonded, true, true" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.01"/>
+  <testcase name="[2] unknown, bonded, true, true" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.006"/>
+  <testcase name="[3] audio, bonded, true, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.005"/>
+  <testcase name="[4] wearable, bonded, true, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.007"/>
+  <testcase name="[5] computer, none, true, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.008"/>
+  <testcase name="[6] computer, bonding, true, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.007"/>
+  <testcase name="[7] computer, bonded, false, false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.007"/>
+  <testcase name="broadcasts without a device or recognized action preserve session ownership()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.007"/>
+  <testcase name="existing connection scan is suppressed outside advertising()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.005"/>
+  <testcase name="[1] false" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.006"/>
+  <testcase name="[2] true" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.007"/>
+  <testcase name="adapter state waiter omits platform exception details()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.006"/>
+  <testcase name="incoming report diagnostics omit callback supplied identifiers()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.005"/>
+  <testcase name="callbackScenario2_mechanismB_lateStaleAfterSuccess_recordsSessionStability()" classname="com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest" time="0.006"/>
+  <system-out><![CDATA[Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Deferred paired-device connection is ready
+Debug: Skipping non-host paired device
+Debug: Skipping non-host paired device
+Warn: isAclConnected: isConnected method not found on paired device
+Warn: Unexpected Bluetooth profile connected; expected HID_DEVICE
+Debug: HID_DEVICE profile proxy acquired successfully
+Info: [DIAG] HID diagnostic snapshot captured
+Debug: HID_DEVICE profile proxy acquired successfully
+Info: [DIAG] HID diagnostic snapshot captured
+Info: onAppStatusChanged registered=true pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: registerApp: onAppStatusChanged registered=true — registration confirmed
+Info: onAppStatusChanged registered=true pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: registerApp: onAppStatusChanged registered=true — registration confirmed
+Info: onAppStatusChanged registered=false pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: registerApp: onAppStatusChanged registered=false — registration lost
+Info: onAppStatusChanged registered=false pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: registerApp: onAppStatusChanged registered=false — registration lost
+Info: onAppStatusChanged registered=true pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: registerApp: onAppStatusChanged registered=true — registration confirmed
+Info: onAppStatusChanged registered=true pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: registerApp: onAppStatusChanged registered=true — registration confirmed
+Info: onAppStatusChanged registered=false pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: registerApp: onAppStatusChanged registered=false — registration lost
+Info: onAppStatusChanged registered=false pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: registerApp: onAppStatusChanged registered=false — registration lost
+Error: onGetReport: BLUETOOTH_CONNECT permission denied
+Info: Scheduling proactive HID connection to paired device
+Info: Executing proactive HID connection to paired device
+Info: Scheduling proactive HID connection to paired device
+Info: Scheduling proactive HID connection to paired device
+Info: Scheduling proactive HID connection to paired device
+Info: onAppStatusChanged registered=false pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: registerApp: onAppStatusChanged registered=false — registration lost
+Info: onAppStatusChanged registered=true pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: registerApp: onAppStatusChanged registered=true — registration confirmed
+Info: Scheduling proactive HID connection to paired device
+Info: Scheduling proactive HID connection to paired device
+Info: Paired device connection state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection received
+Info: BluetoothHidConfigProvider: connection configuration resolved
+Info: onAppStatusChanged registered=true pluggedDevicePresent=true
+Info: [DIAG] HID diagnostic snapshot captured
+Warn: Stale plugged device reported at registration. Disconnecting to free L2CAP socket.
+Debug: disconnect(paired device) result=false — socket should be freed for new connections.
+Info: onAppStatusChanged registered=true pluggedDevicePresent=true
+Info: [DIAG] HID diagnostic snapshot captured
+Warn: Stale plugged device reported at registration. Disconnecting to free L2CAP socket.
+Error: Security error disconnecting stale device paired device
+Info: onAppStatusChanged registered=true pluggedDevicePresent=true
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: Stale plugged device reported at registration. Disconnecting to free L2CAP socket.
+Debug: disconnect(paired device) result=null — socket should be freed for new connections.
+Info: onAppStatusChanged registered=false pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: registerApp: onAppStatusChanged registered=false — registration lost
+Info: onAppStatusChanged registered=true pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: registerApp: onAppStatusChanged registered=true — registration confirmed
+Info: onAppStatusChanged registered=false pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: registerApp: onAppStatusChanged registered=false — registration lost
+Debug: HID_DEVICE profile proxy acquired successfully
+Info: [DIAG] HID diagnostic snapshot captured
+Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Scheduling proactive HID connection to paired device
+Info: Executing proactive HID connection to paired device
+Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Debug: Paired device ACL connection event received
+Info: Scheduling proactive HID connection to paired device
+Info: Executing proactive HID connection to paired device
+Debug: Paired device ACL connection event received
+Info: Scheduling proactive HID connection to paired device
+Info: Executing proactive HID connection to paired device
+Debug: Paired device ACL connection event received
+Debug: Ignoring ACL connection for non-host paired device
+Debug: Paired device ACL connection event received
+Debug: Ignoring ACL connection for non-host paired device
+Debug: Paired device ACL connection event received
+Debug: Paired device ACL connection event received
+Debug: Paired device ACL connection event received
+Info: Paired device connection state event received
+Info: [DIAG] HID diagnostic snapshot captured
+Info: Paired device connection received
+Warn: Rejecting connection from completely unbonded device. No link key present — device has never paired.
+Info: Paired device connection state event received
+Info: [DIAG] HID diagnostic snapshot captured
+Info: Paired device connection received
+Warn: Rejecting connection from completely unbonded device. No link key present — device has never paired.
+Error: Failed to disconnect unbonded device
+Info: onAppStatusChanged registered=true pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: registerApp: onAppStatusChanged registered=true — registration confirmed
+Info: onAppStatusChanged registered=false pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: registerApp: onAppStatusChanged registered=false — registration lost
+Mechanism B observation: post-late-stale generation=1 (was 0), state=com.chimali.fido2.bluetooth.HidConnectionState$Idle@f60c14e
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

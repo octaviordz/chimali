@@ -1,0 +1,10 @@
+serial=emulator-5554
+model=Android ATD built for x86_64
+manufacturer=unknown
+sdk=35
+release=15
+fingerprint=Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+target_package=com.chimali.diagnosticrelease
+instrumentation_package=com.chimali.diagnosticrelease.test
+result=OK (1 test)
+diagnostic packages uninstalled; no log buffers cleared

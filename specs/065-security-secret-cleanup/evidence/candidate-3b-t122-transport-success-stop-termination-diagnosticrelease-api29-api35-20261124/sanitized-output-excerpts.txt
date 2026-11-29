@@ -1,0 +1,2 @@
+11-24 09:38:36.534  1406  1429 I T122ProbeEvidence: private-writer-fixed-service-active-message: true
+11-24 09:38:36.535  1406  1429 I T122ProbeEvidence: target-logcat-fixed-service-active-count: 0

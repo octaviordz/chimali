@@ -1,0 +1,8 @@
+
+com.chimali.security.AndroidLookupTraceOutcomeProbeTest:.
+
+Time: 0.163
+
+OK (1 test)
+
+

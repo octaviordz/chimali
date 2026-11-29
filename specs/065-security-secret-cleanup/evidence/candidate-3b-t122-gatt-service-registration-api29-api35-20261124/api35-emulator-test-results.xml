@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T12:10:37" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.AndroidGattHostServiceRegistrationT122DeviceTest" tests="1" failures="0" errors="0" skipped="0" time="3.354" timestamp="2026-11-24T12:10:37" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="serviceRegistrationPermissionFailureUsesFixedConfiguredDiagnostic" classname="com.chimali.fido2.data.transport.AndroidGattHostServiceRegistrationT122DeviceTest" time="3.354" />
+  </testsuite>
+</testsuites>

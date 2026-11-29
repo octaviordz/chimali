@@ -1,0 +1,7 @@
+# Assertion summary — T122 BLE notification writer host probe
+
+- Candidate source: `BleNotificationWriter.kt`, SHA-256 `2F3B4C21CFA5C8675E12A700C128C0DA99D3F4FE0EF2C5641695148FF79F5996`.
+- The temporary host probe exercised all eight writer diagnostic messages: keepalive coalescing and suppression, queue overflow, failed GATT acknowledgment, delivery callback exception, sender rejection, initiation exception, and notification timeout.
+- It asserted that the expected fixed message fragments were emitted and that synthetic packet and callback exception markers were absent from captured Kermit output.
+- Result: 1 test passed, 0 failures, 0 errors.
+- Scope: in-memory host LogWriter only. This is supplementary source-level evidence; it does not replace configured Android destination probes or establish release/R8, production signing, real GATT, crash-file rotation, or fallback behavior.

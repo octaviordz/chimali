@@ -1,0 +1,8 @@
+PASS: diagnosticRelease target was verified non-debuggable by the test assertion.
+PASS: system Bluetooth adapter produced a BluetoothDevice for the synthetic locally administered address.
+PASS: wrapper.connect(device) returned false through the null-HID-proxy branch.
+PASS: fixed WARN text "connect: HID device proxy not available" was appended to the configured private log.
+PASS: the synthetic address was absent from the appended private-log content.
+PASS: the fixed WARN and synthetic address were absent from target-PID Logcat.
+PASS: 1/1 on physical Mi A2/API 29 and 1/1 on AOSP emulator/API 35; zero failures, errors, or skips.
+Raw Logcat and private log contents were checked in-memory and not retained.

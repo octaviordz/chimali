@@ -1,0 +1,12 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Current HEAD: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Production source: feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/DestructiveCredentialBatchReader.kt
+Production source SHA-256: 1660784396BC9433B5E3A0F47D5F96FB164B10FE6CC521EBFE1262A14D15964B
+Retained probe source: specs/065-security-secret-cleanup/evidence/t122-probe-sources-candidate-3b349c-20261123/DestructiveCredentialBatchReaderInvalidRowT122ProbeTest.kt
+Probe source SHA-256: B33FECE9C2C9FC42173B5A078B9719381CBF851A66A69767856F24433116CDFA
+Build: KMP Android device-test debug/test; not release/product-signed evidence.
+Instrumentation APK SHA-256: 751358C7DB7B288080DFF3029D7FFA4971D4C582D9AA83D8660FEA702A5A138B
+Invocation: ANDROID_SERIAL=2ac6876 .\gradlew.bat :feature:fido2:connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.DestructiveCredentialBatchReaderInvalidRowT122ProbeTest --console=plain --no-daemon
+Result: BUILD SUCCESSFUL; one test, zero failures, zero errors, zero skips.
+Assertions: fixed invalid-row diagnostic appeared; synthetic RP/user markers absent; row RP and user-ID arrays were zeroed; validation outcome remained a cause-free DomainError.

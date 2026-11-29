@@ -1,0 +1,3 @@
+# Temporary test-only R8 seam appended for this probe; removed after the run.
+# Keep rule preserves the helper class methods for reflection in diagnosticRelease.
+-keep class com.chimali.fido2.presentation.ui.Fido2HomeScreenKt { *; }

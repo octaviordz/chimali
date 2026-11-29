@@ -1,0 +1,2 @@
+11-24 01:12:17.889 30811 30834 D Fido2   : GetAssertion request admitted: allowCredentials=discoverable
+11-24 01:12:17.907 30811 30834 D Fido2   : GetAssertion: no matching credentials found — returning NO_CREDENTIALS

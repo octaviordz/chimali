@@ -1,0 +1,8 @@
+Frozen product candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Frozen product candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Product source reviewed: feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImpl.kt (candidate source SHA-256 789b70cb0e5a6573bdf6cf5fdb14d2af9a76b0b7836502f6b3a4a102fe4a627c).
+Command: :feature:fido2:testAndroidHostTest --tests 'com.chimali.fido2.data.repository.CredentialRepositoryImplTest$CredentialManagementTests' --no-configuration-cache --max-workers=1.
+Build result: BUILD SUCCESSFUL in 17 seconds; 56 actionable tasks, 6 executed and 50 up-to-date.
+Focused suite result: 46 tests passed; zero failures, errors, or skips. The added parameterized case is [8] reset and asserts the exact fixed Kermit diagnostic.
+Temporary test-only modification was applied to CredentialRepositoryImplTest.kt in the detached candidate worktree and then removed; candidate product code was not modified.
+Host: Windows, Gradle 9.6.0, JDK 25 launcher.

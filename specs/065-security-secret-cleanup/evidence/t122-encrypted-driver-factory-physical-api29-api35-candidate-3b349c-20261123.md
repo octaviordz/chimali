@@ -1,0 +1,9 @@
+# EncryptedDriverFactory configured integrity warning on physical devices — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Emitter: `core/database/src/main/java/com/chimali/core/database/EncryptedDriverFactory.kt`, candidate SHA-256 `9fa562c3a46af21c4a382958024c3147c213d0e4f535e7d9f6448a2c38a7bf93`.
+- The exact archived `EncryptedDriverFactoryConfiguredT122ProbeTest.kt` source was reused (SHA-256 `052ee353b55cb495df5002985d7585a2a1b6229fae908a4a24cbac157ab31c8b`). It created a synthetic malformed database and initialized a synthetic wallet seed/provider, invoked `verifyIntegrity`, and verified the fixed warning was newly emitted by the test process while mnemonic, seed encodings, database path marker and error details were absent. `finally` cleared the provider session, zeroed the synthetic seed, and deleted the database file.
+- Physical Mi A2, Android 10/API 29: targeted instrumentation passed 1/1; output SHA-256 `da0c6f3b164ec3178ea92bb9ade061ee3c4f8e3334b87674512123526f84b702`; sanitized process Logcat line SHA-256 `0cfbeed0aad52e0808d4cab807bb3ddafbc3cda3e7c4fc9cac34b56e7704a533b`.
+- Physical ASUS AI2302, Android 15/API 35: targeted instrumentation passed 1/1; output SHA-256 `5a79d800154b4b10e384e68cd291e9f6be6ee779457e0575e8bf39ad7592da19`; sanitized process Logcat line SHA-256 `958498de7f8f8d5ed06709fd526a37d1705d2d1ac45a4927720b28244034b512`.
+- Both runs used the unique temporary application ID `com.chimali.fido2.t122driver`, which was uninstalled afterward. The normal Chimali package was not replaced or cleared.
+- Scope: malformed database integrity-warning branch and configured debug/test Logcat on two physical Android versions. Other database driver failures, private-file/rotation/release behavior, and the remainder of T122 remain UnVerified.

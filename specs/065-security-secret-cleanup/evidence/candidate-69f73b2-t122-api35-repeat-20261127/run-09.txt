@@ -1,0 +1,23 @@
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:
+Error in deleteFailureUsesFixedConfiguredDiagnostic(com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest):
+java.lang.AssertionError: Delete-all must invoke repository and reach fixed state; calls=[deleteCredential-iUEuPrg, deleteAllCredentials-DYPIlcM] state=CredentialManagementState(credentials=[], selectedCredential=null, credentialToDelete=null, isLoading=false, isPaginating=false, hasMore=false, error=null, isShowDeleteAllWarning=false, pendingDeleteIds=[]) expected:<Failed to delete all credentials> but was:<null>
+	at org.junit.Assert.fail(r8-map-id-b91d3327a92a19ee5b9cba537b7adabdc259b03d3ebd8a03408ea29fd21d76ac:11)
+	at org.junit.Assert.failNotEquals(r8-map-id-b91d3327a92a19ee5b9cba537b7adabdc259b03d3ebd8a03408ea29fd21d76ac:5)
+	at org.junit.Assert.assertEquals(r8-map-id-b91d3327a92a19ee5b9cba537b7adabdc259b03d3ebd8a03408ea29fd21d76ac:30)
+	at com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest.deleteFailureUsesFixedConfiguredDiagnostic(r8-map-id-b91d3327a92a19ee5b9cba537b7adabdc259b03d3ebd8a03408ea29fd21d76ac:401)
+
+
+Time: 10.264
+There was 1 failure:
+1) deleteFailureUsesFixedConfiguredDiagnostic(com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest)
+java.lang.AssertionError: Delete-all must invoke repository and reach fixed state; calls=[deleteCredential-iUEuPrg, deleteAllCredentials-DYPIlcM] state=CredentialManagementState(credentials=[], selectedCredential=null, credentialToDelete=null, isLoading=false, isPaginating=false, hasMore=false, error=null, isShowDeleteAllWarning=false, pendingDeleteIds=[]) expected:<Failed to delete all credentials> but was:<null>
+	at org.junit.Assert.fail(r8-map-id-b91d3327a92a19ee5b9cba537b7adabdc259b03d3ebd8a03408ea29fd21d76ac:11)
+	at org.junit.Assert.failNotEquals(r8-map-id-b91d3327a92a19ee5b9cba537b7adabdc259b03d3ebd8a03408ea29fd21d76ac:5)
+	at org.junit.Assert.assertEquals(r8-map-id-b91d3327a92a19ee5b9cba537b7adabdc259b03d3ebd8a03408ea29fd21d76ac:30)
+	at com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest.deleteFailureUsesFixedConfiguredDiagnostic(r8-map-id-b91d3327a92a19ee5b9cba537b7adabdc259b03d3ebd8a03408ea29fd21d76ac:401)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

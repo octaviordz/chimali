@@ -1,0 +1,9 @@
+ADB serial: emulator-5554
+Variant: diagnosticRelease (non-debuggable release-derived test target)
+Instrumentation: ConfiguredFidoDiagnosticPrivacyTest; 2 tests passed
+Runner arguments: synthetic marker/run ID; expectedDebug=false
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+
+Serial-scoped command: adb -s emulator-5554 shell am instrument -w -e class com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest -e syntheticMarker [unique synthetic marker] -e syntheticRunId [unique synthetic run ID] -e expectedDebug false com.chimali.diagnosticrelease.test/androidx.test.runner.AndroidJUnitRunner
+Observed runner output: ConfiguredFidoDiagnosticPrivacyTest:..; Time: 0.073; OK (2 tests).

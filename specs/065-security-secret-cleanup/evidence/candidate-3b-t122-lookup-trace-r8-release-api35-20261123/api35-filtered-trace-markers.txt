@@ -1,0 +1,4 @@
+S|14064|Fido2.Registration.SettingsLookup|1
+S|14064|Fido2.Registration.SettingsLookup.Coroutine|2
+F|14064|Fido2.Registration.SettingsLookup.Coroutine|2
+F|14064|Fido2.Registration.SettingsLookup|1

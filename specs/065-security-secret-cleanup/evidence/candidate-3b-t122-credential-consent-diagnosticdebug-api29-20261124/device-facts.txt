@@ -1,0 +1,8 @@
+manufacturer=Xiaomi
+model=Mi A2
+android_release=10
+api=29
+serial=2ac6876
+applicationId=com.chimali.diagnosticdebug
+normal_app_data=not touched
+diagnostic_package_remaining=false

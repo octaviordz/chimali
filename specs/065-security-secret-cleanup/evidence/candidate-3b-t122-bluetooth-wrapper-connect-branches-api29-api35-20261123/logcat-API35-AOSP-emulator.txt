@@ -1,0 +1,10 @@
+Device: AOSP Android 15/API 35 emulator
+Serial: emulator-5554
+Fixed diagnostic count: 4
+Synthetic exception markers observed: 0
+Captured relevant Logcat lines:
+W/Fido2   ( 9335): connect: HID device proxy not available
+W/Fido2   ( 9335): connect: paired device is not bonded
+E/Fido2   ( 9335): connect: Bluetooth permission denied for paired device
+E/Fido2   ( 9335): connect: Bluetooth not available for paired device — operation failure
+

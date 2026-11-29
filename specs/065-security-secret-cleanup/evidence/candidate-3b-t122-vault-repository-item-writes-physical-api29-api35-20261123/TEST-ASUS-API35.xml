@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="5" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-23T13:48:56" hostname="localhost">
+  <testsuite name="com.chimali.feature.vault.internal.VaultRepositoryItemWritesT122ProbeTest" tests="5" failures="0" errors="0" skipped="0" time="1.068" timestamp="2026-11-23T13:48:56" hostname="localhost">
+    <properties>
+      <property name="device" value="R7AIB7002901AZ3" />
+    </properties>
+    <testcase name="deleteAggregateFailureUsesFixedDiagnostic" classname="com.chimali.feature.vault.internal.VaultRepositoryItemWritesT122ProbeTest" time="0.286" />
+    <testcase name="deleteStateFailureUsesFixedDiagnostic" classname="com.chimali.feature.vault.internal.VaultRepositoryItemWritesT122ProbeTest" time="0.194" />
+    <testcase name="saveStateFailureUsesFixedDiagnostic" classname="com.chimali.feature.vault.internal.VaultRepositoryItemWritesT122ProbeTest" time="0.216" />
+    <testcase name="saveDatabaseFailureUsesFixedDiagnostic" classname="com.chimali.feature.vault.internal.VaultRepositoryItemWritesT122ProbeTest" time="0.162" />
+    <testcase name="deleteDatabaseFailureUsesFixedDiagnostic" classname="com.chimali.feature.vault.internal.VaultRepositoryItemWritesT122ProbeTest" time="0.210" />
+  </testsuite>
+</testsuites>

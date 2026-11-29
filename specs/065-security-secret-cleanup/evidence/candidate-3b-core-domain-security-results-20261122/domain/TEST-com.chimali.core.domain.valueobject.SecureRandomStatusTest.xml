@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.domain.valueobject.SecureRandomStatusTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-23T05:58:35.278Z" hostname="LOQ15IRX10-3" time="0.003">
+  <properties/>
+  <testcase name="failedRandomRequestClearsPartialBytesAndThrowsFixedFailure()" classname="com.chimali.core.domain.valueobject.SecureRandomStatusTest" time="0.001"/>
+  <testcase name="providerExceptionClearsPartialBytesAndDropsProviderDetails()" classname="com.chimali.core.domain.valueobject.SecureRandomStatusTest" time="0.001"/>
+  <testcase name="successfulRandomRequestReturnsTheOriginalBuffer()" classname="com.chimali.core.domain.valueobject.SecureRandomStatusTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

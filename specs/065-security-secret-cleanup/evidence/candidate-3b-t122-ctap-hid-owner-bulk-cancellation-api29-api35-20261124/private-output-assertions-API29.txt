@@ -1,0 +1,1 @@
+Both tests asserted that private output lacked their synthetic marker and the downstream-cancellation label. Both also asserted the expected payload and channel cleanup.

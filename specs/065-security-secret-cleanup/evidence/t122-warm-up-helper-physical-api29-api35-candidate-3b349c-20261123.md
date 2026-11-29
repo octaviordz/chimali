@@ -1,0 +1,11 @@
+# WarmUpHelper configured Logcat on physical devices — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production source: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/WarmUpHelper.kt`, SHA-256 `85c179208b56b2b8986359970247af24836a76c506145a4ffdad956ec351221c`.
+- Probe source: `t122-probe-sources-candidate-3b349c-20261123/WarmUpHelperConfiguredT122ProbeTest.kt`, SHA-256 `2a01047bc0485fdccc1064d64eab783c8417c7c86e4f12a1b3f737dc86a56eae`.
+- Exact command on each device: `ANDROID_SERIAL=<connected device> .\gradlew.bat :feature:fido2:connectedAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.util.performance.WarmUpHelperConfiguredT122ProbeTest' --console=plain --no-daemon`.
+- Mi A2 Android 10/API 29 and ASUS AI2302 Android 15/API 35: 1/1 passed on each. The probe invoked the successful BouncyCastle warm-up and confirmed newly emitted `START` and `DONE` diagnostics in process-filtered Logcat. The completion line includes the elapsed warm-up duration emitted by production code.
+- Scope: successful warm-up branch and configured debug/test Logcat only on these two physical devices. The `GeneralSecurityException` failure branch, private-file output specifically for these messages, release routing, and other devices remain UnVerified.
+- Mi A2 XML: `candidate-3b-t122-physical-api29-api35-results-20261123/TEST-WarmUpHelperConfiguredT122ProbeTest-Mi-A2-API29.xml` (SHA-256 `3d1aa5860008a5369afd104d4661b93d4d0474634f70473bef16b29fb3615bfb`); sanitized Logcat lines: `candidate-3b-t122-physical-api29-api35-results-20261123/logcat-WarmUpHelperConfiguredT122ProbeTest-Mi-A2-API29.txt` (SHA-256 `8b0ff69ddb5c892a8b8db13337146385b35c415ab59b641960bce761696033fa`).
+- ASUS XML: `candidate-3b-t122-physical-api29-api35-results-20261123/TEST-WarmUpHelperConfiguredT122ProbeTest-ASUS-API35.xml` (SHA-256 `eeed4922fe3475496825825579ddf81cb712fe770b843b36a61ec7b3b04a67ff`); sanitized Logcat lines: `candidate-3b-t122-physical-api29-api35-results-20261123/logcat-WarmUpHelperConfiguredT122ProbeTest-ASUS-API35.txt` (SHA-256 `af69473ad44cf8ec414ceeb2ded548800189a4c0fcd167988521db69bc32dd9d`).
+- T122 remains open; this covers only the successful warm-up branch on two physical device cohorts.

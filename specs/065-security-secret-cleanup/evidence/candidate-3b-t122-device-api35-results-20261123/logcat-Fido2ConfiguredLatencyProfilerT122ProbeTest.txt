@@ -1,0 +1,9 @@
+11-23 04:38:10.872  3675  3690 I TestRunner: started: initializerConfiguredLogcatCapturesFixedLatencyFields(com.chimali.fido2.Fido2ConfiguredLatencyProfilerT122ProbeTest)
+11-23 04:38:10.885  3675  3690 W mali.fido2.test: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (unsupported, reflection, allowed)
+11-23 04:38:10.907  3675  3690 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 04:38:10.915  3675  3693 D Fido2   : BouncyCastle warm-up START
+11-23 04:38:10.915  3675  3690 I UiAutomation: Initialized for user 0 on display 0
+11-23 04:38:10.916  3675  3693 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 04:38:10.922  3675  3695 V UiAutomation: Init UiAutomation@83a7496[id=10, displayId=0, flags=0]
+11-23 04:38:10.975  3675  3690 D Fido2   : [NFR-PERF-030][local-handoff] MakeCredential = 0ms (Total: 0ms, User: 0ms, HID reports accepted: true)
+11-23 04:38:11.218  3675  3690 I TestRunner: finished: initializerConfiguredLogcatCapturesFixedLatencyFields(com.chimali.fido2.Fido2ConfiguredLatencyProfilerT122ProbeTest)

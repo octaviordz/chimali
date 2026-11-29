@@ -330,8 +330,7 @@ internal fun AuthenticationPromptContent(
                     Box(
                         modifier =
                             Modifier
-                                .fillMaxSize()
-                                .semantics { contentDescription = "Authentication in progress" },
+                                .fillMaxSize(),
                         contentAlignment = Alignment.Center,
                     ) { AuthenticationProgressIndicator() }
 

@@ -1,0 +1,13 @@
+Candidate 3b isolated Moto diagnostic probe — 2026-11-22
+
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0 / tree ea09d615a0386bf9ac4aef64b3356173d00e0774
+Device: physical Moto G Stylus 5G (2022), Android 13 / API 33, ADB serial ZY22G3FJSX
+Target: com.chimali.diagnosticrelease; instrumentation: com.chimali.diagnosticrelease.test/androidx.test.runner.AndroidJUnitRunner
+App APK SHA-256: 1E0F00E51089C2FE01B8684115ABFC4505E8EBC7E33436B7757E960B43D9300F
+Instrumentation APK SHA-256: 0C1F97A033D323E0027737C079EE52EB940E98BFF82E19BAD186D4526BDC5886
+
+The exact candidate APKs were installed only on the explicitly selected Moto serial. One method was invoked: ConfiguredFidoDiagnosticPrivacyTest.configuredWritersRedactSyntheticValuesAndOmitThrowableDetails, with a fresh synthetic marker and run identifier and expectedDebug=false. JUnit reported 1 test, 1 failure: `Release FIDO diagnostics must not reach Logcat`. The app-private INFO/WARN redaction and throwable-omission assertions preceding the Logcat assertion passed. The Android `am instrument` shell command returned exit code 0 despite the JUnit failure; the JUnit result is authoritative.
+
+After the run, a serial-scoped `logcat -d -v brief -s Fido2:V *:S` query returned zero Fido2-tag lines and zero matches for this run identifier or synthetic marker. This is a narrow tag-filtered observation, not a pass for the broad test assertion. The test's helper searches every one of the last 500 Logcat lines for the run identifier. A prior connected cohort captured the same failure caused by an `adbd` instrumentation-command line containing synthetic arguments. The isolated rerun reproduces the assertion failure, while the app-tag-filtered stream is empty; keep the Moto configured-Logcat result Unverified until the test filters by emitting process/tag.
+
+Cleanup: both diagnostic packages were uninstalled successfully and verified absent; the normal `com.chimali` package remained installed. No app data or Logcat buffers were cleared. The probe did not read or change clipboard content. Raw system Logcat was not retained.

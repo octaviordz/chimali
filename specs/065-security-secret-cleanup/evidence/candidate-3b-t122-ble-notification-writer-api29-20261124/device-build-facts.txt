@@ -1,0 +1,8 @@
+Candidate commit: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Device: physical Mi A2 / Android 10 / API 29 / serial 2ac6876
+Target package: com.chimali.diagnosticdebug (debuggable, isolated package identity)
+Instrumentation package: com.chimali.diagnosticdebug.test
+Test process PID: 18498
+Probe run ID: SEC065_RUN_T122_BLE_WRITER_1795550913074
+No Bluetooth host, adapter, or GATT peripheral was used.

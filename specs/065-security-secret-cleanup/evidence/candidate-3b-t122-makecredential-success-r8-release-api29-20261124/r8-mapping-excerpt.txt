@@ -1,0 +1,54 @@
+1387455:com.chimali.core.domain.model.CredentialKeyDescriptor$Companion -> com.chimali.core.domain.model.CredentialKeyDescriptor$Companion:
+1387456-# {"id":"sourceFile","fileName":"CredentialKeyDescriptor.kt"}
+1387457-    1:4:void <init>(kotlin.jvm.internal.DefaultConstructorMarker):0:0 -> <init>
+1387458-    5:5:void <init>():28:28 -> <init>
+--
+1387888:com.chimali.core.domain.valueobject.CredentialId$Companion -> com.chimali.core.domain.valueobject.CredentialId$Companion:
+1387889-# {"id":"sourceFile","fileName":"CredentialId.kt"}
+1387890-    1:4:void <init>(kotlin.jvm.internal.DefaultConstructorMarker):0:0 -> <init>
+1387891-    5:5:void <init>():52:52 -> <init>
+--
+1402098:com.chimali.fido2.Fido2Initializer -> com.chimali.fido2.Fido2Initializer:
+1402099-# {"id":"sourceFile","fileName":"Fido2Initializer.kt"}
+1402100-    10:32:void <clinit>():21:21 -> <clinit>
+1402101-    1:4:void <init>():20:20 -> <init>
+--
+1407072:com.chimali.fido2.ctap2.Ctap2MakeCredentialHandler -> com.chimali.fido2.ctap2.Ctap2MakeCredentialHandler:
+1407073-# {"id":"sourceFile","fileName":"Ctap2MakeCredentialHandler.kt"}
+1407074-    com.chimali.fido2.ctap2.Ctap2MakeCredentialHandler$Companion Companion -> Companion
+1407075-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lng0;"}
+--
+1424890:com.chimali.fido2.domain.model.AttestationObject -> com.chimali.fido2.domain.model.AttestationObject:
+1424891-# {"id":"sourceFile","fileName":"AttestationObject.kt"}
+1424892-    13:14:void <clinit>():83:83 -> <clinit>
+1424893-    15:28:void <clinit>():84:84 -> <clinit>
+--
+1424957:com.chimali.fido2.domain.model.AttestationStatement -> com.chimali.fido2.domain.model.AttestationStatement:
+1424958-# {"id":"sourceFile","fileName":"AttestationObject.kt"}
+1424959-    13:14:void <clinit>():383:383 -> <clinit>
+1424960-    15:36:void <clinit>():384:384 -> <clinit>
+--
+1425085:com.chimali.fido2.domain.model.AuthenticatorData -> com.chimali.fido2.domain.model.AuthenticatorData:
+1425086-# {"id":"sourceFile","fileName":"AttestationObject.kt"}
+1425087-    1:13:void <clinit>():0:0 -> <clinit>
+1425088-    16:18:void <init>(byte[],byte[],long,byte[],byte[],byte[]):164:164 -> <init>
+--
+1425246:com.chimali.fido2.domain.model.ClientData -> com.chimali.fido2.domain.model.ClientData:
+1425247-# {"id":"sourceFile","fileName":"AttestationObject.kt"}
+1425248-    com.chimali.fido2.domain.model.SensitiveCredentialText originOwner -> originOwner
+1425249-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lis2;"}
+--
+1425674:com.chimali.fido2.domain.model.MakeCredentialResult -> com.chimali.fido2.domain.model.MakeCredentialResult:
+1425675-# {"id":"sourceFile","fileName":"MakeCredentialResult.kt"}
+1425676-    7:9:void <init>(com.chimali.fido2.domain.model.AttestationObject,com.chimali.fido2.domain.model.PasskeyCredential):11:11 -> <init>
+1425677-    10:11:void <init>(com.chimali.fido2.domain.model.AttestationObject,com.chimali.fido2.domain.model.PasskeyCredential):12:12 -> <init>
+--
+1425727:com.chimali.fido2.domain.model.PasskeyCredential -> com.chimali.fido2.domain.model.PasskeyCredential:
+1425728-# {"id":"sourceFile","fileName":"PasskeyCredential.kt"}
+1425729-    com.chimali.fido2.domain.model.SensitiveCredentialText rpId -> rpId
+1425730-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lis2;"}
+--
+1688489:org.koin.ksp.generated._KSP_ComChimaliFido2Ctap2Ctap2MakeCredentialHandler -> org.koin.ksp.generated._KSP_ComChimaliFido2Ctap2Ctap2MakeCredentialHandler:
+1688490-# {"id":"sourceFile","fileName":"KoinMeta-de295710.kt"}
+1688491-    1:4:void <init>():44:44 -> <init>
+1688492-org.koin.ksp.generated._KSP_ComChimaliFido2Ctap2Ctap2ResetAuthenticatorHandler -> org.koin.ksp.generated._KSP_ComChimaliFido2Ctap2Ctap2ResetAuthenticatorHandler:

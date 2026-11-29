@@ -1,0 +1,8 @@
+manufacturer=Xiaomi
+model=Mi A2
+android_release=10
+api=29
+serial=2ac6876
+normal_app_data=not touched
+diagnostic_packages_remaining=false
+temporary_provider_manifest_instrumentation_sources_remaining=false

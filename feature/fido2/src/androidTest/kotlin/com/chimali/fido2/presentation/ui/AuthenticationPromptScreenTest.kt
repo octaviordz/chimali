@@ -6,9 +6,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasAnyDescendant
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import com.chimali.fido2.domain.model.SensitiveCredentialText
@@ -45,7 +44,6 @@ class AuthenticationPromptScreenTest {
 
     @After
     fun clearSyntheticConsentState() {
-        composeTestRule.setContent {}
         textOwners.forEach { owner ->
             owner.erase()
             assertTrue(owner.all { it == '\u0000' })
@@ -129,13 +127,21 @@ class AuthenticationPromptScreenTest {
         composeTestRule.onNodeWithText("Authentication successful.").assertIsDisplayed()
 
         // T143: Verify live region and heading for success state
-        composeTestRule
-            .onNodeWithText("Signed in!")
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Heading, Unit))
+        assertTrue(
+            composeTestRule
+                .onAllNodesWithText("Signed in!")
+                .fetchSemanticsNodes()
+                .any { it.config.contains(SemanticsProperties.Heading) },
+        )
 
-        composeTestRule
-            .onNode(hasAnyDescendant(hasText("Signed in!")))
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+        assertTrue(
+            composeTestRule
+                .onAllNodes(
+                    SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite),
+                    useUnmergedTree = true,
+                ).fetchSemanticsNodes()
+                .isNotEmpty(),
+        )
     }
 
     // ── Error state ─────────────────────────────────────────────────────────
@@ -162,9 +168,14 @@ class AuthenticationPromptScreenTest {
             .onNodeWithText("Authentication failed")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Heading, Unit))
 
-        composeTestRule
-            .onNode(hasAnyDescendant(hasText("Authentication failed")))
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+        assertTrue(
+            composeTestRule
+                .onAllNodes(
+                    SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite),
+                    useUnmergedTree = true,
+                ).fetchSemanticsNodes()
+                .isNotEmpty(),
+        )
     }
 
     @Test

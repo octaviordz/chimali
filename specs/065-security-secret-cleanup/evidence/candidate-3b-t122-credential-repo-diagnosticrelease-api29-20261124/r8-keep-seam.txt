@@ -1,0 +1,8 @@
+# Keep the direct performance-log sink callable by the release-derived instrumentation probe.
+# The rest of the target remains minified/optimized; this target is test-only and not shippable.
+-keep class com.chimali.fido2.util.performance.BaselineMeasurements { *; }
+
+# Temporary T122 probe seam: preserve app and SQLDelight API signatures for
+# separately compiled instrumentation linkage. This is not production R8 proof.
+-keep class com.chimali.** { *; }
+-keep class app.cash.sqldelight.** { *; }

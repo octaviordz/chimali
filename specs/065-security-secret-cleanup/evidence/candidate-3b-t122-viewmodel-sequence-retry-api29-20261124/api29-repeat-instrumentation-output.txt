@@ -1,0 +1,45 @@
+RUN 1
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.27
+
+OK (1 test)
+
+
+RUN 2
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.282
+
+OK (1 test)
+
+
+RUN 3
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.245
+
+OK (1 test)
+
+
+RUN 4
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.282
+
+OK (1 test)
+
+
+RUN 5
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.264
+
+OK (1 test)
+
+

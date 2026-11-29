@@ -1,0 +1,8 @@
+
+com.chimali.security.CredentialManagementViewModelConfiguredT122ProbeTest:.
+
+Time: 2.497
+
+OK (1 test)
+
+

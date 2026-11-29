@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-23T14:24:49" hostname="localhost">
+  <testsuite name="com.chimali.fido2.presentation.viewmodel.TransportSettingsViewModelConfiguredT122ProbeTest" tests="2" failures="0" errors="0" skipped="0" time="0.789" timestamp="2026-11-23T14:24:49" hostname="localhost">
+    <properties>
+      <property name="device" value="R7AIB7002901AZ3" />
+    </properties>
+    <testcase name="readExceptionUsesFixedConfiguredDiagnostic" classname="com.chimali.fido2.presentation.viewmodel.TransportSettingsViewModelConfiguredT122ProbeTest" time="0.685" />
+    <testcase name="saveExceptionUsesFixedConfiguredDiagnostic" classname="com.chimali.fido2.presentation.viewmodel.TransportSettingsViewModelConfiguredT122ProbeTest" time="0.104" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperPermissionFailureTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-29T08:58:11.114Z" hostname="LOQ15IRX10-3" time="0.085">
+  <properties/>
+  <testcase name="stale unregister permission denial is diagnosed and returned without registering()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperPermissionFailureTest" time="0.011"/>
+  <testcase name="initialize retries when profile proxy request returns false()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperPermissionFailureTest" time="0.072"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,7 @@
+Device: Xiaomi Mi A2
+Android release: 10
+API level: 29
+ADB serial: 2ac6876
+Target variant: diagnosticDebug; package com.chimali.diagnosticdebug
+Instrumentation result: 1 test, 0 failures, 0 errors
+Post-run cleanup: diagnosticDebug package absent from installed package list

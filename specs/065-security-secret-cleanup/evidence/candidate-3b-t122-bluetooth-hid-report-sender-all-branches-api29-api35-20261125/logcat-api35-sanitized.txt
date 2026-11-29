@@ -1,0 +1,4 @@
+11-25 08:11:03.072 W Fido2: sendReport: HID device not available
+11-25 08:11:03.076 W Fido2: sendReport: no connected device
+11-25 08:11:03.091 D Fido2: sendReport dispatched len=62 success=true
+11-25 08:11:03.099 E Fido2: Bluetooth HID report send permission denied

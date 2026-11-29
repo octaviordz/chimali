@@ -1,0 +1,9 @@
+R8 mapping SHA-256: E58CAB1801BFE83822FEF0E15C3B74E38A5C1C637095A232D8933765B3BD197F
+Temporary test-only keep rule preserved BluetoothHidDeviceWrapper for the instrumentation call:
+-keep class com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapper { *; }
+
+Relevant mapping entries:
+com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapper -> com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapper:
+    boolean connect(android.bluetooth.BluetoothDevice) -> connect
+
+Because of the temporary keep rule and development signing, this does not establish the exact production R8 mapping or signature.

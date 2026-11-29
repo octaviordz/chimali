@@ -1,0 +1,8 @@
+11-23 10:37:01.107 10747 10762 I TestRunner: started: initiationAndAcknowledgementFailuresUseFixedConfiguredDiagnostics(com.chimali.fido2.data.transport.BleNotificationWriterConfiguredT122DeviceTest)
+11-23 10:37:01.135 10747 10762 W mali.fido2.test: Accessing hidden method Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application; (unsupported, reflection, allowed)
+11-23 10:37:01.167 10747 10762 D Fido2   : FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+11-23 10:37:01.174 10747 10765 D Fido2   : BouncyCastle warm-up START
+11-23 10:37:01.175 10747 10765 I Fido2   : Registering bundled BouncyCastle provider (replacing existing: true)
+11-23 10:37:01.180 10747 10762 E Fido2   : BleNotificationWriter: GATT notification initiation failed
+11-23 10:37:01.190 10747 10762 E Fido2   : BleNotificationWriter: GATT notification send failed — stalling session
+11-23 10:37:01.195 10747 10762 I TestRunner: finished: initiationAndAcknowledgementFailuresUseFixedConfiguredDiagnostics(com.chimali.fido2.data.transport.BleNotificationWriterConfiguredT122DeviceTest)

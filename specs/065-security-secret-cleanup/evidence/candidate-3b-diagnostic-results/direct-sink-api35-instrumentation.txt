@@ -1,0 +1,6 @@
+Device: isolated sec065_candidate3b_aosp35 AVD (API 35).
+Target: com.chimali.diagnosticrelease; instrumentation: com.chimali.diagnosticrelease.test.
+Class: com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest
+Method: directPerformanceLogcatSinkEmitsOnlyFixedOperationAndTimingFields
+Result: OK (1 test)
+Package check after run: diagnostic target and test packages uninstalled.

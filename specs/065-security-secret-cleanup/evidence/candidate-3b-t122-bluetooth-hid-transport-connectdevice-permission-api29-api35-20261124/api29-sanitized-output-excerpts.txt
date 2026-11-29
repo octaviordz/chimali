@@ -1,0 +1,4 @@
+11-24 22:05:54.402 18686 18709 I T122ProbeEvidence: private-writer: 2026-11-24T22:05:54.314 E/Fido2: Bluetooth HID transport connection failed
+11-24 22:05:54.402 18686 18709 I T122ProbeEvidence: 2026-11-24T22:05:54.324 E/Fido2: Bluetooth HID host connection failed
+11-24 22:05:54.405 18686 18709 I T122ProbeEvidence: product-logcat: E/Fido2   (18686): Bluetooth HID transport connection failed
+11-24 22:05:54.405 18686 18709 I T122ProbeEvidence: E/Fido2   (18686): Bluetooth HID host connection failed

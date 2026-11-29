@@ -1,0 +1,2 @@
+E/Fido2   (12527): Fido2HomeScreen: SecurityException launching discoverability
+E/Fido2   (12614): Fido2HomeScreen: SecurityException launching discoverability

@@ -1,0 +1,25 @@
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:
+Process crashed while executing deleteFailureUsesFixedConfiguredDiagnostic(com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest):
+java.lang.NoClassDefFoundError: Failed resolution of: Lcom/chimali/core/common/result/DomainError$UnknownError;
+	at com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest.syntheticRepository$lambda$0(r8-map-id-8d2011ab4a8a977afd9d487c08df184733520402f8c84f7591336ff4644a50ab:50)
+	at com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest.a(r8-map-id-8d2011ab4a8a977afd9d487c08df184733520402f8c84f7591336ff4644a50ab:1)
+	at p84.invoke(r8-map-id-8d2011ab4a8a977afd9d487c08df184733520402f8c84f7591336ff4644a50ab:23)
+	at java.lang.reflect.Proxy.invoke(Proxy.java:1006)
+	at $Proxy4.deleteCredential-iUEuPrg(Unknown Source)
+	at com.chimali.fido2.domain.usecase.DeleteCredentialUseCase.invoke-iUEuPrg(r8-map-id-9be5924a38bd6dec19a272ab9fec8a84ca42c916d06b65b3d3b0b0dca385c315:3)
+	at com.chimali.fido2.presentation.management.CredentialManagementViewModel$deleteCredential$1.invokeSuspend(r8-map-id-9be5924a38bd6dec19a272ab9fec8a84ca42c916d06b65b3d3b0b0dca385c315:116)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(r8-map-id-9be5924a38bd6dec19a272ab9fec8a84ca42c916d06b65b3d3b0b0dca385c315:11)
+	at kotlinx.coroutines.DispatchedTask.run(r8-map-id-9be5924a38bd6dec19a272ab9fec8a84ca42c916d06b65b3d3b0b0dca385c315:127)
+	at android.os.Handler.handleCallback(Handler.java:883)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loop(Looper.java:214)
+	at android.app.ActivityThread.main(ActivityThread.java:7403)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:492)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:935)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@bc0ca37, Dispatchers.Main.immediate]
+Caused by: java.lang.ClassNotFoundException: com.chimali.core.common.result.DomainError$UnknownError
+	... 16 more
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

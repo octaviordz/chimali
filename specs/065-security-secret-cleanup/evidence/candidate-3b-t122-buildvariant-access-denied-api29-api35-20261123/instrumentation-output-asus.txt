@@ -1,0 +1,8 @@
+
+com.chimali.core.common.t122.BuildVariantAccessDeniedT122ProbeTest:.
+
+Time: 0.202
+
+OK (1 test)
+
+

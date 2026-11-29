@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.presentation.ui.DiagnosticEmissionPrivacyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-23T04:48:37.858Z" hostname="LOQ15IRX10-3" time="0.069">
+  <properties/>
+  <testcase name="discoverability diagnostic omits security exception details()" classname="com.chimali.fido2.presentation.ui.DiagnosticEmissionPrivacyTest" time="0.047"/>
+  <testcase name="transport lifecycle diagnostics omit failure details()" classname="com.chimali.fido2.presentation.ui.DiagnosticEmissionPrivacyTest" time="0.005"/>
+  <testcase name="camera diagnostics omit exception details and bind error is generic()" classname="com.chimali.fido2.presentation.ui.DiagnosticEmissionPrivacyTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

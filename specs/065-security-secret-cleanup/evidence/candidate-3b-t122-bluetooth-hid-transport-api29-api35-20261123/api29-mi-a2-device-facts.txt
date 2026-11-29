@@ -1,0 +1,5 @@
+serial=2ac6876
+model=Mi A2
+android_release=10
+api_level=29
+build_fingerprint=xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys

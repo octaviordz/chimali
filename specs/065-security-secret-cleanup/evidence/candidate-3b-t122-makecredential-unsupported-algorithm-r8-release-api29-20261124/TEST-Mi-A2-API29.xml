@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T21:17:52" hostname="localhost">
+  <testsuite name="com.chimali.security.Ctap2MakeCredentialUnsupportedAlgorithmReleaseT122ProbeTest" tests="1" failures="0" errors="0" skipped="0" time="0.030" timestamp="2026-11-24T21:17:52" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="unsupportedAlgorithmFailureUsesConfiguredReleaseWriter" classname="com.chimali.security.Ctap2MakeCredentialUnsupportedAlgorithmReleaseT122ProbeTest" time="0.030" />
+  </testsuite>
+</testsuites>

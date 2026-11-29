@@ -56,14 +56,27 @@ private object AndroidIcuNfkdNormalizer : MutableNfkdNormalizer {
 @Single
 class Bip39MasterSeedGenerator() : MasterSeedGenerator {
     private var nfkdNormalizer: MutableNfkdNormalizer = AndroidIcuNfkdNormalizer
+    private var wordListLoader: () -> List<String> = { loadResourceLines("bip39_english.txt") }
+    private var phraseFactory: (Int) -> CharArray = { size -> CharArray(size) }
 
     /** Host-test seam; production construction always uses Android ICU. */
     internal constructor(nfkdNormalizer: MutableNfkdNormalizer) : this() {
         this.nfkdNormalizer = nfkdNormalizer
     }
 
+    /** Host-test seams for deterministic phrase-construction failure and cleanup observation. */
+    internal constructor(
+        nfkdNormalizer: MutableNfkdNormalizer,
+        wordListLoader: () -> List<String>,
+        phraseFactory: (Int) -> CharArray,
+    ) : this() {
+        this.nfkdNormalizer = nfkdNormalizer
+        this.wordListLoader = wordListLoader
+        this.phraseFactory = phraseFactory
+    }
+
     private val wordList: List<String> by lazy {
-        loadResourceLines("bip39_english.txt")
+        wordListLoader()
             .also { require(it.size == WORD_LIST_SIZE) { "BIP39 wordlist must contain 2048 words" } }
     }
 
@@ -112,44 +125,63 @@ class Bip39MasterSeedGenerator() : MasterSeedGenerator {
     @Req("NFR-SEC-041", "TR-AUTH-031")
     internal fun entropyToMnemonic(entropy: ByteArray): CharArray {
         require(entropy.size == ENTROPY_LENGTH) { "The current wallet profile requires 256-bit entropy" }
-        var checksum: ByteArray? = null
-        var indices: IntArray? = null
-        var phrase: CharArray? = null
+        val checksum = MessageDigest.getInstance("SHA-256").digest(entropy)
         try {
-            val computedChecksum = MessageDigest.getInstance("SHA-256").digest(entropy)
-            checksum = computedChecksum
             val wordIndices = IntArray(PROFILE_WORD_COUNT)
-            indices = wordIndices
-            for (word in wordIndices.indices) {
-                var value = 0
-                for (bitInWord in 0 until BITS_PER_WORD) {
-                    val sourceBit = word * BITS_PER_WORD + bitInWord
-                    val bit =
-                        if (sourceBit < ENTROPY_LENGTH * BITS_PER_BYTE) {
-                            bitAt(entropy, sourceBit)
-                        } else {
-                            bitAt(computedChecksum, sourceBit - ENTROPY_LENGTH * BITS_PER_BYTE)
-                        }
-                    value = (value shl 1) or bit
-                }
-                wordIndices[word] = value
+            try {
+                populateWordIndices(entropy, checksum, wordIndices)
+                return mnemonicFromIndices(wordIndices)
+            } finally {
+                wordIndices.fill(0)
             }
-
-            val words = wordList
-            val length = wordIndices.sumOf { words[it].length } + wordIndices.lastIndex
-            val ownedPhrase = CharArray(length)
-            phrase = ownedPhrase
-            var offset = 0
-            wordIndices.forEachIndexed { wordIndex, wordIndexValue ->
-                val word = words[wordIndexValue]
-                word.forEach { character -> ownedPhrase[offset++] = character }
-                if (wordIndex != wordIndices.lastIndex) ownedPhrase[offset++] = ' '
-            }
-            return ownedPhrase.also { phrase = null }
         } finally {
-            checksum?.fill(0)
-            indices?.fill(0)
-            phrase?.fill('\u0000')
+            checksum.fill(0)
+        }
+    }
+
+    private fun populateWordIndices(
+        entropy: ByteArray,
+        checksum: ByteArray,
+        wordIndices: IntArray,
+    ) {
+        for (word in wordIndices.indices) {
+            var value = 0
+            for (bitInWord in 0 until BITS_PER_WORD) {
+                val sourceBit = word * BITS_PER_WORD + bitInWord
+                val bit =
+                    if (sourceBit < ENTROPY_LENGTH * BITS_PER_BYTE) {
+                        bitAt(entropy, sourceBit)
+                    } else {
+                        bitAt(checksum, sourceBit - ENTROPY_LENGTH * BITS_PER_BYTE)
+                    }
+                value = (value shl 1) or bit
+            }
+            wordIndices[word] = value
+        }
+    }
+
+    private fun mnemonicFromIndices(wordIndices: IntArray): CharArray {
+        val words = wordList
+        val length = wordIndices.sumOf { words[it].length } + wordIndices.lastIndex
+        val ownedPhrase = phraseFactory(length)
+        var completed = false
+        try {
+            var offset = 0
+            for (wordIndex in wordIndices.indices) {
+                val word = words[wordIndices[wordIndex]]
+                for (character in word) {
+                    ownedPhrase[offset++] = character
+                }
+                if (wordIndex != wordIndices.lastIndex) {
+                    ownedPhrase[offset++] = ' '
+                }
+            }
+            completed = true
+            return ownedPhrase
+        } finally {
+            if (!completed) {
+                ownedPhrase.fill('\u0000')
+            }
         }
     }
 

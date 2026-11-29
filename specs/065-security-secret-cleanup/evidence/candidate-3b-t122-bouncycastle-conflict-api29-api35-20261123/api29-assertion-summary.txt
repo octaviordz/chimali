@@ -1,0 +1,5 @@
+JUnit result: 1/1 passed; zero failures/errors/skips.
+Setup: Fido2Initializer configured writers and completed a normal bundled Bouncy Castle warm-up. The probe saved the registered provider, inserted a synthetic competing provider named BC whose description contained a marker, and called BouncyCastleLoader.ensureRegistered(). It asserted that the bundled provider replaced the synthetic registration, then restored the exact original provider in finally.
+Output assertions: exactly one fixed Registering bundled BouncyCastle provider (replacing existing: true) diagnostic reached configured private output and process-filtered Logcat; the synthetic provider description was absent from both.
+Isolation: unique test application ID com.chimali.t122bcconflict20261123; no user credentials or external accounts. Gradle removes the test package after execution.
+Raw Logcat was not retained because the generated path exceeds the Windows shell reader limit; process-filtered assertions ran in-test on both cohorts.

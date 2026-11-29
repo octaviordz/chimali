@@ -1,0 +1,10 @@
+API 29 — physical Xiaomi Mi A2 (Android 10)
+Test: zeroAdmissionBudgetEmitsFixedTimeoutDiagnosticWithoutChannelOrPayload — passed (see retained XML).
+Observed: a synthetic registered CTAPHID_CBOR/GET_INFO request with a marker-bearing payload used a test-only ceremony timeout budget of zero. The candidate timeout branch emitted the fixed “CTAP ceremony exceeded its admission deadline” warning to configured private output and process Logcat.
+Marker check: channel ID 2143650A and payload hex 534543303635 absent from both checked destinations.
+
+API 35 — Android 15 AOSP emulator
+Test: zeroAdmissionBudgetEmitsFixedTimeoutDiagnosticWithoutChannelOrPayload — passed (see retained XML).
+Observed and marker check: same result as API 29.
+
+The zero-millisecond budget intentionally tests the deterministic expired-deadline guard; it does not measure a naturally elapsed user ceremony. The session and wrapper are synthetic; response handoff was not exercised. Raw private logs and full raw Logcat were not retained.

@@ -1,0 +1,1 @@
+11-24 05:28:04.365 18291 18314 W Fido2   : AndroidFidoBleGattServerHost: Legacy GATT notification initiation was rejected

@@ -1,0 +1,3 @@
+11-24 07:21:58.832 29591 29621 W Fido2   : Transport disconnect failed
+11-24 07:21:58.957 29591 29615 I T122ProbeEvidence: private-writer: 2026-11-24T07:21:58.833 W/Fido2: Transport disconnect failed
+11-24 07:21:58.958 29591 29615 I T122ProbeEvidence: product-logcat: W/Fido2   (29591): Transport disconnect failed

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" tests="33" skipped="0" failures="0" errors="0" timestamp="2026-11-23T01:57:58.238Z" hostname="LOQ15IRX10-3" time="14.04">
+  <properties/>
+  <testcase name="explicit terminal abandonment releases only its receipt slot()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="1.817"/>
+  <testcase name="ownership token cancellation propagates releases reservation and preserves prior deadline()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.306"/>
+  <testcase name="manual clear failure is sanitized and retains pending cleanup()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.263"/>
+  <testcase name="publication failure is sanitized and does not expose clipboard content or platform text()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.291"/>
+  <testcase name="automatic cleanup skips when ownership metadata cannot be read()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.27"/>
+  <testcase name="null description and malformed token metadata are unknown and never cleared()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.296"/>
+  <testcase name="production token source generates a fresh UUID for each copy()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.272"/>
+  <testcase name="postpublication metadata cancellation retains scheduled cleanup under service custody()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.269"/>
+  <testcase name="stale due callback cannot clear a newer publication()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.327"/>
+  <testcase name="successive copies reset the clear timer()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.395"/>
+  <testcase name="terminal receipt transferred to custodian is abandoned and releases capacity()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.323"/>
+  <testcase name="rejected new publication preserves the predecessor cleanup()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.402"/>
+  <testcase name="caller supplied label is replaced with fixed non-identifying clipboard label()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.373"/>
+  <testcase name="custodian handoff preserves pending timer then records and releases abandonment()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.278"/>
+  <testcase name="terminal receipt acknowledgement releases a bounded capacity slot()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.296"/>
+  <testcase name="manual clear keeps receipt capacity occupied until acknowledgement()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.354"/>
+  <testcase name="back to back terminal outcomes remain independently addressable until acknowledgement()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.324"/>
+  <testcase name="sensitive copy requests Android clipboard preview suppression()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.39"/>
+  <testcase name="failed manual clear preserves scheduled automatic attempt()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.605"/>
+  <testcase name="private token source can be replaced by isolated test reflection seam()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.307"/>
+  <testcase name="missing ownership token in readable metadata is treated as replaced()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.312"/>
+  <testcase name="automatic clear failure is recorded as rejected and is not retried()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.282"/>
+  <testcase name="clearClipboard explicitly clears clipboard and cancels pending job()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.294"/>
+  <testcase name="cancelled scheduled cleanup reports interruption without claiming removal()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.418"/>
+  <testcase name="terminal acknowledgement racing permanent disposal releases receipt exactly once()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.326"/>
+  <testcase name="publication cancellation propagates instead of becoming a failure result()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.277"/>
+  <testcase name="returned but ignored publication remains unconfirmed and preserves predecessor cleanup()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.279"/>
+  <testcase name="unconfirmed candidate preserves predecessor and blocks another publication()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.283"/>
+  <testcase name="copySensitiveData clears at fixed delay only after matching ownership metadata()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.276"/>
+  <testcase name="publication interleaved with acknowledgement preserves new receipt and recovers capacity()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.263"/>
+  <testcase name="automatic cleanup skips when another entry owns the clipboard()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.26"/>
+  <testcase name="ownership token failure releases only its reservation and preserves prior deadline()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.281"/>
+  <testcase name="manual clear cancellation propagates and leaves automatic work scheduled()" classname="com.chimali.core.clipboard.AndroidClipboardManagerServiceTest" time="0.25"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (D:\packages\gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.14.6\46e2545d7a97b6ccb195621650c5957279eb4812\byte-buddy-agent-1.14.6.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

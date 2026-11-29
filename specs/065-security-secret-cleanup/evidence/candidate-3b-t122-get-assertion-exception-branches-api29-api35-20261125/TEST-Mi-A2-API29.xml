@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-25T09:27:19" hostname="localhost">
+  <testsuite name="com.chimali.fido2.Ctap2GetAssertionExceptionBranchesT122ProbeTest" tests="1" failures="0" errors="0" skipped="0" time="4.368" timestamp="2026-11-25T09:27:19" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="exceptionDiagnosticsUseConfiguredLogcatAndOmitSyntheticDetails" classname="com.chimali.fido2.Ctap2GetAssertionExceptionBranchesT122ProbeTest" time="4.368" />
+  </testsuite>
+</testsuites>

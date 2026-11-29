@@ -1,0 +1,8 @@
+I TestRunner: started resetSqlFailureUsesFixedConfiguredDiagnostics
+D Fido2: FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)
+D Fido2: BouncyCastle warm-up START
+I Fido2: Registering bundled BouncyCastle provider (replacing existing: false)
+E Fido2: CredentialRepository: Failed to reset authenticator
+I TestRunner: finished resetSqlFailureUsesFixedConfiguredDiagnostics
+
+PID-scoped test assertions also confirmed that the synthetic SQLite trigger marker was absent from process Logcat.

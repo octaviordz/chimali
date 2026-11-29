@@ -1,0 +1,13 @@
+# Credential management deletion diagnostics — candidate 3b
+
+- Candidate: commit `3b349c903db7fa495133d29e71d9ebc802980ef0`; tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production source: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModel.kt`; SHA-256 `819a8b68650ba10773ddc452fc654b9f693b7208091dd013f36561105a61aa4d`.
+- Target: `diagnosticDebug`, an isolated debuggable package using the app-configured debug/test private-file and Logcat writers.
+- Build: `:app:assembleDiagnosticDebug :app:packageDiagnosticDebugAndroidTest --no-daemon -PchimaliTestBuildType=diagnosticDebug`; build passed.
+- Procedure: a synthetic `CredentialRepository` proxy returns empty initial pages and marker-bearing `DomainError.UnknownError` failures from delete and delete-all calls. The real `CredentialManagementViewModel` and use cases receive `ConfirmDelete`, `ConfirmDeleteAll`, and `CommitDelete` intents. No database, provider, Bluetooth stack, or normal Chimali package is used.
+- Probe command: `adb -s <serial> shell am instrument -w -e syntheticMarker SEC065_T122_VIEWMODEL_DELETE_FAILURE_20261123 -e class com.chimali.security.CredentialManagementViewModelDeleteFailureConfiguredT122ProbeTest com.chimali.diagnosticdebug.test/androidx.test.runner.AndroidJUnitRunner`.
+- Cohorts: physical Xiaomi Mi A2/API 29 and API 35 AOSP Android ATD x86_64 emulator. Each ran 1 test; both passed.
+- Assertions: single-delete and delete-all states use only their fixed user-facing errors; configured private-file and app-process Logcat output contain fixed diagnostics for single delete, delete-all, and pending-removal commit failure; synthetic error marker is absent from both destinations.
+- Result artifacts: `candidate-3b-t122-viewmodel-branches-20261123/instrumentation-api29-mi-a2.txt` (SHA-256 `8ff8d9d80275f863c6403aa3ab6568dbbe78298eb62a329a13ec39d486381208`); `instrumentation-api35-avd.txt` (SHA-256 `0fe646991f6895738fde96e321405bed29779060e88bbac0c5244a14e9ede174`). Probe source SHA-256 `b9e88e608b63b63ad7b8fde9076dbc46fd271e53d0392d6c275f58968ad535d2`.
+- APKs: `app-diagnosticDebug.apk` SHA-256 `6f66442bcc02759aa6c73fde74513c44b7c53747d269d2b8fa2bacf089fdb752`; `app-diagnosticDebug-androidTest.apk` SHA-256 `0efa5707d37cc669196d35aff8f5d6412ab170258271a52b2e58716ae7b74436`.
+- Limits: this covers the three named ViewModel failure branches and the tested API cohorts only. It does not exercise repository/database/provider failures, other management diagnostics, release routing for deletion branches, or additional OEM behavior. T122 remains open.

@@ -1,0 +1,4 @@
+E/Fido2   (14390): Camera bind failed
+E/Fido2   (14390): Failed to unbind camera on release
+E/Fido2   (14444): Camera bind failed
+E/Fido2   (14444): Failed to unbind camera on release

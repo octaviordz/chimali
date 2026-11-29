@@ -1,0 +1,1 @@
+11-24 06:53:54.709 29394 29409 E Fido2   : AndroidFidoBleGattServerHost: GATT server startup failed

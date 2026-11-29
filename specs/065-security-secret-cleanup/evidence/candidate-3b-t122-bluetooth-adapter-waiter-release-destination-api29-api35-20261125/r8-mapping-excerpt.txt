@@ -1,0 +1,5 @@
+DiagnosticRelease R8 mapping excerpt for temporary keep seam:
+com.chimali.fido2.bluetooth.BluetoothAdapterStateWaiter -> com.chimali.fido2.bluetooth.BluetoothAdapterStateWaiter:
+    4:6:void <init>(kotlin.jvm.functions.Function0):12:12 -> <init>
+    31:53:java.lang.Object waitForBluetoothToTurnOn(kotlin.coroutines.Continuation):18:18 -> waitForBluetoothToTurnOn
+Class and method names were preserved by the temporary keep rule. This does not establish unmodified production R8 behavior.

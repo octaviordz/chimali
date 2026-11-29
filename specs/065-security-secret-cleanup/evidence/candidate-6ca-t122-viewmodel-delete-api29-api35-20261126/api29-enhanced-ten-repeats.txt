@@ -1,0 +1,83 @@
+TARGET_SHA256=8B8A0DDAB7D2D21258005B00F350F95185C53A7913D4638C4870431F12BC4493
+TEST_SHA256=4B2A1DB8BB3FE89205B990A91636D7AFA63F701776DDED132C2D8D6C4D2B13BE
+RUN 1
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.258
+
+OK (1 test)
+SHELL_EXIT=0
+RUN 2
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.264
+
+OK (1 test)
+SHELL_EXIT=0
+RUN 3
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.273
+
+OK (1 test)
+SHELL_EXIT=0
+RUN 4
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.274
+
+OK (1 test)
+SHELL_EXIT=0
+RUN 5
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.274
+
+OK (1 test)
+SHELL_EXIT=0
+RUN 6
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.266
+
+OK (1 test)
+SHELL_EXIT=0
+RUN 7
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.301
+
+OK (1 test)
+SHELL_EXIT=0
+RUN 8
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.265
+
+OK (1 test)
+SHELL_EXIT=0
+RUN 9
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.264
+
+OK (1 test)
+SHELL_EXIT=0
+RUN 10
+
+com.chimali.security.CredentialManagementViewModelDeleteFailureReleaseT122ProbeTest:.
+
+Time: 0.277
+
+OK (1 test)
+SHELL_EXIT=0
+JUNIT_FAILURES=0

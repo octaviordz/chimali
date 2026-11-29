@@ -1,0 +1,4 @@
+2026-11-23T13:43:10.569083 E/Fido2: Camera bind failed
+2026-11-23T13:43:10.570703 E/Fido2: Failed to unbind camera on release
+2026-11-23T13:43:43.083040 E/Fido2: Camera bind failed
+2026-11-23T13:43:43.084901 E/Fido2: Failed to unbind camera on release

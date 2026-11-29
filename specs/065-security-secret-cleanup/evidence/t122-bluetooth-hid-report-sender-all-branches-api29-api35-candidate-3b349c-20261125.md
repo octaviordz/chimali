@@ -1,0 +1,11 @@
+# Bluetooth HID report sender destination and branch probe — 2026-11-25
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0`; tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Candidate emitter: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidReportSender.kt`, SHA-256 `c649136713b365ca23a536f1e365143edf662b9cf691548551e01d98c680bfae`.
+- Probe source: `candidate-3b-t122-bluetooth-hid-report-sender-all-branches-api29-api35-20261125/BluetoothHidReportSenderDestinationMatrixT122ProbeTest.kt`, SHA-256 `e8a20af71fa6fa36caa9e6977ec7fd6f42b0ba6716faad6faf8d959cf219c569`.
+- Command: `:feature:fido2:connectedAndroidDeviceTest` with instrumentation class `com.chimali.fido2.bluetooth.BluetoothHidReportSenderDestinationMatrixT122ProbeTest`.
+- Mi A2, Android 10/API 29 (`2ac6876`): 1/1 passed. XML SHA-256 `f4093adcfa68836252235592ed7b9994102ded2f916377aad2dea29378e6b791`.
+- AOSP API 35 emulator (`emulator-5554`): 1/1 passed. XML SHA-256 `0525436c8104929adbc4c7d54355ca65fbb2918c5bfaf279aacc926d6097e5eb`.
+- This probe covered four branches: null HID profile, null connected device, successful `sendReport`, and `SecurityException`. Together with the earlier physical provider-failure probe for `IllegalStateException`, the five Logger call sites are now exercised. For the four new paths it checked the fixed message in configured test Logcat; the two warnings and error also appeared in the configured private crash file, while the DEBUG dispatch line did not because that writer filters below INFO. Exception text and the synthetic marker were absent from both checked destinations. Caller bytes remained unchanged; both staged report buffers were zeroed after `sendReport` returned or threw.
+- Sanitized Logcat excerpts are in the bundle. The XML files are the per-device instrumentation results. The probe source is retained to make the assertions reproducible.
+- Limits: this exercises a mocked HID provider/profile, not a live Bluetooth host or a release variant. It does not cover the `IllegalStateException` branch newly (that remains supported by the earlier probe), log rotation/fallback, or other T122 emitters. It supplements the earlier provider-failure report and does not establish T122 completion.

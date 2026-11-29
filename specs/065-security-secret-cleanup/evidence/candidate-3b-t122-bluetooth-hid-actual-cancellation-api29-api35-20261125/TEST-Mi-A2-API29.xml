@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-25T06:09:55" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.BluetoothHidTransportActualCancellationT122ProbeTest" tests="1" failures="0" errors="0" skipped="0" time="3.100" timestamp="2026-11-25T06:09:55" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="cancellingCallerJobDuringHostConnectPreservesJobCancellationAndOmitsMarkerFromLogs" classname="com.chimali.fido2.data.transport.BluetoothHidTransportActualCancellationT122ProbeTest" time="3.100" />
+  </testsuite>
+</testsuites>

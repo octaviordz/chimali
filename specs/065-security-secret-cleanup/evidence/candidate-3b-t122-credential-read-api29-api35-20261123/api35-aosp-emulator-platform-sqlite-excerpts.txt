@@ -1,0 +1,3 @@
+E/SQLiteLog(<process>): (<process>) no such table: passkey_credential in "SELECT passkey_credential.id, passkey_credential.created_at, passkey_credential.last_used_at, passkey_credential.updated_at, passkey_credential.aaguid, passkey_credential.
+E/SQLiteLog(<process>): (<process>) no such table: passkey_credential in "SELECT passkey_credential.id, passkey_credential.created_at, passkey_credential.last_used_at, passkey_credential.updated_at, passkey_credential.aaguid, passkey_credential.
+E/SQLiteLog(<process>): (<process>) no such table: passkey_credential in "SELECT sign_count FROM passkey_credential WHERE id = ?"

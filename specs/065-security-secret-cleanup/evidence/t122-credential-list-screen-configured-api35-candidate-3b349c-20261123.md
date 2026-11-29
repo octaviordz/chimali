@@ -1,0 +1,10 @@
+# CredentialListScreen configured Logcat — candidate 3b — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production source: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialListScreen.kt`, SHA-256 `2d495c79c04ca5dead70afcbced0178b8c93cc2d8fc03d187419c1514695475b`.
+- Temporary instrumentation source: `t122-probe-sources-candidate-3b349c-20261123/CredentialListScreenConfiguredT122ProbeTest.kt`, SHA-256 `a22a0ddb769ec11d9d819db43b9cb756c10a5cc2185a84aeadd966ba6f5dabea`. This is the complete temporary `CredentialListScreenTest` source used for the targeted method.
+- Command: `:feature:fido2:connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.presentation.management.CredentialListScreenTest#biometricFallbackUsesConfiguredLogcatWithoutCredentialMarkers --console=plain --no-daemon` with `ANDROID_SERIAL=emulator-5554` (Windows; Gradle 9.6.0; API 35 AOSP AVD).
+- Result: 1/1 passed. After `Fido2Initializer.init`, the test opened the delete prompt and tapped “Use PIN instead”. The candidate fallback diagnostic appeared in process-filtered Logcat, was absent in the pre-call snapshot, and no fixture username or RP ID appeared in the process output.
+- Retained XML: `candidate-3b-t122-device-api35-results-20261123/TEST-CredentialListScreenTest-biometricFallbackUsesConfiguredLogcatWithoutCredentialMarkers.xml`, SHA-256 `7416b78e721d1b58a256e3470289c85637b67d32a32fb51cfb787ec58ea05151`.
+- Retained Logcat test transcript: `candidate-3b-t122-device-api35-results-20261123/logcat-CredentialListScreenTest-biometricFallbackUsesConfiguredLogcatWithoutCredentialMarkers.txt`, SHA-256 `de72f6defdba654b25bdd9a04f0d00fbb4312d65ce4848dd174ee84bc1b64111`.
+- Scope: API 35 AOSP debug/test Logcat only for the biometric fallback UI route. This does not establish private-file, release, physical/OEM output or other screen diagnostics. Temporary instrumentation edits were restored; the test package was absent after the run.

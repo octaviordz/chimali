@@ -1,0 +1,13 @@
+Frozen candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0
+Candidate tree: ea09d615a0386bf9ac4aef64b3356173d00e0774
+Build command: ./gradlew.bat :app:assembleRelease --no-daemon --console=plain
+Result: BUILD SUCCESSFUL; 424 actionable tasks (55 executed, 369 up-to-date)
+Variant: release; applicationId: com.chimali; versionName: 0.1.0
+Signing configuration: app/build.gradle.kts selects devRelease, using the local Android debug keystore; this is not production signing.
+APK: candidate worktree app/build/outputs/apk/release/app-release.apk; 62,876,186 bytes; SHA-256 383BCDF4D4FE22D1397BA63566E943BBE7F7B34EABB2E447F59FF424A1C98F42
+R8 mapping: candidate worktree app/build/outputs/mapping/release/mapping.txt; 237,450,876 bytes; SHA-256 1A75990EA8E84E933A44C93489AAB2223E17064DDE725CA854660816828BDF68
+Candidate app/build.gradle.kts SHA-256: 4F15DEEAA78C299F0031E4E458EF9F7413D4549B188043A84B909469DFAB017F
+Candidate app/proguard-rules.pro SHA-256: AECA9D7CE6763909E5AE0002F8C1DA7AD0711BA38702CF1E50EDD95D86CC452D
+Mapping excerpt SHA-256: EF764C98E31DAA4A8364AE4163DADA5868613D700DB430B57F32B06FF11D8444
+R8 removal excerpt SHA-256: A46E9142641ED288F5B81EA7B7E846C3C1F0A9B98BA1BCCBB24FC479070130BD
+No APK was installed; no device or product files were changed.

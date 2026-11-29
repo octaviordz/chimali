@@ -1,0 +1,8 @@
+Device: Xiaomi Mi A2
+Device serial: 2ac6876
+Android release: 10
+API level: 29
+Isolated target application ID: com.chimali.t122mcapi29
+Frozen product candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0 / tree ea09d615a0386bf9ac4aef64b3356173d00e0774
+Ctap2MakeCredentialHandler SHA-256: C0DF52DB3DF34EEBDC53395E123848B1422E4D0380809ED7CD3AE258350172D0
+Synthetic lock owner and request; no real concurrent ceremony or Bluetooth

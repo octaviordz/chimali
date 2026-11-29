@@ -1,0 +1,2 @@
+Physical Mi A2/API 29: configured Logcat observed fixed diagnostic: Discarded request after its wallet owner was fenced
+Synthetic cancellation marker absent, confirmed by instrumentation assertion.

@@ -1,0 +1,4 @@
+I/Fido2   ( 9581): event=lookup_mapping process_session=SEC065_T122_LOOKUP_TERMINAL_107006807586313 operation_cookie=73 lookup_trace_cookie=109 accepted=true
+I/Fido2   ( 9581): event=lookup_terminal process_session=SEC065_T122_LOOKUP_TERMINAL_107006807586313 operation_cookie=73 lookup_trace_cookie=109 outcome=cancelled valid=true complete=true
+I/Fido2   ( 9581): event=lookup_mapping process_session=SEC065_T122_LOOKUP_TERMINAL_107006807586313 operation_cookie=74 lookup_trace_cookie=109 accepted=true
+I/Fido2   ( 9581): event=lookup_terminal process_session=SEC065_T122_LOOKUP_TERMINAL_107006807586313 operation_cookie=74 lookup_trace_cookie=109 outcome=failed valid=true complete=true

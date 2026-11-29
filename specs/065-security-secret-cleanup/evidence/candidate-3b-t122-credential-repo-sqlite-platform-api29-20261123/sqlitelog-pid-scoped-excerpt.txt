@@ -1,0 +1,10 @@
+--------- beginning of main
+11-23 22:49:49.836 20719 20741 E SQLiteLog: (1) no such table: passkey_credential
+11-23 22:49:49.841 20719 20741 E SQLiteLog: (1) no such table: passkey_credential
+11-23 22:49:49.848 20719 20741 E SQLiteLog: (1) no such table: passkey_credential
+11-23 22:49:49.853 20719 20741 E SQLiteLog: (1) no such table: passkey_credential
+11-23 22:49:49.858 20719 20741 E SQLiteLog: (1) no such table: passkey_credential
+11-23 22:49:49.867 20719 20741 E SQLiteLog: (1) no such table: passkey_credential
+11-23 22:49:49.882 20719 20741 E SQLiteLog: (1) near "ON": syntax error
+11-23 22:49:49.905 20719 20741 E SQLiteLog: (1) no such table: relying_party
+11-23 22:49:49.910 20719 20741 E SQLiteLog: (1) no such table: relying_party

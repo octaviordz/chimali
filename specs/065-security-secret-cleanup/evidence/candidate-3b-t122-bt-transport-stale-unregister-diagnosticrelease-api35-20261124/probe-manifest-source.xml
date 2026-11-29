@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider
+            android:name="com.chimali.security.T122BluetoothHidTransportDiagnosticReleaseProbeProvider"
+            android:authorities="${applicationId}.t122hidtransportprobe"
+            android:exported="true" />
+    </application>
+</manifest>

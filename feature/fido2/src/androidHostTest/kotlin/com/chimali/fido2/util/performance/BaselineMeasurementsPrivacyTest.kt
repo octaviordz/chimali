@@ -3,6 +3,7 @@
 package com.chimali.fido2.util.performance
 
 import android.util.Log
+import com.chimali.core.common.isDebug
 import io.mockk.every
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
@@ -31,8 +32,12 @@ class BaselineMeasurementsPrivacyTest {
             BaselineMeasurements.trackResponse(operation, listOf(packet))
             BaselineMeasurements.reportAccepted(packet, accepted = true)
 
-            assertEquals(1, records.size)
-            assertTrue(records.single().contains("operation=MakeCredential"))
+            if (isDebug) {
+                assertEquals(1, records.size)
+                assertTrue(records.single().contains("operation=MakeCredential"))
+            } else {
+                assertTrue(records.isEmpty(), "Direct timing output must be suppressed in non-debug builds")
+            }
             val stringParametersAccepted =
                 BaselineMeasurements::class.java.methods
                     .filter {
@@ -53,6 +58,31 @@ class BaselineMeasurementsPrivacyTest {
                 "The timing emitter must not expose caller-supplied string parameters",
             )
         } finally {
+            unmockkStatic(Log::class)
+        }
+    }
+
+    @Test
+    fun `disconnect diagnostic is suppressed outside debug builds`() {
+        val records = mutableListOf<String>()
+        mockkStatic(Log::class)
+        every { Log.println(any<Int>(), any<String>(), any<String>()) } answers {
+            records += thirdArg<String>()
+            0
+        }
+
+        try {
+            BaselineMeasurements.start(LatencyOperation.MAKE_CREDENTIAL)
+            BaselineMeasurements.disconnect()
+
+            if (isDebug) {
+                assertEquals(1, records.size)
+                assertEquals("incomplete=true reason=disconnect", records.single())
+            } else {
+                assertTrue(records.isEmpty(), "Direct timing output must be suppressed in non-debug builds")
+            }
+        } finally {
+            BaselineMeasurements.disconnect()
             unmockkStatic(Log::class)
         }
     }

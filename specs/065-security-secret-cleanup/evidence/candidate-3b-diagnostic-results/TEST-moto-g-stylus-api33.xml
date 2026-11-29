@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-23T02:56:16" hostname="localhost">
+  <testsuite name="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" tests="2" failures="1" errors="0" skipped="0" time="0.453" timestamp="2026-11-23T02:56:16" hostname="localhost">
+    <properties>
+      <property name="device" value="ZY22G3FJSX" />
+    </properties>
+    <testcase name="configuredWritersRedactSyntheticValuesAndOmitThrowableDetails" classname="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" time="0.453">
+      <failure>java.lang.AssertionError: Release FIDO diagnostics must not reach Logcat
+	at org.junit.Assert.fail(r8-map-id-22fae34a4c9438df81bc4ca56de64ed015c5070cb70c4e3bd70419f8bd0a3c55:11)
+	at org.junit.Assert.assertTrue(r8-map-id-22fae34a4c9438df81bc4ca56de64ed015c5070cb70c4e3bd70419f8bd0a3c55:3)
+	at org.junit.Assert.assertFalse(r8-map-id-22fae34a4c9438df81bc4ca56de64ed015c5070cb70c4e3bd70419f8bd0a3c55:3)
+	at com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest.configuredWritersRedactSyntheticValuesAndOmitThrowableDetails(r8-map-id-22fae34a4c9438df81bc4ca56de64ed015c5070cb70c4e3bd70419f8bd0a3c55:627)
+</failure>
+    </testcase>
+    <testcase name="configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures" classname="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" time="0.000" />
+  </testsuite>
+</testsuites>

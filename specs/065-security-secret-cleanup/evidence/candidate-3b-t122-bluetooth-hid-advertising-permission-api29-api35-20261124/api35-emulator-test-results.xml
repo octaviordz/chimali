@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T11:45:24" hostname="localhost">
+  <testsuite name="com.chimali.fido2.bluetooth.BluetoothHidAuthenticatorAdvertisingPermissionT122DeviceTest" tests="1" failures="0" errors="0" skipped="0" time="3.882" timestamp="2026-11-24T11:45:24" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="registerAppPermissionFailureUsesFixedConfiguredDiagnostic" classname="com.chimali.fido2.bluetooth.BluetoothHidAuthenticatorAdvertisingPermissionT122DeviceTest" time="3.882" />
+  </testsuite>
+</testsuites>

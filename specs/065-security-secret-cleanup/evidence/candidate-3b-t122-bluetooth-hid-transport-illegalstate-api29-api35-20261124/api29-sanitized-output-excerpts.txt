@@ -1,0 +1,3 @@
+11-24 21:36:57.490 17180 17204 I T122ProbeEvidence: private-writer: 2026-11-24T21:36:57.479 E/Fido2: Bluetooth HID transport could not start
+11-24 21:36:57.558 17180 17204 I T122ProbeEvidence: product-logcat: E/Fido2   (17180): Bluetooth HID transport could not start
+11-24 21:36:57.558 17180 17204 I T122ProbeEvidence: I/T122ProbeEvidence(17180): private-writer: 2026-11-24T21:36:57.479 E/Fido2: Bluetooth HID transport could not start

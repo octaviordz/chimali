@@ -19,7 +19,6 @@ import com.chimali.core.common.result.onFailure
 import com.chimali.fido2.domain.exception.Fido2Exception
 import java.util.concurrent.Executors
 import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -388,8 +387,12 @@ class BluetoothHidDeviceWrapper(
                                     "getProfileProxy returned false - " +
                                         "Bluetooth may be off or profile unsupported"
                                 }
-                                cont.resumeWithException(
-                                    Fido2Exception.BluetoothException("Failed to request HID proxy. Is Bluetooth on?"),
+                                cont.resume(
+                                    Result.failure(
+                                        Fido2Exception.BluetoothException(
+                                            "Failed to request HID proxy. Is Bluetooth on?",
+                                        ),
+                                    ),
                                 )
                                 callbackCoordinator.initContinuation = null
                             } else {
@@ -401,10 +404,12 @@ class BluetoothHidDeviceWrapper(
                             Logger.e(
                                 e,
                             ) { "SecurityException in getProfileProxy - missing BLUETOOTH_CONNECT permission?" }
-                            cont.resumeWithException(
-                                Fido2Exception.BluetoothPermissionDenied(
-                                    "Bluetooth permission denied",
-                                    e,
+                            cont.resume(
+                                Result.failure(
+                                    Fido2Exception.BluetoothPermissionDenied(
+                                        "Bluetooth permission denied",
+                                        e,
+                                    ),
                                 ),
                             )
                             callbackCoordinator.initContinuation = null
@@ -513,12 +518,12 @@ class BluetoothHidDeviceWrapper(
                         // Best practice: call unregisterApp() before registerApp() to ensure
                         // no previous app instance (same or different process) holds the
                         // exclusive HID_DEVICE registration slot.
-                        Logger.d { "Step 1: Calling unregisterApp() to clear any stale registration..." }
-                        try {
-                            val isUnregistrationSuccessful = hid.unregisterApp()
-                            Logger.d { "unregisterApp() result: $isUnregistrationSuccessful" }
-                        } catch (e: IllegalStateException) {
-                            Logger.w { "unregisterApp() threw (non-fatal, proceeding with registerApp)" }
+                        val staleRegistrationFailure = clearStaleRegistration(hid)
+                        if (staleRegistrationFailure != null) {
+                            cont.resume(
+                                Result.failure(staleRegistrationFailure),
+                            )
+                            return@suspendCancellableCoroutine
                         }
 
                         logDiagnosticSnapshot()
@@ -610,7 +615,7 @@ class BluetoothHidDeviceWrapper(
                 }
             }
 
-            if (attempt < maxRetries) {
+            if (shouldRetryRegistration(attempt, maxRetries, lastException)) {
                 Logger.d { "Retrying registerApp() in $retryDelay..." }
                 delay(retryDelay)
                 retryDelay *= 2
@@ -623,6 +628,30 @@ class BluetoothHidDeviceWrapper(
         return Result.failure(
             lastException ?: Fido2Exception.BluetoothException("HID registration failed after $maxRetries attempts"),
         )
+    }
+
+    private fun shouldRetryRegistration(
+        attempt: Int,
+        maxRetries: Int,
+        lastException: Exception?,
+    ): Boolean = attempt < maxRetries && lastException !is Fido2Exception.BluetoothPermissionDenied
+
+    private fun clearStaleRegistration(hid: BluetoothHidDevice): Fido2Exception.BluetoothPermissionDenied? {
+        Logger.d { "Step 1: Calling unregisterApp() to clear any stale registration..." }
+        return try {
+            val isUnregistrationSuccessful = hid.unregisterApp()
+            Logger.d { "unregisterApp() result: $isUnregistrationSuccessful" }
+            null
+        } catch (e: SecurityException) {
+            Logger.e { "unregisterApp() denied by Bluetooth permission before app registration" }
+            Fido2Exception.BluetoothPermissionDenied(
+                "Bluetooth permission denied while clearing stale HID registration",
+                e,
+            )
+        } catch (_: IllegalStateException) {
+            Logger.w { "unregisterApp() threw (non-fatal, proceeding with registerApp)" }
+            null
+        }
     }
 
     /**

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-24T13:36:18" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.BleNotificationWriterT122ExtraDeviceTest" tests="1" failures="0" errors="0" skipped="0" time="5.361" timestamp="2026-11-24T13:36:18" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="queueBranchesAndDeliveryCallbackFailureUseFixedDiagnostics" classname="com.chimali.fido2.data.transport.BleNotificationWriterT122ExtraDeviceTest" time="5.361" />
+  </testsuite>
+</testsuites>

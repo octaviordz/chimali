@@ -1,0 +1,3 @@
+11-24 01:13:55.913 W Fido2: GetAssertion: Authenticator is busy with another ceremony — returning CHANNEL_BUSY
+11-24 01:13:55.975 D Fido2: GetAssertion request admitted: allowCredentials=discoverable
+11-24 01:13:55.982 E Fido2: GetAssertion failed with an I/O error

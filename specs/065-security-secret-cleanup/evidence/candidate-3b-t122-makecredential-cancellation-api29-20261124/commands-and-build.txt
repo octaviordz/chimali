@@ -1,0 +1,3 @@
+Command: $env:ANDROID_SERIAL='2ac6876'; .\gradlew.bat :feature:fido2:connectedAndroidTest '-Pf062OverheadExplore07TestApplicationId=com.chimali.t122mcapi29' '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.ctap2.MakeCredentialCancellationT122DeviceTest' --console=plain --no-daemon
+Result: BUILD SUCCESSFUL; instrumentation test 1/1 passed.
+Instrumentation APK SHA-256: 13E2D54A7A6AABECD68849F18ACDCD404D340E2711FD50A294238C92F27B1259

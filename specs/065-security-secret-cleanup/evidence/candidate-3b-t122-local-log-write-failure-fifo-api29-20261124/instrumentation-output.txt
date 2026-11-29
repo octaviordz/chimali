@@ -1,0 +1,6 @@
+Serial: 2ac6876 (Mi A2); Android 10/API 29
+Candidate: 3b349c903db7fa495133d29e71d9ebc802980ef0 / ea09d615a0386bf9ac4aef64b3356173d00e0774
+Variant: diagnosticRelease; package flags contain HAS_CODE and ALLOW_CLEAR_USER_DATA and do not contain DEBUGGABLE
+Test: CrashLogWriteFailureFifoT122ProbeTest; result OK (1 test), 1.652 seconds
+The same frozen-candidate release APK and test APK as the API 35 run were used. The FIFO was opened and its reader closed during flush; the test asserted exactly the fixed `CrashReportingWriter: write failed` stderr message and no marker/path.
+Test finally removed the app-private FIFO and temporary directory.

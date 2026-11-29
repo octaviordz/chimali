@@ -1,0 +1,3 @@
+.\gradlew.bat :app:connectedDiagnosticDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.data.crypto.Fido2CryptoServiceJcaFailureT122ProbeTest -PchimaliTestBuildType=diagnosticDebug --console=plain --no-daemon
+Build: BUILD SUCCESSFUL; targeted instrumentation: BUILD SUCCESSFUL, 1/1 passed
+The same synthetic priority-1 SHA256withECDSA SignatureSpi was reached and threw a marker-bearing SignatureException. PID-scoped Logcat asserted only the fixed service message; secret erasure and provider removal were asserted.

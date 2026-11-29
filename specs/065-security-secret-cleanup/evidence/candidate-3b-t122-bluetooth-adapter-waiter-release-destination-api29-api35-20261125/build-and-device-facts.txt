@@ -1,0 +1,10 @@
+Candidate commit/tree: 3b349c903db7fa495133d29e71d9ebc802980ef0 / ea09d615a0386bf9ac4aef64b3356173d00e0774.
+Candidate BluetoothAdapterStateWaiter.kt SHA-256: 8BFF2FC5EEB65CCD8A801714DC2C46A5BF427FC29AF88A077802062CB179BA1A.
+Target: app diagnosticRelease; applicationId com.chimali.diagnosticrelease; non-debuggable, R8-minified and resource-shrunk; development-signed.
+Temporary R8 keep seam preserved BluetoothAdapterStateWaiter for reflective test invocation; exact production R8/signing is not established.
+DiagnosticRelease APK SHA-256: EC5A7A03E1D6257E925CD2028B4749981328808BC0A001413AFAF3B9536A6B56.
+Instrumentation APK SHA-256: 4C8117C34E38DCEE14D13370A39FFD4FA83E9089CE948EF9648195A7CA32A2CD.
+Invocation: :app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.security.BluetoothAdapterWaiterReleaseDestinationT122ProbeTest.
+Serial-scoped runs: 2ac6876 (Mi A2/API 29), emulator-5554 (Android ATD AOSP emulator/API 35); 1/1 passed on each.
+The synthetic supplier threw SecurityException with a generated marker; no physical Bluetooth adapter was queried or changed. Only sanitized assertion summaries and JUnit XML were retained; app-private log contents and raw Logcat were not exported.
+Package queries after the runs found no com.chimali.diagnosticrelease installation on either device.

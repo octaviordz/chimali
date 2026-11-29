@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.common.datastore.EncryptionWrapperOwnershipTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-23T05:33:37.686Z" hostname="LOQ15IRX10-3" time="0.037">
+  <properties/>
+  <testcase name="encryption clears consumed plaintext and temporary IV and ciphertext while returning an owned envelope()" classname="com.chimali.core.common.datastore.EncryptionWrapperOwnershipTest" time="0.027"/>
+  <testcase name="decryption clears copied slices on success and authentication failure without mutating envelope()" classname="com.chimali.core.common.datastore.EncryptionWrapperOwnershipTest" time="0.003"/>
+  <testcase name="encryption failure still clears consumed plaintext()" classname="com.chimali.core.common.datastore.EncryptionWrapperOwnershipTest" time="0.002"/>
+  <testcase name="cipher creation and keystore lookup failures still clear consumed plaintext()" classname="com.chimali.core.common.datastore.EncryptionWrapperOwnershipTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

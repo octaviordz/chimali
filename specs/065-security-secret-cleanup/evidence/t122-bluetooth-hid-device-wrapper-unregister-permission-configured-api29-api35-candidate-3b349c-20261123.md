@@ -1,0 +1,11 @@
+# BluetoothHidDeviceWrapper unregister permission failure on API 29 and API 35 — 2026-11-23
+
+- Frozen candidate: `3b349c903db7fa495133d29e71d9ebc802980ef0` / tree `ea09d615a0386bf9ac4aef64b3356173d00e0774`.
+- Production emitter: `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidDeviceWrapper.kt`, candidate SHA-256 `8248c1176315db02b90faa44359831b63355bf6440f8a084911afdd3158fcc3f`.
+- Exact-candidate instrumentation source: `evidence/candidate-3b-t122-bluetooth-wrapper-unregister-api29-api35-20261123/BluetoothHidDeviceWrapperUnregisterPermissionConfiguredT122DeviceTest.kt`, SHA-256 `9e53c9db4d4a230316f850e9a76c0c6a7584f106a9e4cf946b1b8b1af1b214d4`.
+- The test initializes configured writers through `Fido2Initializer`, then injects a mocked `BluetoothHidDevice` whose `unregisterApp()` throws `SecurityException` with synthetic marker `SEC065_T122_HID_UNREGISTER_PERMISSION_DETAIL_20261123`. The wrapper absorbs the failure. The test confirms the fixed diagnostic reaches the private crash log and the exception detail does not.
+- Procedure: `ANDROID_SERIAL=<device> :feature:fido2:connectedAndroidTest` filtered to `BluetoothHidDeviceWrapperUnregisterPermissionConfiguredT122DeviceTest`, run separately on each cohort. The HID proxy was mocked; no Bluetooth profile unregister call reached the OS.
+- Physical Xiaomi Mi A2, Android 10/API 29: 1/1 passed. Private-log assertion passed; configured process Logcat contains only the fixed permission diagnostic for this probe. XML SHA-256 `58738c9441093edcb6a78987e0cad435ebcf14165b1c342ecec8e03ea19fb2c5`.
+- Android 15/API 35 AOSP emulator `emulator-5554`: 1/1 passed with the same private-log assertion and sanitized Logcat. XML SHA-256 `20bd06fec8dbe8e2749dd48bbd7c06b1f46fc38f7d1307c9d0b86247b42cd582`.
+- Captured Logcat: API 29 `logcat-Mi-A2-API29.txt` SHA-256 `a2d59c575b00a52e669441ddcede9db4763f85053e029703d201a4204816f92f`; API 35 AVD `logcat-API35-AOSP-emulator.txt` SHA-256 `7b5b0b9f13ef4944221645abf406cb4e2ea486c9d8616da867a465bbedc8342b`.
+- Scope and limits: Covers the unregister permission-failure diagnostic through initialized private crash log and debug/test Logcat on two cohorts. Other wrapper lifecycle/callback branches, release routing, actual HID profile behavior, and rotation/fallback remain UnVerified. T122 remains open.

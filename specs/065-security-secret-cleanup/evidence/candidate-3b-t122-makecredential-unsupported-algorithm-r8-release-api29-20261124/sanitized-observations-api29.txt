@@ -1,0 +1,5 @@
+Observed through test assertions on the non-debuggable diagnosticRelease target:
+- Unsupported COSE algorithm returned CTAP status 0x26.
+- Fido2Initializer-configured private output contained the fixed algorithm failure diagnostic and request-supplied integer 123456789.
+- Synthetic RP, user, display-name and credential markers were absent from the private output.
+- No raw private log or unsanitized device Logcat is retained; JUnit XML and test source preserve the assertions.

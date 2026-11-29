@@ -1,0 +1,7 @@
+Assertions passed on both device cohorts:
+- Exactly one outbound CTAPHID_INIT response report reached the configured BluetoothHidDeviceWrapper.sendReport callback.
+- The captured report decoded as CTAPHID_INIT, echoed the synthetic host nonce as required by the protocol, and contained an allocated non-broadcast CID.
+- The fixed "CTAPHID_INIT: channel assigned" diagnostic appeared in the configured private writer and process-scoped Logcat.
+- The nonce and assigned CID were absent from both checked diagnostic destinations.
+
+Only the fixed diagnostic label is retained here. The response bytes, synthetic nonce, and allocated channel identifier were not written to the evidence bundle.

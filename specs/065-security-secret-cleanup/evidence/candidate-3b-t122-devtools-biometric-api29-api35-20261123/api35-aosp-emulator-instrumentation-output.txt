@@ -1,0 +1,8 @@
+
+com.chimali.security.DevToolsBiometricDiagnosticT122ProbeTest:.
+
+Time: 0.048
+
+OK (1 test)
+
+
