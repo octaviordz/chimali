@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "review_type": "AcceptedTargetRefresh",
+  "decision": "ACCEPT",
+  "decision_id": "0ca9e2d3-2607-422f-9a58-9062af9ccadd",
+  "reviewed_at": "2026-11-30T00:25:41Z",
+  "repository": "octaviordz/Chimali",
+  "actor": {
+    "authenticated_user": "octaviordz",
+    "permission": "admin",
+    "agent_identity": "Codex",
+    "authorized_user": "octaviordz"
+  },
+  "authenticated_user": "octaviordz",
+  "permission": "admin",
+  "run_id": "04d6ab8d-d069-4144-bb62-3284fcf599ae",
+  "manifest_digest": "e3d1c956b187403c968b0c0e9f2ffdc6c4a9f3df0d5aba1e790d2c1e4889a958",
+  "bundle_digest": "59431a0be31275f2ee679e2bdc9e4f2eafead1825ae36c5fdef14fe5b2863756",
+  "target_commit": "f1fd56baf8641cea99edc7fafa8725fdda21044c",
+  "target_tree": "3a41f6da4b81d7d16e3d90afad6f1b0c9d881487",
+  "tested_tree": "8830363360905650fdf8206b1e5f30a6b8a4d62c",
+  "target_transform_digest": "f8d01a1eae1c28438be596a36d1cfbcd824a10817af286ad5566e8eba01caa6e",
+  "measurement_fingerprint": "a65d2a18e616203fcab0c482770b1cac7bde37600de9b9e24d6a7f6dc7e19b7b",
+  "prior_index_digest": "051420c5fa976163303c0a01343327bc933feda0f1da976d2d3e7c770ba848a0",
+  "prior_run_id": "0f359071-fb0d-40b3-bb14-f1e77f9076dc",
+  "reason": "Independent reviewer approved the exact AGP 9.5.1 transformed-target run in t162-agp951-target-refresh-review-04d6ab8d-20261129.md. Accept this target profile for guarded refresh publication; candidate comparison remains blocked on validated handling of the deleted :core:bluetooth project.",
+  "verifier_decision_digest": "c19345fd65e78e54a5160a8c26562a921b30570e3474ba4481dcdd6cc5e3c9d3",
+  "verifier_decision_path": "assessments/04d6ab8d-d069-4144-bb62-3284fcf599ae/target-refresh-verification/decision.json",
+  "hosted_check": "Unverified"
+}

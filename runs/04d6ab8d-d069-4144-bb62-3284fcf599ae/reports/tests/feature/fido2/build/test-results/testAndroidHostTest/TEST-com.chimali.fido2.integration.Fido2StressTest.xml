@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.integration.Fido2StressTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-29T21:16:57.532Z" hostname="LOQ15IRX10-3" time="1.123">
+  <properties/>
+  <testcase name="100 consecutive registration operations succeed at a 95 percent rate()" classname="com.chimali.fido2.integration.Fido2StressTest" time="0.437"/>
+  <testcase name="interleaved registration and authentication do not corrupt state()" classname="com.chimali.fido2.integration.Fido2StressTest" time="0.23"/>
+  <testcase name="100 consecutive authentication operations on registered credentials succeed at a 95 percent rate()" classname="com.chimali.fido2.integration.Fido2StressTest" time="0.455"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
