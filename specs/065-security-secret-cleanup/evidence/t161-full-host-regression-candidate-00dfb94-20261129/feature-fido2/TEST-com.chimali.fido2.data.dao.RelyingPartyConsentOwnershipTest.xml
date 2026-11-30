@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.dao.RelyingPartyConsentOwnershipTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-29T09:48:50.256Z" hostname="LOQ15IRX10-3" time="0.412">
+  <properties/>
+  <testcase name="actual RP and consent BLOB round trips preserve Unicode and erase consumed row buffers()" classname="com.chimali.fido2.data.dao.RelyingPartyConsentOwnershipTest" time="0.171"/>
+  <testcase name="RP binding buffers erase after SQL failure while the borrowed model stays live()" classname="com.chimali.fido2.data.dao.RelyingPartyConsentOwnershipTest" time="0.132"/>
+  <testcase name="unreferenced statistics API does not expose mutable relying party row buffers()" classname="com.chimali.fido2.data.dao.RelyingPartyConsentOwnershipTest" time="0.001"/>
+  <testcase name="consent token and byte bindings erase when its SQL call is cancelled()" classname="com.chimali.fido2.data.dao.RelyingPartyConsentOwnershipTest" time="0.107"/>
+  <testcase name="malformed second RP field erases preceding owner and both row buffers with a fixed error()" classname="com.chimali.fido2.data.dao.RelyingPartyConsentOwnershipTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

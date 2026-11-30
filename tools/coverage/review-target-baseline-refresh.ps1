@@ -7,6 +7,9 @@ param(
     [Parameter(Mandatory = $true)][string]$AcceptedBaselineIndexPath,
     [Parameter(Mandatory = $true)][ValidateSet('ACCEPT','REJECT')][string]$Decision,
     [Parameter(Mandatory = $true)][string]$Reason,
+    [Parameter(Mandatory = $false)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$ExpectedVerifierDecisionDigest,
+    [Parameter(Mandatory = $false)][string]$ReviewedVerifierDecisionPath,
+    [Parameter(Mandatory = $false)][ValidatePattern('^target-refresh-verification(?:-[A-Za-z0-9-]+)?$')][string]$VerificationDirectoryName = 'target-refresh-verification',
     [Parameter(Mandatory = $false)][string]$AgentIdentity,
     [Parameter(Mandatory = $false)][string]$AuthorizedUser
 )
@@ -43,6 +46,8 @@ try {
     if ($LASTEXITCODE -ne 0 -or $harnessCommit -notmatch '^[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$' -or $harnessState) {
         throw 'TrustedHarnessRoot must be a clean, pinned Git checkout.'
     }
+    $harnessTree = (& git -C $TrustedHarnessRoot rev-parse "$harnessCommit^{tree}" 2>$null).Trim()
+    if ($LASTEXITCODE -ne 0 -or $harnessTree -notmatch '^[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$') { throw 'TrustedHarnessRoot must resolve to a full Git tree.' }
     $trustedVerifier = Join-Path $TrustedHarnessRoot 'tools/coverage/verify.ps1'
     $trustedPolicy = Join-Path $TrustedHarnessRoot 'tools/coverage/policy.json'
     if (-not (Test-Path -LiteralPath $trustedVerifier -PathType Leaf) -or -not (Test-Path -LiteralPath $trustedPolicy -PathType Leaf)) {
@@ -74,9 +79,59 @@ try {
     $manifest = Read-SafeJson -Path (Join-Path $RunBundle 'manifest.json')
     $bundleDigest = Get-CoverageBundleDigest -BundlePath $RunBundle
     $manifestDigest = Get-FileSha256 -Path (Join-Path $RunBundle 'manifest.json')
-    if ([string]$manifest.git.source_commit -cne $targetCommit -or [string]$manifest.git.target_commit -cne $targetCommit -or
-        [string]$manifest.git.source_tree -cne $targetTree -or [string]$manifest.harness.revision -cne $harnessCommit) {
-        throw 'RunBundle must measure the exact current main commit/tree with this independent trusted harness.'
+    if ([bool]$ExpectedVerifierDecisionDigest -ne [bool]$ReviewedVerifierDecisionPath) {
+        throw 'Reviewer-bound decision reuse requires both the reviewed decision path and its expected digest.'
+    }
+    if ($ReviewedVerifierDecisionPath) {
+        if (-not (Test-Path -LiteralPath $ReviewedVerifierDecisionPath -PathType Leaf) -or
+            (Get-FileSha256 -Path $ReviewedVerifierDecisionPath) -cne $ExpectedVerifierDecisionDigest.ToLowerInvariant()) {
+            throw 'Reviewed verifier decision is missing or does not match the packet-bound digest.'
+        }
+        $reviewedDecision = Read-SafeJson -Path $ReviewedVerifierDecisionPath
+        if ($reviewedDecision.baseline_refresh_ready -ne $true -or $reviewedDecision.decision_type -cne 'TargetBaselineRefresh' -or
+            $reviewedDecision.run_id -cne $manifest.run_id -or $reviewedDecision.manifest_digest -cne $manifestDigest) {
+            throw 'Reviewed verifier decision does not bind eligible evidence for this exact target run.'
+        }
+    }
+    $transformed = $null -ne $manifest.git.target_transform
+    $testedTree = if ($transformed) { [string]$manifest.git.tested_tree } else { [string]$manifest.git.source_tree }
+    if ($transformed) {
+        $transformValidation = Test-TargetTransformRecord -Record $manifest.git.target_transform
+        if (-not $transformValidation.IsValid -or
+            [string]$manifest.git.source_tree -cne $testedTree -or
+            [string]$manifest.toolchain.android_gradle_plugin -cne [string]$manifest.git.target_transform.to_agp) {
+            throw "Transformed target record, tested tree, or measured AGP is invalid: $($transformValidation.Errors -join '; ')"
+        }
+    }
+    $manifestOriginalCommit = if ($transformed) { [string]$manifest.git.original_target_commit } else { [string]$manifest.git.source_commit }
+    $measuredHarnessRevision = [string]$manifest.harness.revision
+    $measuredHarnessTree = (& git -C $TrustedHarnessRoot rev-parse "$measuredHarnessRevision^{tree}" 2>$null).Trim()
+    $isMeasuredHarnessAncestor = $false
+    if ($measuredHarnessRevision -match '^[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$' -and $LASTEXITCODE -eq 0 -and
+        $measuredHarnessTree -ceq [string]$manifest.harness.tree) {
+        & git -C $TrustedHarnessRoot merge-base --is-ancestor $measuredHarnessRevision $harnessCommit 2>$null
+        $isMeasuredHarnessAncestor = ($LASTEXITCODE -eq 0)
+    }
+    if (-not $isMeasuredHarnessAncestor) { throw 'Review tooling must descend from the exact measured harness revision.' }
+    $capturedHarnessFiles = $manifest.harness.file_sha256
+    if (-not $capturedHarnessFiles -or @($capturedHarnessFiles.PSObject.Properties).Count -eq 0) {
+        throw 'RunBundle must retain hashes for its exact trusted measurement harness files.'
+    }
+    foreach ($property in $capturedHarnessFiles.PSObject.Properties) {
+        $relativePath = [string]$property.Name
+        if ([System.IO.Path]::IsPathRooted($relativePath) -or $relativePath -match '(^|[/\\])\.\.([/\\]|$)') {
+            throw 'RunBundle contains an unsafe trusted harness file path.'
+        }
+        $harnessFile = Join-Path $TrustedHarnessRoot ($relativePath.Replace('/',[System.IO.Path]::DirectorySeparatorChar))
+        if (-not (Test-Path -LiteralPath $harnessFile -PathType Leaf) -or
+            (Get-FileSha256 -Path $harnessFile) -cne [string]$property.Value) {
+            throw "Trusted measurement file differs from the reviewed run: $relativePath"
+        }
+    }
+    if ($manifestOriginalCommit -cne $targetCommit -or [string]$manifest.git.target_commit -cne $targetCommit -or
+        ($transformed -and [string]$manifest.git.original_target_tree -cne $targetTree) -or
+        [string]$manifest.git.source_tree -cne $testedTree) {
+        throw 'RunBundle must bind the exact live main commit, original tree, tested tree, and captured measurement files.'
     }
     $index = Read-SafeJson -Path $AcceptedBaselineIndexPath
     $oldIndexDigest = Get-FileSha256 -Path $AcceptedBaselineIndexPath
@@ -90,26 +145,29 @@ try {
         (Get-CoverageBundleDigest -BundlePath $oldBundlePath) -cne [string]$index.bundle_digest) {
         throw 'The currently accepted immutable bundle is missing or does not match its index digest.'
     }
-    $acceptedIndexCheck = Test-AcceptedBaselineIndex -Index $index -ExpectedTargetCommit $targetCommit -ActualBundleDigest (Get-CoverageBundleDigest -BundlePath $oldBundlePath)
-    if (-not $acceptedIndexCheck.IsValid -or [string]$index.target_tree -cne $targetTree -or [string]$index.tested_tree -cne $targetTree) {
-        throw "Current accepted index is not a valid baseline for the unchanged main tree: $($acceptedIndexCheck.Errors -join '; ')"
-    }
     $oldManifestPath = Join-Path $oldBundlePath 'manifest.json'
     if (-not (Test-Path -LiteralPath $oldManifestPath -PathType Leaf)) { throw 'Current accepted immutable baseline has no manifest.' }
     $oldManifest = Read-SafeJson -Path $oldManifestPath
-    if ([string]$oldManifest.run_id -cne [string]$index.run_id -or [string]$oldManifest.git.source_tree -cne $targetTree) {
+    $acceptedIndexCheck = Test-AcceptedBaselineIndex -Index $index -ExpectedTargetCommit $targetCommit -ActualBundleDigest (Get-CoverageBundleDigest -BundlePath $oldBundlePath)
+    if (-not $acceptedIndexCheck.IsValid -or [string]$index.target_tree -cne $targetTree -or [string]$index.tested_tree -cne [string]$oldManifest.git.source_tree) {
+        throw "Current accepted index is not a valid baseline for the unchanged main tree: $($acceptedIndexCheck.Errors -join '; ')"
+    }
+    if ([string]$oldManifest.run_id -cne [string]$index.run_id -or [string]$oldManifest.git.source_tree -cne [string]$index.tested_tree) {
         throw 'Current accepted baseline manifest does not bind its indexed run and unchanged main tree.'
     }
 
-    $verificationDirectory = Join-Path (Join-Path $EvidenceRoot 'assessments') (Join-Path $manifest.run_id 'target-refresh-verification')
-    if (Test-Path -LiteralPath $verificationDirectory) { throw 'Target refresh verification output is immutable and already exists.' }
-    New-Item -ItemType Directory -Path $verificationDirectory -Force | Out-Null
-    $verifyOutput = @(& pwsh -NoProfile -ExecutionPolicy Bypass -File $trustedVerifier -RunBundle $RunBundle -PolicyPath $trustedPolicy `
-        -OutputDirectory $verificationDirectory -TargetBaselineRefresh 2>&1)
-    $verifyExit = $LASTEXITCODE
+    $verificationDirectory = Join-Path (Join-Path $EvidenceRoot 'assessments') (Join-Path $manifest.run_id $VerificationDirectoryName)
     $decisionPath = Join-Path $verificationDirectory 'decision.json'
-    if ($verifyExit -ne 0 -or -not (Test-Path -LiteralPath $decisionPath -PathType Leaf)) {
-        throw "Trusted target refresh verification failed: $($verifyOutput -join ' ')"
+    if (Test-Path -LiteralPath $verificationDirectory) {
+        throw 'Target refresh verification output is immutable and already exists; choose a new recorded verification directory.'
+    } else {
+        New-Item -ItemType Directory -Path $verificationDirectory -Force | Out-Null
+        $verifyOutput = @(& pwsh -NoProfile -ExecutionPolicy Bypass -File $trustedVerifier -RunBundle $RunBundle -PolicyPath $trustedPolicy `
+            -OutputDirectory $verificationDirectory -TargetBaselineRefresh 2>&1)
+        $verifyExit = $LASTEXITCODE
+        if ($verifyExit -ne 0 -or -not (Test-Path -LiteralPath $decisionPath -PathType Leaf)) {
+            throw "Trusted target refresh verification failed: $($verifyOutput -join ' ')"
+        }
     }
     $verified = Read-SafeJson -Path $decisionPath
     if ($verified.baseline_refresh_ready -ne $true -or $verified.decision_type -cne 'TargetBaselineRefresh' -or
@@ -124,7 +182,11 @@ try {
         actor = [PSCustomObject]@{ authenticated_user = $authenticatedUser; permission = $permission; agent_identity = $AgentIdentity; authorized_user = $AuthorizedUser }
         authenticated_user = $authenticatedUser; permission = $permission
         run_id = [string]$manifest.run_id; manifest_digest = $manifestDigest; bundle_digest = $bundleDigest
-        target_commit = $targetCommit; target_tree = $targetTree; measurement_fingerprint = [string]$manifest.measurement_fingerprint
+        target_commit = $targetCommit; target_tree = $targetTree; tested_tree = $testedTree
+        target_transform_digest = if ($transformed) { [string]$manifest.git.target_transform.record_sha256 } else { $null }
+        measurement_fingerprint = [string]$manifest.measurement_fingerprint
+        measured_harness_revision = $measuredHarnessRevision; review_workflow_revision = $harnessCommit; review_workflow_tree = $harnessTree
+        reviewed_verifier_decision_digest = $ExpectedVerifierDecisionDigest
         prior_index_digest = $oldIndexDigest; prior_run_id = [string]$index.run_id; reason = $Reason
         verifier_decision_digest = Get-FileSha256 -Path $decisionPath; verifier_decision_path = [System.IO.Path]::GetRelativePath($EvidenceRoot,$decisionPath).Replace('\','/')
         hosted_check = 'Unverified'

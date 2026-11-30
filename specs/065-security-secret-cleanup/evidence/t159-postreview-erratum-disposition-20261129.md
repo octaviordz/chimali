@@ -1,0 +1,9 @@
+# T159 Post-Review Erratum Disposition — 2026-11-29
+
+- Scope: one historical digest finding created when the independent reviewer corrected the older T161 review record for candidate 5148c8b.
+- Evidence-index row: 1066 still declares the original response SHA-256 `7471b0f75fd8e1133ecf0f9d0a0689b6646f895a798c7031abf3a57a78d12683`.
+- Current reviewer-corrected response SHA-256: `4b1ead6c7ff6f4bcde618b2b04f8cdb0a30a7bc89a3bfa13837bf72e22335028`.
+- Change verified: the only diff from the frozen candidate version of `t161-independent-review-response-candidate-5148c8b-20261129.md` corrects the cited 197-report full-host manifest from the 5-report digest `cb327d98...` to `026135406ee2205030e59caf71f06e943ca9a207b2bea2d1e7303734702c12e2`. The reviewer-authored change does not alter the 5148 `Corrections required` disposition or any product result.
+- Disposition: preserve the original index pin and classify this as one known post-review artifact change. Do not replace the old pin or use this erratum to upgrade the old candidate's outcome. The current reviewer-corrected response is separately available at the same path and its new SHA-256 is recorded above.
+- Reproducible historical-mode results: `t159-historical-validation-postreview-current-index-20261129.md` captured the initial 1072-record/100-finding result. After this disposition was indexed, `t159-historical-validation-postreview-final-20261129.md` reported 1073 records and the same 100 findings, confirming the supplemental row introduces no new finding. The total is the prior 99 findings plus the one response-file digest mismatch; the stale T161 handoff pin was corrected before these runs. The categories are 48 digest mismatches, 41 provenance findings and 11 unavailable artifacts. This does not make the historical audit clean.
+- Scope: this post-review correction is outside frozen candidate 00dfb94. That candidate and its `Accept with limitations` T161 disposition remain unchanged.

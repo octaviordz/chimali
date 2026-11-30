@@ -1,4 +1,25 @@
-# Handoff — Feature 065 Coverage Gate (T123)
+# Handoff — Feature 065 Secret Cleanup
+
+## Current checkpoint — 2026-11-30
+
+This checkpoint supersedes the older T123 status and paths below, which are retained as historical context. Resume in `D:\octav\source\repos\Chimali`; at this checkpoint the branch is `lab/or/chimali`, HEAD is `00dfb94b8cbf41214b93302b99f5924e2cc34a38` and its tree is `1ff8840a2709104eae2eb42a68e91d25304881c3`. The user intends to commit manually; recheck HEAD and the index after that commit. The commit records subsequent evidence and tooling changes, and does not retroactively change the identity of the candidate tested and reviewed.
+
+### Status and evidence
+
+- `tasks.md` has 164 of 165 tasks checked. T162–T166 are checked; T162 records the AGP 9.5.1 transformed-target comparison, with the retained candidate run `e31b3f82-e689-4a4e-b46b-60a48922bf1d` and its comparison-only and hosted limitations. See `evidence/regression.md` and `evidence/t162-retained-candidate-e31b3f82-20261130/README.md`. T123's older incompatible-baseline blocker below is historical; consult the current task entry and T162 evidence for the final disposition.
+- T167 is checked with limitations. On the Mi A2/API 29, ordinary process termination and scheduled cleanup were observed; secure keyguard prevented independent post-wake observation, and TalkBack was not exercised. Both remain Unverified. See `evidence/t167-clipboard-candidate-00dfb94-20261130/README.md` and `evidence/clipboard-device.md`. The API 28 physical-device requirement was waived by the user in favor of the available Mi A2.
+- **T168 remains unchecked.** The review response has 347 populated rows: 4 accepted with limitations and 343 unresolved. The overall disposition is **do not approve** and reviewer independence is not attested. See `evidence/t168-candidate-00dfb94-20261130/t168-independent-review-disposition.md`, `t168-independent-security-review-findings.md`, and the response CSV in that directory. The six files listed in `t168-independent-review-final-SHA256SUMS.txt` were verified against that manifest on 2026-11-30.
+- The original T168 packet still says Pending; its original `SHA256SUMS.txt` pins the intake version, so its CSV hash no longer matches the reviewed CSV. The separate final manifest pins the review results. The disposition has a corrupted candidate field and findings reference, and literal `$hash`, `$ph`, and `$xh` placeholders. Preserve reviewer evidence and resolve these record defects transparently, including updated digest references, without silently rewriting historical pins or inventing reviewer attestation.
+
+### Next session
+
+1. Check current Git status, staged content and any manual commit. Preserve the user's work. The index contained approximately 6,968 staged files at this checkpoint; T168 also had staged and unstaged versions of some files, an `AD` preliminary findings file, and untracked final review and probe artifacts. A plain commit of the existing index would omit those unstaged/untracked updates and could include the staged preliminary version. Review and stage the intended content deliberately.
+2. Reconcile the T168 review record, candidate identity, final manifest, evidence index and reviewer independence with the reviewer. Do not mark T168 complete while the 343 outcomes remain unresolved. Do not rerun `reconcile-t121-gap-report-links.ps1` over the reviewed response without first protecting it: the generator can overwrite generated artifacts and the review CSV must be preserved.
+3. Investigate and remediate the findings in the reviewer report. Prioritize the CTAP hmac-secret signature observation: a focused test with mocked collaborators verified the signature against original authenticator data but not the modified returned data. Establish real-path reachability and impact; preserve the scoped limitations. Other findings include clipboard observer schema mismatch, exceptional ownership transfers, benchmark target, inventory rationales and Bluetooth exception propagation. Validate fixes and obtain new candidate-bound evidence and independent review as required.
+4. Keep production signing/R8, live HID, platform/OEM, provider/native and heap limits explicit. Review `tasks.md`, the feature plan, and evidence before making release claims. Any subsequent candidate commit changes the tree identity and may require refreshed evidence; do not relabel the 00df evidence as evidence of a new tree.
+5. The user asked for cleanup of temporary worktrees when work is complete and to use D: for large temporary/build files where practical. Inspect registrations and preserve changes before removing any worktree. Temporary duplicate T167 artifacts under `D:\temp\sec065-t167-mia2-20261130` were previously left in place after a cleanup command was blocked; the retained indexed evidence is in the spec directory. Check whether they are still needed before cleanup.
+
+### Historical handoff — T123 coverage gate
 
 **Updated:** 2026-11-28
 **Status:** Paused at the user's request; T123 remains open and unchecked.

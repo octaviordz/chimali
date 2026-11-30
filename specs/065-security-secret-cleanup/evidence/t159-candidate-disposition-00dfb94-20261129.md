@@ -1,0 +1,9 @@
+# T159 Candidate Disposition Linkage — 00dfb94
+
+- Candidate commit: `00dfb94b8cbf41214b93302b99f5924e2cc34a38` / tree `1ff8840a2709104eae2eb42a68e91d25304881c3`.
+- Candidate-bound T159 ledger: `t159-historical-evidence-disposition-20261129.md`, SHA-256 `cb4e1c03695b003c26baacbd1e69b0eb4155c3951d53d83e346b5ebc691dc7aa`. `git diff HEAD --` for the ledger, the candidate's `evidence-validation.md`, and the validator source is empty; these bytes are present in the frozen candidate.
+- Candidate's retained historical audit report: `evidence-validation.md`, SHA-256 `5182e7cffc602631724a0f2116b0fffef93f103fc917646bcf0b75dbf06ef8d4` (1068 index records; 99 findings).
+- Fresh post-handoff audit: `t159-historical-validation-current-index-20261129.md`, SHA-256 `5eaab50f1127a614d34d024aeb6ba54f58b08f9da62f73aea75c2c0b3628d0f4`. It used validator source SHA-256 `c2f67d27b423512683d1b6c9f119126109238ddedfd55175b2e89fec13e9033a`, which matches the candidate Git object. Against the post-candidate working index (1071 records, including three newly added candidate evidence rows), the audit still reports 99 findings; the new rows introduce no additional finding.
+- The 99 findings remain dispositioned as 47 digest mismatches, 41 controller-provenance findings and 11 inaccessible artifacts. Original pins and statuses are preserved; no old result was upgraded. This is completion of the reconciliation procedure, not a clean historical audit or release acceptance.
+- Scope limitation: the fresh 1071-record audit was run against the post-candidate working index, not a clean candidate checkout. The frozen candidate itself contains the original 1068-record report and the T159 ledger; the post-candidate run demonstrates that appended candidate evidence did not change the historical finding count.
+- Reviewer disposition: pending. Please confirm the ledger is sufficient for T159 and that retaining these 99 findings without upgrading their original results is acceptable.

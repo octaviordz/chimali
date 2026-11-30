@@ -39,7 +39,13 @@
     ],
     "excluded_source_sets": [
       "iosMain",
-      "macrobenchmark"
+        "macrobenchmark",
+        "androidTestDiagnosticDebug",
+        "androidTestDiagnosticRelease",
+        "clipboardAudit",
+        "clipboardAuditAndroidTest",
+        "clipboardAuditMinified",
+        "heapAudit"
     ],
     "fail_on_unmapped_classes": true
   },

@@ -155,11 +155,32 @@ if (-not (Test-Path $manifestPath)) {
 try {
     $manifest = Read-SafeJson -Path $manifestPath
     $trustedHarnessRoot = [System.IO.Path]::GetFullPath((Join-Path $ScriptDir '../..'))
-    $manifestValidation = Test-ManifestSchema -Manifest $manifest -Policy $policy -TrustedHarnessRoot $trustedHarnessRoot
+    $schemaExcludedModulePaths = @()
+    $schemaRemovedProofPath = Join-Path $RunBundle 'removed-module-proof.json'
+    if (Test-Path -LiteralPath $schemaRemovedProofPath -PathType Leaf) {
+        try {
+            $schemaProof = Read-SafeJson -Path $schemaRemovedProofPath
+            $schemaExcludedModulePaths = @($schemaProof.removed_modules | ForEach-Object { [string]$_.module_path } | Where-Object { $_ -eq ':core:bluetooth' } | Select-Object -Unique)
+        } catch { $schemaExcludedModulePaths = @() }
+    }
+    $manifestValidation = Test-ManifestSchema -Manifest $manifest -Policy $policy -TrustedHarnessRoot $trustedHarnessRoot -ExcludedModulePaths $schemaExcludedModulePaths
     if (-not $manifestValidation.IsValid) {
         $schemaReasons = $manifestValidation.Errors -join '; '
         Write-PreflightFailureReceipt -Reason "Manifest schema validation failed: $schemaReasons" -RunId ([string]$manifest.run_id)
         exit 3
+    }
+    if ($manifest.git.target_transform) {
+        $resolutionPath = Join-Path $RunBundle 'toolchain-resolution.txt'
+        $resolutionRecords = @($manifest.artifacts | Where-Object { [string]$_.path -ceq 'toolchain-resolution.txt' })
+        if (-not (Test-Path -LiteralPath $resolutionPath -PathType Leaf) -or $resolutionRecords.Count -ne 1 -or
+            (Get-FileSha256 -Path $resolutionPath) -cne [string]$resolutionRecords[0].sha256) {
+            throw 'Transformed-target bundle is missing its sealed resolved-AGP report.'
+        }
+        $resolvedAgp = Get-ResolvedAndroidGradlePluginVersion -ReportText (Get-Content -LiteralPath $resolutionPath -Raw)
+        if ($resolvedAgp -cne [string]$manifest.git.target_transform.to_agp -or
+            $resolvedAgp -cne [string]$manifest.toolchain.android_gradle_plugin) {
+            throw 'Sealed Gradle resolution report does not prove the declared transformed AGP version.'
+        }
     }
 } catch {
     Write-PreflightFailureReceipt -Reason "Failed to load manifest: $_"
@@ -390,9 +411,59 @@ if (Test-Path $countersPath) {
 $canonicalInventoryValid = $true
 $repositoryCountersValid = $true
 $inventoryFileDigest = ''
-$requiredCounterPaths = @($policy.tier1_modules + $policy.tier2_gated_modules)
+$removedModulePaths = @()
+$removedProofPath = Join-Path $RunBundle 'removed-module-proof.json'
+if (Test-Path -LiteralPath $removedProofPath -PathType Leaf) {
+    try {
+        if ([string]$manifest.purpose -cne 'Candidate') { throw 'Removed-module treatment is only valid for candidate runs' }
+        $removedProof = Read-SafeJson -Path $removedProofPath
+        $proofTargetInventoryPath = if ($ComparisonBundle) { Join-Path $ComparisonBundle 'inventory.json' } else { '' }
+        $proofTargetManifestPath = if ($ComparisonBundle) { Join-Path $ComparisonBundle 'manifest.json' } else { '' }
+        $proofTargetCountersPath = if ($ComparisonBundle) { Join-Path $ComparisonBundle 'counters.json' } else { '' }
+        if (-not $ComparisonBundle -or -not (Test-Path -LiteralPath $proofTargetInventoryPath -PathType Leaf) -or -not (Test-Path -LiteralPath $proofTargetManifestPath -PathType Leaf) -or -not (Test-Path -LiteralPath $proofTargetCountersPath -PathType Leaf)) { throw 'Removed-module proof requires the exact comparison bundle inventory, manifest, and counters' }
+        $proofTargetInventory = Read-SafeJson -Path $proofTargetInventoryPath
+        $proofTargetManifest = Read-SafeJson -Path $proofTargetManifestPath
+        if ([string]$proofTargetManifest.git.target_commit -cne [string]$manifest.git.target_commit -or
+            [string]$proofTargetManifest.git.original_target_tree -cne [string]$removedProof.target_original_tree -or
+            [string]$proofTargetManifest.git.source_commit -cne [string]$removedProof.target_tested_commit -or
+            [string]$proofTargetManifest.git.tested_tree -cne [string]$removedProof.target_tested_tree) { throw 'Comparison manifest is not the exact original target and tested target identity bound by removal proof' }
+        $proofTargetCounters = Read-SafeJson -Path $proofTargetCountersPath
+        $proofCheck = Test-RemovedModuleProof -Proof $removedProof -ExpectedOriginalTargetCommit ([string]$manifest.git.target_commit) `
+            -ExpectedOriginalTargetTree ([string]$proofTargetManifest.git.original_target_tree) `
+            -ExpectedTestedTargetCommit ([string]$proofTargetManifest.git.source_commit) `
+            -ExpectedTestedTargetTree ([string]$proofTargetManifest.git.tested_tree) -ExpectedCandidateCommit ([string]$manifest.git.source_commit) `
+            -ExpectedCandidateTree ([string]$manifest.git.tested_tree) -ExpectedTargetInventoryDigest (Get-FileSha256 -Path $proofTargetInventoryPath) `
+            -ExpectedTargetCountersDigest (Get-FileSha256 -Path $proofTargetCountersPath) `
+            -AllowedRemovedModules @(':core:bluetooth') -TargetCounters $proofTargetCounters -Label 'Sealed candidate removal proof'
+        if (-not $proofCheck.IsValid) { throw ($proofCheck.Errors -join '; ') }
+        foreach ($removedPath in $proofCheck.RemovedModulePaths) {
+            $targetModule = @($proofTargetInventory.modules | Where-Object { $_.module_path -ceq $removedPath })
+            if ($targetModule.Count -ne 1) { throw "Published target inventory must contain exactly one $removedPath entry" }
+            $moduleJson = $targetModule[0] | ConvertTo-Json -Depth 30 -Compress
+            $moduleDigest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($moduleJson))).ToLowerInvariant()
+            $proofEntry = @($removedProof.removed_modules | Where-Object { $_.module_path -ceq $removedPath })[0]
+            if ($proofEntry.target_inventory_entry_digest -cne $moduleDigest) { throw "Published target inventory entry digest mismatch for $removedPath" }
+            $targetCounter = @($proofTargetCounters.modules | Where-Object { $_.module_path -ceq $removedPath })
+            if ($targetCounter.Count -ne 1) { throw "Published target counters must contain exactly one $removedPath row" }
+            foreach ($kind in @('instruction', 'branch')) {
+                $proofCounts = $proofEntry.($kind -replace '^', 'target_')
+                $counterCounts = $targetCounter[0].$kind
+                foreach ($count in @('covered', 'missed', 'total')) {
+                    if ([long]$proofCounts.$count -ne [long]$counterCounts.$count) { throw "Removed-module proof $kind $count does not preserve published target counts for $removedPath" }
+                }
+            }
+            if ([long]$proofEntry.target_retained_class_count -ne [long]$targetCounter[0].execution_compatibility.retained_class_count) { throw "Removed-module proof retained-class count does not match target counters for $removedPath" }
+            $removedModulePaths += $removedPath
+        }
+    } catch {
+        $canonicalInventoryValid = $false
+        $reasons += "Sealed removed-module proof is invalid: $_"
+    }
+}
+$requiredCounterPaths = @($policy.tier1_modules + $policy.tier2_gated_modules | Where-Object { $_ -notin $removedModulePaths })
+if ($removedModulePaths.Count -gt 0) { $requiredCounterPaths = @($requiredCounterPaths | Where-Object { $_ -notin $removedModulePaths }) }
 if ($countersData) {
-    $runtimeBinding = Test-MeasurementRuntimeBinding -Counters $countersData -Manifest $manifest -Policy $policy
+    $runtimeBinding = Test-MeasurementRuntimeBinding -Counters $countersData -Manifest $manifest -Policy $policy -ExcludedModulePaths $removedModulePaths
     if (-not $runtimeBinding.IsValid) {
         $canonicalInventoryValid = $false
         $reasons += @($runtimeBinding.Errors | ForEach-Object { "Run measurement runtime: $_" })
@@ -443,7 +514,7 @@ try {
         $selectionChangedPaths = @($receiptValidation.Paths)
         $selectionChangedPathsProvided = $true
     }
-    $affectedTier2 = @(Get-AffectedTier2Modules -Policy $policy -Inventory $inventoryData -ChangedPaths $selectionChangedPaths -ChangedPathsProvided $selectionChangedPathsProvided)
+    $affectedTier2 = @(Get-AffectedTier2Modules -Policy $policy -Inventory $inventoryData -ChangedPaths $selectionChangedPaths -ChangedPathsProvided $selectionChangedPathsProvided | Where-Object { $_ -notin $removedModulePaths })
     $effectiveTier2Paths = @($effectiveTier2Paths + $affectedTier2 | Select-Object -Unique | Sort-Object -CaseSensitive)
 } catch {
     $tier2OwnerSelectionValid = $false
@@ -463,13 +534,13 @@ if ($inventoryData -and $countersData) {
     }
 
     $moduleSetBinding = Test-ComparisonModuleSetBinding -InventoryModules @($inventoryData.modules) `
-        -CounterModules @($countersData.modules) -RequiredModulePaths @($policy.tier1_modules + $effectiveTier2Paths) `
+        -CounterModules @($countersData.modules) -RequiredModulePaths @($policy.tier1_modules + $effectiveTier2Paths | Where-Object { $_ -notin $removedModulePaths }) `
         -Label 'Run'
     if (-not $moduleSetBinding.IsValid) {
         $canonicalInventoryValid = $false
         $reasons += $moduleSetBinding.Errors
     }
-    $inventoryStructure = Test-ComparisonInventoryStructure -InventoryModules @($inventoryData.modules) -Policy $policy -Label 'Run'
+    $inventoryStructure = Test-ComparisonInventoryStructure -InventoryModules @($inventoryData.modules) -Policy $policy -AllowedMissingPaths $removedModulePaths -Label 'Run'
     if (-not $inventoryStructure.IsValid) {
         $canonicalInventoryValid = $false
         $reasons += $inventoryStructure.Errors
@@ -495,7 +566,7 @@ if ($inventoryData -and $countersData) {
         }
     }
 
-    $requiredModulePaths = @($policy.tier1_modules + $effectiveTier2Paths | Select-Object -Unique)
+    $requiredModulePaths = @($policy.tier1_modules + $effectiveTier2Paths | Where-Object { $_ -notin $removedModulePaths } | Select-Object -Unique)
     $productionAccounting = Test-ComparisonModuleAccounting -Modules @($countersData.modules) -RequiredModulePaths $requiredModulePaths -Label 'Run production inventory'
     if (-not $productionAccounting.IsValid) {
         $canonicalInventoryValid = $false
@@ -984,9 +1055,10 @@ $isRegressionPassed = ($regressionStatus -eq "Passed" -or $regressionStatus -eq 
 $baselineRefreshReady = $false
 if ($TargetBaselineRefresh) {
     $refreshErrors = [System.Collections.Generic.List[string]]::new()
-    if ($manifest.purpose -cne 'Comparison' -or [string]$manifest.git.source_commit -cne [string]$manifest.git.target_commit) {
-        $refreshErrors.Add('Refresh run must measure the exact target commit as its source')
-    }
+    $refreshTargetTree = if ($manifest.git.target_transform) { [string]$manifest.git.original_target_tree } else { [string]$manifest.git.source_tree }
+    $refreshIdentity = Test-TargetBaselineRefreshSourceIdentity -Manifest $manifest `
+        -ExpectedTargetCommit ([string]$manifest.git.target_commit) -ExpectedTargetTree $refreshTargetTree
+    if (-not $refreshIdentity.IsValid) { $refreshErrors.AddRange([string[]]$refreshIdentity.Errors) }
     if (-not $manifest.git.clean_preflight -or -not $manifest.git.clean_postflight -or -not $manifest.harness.clean -or
         [string]$manifest.harness.revision -ceq [string]$manifest.git.source_commit) {
         $refreshErrors.Add('Refresh run requires a clean checkout and an independently pinned trusted harness')

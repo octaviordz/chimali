@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-29T09:53:53" hostname="localhost">
+  <testsuite name="com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest" tests="1" failures="0" errors="0" skipped="0" time="0.081" timestamp="2026-11-29T09:53:53" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="diagnosticReleaseSuppressesDirectPerformanceLogcat" classname="com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest" time="0.081" />
+  </testsuite>
+</testsuites>

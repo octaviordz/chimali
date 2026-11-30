@@ -602,7 +602,7 @@ function Test-CanonicalInventoryModuleBinding {
 
 function Test-CanonicalZeroProofBinding {
     param(
-        [Parameter(Mandatory = $true)]$Proof,
+        [Parameter(Mandatory = $false)]$Proof,
         [Parameter(Mandatory = $true)]$InventoryModule,
         [Parameter(Mandatory = $true)]$CounterModule,
         [Parameter(Mandatory = $true)][string]$InventoryDigest,
@@ -942,7 +942,7 @@ $expectedHarnessFiles = @('tools/coverage/capture.ps1', 'tools/coverage/coverage
 
     $reasons += @(& $checkKeys $Policy.production_inventory_rules @('source_sets', 'excluded_source_sets', 'fail_on_unmapped_classes') 'production_inventory_rules')
     $reasons += @(& $checkOrderedStrings $Policy.production_inventory_rules.source_sets @('commonMain', 'androidMain', 'main') 'production_inventory_rules.source_sets')
-    $reasons += @(& $checkOrderedStrings $Policy.production_inventory_rules.excluded_source_sets @('iosMain', 'macrobenchmark') 'production_inventory_rules.excluded_source_sets')
+    $reasons += @(& $checkOrderedStrings $Policy.production_inventory_rules.excluded_source_sets @('iosMain', 'macrobenchmark', 'androidTestDiagnosticDebug', 'androidTestDiagnosticRelease', 'clipboardAudit', 'clipboardAuditAndroidTest', 'clipboardAuditMinified', 'heapAudit') 'production_inventory_rules.excluded_source_sets')
     if ($Policy.production_inventory_rules.fail_on_unmapped_classes -isnot [bool] -or -not $Policy.production_inventory_rules.fail_on_unmapped_classes) { $reasons += 'production_inventory_rules.fail_on_unmapped_classes must be true' }
     $reasons += @(& $checkKeys $Policy.production_scope @('selection_mode', 'compilations', 'source_roots', 'variants') 'production_scope')
     if ($Policy.production_scope.selection_mode -cne 'configured_compiler_outputs') { $reasons += 'production_scope.selection_mode must be configured_compiler_outputs' }
@@ -1128,7 +1128,8 @@ function Get-MeasurementFingerprint {
 function Test-MeasurementRuntime {
     param(
         [Parameter(Mandatory = $true)]$Runtime,
-        [Parameter(Mandatory = $true)]$Policy
+        [Parameter(Mandatory = $true)]$Policy,
+        [string[]]$ExcludedModulePaths = @()
     )
 
     $errors = @()
@@ -1154,6 +1155,7 @@ function Test-MeasurementRuntime {
     $expectedHostTasks = @()
     foreach ($moduleProperty in $Policy.production_scope.variants.PSObject.Properties) {
         $modulePath = [string]$moduleProperty.Name
+        if ($modulePath -in $ExcludedModulePaths) { continue }
         $compilation = $Policy.production_scope.compilations.($moduleProperty.Value)
         $expectedCompilerTasks += @($compilation.compiler_tasks | ForEach-Object { "$modulePath`:$($_)" })
         $expectedHostTasks += @($compilation.test_tasks | ForEach-Object { "$modulePath`:$($_)" })
@@ -1211,7 +1213,8 @@ function Test-MeasurementRuntimeBinding {
     param(
         [Parameter(Mandatory = $true)]$Counters,
         [Parameter(Mandatory = $true)]$Manifest,
-        [Parameter(Mandatory = $true)]$Policy
+        [Parameter(Mandatory = $true)]$Policy,
+        [string[]]$ExcludedModulePaths = @()
     )
     $errors = @()
     $counterRuntime = $Counters.measurement_runtime
@@ -1219,12 +1222,26 @@ function Test-MeasurementRuntimeBinding {
     if ($null -eq $counterRuntime -or $null -eq $manifestRuntime) {
         return @{ IsValid = $false; Errors = @('Measured runtime identity is missing from counters or manifest') }
     }
-    $validation = Test-MeasurementRuntime -Runtime $counterRuntime -Policy $Policy
+    $validation = Test-MeasurementRuntime -Runtime $counterRuntime -Policy $Policy -ExcludedModulePaths $ExcludedModulePaths
     $errors += $validation.Errors
     $counterJson = ConvertTo-Json -InputObject $counterRuntime -Depth 30 -Compress
     $manifestJson = ConvertTo-Json -InputObject $manifestRuntime -Depth 30 -Compress
     if ($counterJson -cne $manifestJson) { $errors += 'Manifest JVM/compiler runtime identity differs from canonical counters' }
     return @{ IsValid = ($errors.Count -eq 0); Errors = $errors }
+}
+
+function Test-OptionalDeviceJUnitReport {
+    param(
+        [Parameter(Mandatory = $true)][string]$ReportPath,
+        [Parameter(Mandatory = $true)]$Workload
+    )
+    $report = $ReportPath.Replace('\', '/').TrimStart('/')
+    foreach ($task in @($Workload.optional_device_tasks)) {
+        $root = ([string]$task.junit_xml_directory).Replace('\', '/').TrimEnd('/')
+        if (-not [string]::IsNullOrWhiteSpace($root) -and
+            $report.StartsWith($root + '/', [System.StringComparison]::OrdinalIgnoreCase)) { return $true }
+    }
+    return $false
 }
 
 function Test-ExecutionFileAttribution {
@@ -1342,12 +1359,14 @@ function Get-TaskOwnedJUnitReports {
 function Test-WorkloadTaskInventory {
     param(
         [Parameter(Mandatory = $true)]$Workload,
-        [Parameter(Mandatory = $true)]$Policy
+        [Parameter(Mandatory = $true)]$Policy,
+        [string[]]$ExcludedModulePaths = @()
     )
 
     $errors = @()
     $expectedHostPaths = @()
     foreach ($modulePath in @($Policy.production_scope.variants.PSObject.Properties.Name)) {
+        if ($modulePath -in $ExcludedModulePaths) { continue }
         $variant = [string]$Policy.production_scope.variants.$modulePath
         $compilation = $Policy.production_scope.compilations.$variant
         if (-not $compilation -or @($compilation.test_tasks).Count -eq 0) {
@@ -1652,8 +1671,84 @@ function Test-WorkloadSuiteExecutionCounts {
     return @{ IsValid = ($errors.Count -eq 0); Errors = $errors }
 }
 
+function Get-TargetTransformRecordDigest {
+    param([Parameter(Mandatory = $true)]$Record)
+    $canonical = [ordered]@{}
+    foreach ($property in @($Record.PSObject.Properties | Where-Object Name -ne 'record_sha256' | Sort-Object Name)) {
+        $canonical[$property.Name] = $property.Value
+    }
+    $json = $canonical | ConvertTo-Json -Depth 20 -Compress
+    return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($json))).ToLowerInvariant()
+}
+
+function Test-TargetTransformRecord {
+    param([Parameter(Mandatory = $true)]$Record)
+    $errors = @()
+    if ([string]$Record.schema_version -cne '1.0' -or [string]$Record.method -cne 'SingleAgpVersionCatalogUpgrade' -or
+        [string]$Record.from_agp -cne '9.4.1' -or [string]$Record.to_agp -cne '9.5.1' -or
+        [string]$Record.changed_path -cne 'gradle/libs.versions.toml' -or
+        [string]$Record.procedure -cne 'One-line version catalog change from AGP 9.4.1 to 9.5.1' -or
+        [string]::IsNullOrWhiteSpace([string]$Record.git_version) -or
+        [string]::IsNullOrWhiteSpace([string]$Record.powershell_version)) { $errors += 'Unsupported or incomplete target transformation declaration/procedure/tool identity' }
+    foreach ($field in @('original_commit','tested_commit','original_tree','tested_tree')) {
+        if ([string]$Record.$field -notmatch '^[0-9a-fA-F]{40,64}$') { $errors += "Invalid transformation identity: $field" }
+    }
+    foreach ($field in @('original_file_sha256','tested_file_sha256')) {
+        if ([string]$Record.$field -notmatch '^[0-9a-fA-F]{64}$') { $errors += "Invalid transformation file digest: $field" }
+    }
+    if ([string]$Record.original_commit -ceq [string]$Record.tested_commit -or
+        [string]$Record.original_tree -ceq [string]$Record.tested_tree) { $errors += 'Transformed target must use distinct original and tested commit/tree identities' }
+    foreach ($field in @('diff_sha256','record_sha256')) {
+        if ([string]$Record.$field -notmatch '^[0-9a-fA-F]{64}$') { $errors += "Invalid transformation digest: $field" }
+    }
+    if ([string]$Record.record_sha256 -match '^[0-9a-fA-F]{64}$' -and
+        [string]$Record.record_sha256 -cne (Get-TargetTransformRecordDigest -Record $Record)) { $errors += 'Transformation record digest mismatch' }
+    return @{ IsValid = ($errors.Count -eq 0); Errors = $errors }
+}
+
+function Test-TargetBaselineRefreshSourceIdentity {
+    param(
+        [Parameter(Mandatory = $true)]$Manifest,
+        [Parameter(Mandatory = $true)][string]$ExpectedTargetCommit,
+        [Parameter(Mandatory = $true)][string]$ExpectedTargetTree
+    )
+    $errors = [System.Collections.Generic.List[string]]::new()
+    $git = $Manifest.git
+    if ($Manifest.purpose -cne 'Comparison') { $errors.Add('Target refresh source must be a Comparison run') }
+    if ([string]$git.target_commit -cne $ExpectedTargetCommit) { $errors.Add('Target refresh must bind the exact original target commit') }
+
+    if ($git.target_transform) {
+        $transform = $git.target_transform
+        $transformCheck = Test-TargetTransformRecord -Record $transform
+        if (-not $transformCheck.IsValid) { $errors.AddRange([string[]]$transformCheck.Errors) }
+        if ([string]$git.original_target_commit -cne $ExpectedTargetCommit -or
+            [string]$git.original_target_tree -cne $ExpectedTargetTree -or
+            [string]$transform.original_commit -cne $ExpectedTargetCommit -or
+            [string]$transform.original_tree -cne $ExpectedTargetTree) {
+            $errors.Add('Transformed refresh must preserve the exact original target commit and tree')
+        }
+        if ([string]$git.source_commit -cne [string]$transform.tested_commit -or
+            [string]$git.source_tree -cne [string]$transform.tested_tree -or
+            [string]$git.tested_tree -cne [string]$transform.tested_tree) {
+            $errors.Add('Transformed refresh source commit and tree must equal the separately recorded tested commit and tree')
+        }
+    } elseif ([string]$git.source_commit -cne $ExpectedTargetCommit -or [string]$git.source_tree -cne $ExpectedTargetTree) {
+        $errors.Add('Untransformed refresh must measure the exact target commit and tree as its source')
+    }
+    return @{ IsValid = ($errors.Count -eq 0); Errors = @($errors) }
+}
+
+function Get-ResolvedAndroidGradlePluginVersion {
+    param([Parameter(Mandatory = $true)][string]$ReportText)
+    $versions = @([regex]::Matches($ReportText, '(?m)^\s*(?:\|\s*)?(?:\+|\\)---\s+com\.android\.tools\.build:gradle:([^\s]+)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+    if ($versions.Count -ne 1 -or $versions[0] -notmatch '^\d+(?:\.\d+){1,2}$') { return $null }
+    $marker = "com.android.application:com.android.application.gradle.plugin:$($versions[0])"
+    if (-not $ReportText.Contains($marker)) { return $null }
+    return [string]$versions[0]
+}
+
 function Test-ManifestSchema {
-    param([Parameter(Mandatory = $true)]$Manifest, $Policy, [string]$TrustedHarnessRoot)
+    param([Parameter(Mandatory = $true)]$Manifest, $Policy, [string]$TrustedHarnessRoot, [string[]]$ExcludedModulePaths = @())
 
     $errors = @()
 
@@ -1691,7 +1786,7 @@ function Test-ManifestSchema {
         }
     }
     if ($Manifest.decisions.collection -eq 'Complete' -and $Policy) {
-        $runtimeValidation = Test-MeasurementRuntime -Runtime $Manifest.toolchain.runtime -Policy $Policy
+        $runtimeValidation = Test-MeasurementRuntime -Runtime $Manifest.toolchain.runtime -Policy $Policy -ExcludedModulePaths $ExcludedModulePaths
         $errors += @($runtimeValidation.Errors)
         if ([string]$Manifest.toolchain.java -cne [string]$Manifest.toolchain.runtime.gradle_daemon.java_runtime_version) {
             $errors += 'Canonical toolchain Java identity does not match the measured Gradle daemon JVM runtime'
@@ -1709,6 +1804,32 @@ function Test-ManifestSchema {
 
     if (-not (& $isRevision $Manifest.git.source_commit) -or -not (& $isRevision $Manifest.git.source_tree)) {
         $errors += 'Missing or invalid source revision/tree identity'
+    }
+    if ($Manifest.git.target_transform) {
+        $transform = $Manifest.git.target_transform
+        if ($Manifest.purpose -cne 'Comparison' -or
+            [string]$Manifest.git.original_target_commit -cne [string]$Manifest.git.target_commit -or
+            [string]$Manifest.git.original_target_tree -notmatch '^[0-9a-fA-F]{40,64}$' -or
+            [string]$Manifest.git.tested_tree -cne [string]$Manifest.git.source_tree -or
+            [string]$transform.method -cne 'SingleAgpVersionCatalogUpgrade' -or
+            [string]$transform.from_agp -cne '9.4.1' -or [string]$transform.to_agp -cne '9.5.1' -or
+            [string]$Manifest.toolchain.android_gradle_plugin -cne [string]$transform.to_agp -or
+            [string]$Manifest.toolchain.android_gradle_plugin_resolution_artifact -cne 'toolchain-resolution.txt' -or
+            [string]$transform.original_commit -cne [string]$Manifest.git.original_target_commit -or
+            [string]$transform.original_tree -cne [string]$Manifest.git.original_target_tree -or
+            [string]$transform.tested_commit -cne [string]$Manifest.git.source_commit -or
+            [string]$transform.tested_tree -cne [string]$Manifest.git.tested_tree -or
+            [string]$transform.changed_path -cne 'gradle/libs.versions.toml' -or
+            [string]$transform.original_file_sha256 -notmatch '^[0-9a-fA-F]{64}$' -or
+            [string]$transform.tested_file_sha256 -notmatch '^[0-9a-fA-F]{64}$' -or
+            [string]$transform.diff_sha256 -notmatch '^[0-9a-fA-F]{64}$' -or
+            [string]$transform.record_sha256 -notmatch '^[0-9a-fA-F]{64}$' -or
+            [string]$transform.record_sha256 -cne (Get-TargetTransformRecordDigest -Record $transform)) {
+            $errors += 'Transformed target provenance is incomplete or inconsistent'
+        }
+    } elseif ($Manifest.git.original_target_commit -or $Manifest.git.original_target_tree -or
+        ([string]$Manifest.git.tested_tree -and [string]$Manifest.git.tested_tree -cne [string]$Manifest.git.source_tree)) {
+        $errors += 'Separate target identities require an explicit validated transformation record'
     }
     if ($Manifest.purpose -in @('Comparison', 'Candidate') -and -not (& $isRevision $Manifest.git.target_commit)) {
         $errors += 'Missing or invalid target revision identity'
@@ -2345,10 +2466,83 @@ function Test-ComparisonModuleSetBinding {
     return @{ IsValid = ($errors.Count -eq 0); Errors = $errors }
 }
 
+function Test-RemovedModuleProof {
+    param(
+        [Parameter(Mandatory = $true)]$Proof,
+        [Parameter(Mandatory = $true)][string]$ExpectedOriginalTargetCommit,
+        [Parameter(Mandatory = $true)][string]$ExpectedOriginalTargetTree,
+        [Parameter(Mandatory = $true)][string]$ExpectedTestedTargetCommit,
+        [Parameter(Mandatory = $true)][string]$ExpectedTestedTargetTree,
+        [Parameter(Mandatory = $true)][string]$ExpectedCandidateCommit,
+        [Parameter(Mandatory = $true)][string]$ExpectedCandidateTree,
+        [Parameter(Mandatory = $true)][string]$ExpectedTargetInventoryDigest,
+        [Parameter(Mandatory = $true)][string]$ExpectedTargetCountersDigest,
+        [Parameter(Mandatory = $true)][string[]]$AllowedRemovedModules,
+        $TargetCounters,
+        [string]$Label = 'Removed-module proof'
+    )
+
+    $errors = @()
+    if (-not $Proof -or $Proof.schema -cne 'ChimaliRemovedModuleProofV2') {
+        return @{ IsValid = $false; Errors = @("$Label is missing or has an unsupported schema") }
+    }
+    foreach ($binding in @(
+        @{ Name = 'target_original_commit'; Expected = $ExpectedOriginalTargetCommit },
+        @{ Name = 'target_original_tree'; Expected = $ExpectedOriginalTargetTree },
+        @{ Name = 'target_tested_commit'; Expected = $ExpectedTestedTargetCommit },
+        @{ Name = 'target_tested_tree'; Expected = $ExpectedTestedTargetTree },
+        @{ Name = 'candidate_commit'; Expected = $ExpectedCandidateCommit },
+        @{ Name = 'candidate_tree'; Expected = $ExpectedCandidateTree },
+        @{ Name = 'target_inventory_digest'; Expected = $ExpectedTargetInventoryDigest },
+        @{ Name = 'target_counters_digest'; Expected = $ExpectedTargetCountersDigest }
+    )) {
+        if ([string]$Proof.$($binding.Name) -cne $binding.Expected) {
+            $errors += "$Label $($binding.Name) does not match the measured revisions or published target inventory"
+        }
+    }
+    $removed = @($Proof.removed_modules | ForEach-Object { [string]$_.module_path })
+    if ($removed.Count -eq 0 -or @($removed | Select-Object -Unique).Count -ne $removed.Count) {
+        $errors += "$Label must list one or more unique removed module identities"
+    }
+    foreach ($module in $removed) {
+        if ($module -notin $AllowedRemovedModules) { $errors += "$Label contains unreviewed removed module $module" }
+        $entry = @($Proof.removed_modules | Where-Object { $_.module_path -ceq $module })[0]
+        if ($entry.disposition -cne 'RemovedFromCandidate' -or
+            $entry.target_inventory_entry_digest -notmatch '^[0-9a-f]{64}$' -or
+            $entry.candidate_project_absent -ne $true -or
+            $entry.candidate_source_absent -ne $true -or
+            $null -eq $entry.target_instruction -or $null -eq $entry.target_branch -or
+            $null -eq $entry.target_retained_class_count) {
+            $errors += "$Label for $module is incomplete or lacks target-inventory and candidate-absence evidence"
+        }
+        if ($TargetCounters) {
+            $counter = @($TargetCounters.modules | Where-Object { $_.module_path -ceq $module })
+            if ($counter.Count -ne 1) { $errors += "$Label requires exactly one published target counter row for $module" }
+            else {
+                foreach ($kind in @('instruction', 'branch')) {
+                    $proofCounts = $entry.("target_$kind")
+                    $counterCounts = $counter[0].$kind
+                    foreach ($count in @('covered', 'missed', 'total')) {
+                        if ($null -eq $proofCounts -or $null -eq $counterCounts -or [long]$proofCounts.$count -ne [long]$counterCounts.$count) {
+                            $errors += "$Label $kind $count does not preserve the published target count for $module"
+                        }
+                    }
+                }
+                if ($null -eq $entry.target_retained_class_count -or
+                    [long]$entry.target_retained_class_count -ne [long]$counter[0].execution_compatibility.retained_class_count) {
+                    $errors += "$Label retained class count does not preserve the published target count for $module"
+                }
+            }
+        }
+    }
+    return @{ IsValid = ($errors.Count -eq 0); Errors = $errors; RemovedModulePaths = $removed }
+}
+
 function Test-ComparisonInventoryStructure {
     param(
         [Parameter(Mandatory = $true)]$InventoryModules,
         [Parameter(Mandatory = $true)]$Policy,
+        [string[]]$AllowedMissingPaths = @(),
         [string]$Label = 'Baseline'
     )
 
@@ -2356,9 +2550,10 @@ function Test-ComparisonInventoryStructure {
     $tier1Paths = @($Policy.tier1_modules | ForEach-Object { [string]$_ })
     $configuredModulePaths = @($Policy.production_scope.variants.PSObject.Properties.Name | ForEach-Object { [string]$_ } | Sort-Object -CaseSensitive)
     $actualModulePaths = @($InventoryModules | ForEach-Object { [string]$_.module_path } | Sort-Object -CaseSensitive)
+    $expectedModulePaths = @($configuredModulePaths | Where-Object { $_ -notin $AllowedMissingPaths })
     if (@($actualModulePaths | Select-Object -Unique).Count -ne $actualModulePaths.Count -or
-        (@($actualModulePaths | Select-Object -Unique) -join "`n") -cne (@($configuredModulePaths | Select-Object -Unique) -join "`n")) {
-        $missing = @($configuredModulePaths | Where-Object { $_ -notin $actualModulePaths })
+        (@($actualModulePaths | Select-Object -Unique) -join "`n") -cne (@($expectedModulePaths | Select-Object -Unique) -join "`n")) {
+        $missing = @($expectedModulePaths | Where-Object { $_ -notin $actualModulePaths })
         $extra = @($actualModulePaths | Where-Object { $_ -notin $configuredModulePaths })
         $errors += "$Label inventory module ownership differs from reviewed policy (missing: $($missing -join ', '); extra: $($extra -join ', '))"
     }
@@ -2774,13 +2969,20 @@ function Test-AcceptedBaselineIndex {
     )
 
     $errors = @()
-    if ($Index.provenance -notin @('ArchivedAcceptedRun', 'MeasuredAcceptedTarget')) { $errors += "Unsupported accepted baseline provenance '$($Index.provenance)'" }
+    if ($Index.provenance -notin @('ArchivedAcceptedRun', 'MeasuredAcceptedTarget', 'TransformedTargetComparison')) { $errors += "Unsupported accepted baseline provenance '$($Index.provenance)'" }
     if ($ExpectedTargetCommit -notmatch '^[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$') { $errors += 'Expected accepted baseline target must be a full Git commit ID' }
     if ([string]$Index.target_commit -notmatch '^[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$' -or $Index.target_commit -ne $ExpectedTargetCommit) { $errors += "Accepted baseline target does not match '$ExpectedTargetCommit'" }
     if ([string]::IsNullOrWhiteSpace([string]$Index.run_id)) { $errors += 'Accepted baseline index is missing run_id' }
     if ([string]::IsNullOrWhiteSpace([string]$Index.bundle_path) -or [System.IO.Path]::IsPathRooted([string]$Index.bundle_path) -or $Index.bundle_path -match '(^|[/\\])\.\.([/\\]|$)') { $errors += 'Accepted baseline bundle_path must be a contained relative path' }
     if ([string]$Index.bundle_digest -notmatch '^[0-9a-fA-F]{64}$') { $errors += 'Accepted baseline bundle_digest must be a full SHA-256 digest' }
     if ($ActualBundleDigest -and ([string]$ActualBundleDigest -notmatch '^[0-9a-fA-F]{64}$' -or [string]$Index.bundle_digest -cne [string]$ActualBundleDigest)) { $errors += 'Accepted baseline bundle digest does not match its index' }
+    if ($Index.provenance -ceq 'TransformedTargetComparison' -and
+        ([string]$Index.tested_tree -notmatch '^[0-9a-fA-F]{40,64}$' -or
+         [string]$Index.target_tree -notmatch '^[0-9a-fA-F]{40,64}$' -or
+         [string]$Index.tested_tree -ceq [string]$Index.target_tree -or
+         [string]$Index.transform_record_digest -notmatch '^[0-9a-fA-F]{64}$')) {
+        $errors += 'Transformed accepted baseline must retain distinct target/tested trees and transform record digest'
+    }
 
     return @{ IsValid = ($errors.Count -eq 0); Errors = $errors }
 }
@@ -2806,19 +3008,47 @@ function Test-AcceptedTargetRefreshReadiness {
     $sourceTree = [string]$Manifest.git.source_tree
     $fingerprint = [string]$Manifest.measurement_fingerprint
     if ($Manifest.purpose -cne 'Comparison') { $errors.Add('Accepted-target refresh requires a target Comparison run') }
+    $isTransformed = $null -ne $Manifest.git.target_transform
+    $expectedTestedTree = if ($isTransformed) { [string]$Manifest.git.tested_tree } else { $ExpectedTargetTree }
+    if ($isTransformed -and ([string]$Manifest.git.original_target_commit -cne $ExpectedTargetCommit -or
+        [string]$Manifest.git.original_target_tree -cne $ExpectedTargetTree -or
+        [string]$Manifest.git.target_transform.original_commit -cne $ExpectedTargetCommit -or
+        [string]$Manifest.git.target_transform.original_tree -cne $ExpectedTargetTree -or
+        [string]$Manifest.git.target_transform.tested_commit -cne $sourceCommit -or
+        [string]$Manifest.git.target_transform.tested_tree -cne $expectedTestedTree)) {
+        $errors.Add('Transformed target must preserve exact original main identities and tested tree in its transform record')
+    }
     if ($ExpectedTargetCommit -notmatch '^[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$' -or
         $ExpectedTargetTree -notmatch '^[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$' -or
-        $sourceCommit -cne $ExpectedTargetCommit -or [string]$Manifest.git.target_commit -cne $ExpectedTargetCommit -or $sourceTree -cne $ExpectedTargetTree) {
-        $errors.Add('Refresh measurement must bind source and target to the exact live main commit and tree')
+        $(if ($isTransformed) { [string]$Manifest.git.original_target_commit } else { $sourceCommit }) -cne $ExpectedTargetCommit -or
+        [string]$Manifest.git.target_commit -cne $ExpectedTargetCommit -or $sourceTree -cne $expectedTestedTree) {
+        $errors.Add('Refresh measurement must bind source commit to live main and source tree to the declared tested tree')
+    }
+    $existingIsTransformed = [string]$ExistingIndex.provenance -ceq 'TransformedTargetComparison'
+    $existingProvenanceValid = [string]$ExistingIndex.provenance -in @('ArchivedAcceptedRun','MeasuredAcceptedTarget') -or $existingIsTransformed
+    $existingTreeBindingValid = [string]$ExistingIndex.tested_tree -ceq $ExpectedTargetTree
+    if ($existingIsTransformed) {
+        $priorTransform = $ExistingBaselineManifest.git.target_transform
+        $priorTransformCheck = Test-TargetTransformRecord -Record $priorTransform
+        $existingTreeBindingValid = [string]$ExistingIndex.tested_tree -match '^[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$' -and
+            [string]$ExistingIndex.tested_tree -cne $ExpectedTargetTree -and
+            [string]$ExistingIndex.transform_record_digest -ceq [string]$priorTransform.record_sha256 -and
+            $priorTransformCheck.IsValid -and
+            [string]$ExistingBaselineManifest.git.source_tree -ceq [string]$ExistingIndex.tested_tree -and
+            [string]$ExistingBaselineManifest.git.target_commit -ceq $ExpectedTargetCommit -and
+            [string]$ExistingBaselineManifest.git.original_target_commit -ceq $ExpectedTargetCommit -and
+            [string]$ExistingBaselineManifest.git.original_target_tree -ceq $ExpectedTargetTree -and
+            [string]$priorTransform.original_commit -ceq $ExpectedTargetCommit -and
+            [string]$priorTransform.original_tree -ceq $ExpectedTargetTree -and
+            [string]$priorTransform.tested_tree -ceq [string]$ExistingIndex.tested_tree
     }
     if ([string]$ExistingIndex.target_commit -cne $ExpectedTargetCommit -or
         [string]$ExistingIndex.target_tree -cne $ExpectedTargetTree -or
-        [string]$ExistingIndex.tested_tree -cne $ExpectedTargetTree -or
-        [string]$ExistingIndex.provenance -notin @('ArchivedAcceptedRun','MeasuredAcceptedTarget')) {
+        -not $existingTreeBindingValid -or -not $existingProvenanceValid) {
         $errors.Add('Refresh can replace only a baseline for the same accepted main commit and tree')
     }
     if (-not $ExistingIndex.run_id -or [string]$ExistingBaselineManifest.run_id -cne [string]$ExistingIndex.run_id -or
-        [string]$ExistingBaselineManifest.git.source_tree -cne $ExpectedTargetTree) {
+        (-not $existingIsTransformed -and [string]$ExistingBaselineManifest.git.source_tree -cne $ExpectedTargetTree)) {
         $errors.Add('Current accepted index must bind an existing immutable baseline measured on the same tree')
     }
     if ($fingerprint -notmatch '^[0-9a-fA-F]{64}$' -or
@@ -2847,6 +3077,8 @@ function Test-AcceptedTargetRefreshReadiness {
         [string]$ReviewRecord.bundle_digest -cne $ActualBundleDigest -or
         [string]$ReviewRecord.target_commit -cne $ExpectedTargetCommit -or
         [string]$ReviewRecord.target_tree -cne $ExpectedTargetTree -or
+        [string]$ReviewRecord.tested_tree -cne $expectedTestedTree -or
+        ($isTransformed -and [string]$ReviewRecord.target_transform_digest -cne [string]$Manifest.git.target_transform.record_sha256) -or
         [string]$ReviewRecord.measurement_fingerprint -cne $fingerprint -or
         [string]::IsNullOrWhiteSpace([string]$ReviewRecord.reason)) {
         $errors.Add('Authenticated owner review must accept this exact target run, evidence digest, profile and unchanged tree')
@@ -3270,6 +3502,7 @@ function Test-PromotionIdentity {
     )
 
     $errors = @()
+    if ($Manifest.git.target_transform) { $errors += 'Transformed-target evidence cannot be used for ordinary integration promotion' }
     $testedCommit = [string]$Manifest.git.source_commit
     $testedTree = [string]$Manifest.git.source_tree
     if ($testedCommit -notmatch '^[0-9a-fA-F]{40,64}$') { $errors += 'manifest.git.source_commit must be a full commit SHA' }

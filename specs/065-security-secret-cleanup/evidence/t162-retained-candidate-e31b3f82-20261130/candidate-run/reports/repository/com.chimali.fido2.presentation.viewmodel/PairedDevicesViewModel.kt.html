@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PairedDevicesViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.presentation.viewmodel</a> &gt; <span class="el_source">PairedDevicesViewModel.kt</span></div><h1>PairedDevicesViewModel.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.presentation.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.chimali.fido2.domain.model.PairedDevice
+import com.chimali.fido2.domain.repository.PairedDeviceRepository
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import org.koin.android.annotation.KoinViewModel
+
+<span class="fc" id="L17">@KoinViewModel</span>
+<span class="fc" id="L18">class PairedDevicesViewModel(</span>
+<span class="fc" id="L19">    private val repository: com.chimali.fido2.domain.repository.PairedDeviceRepository,</span>
+<span class="fc" id="L20">    private val updateDeviceAliasUseCase: com.chimali.fido2.domain.usecase.UpdateDeviceAliasUseCase,</span>
+) : ViewModel() {
+    companion object {
+        private const val SUBSCRIBE_TIMEOUT_MS = 5000L
+        private const val REPLAY_EXPIRATION_MS = 0L
+    }
+
+    // MAC addresses pending deletion (swiped but not yet committed)
+<span class="fc" id="L28">    private val pendingDeleteState = MutableStateFlow&lt;Set&lt;String&gt;&gt;(emptySet())</span>
+
+    // The selected address is passed through this screen-scoped ViewModel, not a Navigation route.
+<span class="fc" id="L31">    private val _editingDeviceAddress = MutableStateFlow&lt;String?&gt;(null)</span>
+<span class="fc" id="L32">    val editingDeviceAddress: StateFlow&lt;String?&gt; = _editingDeviceAddress</span>
+
+    // Only the address is needed to finish Undo/commit; do not buffer a full device record.
+<span class="fc" id="L35">    private val _removalEvents = Channel&lt;String&gt;(Channel.BUFFERED)</span>
+<span class="fc" id="L36">    val removalEvents = _removalEvents.receiveAsFlow()</span>
+
+    // All devices from DB, with pending-delete items hidden from the UI
+<span class="fc" id="L39">    val pairedDevices: StateFlow&lt;List&lt;PairedDevice&gt;&gt; =</span>
+<span class="fc" id="L40">        combine(repository.getAllPairedDevices(), pendingDeleteState) { all, pending -&gt;</span>
+<span class="pc bpc" id="L41" title="1 of 2 branches missed.">            all.filter { it.macAddress !in pending }</span>
+<span class="fc" id="L42">        }.stateIn(</span>
+<span class="fc" id="L43">            scope = viewModelScope,</span>
+            started =
+<span class="fc" id="L45">                SharingStarted.WhileSubscribed(</span>
+<span class="fc" id="L46">                    stopTimeoutMillis = SUBSCRIBE_TIMEOUT_MS,</span>
+<span class="fc" id="L47">                    replayExpirationMillis = REPLAY_EXPIRATION_MS,</span>
+                ),
+<span class="fc" id="L49">            initialValue = emptyList(),</span>
+        )
+
+    override fun onCleared() {
+<span class="fc" id="L53">        pendingDeleteState.value = emptySet()</span>
+<span class="fc" id="L54">        _editingDeviceAddress.value = null</span>
+<span class="fc" id="L55">        _removalEvents.cancel()</span>
+<span class="fc" id="L56">        super.onCleared()</span>
+<span class="fc" id="L57">    }</span>
+
+    /** Selects a paired device for the editor without copying its address into Navigation state. */
+    fun beginEditingDevice(macAddress: String) {
+<span class="fc" id="L61">        _editingDeviceAddress.value = macAddress</span>
+<span class="fc" id="L62">    }</span>
+
+    /** Releases the editor's selected-device reference when its screen leaves composition. */
+    fun clearEditingDevice() {
+<span class="fc" id="L66">        _editingDeviceAddress.value = null</span>
+<span class="fc" id="L67">    }</span>
+
+    /** Hide item immediately — starts the undo window. */
+    fun pendingRemove(device: PairedDevice) {
+<span class="fc" id="L71">        pendingDeleteState.value = pendingDeleteState.value + device.macAddress</span>
+<span class="fc" id="L72">        viewModelScope.launch {</span>
+<span class="fc" id="L73">            _removalEvents.send(device.macAddress)</span>
+<span class="fc" id="L74">        }</span>
+<span class="fc" id="L75">    }</span>
+
+    /** User pressed Undo — bring the item back. */
+    fun undoRemove(macAddress: String) {
+<span class="nc" id="L79">        pendingDeleteState.value = pendingDeleteState.value - macAddress</span>
+<span class="nc" id="L80">    }</span>
+
+    /** Snackbar timed out — permanently delete from DB. */
+    fun commitRemove(macAddress: String) {
+<span class="nc" id="L84">        pendingDeleteState.value = pendingDeleteState.value - macAddress</span>
+<span class="nc" id="L85">        viewModelScope.launch {</span>
+<span class="nc" id="L86">            repository.deleteDevice(macAddress)</span>
+<span class="nc" id="L87">        }</span>
+<span class="nc" id="L88">    }</span>
+
+    fun updateAlias(
+        macAddress: String,
+        alias: String?,
+    ) {
+<span class="fc" id="L94">        viewModelScope.launch {</span>
+<span class="fc" id="L95">            updateDeviceAliasUseCase(macAddress, alias)</span>
+<span class="fc" id="L96">        }</span>
+<span class="fc" id="L97">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

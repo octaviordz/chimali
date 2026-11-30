@@ -3423,6 +3423,17 @@
       "junit_mutation": "missing-device-report",
       "expected_valid": false,
       "expected_error": "No retained JUnit artifact is bound"
+    },
+    {
+      "id": "SCHEMA_030_TRANSFORMED_TARGET_PROVENANCE_ACCEPTED",
+      "transformed_target": "valid",
+      "expected_valid": true
+    },
+    {
+      "id": "SCHEMA_031_TRANSFORMED_TARGET_ALTERED_DIFF_REJECTED",
+      "transformed_target": "altered-digest",
+      "expected_valid": false,
+      "expected_error": "Transformed target provenance is incomplete or inconsistent"
     }
   ]
 }

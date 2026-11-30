@@ -25,6 +25,106 @@ if (-not (Test-Path $CommonPath)) {
 
 . $CommonPath
 
+# Removed-module proof contract: a real, fully bound removal may be accounted for;
+# omissions and mutated/incomplete proofs remain fail-closed.
+$removedProofFixture = [PSCustomObject]@{
+    schema = 'ChimaliRemovedModuleProofV2'
+    target_original_commit = 'target-original-commit'
+    target_original_tree = 'target-original-tree'
+    target_tested_commit = 'target-tested-commit'
+    target_tested_tree = 'target-tested-tree'
+    candidate_commit = 'candidate-commit'
+    candidate_tree = 'candidate-tree'
+    target_inventory_digest = ('a' * 64)
+    target_counters_digest = ('c' * 64)
+    removed_modules = @([PSCustomObject]@{
+        module_path = ':core:bluetooth'
+        disposition = 'RemovedFromCandidate'
+        target_inventory_entry_digest = ('b' * 64)
+        candidate_project_absent = $true
+        candidate_source_absent = $true
+        target_instruction = [PSCustomObject]@{ covered = 304; missed = 61; total = 365 }
+        target_branch = [PSCustomObject]@{ covered = 12; missed = 9; total = 21 }
+        target_retained_class_count = 7
+    })
+}
+$removedProofCases = @(
+    @{ Name = 'legitimate removal'; Proof = $removedProofFixture; TestedTree = 'target-tested-tree'; CandidateTree = 'candidate-tree'; InventoryDigest = ('a' * 64); Expected = $true },
+    @{ Name = 'accidental omission without proof'; Proof = [PSCustomObject]@{}; TestedTree = 'target-tested-tree'; CandidateTree = 'candidate-tree'; InventoryDigest = ('a' * 64); Expected = $false },
+    @{ Name = 'altered original target commit'; Proof = $removedProofFixture; OriginalCommit = 'other-original-commit'; TestedTree = 'target-tested-tree'; CandidateTree = 'candidate-tree'; InventoryDigest = ('a' * 64); Expected = $false },
+    @{ Name = 'altered candidate tree'; Proof = $removedProofFixture; TestedTree = 'target-tested-tree'; CandidateTree = 'other-tree'; InventoryDigest = ('a' * 64); Expected = $false },
+    @{ Name = 'altered candidate commit'; Proof = $removedProofFixture; TestedTree = 'target-tested-tree'; CandidateCommit = 'other-candidate-commit'; CandidateTree = 'candidate-tree'; InventoryDigest = ('a' * 64); Expected = $false },
+    @{ Name = 'altered original target tree'; Proof = $removedProofFixture; OriginalTree = 'other-original-tree'; TestedTree = 'target-tested-tree'; CandidateTree = 'candidate-tree'; InventoryDigest = ('a' * 64); Expected = $false },
+    @{ Name = 'altered tested target commit'; Proof = $removedProofFixture; TestedCommit = 'other-tested-commit'; TestedTree = 'target-tested-tree'; CandidateTree = 'candidate-tree'; InventoryDigest = ('a' * 64); Expected = $false },
+    @{ Name = 'altered tested target tree'; Proof = $removedProofFixture; TestedTree = 'other-tested-tree'; CandidateTree = 'candidate-tree'; InventoryDigest = ('a' * 64); Expected = $false },
+    @{ Name = 'legacy incomplete schema'; Proof = ($removedProofFixture | ConvertTo-Json -Depth 8 | ConvertFrom-Json); TestedTree = 'target-tested-tree'; CandidateTree = 'candidate-tree'; InventoryDigest = ('a' * 64); Expected = $false },
+    @{ Name = 'altered target inventory'; Proof = $removedProofFixture; TestedTree = 'target-tested-tree'; CandidateTree = 'candidate-tree'; InventoryDigest = ('c' * 64); Expected = $false }
+)
+$removedProofCases += @{ Name = 'altered target counters digest'; Proof = $removedProofFixture; TestedTree = 'target-tested-tree'; CandidateTree = 'candidate-tree'; InventoryDigest = ('a' * 64); CountersDigest = ('d' * 64); Expected = $false }
+$removedProofCases += @{ Name = 'incomplete absence evidence'; Proof = 'incomplete'; TestedTree = 'target-tested-tree'; CandidateTree = 'candidate-tree'; InventoryDigest = ('a' * 64); Expected = $false }
+foreach ($removedProofCase in $removedProofCases) {
+    $caseProof = if ($removedProofCase.Proof -eq 'incomplete') {
+        $copy = $removedProofFixture | ConvertTo-Json -Depth 8 | ConvertFrom-Json
+        $copy.removed_modules[0].candidate_source_absent = $false
+        $copy
+    } else { $removedProofCase.Proof }
+    if ($removedProofCase.Name -eq 'legacy incomplete schema') { $caseProof.schema = 'ChimaliRemovedModuleProofV1' }
+    $removedProofResult = Test-RemovedModuleProof -Proof $caseProof `
+        -ExpectedOriginalTargetCommit $(if ($removedProofCase.OriginalCommit) { $removedProofCase.OriginalCommit } else { 'target-original-commit' }) -ExpectedOriginalTargetTree $(if ($removedProofCase.OriginalTree) { $removedProofCase.OriginalTree } else { 'target-original-tree' }) `
+        -ExpectedTestedTargetCommit $(if ($removedProofCase.TestedCommit) { $removedProofCase.TestedCommit } else { 'target-tested-commit' }) -ExpectedTestedTargetTree $removedProofCase.TestedTree `
+        -ExpectedCandidateCommit $(if ($removedProofCase.CandidateCommit) { $removedProofCase.CandidateCommit } else { 'candidate-commit' }) -ExpectedCandidateTree $removedProofCase.CandidateTree `
+        -ExpectedTargetInventoryDigest $removedProofCase.InventoryDigest -ExpectedTargetCountersDigest $(if ($removedProofCase.CountersDigest) { $removedProofCase.CountersDigest } else { 'c' * 64 }) `
+        -AllowedRemovedModules @(':core:bluetooth') -Label $removedProofCase.Name
+    if ($removedProofResult.IsValid -ne $removedProofCase.Expected) {
+        throw "Removed-module proof contract failed: $($removedProofCase.Name): $($removedProofResult.Errors -join '; ')"
+    }
+}
+
+$proofTargetCounters = [PSCustomObject]@{ modules = @([PSCustomObject]@{
+    module_path = ':core:bluetooth'; instruction = [PSCustomObject]@{ covered = 304; missed = 61; total = 365 };
+    branch = [PSCustomObject]@{ covered = 12; missed = 9; total = 21 };
+    execution_compatibility = [PSCustomObject]@{ retained_class_count = 7 }
+}) }
+$proofCountsGood = Test-RemovedModuleProof -Proof $removedProofFixture -ExpectedOriginalTargetCommit 'target-original-commit' -ExpectedOriginalTargetTree 'target-original-tree' `
+    -ExpectedTestedTargetCommit 'target-tested-commit' -ExpectedTestedTargetTree 'target-tested-tree' `
+    -ExpectedCandidateCommit 'candidate-commit' -ExpectedCandidateTree 'candidate-tree' -ExpectedTargetInventoryDigest ('a' * 64) `
+    -ExpectedTargetCountersDigest ('c' * 64) -AllowedRemovedModules @(':core:bluetooth') -TargetCounters $proofTargetCounters -Label 'target counts preserved'
+$proofCountsTampered = $removedProofFixture | ConvertTo-Json -Depth 8 | ConvertFrom-Json
+$proofCountsTampered.removed_modules[0].target_instruction.covered = 303
+$proofCountsBad = Test-RemovedModuleProof -Proof $proofCountsTampered -ExpectedOriginalTargetCommit 'target-original-commit' -ExpectedOriginalTargetTree 'target-original-tree' `
+    -ExpectedTestedTargetCommit 'target-tested-commit' -ExpectedTestedTargetTree 'target-tested-tree' `
+    -ExpectedCandidateCommit 'candidate-commit' -ExpectedCandidateTree 'candidate-tree' -ExpectedTargetInventoryDigest ('a' * 64) `
+    -ExpectedTargetCountersDigest ('c' * 64) -AllowedRemovedModules @(':core:bluetooth') -TargetCounters $proofTargetCounters -Label 'tampered target counts'
+if (-not $proofCountsGood.IsValid -or $proofCountsBad.IsValid) { throw 'Removed-module proof did not preserve exact published target module counters' }
+
+
+# Removed-module accounting preserves the target's measured module counters,
+# while candidate repository totals are formed only from modules still present.
+$targetAccountingModules = @(
+    [PSCustomObject]@{ module_path = ':core:bluetooth'; instruction = [PSCustomObject]@{ covered = 304; missed = 61 }; branch = [PSCustomObject]@{ covered = 12; missed = 9 } },
+    [PSCustomObject]@{ module_path = ':core:security'; instruction = [PSCustomObject]@{ covered = 810; missed = 190 }; branch = [PSCustomObject]@{ covered = 80; missed = 20 } }
+)
+$candidateAccountingModules = @(
+    [PSCustomObject]@{ module_path = ':core:security'; instruction = [PSCustomObject]@{ covered = 700; missed = 300 }; branch = [PSCustomObject]@{ covered = 70; missed = 30 } }
+)
+$removedAccountingTargetModule = $targetAccountingModules | Where-Object module_path -eq ':core:bluetooth'
+$candidateRepoCovered = [System.Numerics.BigInteger]::Zero
+$candidateRepoMissed = [System.Numerics.BigInteger]::Zero
+foreach ($module in $candidateAccountingModules) {
+    $candidateRepoCovered += [System.Numerics.BigInteger]$module.instruction.covered
+    $candidateRepoMissed += [System.Numerics.BigInteger]$module.instruction.missed
+}
+if (-not $removedAccountingTargetModule -or $removedAccountingTargetModule.instruction.covered -ne 304 -or
+    $candidateRepoCovered -ne 700 -or $candidateRepoMissed -ne 300) {
+    throw 'Removed-module accounting changed target counters or included removed code in the candidate repository aggregate'
+}
+$removedFloor = Test-ExactFloorRatio -Covered 304 -Missed 61 -MinimumPercent 20
+$remainingFloor = Test-ExactFloorRatio -Covered 700 -Missed 300 -MinimumPercent 60
+$remainingRegression = Test-ExactRegressionRatio -CandidateCovered 700 -CandidateMissed 300 -BaselineCovered 810 -BaselineMissed 190
+if (-not $removedFloor.Passed -or -not $remainingFloor.Passed -or -not $remainingRegression.Applicable -or $remainingRegression.Passed) {
+    throw 'Removed-module Tier 2 floor or remaining-module regression treatment is incorrect'
+}
+
 function New-FixtureRuntimeIdentity {
     param([Parameter(Mandatory = $true)]$Policy)
     $javaCompilers = @()
@@ -61,6 +161,21 @@ function New-FixtureRuntimeIdentity {
             engine = 'jacoco-0.8.15'; java_version = '21'; java_runtime_version = '21.0.1+12-LTS'; java_vendor = 'JetBrains s.r.o.'
         }
     }
+}
+
+$fixturePolicyForRemovalRuntime = Read-SafeJson -Path (Join-Path $ScriptDir 'policy.json')
+$fixtureRuntimeForRemoval = New-FixtureRuntimeIdentity -Policy $fixturePolicyForRemovalRuntime
+$fixtureRuntimeForRemoval.java_compilers = @($fixtureRuntimeForRemoval.java_compilers | Where-Object { $_.task_path -notlike ':core:bluetooth:*' })
+$fixtureRuntimeForRemoval.kotlin_compilers = @($fixtureRuntimeForRemoval.kotlin_compilers | Where-Object { $_.task_path -notlike ':core:bluetooth:*' })
+$fixtureRuntimeForRemoval.host_test_jvms = @($fixtureRuntimeForRemoval.host_test_jvms | Where-Object { $_.task_path -notlike ':core:bluetooth:*' })
+$runtimeRemovalAccepted = Test-MeasurementRuntime -Runtime $fixtureRuntimeForRemoval -Policy $fixturePolicyForRemovalRuntime -ExcludedModulePaths @(':core:bluetooth')
+$runtimeRemovalRejected = Test-MeasurementRuntime -Runtime $fixtureRuntimeForRemoval -Policy $fixturePolicyForRemovalRuntime
+if (-not $runtimeRemovalAccepted.IsValid -or $runtimeRemovalRejected.IsValid) { throw 'Runtime accounting did not require a proof-derived removed-module exclusion' }
+
+$optionalDeviceWorkload = [PSCustomObject]@{ optional_device_tasks = @([PSCustomObject]@{ junit_xml_directory = 'app/build/outputs/androidTest-results/connected/shrunkDebug' }) }
+if (-not (Test-OptionalDeviceJUnitReport -ReportPath 'app/build/outputs/androidTest-results/connected/shrunkDebug/TEST-app.xml' -Workload $optionalDeviceWorkload) -or
+    (Test-OptionalDeviceJUnitReport -ReportPath 'app/build/test-results/testShrunkDebugUnitTest/TEST-host.xml' -Workload $optionalDeviceWorkload)) {
+    throw 'Optional suite disposition did not follow the policy-owned device-test output root'
 }
 
 $FixturesDir = if ([string]::IsNullOrWhiteSpace($FixtureRoot)) { Join-Path $ScriptDir "fixtures" } else { [System.IO.Path]::GetFullPath($FixtureRoot) }
@@ -516,25 +631,62 @@ foreach ($file in $fixtureFiles) {
                     $baselineSource = $target
                     if ($case.mutation -eq 'target') { $target = 'c' * 40 }
                     if ($case.mutation -like 'promoted*') { $target = 'd' * 40; $baselineSource = 'b' * 40 }
+                    if ($case.mutation -like 'transformed*') { $target = 'd' * 40; $baselineSource = 'b' * 40 }
                     New-Item -ItemType Directory -Path (Join-Path $evidenceRoot 'baselines'),$baselineRoot,$candidateRoot -Force | Out-Null
                     try {
                         $baselineRun = '00000000-0000-4000-8000-000000000901'
                         [System.IO.File]::WriteAllText((Join-Path $baselineRoot 'payload.txt'), 'accepted baseline fixture', [System.Text.UTF8Encoding]::new($false))
-                        $baselineTree = if ($case.mutation -like 'promoted*') { 'e' * 40 } else { $null }
-                        $baselineManifest = [PSCustomObject]@{ run_id = $baselineRun; purpose = 'Comparison'; git = [PSCustomObject]@{ source_commit = $baselineSource; source_tree = $baselineTree } }
+                        $baselineTree = if ($case.mutation -like 'promoted*') { 'e' * 40 } elseif ($case.mutation -like 'transformed*') { 'f' * 40 } else { $null }
+                        $baselineGit = [PSCustomObject]@{ source_commit = $baselineSource; source_tree = $baselineTree }
+                        $baselineManifest = [PSCustomObject]@{ run_id = $baselineRun; purpose = 'Comparison'; git = $baselineGit; artifacts = @() }
+                        if ($case.mutation -like 'transformed*') {
+                            $targetTree = 'e' * 40
+                            $transform = [PSCustomObject]@{
+                                schema_version = '1.0'; method = 'SingleAgpVersionCatalogUpgrade'; from_agp = '9.4.1'; to_agp = '9.5.1'
+                                procedure = 'One-line version catalog change from AGP 9.4.1 to 9.5.1'; git_version = '2.51.0'; powershell_version = '7.5.4'
+                                changed_path = 'gradle/libs.versions.toml'; original_commit = $target; tested_commit = $baselineSource
+                                original_tree = $targetTree; tested_tree = $baselineTree
+                                original_file_sha256 = '1' * 64; tested_file_sha256 = '2' * 64; diff_sha256 = '3' * 64; record_sha256 = ''
+                            }
+                            $transform.record_sha256 = Get-TargetTransformRecordDigest -Record $transform
+                            $baselineGit | Add-Member -MemberType NoteProperty -Name target_commit -Value $target -Force
+                            $baselineGit | Add-Member -MemberType NoteProperty -Name tested_tree -Value $baselineTree -Force
+                            $baselineGit | Add-Member -MemberType NoteProperty -Name original_target_commit -Value $target -Force
+                            $baselineGit | Add-Member -MemberType NoteProperty -Name original_target_tree -Value $targetTree -Force
+                            $baselineGit | Add-Member -MemberType NoteProperty -Name target_transform -Value $transform -Force
+                            $baselineManifest | Add-Member -MemberType NoteProperty -Name toolchain -Value ([PSCustomObject]@{ android_gradle_plugin = '9.5.1' }) -Force
+                            $resolution = "Root project 'Chimali'`nclasspath`n+--- com.android.application:com.android.application.gradle.plugin:9.5.1`n|    \--- com.android.tools.build:gradle:9.5.1`n"
+                            $resolutionPath = Join-Path $baselineRoot 'toolchain-resolution.txt'
+                            [System.IO.File]::WriteAllText($resolutionPath, $resolution, [System.Text.UTF8Encoding]::new($false))
+                            $baselineManifest.artifacts = @([PSCustomObject]@{ path = 'toolchain-resolution.txt'; sha256 = Get-FileSha256 -Path $resolutionPath })
+                        }
                         $baselineManifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $baselineRoot 'manifest.json') -Encoding utf8
                         $bundleDigest = Get-CoverageBundleDigest -BundlePath $baselineRoot
                         $indexTarget = if ($case.mutation -eq 'target') { 'd' * 40 } else { $target }
                         $index = [PSCustomObject]@{
-                            provenance = if ($case.mutation -like 'promoted*') { 'ArchivedAcceptedRun' } else { 'MeasuredAcceptedTarget' }
+                            provenance = if ($case.mutation -like 'promoted*') { 'ArchivedAcceptedRun' } elseif ($case.mutation -like 'transformed*') { 'TransformedTargetComparison' } else { 'MeasuredAcceptedTarget' }
                             target_commit = $indexTarget
-                            tested_commit = if ($case.mutation -like 'promoted*') { if ($case.mutation -eq 'promoted-identity') { 'f' * 40 } else { $baselineSource } } else { $null }
+                            tested_commit = if ($case.mutation -like 'promoted*' -or $case.mutation -like 'transformed*') { if ($case.mutation -eq 'promoted-identity') { 'f' * 40 } else { $baselineSource } } else { $null }
                             integrated_commit = if ($case.mutation -like 'promoted*') { $target } else { $null }
-                            tested_tree = if ($case.mutation -like 'promoted*') { $baselineTree } else { $null }
-                            target_tree = if ($case.mutation -like 'promoted-tree') { 'f' * 40 } elseif ($case.mutation -like 'promoted*') { $baselineTree } else { $null }
+                            tested_tree = if ($case.mutation -like 'promoted*' -or $case.mutation -like 'transformed*') { $baselineTree } else { $null }
+                            target_tree = if ($case.mutation -like 'promoted-tree') { 'f' * 40 } elseif ($case.mutation -like 'promoted*') { $baselineTree } elseif ($case.mutation -like 'transformed*') { 'e' * 40 } else { $null }
                             run_id = $baselineRun
                             bundle_path = if ($case.mutation -eq 'traversal') { '../escape' } else { 'runs/accepted' }
                             bundle_digest = if ($case.mutation -eq 'digest') { 'f' * 64 } else { $bundleDigest }
+                            transform_record_digest = if ($case.mutation -like 'transformed*') { $transform.record_sha256 } else { $null }
+                            refresh_method = if ($case.mutation -like 'transformed*') { 'OwnerReviewedAgp951TransformedTargetRefresh' } else { $null }
+                        }
+                        if ($case.mutation -like 'transformed*') {
+                            New-Item -ItemType Directory -Path (Join-Path $evidenceRoot "assessments/$baselineRun") -Force | Out-Null
+                            $refreshRecord = [PSCustomObject]@{
+                                review_type = 'AcceptedTargetRefresh'; refresh_method = 'OwnerReviewedAgp951TransformedTargetRefresh'
+                                target_commit = $target; target_tree = ('e' * 40); tested_tree = $baselineTree; transform_record_digest = $transform.record_sha256
+                            }
+                            $refreshRecordPath = Join-Path $evidenceRoot "assessments/$baselineRun/target-refresh-acceptance.json"
+                            $refreshRecord | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $refreshRecordPath -Encoding utf8
+                            $index | Add-Member -MemberType NoteProperty -Name refresh_record_path -Value "assessments/$baselineRun/target-refresh-acceptance.json" -Force
+                            $index | Add-Member -MemberType NoteProperty -Name refresh_record_digest -Value (Get-FileSha256 -Path $refreshRecordPath) -Force
+                            if ($case.mutation -eq 'transformed-digest') { $index.transform_record_digest = '4' * 64 }
                         }
                         $indexPath = Join-Path (Join-Path $evidenceRoot 'baselines') 'current.json'
                         $index | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $indexPath -Encoding utf8
@@ -695,14 +847,36 @@ foreach ($file in $fixtureFiles) {
                         $fixtureExit = $LASTEXITCODE
                         if ($fixtureExit -eq 0) { $casePassed = $true }
                         else { $errorMsg = "Production promotion lifecycle ($mode) failed with exit $fixtureExit`: $($fixtureOutput -join ' ')" }
-                    } elseif ($case.id -in @('PUBLISH_013_OWNER_REVIEWED_SAME_TREE_REFRESH', 'PUBLISH_014_CONCURRENT_REFRESH_INDEX_ADVANCE_REJECTED')) {
+                    } elseif ($case.id -in @('PUBLISH_013_OWNER_REVIEWED_SAME_TREE_REFRESH', 'PUBLISH_014_CONCURRENT_REFRESH_INDEX_ADVANCE_REJECTED', 'PUBLISH_016_TRANSFORMED_TARGET_REVIEW_AND_PUBLICATION', 'PUBLISH_017_TRANSFORMED_PREDECESSOR_REFRESH')) {
                         $fixtureScript = Join-Path $FixturesDir 'run-publisher-target-refresh-fixture.ps1'
-                        $mode = if ($case.id -eq 'PUBLISH_013_OWNER_REVIEWED_SAME_TREE_REFRESH') { 'success' } else { 'stale-archive-index' }
+                        $mode = switch ($case.id) {
+                            'PUBLISH_013_OWNER_REVIEWED_SAME_TREE_REFRESH' { 'success' }
+                            'PUBLISH_014_CONCURRENT_REFRESH_INDEX_ADVANCE_REJECTED' { 'stale-archive-index' }
+                            'PUBLISH_016_TRANSFORMED_TARGET_REVIEW_AND_PUBLICATION' { 'transformed-success' }
+                            'PUBLISH_017_TRANSFORMED_PREDECESSOR_REFRESH' { 'transformed-predecessor-success' }
+                        }
                         $fixtureOutput = @(& pwsh -NoProfile -ExecutionPolicy Bypass -File $fixtureScript `
                             -RepositoryRoot ([System.IO.Path]::GetFullPath((Join-Path $ScriptDir '../..'))) -Mode $mode 2>&1)
                         $fixtureExit = $LASTEXITCODE
                         if ($fixtureExit -eq 0) { $casePassed = $true }
                         else { $errorMsg = "Production same-tree target refresh lifecycle ($mode) failed with exit $fixtureExit`: $($fixtureOutput -join ' ')" }
+                    } elseif ($case.id -eq 'PUBLISH_015_TRANSFORMED_EVIDENCE_REJECTED_ORDINARY_PROMOTION') {
+                        $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('coverage-transformed-promotion-rejection-' + [guid]::NewGuid().ToString('N'))
+                        $bundle = Join-Path $tempRoot 'bundle'
+                        $receipt = Join-Path $tempRoot 'receipt.json'
+                        New-Item -ItemType Directory -Path $bundle -Force | Out-Null
+                        try {
+                            $manifest = [PSCustomObject]@{ run_id = '00000000-0000-4000-8000-000000000699'; purpose = 'Comparison'; git = [PSCustomObject]@{ target_transform = [PSCustomObject]@{} } }
+                            $manifest | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $bundle 'manifest.json') -Encoding utf8
+                            $output = @(& pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $ScriptDir 'publish.ps1') -RunBundle $bundle -OutputReceiptPath $receipt 2>&1)
+                            if ($LASTEXITCODE -eq 3 -and -not (Test-Path -LiteralPath $receipt) -and ($output -join ' ') -match 'comparison-only') { $casePassed = $true }
+                            else { $errorMsg = "Transformed evidence was not rejected at ordinary publisher entry: exit=$LASTEXITCODE receipt=$(Test-Path $receipt) output=$($output -join ' ')" }
+                        } finally {
+                            $canonicalTemp = [System.IO.Path]::GetFullPath($tempRoot)
+                            $tempRootPath = [System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath()).TrimEnd('\','/')
+                            if ([System.IO.Path]::GetDirectoryName($canonicalTemp) -ne $tempRootPath -or [System.IO.Path]::GetFileName($canonicalTemp) -notlike 'coverage-transformed-promotion-rejection-*') { throw 'Refusing to remove unexpected transformed-promotion fixture path.' }
+                            if (Test-Path -LiteralPath $canonicalTemp) { [System.IO.Directory]::Delete($canonicalTemp,$true) }
+                        }
                     } elseif ($case.id -eq 'PUBLISH_003_INCOMPLETE_PROMOTION_INPUTS_REJECTED') {
                         $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('coverage-publisher-promotion-inputs-' + [guid]::NewGuid().ToString('N'))
                         $bundle = Join-Path $tempRoot 'run'
@@ -823,8 +997,34 @@ foreach ($file in $fixtureFiles) {
                     if ($case.junit_mutation) {
                         $validTemplate = @($content.cases | Where-Object { $_.id -eq 'SCHEMA_001_VALID_INITIAL' })[0].manifest
                         $manifestToValidate = $validTemplate | ConvertTo-Json -Depth 100 | ConvertFrom-Json
+                    } elseif ($case.transformed_target) {
+                        $validTemplate = @($content.cases | Where-Object { $_.id -eq 'SCHEMA_001_VALID_INITIAL' })[0].manifest
+                        $manifestToValidate = $validTemplate | ConvertTo-Json -Depth 100 | ConvertFrom-Json
                     } else {
                         $manifestToValidate = $case.manifest | ConvertTo-Json -Depth 100 | ConvertFrom-Json
+                    }
+                    if ($case.transformed_target) {
+                        $manifestToValidate.purpose = 'Comparison'
+                        $originalCommit = 'a' * 40; $testedCommit = 'b' * 40; $originalTree = 'c' * 40; $testedTree = 'd' * 40
+                        $manifestToValidate.git.source_commit = $testedCommit; $manifestToValidate.git.source_tree = $testedTree
+                        $manifestToValidate.git | Add-Member -Force -MemberType NoteProperty -Name target_commit -Value $originalCommit
+                        foreach ($evidence in $manifestToValidate.evidence_records) { $evidence.revision = $testedCommit }
+                        $manifestToValidate.git | Add-Member -Force -MemberType NoteProperty -Name original_target_commit -Value $originalCommit
+                        $manifestToValidate.git | Add-Member -Force -MemberType NoteProperty -Name original_target_tree -Value $originalTree
+                        $manifestToValidate.git | Add-Member -Force -MemberType NoteProperty -Name tested_tree -Value $testedTree
+                        $transform = [PSCustomObject]@{
+                            schema_version = '1.0'; method = 'SingleAgpVersionCatalogUpgrade'; from_agp = '9.4.1'; to_agp = '9.5.1'
+                            procedure = 'One-line version catalog change from AGP 9.4.1 to 9.5.1'; git_version = '2.51.0'; powershell_version = '7.5.4'
+                            changed_path = 'gradle/libs.versions.toml'; original_commit = $originalCommit; tested_commit = $testedCommit
+                            original_tree = $originalTree; tested_tree = $testedTree; original_file_sha256 = '1' * 64
+                            tested_file_sha256 = '2' * 64; diff_sha256 = '3' * 64; record_sha256 = ''
+                        }
+                        $transform.record_sha256 = Get-TargetTransformRecordDigest -Record $transform
+                        if ($case.transformed_target -eq 'altered-digest') { $transform.diff_sha256 = '0' * 64 }
+                        $manifestToValidate.git | Add-Member -Force -MemberType NoteProperty -Name target_transform -Value $transform
+                        $manifestToValidate.toolchain.android_gradle_plugin = '9.5.1'
+                        $manifestToValidate.toolchain | Add-Member -Force -MemberType NoteProperty -Name android_gradle_plugin_resolution_artifact -Value 'toolchain-resolution.txt'
+                        $manifestToValidate.artifacts += [PSCustomObject]@{ path = 'toolchain-resolution.txt'; sha256 = '4' * 64 }
                     }
                     if ($manifestToValidate.toolchain) {
                         $manifestToValidate.toolchain | Add-Member -Force -NotePropertyName runtime -NotePropertyValue (New-FixtureMeasurementRuntime -Policy $coveragePolicy)
@@ -1650,6 +1850,36 @@ foreach ($file in $fixtureFiles) {
                         $errorMsg = "Expected valid=$($case.expected_valid), got valid=$($indexEval.IsValid). Errors: $($indexEval.Errors -join '; ')"
                     }
                 }
+                "target-transformation.json" {
+                    $record = [PSCustomObject]@{
+                        schema_version = '1.0'; method = 'SingleAgpVersionCatalogUpgrade'; from_agp = '9.4.1'; to_agp = '9.5.1'
+                        procedure = 'One-line version catalog change from AGP 9.4.1 to 9.5.1'; git_version = '2.51.0'; powershell_version = '7.5.4'
+                        changed_path = 'gradle/libs.versions.toml'; original_commit = 'a' * 40; tested_commit = 'b' * 40
+                        original_tree = 'c' * 40; tested_tree = 'd' * 40; original_file_sha256 = '1' * 64; tested_file_sha256 = '2' * 64
+                        diff_sha256 = 'e' * 64; record_sha256 = ''
+                    }
+                    $record.record_sha256 = Get-TargetTransformRecordDigest -Record $record
+                    $resolution = @"
+Root project 'Chimali'
+classpath
++--- com.android.application:com.android.application.gradle.plugin:9.5.1
+|    \--- com.android.tools.build:gradle:9.5.1
+"@
+                    switch ([string]$case.mutation) {
+                        'wrong-source-version' { $record.from_agp = '9.3.0' }
+                        'changed-path' { $record.changed_path = 'app/build.gradle.kts' }
+                        'altered-tested-tree' { $record.tested_tree = 'f' * 40 }
+                        'altered-diff-digest' { $record.diff_sha256 = '0' * 64 }
+                        'altered-original-file-digest' { $record.original_file_sha256 = '0' * 64 }
+                        'altered-record-digest' { $record.record_sha256 = '0' * 64 }
+                        'resolved-agp-mismatch' { $resolution = $resolution.Replace('9.5.1', '9.4.1') }
+                    }
+                    $validation = Test-TargetTransformRecord -Record $record
+                    $resolvedVersion = Get-ResolvedAndroidGradlePluginVersion -ReportText $resolution
+                    if ($resolvedVersion -cne [string]$record.to_agp) { $validation.IsValid = $false }
+                    if ($validation.IsValid -eq $case.expected_valid) { $casePassed = $true }
+                    else { $errorMsg = "Expected valid=$($case.expected_valid), got valid=$($validation.IsValid): $($validation.Errors -join '; ')" }
+                }
                 "initial-baseline.json" {
                     if ($case.id -eq 'INITIAL_BASE_006_PUBLISHER_REJECTS_UNBOUND_INITIAL_RUN') {
                         $fixtureScript = Join-Path $FixturesDir 'run-initial-baseline-rejection-fixture.ps1'
@@ -1897,8 +2127,46 @@ exit 0
                     }
                     $review = [PSCustomObject]@{
                         decision = 'ACCEPT'; review_type = 'AcceptedTargetRefresh'; repository = 'octaviordz/chimali'; authenticated_user = 'octaviordz'; permission = 'admin'
-                        run_id = $runId; manifest_digest = 'f' * 64; bundle_digest = '2' * 64; target_commit = $targetCommit; target_tree = $targetTree
+                        run_id = $runId; manifest_digest = 'f' * 64; bundle_digest = '2' * 64; target_commit = $targetCommit; target_tree = $targetTree; tested_tree = $targetTree
                         measurement_fingerprint = 'd' * 64; prior_index_digest = $oldIndexDigest; reason = 'Reviewed exact main target profile refresh'
+                    }
+                    if ([string]$case.id -like 'transformed_*' -or [string]$case.id -like 'reject_transformed_*') {
+                        $testedCommit = '6' * 40; $testedTree = '7' * 40
+                        $transform = [PSCustomObject]@{
+                            schema_version = '1.0'; method = 'SingleAgpVersionCatalogUpgrade'; from_agp = '9.4.1'; to_agp = '9.5.1'
+                            procedure = 'One-line version catalog change from AGP 9.4.1 to 9.5.1'; git_version = '2.51.0'; powershell_version = '7.5.4'
+                            changed_path = 'gradle/libs.versions.toml'; original_commit = $targetCommit; tested_commit = $testedCommit
+                            original_tree = $targetTree; tested_tree = $testedTree
+                            original_file_sha256 = '8' * 64; tested_file_sha256 = '9' * 64; diff_sha256 = 'a' * 64; record_sha256 = ''
+                        }
+                        $transform.record_sha256 = Get-TargetTransformRecordDigest -Record $transform
+                        $manifest.git.source_commit = $testedCommit; $manifest.git.source_tree = $testedTree
+                        $manifest.git | Add-Member -MemberType NoteProperty -Name tested_tree -Value $testedTree -Force
+                        $manifest.git | Add-Member -MemberType NoteProperty -Name original_target_commit -Value $targetCommit -Force
+                        $manifest.git | Add-Member -MemberType NoteProperty -Name original_target_tree -Value $targetTree -Force
+                        $manifest.git | Add-Member -MemberType NoteProperty -Name target_transform -Value $transform -Force
+                        $review | Add-Member -MemberType NoteProperty -Name tested_tree -Value $testedTree -Force
+                        $review | Add-Member -MemberType NoteProperty -Name target_transform_digest -Value $transform.record_sha256 -Force
+                    }
+                    if ([string]$case.id -like 'prior_transformed_*' -or [string]$case.id -like 'reject_prior_transformed_*') {
+                        $priorTestedCommit = '8' * 40; $priorTestedTree = '9' * 40
+                        $priorTransform = [PSCustomObject]@{
+                            schema_version = '1.0'; method = 'SingleAgpVersionCatalogUpgrade'; from_agp = '9.4.1'; to_agp = '9.5.1'
+                            procedure = 'One-line version catalog change from AGP 9.4.1 to 9.5.1'; git_version = '2.51.0'; powershell_version = '7.5.4'
+                            changed_path = 'gradle/libs.versions.toml'; original_commit = $targetCommit; tested_commit = $priorTestedCommit
+                            original_tree = $targetTree; tested_tree = $priorTestedTree
+                            original_file_sha256 = '1' * 64; tested_file_sha256 = '2' * 64; diff_sha256 = '3' * 64; record_sha256 = ''
+                        }
+                        $priorTransform.record_sha256 = Get-TargetTransformRecordDigest -Record $priorTransform
+                        $oldIndex.provenance = 'TransformedTargetComparison'
+                        $oldIndex.tested_tree = $priorTestedTree
+                        $oldIndex | Add-Member -MemberType NoteProperty -Name transform_record_digest -Value $priorTransform.record_sha256 -Force
+                        $oldBaselineManifest.git.source_commit = $priorTestedCommit
+                        $oldBaselineManifest.git.source_tree = $priorTestedTree
+                        $oldBaselineManifest.git | Add-Member -MemberType NoteProperty -Name target_commit -Value $targetCommit -Force
+                        $oldBaselineManifest.git | Add-Member -MemberType NoteProperty -Name original_target_commit -Value $targetCommit -Force
+                        $oldBaselineManifest.git | Add-Member -MemberType NoteProperty -Name original_target_tree -Value $targetTree -Force
+                        $oldBaselineManifest.git | Add-Member -MemberType NoteProperty -Name target_transform -Value $priorTransform -Force
                     }
                     switch ([string]$case.id) {
                         'reject_target_commit_mismatch' { $manifest.git.target_commit = '3' * 40 }
@@ -1915,6 +2183,21 @@ exit 0
                         'reject_unauthorized_actor' { $review.permission = 'read' }
                         'reject_unaccepted_old_index' { $oldIndex.provenance = 'Candidate' }
                         'reject_wrong_run_purpose' { $manifest.purpose = 'Candidate' }
+                        'reject_transformed_tested_commit_mismatch' { $manifest.git.target_transform.tested_commit = '5' * 40 }
+                        'reject_transformed_review_digest_mismatch' { $review.target_transform_digest = '4' * 64 }
+                        'reject_transformed_verifier_source_mismatch' { $manifest.git.source_commit = '5' * 40 }
+                        'reject_transformed_verifier_tree_mismatch' { $manifest.git.source_tree = '5' * 40 }
+                        'reject_transformed_verifier_original_target_mismatch' { $manifest.git.original_target_tree = '5' * 40 }
+                        'reject_prior_transformed_tree_mismatch' { $oldBaselineManifest.git.source_tree = '4' * 40 }
+                        'reject_prior_transformed_digest_mismatch' { $oldIndex.transform_record_digest = '5' * 64 }
+                        'reject_prior_transformed_original_identity_mismatch' { $oldBaselineManifest.git.original_target_commit = '6' * 40 }
+                    }
+                    if ($case.PSObject.Properties['expected_source_valid']) {
+                        $sourceCheck = Test-TargetBaselineRefreshSourceIdentity -Manifest $manifest -ExpectedTargetCommit $targetCommit -ExpectedTargetTree $targetTree
+                        if ($sourceCheck.IsValid -ne [bool]$case.expected_source_valid) {
+                            $errorMsg = "Expected transformed source identity valid=$($case.expected_source_valid), got valid=$($sourceCheck.IsValid). Errors: $($sourceCheck.Errors -join '; ')"
+                            break
+                        }
                     }
                     $refresh = Test-AcceptedTargetRefreshReadiness -Manifest $manifest -Decision $decision -ExistingIndex $oldIndex `
                         -ExistingBaselineManifest $oldBaselineManifest -ReviewRecord $review -ExpectedRepository 'octaviordz/chimali' `

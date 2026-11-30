@@ -71,6 +71,21 @@
       "id": "PUBLISH_014_CONCURRENT_REFRESH_INDEX_ADVANCE_REJECTED",
       "description": "A remote accepted-index advance after review is detected before publication and left untouched",
       "expected_valid": true
+    },
+    {
+      "id": "PUBLISH_015_TRANSFORMED_EVIDENCE_REJECTED_ORDINARY_PROMOTION",
+      "description": "Transformed target evidence cannot be promoted through ordinary publication even when the caller supplies a bundle",
+      "expected_valid": true
+    },
+    {
+      "id": "PUBLISH_016_TRANSFORMED_TARGET_REVIEW_AND_PUBLICATION",
+      "description": "The transformed comparison path is independently reviewed, guarded, and published with separate original and tested tree identities",
+      "expected_valid": true
+    },
+    {
+      "id": "PUBLISH_017_TRANSFORMED_PREDECESSOR_REFRESH",
+      "description": "A guarded transformed-target refresh may replace a previously accepted transformed baseline only when its original and tested identities and transform digest validate",
+      "expected_valid": true
     }
   ]
 }

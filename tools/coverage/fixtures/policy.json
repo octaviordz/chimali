@@ -46,7 +46,13 @@
           ],
           "excluded_source_sets": [
             "iosMain",
-            "macrobenchmark"
+            "macrobenchmark",
+            "androidTestDiagnosticDebug",
+            "androidTestDiagnosticRelease",
+            "clipboardAudit",
+            "clipboardAuditAndroidTest",
+            "clipboardAuditMinified",
+            "heapAudit"
           ],
           "fail_on_unmapped_classes": true
         },
@@ -717,7 +723,7 @@
     {
       "id": "POL_019_UNREVIEWED_SOURCE_SET_EXCLUSION_REJECTED",
       "description": "An unreviewed source set cannot be silently removed from production accounting",
-      "mutations": { "production_inventory_rules.excluded_source_sets": ["iosMain", "macrobenchmark", "legacyMain"] },
+      "mutations": { "production_inventory_rules.excluded_source_sets": ["iosMain", "macrobenchmark", "androidTestDiagnosticDebug", "androidTestDiagnosticRelease", "clipboardAudit", "clipboardAuditAndroidTest", "clipboardAuditMinified", "heapAudit", "legacyMain"] },
       "expected_valid": false,
       "expected_error": "production_inventory_rules.excluded_source_sets does not match the reviewed value"
     },

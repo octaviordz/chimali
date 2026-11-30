@@ -9,6 +9,8 @@
     { "id": "BASE_RESOLVE_005_BUNDLE_PATH_TRAVERSAL", "mutation": "traversal", "expected_valid": false, "expected_error": "contained relative path" },
     { "id": "BASE_RESOLVE_006_PROMOTED_SAME_TREE", "mutation": "promoted", "expected_valid": true },
     { "id": "BASE_RESOLVE_007_PROMOTED_TREE_MISMATCH", "mutation": "promoted-tree", "expected_valid": false, "expected_error": "without a trusted same-tree promotion binding" },
-    { "id": "BASE_RESOLVE_008_PROMOTED_IDENTITY_MISMATCH", "mutation": "promoted-identity", "expected_valid": false, "expected_error": "without a trusted same-tree promotion binding" }
+    { "id": "BASE_RESOLVE_008_PROMOTED_IDENTITY_MISMATCH", "mutation": "promoted-identity", "expected_valid": false, "expected_error": "without a trusted same-tree promotion binding" },
+    { "id": "BASE_RESOLVE_009_TRANSFORMED_TARGET_ACCEPTED", "mutation": "transformed", "expected_valid": true },
+    { "id": "BASE_RESOLVE_010_TRANSFORM_DIGEST_MISMATCH", "mutation": "transformed-digest", "expected_valid": false, "expected_error": "without a trusted same-tree promotion binding" }
   ]
 }

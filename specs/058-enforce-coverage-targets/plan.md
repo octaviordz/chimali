@@ -4,6 +4,8 @@
 
 **Input**: `specs/058-enforce-coverage-targets/spec.md`, including the confirmed percentages and clarification A: risk first across all Tier 1 modules, then coverage deficit among equally risky candidates.
 
+**Owner-authorized comparison amendment (2026-11-29)**: For Feature 065 T162, the protected main target may be measured with AGP 9.5.1 through the controlled transformation defined in `specs/065-security-secret-cleanup/evidence/t162-agp-baseline-method-20261129.md`. Record and verify the original commit and tree separately from the transformed tested tree. This comparison does not establish the effect of the AGP upgrade itself. The existing baseline and evidence remain intact; all coverage floors, regression rules, independent review and guarded publication remain required. The transformed evidence is comparison-only and cannot be promoted as an ordinary integration build.
+
 **Planning status**: Phase 0 research and Phase 1 design complete. Existing threshold/module-list edits are partial, unverified implementation. No fresh baseline, product test run, device run, hosted check, or protection change has been performed in this planning workflow.
 
 **Later policy change (2026-10-28)**: The owner directed removal of the separate BRD §9 100% core-business-logic coverage requirement. References below to preserving that objective record the earlier plan and are superseded by the current BRD. Coverage floors and the hosted-work waiver are unchanged.

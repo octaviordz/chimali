@@ -1,0 +1,91 @@
+{
+  "serial": "2ac6876",
+  "frames": [
+    {
+      "frame": "frame_00.png",
+      "capturedAt": "2026-11-30T03:49:38.9948221-06:00",
+      "assistPreviewPanel": true,
+      "clipboardOverlay": false,
+      "targetWindowFocused": true
+    },
+    {
+      "frame": "frame_01.png",
+      "capturedAt": "2026-11-30T03:49:40.2410452-06:00",
+      "assistPreviewPanel": true,
+      "clipboardOverlay": false,
+      "targetWindowFocused": true
+    },
+    {
+      "frame": "frame_02.png",
+      "capturedAt": "2026-11-30T03:49:41.4254920-06:00",
+      "assistPreviewPanel": true,
+      "clipboardOverlay": false,
+      "targetWindowFocused": true
+    },
+    {
+      "frame": "frame_03.png",
+      "capturedAt": "2026-11-30T03:49:42.5730412-06:00",
+      "assistPreviewPanel": true,
+      "clipboardOverlay": false,
+      "targetWindowFocused": true
+    },
+    {
+      "frame": "frame_04.png",
+      "capturedAt": "2026-11-30T03:49:43.7392457-06:00",
+      "assistPreviewPanel": true,
+      "clipboardOverlay": false,
+      "targetWindowFocused": true
+    },
+    {
+      "frame": "frame_05.png",
+      "capturedAt": "2026-11-30T03:49:44.9024405-06:00",
+      "assistPreviewPanel": true,
+      "clipboardOverlay": false,
+      "targetWindowFocused": true
+    },
+    {
+      "frame": "frame_06.png",
+      "capturedAt": "2026-11-30T03:49:46.0721896-06:00",
+      "assistPreviewPanel": true,
+      "clipboardOverlay": false,
+      "targetWindowFocused": true
+    },
+    {
+      "frame": "frame_07.png",
+      "capturedAt": "2026-11-30T03:49:47.1970530-06:00",
+      "assistPreviewPanel": true,
+      "clipboardOverlay": false,
+      "targetWindowFocused": true
+    },
+    {
+      "frame": "frame_08.png",
+      "capturedAt": "2026-11-30T03:49:48.4087231-06:00",
+      "assistPreviewPanel": true,
+      "clipboardOverlay": false,
+      "targetWindowFocused": true
+    },
+    {
+      "frame": "frame_09.png",
+      "capturedAt": "2026-11-30T03:49:49.5563426-06:00",
+      "assistPreviewPanel": true,
+      "clipboardOverlay": false,
+      "targetWindowFocused": true
+    },
+    {
+      "frame": "frame_10.png",
+      "capturedAt": "2026-11-30T03:49:50.7490109-06:00",
+      "assistPreviewPanel": true,
+      "clipboardOverlay": false,
+      "targetWindowFocused": true
+    },
+    {
+      "frame": "frame_11.png",
+      "capturedAt": "2026-11-30T03:49:51.9141148-06:00",
+      "assistPreviewPanel": true,
+      "clipboardOverlay": false,
+      "targetWindowFocused": true
+    }
+  ],
+  "accessibilityServices": "null",
+  "accessibilityEnabled": "0"
+}

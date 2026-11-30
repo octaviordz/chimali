@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.security.impl.AesEncryptionManagerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-29T09:47:28.174Z" hostname="LOQ15IRX10-3" time="0.019">
+  <properties/>
+  <testcase name="encrypt erases its temporary IV when key initialization fails()" classname="com.chimali.core.security.impl.AesEncryptionManagerTest" time="0.004"/>
+  <testcase name="ciphertext should not be equal to plaintext()" classname="com.chimali.core.security.impl.AesEncryptionManagerTest" time="0.004"/>
+  <testcase name="decrypt with wrong key should throw exception()" classname="com.chimali.core.security.impl.AesEncryptionManagerTest" time="0.004"/>
+  <testcase name="encrypt and decrypt should return original plaintext()" classname="com.chimali.core.security.impl.AesEncryptionManagerTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NordicBleAdvertiserController.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.data.transport</a> &gt; <span class="el_source">NordicBleAdvertiserController.kt</span></div><h1>NordicBleAdvertiserController.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.data.transport
+
+import android.bluetooth.BluetoothAdapter
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
+import android.os.ParcelUuid
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import java.util.UUID
+import java.util.concurrent.TimeoutException
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import no.nordicsemi.android.kotlin.ble.advertiser.BleAdvertiser
+import no.nordicsemi.android.kotlin.ble.advertiser.callback.BleAdvertisingStatus
+import no.nordicsemi.android.kotlin.ble.advertiser.callback.OnAdvertisingSetStarted
+import no.nordicsemi.android.kotlin.ble.advertiser.callback.OnAdvertisingSetStopped
+import no.nordicsemi.android.kotlin.ble.core.advertiser.BleAdvertisingConfig
+import no.nordicsemi.android.kotlin.ble.core.advertiser.BleAdvertisingData
+import no.nordicsemi.android.kotlin.ble.core.advertiser.BleAdvertisingSettings
+
+<span class="fc" id="L31">@Req(&quot;FR-BLE-010&quot;, &quot;TR-BLE-010&quot;)</span>
+<span class="fc" id="L32">class NordicBleAdvertiserController(</span>
+<span class="fc" id="L33">    private val context: Context,</span>
+<span class="fc" id="L34">    private val scope: CoroutineScope,</span>
+<span class="fc" id="L35">    private val advertiserFactory: (Context) -&gt; BleAdvertiser = { BleAdvertiser.create(it) },</span>
+<span class="fc" id="L36">) : BleAdvertiserController {</span>
+    private var advertisingJob: Job? = null
+    private var advertiser: BleAdvertiser? = null
+    private var adapterStateReceiver: BroadcastReceiver? = null
+
+    @Volatile private var advertisingStarted = false
+
+    @Suppress(&quot;TooGenericExceptionCaught&quot;) // Convert Nordic flow failures into a retryable transport startup result.
+    override suspend fun startAdvertising(
+        serviceUuid: UUID,
+        onUnexpectedFailure: (Throwable) -&gt; Unit,
+    ): Result&lt;Unit&gt; =
+<span class="fc" id="L48">        try {</span>
+<span class="pc bpc" id="L49" title="3 of 8 branches missed.">            if (advertisingStarted &amp;&amp; advertisingJob?.isActive == true) return Result.success(Unit)</span>
+
+<span class="fc" id="L51">            val adapterTurnedOff = AtomicBoolean(false)</span>
+<span class="fc" id="L52">            registerAdapterStateReceiver { failure -&gt;</span>
+<span class="fc" id="L53">                adapterTurnedOff.set(true)</span>
+<span class="fc" id="L54">                onUnexpectedFailure(failure)</span>
+<span class="fc" id="L55">            }</span>
+<span class="fc" id="L56">            val adv = advertiserFactory(context)</span>
+<span class="fc" id="L57">            advertiser = adv</span>
+<span class="fc" id="L58">            val config =</span>
+<span class="fc" id="L59">                BleAdvertisingConfig(</span>
+                    settings =
+<span class="fc" id="L61">                        BleAdvertisingSettings(</span>
+<span class="fc" id="L62">                            connectable = true,</span>
+<span class="fc" id="L63">                            legacyMode = true,</span>
+<span class="fc" id="L64">                            scannable = true,</span>
+                        ),
+                    advertiseData =
+<span class="fc" id="L67">                        BleAdvertisingData(</span>
+<span class="fc" id="L68">                            serviceUuid = ParcelUuid(serviceUuid),</span>
+                        ),
+                    // The FIDO service UUID is sufficient for discovery; do not broadcast the
+                    // phone's user-configurable Bluetooth name to nearby scanners.
+<span class="fc" id="L72">                    scanResponseData = BleAdvertisingData(includeDeviceName = false),</span>
+                )
+<span class="fc" id="L74">            val startup = CompletableDeferred&lt;Result&lt;Unit&gt;&gt;()</span>
+<span class="fc" id="L75">            val job =</span>
+<span class="fc" id="L76">                scope.launch {</span>
+<span class="fc" id="L77">                    try {</span>
+<span class="fc" id="L78">                        adv.advertise(config).collect { event -&gt;</span>
+<span class="fc" id="L79">                            when (event) {</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">                                is OnAdvertisingSetStarted -&gt; {</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">                                    if (event.status == BleAdvertisingStatus.ADVERTISE_SUCCESS) {</span>
+<span class="fc" id="L82">                                        advertisingStarted = true</span>
+<span class="fc" id="L83">                                        startup.complete(Result.success(Unit))</span>
+                                    } else {
+<span class="fc" id="L85">                                        startup.complete(</span>
+<span class="fc" id="L86">                                            Result.failure(</span>
+<span class="fc" id="L87">                                                IllegalStateException(</span>
+<span class="fc" id="L88">                                                    &quot;Nordic advertiser failed to start: ${event.status}&quot;,</span>
+                                                ),
+                                            ),
+                                        )
+                                    }
+                                }
+<span class="pc bpc" id="L94" title="1 of 2 branches missed.">                                is OnAdvertisingSetStopped -&gt; {</span>
+<span class="fc" id="L95">                                    advertisingStarted = false</span>
+<span class="fc" id="L96">                                    error(&quot;Nordic advertiser stopped&quot;)</span>
+                                }
+<span class="nc" id="L98">                                else -&gt; Unit</span>
+                            }
+<span class="fc" id="L100">                        }</span>
+<span class="fc" id="L101">                        val failure = IllegalStateException(&quot;Nordic advertiser flow completed&quot;)</span>
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">                        if (!startup.complete(Result.failure(failure))) onUnexpectedFailure(failure)</span>
+<span class="fc" id="L103">                    } catch (e: CancellationException) {</span>
+<span class="fc" id="L104">                        startup.complete(Result.failure(e))</span>
+<span class="fc" id="L105">                        throw e</span>
+<span class="fc" id="L106">                    } catch (e: Exception) {</span>
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">                        if (!startup.complete(Result.failure(e))) onUnexpectedFailure(e)</span>
+<span class="fc" id="L108">                        Logger.e { &quot;NordicBleAdvertiserController: Advertising failed or interrupted&quot; }</span>
+                    }
+<span class="fc" id="L110">                }</span>
+<span class="fc" id="L111">            advertisingJob = job</span>
+<span class="fc" id="L112">            val result =</span>
+<span class="fc" id="L113">                try {</span>
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">                    withTimeoutOrNull(ADVERTISING_START_TIMEOUT_MS) {</span>
+<span class="fc" id="L115">                        startup.await()</span>
+<span class="pc" id="L116">                    } ?: Result.failure(TimeoutException(&quot;Nordic advertiser did not report a start within 5 seconds&quot;))</span>
+<span class="nc" id="L117">                } catch (cancellation: CancellationException) {</span>
+<span class="nc" id="L118">                    job.cancelAndJoin()</span>
+<span class="nc bnc" id="L119" title="All 2 branches missed.">                    if (advertisingJob === job) {</span>
+<span class="nc" id="L120">                        advertisingJob = null</span>
+<span class="nc" id="L121">                        advertiser = null</span>
+<span class="nc" id="L122">                        advertisingStarted = false</span>
+                    }
+<span class="nc" id="L124">                    unregisterAdapterStateReceiver()</span>
+<span class="nc" id="L125">                    throw cancellation</span>
+                }
+<span class="fc bfc" id="L127" title="All 2 branches covered.">            if (result.isFailure) {</span>
+<span class="fc" id="L128">                job.cancelAndJoin()</span>
+<span class="pc bpc" id="L129" title="1 of 2 branches missed.">                if (advertisingJob === job) {</span>
+<span class="fc" id="L130">                    advertisingJob = null</span>
+<span class="fc" id="L131">                    advertiser = null</span>
+<span class="fc" id="L132">                    advertisingStarted = false</span>
+                }
+<span class="fc" id="L134">                unregisterAdapterStateReceiver()</span>
+<span class="pc bpc" id="L135" title="1 of 2 branches missed.">            } else if (adapterTurnedOff.get()) {</span>
+<span class="nc" id="L136">                val failure = IllegalStateException(&quot;Bluetooth adapter turned off during BLE startup&quot;)</span>
+<span class="nc" id="L137">                stopAdvertising()</span>
+<span class="nc" id="L138">                stopObservingAdapterState()</span>
+<span class="nc" id="L139">                return Result.failure(failure)</span>
+            }
+<span class="fc" id="L141">            result</span>
+<span class="fc" id="L142">        } catch (e: SecurityException) {</span>
+<span class="fc" id="L143">            stopAdvertising()</span>
+<span class="fc" id="L144">            stopObservingAdapterState()</span>
+<span class="fc" id="L145">            Logger.e { &quot;NordicBleAdvertiserController: Failed to start advertising&quot; }</span>
+<span class="fc" id="L146">            Result.failure(e)</span>
+<span class="fc" id="L147">        } catch (e: IllegalArgumentException) {</span>
+<span class="fc" id="L148">            stopAdvertising()</span>
+<span class="fc" id="L149">            stopObservingAdapterState()</span>
+<span class="fc" id="L150">            Logger.e { &quot;NordicBleAdvertiserController: Failed to start advertising&quot; }</span>
+<span class="fc" id="L151">            Result.failure(e)</span>
+<span class="fc" id="L152">        } catch (e: IllegalStateException) {</span>
+<span class="fc" id="L153">            stopAdvertising()</span>
+<span class="fc" id="L154">            stopObservingAdapterState()</span>
+<span class="fc" id="L155">            Logger.e { &quot;NordicBleAdvertiserController: Failed to start advertising&quot; }</span>
+<span class="fc" id="L156">            Result.failure(e)</span>
+<span class="fc" id="L157">        }</span>
+
+    override fun stopAdvertising() {
+<span class="fc bfc" id="L160" title="All 2 branches covered.">        advertisingJob?.cancel()</span>
+<span class="fc" id="L161">        advertisingJob = null</span>
+<span class="fc" id="L162">        advertiser = null</span>
+<span class="fc" id="L163">        advertisingStarted = false</span>
+<span class="fc" id="L164">    }</span>
+
+    override fun stopObservingAdapterState() {
+<span class="fc" id="L167">        unregisterAdapterStateReceiver()</span>
+<span class="fc" id="L168">    }</span>
+
+    private fun registerAdapterStateReceiver(onUnexpectedFailure: (Throwable) -&gt; Unit) {
+<span class="fc" id="L171">        unregisterAdapterStateReceiver()</span>
+<span class="fc" id="L172">        val receiver =</span>
+<span class="fc" id="L173">            object : BroadcastReceiver() {</span>
+                override fun onReceive(
+                    context: Context?,
+                    intent: Intent?,
+                ) {
+<span class="pc bpc" id="L178" title="2 of 4 branches missed.">                    if (intent?.action != BluetoothAdapter.ACTION_STATE_CHANGED) return</span>
+<span class="fc" id="L179">                    val state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR)</span>
+<span class="pc bpc" id="L180" title="1 of 4 branches missed.">                    if (state != BluetoothAdapter.STATE_TURNING_OFF &amp;&amp; state != BluetoothAdapter.STATE_OFF) return</span>
+
+<span class="fc" id="L182">                    advertisingStarted = false</span>
+<span class="fc" id="L183">                    val failure = IllegalStateException(&quot;Bluetooth adapter turned off during BLE advertising&quot;)</span>
+<span class="fc" id="L184">                    onUnexpectedFailure(failure)</span>
+<span class="fc" id="L185">                    stopAdvertising()</span>
+<span class="fc" id="L186">                }</span>
+            }
+<span class="fc" id="L188">        val filter = IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED)</span>
+<span class="fc bfc" id="L189" title="All 2 branches covered.">        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.TIRAMISU) {</span>
+            // Bluetooth may broadcast from a privileged UID. Android protects ACTION_STATE_CHANGED,
+            // so EXPORTED receives that system event without accepting app-forged broadcasts.
+<span class="fc" id="L192">            context.registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED)</span>
+        } else {
+<span class="fc" id="L194">            context.registerReceiver(receiver, filter)</span>
+        }
+<span class="fc" id="L196">        adapterStateReceiver = receiver</span>
+<span class="fc" id="L197">    }</span>
+
+    private fun unregisterAdapterStateReceiver() {
+<span class="fc bfc" id="L200" title="All 2 branches covered.">        val receiver = adapterStateReceiver ?: return</span>
+<span class="fc" id="L201">        adapterStateReceiver = null</span>
+<span class="fc" id="L202">        try {</span>
+<span class="fc" id="L203">            context.unregisterReceiver(receiver)</span>
+<span class="nc" id="L204">        } catch (_: IllegalArgumentException) {</span>
+            // The receiver may already have been removed by Android during teardown.
+        }
+<span class="fc" id="L207">    }</span>
+
+    private companion object {
+        const val ADVERTISING_START_TIMEOUT_MS = 5_000L
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

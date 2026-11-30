@@ -47,7 +47,22 @@
       "expected_error": "full SHA-256 digest"
     },
     {
-      "id": "BASE_INDEX_007_INVALID_TARGET_COMMIT_FORMAT",
+      "id": "BASE_INDEX_007_TRANSFORMED_WITH_SEPARATE_IDENTITIES",
+      "index": { "provenance": "TransformedTargetComparison", "target_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "target_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "tested_tree": "cccccccccccccccccccccccccccccccccccccccc", "transform_record_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "run_id": "run-1", "bundle_path": "runs/run-1", "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+      "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "actual_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected_valid": true
+    },
+    {
+      "id": "BASE_INDEX_008_TRANSFORMED_MISSING_RECORD_DIGEST",
+      "index": { "provenance": "TransformedTargetComparison", "target_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "target_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "tested_tree": "cccccccccccccccccccccccccccccccccccccccc", "run_id": "run-1", "bundle_path": "runs/run-1", "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+      "expected_target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "actual_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected_valid": false,
+      "expected_error": "transform record digest"
+    },
+    {
+      "id": "BASE_INDEX_009_INVALID_TARGET_COMMIT_FORMAT",
       "index": { "provenance": "ArchivedAcceptedRun", "target_commit": "main", "run_id": "run-1", "bundle_path": "runs/run-1", "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
       "expected_target": "main",
       "actual_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",

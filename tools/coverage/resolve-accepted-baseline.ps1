@@ -34,7 +34,48 @@ try {
     $candidateManifest = Read-SafeJson -Path $candidateManifestPath
     if ([string]$index.run_id -cne [string]$baselineManifest.run_id) { throw 'Accepted baseline index run_id does not match its bundle manifest' }
     $baselineSourceCommit = [string]$baselineManifest.git.source_commit
-    if ($baselineSourceCommit -cne $ExpectedTargetCommit) {
+    if ([string]$index.provenance -ceq 'TransformedTargetComparison' -or $baselineSourceCommit -cne $ExpectedTargetCommit) {
+        $transform = $baselineManifest.git.target_transform
+        $transformCheck = if ($transform) { Test-TargetTransformRecord -Record $transform } else { @{ IsValid = $false; Errors = @('Transform record is missing') } }
+        $resolutionPath = Join-Path $baselineRoot 'toolchain-resolution.txt'
+        $resolutionArtifact = @($baselineManifest.artifacts | Where-Object { [string]$_.path -ceq 'toolchain-resolution.txt' })
+        $resolvedAgp = if ($resolutionArtifact.Count -eq 1 -and (Test-Path -LiteralPath $resolutionPath -PathType Leaf) -and
+            (Get-FileSha256 -Path $resolutionPath) -ceq [string]$resolutionArtifact[0].sha256) {
+            Get-ResolvedAndroidGradlePluginVersion -ReportText (Get-Content -LiteralPath $resolutionPath -Raw)
+        } else { $null }
+        $refreshRecord = $null
+        $refreshRecordPath = $null
+        if ([string]$index.refresh_record_path -and [string]$index.refresh_record_digest -match '^[0-9a-fA-F]{64}$' -and
+            [string]$index.refresh_record_path -notmatch '(^|[/\\])\.\.([/\\]|$)' -and -not [System.IO.Path]::IsPathRooted([string]$index.refresh_record_path)) {
+            $refreshRecordPath = [System.IO.Path]::GetFullPath((Join-Path $root ([string]$index.refresh_record_path)))
+            if ($refreshRecordPath.StartsWith($rootPrefix,[System.StringComparison]::OrdinalIgnoreCase) -and
+                (Test-Path -LiteralPath $refreshRecordPath -PathType Leaf) -and
+                (Get-FileSha256 -Path $refreshRecordPath) -ceq [string]$index.refresh_record_digest) {
+                $refreshRecord = Read-SafeJson -Path $refreshRecordPath
+            }
+        }
+        $transformedBaseline = [string]$index.provenance -ceq 'TransformedTargetComparison' -and
+            [string]$baselineManifest.purpose -ceq 'Comparison' -and
+            $transformCheck.IsValid -and
+            [string]$index.target_commit -ceq $ExpectedTargetCommit -and
+            [string]$index.target_tree -ceq [string]$baselineManifest.git.original_target_tree -and
+            [string]$baselineManifest.git.original_target_commit -ceq $ExpectedTargetCommit -and
+            [string]$transform.original_commit -ceq $ExpectedTargetCommit -and
+            [string]$transform.tested_commit -ceq $baselineSourceCommit -and
+            [string]$transform.tested_tree -ceq [string]$baselineManifest.git.source_tree -and
+            [string]$index.tested_commit -ceq $baselineSourceCommit -and
+            [string]$index.tested_tree -ceq [string]$baselineManifest.git.source_tree -and
+            [string]$baselineManifest.git.tested_tree -ceq [string]$index.tested_tree -and
+            [string]$index.transform_record_digest -ceq [string]$transform.record_sha256 -and
+            [string]$baselineManifest.toolchain.android_gradle_plugin -ceq '9.5.1' -and $resolvedAgp -ceq '9.5.1' -and
+            [string]$index.refresh_method -ceq 'OwnerReviewedAgp951TransformedTargetRefresh' -and
+            [string]$refreshRecord.review_type -ceq 'AcceptedTargetRefresh' -and
+            [string]$refreshRecord.refresh_method -ceq 'OwnerReviewedAgp951TransformedTargetRefresh' -and
+            [string]$refreshRecord.target_commit -ceq $ExpectedTargetCommit -and
+            [string]$refreshRecord.target_tree -ceq [string]$index.target_tree -and
+            [string]$refreshRecord.tested_tree -ceq [string]$index.tested_tree -and
+            [string]$refreshRecord.transform_record_digest -ceq [string]$index.transform_record_digest
+        if (-not $transformedBaseline) {
         $sameTreePromotion = [string]$index.provenance -ceq 'ArchivedAcceptedRun' -and
             [string]$index.tested_commit -ceq $baselineSourceCommit -and
             [string]$index.integrated_commit -ceq $ExpectedTargetCommit -and
@@ -45,6 +86,7 @@ try {
             [string]$baselineManifest.git.source_tree -ceq [string]$index.tested_tree -and
             [string]$index.tested_tree -ceq [string]$index.target_tree
         if (-not $sameTreePromotion) { throw 'Accepted baseline source commit differs from the exact candidate target without a trusted same-tree promotion binding' }
+        }
     }
     if ([string]$candidateManifest.purpose -cne 'Candidate' -or [string]$candidateManifest.git.target_commit -cne $ExpectedTargetCommit) {
         throw 'Candidate bundle is not bound to the exact expected target commit'

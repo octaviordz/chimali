@@ -149,6 +149,11 @@ if (-not (Test-Path $manifestPath)) {
 $manifest = Read-SafeJson -Path $manifestPath
 $manifestDigest = Get-FileSha256 -Path $manifestPath
 $runId = $manifest.run_id
+$hasTransformedTarget = $null -ne $manifest.git.target_transform
+if ($hasTransformedTarget -and -not $RefreshAcceptedTarget) {
+    Write-CoverageError 'Transformed-target evidence is comparison-only and cannot enter ordinary, initial, manual, or integration promotion.'
+    exit 3
+}
 $testedCommit = [string]$manifest.git.source_commit
 $testedTree = [string]$manifest.git.source_tree
 
@@ -929,6 +934,9 @@ try {
             reviewer_permission = [string]$targetRefresh.review.permission
             target_commit = [string]$targetRefresh.target_commit
             target_tree = [string]$targetRefresh.target_tree
+            tested_tree = [string]$manifest.git.source_tree
+            refresh_method = if ($manifest.git.target_transform) { 'OwnerReviewedAgp951TransformedTargetRefresh' } else { 'OwnerReviewedSameTreeMeasurementRefresh' }
+            transform_record_digest = if ($manifest.git.target_transform) { [string]$manifest.git.target_transform.record_sha256 } else { $null }
             measurement_fingerprint = [string]$manifest.measurement_fingerprint
             prior_index_digest = [string]$targetRefresh.index_digest
             review_record_path = "assessments/$runId/target-refresh-review.json"
@@ -1036,7 +1044,7 @@ try {
             tested_commit = [string]$manifest.git.source_commit
             integrated_commit = [string]$targetRefresh.target_commit
             target_tree = [string]$targetRefresh.target_tree
-            tested_tree = [string]$manifest.git.source_tree
+            tested_tree = [string]$manifest.git.tested_tree
             target_commit = [string]$targetRefresh.target_commit
             run_id = $runId
             archive_branch = $EvidenceBranch
@@ -1046,9 +1054,10 @@ try {
             prior_index_digest = [string]$targetRefresh.index_digest
             refresh_record_path = "assessments/$runId/target-refresh-acceptance.json"
             refresh_record_digest = $refreshAcceptanceRecordDigest
-            refresh_method = 'OwnerReviewedSameTreeMeasurementRefresh'
+            refresh_method = if ($manifest.git.target_transform) { 'OwnerReviewedAgp951TransformedTargetRefresh' } else { 'OwnerReviewedSameTreeMeasurementRefresh' }
+            transform_record_digest = if ($manifest.git.target_transform) { [string]$manifest.git.target_transform.record_sha256 } else { $null }
             promoted_at = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
-            provenance = 'MeasuredAcceptedTarget'
+            provenance = if ($manifest.git.target_transform) { 'TransformedTargetComparison' } else { 'MeasuredAcceptedTarget' }
         }
         $acceptedIndex | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $acceptedIndexPath -Encoding utf8
     }
@@ -1310,11 +1319,13 @@ try {
     }
     if ($RefreshAcceptedTarget) {
         $receipt | Add-Member -MemberType NoteProperty -Name 'promoted_as_accepted_target' -Value $true
-        $receipt | Add-Member -MemberType NoteProperty -Name 'refresh_method' -Value 'OwnerReviewedSameTreeMeasurementRefresh'
+        $receipt | Add-Member -MemberType NoteProperty -Name 'refresh_method' -Value ([string]$acceptedIndex.refresh_method)
         $receipt | Add-Member -MemberType NoteProperty -Name 'prior_run_id' -Value ([string]$targetRefresh.prior_run_id)
         $receipt | Add-Member -MemberType NoteProperty -Name 'prior_index_digest' -Value ([string]$targetRefresh.index_digest)
         $receipt | Add-Member -MemberType NoteProperty -Name 'refresh_record_path' -Value "assessments/$runId/target-refresh-acceptance.json"
         $receipt | Add-Member -MemberType NoteProperty -Name 'refresh_record_digest' -Value $refreshAcceptanceRecordDigest
+        $receipt | Add-Member -MemberType NoteProperty -Name 'tested_tree' -Value ([string]$manifest.git.source_tree)
+        $receipt | Add-Member -MemberType NoteProperty -Name 'transform_record_digest' -Value ([string]$acceptedIndex.transform_record_digest)
         $receipt | Add-Member -MemberType NoteProperty -Name 'integrated_commit' -Value ([string]$targetRefresh.target_commit)
         $receipt | Add-Member -MemberType NoteProperty -Name 'integrated_tree' -Value ([string]$targetRefresh.target_tree)
         $receipt | Add-Member -MemberType NoteProperty -Name 'hosted_check' -Value 'Unverified'

@@ -27,6 +27,8 @@ try {
         ,@{ Name='marker-cleanup-unknown-outcome'; Case='scheduled-attempt'; Outcome='ClearRejected'; Clip='marker-match'; TestCleanupOutcome='future-outcome'; CleanupClip='absent'; CleanupStatus='unverified'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Observed' }
         ,@{ Name='marker-cleanup-inconsistent-outcome'; Case='scheduled-attempt'; Outcome='ClearRejected'; Clip='marker-match'; TestCleanupOutcome='skipped-replaced-or-absent'; CleanupClip='marker-match'; CleanupStatus='unverified'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Observed' }
         ,@{ Name='marker-cleanup-observer-failure'; Case='scheduled-attempt'; Outcome='ClearRejected'; Clip='marker-match'; TestCleanupFailureCode='ObserverResultUnavailable'; CleanupStatus='unverified'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Unverified' }
+        ,@{ Name='process-termination-confirmed'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Passed'; TargetBackgroundConfirmed=$true; TargetPidAfterKill=$null }
+        ,@{ Name='process-termination-unconfirmed'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Unverified'; TargetBackgroundConfirmed=$true; TargetPidAfterKill=1234 }
     )
     foreach ($case in $cases) {
         $gen = if ($case.Case -eq 'repeat-copy') { 11 } else { 10 }
@@ -38,7 +40,7 @@ try {
         $predecessor = if ($case.Pred) { [ordered]@{ runId=$case.Name; generation=10; scheduledElapsedMs=30001; outcome=$case.Pred } } else { $null }
         $observer = if ($case.Clip) { [ordered]@{ runId=$case.Name; classification=$case.Clip; observedElapsedMs=31000; capabilityControl='passed'; cleanupOutcome='not-requested'; observerPid=4231 } } else { $null }
         $cleanupRecord = if ($case.TestCleanupOutcome) { [ordered]@{runId=$case.Name; classification=$case.CleanupClip; cleanupOutcome=$case.TestCleanupOutcome; observerPid=4231} } else { [ordered]@{runId=$case.Name; classification=$case.Clip; cleanupOutcome='skipped-ownership-unavailable'; observerPid=4231} }
-        $input = [ordered]@{ RunId=$case.Name; Case=$case.Case; TargetReady=$ready; TargetReadyRepeat=$readyRepeat; TargetReceipt=$receipt; PredecessorReceipt=$predecessor; PredecessorReadFailure=$case.ReadFailure; ObserverRecord=$observer; TestCleanupRecord=$cleanupRecord; TestCleanupFailureCode=$case.TestCleanupFailureCode; InjectedFailureCode=$case.Failure; AttemptObserved=$true; CleanupSucceeded=$case.Cleanup }
+        $input = [ordered]@{ RunId=$case.Name; Case=$case.Case; TargetReady=$ready; TargetReadyRepeat=$readyRepeat; TargetReceipt=$receipt; PredecessorReceipt=$predecessor; PredecessorReadFailure=$case.ReadFailure; ObserverRecord=$observer; TestCleanupRecord=$cleanupRecord; TestCleanupFailureCode=$case.TestCleanupFailureCode; InjectedFailureCode=$case.Failure; TargetBackgroundConfirmed=$case.TargetBackgroundConfirmed; TargetPidAfterKill=$case.TargetPidAfterKill; AttemptObserved=$true; CleanupSucceeded=$case.Cleanup }
         $inputPath = Join-Path $testRoot ($case.Name + '.input.json')
         $outputDir = Join-Path $testRoot $case.Name
         [IO.File]::WriteAllText($inputPath,($input|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
@@ -57,6 +59,8 @@ try {
             'predecessor-mismatch' { 'Failed (scoped clipboard behavior assertion)' }
             'cleanup-failure' { 'Unverified (synthetic cleanup failed)' }
             'marker-cleanup-observer-failure' { 'Unverified (controller or observation failure)'; break }
+            'process-termination-confirmed' { 'Passed (ordinary background process kill observer case)' }
+            'process-termination-unconfirmed' { 'Unverified (controller or observation failure)' }
             { $_ -like 'marker-cleanup-*' } { 'Observed (automatic clear rejected; clipboard independently observed as marker-match)'; break }
             default { 'Unverified (controller or observation failure)' }
         }
@@ -67,21 +71,30 @@ try {
             'predecessor-unreadable' { 'PredecessorReceiptUnavailable' }
             'cleanup-failure' { 'SyntheticCleanupFailed' }
             'marker-cleanup-observer-failure' { 'ObserverResultUnavailable' }
+            'process-termination-unconfirmed' { 'TargetProcessTerminationFailed' }
             default { $case.Failure }
         }
         $expectedBehavior = $case.Name -in @('clear-marker-retained','predecessor-mismatch')
-        $expectedTiming = if ($case.Name -in @('predecessor-mismatch','predecessor-missing','predecessor-unreadable')) { 'unavailable' } else { 'Verified' }
+        $expectedTiming = if ($case.Name -in @('predecessor-mismatch','predecessor-missing','predecessor-unreadable') -or $case.Case -eq 'process-termination') { 'unavailable' } else { 'Verified' }
         if ($record.status -ne $expectedStatus -or $record.failureCode -ne $expectedFailure -or
             $record.behaviorFailure -ne $expectedBehavior -or $record.timingVerification -ne $expectedTiming) {
             throw "Disposition mismatch for $($case.Name): $($record | ConvertTo-Json -Compress -Depth 8)"
         }
-        if (($record.targetOutcome | ConvertTo-Json -Compress -Depth 8) -ne ($receipt | ConvertTo-Json -Compress -Depth 8)) { throw "Candidate receipt changed for $($case.Name)" }
+        $terminationCase = $case.Case -eq 'process-termination'
+        if (-not $terminationCase -and ($record.targetOutcome | ConvertTo-Json -Compress -Depth 8) -ne ($receipt | ConvertTo-Json -Compress -Depth 8)) { throw "Candidate receipt changed for $($case.Name)" }
         if (($record.supersededOutcome | ConvertTo-Json -Compress -Depth 8) -ne ($predecessor | ConvertTo-Json -Compress -Depth 8)) { throw "Predecessor receipt changed for $($case.Name)" }
-        if ($case.Name -notin @('predecessor-mismatch','predecessor-missing','predecessor-unreadable','observer-unavailable') -and
+        if ($case.Name -notin @('predecessor-mismatch','predecessor-missing','predecessor-unreadable','observer-unavailable','process-termination-unconfirmed') -and
             ($record.observation | ConvertTo-Json -Compress -Depth 8) -ne ($observer | ConvertTo-Json -Compress -Depth 8)) { throw "Observer record changed for $($case.Name)" }
-        $early = $case.Name -in @('predecessor-mismatch','predecessor-missing','predecessor-unreadable','observer-unavailable')
-        if ($record.status -notlike "$($case.Expected)*" -or $record.targetOutcome.generation -ne $gen -or $record.targetOutcome.runId -ne $case.Name -or ($record.observation.classification -ne $(if ($early) {$null} else {$case.Clip})) -or $record.cleanupSucceeded -ne $case.Cleanup) { throw "Bad emitted JSON for $($case.Name): $($record.status)" }
+        $early = $case.Name -in @('predecessor-mismatch','predecessor-missing','predecessor-unreadable','observer-unavailable','process-termination-unconfirmed')
+        if ($record.status -notlike "$($case.Expected)*" -or (-not $terminationCase -and ($record.targetOutcome.generation -ne $gen -or $record.targetOutcome.runId -ne $case.Name)) -or ($record.observation.classification -ne $(if ($early) {$null} else {$case.Clip})) -or $record.cleanupSucceeded -ne $case.Cleanup) { throw "Bad emitted JSON for $($case.Name): $($record.status)" }
         if ($case.Failure -and $record.failureCode -ne $case.Failure) { throw "Failure code lost for $($case.Name)" }
+        if ($case.Case -eq 'process-termination') {
+            $expectedKilled = $case.Name -eq 'process-termination-confirmed'
+            if ($record.targetBackgroundConfirmed -ne $true -or $record.targetProcessKillRequested -ne $true -or
+                $record.targetProcessKilled -ne $expectedKilled -or $record.targetForceStopped -ne $false) {
+                throw "Ordinary process termination provenance mismatch for $($case.Name)."
+            }
+        }
         if ($case.Name -eq 'predecessor-mismatch' -and ($record.failureCode -ne 'ScopedClipboardBehaviorFailure' -or $record.behaviorFailure -ne $true -or $record.timingVerification -ne 'unavailable')) { throw 'Predecessor mismatch disposition lost.' }
         if ($case.Name -in @('predecessor-missing','predecessor-unreadable') -and ($record.failureCode -ne 'PredecessorReceiptUnavailable' -or $record.behaviorFailure -ne $false -or $record.timingVerification -ne 'unavailable')) { throw 'Unavailable predecessor disposition lost.' }
         "PASS $($case.Name): $($record.status)"

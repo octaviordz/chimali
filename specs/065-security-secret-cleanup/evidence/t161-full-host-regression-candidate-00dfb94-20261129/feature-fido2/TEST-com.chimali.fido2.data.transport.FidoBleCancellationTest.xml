@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.transport.FidoBleCancellationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-29T09:49:06.386Z" hostname="LOQ15IRX10-3" time="0.047">
+  <properties/>
+  <testcase name="unexpected CTAP operation failure returns a CTAP error to the connected host()" classname="com.chimali.fido2.data.transport.FidoBleCancellationTest" time="0.01"/>
+  <testcase name="malformed CANCEL with non-zero payload is rejected with ERR_INVALID_LEN()" classname="com.chimali.fido2.data.transport.FidoBleCancellationTest" time="0.005"/>
+  <testcase name="missing notification callback triggers onSessionStalled at 5 seconds()" classname="com.chimali.fido2.data.transport.FidoBleCancellationTest" time="0.004"/>
+  <testcase name="Bluetooth loss cancels active request, clears the session, and exposes retryable error()" classname="com.chimali.fido2.data.transport.FidoBleCancellationTest" time="0.007"/>
+  <testcase name="valid CANCEL bypasses BUSY state, cancels in-flight operation, and sends no response()" classname="com.chimali.fido2.data.transport.FidoBleCancellationTest" time="0.006"/>
+  <testcase name="teardown erases tracked packet and retained notification buffers()" classname="com.chimali.fido2.data.transport.FidoBleCancellationTest" time="0.006"/>
+  <testcase name="notification queue rejects packets exceeding maximum capacity()" classname="com.chimali.fido2.data.transport.FidoBleCancellationTest" time="0.005"/>
+  <system-out><![CDATA[Info: BleSessionOwner: FIDO2 revision 0x20 selected
+Debug: BleSessionOwner: Notifications enabled=true
+Debug: FIDO BLE diagnostic started operation=GetInfo
+Error: BleGattTransport: CTAP operation failed; returning CTAP2_ERR_OTHER
+Info: FIDO BLE diagnostic completed operation=GetInfo elapsedMs=0 terminalNotificationAcknowledged=true
+Debug: BleSessionOwner: Disconnected, session generation incremented to 2
+Info: BleSessionOwner: FIDO2 revision 0x20 selected
+Debug: BleSessionOwner: Notifications enabled=true
+Warn: BleGattTransport: Malformed CMD_CANCEL with non-empty payload
+Debug: BleSessionOwner: Disconnected, session generation incremented to 2
+Info: BleSessionOwner: FIDO2 revision 0x20 selected
+Debug: BleSessionOwner: Notifications enabled=true
+Error: BleNotificationWriter: Notification timed out after 5000ms
+Debug: BleSessionOwner: Disconnected, session generation incremented to 2
+Info: BleSessionOwner: FIDO2 revision 0x20 selected
+Debug: BleSessionOwner: Notifications enabled=true
+Debug: FIDO BLE diagnostic started operation=GetAssertion
+Error: BleGattTransport: Bluetooth became unavailable during an active BLE session
+Debug: BleSessionOwner: Disconnected, session generation incremented to 2
+Info: BleGattTransport: In-flight CTAP command was cancelled
+Info: BleSessionOwner: FIDO2 revision 0x20 selected
+Debug: BleSessionOwner: Notifications enabled=true
+Debug: FIDO BLE diagnostic started operation=MakeCredential
+Warn: BleGattTransport: Busy; rejecting overlapping CMD_MSG
+Info: BleGattTransport: CMD_CANCEL received; cancelling current operation
+Info: BleGattTransport: In-flight CTAP command was cancelled
+Debug: BleSessionOwner: Disconnected, session generation incremented to 2
+Info: BleSessionOwner: FIDO2 revision 0x20 selected
+Debug: BleSessionOwner: Notifications enabled=true
+Debug: BleSessionOwner: Disconnected, session generation incremented to 2
+Info: BleSessionOwner: FIDO2 revision 0x20 selected
+Debug: BleSessionOwner: Notifications enabled=true
+Warn: BleNotificationWriter: Queue capacity exceeded (1200 + 50 > 1224); aborting session
+Debug: BleSessionOwner: Disconnected, session generation incremented to 2
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

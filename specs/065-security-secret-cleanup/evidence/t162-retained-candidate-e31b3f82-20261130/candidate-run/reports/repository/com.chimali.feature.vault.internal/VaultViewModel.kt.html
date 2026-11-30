@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VaultViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.feature.vault.internal</a> &gt; <span class="el_source">VaultViewModel.kt</span></div><h1>VaultViewModel.kt</h1><pre class="source lang-java linenums">package com.chimali.feature.vault.internal
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.chimali.core.clipboard.ClipboardError
+import com.chimali.core.clipboard.ClipboardManagerService
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.common.result.DomainError
+import com.chimali.core.common.result.Outcome
+import com.chimali.feature.vault.api.VaultIntent
+import com.chimali.feature.vault.api.VaultItem
+import com.chimali.feature.vault.api.VaultMutationState
+import com.chimali.feature.vault.api.VaultService
+import com.chimali.feature.vault.api.VaultState
+import com.chimali.feature.vault.api.VaultType
+import com.chimali.feature.vault.internal.crypto.VaultCryptoService
+import com.chimali.feature.vault.internal.payload.CreditCardPayload
+import com.chimali.feature.vault.internal.payload.PasswordPayload
+import com.chimali.feature.vault.internal.payload.SecureNotePayload
+import com.chimali.feature.vault.internal.payload.SensitivePayload
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+private const val SAFE_VAULT_ERROR_MESSAGE = &quot;Unable to complete the requested vault operation.&quot;
+
+<span class="fc" id="L35">class VaultViewModel(</span>
+<span class="fc" id="L36">    private val vaultService: VaultService,</span>
+<span class="fc" id="L37">    private val clipboardManager: ClipboardManagerService,</span>
+<span class="fc" id="L38">    private val vaultCryptoService: VaultCryptoService,</span>
+) : ViewModel() {
+<span class="fc" id="L40">    private val _state = MutableStateFlow(VaultState())</span>
+<span class="fc" id="L41">    val state: StateFlow&lt;VaultState&gt; = _state.asStateFlow()</span>
+
+    private var submissionJob: Job? = null
+    private var activeSubmission: SensitivePayload? = null
+    private var retryId: UUID? = null
+    private var detailGeneration = 0L
+    private var itemLoadGeneration = 0L
+    private var labelLoadGeneration = 0L
+<span class="fc" id="L49">    private val clipboardReceipts = ConcurrentHashMap.newKeySet&lt;Long&gt;()</span>
+
+    fun processIntent(intent: VaultIntent) {
+<span class="fc" id="L52">        when (intent) {</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">            is VaultIntent.LoadItems -&gt; loadItems(intent)</span>
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">            is VaultIntent.SaveItem -&gt; saveItem(intent)</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">            is VaultIntent.LoadLabels -&gt; loadLabels()</span>
+<span class="pc bpc" id="L56" title="1 of 2 branches missed.">            is VaultIntent.CreateLabel -&gt; createLabel(intent)</span>
+<span class="pc bpc" id="L57" title="1 of 2 branches missed.">            is VaultIntent.DeleteLabel -&gt; deleteLabel(intent)</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">            is VaultIntent.SavePassword -&gt; savePassword(intent)</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">            is VaultIntent.SaveCreditCard -&gt; saveCreditCard(intent)</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">            is VaultIntent.SaveSecureNote -&gt; saveSecureNote(intent)</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">            is VaultIntent.DeleteItem -&gt; deleteItem(intent)</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">            is VaultIntent.DecryptItem -&gt; decryptItem(intent)</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">            VaultIntent.ClearSelectedItem -&gt; clearSelectedItem()</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">            VaultIntent.ClearListData -&gt; clearListData()</span>
+<span class="pc bpc" id="L65" title="1 of 2 branches missed.">            VaultIntent.ResetMutation -&gt; {</span>
+<span class="nc" id="L66">                retryId = null</span>
+<span class="nc" id="L67">                _state.update { it.copy(mutationState = VaultMutationState.IDLE) }</span>
+            }
+<span class="fc bfc" id="L69" title="All 2 branches covered.">            VaultIntent.AbandonMutation -&gt; abandonMutation()</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">            VaultIntent.ClearClipboard -&gt; clearClipboard()</span>
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">            VaultIntent.ClearCopyMessage -&gt; _state.update { it.copy(copyMessage = null) }</span>
+<span class="fc" id="L72">            is VaultIntent.CopyPassword -&gt; copyPassword(intent.password)</span>
+        }
+<span class="fc" id="L74">    }</span>
+
+    private fun loadItems(intent: VaultIntent.LoadItems) {
+<span class="fc" id="L77">        val generation = ++itemLoadGeneration</span>
+<span class="fc" id="L78">        viewModelScope.launch {</span>
+<span class="fc" id="L79">            _state.update { it.copy(isLoading = true, errorMessage = null, selectedLabelId = intent.filterLabelId) }</span>
+<span class="fc" id="L80">            when (val result = vaultService.getItems(intent.filterLabelId)) {</span>
+<span class="pc bpc" id="L81" title="1 of 2 branches missed.">                is Outcome.Success -&gt; {</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">                    if (generation == itemLoadGeneration) {</span>
+<span class="fc" id="L83">                        replaceItems(result.data)</span>
+                    } else {
+<span class="fc" id="L85">                        result.data.forEach(VaultItem::clearMemory)</span>
+                    }
+                }
+<span class="nc" id="L88">                is Outcome.Error -&gt; {</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">                    if (generation == itemLoadGeneration) {</span>
+<span class="nc" id="L90">                        _state.update {</span>
+<span class="nc" id="L91">                            it.copy(isLoading = false, errorMessage = SAFE_VAULT_ERROR_MESSAGE)</span>
+                        }
+                    }
+                }
+            }
+<span class="fc" id="L96">        }</span>
+<span class="fc" id="L97">    }</span>
+
+    private fun saveItem(intent: VaultIntent.SaveItem) {
+<span class="nc bnc" id="L100" title="All 2 branches missed.">        if (_state.value.mutationState == VaultMutationState.PENDING) return</span>
+<span class="nc" id="L101">        viewModelScope.launch {</span>
+<span class="nc" id="L102">            _state.update {</span>
+<span class="nc" id="L103">                it.copy(</span>
+<span class="nc" id="L104">                    isLoading = true,</span>
+<span class="nc" id="L105">                    errorMessage = null,</span>
+<span class="nc" id="L106">                    mutationState = VaultMutationState.PENDING,</span>
+<span class="nc" id="L107">                )</span>
+            }
+<span class="nc" id="L109">            try {</span>
+<span class="nc" id="L110">                when (vaultService.saveItem(intent.item)) {</span>
+<span class="nc bnc" id="L111" title="All 2 branches missed.">                    is Outcome.Success -&gt; {</span>
+<span class="nc" id="L112">                        _state.update { it.copy(mutationState = VaultMutationState.SUCCEEDED) }</span>
+<span class="nc" id="L113">                        reloadItems()</span>
+                    }
+<span class="nc" id="L115">                    is Outcome.Error -&gt;</span>
+<span class="nc" id="L116">                        _state.update {</span>
+<span class="nc" id="L117">                            it.copy(</span>
+<span class="nc" id="L118">                                isLoading = false,</span>
+<span class="nc" id="L119">                                errorMessage = SAFE_VAULT_ERROR_MESSAGE,</span>
+<span class="nc" id="L120">                                mutationState = VaultMutationState.FAILED,</span>
+<span class="nc" id="L121">                            )</span>
+                        }
+                }
+            } finally {
+<span class="nc" id="L125">                intent.item.clearMemory()</span>
+            }
+<span class="nc" id="L127">        }</span>
+<span class="nc" id="L128">    }</span>
+
+    /** FR-VAULT-026: completion handlers also cover jobs cancelled before their body starts. */
+    private fun launchSubmission(
+        payload: SensitivePayload,
+        save: suspend () -&gt; Unit,
+    ) {
+<span class="fc bfc" id="L135" title="All 2 branches covered.">        if (_state.value.mutationState == VaultMutationState.PENDING) {</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">            if (payload !== activeSubmission) payload.clearMemory()</span>
+<span class="fc" id="L137">            return</span>
+        }
+<span class="fc" id="L139">        activeSubmission = payload</span>
+<span class="fc" id="L140">        _state.update { it.copy(isLoading = true, errorMessage = null, mutationState = VaultMutationState.PENDING) }</span>
+<span class="fc" id="L141">        submissionJob =</span>
+<span class="fc" id="L142">            viewModelScope.launch { save() }.also { job -&gt;</span>
+<span class="fc" id="L143">                job.invokeOnCompletion {</span>
+<span class="fc" id="L144">                    payload.clearMemory()</span>
+<span class="pc bpc" id="L145" title="1 of 2 branches missed.">                    if (activeSubmission === payload) {</span>
+<span class="fc" id="L146">                        activeSubmission = null</span>
+<span class="fc bfc" id="L147" title="All 2 branches covered.">                        if (job.isCancelled) {</span>
+<span class="fc" id="L148">                            _state.update { state -&gt;</span>
+<span class="fc bfc" id="L149" title="All 2 branches covered.">                                if (state.mutationState == VaultMutationState.PENDING) {</span>
+<span class="fc" id="L150">                                    state.copy(isLoading = false, mutationState = VaultMutationState.IDLE)</span>
+                                } else {
+<span class="fc" id="L152">                                    state</span>
+<span class="fc" id="L153">                                }</span>
+                            }
+                        }
+                    }
+<span class="fc" id="L157">                }</span>
+<span class="fc" id="L158">            }</span>
+<span class="fc" id="L159">    }</span>
+
+    override fun onCleared() {
+<span class="fc" id="L162">        clipboardReceipts.forEach(clipboardManager::transferToCustodian)</span>
+<span class="fc" id="L163">        clipboardReceipts.clear()</span>
+<span class="fc" id="L164">        clearSelectedItem()</span>
+<span class="fc" id="L165">        _state.value.items.forEach(VaultItem::clearMemory)</span>
+<span class="fc" id="L166">        super.onCleared()</span>
+<span class="fc" id="L167">    }</span>
+
+    private fun abandonMutation() {
+<span class="pc bpc" id="L170" title="1 of 2 branches missed.">        submissionJob?.cancel()</span>
+<span class="fc" id="L171">        submissionJob = null</span>
+<span class="fc" id="L172">        retryId = null</span>
+<span class="fc" id="L173">        _state.update { it.copy(isLoading = false, mutationState = VaultMutationState.IDLE) }</span>
+<span class="fc" id="L174">    }</span>
+
+    private fun savePassword(intent: VaultIntent.SavePassword) {
+<span class="fc" id="L177">        launchSubmission(intent.payload) {</span>
+<span class="fc" id="L178">            savePayload(intent.id, intent.labelIds) { id -&gt;</span>
+<span class="fc" id="L179">                vaultCryptoService.encryptPassword(id, intent.payload, intent.identityId)</span>
+            }
+<span class="fc" id="L181">        }</span>
+<span class="fc" id="L182">    }</span>
+
+    private fun saveCreditCard(intent: VaultIntent.SaveCreditCard) {
+<span class="fc" id="L185">        launchSubmission(intent.payload) {</span>
+<span class="fc" id="L186">            savePayload(intent.id, intent.labelIds) { id -&gt;</span>
+<span class="fc" id="L187">                vaultCryptoService.encryptCreditCard(id, intent.payload, intent.identityId)</span>
+            }
+<span class="fc" id="L189">        }</span>
+<span class="fc" id="L190">    }</span>
+
+    private fun saveSecureNote(intent: VaultIntent.SaveSecureNote) {
+<span class="fc" id="L193">        launchSubmission(intent.payload) {</span>
+<span class="fc" id="L194">            savePayload(intent.id, intent.labelIds) { id -&gt;</span>
+<span class="fc" id="L195">                vaultCryptoService.encryptSecureNote(id, intent.payload, intent.identityId)</span>
+            }
+<span class="fc" id="L197">        }</span>
+<span class="fc" id="L198">    }</span>
+
+<span class="fc" id="L200">    private suspend fun savePayload(</span>
+        id: UUID?,
+        labelIds: List&lt;UUID&gt;,
+        encrypt: suspend (UUID) -&gt; Outcome&lt;VaultItem, DomainError&gt;,
+    ) {
+<span class="fc bfc" id="L205" title="All 4 branches covered.">        val stableId = id ?: retryId ?: UUID.randomUUID().also { retryId = it }</span>
+<span class="fc" id="L206">        val encrypted = encrypt(stableId)</span>
+<span class="fc" id="L207">        currentCoroutineContext().ensureActive()</span>
+<span class="fc" id="L208">        val outcome =</span>
+<span class="fc" id="L209">            when (encrypted) {</span>
+<span class="fc bfc" id="L210" title="All 2 branches covered.">                is Outcome.Error -&gt; encrypted</span>
+<span class="fc" id="L211">                is Outcome.Success -&gt; {</span>
+<span class="fc" id="L212">                    try {</span>
+<span class="fc" id="L213">                        val saved = vaultService.saveItem(encrypted.data)</span>
+<span class="fc" id="L214">                        currentCoroutineContext().ensureActive()</span>
+<span class="fc" id="L215">                        when (saved) {</span>
+<span class="pc bpc" id="L216" title="1 of 2 branches missed.">                            is Outcome.Error -&gt; saved</span>
+<span class="fc" id="L217">                            is Outcome.Success -&gt; vaultService.setItemLabels(encrypted.data.id, labelIds)</span>
+                        }
+                    } finally {
+<span class="fc" id="L220">                        encrypted.data.clearMemory()</span>
+                    }
+                }
+            }
+<span class="fc" id="L224">        currentCoroutineContext().ensureActive()</span>
+<span class="fc" id="L225">        when (outcome) {</span>
+<span class="fc bfc" id="L226" title="All 2 branches covered.">            is Outcome.Success -&gt; {</span>
+<span class="fc" id="L227">                reloadItems()</span>
+<span class="fc" id="L228">                currentCoroutineContext().ensureActive()</span>
+<span class="fc" id="L229">                _state.update { it.copy(mutationState = VaultMutationState.SUCCEEDED) }</span>
+            }
+<span class="fc" id="L231">            is Outcome.Error -&gt;</span>
+<span class="fc" id="L232">                _state.update {</span>
+<span class="fc" id="L233">                    it.copy(</span>
+<span class="fc" id="L234">                        isLoading = false,</span>
+<span class="fc" id="L235">                        errorMessage = SAFE_VAULT_ERROR_MESSAGE,</span>
+<span class="fc" id="L236">                        mutationState = VaultMutationState.FAILED,</span>
+<span class="fc" id="L237">                    )</span>
+                }
+        }
+<span class="fc" id="L240">    }</span>
+
+    private fun deleteItem(intent: VaultIntent.DeleteItem) {
+<span class="pc bpc" id="L243" title="1 of 2 branches missed.">        if (_state.value.mutationState == VaultMutationState.PENDING) return</span>
+<span class="fc" id="L244">        viewModelScope.launch {</span>
+<span class="fc" id="L245">            _state.update {</span>
+<span class="fc" id="L246">                it.copy(</span>
+<span class="fc" id="L247">                    isLoading = true,</span>
+<span class="fc" id="L248">                    errorMessage = null,</span>
+<span class="fc" id="L249">                    mutationState = VaultMutationState.PENDING,</span>
+<span class="fc" id="L250">                )</span>
+            }
+<span class="fc" id="L252">            when (vaultService.deleteItem(intent.id)) {</span>
+<span class="pc bpc" id="L253" title="1 of 2 branches missed.">                is Outcome.Success -&gt; {</span>
+<span class="fc" id="L254">                    _state.update { it.copy(mutationState = VaultMutationState.SUCCEEDED) }</span>
+<span class="fc" id="L255">                    clearSelectedItem()</span>
+<span class="fc" id="L256">                    reloadItems()</span>
+                }
+<span class="nc" id="L258">                is Outcome.Error -&gt;</span>
+<span class="nc" id="L259">                    _state.update {</span>
+<span class="nc" id="L260">                        it.copy(</span>
+<span class="nc" id="L261">                            isLoading = false,</span>
+<span class="nc" id="L262">                            errorMessage = SAFE_VAULT_ERROR_MESSAGE,</span>
+<span class="nc" id="L263">                            mutationState = VaultMutationState.FAILED,</span>
+<span class="nc" id="L264">                        )</span>
+                    }
+            }
+<span class="fc" id="L267">        }</span>
+<span class="fc" id="L268">    }</span>
+
+    private fun decryptItem(intent: VaultIntent.DecryptItem) {
+<span class="fc" id="L271">        clearSelectedItem()</span>
+<span class="fc" id="L272">        val generation = detailGeneration</span>
+<span class="fc" id="L273">        viewModelScope.launch {</span>
+<span class="fc" id="L274">            _state.update { it.copy(isLoading = true, errorMessage = null) }</span>
+<span class="fc" id="L275">            val stored = vaultService.getItems(null)</span>
+<span class="pc bpc" id="L276" title="1 of 2 branches missed.">            if (generation != detailGeneration) return@launch</span>
+<span class="pc bpc" id="L277" title="1 of 2 branches missed.">            if (stored is Outcome.Error) {</span>
+<span class="nc" id="L278">                _state.update { it.copy(isLoading = false, errorMessage = SAFE_VAULT_ERROR_MESSAGE) }</span>
+<span class="nc" id="L279">                return@launch</span>
+            }
+<span class="fc" id="L281">            val fetchedItems = (stored as Outcome.Success).data</span>
+<span class="fc" id="L282">            var transferredItem: VaultItem? = null</span>
+<span class="fc" id="L283">            try {</span>
+<span class="pc bpc" id="L284" title="1 of 2 branches missed.">                if (generation != detailGeneration) return@launch</span>
+<span class="pc bpc" id="L285" title="2 of 4 branches missed.">                val item = fetchedItems.find { it.id == intent.id }</span>
+<span class="pc bpc" id="L286" title="1 of 2 branches missed.">                if (item != null) {</span>
+<span class="fc" id="L287">                    val labelIds = vaultService.getItemLabelIds(intent.id)</span>
+<span class="fc bfc" id="L288" title="All 8 branches covered.">                    val selectedLabelIds = (labelIds as? Outcome.Success)?.data?.toSet() ?: emptySet()</span>
+<span class="fc" id="L289">                    val dec =</span>
+<span class="fc bfc" id="L290" title="All 3 branches covered.">                        when (item.type) {</span>
+<span class="fc" id="L291">                            VaultType.PASSWORD -&gt; vaultCryptoService.decryptPassword(item)</span>
+<span class="fc" id="L292">                            VaultType.CREDIT_CARD -&gt; vaultCryptoService.decryptCreditCard(item)</span>
+<span class="fc" id="L293">                            VaultType.NOTE -&gt; vaultCryptoService.decryptSecureNote(item)</span>
+                        }
+<span class="pc bpc" id="L295" title="1 of 4 branches missed.">                    if (generation != detailGeneration || !currentCoroutineContext()[Job]!!.isActive) {</span>
+<span class="pc bpc" id="L296" title="1 of 2 branches missed.">                        if (dec is Outcome.Success) dec.data.clearMemory()</span>
+<span class="fc" id="L297">                        return@launch</span>
+                    }
+<span class="fc" id="L299">                    when (dec) {</span>
+<span class="pc bpc" id="L300" title="1 of 2 branches missed.">                        is Outcome.Success -&gt; {</span>
+<span class="fc" id="L301">                            _state.update {</span>
+<span class="fc" id="L302">                                it.copy(</span>
+<span class="fc" id="L303">                                    isLoading = false,</span>
+<span class="fc" id="L304">                                    selectedItem = item,</span>
+<span class="fc bfc" id="L305" title="All 2 branches covered.">                                    selectedPasswordPayload = dec.data as? PasswordPayload,</span>
+<span class="fc bfc" id="L306" title="All 2 branches covered.">                                    selectedCreditCardPayload = dec.data as? CreditCardPayload,</span>
+<span class="fc bfc" id="L307" title="All 2 branches covered.">                                    selectedSecureNotePayload = dec.data as? SecureNotePayload,</span>
+<span class="fc" id="L308">                                    selectedItemLabelIds = selectedLabelIds,</span>
+<span class="fc" id="L309">                                )</span>
+                            }
+<span class="fc" id="L311">                            transferredItem = item</span>
+                        }
+<span class="nc" id="L313">                        is Outcome.Error -&gt;</span>
+<span class="nc" id="L314">                            _state.update {</span>
+<span class="nc" id="L315">                                it.copy(</span>
+<span class="nc" id="L316">                                    isLoading = false,</span>
+<span class="nc" id="L317">                                    errorMessage = SAFE_VAULT_ERROR_MESSAGE,</span>
+<span class="nc" id="L318">                                )</span>
+                            }
+                    }
+                } else {
+<span class="nc" id="L322">                    _state.update { it.copy(isLoading = false, errorMessage = &quot;Item not found&quot;) }</span>
+                }
+            } finally {
+<span class="fc bfc" id="L325" title="All 2 branches covered.">                fetchedItems.filterNot { it === transferredItem }.forEach(VaultItem::clearMemory)</span>
+            }
+<span class="fc" id="L327">        }</span>
+<span class="fc" id="L328">    }</span>
+
+    private fun clearSelectedItem() {
+<span class="fc" id="L331">        detailGeneration++</span>
+<span class="fc bfc" id="L332" title="All 2 branches covered.">        _state.value.selectedPasswordPayload?.clearMemory()</span>
+<span class="fc bfc" id="L333" title="All 2 branches covered.">        _state.value.selectedCreditCardPayload?.clearMemory()</span>
+<span class="fc bfc" id="L334" title="All 2 branches covered.">        _state.value.selectedSecureNotePayload?.clearMemory()</span>
+<span class="fc bfc" id="L335" title="All 2 branches covered.">        _state.value.selectedItem?.clearMemory()</span>
+<span class="fc" id="L336">        _state.update {</span>
+<span class="fc" id="L337">            it.copy(</span>
+<span class="fc" id="L338">                selectedItem = null,</span>
+<span class="fc" id="L339">                selectedPasswordPayload = null,</span>
+<span class="fc" id="L340">                selectedCreditCardPayload = null,</span>
+<span class="fc" id="L341">                selectedSecureNotePayload = null,</span>
+<span class="fc" id="L342">                selectedItemLabelIds = emptySet(),</span>
+<span class="fc" id="L343">            )</span>
+        }
+<span class="fc" id="L345">    }</span>
+
+<span class="fc" id="L347">    private suspend fun reloadItems() {</span>
+<span class="fc" id="L348">        val generation = ++itemLoadGeneration</span>
+<span class="fc" id="L349">        val loadResult = vaultService.getItems(_state.value.selectedLabelId)</span>
+<span class="fc" id="L350">        currentCoroutineContext().ensureActive()</span>
+<span class="fc" id="L351">        when (loadResult) {</span>
+<span class="pc bpc" id="L352" title="1 of 2 branches missed.">            is Outcome.Success -&gt; {</span>
+<span class="pc bpc" id="L353" title="1 of 2 branches missed.">                if (generation == itemLoadGeneration) {</span>
+<span class="fc" id="L354">                    replaceItems(loadResult.data)</span>
+                } else {
+<span class="nc" id="L356">                    loadResult.data.forEach(VaultItem::clearMemory)</span>
+                }
+            }
+<span class="nc" id="L359">            is Outcome.Error -&gt; {</span>
+<span class="nc bnc" id="L360" title="All 2 branches missed.">                if (generation == itemLoadGeneration) {</span>
+<span class="nc" id="L361">                    _state.update {</span>
+<span class="nc" id="L362">                        it.copy(isLoading = false, errorMessage = SAFE_VAULT_ERROR_MESSAGE)</span>
+                    }
+                }
+            }
+        }
+<span class="fc" id="L367">    }</span>
+
+    private fun replaceItems(items: List&lt;VaultItem&gt;) {
+<span class="fc" id="L370">        val oldItems = _state.value.items</span>
+<span class="fc" id="L371">        _state.update { it.copy(isLoading = false, items = items) }</span>
+<span class="pc" id="L372">        oldItems.forEach { it.clearMemory() }</span>
+<span class="fc" id="L373">    }</span>
+
+    private fun clearListData() {
+<span class="fc" id="L376">        itemLoadGeneration++</span>
+<span class="fc" id="L377">        labelLoadGeneration++</span>
+<span class="fc" id="L378">        val oldItems = _state.value.items</span>
+<span class="fc" id="L379">        _state.update { it.copy(items = emptyList(), labels = emptyList(), isLoading = false) }</span>
+<span class="fc" id="L380">        oldItems.forEach(VaultItem::clearMemory)</span>
+<span class="fc" id="L381">    }</span>
+
+    private fun loadLabels() {
+<span class="fc" id="L384">        val generation = ++labelLoadGeneration</span>
+<span class="fc" id="L385">        viewModelScope.launch {</span>
+<span class="fc" id="L386">            when (val result = vaultService.getLabels()) {</span>
+<span class="pc bpc" id="L387" title="1 of 2 branches missed.">                is Outcome.Success -&gt; {</span>
+<span class="fc bfc" id="L388" title="All 2 branches covered.">                    if (generation == labelLoadGeneration) _state.update { it.copy(labels = result.data) }</span>
+                }
+<span class="nc" id="L390">                is Outcome.Error -&gt; {</span>
+<span class="nc bnc" id="L391" title="All 2 branches missed.">                    if (generation == labelLoadGeneration) {</span>
+<span class="nc" id="L392">                        _state.update {</span>
+<span class="nc" id="L393">                            it.copy(errorMessage = SAFE_VAULT_ERROR_MESSAGE)</span>
+                        }
+                    }
+                }
+            }
+<span class="fc" id="L398">        }</span>
+<span class="fc" id="L399">    }</span>
+
+    private fun createLabel(intent: VaultIntent.CreateLabel) {
+<span class="nc" id="L402">        viewModelScope.launch {</span>
+<span class="nc" id="L403">            when (val result = vaultService.createLabel(intent.name, intent.colorHex)) {</span>
+<span class="nc bnc" id="L404" title="All 2 branches missed.">                is Outcome.Success -&gt; loadLabels()</span>
+<span class="nc" id="L405">                is Outcome.Error -&gt; _state.update { it.copy(errorMessage = SAFE_VAULT_ERROR_MESSAGE) }</span>
+            }
+<span class="nc" id="L407">        }</span>
+<span class="nc" id="L408">    }</span>
+
+    private fun deleteLabel(intent: VaultIntent.DeleteLabel) {
+<span class="nc" id="L411">        viewModelScope.launch {</span>
+<span class="nc" id="L412">            when (val result = vaultService.deleteLabel(intent.id)) {</span>
+<span class="nc bnc" id="L413" title="All 2 branches missed.">                is Outcome.Success -&gt; loadLabels()</span>
+<span class="nc" id="L414">                is Outcome.Error -&gt; _state.update { it.copy(errorMessage = SAFE_VAULT_ERROR_MESSAGE) }</span>
+            }
+<span class="nc" id="L416">        }</span>
+<span class="nc" id="L417">    }</span>
+
+    private fun clearClipboard() {
+<span class="fc" id="L420">        viewModelScope.launch {</span>
+<span class="pc bpc" id="L421" title="1 of 2 branches missed.">            clipboardManager.clearClipboard().onFailure {</span>
+<span class="fc" id="L422">                _state.update { state -&gt;</span>
+<span class="fc" id="L423">                    state.copy(copyMessage = &quot;Couldn't clear the clipboard. It may still be available.&quot;)</span>
+                }
+<span class="fc" id="L425">            }</span>
+<span class="fc" id="L426">        }</span>
+<span class="fc" id="L427">    }</span>
+
+    @Req(&quot;NFR-SEC-050&quot;, &quot;TR-CLIP-010&quot;)
+    private fun copyPassword(password: CharArray) {
+<span class="fc" id="L431">        viewModelScope</span>
+<span class="fc" id="L432">            .launch {</span>
+<span class="fc" id="L433">                try {</span>
+                    // Approved I.5 platform adapter: no String is stored in an intent or application state.
+<span class="fc" id="L435">                    val result = clipboardManager.copySensitiveData(&quot;Password&quot;, password)</span>
+<span class="fc" id="L436">                    val message =</span>
+<span class="fc bfc" id="L437" title="All 2 branches covered.">                        result.fold(</span>
+                            onSuccess = { receipt -&gt;
+<span class="fc" id="L439">                                clipboardReceipts.add(receipt.generation)</span>
+<span class="fc" id="L440">                                observeClipboardReceipt(receipt.generation)</span>
+<span class="fc bfc" id="L441" title="All 2 branches covered.">                                if (receipt.publication ==</span>
+<span class="fc" id="L442">                                    com.chimali.core.clipboard.PublicationStatus.MetadataConfirmed</span>
+                                ) {
+<span class="fc" id="L444">                                    &quot;Password copied. We'll try to clear the clipboard in 30 seconds.&quot;</span>
+                                } else {
+<span class="fc" id="L446">                                    &quot;Copy couldn't be confirmed. If copied, we'll try to clear it in 30 seconds.&quot;</span>
+<span class="fc" id="L447">                                }</span>
+                            },
+                            onFailure = { error -&gt;
+<span class="fc bfc" id="L450" title="All 2 branches covered.">                                if (error is ClipboardError.CopyAdmissionRejected) {</span>
+<span class="fc" id="L451">                                    &quot;Copy is temporarily unavailable. Try again later.&quot;</span>
+                                } else {
+<span class="fc" id="L453">                                    &quot;Unable to copy password to clipboard.&quot;</span>
+<span class="fc" id="L454">                                }</span>
+                            },
+                        )
+<span class="fc" id="L457">                    currentCoroutineContext().ensureActive()</span>
+<span class="fc" id="L458">                    _state.update { it.copy(copyMessage = message) }</span>
+                } finally {
+<span class="fc" id="L460">                    password.fill('\u0000')</span>
+                }
+<span class="fc" id="L462">            }.invokeOnCompletion { password.fill('\u0000') }</span>
+<span class="fc" id="L463">    }</span>
+
+    private fun observeClipboardReceipt(generation: Long) {
+<span class="fc" id="L466">        viewModelScope.launch {</span>
+<span class="pc bpc" id="L467" title="2 of 4 branches missed.">            val statusFlow = runCatching { clipboardManager.cleanupStatuses }.getOrNull() ?: return@launch</span>
+<span class="fc" id="L468">            val terminal =</span>
+<span class="pc bpc" id="L469" title="1 of 2 branches missed.">                statusFlow.first { statuses -&gt;</span>
+<span class="pc bpc" id="L470" title="2 of 8 branches missed.">                    statuses[generation]?.outcome?.let { it != com.chimali.core.clipboard.CleanupOutcome.Pending } ==</span>
+<span class="fc" id="L471">                        true</span>
+<span class="pc" id="L472">                }[generation] ?: return@launch</span>
+<span class="fc bfc" id="L473" title="All 2 branches covered.">            if (terminal.outcome in</span>
+<span class="fc" id="L474">                setOf(</span>
+<span class="fc" id="L475">                    com.chimali.core.clipboard.CleanupOutcome.ClearRequestSubmitted,</span>
+<span class="fc" id="L476">                    com.chimali.core.clipboard.CleanupOutcome.ManualClearSubmitted,</span>
+<span class="fc" id="L477">                    com.chimali.core.clipboard.CleanupOutcome.SkippedOwnershipUnavailable,</span>
+<span class="fc" id="L478">                    com.chimali.core.clipboard.CleanupOutcome.ClearRejected,</span>
+<span class="fc" id="L479">                    com.chimali.core.clipboard.CleanupOutcome.Interrupted,</span>
+                )
+            ) {
+<span class="fc" id="L482">                _state.update { it.copy(copyMessage = &quot;Clipboard cleanup couldn't be confirmed.&quot;) }</span>
+            }
+<span class="fc" id="L484">            clipboardManager.acknowledge(generation)</span>
+<span class="fc" id="L485">            clipboardReceipts.remove(generation)</span>
+<span class="fc" id="L486">        }</span>
+<span class="fc" id="L487">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -1,0 +1,820 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DevelopmentToolsScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.presentation.ui</a> &gt; <span class="el_source">DevelopmentToolsScreen.kt</span></div><h1>DevelopmentToolsScreen.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.presentation.ui
+
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.biometric.BiometricPrompt
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.CopyAll
+import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.domain.model.CredentialKeyDescriptor
+import com.chimali.core.domain.valueobject.RpId
+import com.chimali.core.domain.valueobject.UserId
+import com.chimali.core.ui.theme.LegibilityType
+import com.chimali.fido2.domain.model.MakeCredentialOptions
+import com.chimali.fido2.domain.model.PublicKeyCredentialParameters
+import com.chimali.fido2.domain.model.PublicKeyCredentialRpEntity
+import com.chimali.fido2.domain.model.PublicKeyCredentialUserEntity
+import com.chimali.fido2.presentation.ui.components.ChimaliButton
+import com.chimali.fido2.presentation.ui.components.ChimaliOutlinedButton
+import com.chimali.fido2.presentation.ui.components.ChimaliTonalButton
+import com.chimali.fido2.presentation.viewmodel.DevToolsEffect
+import com.chimali.fido2.presentation.viewmodel.DevToolsIntent
+import com.chimali.fido2.presentation.viewmodel.DevToolsUiState
+import com.chimali.fido2.presentation.viewmodel.DevToolsViewModel
+import com.chimali.fido2.presentation.viewmodel.Fido2HomeViewModel
+import kotlinx.coroutines.launch
+import org.koin.compose.viewmodel.koinViewModel
+
+<span class="fc" id="L104">private val INDEX_WIDTH = 24.dp</span>
+private const val MNEMONIC_GRID_COLUMNS = 3
+private const val MNEMONIC_WORD_COUNT = 24
+
+/**
+ * T146b/c/d/e/f — Development / QA screen housing test utilities.
+ *
+ * Contains:
+ * - Test registration trigger (pre-existing)
+ * - [DEBUG ONLY] View Master Seed (biometric-gated) + QR code export
+ * - [DEBUG ONLY] Recover from Seed (manual entry) + QR scan import
+ *
+ * All mnemonic UI sections are guarded by [BuildConfig.DEBUG] to prevent
+ * accidental inclusion in release builds.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="pc bpc" id="L122" title="1 of 2 branches missed.">fun DevelopmentToolsScreen(</span>
+<span class="pc bpc" id="L123" title="1 of 2 branches missed.">    homeViewModel: Fido2HomeViewModel? = null,</span>
+<span class="nc" id="L124">    devToolsViewModel: DevToolsViewModel = koinViewModel(),</span>
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">    onHomeTestRegistration: ((MakeCredentialOptions) -&gt; Unit)? = null,</span>
+<span class="nc" id="L126">    authenticateMnemonic: ((ComponentActivity, () -&gt; Unit) -&gt; Unit)? = null,</span>
+<span class="pc bpc" id="L127" title="1 of 6 branches missed.">) {</span>
+<span class="fc" id="L128">    val state by devToolsViewModel.state.collectAsStateWithLifecycle()</span>
+<span class="fc" id="L129">    val snackbarHostState = remember { SnackbarHostState() }</span>
+<span class="fc" id="L130">    val registrationCallback =</span>
+<span class="pc bpc" id="L131" title="3 of 4 branches missed.">        onHomeTestRegistration ?: (homeViewModel ?: koinViewModel()).let { viewModel -&gt;</span>
+<span class="nc" id="L132">            viewModel::testRegistration</span>
+<span class="fc" id="L133">        }</span>
+
+    // Collect one-time effects
+<span class="fc" id="L136">    LaunchedEffect(Unit) {</span>
+<span class="fc" id="L137">        devToolsViewModel.effects.collect { effect -&gt;</span>
+<span class="nc" id="L138">            when (effect) {</span>
+<span class="nc bnc" id="L139" title="All 2 branches missed.">                is DevToolsEffect.ShowSnackbar -&gt;</span>
+<span class="nc" id="L140">                    snackbarHostState.showSnackbar(effect.message)</span>
+<span class="nc bnc" id="L141" title="All 2 branches missed.">                is DevToolsEffect.RequestBiometric -&gt; { /* handled inline below */ }</span>
+            }
+<span class="nc" id="L143">        }</span>
+<span class="nc" id="L144">    }</span>
+
+    // Clear mnemonic on leaving the screen
+<span class="fc" id="L147">    DisposableEffect(Unit) {</span>
+<span class="fc" id="L148">        onDispose { devToolsViewModel.onIntent(DevToolsIntent.ClearMnemonic) }</span>
+    }
+
+<span class="fc" id="L151">    DevelopmentToolsContent(</span>
+<span class="fc" id="L152">        state = state,</span>
+<span class="fc" id="L153">        snackbarHostState = snackbarHostState,</span>
+<span class="fc" id="L154">        onIntent = devToolsViewModel::onIntent,</span>
+<span class="fc" id="L155">        onHomeTestRegistration = registrationCallback,</span>
+<span class="fc" id="L156">        authenticateMnemonic = authenticateMnemonic,</span>
+    )
+<span class="fc" id="L158">}</span>
+
+<span class="fc" id="L160">private val SCANNER_PREVIEW_HEIGHT = 280.dp</span>
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+internal fun DevelopmentToolsContent(
+    state: DevToolsUiState,
+    snackbarHostState: SnackbarHostState,
+    onIntent: (DevToolsIntent) -&gt; Unit,
+    onHomeTestRegistration: (MakeCredentialOptions) -&gt; Unit,
+<span class="fc" id="L170">    authenticateMnemonic: ((ComponentActivity, () -&gt; Unit) -&gt; Unit)? = null,</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">) {</span>
+    // 0 = ES256, 1 = ML-DSA-65
+<span class="pc" id="L173">    var selectedAlgIndex by remember { mutableIntStateOf(0) }</span>
+
+<span class="fc" id="L175">    Scaffold(</span>
+<span class="fc" id="L176">        topBar = {</span>
+<span class="fc" id="L177">            TopAppBar(</span>
+<span class="fc" id="L178">                title = {</span>
+<span class="fc" id="L179">                    Text(</span>
+<span class="fc" id="L180">                        &quot;Development Tools&quot;,</span>
+<span class="fc" id="L181">                        style = MaterialTheme.typography.titleMedium,</span>
+<span class="fc" id="L182">                        fontWeight = FontWeight.Bold,</span>
+<span class="fc" id="L183">                        modifier = Modifier.semantics { heading() },</span>
+                    )
+<span class="fc" id="L185">                },</span>
+                colors =
+<span class="fc" id="L187">                    TopAppBarDefaults.topAppBarColors(</span>
+<span class="fc" id="L188">                        containerColor = MaterialTheme.colorScheme.surface,</span>
+<span class="fc" id="L189">                        titleContentColor = MaterialTheme.colorScheme.onSurface,</span>
+                    ),
+            )
+<span class="fc" id="L192">        },</span>
+<span class="fc" id="L193">        snackbarHost = { SnackbarHost(snackbarHostState) },</span>
+<span class="fc" id="L194">    ) { padding -&gt;</span>
+<span class="fc" id="L195">        Column(</span>
+            modifier =
+<span class="fc" id="L197">                Modifier</span>
+<span class="fc" id="L198">                    .fillMaxSize()</span>
+<span class="fc" id="L199">                    .padding(padding)</span>
+<span class="fc" id="L200">                    .padding(24.dp)</span>
+<span class="fc" id="L201">                    .verticalScroll(rememberScrollState()),</span>
+<span class="fc" id="L202">            horizontalAlignment = Alignment.CenterHorizontally,</span>
+<span class="fc" id="L203">            verticalArrangement = Arrangement.spacedBy(16.dp),</span>
+        ) {
+<span class="fc" id="L205">            Icon(</span>
+<span class="fc" id="L206">                imageVector = Icons.Default.BugReport,</span>
+<span class="fc" id="L207">                contentDescription = null,</span>
+<span class="fc" id="L208">                modifier = Modifier.size(56.dp),</span>
+<span class="fc" id="L209">                tint = MaterialTheme.colorScheme.primary,</span>
+            )
+<span class="fc" id="L211">            Text(</span>
+<span class="fc" id="L212">                text = &quot;Test &amp; Debug Utilities&quot;,</span>
+<span class="fc" id="L213">                style = MaterialTheme.typography.titleMedium,</span>
+<span class="fc" id="L214">                color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+<span class="fc" id="L215">                modifier = Modifier.semantics { heading() },</span>
+            )
+
+<span class="fc" id="L218">            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))</span>
+
+<span class="fc" id="L220">            AlgorithmSelector(</span>
+<span class="fc" id="L221">                selectedAlgIndex = selectedAlgIndex,</span>
+<span class="pc" id="L222">                onAlgIndexChange = { selectedAlgIndex = it },</span>
+            )
+
+<span class="fc" id="L225">            TestRegistrationTrigger(</span>
+<span class="fc" id="L226">                selectedAlgIndex = selectedAlgIndex,</span>
+<span class="fc" id="L227">                onHomeTestRegistration = onHomeTestRegistration,</span>
+            )
+
+            // ── DEBUG ONLY: Mnemonic / Master Seed ───────────────────────────
+<span class="pc bpc" id="L231" title="1 of 2 branches missed.">            if (com.chimali.core.common.isDebug) {</span>
+<span class="fc" id="L232">                DebugMnemonicSection(</span>
+<span class="fc" id="L233">                    state = state,</span>
+<span class="fc" id="L234">                    snackbarHostState = snackbarHostState,</span>
+<span class="fc" id="L235">                    onIntent = onIntent,</span>
+<span class="fc" id="L236">                    authenticateMnemonic = authenticateMnemonic,</span>
+                )
+<span class="pc" id="L238">            } // end DEBUG</span>
+<span class="fc" id="L239">        }</span>
+<span class="fc" id="L240">    }</span>
+<span class="fc" id="L241">}</span>
+
+// ---------------------------------------------------------------------------
+// Sub-composables
+// ---------------------------------------------------------------------------
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+private fun DebugMnemonicSection(
+    state: DevToolsUiState,
+    snackbarHostState: SnackbarHostState,
+    onIntent: (DevToolsIntent) -&gt; Unit,
+    authenticateMnemonic: ((ComponentActivity, () -&gt; Unit) -&gt; Unit)?,
+<span class="fc" id="L255">) {</span>
+<span class="fc" id="L256">    val scope = rememberCoroutineScope()</span>
+<span class="fc" id="L257">    val context = LocalContext.current</span>
+<span class="pc" id="L258">    var isScannerVisible by rememberSaveable { mutableStateOf(false) }</span>
+<span class="fc" id="L259">    var isRecoverFormVisible by rememberSaveable { mutableStateOf(false) }</span>
+
+<span class="fc" id="L261">    val cameraLauncher =</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -&gt;</span>
+<span class="nc bnc" id="L263" title="All 2 branches missed.">            if (granted) {</span>
+<span class="nc" id="L264">                isScannerVisible = true</span>
+            } else {
+<span class="nc" id="L266">                scope.launch {</span>
+<span class="nc" id="L267">                    val result =</span>
+<span class="nc" id="L268">                        snackbarHostState.showSnackbar(</span>
+<span class="nc" id="L269">                            message = &quot;Camera permission is required to scan QR codes.&quot;,</span>
+<span class="nc" id="L270">                            actionLabel = &quot;Settings&quot;,</span>
+<span class="nc" id="L271">                            duration = SnackbarDuration.Long,</span>
+                        )
+<span class="nc bnc" id="L273" title="All 2 branches missed.">                    if (result == SnackbarResult.ActionPerformed) {</span>
+<span class="nc" id="L274">                        val intent =</span>
+                            android.content
+<span class="nc" id="L276">                                .Intent(</span>
+<span class="nc" id="L277">                                    android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,</span>
+<span class="nc" id="L278">                                ).apply { data = android.net.Uri.fromParts(&quot;package&quot;, context.packageName, null) }</span>
+<span class="nc" id="L279">                        context.startActivity(intent)</span>
+                    }
+<span class="nc" id="L281">                }</span>
+            }
+<span class="nc" id="L283">        }</span>
+
+<span class="fc" id="L285">    Column {</span>
+<span class="fc" id="L286">        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))</span>
+<span class="fc" id="L287">        Text(</span>
+<span class="fc" id="L288">            text = &quot;⚠ Dev-only — Master Seed&quot;,</span>
+<span class="fc" id="L289">            style = MaterialTheme.typography.labelMedium,</span>
+<span class="fc" id="L290">            color = MaterialTheme.colorScheme.error,</span>
+        )
+
+<span class="fc bfc" id="L293" title="All 2 branches covered.">        if (state.mnemonicWords == null) {</span>
+<span class="fc" id="L294">            ChimaliOutlinedButton(</span>
+<span class="fc bfc" id="L295" title="All 4 branches covered.">                onClick = {</span>
+<span class="pc bpc" id="L296" title="2 of 4 branches missed.">                    val activity = context as? ComponentActivity ?: return@ChimaliOutlinedButton</span>
+<span class="fc" id="L297">                    val onAuthenticationSucceeded = { onIntent(DevToolsIntent.LoadMnemonic) }</span>
+<span class="pc bpc" id="L298" title="1 of 2 branches missed.">                    if (authenticateMnemonic != null) {</span>
+<span class="fc" id="L299">                        authenticateMnemonic(activity, onAuthenticationSucceeded)</span>
+                    } else {
+<span class="nc bnc" id="L301" title="All 4 branches missed.">                        (activity as? FragmentActivity)?.let { fragmentActivity -&gt;</span>
+<span class="nc" id="L302">                            BiometricHelper.authenticate(</span>
+<span class="nc" id="L303">                                activity = fragmentActivity,</span>
+<span class="nc" id="L304">                                title = &quot;View Master Seed&quot;,</span>
+<span class="nc" id="L305">                                description = &quot;Authenticate to view your BIP39 mnemonic.&quot;,</span>
+<span class="nc" id="L306">                                onSuccess = onAuthenticationSucceeded,</span>
+                            )
+<span class="nc" id="L308">                        }</span>
+                    }
+<span class="fc" id="L310">                },</span>
+<span class="fc" id="L311">                modifier = Modifier.fillMaxWidth(),</span>
+<span class="fc bfc" id="L312" title="All 2 branches covered.">                enabled = !state.isLoading,</span>
+<span class="fc" id="L313">            ) {</span>
+<span class="fc" id="L314">                Icon(Icons.Default.Visibility, contentDescription = null)</span>
+<span class="fc" id="L315">                Spacer(Modifier.width(8.dp))</span>
+<span class="fc bfc" id="L316" title="All 2 branches covered.">                Text(if (state.isLoading) &quot;Loading…&quot; else &quot;View Master Seed&quot;)</span>
+<span class="fc" id="L317">            }</span>
+<span class="fc" id="L318">        } else {</span>
+<span class="fc" id="L319">            MnemonicWordGrid(words = state.mnemonicWords)</span>
+<span class="fc" id="L320">            MnemonicActionRow(</span>
+<span class="fc bfc" id="L321" title="All 2 branches covered.">                onCopy = { onIntent(DevToolsIntent.CopyToClipboard) },</span>
+<span class="fc bfc" id="L322" title="All 2 branches covered.">                onClear = { onIntent(DevToolsIntent.ClearMnemonic) },</span>
+            )
+<span class="fc" id="L324">            Text(</span>
+<span class="fc" id="L325">                text = &quot;Seed QR export is disabled because the renderer cannot securely erase its data.&quot;,</span>
+<span class="fc" id="L326">                style = MaterialTheme.typography.bodySmall,</span>
+<span class="fc" id="L327">                color = MaterialTheme.colorScheme.error,</span>
+            )
+        }
+
+<span class="pc bpc" id="L331" title="1 of 2 branches missed.">        state.error?.let { err -&gt;</span>
+<span class="nc" id="L332">            Text(text = err, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)</span>
+<span class="pc" id="L333">        }</span>
+
+<span class="fc" id="L335">        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))</span>
+
+<span class="fc" id="L337">        Row(</span>
+<span class="fc" id="L338">            verticalAlignment = Alignment.CenterVertically,</span>
+<span class="fc" id="L339">            modifier = Modifier.fillMaxWidth(),</span>
+        ) {
+<span class="fc" id="L341">            Text(</span>
+<span class="fc" id="L342">                text = &quot;Recover from Seed&quot;,</span>
+<span class="fc" id="L343">                style = MaterialTheme.typography.labelLarge,</span>
+<span class="fc" id="L344">                modifier = Modifier.weight(1f),</span>
+            )
+<span class="pc bpc" id="L346" title="1 of 2 branches missed.">            IconButton(onClick = { isRecoverFormVisible = !isRecoverFormVisible }) {</span>
+<span class="fc" id="L347">                Icon(</span>
+<span class="fc bfc" id="L348" title="All 2 branches covered.">                    if (isRecoverFormVisible) Icons.Default.VisibilityOff else Icons.Default.Refresh,</span>
+<span class="fc" id="L349">                    contentDescription = &quot;Toggle recover form&quot;,</span>
+                )
+<span class="fc" id="L351">            }</span>
+<span class="fc" id="L352">        }</span>
+
+<span class="fc bfc" id="L354" title="All 2 branches covered.">        if (isRecoverFormVisible) {</span>
+<span class="fc" id="L355">            RecoverSeedForm(</span>
+<span class="fc" id="L356">                snackbarHostState = snackbarHostState,</span>
+<span class="fc" id="L357">                onRequestCameraPermission = cameraLauncher::launch,</span>
+<span class="fc" id="L358">                isScannerVisible = isScannerVisible,</span>
+<span class="pc" id="L359">                onShowScanner = { isScannerVisible = it },</span>
+<span class="fc" id="L360">                onIntent = onIntent,</span>
+            )
+<span class="fc" id="L362">        }</span>
+
+<span class="pc bpc" id="L364" title="1 of 2 branches missed.">        if (state.isRecoverSuccessful) {</span>
+<span class="nc" id="L365">            Text(</span>
+<span class="nc" id="L366">                &quot;✔ Mnemonic validated successfully!&quot;,</span>
+<span class="nc" id="L367">                color = MaterialTheme.colorScheme.primary,</span>
+<span class="nc" id="L368">                style = MaterialTheme.typography.bodySmall,</span>
+            )
+<span class="fc" id="L370">        }</span>
+<span class="fc" id="L371">    }</span>
+<span class="fc" id="L372">}</span>
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+private fun MnemonicActionRow(
+    onCopy: () -&gt; Unit,
+    onClear: () -&gt; Unit,
+<span class="fc" id="L380">) {</span>
+<span class="fc" id="L381">    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {</span>
+<span class="fc" id="L382">        ChimaliOutlinedButton(</span>
+<span class="fc" id="L383">            onClick = onCopy,</span>
+<span class="fc" id="L384">            modifier = Modifier.weight(1f),</span>
+<span class="fc" id="L385">            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),</span>
+<span class="fc" id="L386">        ) {</span>
+<span class="fc" id="L387">            FlowRow(</span>
+<span class="fc" id="L388">                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),</span>
+<span class="fc" id="L389">                verticalArrangement = Arrangement.spacedBy(0.dp, Alignment.CenterVertically),</span>
+<span class="fc" id="L390">            ) {</span>
+<span class="fc" id="L391">                Icon(</span>
+<span class="fc" id="L392">                    Icons.Default.CopyAll,</span>
+<span class="fc" id="L393">                    contentDescription = null,</span>
+<span class="fc" id="L394">                    modifier = Modifier.align(Alignment.CenterVertically),</span>
+                )
+<span class="fc" id="L396">                Text(&quot;Copy&quot;, textAlign = TextAlign.Center, modifier = Modifier.align(Alignment.CenterVertically))</span>
+<span class="fc" id="L397">            }</span>
+<span class="fc" id="L398">        }</span>
+<span class="fc" id="L399">        ChimaliOutlinedButton(</span>
+<span class="fc" id="L400">            onClick = onClear,</span>
+<span class="fc" id="L401">            modifier = Modifier.weight(1f),</span>
+<span class="fc" id="L402">            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),</span>
+<span class="fc" id="L403">            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),</span>
+<span class="fc" id="L404">        ) {</span>
+<span class="fc" id="L405">            FlowRow(</span>
+<span class="fc" id="L406">                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),</span>
+<span class="fc" id="L407">                verticalArrangement = Arrangement.spacedBy(0.dp, Alignment.CenterVertically),</span>
+<span class="fc" id="L408">            ) {</span>
+<span class="fc" id="L409">                Icon(</span>
+<span class="fc" id="L410">                    Icons.Default.VisibilityOff,</span>
+<span class="fc" id="L411">                    contentDescription = null,</span>
+<span class="fc" id="L412">                    modifier = Modifier.align(Alignment.CenterVertically),</span>
+                )
+<span class="fc" id="L414">                Text(&quot;Clear&quot;, textAlign = TextAlign.Center, modifier = Modifier.align(Alignment.CenterVertically))</span>
+<span class="fc" id="L415">            }</span>
+<span class="fc" id="L416">        }</span>
+<span class="fc" id="L417">    }</span>
+<span class="fc" id="L418">}</span>
+
+@Composable
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+private fun RecoverSeedForm(
+    snackbarHostState: SnackbarHostState,
+    onRequestCameraPermission: (String) -&gt; Unit,
+    isScannerVisible: Boolean,
+    onShowScanner: (Boolean) -&gt; Unit,
+    onIntent: (DevToolsIntent) -&gt; Unit,
+<span class="fc" id="L428">) {</span>
+<span class="fc" id="L429">    val scope = rememberCoroutineScope()</span>
+<span class="fc" id="L430">    val context = LocalContext.current</span>
+<span class="pc" id="L431">    var isRationaleVisible by remember { mutableStateOf(false) }</span>
+
+<span class="fc" id="L433">    Box {</span>
+<span class="fc" id="L434">        Column {</span>
+<span class="pc bpc" id="L435" title="1 of 2 branches missed.">            if (!isScannerVisible) {</span>
+<span class="fc" id="L436">                ChimaliTonalButton(</span>
+<span class="pc bpc" id="L437" title="2 of 4 branches missed.">                    onClick = {</span>
+<span class="nc" id="L438">                        val status = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA)</span>
+<span class="nc" id="L439">                        when {</span>
+<span class="nc bnc" id="L440" title="All 2 branches missed.">                            status == PackageManager.PERMISSION_GRANTED -&gt; onShowScanner(true)</span>
+<span class="nc bnc" id="L441" title="All 8 branches missed.">                            (context as? FragmentActivity)?.let {</span>
+                                androidx.core.app.ActivityCompat
+<span class="nc" id="L443">                                    .shouldShowRequestPermissionRationale(it, Manifest.permission.CAMERA)</span>
+<span class="nc" id="L444">                            } == true -&gt; isRationaleVisible = true</span>
+<span class="nc" id="L445">                            else -&gt; onRequestCameraPermission(Manifest.permission.CAMERA)</span>
+                        }
+<span class="nc" id="L447">                    },</span>
+<span class="fc" id="L448">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="fc" id="L449">                ) {</span>
+<span class="fc" id="L450">                    Icon(Icons.Default.CameraAlt, contentDescription = null)</span>
+<span class="fc" id="L451">                    Spacer(Modifier.width(8.dp))</span>
+<span class="fc" id="L452">                    Text(&quot;Scan QR Code&quot;)</span>
+<span class="fc" id="L453">                }</span>
+<span class="nc" id="L454">            } else {</span>
+<span class="nc" id="L455">                Box(modifier = Modifier.fillMaxWidth().height(SCANNER_PREVIEW_HEIGHT)) {</span>
+<span class="nc" id="L456">                    MnemonicQrScanner(</span>
+<span class="nc bnc" id="L457" title="All 6 branches missed.">                        onScan = { mnemonic -&gt;</span>
+<span class="nc" id="L458">                            onShowScanner(false)</span>
+<span class="nc" id="L459">                            onIntent(DevToolsIntent.RecoverFromSeed(mnemonic))</span>
+<span class="nc" id="L460">                            scope.launch { snackbarHostState.showSnackbar(&quot;Recovery phrase scanned.&quot;) }</span>
+<span class="nc" id="L461">                        },</span>
+<span class="nc bnc" id="L462" title="All 4 branches missed.">                        onError = { errMsg -&gt;</span>
+<span class="nc" id="L463">                            onShowScanner(false)</span>
+<span class="nc" id="L464">                            scope.launch {</span>
+<span class="nc" id="L465">                                val result =</span>
+<span class="nc" id="L466">                                    snackbarHostState.showSnackbar(</span>
+<span class="nc" id="L467">                                        message = errMsg,</span>
+<span class="nc" id="L468">                                        actionLabel = &quot;Settings&quot;,</span>
+<span class="nc" id="L469">                                        duration = SnackbarDuration.Long,</span>
+                                    )
+<span class="nc bnc" id="L471" title="All 2 branches missed.">                                if (result == SnackbarResult.ActionPerformed) {</span>
+<span class="nc" id="L472">                                    val intent =</span>
+                                        android.content
+<span class="nc" id="L474">                                            .Intent(</span>
+<span class="nc" id="L475">                                                android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,</span>
+<span class="nc" id="L476">                                            ).apply {</span>
+<span class="nc" id="L477">                                                data = android.net.Uri.fromParts(&quot;package&quot;, context.packageName, null)</span>
+<span class="nc" id="L478">                                            }</span>
+<span class="nc" id="L479">                                    context.startActivity(intent)</span>
+                                }
+<span class="nc" id="L481">                            }</span>
+<span class="nc" id="L482">                        },</span>
+                    )
+<span class="nc" id="L484">                }</span>
+<span class="pc bnc" id="L485" title="All 2 branches missed.">                TextButton(onClick = { onShowScanner(false) }) { Text(&quot;Cancel Scan&quot;) }</span>
+            }
+
+<span class="fc" id="L488">            Spacer(Modifier.height(8.dp))</span>
+<span class="fc" id="L489">            Text(</span>
+<span class="fc" id="L490">                &quot;— or enter 24 words manually —&quot;,</span>
+<span class="fc" id="L491">                style = MaterialTheme.typography.labelSmall,</span>
+<span class="fc" id="L492">                color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+            )
+<span class="fc" id="L494">            SensitiveMnemonicInputPolicy {</span>
+<span class="fc" id="L495">                ManualMnemonicEntryForm { mnemonic -&gt; onIntent(DevToolsIntent.RecoverFromSeed(mnemonic)) }</span>
+<span class="fc" id="L496">            }</span>
+<span class="fc" id="L497">        }</span>
+
+<span class="pc bpc" id="L499" title="1 of 2 branches missed.">        if (isRationaleVisible) {</span>
+<span class="nc" id="L500">            AlertDialog(</span>
+<span class="nc" id="L501">                onDismissRequest = { isRationaleVisible = false },</span>
+<span class="pc" id="L502">                title = { Text(&quot;Camera Permission&quot;) },</span>
+<span class="pc" id="L503">                text = { Text(&quot;The camera is required to scan the recovery mnemonic QR code.&quot;) },</span>
+<span class="nc" id="L504">                confirmButton = {</span>
+<span class="nc" id="L505">                    TextButton(onClick = {</span>
+<span class="nc" id="L506">                        isRationaleVisible = false</span>
+<span class="nc" id="L507">                        onRequestCameraPermission(Manifest.permission.CAMERA)</span>
+<span class="pc" id="L508">                    }) {</span>
+<span class="nc" id="L509">                        Text(&quot;Allow&quot;)</span>
+<span class="nc" id="L510">                    }</span>
+<span class="nc" id="L511">                },</span>
+<span class="nc" id="L512">                dismissButton = {</span>
+<span class="pc" id="L513">                    TextButton(onClick = { isRationaleVisible = false }) { Text(&quot;Cancel&quot;) }</span>
+<span class="nc" id="L514">                },</span>
+            )
+<span class="fc" id="L516">        }</span>
+<span class="fc" id="L517">    }</span>
+<span class="fc" id="L518">}</span>
+
+// ---------------------------------------------------------------------------
+// Sub-composables
+// ---------------------------------------------------------------------------
+
+@Composable
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L526">private fun MnemonicWordGrid(words: CharArray) {</span>
+<span class="fc" id="L527">    LazyVerticalGrid(</span>
+<span class="fc" id="L528">        columns = GridCells.Fixed(MNEMONIC_GRID_COLUMNS),</span>
+        modifier =
+<span class="fc" id="L530">            Modifier</span>
+<span class="fc" id="L531">                .fillMaxWidth()</span>
+<span class="fc" id="L532">                .heightIn(max = 360.dp),</span>
+<span class="fc" id="L533">        verticalArrangement = Arrangement.spacedBy(6.dp),</span>
+<span class="fc" id="L534">        horizontalArrangement = Arrangement.spacedBy(6.dp),</span>
+<span class="fc" id="L535">    ) {</span>
+<span class="fc" id="L536">        items(MNEMONIC_WORD_COUNT) { index -&gt;</span>
+<span class="fc" id="L537">            val word = displayMnemonicWord(words, index)</span>
+<span class="fc" id="L538">            Surface(</span>
+<span class="fc" id="L539">                shape = RoundedCornerShape(6.dp),</span>
+<span class="fc" id="L540">                color = MaterialTheme.colorScheme.surfaceVariant,</span>
+                modifier =
+<span class="fc" id="L542">                    Modifier</span>
+<span class="fc" id="L543">                        .border(</span>
+<span class="fc" id="L544">                            1.dp,</span>
+<span class="fc" id="L545">                            MaterialTheme.colorScheme.outlineVariant,</span>
+<span class="fc" id="L546">                            RoundedCornerShape(6.dp),</span>
+<span class="fc" id="L547">                        ).semantics(mergeDescendants = true) { },</span>
+<span class="fc" id="L548">            ) {</span>
+<span class="fc" id="L549">                Row(</span>
+<span class="fc" id="L550">                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),</span>
+<span class="fc" id="L551">                    verticalAlignment = Alignment.CenterVertically,</span>
+                ) {
+<span class="fc" id="L553">                    Text(</span>
+<span class="fc" id="L554">                        text = &quot;${index + 1}.&quot;,</span>
+<span class="fc" id="L555">                        style = MaterialTheme.typography.labelSmall,</span>
+<span class="fc" id="L556">                        color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+<span class="fc" id="L557">                        modifier = Modifier.width(INDEX_WIDTH),</span>
+                    )
+<span class="fc" id="L559">                    Text(</span>
+<span class="fc" id="L560">                        text = word,</span>
+                        style =
+<span class="fc" id="L562">                            MaterialTheme.typography.bodySmall.copy(</span>
+<span class="fc" id="L563">                                fontFamily = LegibilityType.AtkinsonFontFamily,</span>
+                            ),
+<span class="fc" id="L565">                        color = MaterialTheme.colorScheme.onSurface,</span>
+                    )
+<span class="fc" id="L567">                }</span>
+<span class="fc" id="L568">            }</span>
+<span class="fc" id="L569">        }</span>
+<span class="fc" id="L570">    }</span>
+<span class="fc" id="L571">}</span>
+
+/** Creates only the visible word's required platform text representation. */
+
+private fun displayMnemonicWord(
+    mnemonic: CharArray,
+    requestedWord: Int,
+): String {
+<span class="fc" id="L579">    var wordIndex = 0</span>
+<span class="fc" id="L580">    var start = 0</span>
+<span class="pc bpc" id="L581" title="1 of 4 branches missed.">    for (position in 0..mnemonic.size) {</span>
+<span class="fc bfc" id="L582" title="All 4 branches covered.">        if (position == mnemonic.size || mnemonic[position] == ' ') {</span>
+<span class="fc bfc" id="L583" title="All 2 branches covered.">            if (wordIndex == requestedWord) return String(mnemonic, start, position - start)</span>
+<span class="fc" id="L584">            wordIndex++</span>
+<span class="fc" id="L585">            start = position + 1</span>
+        }
+    }
+<span class="fc" id="L588">    return &quot;&quot;</span>
+}
+
+@Composable
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L593">private fun ManualMnemonicEntryForm(onSubmit: (CharArray) -&gt; Unit) {</span>
+<span class="fc" id="L594">    val wordCount = MNEMONIC_WORD_COUNT</span>
+<span class="fc" id="L595">    val fields =</span>
+<span class="fc" id="L596">        remember {</span>
+<span class="fc" id="L597">            mutableStateListOf&lt;MutableMnemonicWord&gt;().also { list -&gt;</span>
+<span class="fc bfc" id="L598" title="All 2 branches covered.">                repeat(wordCount) { list.add(MutableMnemonicWord.empty()) }</span>
+<span class="fc" id="L599">            }</span>
+        }
+
+<span class="fc" id="L602">    DisposableEffect(fields) {</span>
+<span class="fc" id="L603">        onDispose {</span>
+<span class="fc" id="L604">            fields.forEach(MutableMnemonicWord::erase)</span>
+<span class="fc" id="L605">            fields.clear()</span>
+<span class="fc" id="L606">        }</span>
+    }
+
+<span class="fc" id="L609">    Column {</span>
+<span class="fc" id="L610">        LazyVerticalGrid(</span>
+<span class="fc" id="L611">            columns = GridCells.Fixed(MNEMONIC_GRID_COLUMNS),</span>
+            modifier =
+<span class="fc" id="L613">                Modifier</span>
+<span class="fc" id="L614">                    .testTag(&quot;manual-recovery-grid&quot;)</span>
+<span class="fc" id="L615">                    .fillMaxWidth()</span>
+<span class="fc" id="L616">                    .heightIn(max = 360.dp),</span>
+<span class="fc" id="L617">            verticalArrangement = Arrangement.spacedBy(4.dp),</span>
+<span class="fc" id="L618">            horizontalArrangement = Arrangement.spacedBy(4.dp),</span>
+<span class="fc" id="L619">        ) {</span>
+<span class="fc" id="L620">            itemsIndexed(fields) { index, word -&gt;</span>
+<span class="fc" id="L621">                OutlinedTextField(</span>
+<span class="fc" id="L622">                    value = word.displayText(),</span>
+<span class="fc" id="L623">                    onValueChange = { replacement -&gt;</span>
+<span class="fc" id="L624">                        word.erase()</span>
+<span class="fc" id="L625">                        fields[index] = MutableMnemonicWord.fromUiText(replacement)</span>
+<span class="fc" id="L626">                    },</span>
+<span class="fc" id="L627">                    label = { Text(&quot;${index + 1}&quot;, style = MaterialTheme.typography.labelSmall) },</span>
+<span class="fc" id="L628">                    singleLine = true,</span>
+<span class="fc" id="L629">                    textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = LegibilityType.AtkinsonFontFamily),</span>
+<span class="fc" id="L630">                    modifier = Modifier.fillMaxWidth().testTag(&quot;manual-recovery-word-$index&quot;),</span>
+<span class="fc" id="L631">                )</span>
+<span class="fc" id="L632">            }</span>
+<span class="fc" id="L633">        }</span>
+
+<span class="fc" id="L635">        Spacer(Modifier.height(8.dp))</span>
+<span class="fc" id="L636">        ChimaliButton(</span>
+<span class="fc bfc" id="L637" title="All 2 branches covered.">            onClick = {</span>
+<span class="fc" id="L638">                val mnemonic = encodeMnemonicFields(fields)</span>
+<span class="fc" id="L639">                var transferred = false</span>
+<span class="fc" id="L640">                try {</span>
+<span class="fc" id="L641">                    onSubmit(mnemonic)</span>
+<span class="fc" id="L642">                    transferred = true</span>
+                } finally {
+<span class="pc" id="L644">                    if (!transferred) mnemonic.fill('\u0000')</span>
+<span class="pc" id="L645">                    fields.forEach(MutableMnemonicWord::erase)</span>
+<span class="pc" id="L646">                    fields.indices.forEach { fields[it] = MutableMnemonicWord.empty() }</span>
+<span class="fc" id="L647">                }</span>
+<span class="fc" id="L648">            },</span>
+<span class="fc" id="L649">            modifier = Modifier.fillMaxWidth(),</span>
+<span class="fc" id="L650">            enabled = fields.all(MutableMnemonicWord::isNotEmpty),</span>
+<span class="fc" id="L651">        ) {</span>
+<span class="fc" id="L652">            Icon(Icons.Default.Key, contentDescription = null)</span>
+<span class="fc" id="L653">            Spacer(Modifier.width(8.dp))</span>
+<span class="fc" id="L654">            Text(&quot;Recover Seed&quot;)</span>
+<span class="fc" id="L655">        }</span>
+<span class="fc" id="L656">    }</span>
+<span class="fc" id="L657">}</span>
+
+/** Mutable UI owner for one entered BIP39 word; the TextField String is only a render/input boundary. */
+<span class="fc" id="L660">private class MutableMnemonicWord private constructor(</span>
+<span class="fc" id="L661">    private val characters: CharArray,</span>
+) {
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L664">    fun displayText(): String = String(characters)</span>
+
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L667">    fun copyLength(): Int = characters.size</span>
+
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc bfc" id="L670" title="All 4 branches covered.">    fun isNotEmpty(): Boolean = characters.isNotEmpty()</span>
+
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun copyInto(
+        destination: CharArray,
+        offset: Int,
+    ): Int {
+<span class="fc" id="L677">        characters.copyInto(destination, offset)</span>
+<span class="fc" id="L678">        return characters.size</span>
+    }
+
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L682">    fun erase() = characters.fill('\u0000')</span>
+
+    companion object {
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L686">        fun empty() = MutableMnemonicWord(charArrayOf())</span>
+
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        fun fromUiText(value: String): MutableMnemonicWord {
+<span class="fc" id="L690">            var start = 0</span>
+<span class="fc" id="L691">            var end = value.length</span>
+<span class="pc bpc" id="L692" title="2 of 4 branches missed.">            while (start &lt; end &amp;&amp; value[start].isWhitespace()) start++</span>
+<span class="pc bpc" id="L693" title="2 of 4 branches missed.">            while (end &gt; start &amp;&amp; value[end - 1].isWhitespace()) end--</span>
+<span class="fc bfc" id="L694" title="All 2 branches covered.">            return MutableMnemonicWord(CharArray(end - start) { index -&gt; value[start + index] })</span>
+        }
+    }
+}
+
+/** Builds one mutable import buffer without joining UI strings into another phrase String. */
+
+private fun encodeMnemonicFields(fields: List&lt;MutableMnemonicWord&gt;): CharArray {
+<span class="fc bfc" id="L702" title="All 2 branches covered.">    val resultLength = fields.sumOf { it.copyLength() } + (fields.size - 1)</span>
+<span class="fc" id="L703">    val result = CharArray(resultLength)</span>
+<span class="fc" id="L704">    var destination = 0</span>
+<span class="fc" id="L705">    fields.forEachIndexed { index, word -&gt;</span>
+<span class="fc" id="L706">        destination += word.copyInto(result, destination)</span>
+<span class="fc bfc" id="L707" title="All 2 branches covered.">        if (index != fields.lastIndex) result[destination++] = ' '</span>
+<span class="fc" id="L708">    }</span>
+<span class="fc" id="L709">    return result</span>
+}
+
+/** Thin helper to fire a biometric prompt without pulling in a ViewModel dependency. */
+private object BiometricHelper {
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun authenticate(
+        activity: FragmentActivity,
+        title: String,
+        description: String,
+        onSuccess: () -&gt; Unit,
+    ) {
+<span class="nc" id="L721">        val executor = ContextCompat.getMainExecutor(activity)</span>
+<span class="nc" id="L722">        val prompt =</span>
+<span class="nc" id="L723">            BiometricPrompt(</span>
+<span class="nc" id="L724">                activity,</span>
+<span class="nc" id="L725">                executor,</span>
+<span class="nc" id="L726">                object : BiometricPrompt.AuthenticationCallback() {</span>
+                    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+                    override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+<span class="nc" id="L729">                        onSuccess()</span>
+<span class="nc" id="L730">                    }</span>
+                },
+            )
+<span class="nc" id="L733">        prompt.authenticate(</span>
+            BiometricPrompt.PromptInfo
+<span class="nc" id="L735">                .Builder()</span>
+<span class="nc" id="L736">                .setTitle(title)</span>
+<span class="nc" id="L737">                .setDescription(description)</span>
+<span class="nc" id="L738">                .allowFidoUserVerification()</span>
+<span class="nc" id="L739">                .build(),</span>
+        )
+<span class="nc" id="L741">    }</span>
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+private fun AlgorithmSelector(
+    selectedAlgIndex: Int,
+    onAlgIndexChange: (Int) -&gt; Unit,
+<span class="fc" id="L750">) {</span>
+<span class="fc" id="L751">    Column {</span>
+<span class="fc" id="L752">        Text(</span>
+<span class="fc" id="L753">            text = &quot;Algorithm&quot;,</span>
+<span class="fc" id="L754">            style = MaterialTheme.typography.labelMedium,</span>
+<span class="fc" id="L755">            color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+<span class="fc" id="L756">            modifier = Modifier.fillMaxWidth(),</span>
+        )
+<span class="fc" id="L758">        val algOptions = listOf(&quot;ES256&quot;, &quot;EdDSA&quot;, &quot;ML-DSA-65&quot;)</span>
+<span class="fc" id="L759">        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {</span>
+<span class="fc" id="L760">            algOptions.forEachIndexed { index, label -&gt;</span>
+<span class="fc" id="L761">                SegmentedButton(</span>
+<span class="fc bfc" id="L762" title="All 2 branches covered.">                    selected = selectedAlgIndex == index,</span>
+<span class="pc" id="L763">                    onClick = { onAlgIndexChange(index) },</span>
+<span class="fc" id="L764">                    shape = SegmentedButtonDefaults.itemShape(index, algOptions.size),</span>
+<span class="fc" id="L765">                    label = { Text(label, style = MaterialTheme.typography.labelSmall) },</span>
+                )
+<span class="fc" id="L767">            }</span>
+<span class="fc" id="L768">        }</span>
+<span class="fc" id="L769">    }</span>
+<span class="fc" id="L770">}</span>
+
+@Composable
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+private fun TestRegistrationTrigger(
+    selectedAlgIndex: Int,
+    onHomeTestRegistration: (MakeCredentialOptions) -&gt; Unit,
+<span class="fc" id="L777">) {</span>
+<span class="fc" id="L778">    Column {</span>
+<span class="fc" id="L779">        ChimaliOutlinedButton(</span>
+<span class="pc bpc" id="L780" title="2 of 4 branches missed.">            onClick = {</span>
+<span class="nc" id="L781">                val mockUserId = &quot;user_${System.currentTimeMillis()}&quot;</span>
+<span class="nc" id="L782">                val algId =</span>
+<span class="nc bnc" id="L783" title="All 3 branches missed.">                    when (selectedAlgIndex) {</span>
+<span class="nc" id="L784">                        0 -&gt; CredentialKeyDescriptor.COSE_ES256</span>
+<span class="nc" id="L785">                        1 -&gt; CredentialKeyDescriptor.COSE_EDDSA</span>
+<span class="nc" id="L786">                        else -&gt; CredentialKeyDescriptor.COSE_ML_DSA_65</span>
+                    }
+<span class="nc" id="L788">                val params =</span>
+<span class="nc bnc" id="L789" title="All 3 branches missed.">                    when (selectedAlgIndex) {</span>
+<span class="nc" id="L790">                        0 -&gt; PublicKeyCredentialParameters.createES256P256()</span>
+<span class="nc" id="L791">                        1 -&gt; PublicKeyCredentialParameters.createEdDsa()</span>
+<span class="nc" id="L792">                        else -&gt; PublicKeyCredentialParameters.createMlDsa65()</span>
+                    }
+<span class="nc" id="L794">                val mockOptions =</span>
+<span class="nc" id="L795">                    MakeCredentialOptions.create(</span>
+<span class="nc" id="L796">                        rp = PublicKeyCredentialRpEntity.create(RpId(&quot;webauthn.io&quot;), &quot;WebAuthn.io (Test)&quot;),</span>
+                        user =
+<span class="nc" id="L798">                            PublicKeyCredentialUserEntity.create(</span>
+<span class="nc" id="L799">                                UserId(mockUserId),</span>
+<span class="nc" id="L800">                                mockUserId,</span>
+<span class="nc" id="L801">                                &quot;Chimali Test User&quot;,</span>
+                            ),
+<span class="nc" id="L803">                        challenge = &quot;challenge&quot;.toByteArray(),</span>
+<span class="nc" id="L804">                        pubKeyCredParams = params,</span>
+<span class="nc" id="L805">                        selectedAlgId = algId,</span>
+                    )
+<span class="nc" id="L807">                onHomeTestRegistration(mockOptions)</span>
+<span class="nc" id="L808">            },</span>
+<span class="fc" id="L809">            modifier = Modifier.fillMaxWidth(),</span>
+<span class="fc" id="L810">        ) {</span>
+<span class="fc" id="L811">            Text(&quot;Trigger Test Registration UI&quot;)</span>
+<span class="fc" id="L812">        }</span>
+<span class="fc" id="L813">        Text(</span>
+<span class="fc" id="L814">            text = &quot;Simulates an incoming FIDO2 MakeCredential request from a PC host.&quot;,</span>
+<span class="fc" id="L815">            style = MaterialTheme.typography.bodySmall,</span>
+<span class="fc" id="L816">            color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+        )
+<span class="fc" id="L818">    }</span>
+<span class="fc" id="L819">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MnemonicQrScanner.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.presentation.ui</a> &gt; <span class="el_source">MnemonicQrScanner.kt</span></div><h1>MnemonicQrScanner.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.presentation.ui
+
+import android.Manifest
+import androidx.annotation.OptIn
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ExperimentalGetImage
+import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageProxy
+import androidx.camera.core.Preview
+import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.view.PreviewView
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import com.google.mlkit.vision.barcode.BarcodeScanning
+import com.google.mlkit.vision.common.InputImage
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
+
+private const val MNEMONIC_WORD_COUNT = 24
+
+@Req(&quot;FR-008&quot;, &quot;FR-009&quot;)
+@Suppress(&quot;FunctionParameterNaming&quot;, &quot;UnusedParameter&quot;)
+internal fun reportMnemonicCameraBindFailure(
+    _failure: Exception,
+    onError: (String) -&gt; Unit,
+) {
+<span class="fc" id="L42">    Logger.e { &quot;Camera bind failed&quot; }</span>
+<span class="fc" id="L43">    onError(&quot;Camera error&quot;)</span>
+<span class="fc" id="L44">}</span>
+
+@Req(&quot;FR-008&quot;, &quot;FR-009&quot;)
+@Suppress(&quot;FunctionParameterNaming&quot;, &quot;UnusedParameter&quot;)
+internal fun logMnemonicCameraReleaseFailure(_failure: Exception) {
+<span class="fc" id="L49">    Logger.e { &quot;Failed to unbind camera on release&quot; }</span>
+<span class="fc" id="L50">}</span>
+
+/**
+ * T146f — A CameraX-based QR code scanner composable.
+ *
+ * Displays a live camera preview and uses ML Kit barcode scanning to detect
+ * a QR code containing a space-separated BIP39 mnemonic. On a successful
+ * scan the [onScan] callback is invoked with the tokenised word list.
+ *
+ * The camera is released automatically when this composable leaves the
+ * composition via [DisposableEffect].
+ *
+ * **Permissions**: The caller must have already obtained [Manifest.permission.CAMERA]
+ * before composing this. Wrap it in an `if (cameraPermGranted)` guard.
+ */
+@Composable
+@Suppress(
+    &quot;TooGenericExceptionCaught&quot;,
+    &quot;FunctionNaming&quot;,
+)
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+fun MnemonicQrScanner(
+    onScan: (CharArray) -&gt; Unit,
+<span class="nc bnc" id="L73" title="All 2 branches missed.">    modifier: Modifier = Modifier,</span>
+<span class="nc" id="L74">    onError: (String) -&gt; Unit = {},</span>
+<span class="nc bnc" id="L75" title="All 2 branches missed.">) {</span>
+<span class="nc" id="L76">    val context = LocalContext.current</span>
+<span class="nc" id="L77">    val lifecycleOwner = LocalLifecycleOwner.current</span>
+<span class="nc" id="L78">    val closed = remember { AtomicBoolean(false) }</span>
+<span class="nc" id="L79">    val hasScanned = remember { AtomicBoolean(false) }</span>
+<span class="nc" id="L80">    val executor = remember { Executors.newSingleThreadExecutor() }</span>
+<span class="nc" id="L81">    val scanner = remember { BarcodeScanning.getClient() }</span>
+
+<span class="nc" id="L83">    DisposableEffect(Unit) {</span>
+<span class="nc" id="L84">        onDispose {</span>
+<span class="nc" id="L85">            closed.set(true)</span>
+<span class="nc" id="L86">            executor.shutdown()</span>
+<span class="nc" id="L87">            scanner.close()</span>
+<span class="nc" id="L88">        }</span>
+    }
+
+<span class="nc" id="L91">    Box(modifier = modifier.fillMaxSize()) {</span>
+<span class="nc" id="L92">        AndroidView(</span>
+<span class="nc bnc" id="L93" title="All 4 branches missed.">            factory = { ctx -&gt;</span>
+<span class="nc" id="L94">                val previewView = PreviewView(ctx)</span>
+<span class="nc" id="L95">                val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)</span>
+<span class="nc" id="L96">                cameraProviderFuture.addListener({</span>
+<span class="nc" id="L97">                    val cameraProvider = cameraProviderFuture.get()</span>
+
+<span class="nc" id="L99">                    val preview =</span>
+<span class="nc" id="L100">                        Preview.Builder().build().also {</span>
+<span class="nc" id="L101">                            it.setSurfaceProvider(previewView.surfaceProvider)</span>
+<span class="nc" id="L102">                        }</span>
+
+<span class="nc" id="L104">                    val imageAnalysis =</span>
+                        ImageAnalysis
+<span class="nc" id="L106">                            .Builder()</span>
+<span class="nc" id="L107">                            .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)</span>
+<span class="nc" id="L108">                            .build()</span>
+
+<span class="nc" id="L110">                    imageAnalysis.setAnalyzer(executor) { imageProxy -&gt;</span>
+<span class="nc bnc" id="L111" title="All 4 branches missed.">                        if (!closed.get() &amp;&amp; !hasScanned.get()) {</span>
+<span class="nc" id="L112">                            processImageProxy(imageProxy, scanner) { rawValue -&gt;</span>
+<span class="nc bnc" id="L113" title="All 4 branches missed.">                                if (closed.get() || hasScanned.get()) return@processImageProxy</span>
+<span class="nc" id="L114">                                val tokenCount = countWords(rawValue)</span>
+<span class="nc bnc" id="L115" title="All 4 branches missed.">                                if (tokenCount == MNEMONIC_WORD_COUNT &amp;&amp; hasScanned.compareAndSet(false, true)) {</span>
+<span class="nc" id="L116">                                    val mnemonic = copyTrimmed(rawValue)</span>
+<span class="nc" id="L117">                                    var transferred = false</span>
+<span class="nc" id="L118">                                    try {</span>
+<span class="nc bnc" id="L119" title="All 2 branches missed.">                                        if (!closed.get()) {</span>
+<span class="nc" id="L120">                                            onScan(mnemonic)</span>
+<span class="nc" id="L121">                                            transferred = true</span>
+                                        }
+                                    } finally {
+<span class="nc bnc" id="L124" title="All 2 branches missed.">                                        if (!transferred) mnemonic.fill('\u0000')</span>
+<span class="nc" id="L125">                                    }</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">                                } else if (tokenCount != MNEMONIC_WORD_COUNT) {</span>
+                                    // Non-critical validation error; keep scanning and log only the count.
+<span class="nc" id="L128">                                    Logger.w {</span>
+<span class="nc" id="L129">                                        &quot;QR scan had $tokenCount words, &quot; +</span>
+<span class="nc" id="L130">                                            &quot;need $MNEMONIC_WORD_COUNT. Continuing scanner...&quot;</span>
+                                    }
+                                }
+<span class="nc" id="L133">                            }</span>
+                        }
+<span class="nc" id="L135">                    }</span>
+
+<span class="nc" id="L137">                    try {</span>
+<span class="nc" id="L138">                        cameraProvider.unbindAll()</span>
+<span class="nc" id="L139">                        cameraProvider.bindToLifecycle(</span>
+<span class="nc" id="L140">                            lifecycleOwner,</span>
+<span class="nc" id="L141">                            CameraSelector.DEFAULT_BACK_CAMERA,</span>
+<span class="nc" id="L142">                            preview,</span>
+<span class="nc" id="L143">                            imageAnalysis,</span>
+                        )
+<span class="nc" id="L145">                    } catch (failure: Exception) {</span>
+<span class="nc" id="L146">                        reportMnemonicCameraBindFailure(failure, onError)</span>
+                    }
+<span class="nc" id="L148">                }, ContextCompat.getMainExecutor(ctx))</span>
+<span class="nc" id="L149">                previewView</span>
+            },
+<span class="nc" id="L151">            modifier = Modifier.fillMaxSize(),</span>
+<span class="nc" id="L152">            onRelease = {</span>
+                // T004 - Ensure camera provider unbinds on release
+<span class="nc" id="L154">                try {</span>
+<span class="nc" id="L155">                    val cameraProvider = ProcessCameraProvider.getInstance(context).get()</span>
+<span class="nc" id="L156">                    cameraProvider.unbindAll()</span>
+<span class="nc" id="L157">                } catch (failure: Exception) {</span>
+<span class="nc" id="L158">                    logMnemonicCameraReleaseFailure(failure)</span>
+                }
+<span class="nc" id="L160">            },</span>
+        )
+
+<span class="nc" id="L163">        Text(</span>
+<span class="nc" id="L164">            text = &quot;Point at the $MNEMONIC_WORD_COUNT-word seed QR code&quot;,</span>
+<span class="nc" id="L165">            style = MaterialTheme.typography.labelLarge,</span>
+<span class="nc" id="L166">            color = MaterialTheme.colorScheme.onPrimary,</span>
+            modifier =
+<span class="nc" id="L168">                Modifier</span>
+<span class="nc" id="L169">                    .align(Alignment.BottomCenter)</span>
+<span class="nc" id="L170">                    .padding(bottom = 32.dp),</span>
+        )
+<span class="nc" id="L172">    }</span>
+<span class="nc" id="L173">}</span>
+
+/** Counts whitespace-delimited words without creating immutable token strings. */
+
+private fun countWords(value: String): Int {
+<span class="nc" id="L178">    var count = 0</span>
+<span class="nc" id="L179">    var inWord = false</span>
+<span class="nc bnc" id="L180" title="All 2 branches missed.">    for (character in value) {</span>
+<span class="nc bnc" id="L181" title="All 2 branches missed.">        if (character.isWhitespace()) {</span>
+<span class="nc" id="L182">            inWord = false</span>
+<span class="nc bnc" id="L183" title="All 2 branches missed.">        } else if (!inWord) {</span>
+<span class="nc" id="L184">            count++</span>
+<span class="nc" id="L185">            inWord = true</span>
+        }
+    }
+<span class="nc" id="L188">    return count</span>
+}
+
+/** Copies only the trimmed scan characters into a mutable buffer for the caller to own. */
+
+private fun copyTrimmed(value: String): CharArray {
+<span class="nc" id="L194">    var start = 0</span>
+<span class="nc" id="L195">    var end = value.length</span>
+<span class="nc bnc" id="L196" title="All 4 branches missed.">    while (start &lt; end &amp;&amp; value[start].isWhitespace()) start++</span>
+<span class="nc bnc" id="L197" title="All 4 branches missed.">    while (end &gt; start &amp;&amp; value[end - 1].isWhitespace()) end--</span>
+<span class="nc bnc" id="L198" title="All 2 branches missed.">    return CharArray(end - start) { index -&gt; value[start + index] }</span>
+}
+
+@OptIn(ExperimentalGetImage::class)
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+private fun processImageProxy(
+    imageProxy: ImageProxy,
+    scanner: com.google.mlkit.vision.barcode.BarcodeScanner,
+    onResult: (String) -&gt; Unit,
+) {
+<span class="nc" id="L208">    withMnemonicFrameRelease(releaseFrame = imageProxy::close) { onComplete -&gt;</span>
+<span class="nc bnc" id="L209" title="All 2 branches missed.">        val mediaImage = imageProxy.image ?: return@withMnemonicFrameRelease onComplete()</span>
+<span class="nc" id="L210">        val image = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)</span>
+<span class="nc" id="L211">        val scanTask = scanner.process(image)</span>
+<span class="nc" id="L212">        scanTask.addOnCompleteListener { onComplete() }</span>
+<span class="nc" id="L213">        scanTask.addOnSuccessListener { barcodes -&gt;</span>
+<span class="nc bnc" id="L214" title="All 4 branches missed.">            barcodes.firstOrNull()?.rawValue?.let(onResult)</span>
+<span class="nc" id="L215">        }</span>
+<span class="nc" id="L216">    }</span>
+<span class="nc" id="L217">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

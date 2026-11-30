@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.security.biometrics.UnusedPlatformUserVerificationApiTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-29T09:47:25.357Z" hostname="LOQ15IRX10-3" time="0.102">
+  <properties/>
+  <testcase name="orphaned capability adapter API is not shipped()" classname="com.chimali.core.security.biometrics.UnusedPlatformUserVerificationApiTest" time="0.079"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

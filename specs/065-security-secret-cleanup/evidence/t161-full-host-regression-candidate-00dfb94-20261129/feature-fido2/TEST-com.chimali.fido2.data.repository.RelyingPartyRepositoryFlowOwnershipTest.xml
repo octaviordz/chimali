@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.repository.RelyingPartyRepositoryFlowOwnershipTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-29T09:48:53.338Z" hostname="LOQ15IRX10-3" time="0.031">
+  <properties/>
+  <testcase name="t157 successful batch emission transfers live RP owners and erases rows()" classname="com.chimali.fido2.data.repository.RelyingPartyRepositoryFlowOwnershipTest" time="0.005"/>
+  <testcase name="t157 partial RP mapping failure erases earlier owners and all source rows()" classname="com.chimali.fido2.data.repository.RelyingPartyRepositoryFlowOwnershipTest" time="0.004"/>
+  <testcase name="t157 cancelled downstream emission erases retained RP owners and source rows()" classname="com.chimali.fido2.data.repository.RelyingPartyRepositoryFlowOwnershipTest" time="0.004"/>
+  <testcase name="failed RP batch admission erases the not-yet-admitted model()" classname="com.chimali.fido2.data.repository.RelyingPartyRepositoryFlowOwnershipTest" time="0.002"/>
+  <testcase name="result operations do not retain DAO failure details()" classname="com.chimali.fido2.data.repository.RelyingPartyRepositoryFlowOwnershipTest" time="0.006"/>
+  <testcase name="t157 failed downstream emission erases retained RP owners and source rows()" classname="com.chimali.fido2.data.repository.RelyingPartyRepositoryFlowOwnershipTest" time="0.003"/>
+  <testcase name="t158 DAO cancellation propagates from result-returning operations()" classname="com.chimali.fido2.data.repository.RelyingPartyRepositoryFlowOwnershipTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

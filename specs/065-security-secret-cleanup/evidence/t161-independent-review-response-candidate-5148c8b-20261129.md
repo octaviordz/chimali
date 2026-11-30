@@ -15,7 +15,7 @@
 - [x] `t161-delivery-path-delta-e703-to-5148c8b-20261129.csv` — 66 committed changed paths and old/new Git blob IDs (SHA-256 `faf17a1dce7e7f353de82f0e648bfbeff37d685c94e844c82fc9f24829f43c2d` verified)
 - [x] `t161-worktree-path-status-20261129.md` and `.csv` — staged, unstaged and untracked checkout paths (3,099 unique paths)
 - [x] `t161-claim-map-head-5148c8b-20261129.md` — T121–T161 and release-readiness crosswalk
-- [x] `t161-full-host-regression-head-5148-20261129.md` and its 197-report hash manifest (SHA-256 `cb327d98a44efdb066f148dde856c8dac42cd9394ee7d2bfa7f43bf20df936c0` verified)
+- [x] `t161-full-host-regression-head-5148-20261129.md` and its 197-report hash manifest (197-report full-host manifest SHA-256 `026135406ee2205030e59caf71f06e943ca9a207b2bea2d1e7303734702c12e2` verified; reviewer erratum 2026-11-29: the earlier citation of `cb327d98a44efdb066f148dde856c8dac42cd9394ee7d2bfa7f43bf20df936c0` refers to the separate 5-report focused-host manifest `t161-host-regression-head-5148-20261129/SHA256SUMS.txt`)
 - [x] `t161-candidate-validation-head-5148c8b-20261129.md` — two candidate rows, one narrow Passed host-test claim, zero structural errors
 - [x] `t161-candidate-delivery-delta-handoff-20261129.md`
 

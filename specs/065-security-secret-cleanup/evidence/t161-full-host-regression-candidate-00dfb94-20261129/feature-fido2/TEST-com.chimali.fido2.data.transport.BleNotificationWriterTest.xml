@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.transport.BleNotificationWriterTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-11-29T09:48:53.863Z" hostname="LOQ15IRX10-3" time="0.051">
+  <properties/>
+  <testcase name="keepalives are suppressed once terminal response transmission begins()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.009"/>
+  <testcase name="explicit stalled-session abort is fenced by the current session()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.003"/>
+  <testcase name="notification initiation and delivery callback diagnostics omit exception details()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.004"/>
+  <testcase name="send buffer is erased after platform initiation returns()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.003"/>
+  <testcase name="keepalive notifications are coalesced when already pending()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.001"/>
+  <testcase name="terminal notification callback reports GATT acknowledgement()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.003"/>
+  <testcase name="queue capacity overflow rejects packet and aborts session()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.002"/>
+  <testcase name="clear drains pending queue and cancels in-flight timeout()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.002"/>
+  <testcase name="terminal notification callback reports failure when queued response is cleared()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.002"/>
+  <testcase name="queue capacity includes the notification currently owned by the sender()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.001"/>
+  <testcase name="enqueuing sends first packet immediately and waits for completion before sending second()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.002"/>
+  <testcase name="in-flight packet is erased only after notification sender releases its borrowed buffer()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.002"/>
+  <testcase name="completion from cleared send cannot stall a successor session()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.002"/>
+  <testcase name="notification initiation rejection drains queued delivery and stalls session()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.002"/>
+  <testcase name="old session generation cannot enqueue work after reconnect()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.002"/>
+  <testcase name="five-second notification timeout triggers session stall abort()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.001"/>
+  <testcase name="failed GATT acknowledgement reports failure and stalls the active session()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.002"/>
+  <testcase name="platform exceptions while initiating notification stall the current session()" classname="com.chimali.fido2.data.transport.BleNotificationWriterTest" time="0.003"/>
+  <system-out><![CDATA[Debug: BleNotificationWriter: Keepalive suppressed during response delivery
+Error: BleNotificationWriter: Notification timed out after 5000ms
+Error: BleNotificationWriter: Notification timed out after 5000ms
+Debug: BleNotificationWriter: Coalesced keepalive in queue
+Error: BleNotificationWriter: Notification timed out after 5000ms
+Warn: BleNotificationWriter: Queue capacity exceeded (0 + 1134 > 1124); aborting session
+Warn: BleNotificationWriter: Queue capacity exceeded (1024 + 101 > 1124); aborting session
+Error: BleNotificationWriter: Notification timed out after 5000ms
+Error: BleNotificationWriter: Notification timed out after 5000ms
+Error: BleNotificationWriter: Failed to initiate GATT notification
+Error: BleNotificationWriter: Notification timed out after 5000ms
+Error: BleNotificationWriter: Notification timed out after 5000ms
+Error: BleNotificationWriter: GATT notification send failed — stalling session
+Error: BleNotificationWriter: GATT notification initiation failed
+Error: BleNotificationWriter: GATT notification initiation failed
+Error: BleNotificationWriter: GATT notification initiation failed
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

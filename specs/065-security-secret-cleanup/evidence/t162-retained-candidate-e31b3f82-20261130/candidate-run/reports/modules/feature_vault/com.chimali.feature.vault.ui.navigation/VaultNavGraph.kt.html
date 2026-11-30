@@ -1,0 +1,574 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VaultNavGraph.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">vault</a> &gt; <a href="index.source.html" class="el_package">com.chimali.feature.vault.ui.navigation</a> &gt; <span class="el_source">VaultNavGraph.kt</span></div><h1>VaultNavGraph.kt</h1><pre class="source lang-java linenums">package com.chimali.feature.vault.ui.navigation
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Note
+import androidx.compose.material.icons.filled.CreditCard
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.chimali.feature.vault.api.VaultIntent
+import com.chimali.feature.vault.internal.VaultViewModel
+import com.chimali.feature.vault.internal.payload.CreditCardPayload
+import com.chimali.feature.vault.internal.payload.PasswordPayload
+import com.chimali.feature.vault.internal.payload.SecureNotePayload
+import com.chimali.feature.vault.ui.CreditCardDetailScreen
+import com.chimali.feature.vault.ui.CreditCardEntryScreen
+import com.chimali.feature.vault.ui.LabelManagerScreen
+import com.chimali.feature.vault.ui.PasswordDetailScreen
+import com.chimali.feature.vault.ui.PasswordEntryScreen
+import com.chimali.feature.vault.ui.SecureNoteDetailScreen
+import com.chimali.feature.vault.ui.SecureNoteEntryScreen
+import com.chimali.feature.vault.ui.VaultListScreen
+import java.util.UUID
+import org.koin.compose.viewmodel.koinViewModel
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+<span class="nc bnc" id="L61" title="All 4 branches missed.">fun VaultNavGraph(</span>
+    onOpenSettings: () -&gt; Unit,
+<span class="nc bnc" id="L63" title="All 2 branches missed.">    modifier: Modifier = Modifier,</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">    navController: NavHostController = rememberNavController(),</span>
+<span class="nc" id="L65">    viewModel: VaultViewModel = koinViewModel(),</span>
+<span class="nc bnc" id="L66" title="All 6 branches missed.">) {</span>
+    // Only this nonsecret marker is saved. Restored editors have no surviving draft/identity owner.
+<span class="nc" id="L68">    var previouslyComposed by rememberSaveable { mutableStateOf(false) }</span>
+<span class="nc" id="L69">    val restoredSession = remember { previouslyComposed }</span>
+<span class="nc" id="L70">    LaunchedEffect(Unit) {</span>
+<span class="nc" id="L71">        previouslyComposed = true</span>
+<span class="nc bnc" id="L72" title="All 2 branches missed.">        if (restoredSession &amp;&amp;</span>
+<span class="nc bnc" id="L73" title="All 4 branches missed.">            navController.currentDestination?.route in</span>
+<span class="nc" id="L74">            setOf(</span>
+<span class="nc" id="L75">                VaultDestinations.ENTRY_PASSWORD_ROUTE,</span>
+<span class="nc" id="L76">                VaultDestinations.ENTRY_CARD_ROUTE,</span>
+<span class="nc" id="L77">                VaultDestinations.ENTRY_NOTE_ROUTE,</span>
+            )
+        ) {
+<span class="nc" id="L80">            viewModel.processIntent(VaultIntent.AbandonMutation)</span>
+<span class="nc" id="L81">            viewModel.processIntent(VaultIntent.ClearSelectedItem)</span>
+<span class="nc" id="L82">            navController.popBackStack(VaultDestinations.LIST_ROUTE, false)</span>
+        }
+<span class="nc" id="L84">    }</span>
+
+<span class="nc" id="L86">    val state by viewModel.state.collectAsState()</span>
+<span class="nc" id="L87">    val lifecycleOwner = LocalLifecycleOwner.current</span>
+<span class="nc" id="L88">    val listClearedForBackgroundState = remember(viewModel) { mutableStateOf(false) }</span>
+<span class="nc" id="L89">    var listClearedForBackground by listClearedForBackgroundState</span>
+<span class="nc" id="L90">    val showAddTypeSheetState = remember { mutableStateOf(false) }</span>
+<span class="nc" id="L91">    var showAddTypeSheet by showAddTypeSheetState</span>
+
+<span class="nc" id="L93">    val editingPasswordPayloadState = remember { mutableStateOf&lt;Pair&lt;UUID, PasswordPayload&gt;?&gt;(null) }</span>
+<span class="nc" id="L94">    var editingPasswordPayload by editingPasswordPayloadState</span>
+<span class="nc" id="L95">    val editingCreditCardPayloadState = remember { mutableStateOf&lt;Pair&lt;UUID, CreditCardPayload&gt;?&gt;(null) }</span>
+<span class="nc" id="L96">    var editingCreditCardPayload by editingCreditCardPayloadState</span>
+<span class="nc" id="L97">    val editingSecureNotePayloadState = remember { mutableStateOf&lt;Pair&lt;UUID, SecureNotePayload&gt;?&gt;(null) }</span>
+<span class="nc" id="L98">    var editingSecureNotePayload by editingSecureNotePayloadState</span>
+
+<span class="nc" id="L100">    DisposableEffect(viewModel) {</span>
+<span class="nc" id="L101">        onDispose {</span>
+<span class="nc" id="L102">            clearEditingPayloadCopies(</span>
+<span class="nc" id="L103">                editingPasswordPayload?.second,</span>
+<span class="nc" id="L104">                editingCreditCardPayload?.second,</span>
+<span class="nc" id="L105">                editingSecureNotePayload?.second,</span>
+            )
+<span class="nc" id="L107">            viewModel.processIntent(VaultIntent.ClearSelectedItem)</span>
+<span class="nc" id="L108">            viewModel.processIntent(VaultIntent.AbandonMutation)</span>
+<span class="nc" id="L109">        }</span>
+    }
+
+<span class="nc" id="L112">    val editingLabelIdsState = remember { mutableStateOf(emptySet&lt;UUID&gt;()) }</span>
+<span class="nc" id="L113">    var editingLabelIds by editingLabelIdsState</span>
+
+<span class="nc" id="L115">    ObserveVaultBackground(</span>
+<span class="nc" id="L116">        lifecycleOwner = lifecycleOwner,</span>
+<span class="nc" id="L117">        navController = navController,</span>
+<span class="nc" id="L118">        onStop = {</span>
+<span class="nc" id="L119">            clearVaultBackgroundOwners(</span>
+<span class="nc" id="L120">                viewModel,</span>
+<span class="nc" id="L121">                navController,</span>
+<span class="nc" id="L122">                listClearedForBackgroundState,</span>
+<span class="nc" id="L123">                showAddTypeSheetState,</span>
+<span class="nc" id="L124">                editingPasswordPayloadState,</span>
+<span class="nc" id="L125">                editingCreditCardPayloadState,</span>
+<span class="nc" id="L126">                editingSecureNotePayloadState,</span>
+<span class="nc" id="L127">                editingLabelIdsState,</span>
+            )
+<span class="nc" id="L129">        },</span>
+<span class="nc" id="L130">        onStart = {</span>
+<span class="nc bnc" id="L131" title="All 2 branches missed.">            if (listClearedForBackgroundState.value) {</span>
+<span class="nc" id="L132">                listClearedForBackgroundState.value = false</span>
+<span class="nc" id="L133">                viewModel.processIntent(VaultIntent.LoadItems(viewModel.state.value.selectedLabelId))</span>
+<span class="nc" id="L134">                viewModel.processIntent(VaultIntent.LoadLabels)</span>
+            }
+<span class="nc" id="L136">        },</span>
+    )
+
+<span class="nc" id="L139">    LaunchedEffect(Unit) {</span>
+<span class="nc" id="L140">        viewModel.processIntent(VaultIntent.LoadItems())</span>
+<span class="nc" id="L141">        viewModel.processIntent(VaultIntent.LoadLabels)</span>
+<span class="nc" id="L142">    }</span>
+
+<span class="nc" id="L144">    LaunchedEffect(state.mutationState) {</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">        if (state.mutationState == com.chimali.feature.vault.api.VaultMutationState.SUCCEEDED &amp;&amp;</span>
+<span class="nc bnc" id="L146" title="All 6 branches missed.">            navController.currentBackStackEntry?.destination?.route != VaultDestinations.LIST_ROUTE</span>
+        ) {
+<span class="nc" id="L148">            navController.popBackStack(VaultDestinations.LIST_ROUTE, false)</span>
+<span class="nc" id="L149">            clearEditingPayloadCopies(</span>
+<span class="nc bnc" id="L150" title="All 2 branches missed.">                editingPasswordPayload?.second,</span>
+<span class="nc bnc" id="L151" title="All 2 branches missed.">                editingCreditCardPayload?.second,</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">                editingSecureNotePayload?.second,</span>
+            )
+<span class="nc" id="L154">            editingPasswordPayload = null</span>
+<span class="nc" id="L155">            editingCreditCardPayload = null</span>
+<span class="nc" id="L156">            editingSecureNotePayload = null</span>
+<span class="nc" id="L157">            viewModel.processIntent(VaultIntent.ResetMutation)</span>
+        }
+<span class="nc" id="L159">    }</span>
+
+<span class="nc" id="L161">    NavHost(</span>
+<span class="nc" id="L162">        navController = navController,</span>
+<span class="nc" id="L163">        startDestination = VaultDestinations.LIST_ROUTE,</span>
+<span class="nc" id="L164">        modifier = modifier,</span>
+<span class="nc bnc" id="L165" title="All 2 branches missed.">    ) {</span>
+<span class="nc" id="L166">        composable(VaultDestinations.LIST_ROUTE) {</span>
+<span class="nc" id="L167">            VaultListScreen(</span>
+<span class="nc" id="L168">                items = state.items,</span>
+<span class="nc" id="L169">                labels = state.labels,</span>
+<span class="nc" id="L170">                selectedLabelId = state.selectedLabelId,</span>
+<span class="nc" id="L171">                onItemClick = { item -&gt;</span>
+<span class="nc" id="L172">                    navController.navigate(VaultDestinations.detailRoute(item.type, item.id))</span>
+<span class="nc" id="L173">                },</span>
+<span class="nc" id="L174">                onAddClick = { showAddTypeSheet = true },</span>
+<span class="nc" id="L175">                onLabelFilterClick = { labelId -&gt;</span>
+<span class="nc" id="L176">                    viewModel.processIntent(VaultIntent.LoadItems(labelId))</span>
+<span class="nc" id="L177">                },</span>
+<span class="nc" id="L178">                onManageLabelsClick = {</span>
+<span class="nc" id="L179">                    navController.navigate(VaultDestinations.LABELS_ROUTE)</span>
+<span class="nc" id="L180">                },</span>
+<span class="nc" id="L181">                onOpenSettings = onOpenSettings,</span>
+<span class="nc" id="L182">                errorMessage = state.errorMessage,</span>
+            )
+
+<span class="nc bnc" id="L185" title="All 2 branches missed.">            if (showAddTypeSheet) {</span>
+<span class="nc" id="L186">                val sheetState = rememberModalBottomSheetState()</span>
+<span class="nc" id="L187">                ModalBottomSheet(</span>
+<span class="nc" id="L188">                    onDismissRequest = { showAddTypeSheet = false },</span>
+<span class="nc" id="L189">                    sheetState = sheetState,</span>
+<span class="nc" id="L190">                ) {</span>
+<span class="nc" id="L191">                    Column(modifier = Modifier.padding(bottom = 32.dp)) {</span>
+<span class="nc" id="L192">                        ListItem(</span>
+<span class="nc" id="L193">                            headlineContent = { Text(&quot;Password&quot;) },</span>
+<span class="nc" id="L194">                            leadingContent = { Icon(Icons.Default.Lock, contentDescription = null) },</span>
+                            modifier =
+<span class="nc" id="L196">                                Modifier</span>
+<span class="nc" id="L197">                                    .fillMaxWidth()</span>
+<span class="nc" id="L198">                                    .clickable {</span>
+<span class="nc" id="L199">                                        showAddTypeSheet = false</span>
+<span class="nc" id="L200">                                        editingPasswordPayload = null</span>
+<span class="nc" id="L201">                                        navController.navigate(VaultDestinations.ENTRY_PASSWORD_ROUTE)</span>
+<span class="nc" id="L202">                                    },</span>
+                        )
+<span class="nc" id="L204">                        ListItem(</span>
+<span class="nc" id="L205">                            headlineContent = { Text(&quot;Credit Card&quot;) },</span>
+<span class="nc" id="L206">                            leadingContent = { Icon(Icons.Default.CreditCard, contentDescription = null) },</span>
+                            modifier =
+<span class="nc" id="L208">                                Modifier</span>
+<span class="nc" id="L209">                                    .fillMaxWidth()</span>
+<span class="nc" id="L210">                                    .clickable {</span>
+<span class="nc" id="L211">                                        showAddTypeSheet = false</span>
+<span class="nc" id="L212">                                        editingCreditCardPayload = null</span>
+<span class="nc" id="L213">                                        navController.navigate(VaultDestinations.ENTRY_CARD_ROUTE)</span>
+<span class="nc" id="L214">                                    },</span>
+                        )
+<span class="nc" id="L216">                        ListItem(</span>
+<span class="nc" id="L217">                            headlineContent = { Text(&quot;Secure Note&quot;) },</span>
+<span class="nc" id="L218">                            leadingContent = { Icon(Icons.AutoMirrored.Filled.Note, contentDescription = null) },</span>
+                            modifier =
+<span class="nc" id="L220">                                Modifier</span>
+<span class="nc" id="L221">                                    .fillMaxWidth()</span>
+<span class="nc" id="L222">                                    .clickable {</span>
+<span class="nc" id="L223">                                        showAddTypeSheet = false</span>
+<span class="nc" id="L224">                                        editingSecureNotePayload = null</span>
+<span class="nc" id="L225">                                        navController.navigate(VaultDestinations.ENTRY_NOTE_ROUTE)</span>
+<span class="nc" id="L226">                                    },</span>
+                        )
+<span class="nc" id="L228">                    }</span>
+<span class="nc" id="L229">                }</span>
+<span class="nc" id="L230">            }</span>
+<span class="nc" id="L231">        }</span>
+
+        // Add / Edit Password
+<span class="nc" id="L234">        composable(VaultDestinations.ENTRY_PASSWORD_ROUTE) {</span>
+<span class="nc" id="L235">            DisposableEffect(Unit) {</span>
+<span class="nc" id="L236">                onDispose {</span>
+<span class="nc" id="L237">                    clearEditingPayloadCopies(editingPasswordPayload?.second, null, null)</span>
+<span class="nc" id="L238">                    viewModel.processIntent(VaultIntent.AbandonMutation)</span>
+<span class="nc" id="L239">                }</span>
+            }
+<span class="nc" id="L241">            PasswordEntryScreen(</span>
+<span class="nc bnc" id="L242" title="All 2 branches missed.">                saveSucceeded = state.mutationState == com.chimali.feature.vault.api.VaultMutationState.SUCCEEDED,</span>
+<span class="nc bnc" id="L243" title="All 2 branches missed.">                initialPayload = editingPasswordPayload?.second,</span>
+<span class="nc bnc" id="L244" title="All 2 branches missed.">                isSaving = state.mutationState == com.chimali.feature.vault.api.VaultMutationState.PENDING,</span>
+<span class="nc" id="L245">                errorMessage = state.errorMessage,</span>
+<span class="nc" id="L246">                labels = state.labels,</span>
+<span class="nc bnc" id="L247" title="All 2 branches missed.">                initialLabelIds = if (editingPasswordPayload != null) editingLabelIds else emptySet(),</span>
+<span class="nc" id="L248">                onSave = {},</span>
+<span class="nc" id="L249">                onSaveWithLabels = { payload, labelIds -&gt;</span>
+<span class="nc bnc" id="L250" title="All 2 branches missed.">                    val editingId = editingPasswordPayload?.first</span>
+<span class="nc" id="L251">                    viewModel.processIntent(</span>
+<span class="nc" id="L252">                        VaultIntent.SavePassword(id = editingId, payload = payload, labelIds = labelIds),</span>
+                    )
+<span class="nc" id="L254">                },</span>
+<span class="nc" id="L255">                onCancel = {</span>
+<span class="nc" id="L256">                    viewModel.processIntent(VaultIntent.AbandonMutation)</span>
+<span class="nc bnc" id="L257" title="All 4 branches missed.">                    editingPasswordPayload?.second?.clearMemory()</span>
+<span class="nc" id="L258">                    editingPasswordPayload = null</span>
+<span class="nc" id="L259">                    navController.popBackStack()</span>
+<span class="nc" id="L260">                },</span>
+            )
+<span class="nc" id="L262">        }</span>
+
+        // Password Detail
+<span class="nc" id="L265">        composable(</span>
+<span class="nc" id="L266">            route = VaultDestinations.DETAIL_PASSWORD_ROUTE,</span>
+<span class="nc" id="L267">            arguments = listOf(navArgument(&quot;id&quot;) { type = NavType.StringType }),</span>
+<span class="nc" id="L268">        ) { backStackEntry -&gt;</span>
+<span class="nc bnc" id="L269" title="All 2 branches missed.">            val idString = backStackEntry.arguments?.getString(&quot;id&quot;)</span>
+<span class="nc bnc" id="L270" title="All 2 branches missed.">            val itemId = idString?.let { UUID.fromString(it) }</span>
+
+<span class="nc" id="L272">            RefreshDetailsOnResume(</span>
+<span class="nc" id="L273">                itemId,</span>
+<span class="nc bnc" id="L274" title="All 2 branches missed.">                onResume = { itemId?.let { viewModel.processIntent(VaultIntent.DecryptItem(it)) } },</span>
+<span class="nc" id="L275">                onPause = { viewModel.processIntent(VaultIntent.ClearSelectedItem) },</span>
+            )
+<span class="nc" id="L277">            val payload = state.selectedPasswordPayload</span>
+<span class="nc bnc" id="L278" title="All 8 branches missed.">            if (payload != null &amp;&amp; itemId != null &amp;&amp; state.selectedItem?.id == itemId) {</span>
+<span class="nc" id="L279">                PasswordDetailScreen(</span>
+<span class="nc" id="L280">                    payload = payload,</span>
+<span class="nc" id="L281">                    onEdit = {</span>
+<span class="nc" id="L282">                        editingLabelIds = state.selectedItemLabelIds</span>
+<span class="nc" id="L283">                        editingPasswordPayload = Pair(itemId, payload.copyForEditing())</span>
+<span class="nc" id="L284">                        navController.navigate(VaultDestinations.ENTRY_PASSWORD_ROUTE)</span>
+<span class="nc" id="L285">                    },</span>
+<span class="nc" id="L286">                    onDelete = {</span>
+<span class="nc" id="L287">                        viewModel.processIntent(VaultIntent.DeleteItem(itemId))</span>
+<span class="nc" id="L288">                    },</span>
+<span class="nc" id="L289">                    onBack = {</span>
+<span class="nc" id="L290">                        viewModel.processIntent(VaultIntent.ClearSelectedItem)</span>
+<span class="nc" id="L291">                        navController.popBackStack()</span>
+<span class="nc" id="L292">                    },</span>
+<span class="nc" id="L293">                    onCopyPassword = {</span>
+<span class="nc" id="L294">                        viewModel.processIntent(VaultIntent.CopyPassword(it))</span>
+<span class="nc" id="L295">                    },</span>
+<span class="nc" id="L296">                    copyMessage = state.copyMessage,</span>
+<span class="nc" id="L297">                    onCopyMessage = { viewModel.processIntent(VaultIntent.ClearCopyMessage) },</span>
+                )
+<span class="nc bnc" id="L299" title="All 2 branches missed.">            } else if (state.errorMessage != null) {</span>
+<span class="nc" id="L300">                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {</span>
+<span class="nc" id="L301">                    Column(horizontalAlignment = Alignment.CenterHorizontally) {</span>
+<span class="nc bnc" id="L302" title="All 2 branches missed.">                        Text(state.errorMessage ?: &quot;Unable to open item&quot;)</span>
+<span class="nc" id="L303">                        androidx.compose.material3.TextButton(</span>
+<span class="nc" id="L304">                            onClick = {</span>
+<span class="nc bnc" id="L305" title="All 2 branches missed.">                                itemId?.let { viewModel.processIntent(VaultIntent.DecryptItem(it)) }</span>
+<span class="nc" id="L306">                            },</span>
+<span class="nc" id="L307">                        ) {</span>
+<span class="nc" id="L308">                            Text(&quot;Retry&quot;)</span>
+<span class="nc" id="L309">                        }</span>
+<span class="nc" id="L310">                    }</span>
+<span class="nc" id="L311">                }</span>
+<span class="nc" id="L312">            } else {</span>
+<span class="nc" id="L313">                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {</span>
+<span class="nc" id="L314">                    CircularProgressIndicator()</span>
+<span class="nc" id="L315">                }</span>
+            }
+<span class="nc" id="L317">        }</span>
+
+        // Add / Edit Credit Card
+<span class="nc" id="L320">        composable(VaultDestinations.ENTRY_CARD_ROUTE) {</span>
+<span class="nc" id="L321">            DisposableEffect(Unit) {</span>
+<span class="nc" id="L322">                onDispose {</span>
+<span class="nc" id="L323">                    clearEditingPayloadCopies(null, editingCreditCardPayload?.second, null)</span>
+<span class="nc" id="L324">                    viewModel.processIntent(VaultIntent.AbandonMutation)</span>
+<span class="nc" id="L325">                }</span>
+            }
+<span class="nc" id="L327">            CreditCardEntryScreen(</span>
+<span class="nc bnc" id="L328" title="All 2 branches missed.">                saveSucceeded = state.mutationState == com.chimali.feature.vault.api.VaultMutationState.SUCCEEDED,</span>
+<span class="nc bnc" id="L329" title="All 2 branches missed.">                initialPayload = editingCreditCardPayload?.second,</span>
+<span class="nc bnc" id="L330" title="All 2 branches missed.">                isSaving = state.mutationState == com.chimali.feature.vault.api.VaultMutationState.PENDING,</span>
+<span class="nc" id="L331">                errorMessage = state.errorMessage,</span>
+<span class="nc" id="L332">                labels = state.labels,</span>
+<span class="nc bnc" id="L333" title="All 2 branches missed.">                initialLabelIds = if (editingCreditCardPayload != null) editingLabelIds else emptySet(),</span>
+<span class="nc" id="L334">                onSave = {},</span>
+<span class="nc" id="L335">                onSaveWithLabels = { payload, labelIds -&gt;</span>
+<span class="nc bnc" id="L336" title="All 2 branches missed.">                    val editingId = editingCreditCardPayload?.first</span>
+<span class="nc" id="L337">                    viewModel.processIntent(</span>
+<span class="nc" id="L338">                        VaultIntent.SaveCreditCard(id = editingId, payload = payload, labelIds = labelIds),</span>
+                    )
+<span class="nc" id="L340">                },</span>
+<span class="nc" id="L341">                onCancel = {</span>
+<span class="nc" id="L342">                    viewModel.processIntent(VaultIntent.AbandonMutation)</span>
+<span class="nc bnc" id="L343" title="All 4 branches missed.">                    editingCreditCardPayload?.second?.clearMemory()</span>
+<span class="nc" id="L344">                    editingCreditCardPayload = null</span>
+<span class="nc" id="L345">                    navController.popBackStack()</span>
+<span class="nc" id="L346">                },</span>
+            )
+<span class="nc" id="L348">        }</span>
+
+        // Credit Card Detail
+<span class="nc" id="L351">        composable(</span>
+<span class="nc" id="L352">            route = VaultDestinations.DETAIL_CARD_ROUTE,</span>
+<span class="nc" id="L353">            arguments = listOf(navArgument(&quot;id&quot;) { type = NavType.StringType }),</span>
+<span class="nc" id="L354">        ) { backStackEntry -&gt;</span>
+<span class="nc bnc" id="L355" title="All 2 branches missed.">            val idString = backStackEntry.arguments?.getString(&quot;id&quot;)</span>
+<span class="nc bnc" id="L356" title="All 2 branches missed.">            val itemId = idString?.let { UUID.fromString(it) }</span>
+
+<span class="nc" id="L358">            RefreshDetailsOnResume(</span>
+<span class="nc" id="L359">                itemId,</span>
+<span class="nc bnc" id="L360" title="All 2 branches missed.">                onResume = { itemId?.let { viewModel.processIntent(VaultIntent.DecryptItem(it)) } },</span>
+<span class="nc" id="L361">                onPause = { viewModel.processIntent(VaultIntent.ClearSelectedItem) },</span>
+            )
+<span class="nc" id="L363">            val payload = state.selectedCreditCardPayload</span>
+<span class="nc bnc" id="L364" title="All 8 branches missed.">            if (payload != null &amp;&amp; itemId != null &amp;&amp; state.selectedItem?.id == itemId) {</span>
+<span class="nc" id="L365">                CreditCardDetailScreen(</span>
+<span class="nc" id="L366">                    payload = payload,</span>
+<span class="nc" id="L367">                    onEdit = {</span>
+<span class="nc" id="L368">                        editingLabelIds = state.selectedItemLabelIds</span>
+<span class="nc" id="L369">                        editingCreditCardPayload = Pair(itemId, payload.copyForEditing())</span>
+<span class="nc" id="L370">                        navController.navigate(VaultDestinations.ENTRY_CARD_ROUTE)</span>
+<span class="nc" id="L371">                    },</span>
+<span class="nc" id="L372">                    onDelete = {</span>
+<span class="nc" id="L373">                        viewModel.processIntent(VaultIntent.DeleteItem(itemId))</span>
+<span class="nc" id="L374">                    },</span>
+<span class="nc" id="L375">                    onBack = {</span>
+<span class="nc" id="L376">                        viewModel.processIntent(VaultIntent.ClearSelectedItem)</span>
+<span class="nc" id="L377">                        navController.popBackStack()</span>
+<span class="nc" id="L378">                    },</span>
+                )
+<span class="nc bnc" id="L380" title="All 2 branches missed.">            } else if (state.errorMessage != null) {</span>
+<span class="nc" id="L381">                DetailErrorState(</span>
+<span class="nc bnc" id="L382" title="All 2 branches missed.">                    message = state.errorMessage ?: &quot;Unable to open item&quot;,</span>
+<span class="nc bnc" id="L383" title="All 2 branches missed.">                    onRetry = { itemId?.let { viewModel.processIntent(VaultIntent.DecryptItem(it)) } },</span>
+                )
+<span class="nc" id="L385">            } else {</span>
+<span class="nc" id="L386">                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {</span>
+<span class="nc" id="L387">                    CircularProgressIndicator()</span>
+<span class="nc" id="L388">                }</span>
+            }
+<span class="nc" id="L390">        }</span>
+
+        // Add / Edit Secure Note
+<span class="nc" id="L393">        composable(VaultDestinations.ENTRY_NOTE_ROUTE) {</span>
+<span class="nc" id="L394">            DisposableEffect(Unit) {</span>
+<span class="nc" id="L395">                onDispose {</span>
+<span class="nc" id="L396">                    clearEditingPayloadCopies(null, null, editingSecureNotePayload?.second)</span>
+<span class="nc" id="L397">                    viewModel.processIntent(VaultIntent.AbandonMutation)</span>
+<span class="nc" id="L398">                }</span>
+            }
+<span class="nc" id="L400">            SecureNoteEntryScreen(</span>
+<span class="nc bnc" id="L401" title="All 2 branches missed.">                saveSucceeded = state.mutationState == com.chimali.feature.vault.api.VaultMutationState.SUCCEEDED,</span>
+<span class="nc bnc" id="L402" title="All 2 branches missed.">                initialPayload = editingSecureNotePayload?.second,</span>
+<span class="nc bnc" id="L403" title="All 2 branches missed.">                isSaving = state.mutationState == com.chimali.feature.vault.api.VaultMutationState.PENDING,</span>
+<span class="nc" id="L404">                errorMessage = state.errorMessage,</span>
+<span class="nc" id="L405">                labels = state.labels,</span>
+<span class="nc bnc" id="L406" title="All 2 branches missed.">                initialLabelIds = if (editingSecureNotePayload != null) editingLabelIds else emptySet(),</span>
+<span class="nc" id="L407">                onSave = {},</span>
+<span class="nc" id="L408">                onSaveWithLabels = { payload, labelIds -&gt;</span>
+<span class="nc bnc" id="L409" title="All 2 branches missed.">                    val editingId = editingSecureNotePayload?.first</span>
+<span class="nc" id="L410">                    viewModel.processIntent(</span>
+<span class="nc" id="L411">                        VaultIntent.SaveSecureNote(id = editingId, payload = payload, labelIds = labelIds),</span>
+                    )
+<span class="nc" id="L413">                },</span>
+<span class="nc" id="L414">                onCancel = {</span>
+<span class="nc" id="L415">                    viewModel.processIntent(VaultIntent.AbandonMutation)</span>
+<span class="nc bnc" id="L416" title="All 4 branches missed.">                    editingSecureNotePayload?.second?.clearMemory()</span>
+<span class="nc" id="L417">                    editingSecureNotePayload = null</span>
+<span class="nc" id="L418">                    navController.popBackStack()</span>
+<span class="nc" id="L419">                },</span>
+            )
+<span class="nc" id="L421">        }</span>
+
+        // Secure Note Detail
+<span class="nc" id="L424">        composable(</span>
+<span class="nc" id="L425">            route = VaultDestinations.DETAIL_NOTE_ROUTE,</span>
+<span class="nc" id="L426">            arguments = listOf(navArgument(&quot;id&quot;) { type = NavType.StringType }),</span>
+<span class="nc" id="L427">        ) { backStackEntry -&gt;</span>
+<span class="nc bnc" id="L428" title="All 2 branches missed.">            val idString = backStackEntry.arguments?.getString(&quot;id&quot;)</span>
+<span class="nc bnc" id="L429" title="All 2 branches missed.">            val itemId = idString?.let { UUID.fromString(it) }</span>
+
+<span class="nc" id="L431">            RefreshDetailsOnResume(</span>
+<span class="nc" id="L432">                itemId,</span>
+<span class="nc bnc" id="L433" title="All 2 branches missed.">                onResume = { itemId?.let { viewModel.processIntent(VaultIntent.DecryptItem(it)) } },</span>
+<span class="nc" id="L434">                onPause = { viewModel.processIntent(VaultIntent.ClearSelectedItem) },</span>
+            )
+<span class="nc" id="L436">            val payload = state.selectedSecureNotePayload</span>
+<span class="nc bnc" id="L437" title="All 8 branches missed.">            if (payload != null &amp;&amp; itemId != null &amp;&amp; state.selectedItem?.id == itemId) {</span>
+<span class="nc" id="L438">                SecureNoteDetailScreen(</span>
+<span class="nc" id="L439">                    payload = payload,</span>
+<span class="nc" id="L440">                    onEdit = {</span>
+<span class="nc" id="L441">                        editingLabelIds = state.selectedItemLabelIds</span>
+<span class="nc" id="L442">                        editingSecureNotePayload = Pair(itemId, payload.copyForEditing())</span>
+<span class="nc" id="L443">                        navController.navigate(VaultDestinations.ENTRY_NOTE_ROUTE)</span>
+<span class="nc" id="L444">                    },</span>
+<span class="nc" id="L445">                    onDelete = {</span>
+<span class="nc" id="L446">                        viewModel.processIntent(VaultIntent.DeleteItem(itemId))</span>
+<span class="nc" id="L447">                    },</span>
+<span class="nc" id="L448">                    onBack = {</span>
+<span class="nc" id="L449">                        viewModel.processIntent(VaultIntent.ClearSelectedItem)</span>
+<span class="nc" id="L450">                        navController.popBackStack()</span>
+<span class="nc" id="L451">                    },</span>
+                )
+<span class="nc bnc" id="L453" title="All 2 branches missed.">            } else if (state.errorMessage != null) {</span>
+<span class="nc" id="L454">                DetailErrorState(</span>
+<span class="nc bnc" id="L455" title="All 2 branches missed.">                    message = state.errorMessage ?: &quot;Unable to open item&quot;,</span>
+<span class="nc bnc" id="L456" title="All 2 branches missed.">                    onRetry = { itemId?.let { viewModel.processIntent(VaultIntent.DecryptItem(it)) } },</span>
+                )
+<span class="nc" id="L458">            } else {</span>
+<span class="nc" id="L459">                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {</span>
+<span class="nc" id="L460">                    CircularProgressIndicator()</span>
+<span class="nc" id="L461">                }</span>
+            }
+<span class="nc" id="L463">        }</span>
+
+        // Label Manager
+<span class="nc" id="L466">        composable(VaultDestinations.LABELS_ROUTE) {</span>
+<span class="nc" id="L467">            LabelManagerScreen(</span>
+<span class="nc" id="L468">                labels = state.labels,</span>
+<span class="nc" id="L469">                onCreateLabel = { name, colorHex -&gt;</span>
+<span class="nc" id="L470">                    viewModel.processIntent(VaultIntent.CreateLabel(name, colorHex))</span>
+<span class="nc" id="L471">                },</span>
+<span class="nc" id="L472">                onDeleteLabel = { labelId -&gt;</span>
+<span class="nc" id="L473">                    viewModel.processIntent(VaultIntent.DeleteLabel(labelId))</span>
+<span class="nc" id="L474">                },</span>
+<span class="nc" id="L475">                onBack = {</span>
+<span class="nc" id="L476">                    navController.popBackStack()</span>
+<span class="nc" id="L477">                },</span>
+<span class="nc" id="L478">                errorMessage = state.errorMessage,</span>
+            )
+<span class="nc" id="L480">        }</span>
+<span class="nc" id="L481">    }</span>
+<span class="nc" id="L482">}</span>
+
+@Composable
+private fun ObserveVaultBackground(
+    lifecycleOwner: androidx.lifecycle.LifecycleOwner,
+    navController: NavHostController,
+    onStop: () -&gt; Unit,
+    onStart: () -&gt; Unit,
+<span class="nc" id="L490">) {</span>
+<span class="nc" id="L491">    val stop by rememberUpdatedState(onStop)</span>
+<span class="nc" id="L492">    val start by rememberUpdatedState(onStart)</span>
+<span class="nc" id="L493">    DisposableEffect(lifecycleOwner, navController) {</span>
+<span class="nc" id="L494">        val observer =</span>
+            LifecycleEventObserver { _, event -&gt;
+<span class="nc bnc" id="L496" title="All 3 branches missed.">                when (event) {</span>
+<span class="nc" id="L497">                    Lifecycle.Event.ON_STOP -&gt; stop()</span>
+<span class="nc" id="L498">                    Lifecycle.Event.ON_START -&gt; start()</span>
+<span class="nc" id="L499">                    else -&gt; Unit</span>
+                }
+<span class="nc" id="L501">            }</span>
+<span class="nc" id="L502">        lifecycleOwner.lifecycle.addObserver(observer)</span>
+<span class="nc" id="L503">        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }</span>
+    }
+<span class="nc" id="L505">}</span>
+
+private fun clearVaultBackgroundOwners(
+    viewModel: VaultViewModel,
+    navController: NavHostController,
+    listClearedForBackground: MutableState&lt;Boolean&gt;,
+    showAddTypeSheet: MutableState&lt;Boolean&gt;,
+    editingPasswordPayload: MutableState&lt;Pair&lt;UUID, PasswordPayload&gt;?&gt;,
+    editingCreditCardPayload: MutableState&lt;Pair&lt;UUID, CreditCardPayload&gt;?&gt;,
+    editingSecureNotePayload: MutableState&lt;Pair&lt;UUID, SecureNotePayload&gt;?&gt;,
+    editingLabelIds: MutableState&lt;Set&lt;UUID&gt;&gt;,
+) {
+<span class="nc" id="L517">    listClearedForBackground.value = true</span>
+<span class="nc" id="L518">    viewModel.processIntent(VaultIntent.ClearListData)</span>
+<span class="nc" id="L519">    viewModel.processIntent(VaultIntent.ClearSelectedItem)</span>
+<span class="nc" id="L520">    viewModel.processIntent(VaultIntent.AbandonMutation)</span>
+<span class="nc" id="L521">    clearEditingPayloadCopies(</span>
+<span class="nc bnc" id="L522" title="All 2 branches missed.">        editingPasswordPayload.value?.second,</span>
+<span class="nc bnc" id="L523" title="All 2 branches missed.">        editingCreditCardPayload.value?.second,</span>
+<span class="nc bnc" id="L524" title="All 2 branches missed.">        editingSecureNotePayload.value?.second,</span>
+    )
+<span class="nc" id="L526">    editingPasswordPayload.value = null</span>
+<span class="nc" id="L527">    editingCreditCardPayload.value = null</span>
+<span class="nc" id="L528">    editingSecureNotePayload.value = null</span>
+<span class="nc" id="L529">    editingLabelIds.value = emptySet()</span>
+<span class="nc" id="L530">    showAddTypeSheet.value = false</span>
+<span class="nc bnc" id="L531" title="All 6 branches missed.">    if (navController.currentBackStackEntry?.destination?.route != VaultDestinations.LIST_ROUTE) {</span>
+<span class="nc" id="L532">        navController.popBackStack(VaultDestinations.LIST_ROUTE, false)</span>
+    }
+<span class="nc" id="L534">}</span>
+
+@Composable
+private fun DetailErrorState(
+    message: String,
+    onRetry: () -&gt; Unit,
+<span class="nc" id="L540">) {</span>
+<span class="nc" id="L541">    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {</span>
+<span class="nc" id="L542">        Column(horizontalAlignment = Alignment.CenterHorizontally) {</span>
+<span class="nc" id="L543">            Text(message)</span>
+<span class="nc" id="L544">            androidx.compose.material3.TextButton(onClick = onRetry) {</span>
+<span class="nc" id="L545">                Text(&quot;Retry&quot;)</span>
+<span class="nc" id="L546">            }</span>
+<span class="nc" id="L547">        }</span>
+<span class="nc" id="L548">    }</span>
+<span class="nc" id="L549">}</span>
+
+/** FR-VAULT-026: a resumed detail session obtains fresh values, never a previously erased payload. */
+@Composable
+private fun RefreshDetailsOnResume(
+    itemId: UUID?,
+    onResume: () -&gt; Unit,
+    onPause: () -&gt; Unit,
+<span class="nc" id="L557">) {</span>
+<span class="nc" id="L558">    val owner = LocalLifecycleOwner.current</span>
+<span class="nc" id="L559">    val resume by rememberUpdatedState(onResume)</span>
+<span class="nc" id="L560">    val pause by rememberUpdatedState(onPause)</span>
+<span class="nc" id="L561">    DisposableEffect(owner, itemId) {</span>
+<span class="nc" id="L562">        val observer =</span>
+            LifecycleEventObserver { _, event -&gt;
+<span class="nc bnc" id="L564" title="All 2 branches missed.">                if (event == Lifecycle.Event.ON_RESUME) {</span>
+<span class="nc" id="L565">                    resume()</span>
+<span class="nc bnc" id="L566" title="All 2 branches missed.">                } else if (event == Lifecycle.Event.ON_PAUSE) {</span>
+<span class="nc" id="L567">                    pause()</span>
+                }
+<span class="nc" id="L569">            }</span>
+<span class="nc" id="L570">        owner.lifecycle.addObserver(observer)</span>
+<span class="nc" id="L571">        onDispose { owner.lifecycle.removeObserver(observer) }</span>
+    }
+<span class="nc" id="L573">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

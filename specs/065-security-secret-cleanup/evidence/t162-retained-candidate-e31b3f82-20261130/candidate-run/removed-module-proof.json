@@ -1,0 +1,31 @@
+{
+  "schema": "ChimaliRemovedModuleProofV2",
+  "target_original_commit": "f1fd56baf8641cea99edc7fafa8725fdda21044c",
+  "target_original_tree": "3a41f6da4b81d7d16e3d90afad6f1b0c9d881487",
+  "target_tested_commit": "7b9636c3d3f95443af0a5bdab6a2aa20089a9ab6",
+  "target_tested_tree": "8830363360905650fdf8206b1e5f30a6b8a4d62c",
+  "candidate_commit": "00dfb94b8cbf41214b93302b99f5924e2cc34a38",
+  "candidate_tree": "1ff8840a2709104eae2eb42a68e91d25304881c3",
+  "target_inventory_digest": "9b83d7169bd1992f42694857037444e949a17339ce10776641daaefbfb8a935c",
+  "removed_modules": [
+    {
+      "module_path": ":core:bluetooth",
+      "disposition": "RemovedFromCandidate",
+      "target_inventory_entry_digest": "734ed561d8b71ef24b9beb3f2a2e7eaae3b2771bc05113c8859bd03747b2a2e4",
+      "candidate_project_absent": true,
+      "candidate_source_absent": true,
+      "target_retained_class_count": 7,
+      "target_instruction": {
+        "covered": 304,
+        "missed": 61,
+        "total": 365
+      },
+      "target_branch": {
+        "covered": 12,
+        "missed": 9,
+        "total": 21
+      }
+    }
+  ],
+  "target_counters_digest": "eff6f4dc8d10f572f023e38b0bc02ab12147c67541311c7327f6c87f1310239b"
+}

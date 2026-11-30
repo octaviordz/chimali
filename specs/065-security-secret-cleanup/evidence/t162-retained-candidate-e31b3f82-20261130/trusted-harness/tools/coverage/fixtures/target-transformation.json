@@ -1,0 +1,14 @@
+{
+  "$schema": "./schema.json",
+  "description": "AGP 9.5.1 transformed target provenance validation",
+  "cases": [
+    { "id": "TARGET_TRANSFORM_001_VALID", "mutation": "none", "expected_valid": true },
+    { "id": "TARGET_TRANSFORM_002_WRONG_SOURCE_VERSION", "mutation": "wrong-source-version", "expected_valid": false },
+    { "id": "TARGET_TRANSFORM_003_CHANGED_PATH", "mutation": "changed-path", "expected_valid": false },
+    { "id": "TARGET_TRANSFORM_004_ALTERED_TESTED_TREE", "mutation": "altered-tested-tree", "expected_valid": false },
+    { "id": "TARGET_TRANSFORM_005_ALTERED_DIFF_DIGEST", "mutation": "altered-diff-digest", "expected_valid": false },
+    { "id": "TARGET_TRANSFORM_006_ALTERED_RECORD_DIGEST", "mutation": "altered-record-digest", "expected_valid": false },
+    { "id": "TARGET_TRANSFORM_007_ALTERED_ORIGINAL_FILE_DIGEST", "mutation": "altered-original-file-digest", "expected_valid": false },
+    { "id": "TARGET_TRANSFORM_008_RESOLVED_AGP_MISMATCH", "mutation": "resolved-agp-mismatch", "expected_valid": false }
+  ]
+}

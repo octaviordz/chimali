@@ -1,0 +1,827 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Ctap2GetAssertionHandler.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.ctap2</a> &gt; <span class="el_source">Ctap2GetAssertionHandler.kt</span></div><h1>Ctap2GetAssertionHandler.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.ctap2
+
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.common.result.DomainError
+import com.chimali.core.common.result.Outcome
+import com.chimali.core.domain.model.CredentialProtectionPolicy
+import com.chimali.core.domain.model.CredentialSummary
+import com.chimali.core.domain.valueobject.CredentialId
+import com.chimali.fido2.bluetooth.HidReportParser
+import com.chimali.fido2.data.crypto.CborCodec
+import com.chimali.fido2.data.crypto.HmacSecretProcessor
+import com.chimali.fido2.data.crypto.PrfKeyDerivation
+import com.chimali.fido2.domain.exception.Fido2Exception
+import com.chimali.fido2.domain.model.AssertionObject
+import com.chimali.fido2.domain.model.GetAssertionOptions
+import com.chimali.fido2.domain.model.PrfExtensionInput
+import com.chimali.fido2.domain.model.PublicKeyCredentialDescriptor
+import com.chimali.fido2.domain.model.SensitiveCredentialText
+import com.chimali.fido2.domain.model.UserVerificationRequirement
+import com.chimali.fido2.domain.service.CeremonyLock
+import com.chimali.fido2.domain.usecase.GetAssertionUseCase
+import com.chimali.fido2.presentation.navigation.Fido2UiEvent
+import com.chimali.fido2.presentation.navigation.Fido2UiEventBus
+import com.chimali.fido2.util.performance.LatencyOperation
+import com.chimali.fido2.util.performance.LatencyProfiler
+import org.koin.core.annotation.Single
+
+private const val ASCII_MAX_VALUE = 0x7F
+
+/**
+
+ * T087 — CTAP2 authenticatorGetAssertion command handler.
+
+ *
+
+ * Receives decoded CBOR request bytes from the HID transport, extracts
+
+ * GetAssertion parameters, delegates to [GetAssertionUseCase], then
+
+ * serializes the [AssertionObject] response back to CBOR.
+
+ *
+
+ * ### CTAP2 Request parameters decoded (§6.2):
+
+ * | Key | Type | Field             |
+
+ * |-----|------|-------------------|
+
+ * | 0x01 | text | rpId             |
+
+ * | 0x02 | bytes | clientDataHash |
+
+ * | 0x03 | array | allowList      |
+
+ * | 0x04 | map  | extensions      |
+
+ * | 0x05 | map  | options         |
+
+ * | 0x06 | map  | pinUvAuthParam  |
+
+ */
+
+<span class="fc" id="L65">@Req(&quot;NFR-PERF-030&quot;, &quot;NFR-SEC-041&quot;)</span>
+@Single
+<span class="fc" id="L67">class Ctap2GetAssertionHandler(</span>
+<span class="fc" id="L68">    private val cborCodec: CborCodec,</span>
+<span class="fc" id="L69">    private val hmacSecretProcessor: HmacSecretProcessor,</span>
+<span class="fc" id="L70">    private val prfKeyDerivation: PrfKeyDerivation,</span>
+<span class="fc" id="L71">    private val hidReportParser: HidReportParser,</span>
+<span class="fc" id="L72">    private val uiEventBus: Fido2UiEventBus,</span>
+<span class="fc" id="L73">    private val getAssertionUseCase: GetAssertionUseCase,</span>
+<span class="fc" id="L74">    private val ceremonyLock: CeremonyLock,</span>
+) {
+<span class="pc" id="L76">    internal var onConvertedClientDataHashForTest: ((ByteArray) -&gt; Unit)? = null</span>
+<span class="pc" id="L77">    internal var onEncodedLegacyClientDataHashForTest: ((ByteArray) -&gt; Unit)? = null</span>
+<span class="pc" id="L78">    internal var beforeResponseUserTextOwnerAdmissionForTest: ((SensitiveCredentialText) -&gt; Unit)? = null</span>
+
+    private fun decodeLegacyClientDataHash(value: CharSequence): ByteArray {
+<span class="fc" id="L81">        val encoded = ByteArray(value.length)</span>
+<span class="fc" id="L82">        try {</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">            for (index in encoded.indices) {</span>
+<span class="fc" id="L84">                val character = value[index]</span>
+<span class="pc bpc" id="L85" title="2 of 4 branches missed.">                require(character.code &lt;= ASCII_MAX_VALUE) { &quot;Invalid clientDataHash encoding&quot; }</span>
+<span class="fc" id="L86">                encoded[index] = character.code.toByte()</span>
+            }
+<span class="pc bpc" id="L88" title="1 of 2 branches missed.">            onEncodedLegacyClientDataHashForTest?.invoke(encoded)</span>
+<span class="fc" id="L89">            return java.util.Base64</span>
+<span class="fc" id="L90">                .getDecoder()</span>
+<span class="fc" id="L91">                .decode(encoded)</span>
+        } finally {
+<span class="fc" id="L93">            encoded.fill(0)</span>
+        }
+    }
+
+<span class="fc" id="L97">    private data class DecodedAssertionOptions(</span>
+<span class="fc" id="L98">        val options: GetAssertionOptions,</span>
+<span class="fc" id="L99">        val convertedClientDataHash: ByteArray?,</span>
+    )
+
+    companion object {
+        // CTAP2 Request Keys (§6.2)
+
+        private const val REQ_RP_ID = &quot;1&quot;
+
+        private const val REQ_CLIENT_DATA_HASH = &quot;2&quot;
+
+        private const val REQ_ALLOW_LIST = &quot;3&quot;
+
+        private const val REQ_EXTENSIONS = &quot;4&quot;
+
+        private const val REQ_OPTIONS = &quot;5&quot;
+
+        // CTAP2 Response Keys (§6.2)
+
+        private const val RESP_CREDENTIAL = &quot;1&quot;
+
+        private const val RESP_AUTH_DATA = &quot;2&quot;
+
+        private const val RESP_SIGNATURE = &quot;3&quot;
+
+        private const val RESP_USER = &quot;4&quot;
+
+        private const val RESP_NUM_CREDS = &quot;5&quot;
+
+        // Status and Error Codes
+
+        private const val CTAP2_OK: Byte = 0x00
+
+        private const val CTAP2_ERR_PROCESSING: Byte = 0x17
+
+        private const val CTAP2_ERR_INVALID_CBOR: Byte = 0x12
+
+        private const val CTAP2_ERR_OPERATION_DENIED: Byte = 0x29
+
+        private const val CTAP2_ERR_NO_CREDENTIALS: Byte = 0x2E
+
+        private const val CTAP2_ERR_USER_ACTION_TIMEOUT: Byte = 0x2F.toByte()
+
+        private const val CTAP1_ERR_CHANNEL_BUSY: Byte = 0x06 // Returned when a ceremony is already in progress
+
+        private const val CTAP1_ERR_OTHER: Byte = 0x7F.toByte()
+
+        // Commands
+
+        private const val CTAP_CMD_CBOR: Int = 0x10
+
+        // Authenticator Data Constants
+
+        private const val AUTH_DATA_FLAGS_INDEX = 32
+
+        private const val FLAG_ED_BIT = 0x80
+
+        private const val CLIENT_DATA_HASH_SIZE = 32
+    }
+
+    /**
+
+     * Handles raw CTAP2 GetAssertion request bytes (without the command byte 0x02).
+
+     *
+
+     * @param requestBytes CBOR-encoded request body.
+
+     * @param onKeepalive Optional callback to report keepalive status (e.g. UPNEEDED).
+
+     * @return [com.chimali.fido2.data.transport.RawCtapResult] containing status byte + CBOR response.
+
+     */
+
+    @Req(&quot;FR-BLE-080&quot;, &quot;TR-BLE-030&quot;, &quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    // The lock, ownership and cleanup scopes form the ceremony's explicit safety boundary.
+    @Suppress(&quot;NestedBlockDepth&quot;)
+<span class="fc" id="L175">    suspend fun handleRaw(</span>
+        requestBytes: ByteArray,
+<span class="fc" id="L177">        onKeepalive: ((Byte) -&gt; Unit)? = null,</span>
+    ): com.chimali.fido2.data.transport.RawCtapResult {
+        // Fix A: Reject concurrent requests immediately across ALL ceremonies (Assertion or Registration).
+
+<span class="fc bfc" id="L181" title="All 2 branches covered.">        if (!ceremonyLock.tryLock()) {</span>
+<span class="fc" id="L182">            Logger.w { &quot;GetAssertion: Authenticator is busy with another ceremony — returning CHANNEL_BUSY&quot; }</span>
+
+<span class="fc" id="L184">            return com.chimali.fido2.data.transport</span>
+<span class="fc" id="L185">                .RawCtapResult(byteArrayOf(CTAP1_ERR_CHANNEL_BUSY))</span>
+        }
+
+<span class="fc" id="L188">        var decodedFields: Map&lt;String, Any&gt;? = null</span>
+
+<span class="fc" id="L190">        var ownedOptions: GetAssertionOptions? = null</span>
+
+<span class="fc" id="L192">        var ownedConvertedClientDataHash: ByteArray? = null</span>
+
+<span class="fc" id="L194">        return try {</span>
+<span class="fc" id="L195">            val params = cborCodec.decodeSensitiveRequest(requestBytes)</span>
+
+<span class="fc" id="L197">            decodedFields = params</span>
+
+<span class="fc" id="L199">            val decodedOptions = decodeOptions(params)</span>
+
+<span class="fc" id="L201">            val options = decodedOptions.options</span>
+
+<span class="fc" id="L203">            ownedConvertedClientDataHash = decodedOptions.convertedClientDataHash</span>
+
+<span class="fc" id="L205">            ownedOptions = options</span>
+
+<span class="fc" id="L207">            Logger.d {</span>
+                &quot;GetAssertion request admitted: &quot; +
+
+<span class="fc bfc" id="L210" title="All 2 branches covered.">                    &quot;allowCredentials=${options.allowCredentials?.size ?: &quot;discoverable&quot;}&quot;</span>
+            }
+
+<span class="fc" id="L213">            val candidates = getAssertionUseCase.findCandidateSummaries(options)</span>
+
+<span class="fc" id="L215">            try {</span>
+<span class="fc bfc" id="L216" title="All 2 branches covered.">                if (candidates.isEmpty()) {</span>
+<span class="fc" id="L217">                    Logger.d { &quot;GetAssertion: no matching credentials found — returning NO_CREDENTIALS&quot; }</span>
+
+<span class="fc" id="L219">                    return com.chimali.fido2.data.transport</span>
+<span class="fc" id="L220">                        .RawCtapResult(byteArrayOf(CTAP2_ERR_NO_CREDENTIALS))</span>
+                }
+
+<span class="fc" id="L223">                val isHeadless = shouldGoHeadless(options, candidates)</span>
+
+<span class="fc" id="L225">                val assertionResult =</span>
+
+<span class="fc bfc" id="L227" title="All 2 branches covered.">                    if (isHeadless) {</span>
+<span class="fc" id="L228">                        Logger.d { &quot;GetAssertion: executing headless fast-path&quot; }</span>
+
+<span class="fc" id="L230">                        try {</span>
+<span class="fc" id="L231">                            kotlinx.coroutines.withTimeout(options.getSafeTimeout()) {</span>
+<span class="fc" id="L232">                                getAssertionUseCase.invokeHeadless(options, candidates)</span>
+                            }
+<span class="nc" id="L234">                        } catch (_: kotlinx.coroutines.TimeoutCancellationException) {</span>
+<span class="nc" id="L235">                            Logger.e { &quot;GetAssertion timed out after ${options.getSafeTimeout()}ms&quot; }</span>
+
+<span class="pc" id="L237">                            return com.chimali.fido2.data.transport.RawCtapResult(</span>
+<span class="nc" id="L238">                                byteArrayOf(CTAP2_ERR_USER_ACTION_TIMEOUT),</span>
+                            )
+                        }
+                    } else {
+<span class="fc" id="L242">                        val deferred = kotlinx.coroutines.CompletableDeferred&lt;Outcome&lt;AssertionObject, DomainError&gt;&gt;()</span>
+
+<span class="fc" id="L244">                        val userInteractionCompleted = kotlinx.coroutines.CompletableDeferred&lt;Unit&gt;()</span>
+
+<span class="fc" id="L246">                        try {</span>
+<span class="fc" id="L247">                            LatencyProfiler.startUserInteraction(LatencyOperation.GET_ASSERTION)</span>
+
+<span class="fc" id="L249">                            uiEventBus.dispatch(</span>
+<span class="fc" id="L250">                                Fido2UiEvent.AuthenticationRequested(options, deferred, userInteractionCompleted),</span>
+                            )
+
+<span class="pc bpc" id="L253" title="1 of 2 branches missed.">                            onKeepalive?.invoke(0x02.toByte())</span>
+
+<span class="fc" id="L255">                            try {</span>
+<span class="fc" id="L256">                                LatencyProfiler.untilUserInteractionCompletes(</span>
+<span class="fc" id="L257">                                    LatencyOperation.GET_ASSERTION,</span>
+<span class="fc" id="L258">                                    userInteractionCompleted,</span>
+                                ) {
+<span class="fc" id="L260">                                    kotlinx.coroutines.withTimeout(options.getSafeTimeout()) {</span>
+<span class="fc" id="L261">                                        deferred.await()</span>
+<span class="fc" id="L262">                                    }</span>
+                                }
+<span class="fc" id="L264">                            } catch (_: kotlinx.coroutines.TimeoutCancellationException) {</span>
+<span class="fc" id="L265">                                Logger.e { &quot;GetAssertion timed out after ${options.getSafeTimeout()}ms&quot; }</span>
+
+<span class="fc" id="L267">                                deferred.cancel()</span>
+
+<span class="fc" id="L269">                                return com.chimali.fido2.data.transport.RawCtapResult(</span>
+<span class="fc" id="L270">                                    byteArrayOf(CTAP2_ERR_USER_ACTION_TIMEOUT),</span>
+                                )
+<span class="fc" id="L272">                            } catch (cancellation: kotlinx.coroutines.CancellationException) {</span>
+<span class="fc" id="L273">                                deferred.cancel(cancellation)</span>
+
+<span class="fc" id="L275">                                throw cancellation</span>
+                            }
+                        } finally {
+<span class="fc bfc" id="L278" title="All 2 branches covered.">                            if (deferred.isActive) deferred.cancel()</span>
+                        }
+                    }
+
+<span class="fc" id="L282">                when (assertionResult) {</span>
+<span class="fc bfc" id="L283" title="All 2 branches covered.">                    is Outcome.Success -&gt; {</span>
+<span class="fc" id="L284">                        val assertion = assertionResult.data</span>
+
+<span class="fc" id="L286">                        Logger.d { &quot;Assertion response ready&quot; }</span>
+
+<span class="fc" id="L288">                        var responseCbor: ByteArray? = null</span>
+
+<span class="fc" id="L290">                        var responsePayload: ByteArray? = null</span>
+
+<span class="fc" id="L292">                        try {</span>
+<span class="fc" id="L293">                            responseCbor = encodeResponse(assertion, options)</span>
+
+<span class="fc" id="L295">                            responsePayload = byteArrayOf(CTAP2_OK) + responseCbor</span>
+
+<span class="fc" id="L297">                            com.chimali.fido2.data.transport.RawCtapResult(</span>
+<span class="fc" id="L298">                                responsePayload.copyOf(),</span>
+<span class="fc bfc" id="L299" title="All 2 branches covered.">                                presenceRequired = !isHeadless,</span>
+                            )
+                        } finally {
+<span class="fc bfc" id="L302" title="All 2 branches covered.">                            responseCbor?.fill(0)</span>
+
+<span class="fc bfc" id="L304" title="All 2 branches covered.">                            responsePayload?.fill(0)</span>
+
+<span class="fc" id="L306">                            assertion.authData.fill(0)</span>
+
+<span class="fc" id="L308">                            assertion.signature.fill(0)</span>
+
+<span class="fc bfc" id="L310" title="All 2 branches covered.">                            assertion.user?.eraseSensitiveText()</span>
+                        }
+                    }
+
+<span class="fc" id="L314">                    is Outcome.Error -&gt; {</span>
+<span class="fc" id="L315">                        val error = assertionResult.error</span>
+
+<span class="fc bfc" id="L317" title="All 2 branches covered.">                        if (error is DomainError.NotFound) {</span>
+<span class="fc" id="L318">                            Logger.d { &quot;Assertion failed: credential not found&quot; }</span>
+                        } else {
+<span class="fc" id="L320">                            Logger.e { &quot;Assertion failed during GetAssertion&quot; }</span>
+                        }
+
+<span class="fc" id="L323">                        val errorCode: Byte =</span>
+
+<span class="fc" id="L325">                            when (error) {</span>
+<span class="fc bfc" id="L326" title="All 2 branches covered.">                                is DomainError.NotFound -&gt; CTAP2_ERR_NO_CREDENTIALS</span>
+
+<span class="fc bfc" id="L328" title="All 2 branches covered.">                                is DomainError.OperationDenied -&gt; CTAP2_ERR_OPERATION_DENIED</span>
+
+<span class="fc" id="L330">                                else -&gt; CTAP1_ERR_OTHER</span>
+                            }
+
+                        com.chimali.fido2.data.transport
+<span class="fc" id="L334">                            .RawCtapResult(byteArrayOf(errorCode))</span>
+                    }
+                }
+            } finally {
+<span class="fc" id="L338">                candidates.forEach(CredentialSummary::eraseSensitiveText)</span>
+            }
+<span class="fc" id="L340">        } catch (_: Fido2Exception.InvalidFormatException) {</span>
+<span class="fc" id="L341">            Logger.e { &quot;GetAssertion failed with a FIDO2 error&quot; }</span>
+
+            com.chimali.fido2.data.transport
+<span class="fc" id="L344">                .RawCtapResult(byteArrayOf(CTAP2_ERR_INVALID_CBOR))</span>
+<span class="fc" id="L345">        } catch (_: Fido2Exception.InvalidParameter) {</span>
+<span class="fc" id="L346">            Logger.e { &quot;GetAssertion rejected an invalid parameter&quot; }</span>
+
+            com.chimali.fido2.data.transport
+<span class="fc" id="L349">                .RawCtapResult(byteArrayOf(CTAP2_ERR_INVALID_CBOR))</span>
+<span class="nc" id="L350">        } catch (e: Fido2Exception) {</span>
+<span class="nc" id="L351">            Logger.e { &quot;GetAssertion failed with a FIDO2 error&quot; }</span>
+
+            com.chimali.fido2.data.transport
+<span class="nc" id="L354">                .RawCtapResult(byteArrayOf(CTAP2_ERR_PROCESSING))</span>
+<span class="fc" id="L355">        } catch (e: java.io.IOException) {</span>
+<span class="fc" id="L356">            Logger.e { &quot;GetAssertion failed with an I/O error&quot; }</span>
+
+            com.chimali.fido2.data.transport
+<span class="fc" id="L359">                .RawCtapResult(byteArrayOf(CTAP1_ERR_OTHER))</span>
+<span class="fc" id="L360">        } catch (e: IllegalArgumentException) {</span>
+<span class="fc" id="L361">            Logger.e { &quot;GetAssertion rejected an invalid argument&quot; }</span>
+
+            com.chimali.fido2.data.transport
+<span class="fc" id="L364">                .RawCtapResult(byteArrayOf(CTAP1_ERR_OTHER))</span>
+<span class="fc" id="L365">        } catch (cancellation: kotlinx.coroutines.CancellationException) {</span>
+<span class="fc" id="L366">            throw cancellation</span>
+<span class="fc" id="L367">        } catch (e: IllegalStateException) {</span>
+<span class="fc" id="L368">            Logger.e { &quot;GetAssertion encountered an invalid state&quot; }</span>
+
+            com.chimali.fido2.data.transport
+<span class="fc" id="L371">                .RawCtapResult(byteArrayOf(CTAP1_ERR_OTHER))</span>
+        } finally {
+<span class="fc bfc" id="L373" title="All 2 branches covered.">            ownedOptions?.eraseSensitiveText()</span>
+
+<span class="fc bfc" id="L375" title="All 2 branches covered.">            ownedConvertedClientDataHash?.fill(0)</span>
+
+<span class="fc" id="L377">            cborCodec.eraseDecodedRequestValues(decodedFields)</span>
+
+<span class="pc" id="L379">            ceremonyLock.unlock()</span>
+        }
+    }
+
+    /**
+
+     * T087 — Handles a raw CTAP2 GetAssertion CBOR payload.
+
+     *
+
+     * @param cid Channel ID for the response.
+
+     * @param requestBytes CBOR-encoded request body (without the command byte).
+
+     * @return A list of 62-byte HID packets to send back to the host.
+
+     */
+
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L398">    suspend fun handle(</span>
+        cid: ByteArray,
+        requestBytes: ByteArray,
+    ): List&lt;ByteArray&gt; {
+<span class="fc" id="L402">        val rawResult = handleRaw(requestBytes)</span>
+<span class="fc" id="L403">        return try {</span>
+<span class="fc" id="L404">            hidReportParser.encodeResponse(</span>
+                com.chimali.fido2.bluetooth
+<span class="fc" id="L406">                    .CtapHidMessage(cid, CTAP_CMD_CBOR, rawResult.responseBytes),</span>
+            )
+        } finally {
+<span class="fc" id="L409">            rawResult.responseBytes.fill(0)</span>
+        }
+    }
+
+    /**
+
+     * T052: Determines if the ceremony can proceed without user interaction.
+
+     * Fast-path criteria:
+
+     * 1. uv is PREFERRED (or DISCOURAGED) — host doesn't REQUIRE biometric/PIN.
+
+     * 2. Exactly one local credential matches the RP ID and allowList.
+
+     */
+
+    private fun shouldGoHeadless(
+        options: GetAssertionOptions,
+        candidates: List&lt;CredentialSummary&gt;,
+    ): Boolean =
+
+<span class="fc bfc" id="L430" title="All 2 branches covered.">        (options.userVerification != UserVerificationRequirement.REQUIRED) &amp;&amp;</span>
+
+<span class="fc bfc" id="L432" title="All 2 branches covered.">            (candidates.size == 1) &amp;&amp;</span>
+
+<span class="pc bpc" id="L434" title="1 of 2 branches missed.">            CredentialProtectionPolicy.isSupported(candidates.single().credProtectPolicy) &amp;&amp;</span>
+
+<span class="fc bfc" id="L436" title="All 2 branches covered.">            (candidates.single().credProtectPolicy != CredentialProtectionPolicy.USER_VERIFICATION_REQUIRED)</span>
+
+    // ── Decoding ──────────────────────────────────────────────────────────────
+
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    @Suppress(&quot;ThrowsCount&quot;)
+    private fun decodeOptions(params: Map&lt;String, Any&gt;): DecodedAssertionOptions {
+<span class="fc" id="L443">        var convertedClientDataHash: ByteArray? = null</span>
+
+<span class="fc" id="L445">        var rpIdOwner: SensitiveCredentialText? =</span>
+
+<span class="pc bpc" id="L447" title="1 of 2 branches missed.">            when (val value = params[REQ_RP_ID]) {</span>
+<span class="fc bfc" id="L448" title="All 2 branches covered.">                is SensitiveCredentialText -&gt; value</span>
+
+<span class="pc bpc" id="L450" title="1 of 2 branches missed.">                is String -&gt; SensitiveCredentialText.copyOf(value)</span>
+
+<span class="nc" id="L452">                else -&gt; null</span>
+            }
+
+<span class="nc" id="L455">                ?: throw Fido2Exception.InvalidParameter(&quot;Missing rpId (key 0x01)&quot;)</span>
+
+<span class="fc" id="L457">        try {</span>
+            // clientDataHash: real CBOR delivers this as a raw ByteArray.
+
+            // The old JSON-based codec delivered it as a base64 string — handle both.
+
+<span class="fc" id="L462">            val clientDataHash: ByteArray =</span>
+
+<span class="fc" id="L464">                when (val raw = params[REQ_CLIENT_DATA_HASH]) {</span>
+<span class="fc bfc" id="L465" title="All 2 branches covered.">                    is ByteArray -&gt; {</span>
+<span class="fc" id="L466">                        raw</span>
+                    }
+
+<span class="pc bpc" id="L469" title="1 of 2 branches missed.">                    is SensitiveCredentialText -&gt; {</span>
+<span class="fc" id="L470">                        decodeLegacyClientDataHash(raw)</span>
+<span class="fc" id="L471">                            .also {</span>
+<span class="fc" id="L472">                                convertedClientDataHash = it</span>
+<span class="fc bfc" id="L473" title="All 2 branches covered.">                                onConvertedClientDataHashForTest?.invoke(it)</span>
+<span class="fc" id="L474">                            }</span>
+                    }
+
+<span class="nc bnc" id="L477" title="All 2 branches missed.">                    is String -&gt; {</span>
+<span class="nc" id="L478">                        decodeLegacyClientDataHash(raw)</span>
+<span class="nc" id="L479">                            .also {</span>
+<span class="nc" id="L480">                                convertedClientDataHash = it</span>
+<span class="nc bnc" id="L481" title="All 2 branches missed.">                                onConvertedClientDataHashForTest?.invoke(it)</span>
+<span class="nc" id="L482">                            }</span>
+                    }
+
+                    else -&gt; {
+<span class="nc" id="L486">                        throw Fido2Exception.InvalidParameter(&quot;Missing clientDataHash (key 0x02)&quot;)</span>
+                    }
+                }
+
+<span class="pc bpc" id="L490" title="1 of 2 branches missed.">            require(</span>
+<span class="pc bpc" id="L491" title="1 of 2 branches missed.">                clientDataHash.size == CLIENT_DATA_HASH_SIZE,</span>
+<span class="nc" id="L492">            ) { &quot;clientDataHash must be $CLIENT_DATA_HASH_SIZE bytes, got ${clientDataHash.size}&quot; }</span>
+
+            // Optional allow-list: array of PublicKeyCredentialDescriptor maps.
+
+            // Credential ID arrives as a CBOR byte-string (ByteArray) in real CTAP2.
+
+            // Legacy / test paths may send it as a Base64url-encoded String; in that
+
+            // case use CredentialId.fromEncoded() — NOT .toByteArray(), which would
+
+            // produce the UTF-8 bytes of the encoded string instead of the raw ID bytes.
+
+<span class="fc" id="L504">            val allowCredentials =</span>
+
+<span class="fc bfc" id="L506" title="All 2 branches covered.">                if (!params.containsKey(REQ_ALLOW_LIST)) {</span>
+<span class="fc" id="L507">                    null</span>
+                } else {
+<span class="fc" id="L509">                    val rawList =</span>
+
+<span class="fc bfc" id="L511" title="All 4 branches covered.">                        params[REQ_ALLOW_LIST] as? List&lt;*&gt;</span>
+
+<span class="fc" id="L513">                            ?: throw Fido2Exception.InvalidFormatException(&quot;Invalid GetAssertion allowList&quot;)</span>
+
+<span class="fc" id="L515">                    rawList.map { descriptor -&gt;</span>
+
+<span class="fc" id="L517">                        val map =</span>
+
+<span class="fc bfc" id="L519" title="All 4 branches covered.">                            descriptor as? Map&lt;*, *&gt;</span>
+
+<span class="fc" id="L521">                                ?: throw Fido2Exception.InvalidFormatException(</span>
+<span class="fc" id="L522">                                    &quot;Invalid GetAssertion credential descriptor&quot;,</span>
+                                )
+
+<span class="fc" id="L525">                        val credentialId =</span>
+
+<span class="fc" id="L527">                            try {</span>
+<span class="fc" id="L528">                                when (val rawId = map[&quot;id&quot;]) {</span>
+<span class="fc bfc" id="L529" title="All 2 branches covered.">                                    is ByteArray -&gt; CredentialId.fromByteArray(rawId)</span>
+
+<span class="fc bfc" id="L531" title="All 2 branches covered.">                                    is String -&gt; CredentialId.fromEncoded(rawId)</span>
+
+<span class="fc" id="L533">                                    else -&gt; throw Fido2Exception.InvalidFormatException(</span>
+<span class="fc" id="L534">                                        &quot;Invalid GetAssertion credential ID&quot;,</span>
+                                    )
+                                }
+<span class="fc" id="L537">                            } catch (_: IllegalArgumentException) {</span>
+<span class="fc" id="L538">                                throw Fido2Exception.InvalidFormatException(</span>
+<span class="fc" id="L539">                                    &quot;Invalid GetAssertion credential ID&quot;,</span>
+                                )
+                            }
+
+<span class="fc" id="L543">                        PublicKeyCredentialDescriptor.create(id = credentialId)</span>
+                    }
+                }
+
+            // options map (key 0x05): {&quot;uv&quot;: bool, &quot;up&quot;: bool}
+
+<span class="fc" id="L549">            val optionsMap =</span>
+
+<span class="fc bfc" id="L551" title="All 2 branches covered.">                if (!params.containsKey(REQ_OPTIONS)) {</span>
+<span class="fc" id="L552">                    null</span>
+                } else {
+<span class="fc bfc" id="L554" title="All 4 branches covered.">                    params[REQ_OPTIONS] as? Map&lt;*, *&gt;</span>
+
+<span class="fc" id="L556">                        ?: throw Fido2Exception.InvalidFormatException(&quot;Invalid GetAssertion options&quot;)</span>
+                }
+
+<span class="fc" id="L559">            val isUvRequired =</span>
+
+<span class="pc bpc" id="L561" title="1 of 6 branches missed.">                if (optionsMap?.containsKey(&quot;uv&quot;) == true) {</span>
+<span class="fc bfc" id="L562" title="All 4 branches covered.">                    optionsMap[&quot;uv&quot;] as? Boolean</span>
+
+<span class="fc" id="L564">                        ?: throw Fido2Exception.InvalidFormatException(&quot;Invalid GetAssertion UV option&quot;)</span>
+                } else {
+<span class="fc" id="L566">                    false</span>
+                }
+
+<span class="fc" id="L569">            val userVerification =</span>
+
+<span class="fc bfc" id="L571" title="All 2 branches covered.">                if (isUvRequired) {</span>
+<span class="fc" id="L572">                    UserVerificationRequirement.REQUIRED</span>
+                } else {
+<span class="fc" id="L574">                    UserVerificationRequirement.PREFERRED</span>
+                }
+
+            // extensions map (key 0x04): e.g. {&quot;hmac-secret&quot;: {...}}
+
+            @Suppress(&quot;UNCHECKED_CAST&quot;)
+<span class="fc bfc" id="L580" title="All 2 branches covered.">            val extensions = params[REQ_EXTENSIONS] as? Map&lt;String, Any&gt;</span>
+
+<span class="fc" id="L582">            val options =</span>
+
+<span class="fc" id="L584">                GetAssertionOptions.fromSensitiveRpId(</span>
+<span class="fc" id="L585">                    rpId = requireNotNull(rpIdOwner),</span>
+<span class="fc" id="L586">                    clientDataHash = clientDataHash,</span>
+<span class="fc" id="L587">                    allowCredentials = allowCredentials,</span>
+<span class="fc" id="L588">                    userVerification = userVerification,</span>
+<span class="fc" id="L589">                    extensions = extensions,</span>
+                )
+
+<span class="fc" id="L592">            rpIdOwner = null</span>
+
+<span class="fc" id="L594">            val convertedHash = convertedClientDataHash</span>
+
+<span class="fc" id="L596">            convertedClientDataHash = null</span>
+
+<span class="fc" id="L598">            return DecodedAssertionOptions(options, convertedHash)</span>
+        } finally {
+<span class="pc bpc" id="L600" title="1 of 2 branches missed.">            rpIdOwner?.erase()</span>
+
+<span class="fc bfc" id="L602" title="All 2 branches covered.">            convertedClientDataHash?.fill(0)</span>
+        }
+    }
+
+    // ── T087a: hmac-secret extension + T088: Response encoding ─────────────────
+
+    /**
+
+     * Encodes the GetAssertion response.
+
+     *
+
+     * If the request contained an `hmac-secret` extension, the extension output
+
+     * is appended to authData (with the ED flag set) before signing is complete.
+
+     * Note: The assertion's authData already carries the signature over the base
+
+     * authData; hmac-secret output is added as a separate extensions map in authData.
+
+     * Per CTAP2.1 §12.4, the ED bit and extensions CBOR are appended to authData
+
+     * after signing, and included in the response map as key 0x02.
+
+     */
+
+<span class="pc" id="L628">    private suspend fun encodeResponse(</span>
+        assertion: AssertionObject,
+        options: GetAssertionOptions,
+    ): ByteArray {
+<span class="fc" id="L632">        val responseMap = mutableMapOf&lt;String, Any&gt;()</span>
+<span class="fc" id="L633">        val responseUserTextOwners = mutableListOf&lt;SensitiveCredentialText&gt;()</span>
+
+        fun retainResponseUserText(owner: SensitiveCredentialText): SensitiveCredentialText {
+<span class="fc" id="L636">            var admitted = false</span>
+<span class="fc" id="L637">            try {</span>
+<span class="pc bpc" id="L638" title="1 of 2 branches missed.">                beforeResponseUserTextOwnerAdmissionForTest?.invoke(owner)</span>
+<span class="fc" id="L639">                responseUserTextOwners.add(owner)</span>
+<span class="fc" id="L640">                admitted = true</span>
+            } finally {
+<span class="fc" id="L642">                if (!admitted) owner.erase()</span>
+<span class="fc" id="L643">            }</span>
+<span class="fc" id="L644">            return owner</span>
+        }
+
+<span class="fc" id="L647">        var prfOutput: com.chimali.fido2.domain.model.PrfExtensionOutput? = null</span>
+
+<span class="fc" id="L649">        var hmacOutput: ByteArray? = null</span>
+
+<span class="fc" id="L651">        var extensionCbor: ByteArray? = null</span>
+
+<span class="fc" id="L653">        var responseCredentialId: ByteArray? = null</span>
+
+<span class="fc" id="L655">        var extensionAuthData: ByteArray? = null</span>
+
+<span class="fc" id="L657">        var finalAuthData: ByteArray? = null</span>
+
+<span class="fc" id="L659">        try {</span>
+            // 0x01 — credential descriptor
+
+<span class="fc bfc" id="L662" title="All 2 branches covered.">            assertion.credential?.let { desc -&gt;</span>
+
+<span class="fc" id="L664">                val credentialIdBytes = desc.id.toByteArray()</span>
+
+<span class="fc" id="L666">                responseCredentialId = credentialIdBytes</span>
+
+<span class="fc" id="L668">                responseMap[RESP_CREDENTIAL] =</span>
+
+<span class="fc" id="L670">                    mapOf(</span>
+<span class="fc" id="L671">                        &quot;type&quot; to &quot;public-key&quot;,</span>
+<span class="fc" id="L672">                        &quot;id&quot; to credentialIdBytes,</span>
+                    )
+<span class="fc" id="L674">            }</span>
+
+            // T047: Process hmac-secret / PRF extension.
+
+            // Attempt typed PrfExtensionInput parsing (integer keys 1 and 2) first;
+
+            // fall back to HmacSecretProcessor for legacy flat-ByteArray format.
+
+            // T048: &gt;2 salts → PrfExtensionInput constructor throws → null → omit extension.
+
+            // T049: Missing seed → deriveAll returns null → omit extension gracefully.
+
+<span class="fc" id="L686">            hmacOutput =</span>
+
+<span class="fc" id="L688">                run {</span>
+<span class="fc bfc" id="L689" title="All 4 branches covered.">                    val extData = options.extensions?.get(HmacSecretProcessor.EXTENSION_KEY) ?: return@run null</span>
+
+<span class="fc" id="L691">                    val selectedCredId = assertion.credentialId</span>
+
+<span class="fc" id="L693">                    when (extData) {</span>
+                        // Typed CBOR map format: {1 → salt1, 2 → salt2?}
+
+<span class="pc bpc" id="L696" title="1 of 2 branches missed.">                        is Map&lt;*, *&gt; -&gt; {</span>
+<span class="pc bpc" id="L697" title="3 of 6 branches missed.">                            val salt1 = ((extData[1] ?: extData[1L]) as? ByteArray) ?: return@run null</span>
+
+<span class="pc bpc" id="L699" title="2 of 4 branches missed.">                            val salt2 = (extData[2] ?: extData[2L]) as? ByteArray</span>
+
+<span class="fc" id="L701">                            val salts = listOfNotNull(salt1, salt2)</span>
+
+<span class="fc" id="L703">                            val prfInput =</span>
+
+<span class="fc" id="L705">                                try {</span>
+<span class="fc" id="L706">                                    PrfExtensionInput(salts)</span>
+<span class="nc" id="L707">                                } catch (e: IllegalArgumentException) {</span>
+<span class="nc" id="L708">                                    Logger.w {</span>
+<span class="nc" id="L709">                                        &quot;GetAssertion hmac-secret input was invalid (${e::class.simpleName})&quot;</span>
+                                    }
+
+<span class="nc" id="L712">                                    return@run null</span>
+                                }
+
+<span class="fc" id="L715">                            val derivedOutput = prfKeyDerivation.deriveAll(prfInput, selectedCredId)</span>
+
+<span class="fc bfc" id="L717" title="All 2 branches covered.">                            if (derivedOutput == null) {</span>
+<span class="fc" id="L718">                                Logger.w { &quot;GetAssertion hmac-secret: PRF derivation returned null — omitting (T049)&quot; }</span>
+
+<span class="fc" id="L720">                                return@run null</span>
+                            }
+
+<span class="fc" id="L723">                            prfOutput = derivedOutput</span>
+
+<span class="fc" id="L725">                            Logger.d {</span>
+<span class="pc bpc" id="L726" title="1 of 2 branches missed.">                                &quot;GetAssertion PRF: derived ${if (derivedOutput.output2 != null) 2 else 1} output(s)&quot;</span>
+                            }
+
+                            // Concatenate output1 [|| output2] for legacy authData embedding.
+
+                            // The typed outputs stay owned here and are erased in the finalizer.
+
+<span class="pc bpc" id="L733" title="1 of 2 branches missed.">                            derivedOutput.output1 + (derivedOutput.output2 ?: byteArrayOf())</span>
+                        }
+
+                        // Legacy flat ByteArray format (32 or 64 bytes)
+
+<span class="nc" id="L738">                        else -&gt; hmacSecretProcessor.process(selectedCredId, extData)</span>
+<span class="fc" id="L739">                    }</span>
+                }
+
+            // Extend authData with extensions CBOR if hmac-secret output is present
+
+<span class="fc" id="L744">            finalAuthData =</span>
+
+<span class="fc bfc" id="L746" title="All 2 branches covered.">                if (hmacOutput != null) {</span>
+<span class="fc" id="L747">                    val extMap = hmacSecretProcessor.buildAuthDataExtensions(hmacOutput)</span>
+
+<span class="pc bpc" id="L749" title="1 of 2 branches missed.">                    if (extMap != null) {</span>
+                        // Set the ED bit (0x80) in the flags byte (authData[32])
+
+<span class="fc" id="L752">                        extensionAuthData = assertion.authData.clone()</span>
+
+<span class="pc bpc" id="L754" title="1 of 2 branches missed.">                        val flags = requireNotNull(extensionAuthData)[AUTH_DATA_FLAGS_INDEX].toInt()</span>
+
+<span class="fc" id="L756">                        requireNotNull(extensionAuthData)[AUTH_DATA_FLAGS_INDEX] = (flags or FLAG_ED_BIT).toByte()</span>
+
+                        // Append CBOR-encoded extensions to authData
+
+<span class="fc" id="L760">                        extensionCbor = cborCodec.encodeToFido2Format(extMap.mapKeys { it.key })</span>
+
+<span class="pc bpc" id="L762" title="1 of 2 branches missed.">                        requireNotNull(extensionAuthData) + requireNotNull(extensionCbor)</span>
+                    } else {
+<span class="nc" id="L764">                        assertion.authData</span>
+                    }
+                } else {
+<span class="fc" id="L767">                    assertion.authData</span>
+                }
+
+            // 0x02 — authData (with optional extension data)
+
+<span class="pc bpc" id="L772" title="1 of 2 branches missed.">            responseMap[RESP_AUTH_DATA] = requireNotNull(finalAuthData)</span>
+
+            // 0x03 — DER-encoded ECDSA signature: raw bytes
+
+<span class="fc" id="L776">            responseMap[RESP_SIGNATURE] = assertion.signature</span>
+
+            // 0x04 — user entity (discoverable credential flow)
+
+<span class="fc bfc" id="L780" title="All 2 branches covered.">            assertion.user?.let { user -&gt;</span>
+<span class="fc" id="L781">                val idOwner = retainResponseUserText(user.copyEncodedIdOwner())</span>
+<span class="fc" id="L782">                val nameOwner = retainResponseUserText(user.copyNameOwner())</span>
+<span class="fc" id="L783">                val displayNameOwner = user.copyDisplayNameOwner()</span>
+<span class="fc" id="L784">                val displayNameValue =</span>
+<span class="fc bfc" id="L785" title="All 2 branches covered.">                    if (displayNameOwner.length == 0) {</span>
+<span class="fc" id="L786">                        displayNameOwner.erase()</span>
+<span class="fc" id="L787">                        nameOwner</span>
+                    } else {
+<span class="fc" id="L789">                        retainResponseUserText(displayNameOwner)</span>
+                    }
+
+<span class="fc" id="L792">                responseMap[RESP_USER] =</span>
+<span class="fc" id="L793">                    mapOf(</span>
+<span class="fc" id="L794">                        &quot;id&quot; to idOwner,</span>
+<span class="fc" id="L795">                        &quot;name&quot; to nameOwner,</span>
+<span class="fc" id="L796">                        &quot;displayName&quot; to displayNameValue,</span>
+                    )
+<span class="fc" id="L798">            }</span>
+
+            // 0x05 — numberOfCredentials (omit if == 1)
+
+<span class="fc bfc" id="L802" title="All 2 branches covered.">            assertion.numberOfCredentials?.let { n -&gt;</span>
+
+<span class="fc bfc" id="L804" title="All 2 branches covered.">                if (n &gt; 1) responseMap[RESP_NUM_CREDS] = n</span>
+<span class="fc" id="L805">            }</span>
+
+<span class="fc" id="L807">            return cborCodec.encodeToFido2Format(responseMap)</span>
+        } finally {
+<span class="fc" id="L809">            responseMap.clear()</span>
+<span class="fc" id="L810">            responseUserTextOwners.forEach(SensitiveCredentialText::erase)</span>
+<span class="fc" id="L811">            responseUserTextOwners.clear()</span>
+
+<span class="fc bfc" id="L813" title="All 4 branches covered.">            prfOutput?.clear()</span>
+
+<span class="fc bfc" id="L815" title="All 4 branches covered.">            hmacOutput?.fill(0)</span>
+
+<span class="fc bfc" id="L817" title="All 4 branches covered.">            extensionCbor?.fill(0)</span>
+
+<span class="fc bfc" id="L819" title="All 4 branches covered.">            responseCredentialId?.fill(0)</span>
+
+<span class="fc bfc" id="L821" title="All 4 branches covered.">            extensionAuthData?.fill(0)</span>
+
+<span class="pc bpc" id="L823" title="1 of 6 branches missed.">            if (finalAuthData !== assertion.authData) finalAuthData?.fill(0)</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

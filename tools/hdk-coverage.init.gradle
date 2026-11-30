@@ -115,6 +115,21 @@ gradle.projectsEvaluated {
         throw new GradleException('Could not run the shared PowerShell coverage policy validator (pwsh is required for coverage tasks)', exception)
     }
     def policy = new groovy.json.JsonSlurper().parse(policyFile)
+    def removalProperty = gradle.startParameter.projectProperties.get('coverageRemovedModulePaths')
+    def authorizedRemovedPaths = removalProperty ? removalProperty.toString().split(',').collect { it.trim() }.findAll { !it.isEmpty() }.unique() : []
+    if (!authorizedRemovedPaths.isEmpty()) {
+        if (authorizedRemovedPaths != [':core:bluetooth'] || !policy.production_scope.variants.containsKey(':core:bluetooth')) {
+            throw new GradleException('Only the explicitly proof-bound :core:bluetooth removal is accepted for candidate collection')
+        }
+        authorizedRemovedPaths.each { removedPath ->
+            if (root.findProject(removedPath) != null) {
+                throw new GradleException("Removed-module proof is invalid because ${removedPath} is still included in the candidate build")
+            }
+            policy.production_scope.variants.remove(removedPath)
+            policy.tier1_modules.removeAll { it.toString() == removedPath }
+            policy.tier2_gated_modules.removeAll { it.toString() == removedPath }
+        }
+    }
     def tier1Paths = policy.tier1_modules.collect { it.toString() }
     def tier2Paths = policy.tier2_gated_modules.collect { it.toString() }
     def tier1InstructionFloor = policy.tier1_instruction_min_percent as int

@@ -24,7 +24,15 @@
       "expected_error": "manifest.git.source_commit must be a full commit SHA"
     },
     {
-      "id": "PROMOTION_ID_004_INVALID_INTEGRATED_COMMIT",
+      "id": "PROMOTION_ID_004_TRANSFORMED_TARGET_REJECTED",
+      "manifest": { "git": { "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "source_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "target_transform": { "to_agp": "9.5.1" } } },
+      "integrated_commit": "cccccccccccccccccccccccccccccccccccccccc",
+      "integrated_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expected_valid": false,
+      "expected_error": "Transformed-target evidence cannot be used"
+    },
+    {
+      "id": "PROMOTION_ID_005_INVALID_INTEGRATED_COMMIT",
       "manifest": { "git": { "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "source_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" } },
       "integrated_commit": "not-a-sha",
       "integrated_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",

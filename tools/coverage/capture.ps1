@@ -43,6 +43,24 @@ param(
     [string]$TargetRevision,
 
     [Parameter(Mandatory = $false)]
+    [string]$OriginalTargetTree,
+
+    [Parameter(Mandatory = $false)]
+    [string]$TargetTransformRecordPath,
+
+    [Parameter(Mandatory = $false)]
+    [string]$RemovedModuleProofPath,
+
+    [Parameter(Mandatory = $false)]
+    [string]$TargetInventoryPath,
+
+    [Parameter(Mandatory = $false)]
+    [string]$TargetManifestPath,
+
+    [Parameter(Mandatory = $false)]
+    [string]$TargetCountersPath,
+
+    [Parameter(Mandatory = $false)]
     [ValidateSet('lab/or/main')]
     [string]$InitialTargetRef,
 
@@ -74,6 +92,28 @@ $ErrorActionPreference = "Stop"
 function Write-CoverageError {
     param([Parameter(Mandatory = $true)][object]$Message)
     [Console]::Error.WriteLine([string]$Message)
+}
+function Get-GitPathSha256 {
+    param([Parameter(Mandatory = $true)][string]$Revision, [Parameter(Mandatory = $true)][string]$Path)
+    $git = (Get-Command git -ErrorAction Stop).Source
+    $start = [System.Diagnostics.ProcessStartInfo]::new()
+    $start.FileName = $git
+    $objectSpec = "${Revision}:$Path"
+    $start.Arguments = "cat-file blob `"$objectSpec`""
+    $start.UseShellExecute = $false
+    $start.RedirectStandardOutput = $true
+    $start.RedirectStandardError = $true
+    $process = [System.Diagnostics.Process]::new()
+    $process.StartInfo = $start
+    if (-not $process.Start()) { throw 'Could not start Git to read a target file blob.' }
+    $hash = [Security.Cryptography.SHA256]::Create()
+    try {
+        $digest = $hash.ComputeHash($process.StandardOutput.BaseStream)
+        $stderr = $process.StandardError.ReadToEnd()
+        $process.WaitForExit()
+        if ($process.ExitCode -ne 0) { throw "Could not read $Path from $Revision`: $stderr" }
+        return [Convert]::ToHexString($digest).ToLowerInvariant()
+    } finally { $hash.Dispose(); $process.Dispose() }
 }
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $CommonPath = Join-Path $ScriptDir "coverage-common.ps1"
@@ -173,6 +213,30 @@ if ($Purpose -ne 'Initial' -and $InitialTargetRef) {
     Write-CoverageError 'InitialTargetRef is valid only for Purpose Initial.'
     exit 3
 }
+if ($TargetTransformRecordPath -and ($Purpose -ne 'Comparison' -or -not $OriginalTargetTree)) {
+    Write-CoverageError 'A transformed target requires Comparison purpose and an original target tree identity.'
+    exit 3
+}
+if ($TargetTransformRecordPath) {
+    if (-not (Test-Path -LiteralPath $TargetTransformRecordPath -PathType Leaf)) {
+        Write-CoverageError 'Target transformation record is missing.'; exit 3
+    }
+    try { $targetTransformRecord = Get-Content -LiteralPath $TargetTransformRecordPath -Raw | ConvertFrom-Json -ErrorAction Stop }
+    catch { Write-CoverageError "Target transformation record is invalid JSON: $_"; exit 3 }
+    $transformValidation = Test-TargetTransformRecord -Record $targetTransformRecord
+    if (-not $transformValidation.IsValid) {
+        Write-CoverageError "Target transformation record failed trusted validation: $($transformValidation.Errors -join '; ')"; exit 3
+    }
+    if ([string]$targetTransformRecord.original_commit -cne $TargetRevision -or
+        [string]$targetTransformRecord.tested_commit -cne $SourceRevision -or
+        [string]$targetTransformRecord.original_tree -cne $OriginalTargetTree -or
+        [string]$targetTransformRecord.to_agp -cne '9.5.1' -or
+        [string]$targetTransformRecord.from_agp -cne '9.4.1' -or
+        [string]$targetTransformRecord.changed_path -cne 'gradle/libs.versions.toml' -or
+        [string]$targetTransformRecord.record_sha256 -cne (Get-TargetTransformRecordDigest -Record $targetTransformRecord)) {
+        Write-CoverageError 'Transformation record does not describe the authorized AGP 9.4.1 to 9.5.1 target change.'; exit 3
+    }
+}
 
 if (-not $javaCommand) {
     Write-CoverageError 'Java runtime is required for coverage capture but was not found on PATH.'
@@ -193,6 +257,58 @@ try {
         exit 2
     }
     $sourceTree = (git rev-parse 'HEAD^{tree}').Trim()
+    $removedModulePaths = @()
+    $removedModuleProofValidated = $false
+    if ($RemovedModuleProofPath -or $TargetInventoryPath -or $TargetManifestPath -or $TargetCountersPath) {
+        if ($Purpose -ne 'Candidate' -or -not $TargetRevision -or -not $RemovedModuleProofPath -or -not $TargetInventoryPath -or -not $TargetManifestPath -or -not $TargetCountersPath) {
+            Write-CoverageError 'Removed-module treatment requires a candidate run and all target evidence inputs.'; exit 3
+        }
+        try {
+            $preflightProof = Get-Content -LiteralPath $RemovedModuleProofPath -Raw | ConvertFrom-Json -ErrorAction Stop
+            $preflightInventory = Get-Content -LiteralPath $TargetInventoryPath -Raw | ConvertFrom-Json -ErrorAction Stop
+            $preflightManifest = Get-Content -LiteralPath $TargetManifestPath -Raw | ConvertFrom-Json -ErrorAction Stop
+            $preflightCounters = Get-Content -LiteralPath $TargetCountersPath -Raw | ConvertFrom-Json -ErrorAction Stop
+        } catch { Write-CoverageError "Removed-module preflight evidence is invalid: $_"; exit 3 }
+        if ([string]$preflightManifest.git.target_commit -cne $TargetRevision) { Write-CoverageError 'Published comparison manifest does not match TargetRevision.'; exit 3 }
+        $preflightCheck = Test-RemovedModuleProof -Proof $preflightProof -ExpectedOriginalTargetCommit $TargetRevision `
+            -ExpectedOriginalTargetTree ([string]$preflightManifest.git.original_target_tree) `
+            -ExpectedTestedTargetCommit ([string]$preflightManifest.git.source_commit) `
+            -ExpectedTestedTargetTree ([string]$preflightManifest.git.tested_tree) -ExpectedCandidateCommit $SourceRevision `
+            -ExpectedCandidateTree $sourceTree -ExpectedTargetInventoryDigest (Get-FileSha256 -Path $TargetInventoryPath) `
+            -ExpectedTargetCountersDigest (Get-FileSha256 -Path $TargetCountersPath) -AllowedRemovedModules @(':core:bluetooth') `
+            -TargetCounters $preflightCounters -Label 'Candidate removed-module preflight'
+        $preflightErrors = @($preflightCheck.Errors)
+        foreach ($removedPath in $preflightCheck.RemovedModulePaths) {
+            $targetModule = @($preflightInventory.modules | Where-Object { $_.module_path -ceq $removedPath })
+            if ($targetModule.Count -ne 1) { $preflightErrors += "Published target inventory does not uniquely identify $removedPath"; continue }
+            $entryJson = $targetModule[0] | ConvertTo-Json -Depth 30 -Compress
+            $entryDigest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($entryJson))).ToLowerInvariant()
+            $entryProof = @($preflightProof.removed_modules | Where-Object { $_.module_path -ceq $removedPath })[0]
+            if ($entryProof.target_inventory_entry_digest -cne $entryDigest) { $preflightErrors += "Published inventory entry digest mismatch for $removedPath" }
+            $projectDirectory = [string]$targetModule[0].project_directory
+            if (@(& git -C $RepositoryRoot ls-tree -r --name-only $SourceRevision -- $projectDirectory).Count -gt 0) { $preflightErrors += "Candidate still tracks files under $removedPath" }
+            $removedModulePaths += $removedPath
+        }
+        if ($preflightErrors.Count -gt 0) { Write-CoverageError ($preflightErrors -join '; '); exit 3 }
+        $removedModuleProofValidated = $true
+    }
+    if ($TargetTransformRecordPath) {
+        $originalTree = (& git rev-parse "$TargetRevision^{tree}").Trim()
+        if ($LASTEXITCODE -ne 0 -or $originalTree -cne $OriginalTargetTree) { Write-CoverageError 'Original target commit/tree identity does not match the transformation record.'; exit 3 }
+        $changedFiles = @(& git diff --name-only $TargetRevision $SourceRevision)
+        if ($LASTEXITCODE -ne 0 -or $changedFiles.Count -ne 1 -or $changedFiles[0] -cne 'gradle/libs.versions.toml') { Write-CoverageError 'Transformed target must differ from original target only in gradle/libs.versions.toml.'; exit 3 }
+        $catalog = Get-Content -LiteralPath 'gradle/libs.versions.toml' -Raw
+        if ($catalog -notmatch '(?m)^agp\s*=\s*"9\.5\.1"\s*$') { Write-CoverageError 'Transformed target version catalog does not declare AGP 9.5.1.'; exit 3 }
+        $originalCatalogDigest = Get-GitPathSha256 -Revision $TargetRevision -Path 'gradle/libs.versions.toml'
+        $testedCatalogDigest = (Get-FileSha256 -Path (Join-Path $RepositoryRoot 'gradle/libs.versions.toml')).ToLowerInvariant()
+        if ([string]$targetTransformRecord.original_file_sha256 -cne $originalCatalogDigest -or
+            [string]$targetTransformRecord.tested_file_sha256 -cne $testedCatalogDigest) {
+            Write-CoverageError 'Transformation before/after version-catalog file digests do not match the measured checkout.'; exit 3
+        }
+        $transformDiff = (& git diff --binary $TargetRevision $SourceRevision -- gradle/libs.versions.toml) -join "`n"
+        $transformDiffHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($transformDiff))).ToLowerInvariant()
+        if ([string]$targetTransformRecord.diff_sha256 -cne $transformDiffHash -or [string]$targetTransformRecord.tested_tree -cne $sourceTree) { Write-CoverageError 'Transformation diff digest or tested tree does not match the measured checkout.'; exit 3 }
+    }
     if ($InitialTargetRef) {
         $initialTargetCommit = (& git rev-parse --verify "$InitialTargetRef^{commit}" 2>$null).Trim()
         if ($LASTEXITCODE -ne 0 -or $initialTargetCommit -notmatch '^[0-9a-fA-F]{40}([0-9a-fA-F]{24})?$') {
@@ -318,6 +434,8 @@ $deviceAppDataReset = [PSCustomObject]@{
     install_output = $null
     clear_output = $null
 }
+$resolvedAgpReportPath = Join-Path $runDir 'toolchain-resolution.txt'
+$resolvedAgpVersion = $null
 $fidoNotTestFile = $null
 $fidoNotTestFileRemote = $null
 $fidoNotTestFileStageRemote = $null
@@ -335,7 +453,23 @@ if (-not $SkipExecution) {
         $initScript = Join-Path $HarnessRoot 'tools/hdk-coverage.init.gradle'
         $prepareArgs = @('--no-configuration-cache', '-I', $initScript)
         $prepareArgs += @('--project-prop', "coverageHarnessRoot=$HarnessRoot")
+        if ($removedModuleProofValidated) { $prepareArgs += @('--project-prop', "coverageRemovedModulePaths=$($removedModulePaths -join ',')") }
         $prepareArgs += @('--project-prop', 'kotlin.compiler.execution.strategy=in-process')
+        Write-Host 'Resolving and recording the actual Android Gradle Plugin classpath...' -ForegroundColor Cyan
+        $resolutionArgs = @('--no-configuration-cache', '--console=plain', 'buildEnvironment')
+        $resolutionOutput = @(& .\gradlew.bat @resolutionArgs 2>&1)
+        $resolutionExit = $LASTEXITCODE
+        $resolutionText = $resolutionOutput -join "`n"
+        Set-Content -LiteralPath $resolvedAgpReportPath -Value $resolutionText -Encoding utf8
+        if ($resolutionExit -ne 0) { throw "Gradle buildEnvironment could not resolve the plugin classpath (exit $resolutionExit)." }
+        $resolvedVersions = @([regex]::Matches($resolutionText, '(?m)^\s*(?:\|\s*)?(?:\+|\\)---\s+com\.android\.tools\.build:gradle:([^\s]+)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+        if ($resolvedVersions.Count -ne 1 -or $resolvedVersions[0] -notmatch '^\d+(?:\.\d+){1,2}$') {
+            throw 'Gradle buildEnvironment did not resolve exactly one concrete com.android.tools.build:gradle version.'
+        }
+        $resolvedAgpVersion = $resolvedVersions[0]
+        $pluginMarker = "com.android.application:com.android.application.gradle.plugin:$resolvedAgpVersion"
+        if (-not $resolutionText.Contains($pluginMarker)) { throw 'Resolved AGP artifact does not match the Android application plugin marker version.' }
+        $prepareArgs += @('--console=plain')
         $prepareArgs += @(':app:assembleShrunkDebug', ':feature:fido2:assembleAndroidDeviceTest')
         Write-Host 'Building the exact shrunkDebug APK and FIDO2 device-test APK before device preparation...' -ForegroundColor Cyan
         & .\gradlew.bat @prepareArgs
@@ -438,6 +572,7 @@ if (-not $SkipExecution) {
         $initScript = Join-Path $HarnessRoot "tools/hdk-coverage.init.gradle"
         $gradleArgs = @('--no-configuration-cache', '-I', $initScript)
         $gradleArgs += @('--project-prop', "coverageHarnessRoot=$HarnessRoot")
+        if ($removedModuleProofValidated) { $gradleArgs += @('--project-prop', "coverageRemovedModulePaths=$($removedModulePaths -join ',')") }
         if ($fidoNotTestFileRemote) { $gradleArgs += @('--project-prop', "coverageFidoNotTestFile=$fidoNotTestFileRemote") }
         $gradleArgs += @('--project-prop', 'kotlin.compiler.execution.strategy=in-process')
         if ($changedPathsFile) {
@@ -501,11 +636,68 @@ if ($workloadIdentity) {
 }
 $gradleInventoryFile = Join-Path $RepositoryRoot "build/reports/hdk-coverage/production-inventory.json"
 $gradleProductionInventory = if (Test-Path $gradleInventoryFile) { Read-SafeJson -Path $gradleInventoryFile } else { $null }
+$removedModulePaths = @($removedModulePaths)
+if ($RemovedModuleProofPath -or $TargetInventoryPath -or $TargetManifestPath -or $TargetCountersPath) {
+    if ($Purpose -ne 'Candidate' -or -not $RemovedModuleProofPath -or -not $TargetInventoryPath -or -not $TargetManifestPath -or -not $TargetCountersPath -or -not (Test-Path -LiteralPath $RemovedModuleProofPath -PathType Leaf) -or -not (Test-Path -LiteralPath $TargetInventoryPath -PathType Leaf) -or -not (Test-Path -LiteralPath $TargetManifestPath -PathType Leaf) -or -not (Test-Path -LiteralPath $TargetCountersPath -PathType Leaf)) {
+        Write-CoverageError 'Removed-module treatment requires the proof plus published target manifest, inventory, and counters.'; exit 3
+    }
+    try {
+        $removedModuleProof = Get-Content -LiteralPath $RemovedModuleProofPath -Raw | ConvertFrom-Json -ErrorAction Stop
+        $targetInventory = Get-Content -LiteralPath $TargetInventoryPath -Raw | ConvertFrom-Json -ErrorAction Stop
+        $targetManifest = Get-Content -LiteralPath $TargetManifestPath -Raw | ConvertFrom-Json -ErrorAction Stop
+        $targetCounters = Get-Content -LiteralPath $TargetCountersPath -Raw | ConvertFrom-Json -ErrorAction Stop
+    } catch { Write-CoverageError "Removed-module proof or target inventory is invalid JSON: $_"; exit 3 }
+    $targetInventoryDigest = Get-FileSha256 -Path $TargetInventoryPath
+    if ([string]$targetManifest.git.target_commit -cne $TargetRevision -or
+        [string]$targetManifest.git.original_target_tree -cne [string]$removedModuleProof.target_original_tree -or
+        [string]$targetManifest.git.source_commit -cne [string]$removedModuleProof.target_tested_commit -or
+        [string]$targetManifest.git.tested_tree -cne [string]$removedModuleProof.target_tested_tree) {
+        Write-CoverageError 'Removed-module evidence target manifest is not bound to the requested target commit and proof tree.'; exit 3
+    }
+    $proofCheck = Test-RemovedModuleProof -Proof $removedModuleProof -ExpectedOriginalTargetCommit $TargetRevision `
+        -ExpectedOriginalTargetTree ([string]$targetManifest.git.original_target_tree) `
+        -ExpectedTestedTargetCommit ([string]$targetManifest.git.source_commit) `
+        -ExpectedTestedTargetTree ([string]$targetManifest.git.tested_tree) -ExpectedCandidateCommit $SourceRevision `
+        -ExpectedCandidateTree $sourceTree -ExpectedTargetInventoryDigest $targetInventoryDigest `
+        -ExpectedTargetCountersDigest (Get-FileSha256 -Path $TargetCountersPath) `
+        -AllowedRemovedModules @(':core:bluetooth') -TargetCounters $targetCounters -Label 'Candidate removed-module proof'
+    $proofErrors = @($proofCheck.Errors)
+    foreach ($removedPath in @($proofCheck.RemovedModulePaths)) {
+        $targetModule = @($targetInventory.modules | Where-Object { $_.module_path -ceq $removedPath })
+        if ($targetModule.Count -ne 1) { $proofErrors += "Published target inventory must contain exactly one $removedPath entry"; continue }
+        $moduleJson = $targetModule[0] | ConvertTo-Json -Depth 30 -Compress
+        $moduleDigest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($moduleJson))).ToLowerInvariant()
+        $proofEntry = @($removedModuleProof.removed_modules | Where-Object { $_.module_path -ceq $removedPath })[0]
+        if ($proofEntry.target_inventory_entry_digest -cne $moduleDigest) { $proofErrors += "Published target inventory entry digest mismatch for $removedPath" }
+        $targetCounter = @($targetCounters.modules | Where-Object { $_.module_path -ceq $removedPath })
+        if ($targetCounter.Count -ne 1) { $proofErrors += "Published target counters must contain exactly one $removedPath row" }
+        else {
+            foreach ($kind in @('instruction', 'branch')) {
+                $proofCounts = $proofEntry.($kind -replace '^', 'target_')
+                $counterCounts = $targetCounter[0].$kind
+                foreach ($count in @('covered', 'missed', 'total')) {
+                    if ([long]$proofCounts.$count -ne [long]$counterCounts.$count) {
+                        $proofErrors += "Removed-module proof $kind $count does not preserve published target counts for $removedPath"
+                    }
+                }
+            }
+            if ([long]$proofEntry.target_retained_class_count -ne [long]$targetCounter[0].execution_compatibility.retained_class_count) {
+                $proofErrors += "Removed-module proof retained-class count does not match target counters for $removedPath"
+            }
+        }
+        $directory = [string]$targetModule[0].project_directory
+        if ((git -C $RepositoryRoot ls-tree -r --name-only $SourceRevision -- $directory).Count -gt 0) { $proofErrors += "Candidate still contains tracked files under removed module $removedPath" }
+        $removedModulePaths += $removedPath
+    }
+    if ($proofErrors.Count -gt 0) { Write-CoverageError ($proofErrors -join '; '); exit 3 }
+    $sealedRemovalProofPath = Join-Path $runDir 'removed-module-proof.json'
+    Copy-Item -LiteralPath $RemovedModuleProofPath -Destination $sealedRemovalProofPath
+}
 $modulePathsToCapture = @($policy.tier1_modules + $policy.tier2_gated_modules)
 if ($gradleCanonicalCounters -and $gradleCanonicalCounters.modules) {
     $modulePathsToCapture += @($gradleCanonicalCounters.modules | ForEach-Object { [string]$_.module_path })
 }
-$modulePathsToCapture = @($modulePathsToCapture | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Select-Object -Unique | Sort-Object -CaseSensitive)
+$modulePathsToCapture = @($modulePathsToCapture | Where-Object { -not [string]::IsNullOrWhiteSpace($_) -and $_ -notin $removedModulePaths } | Select-Object -Unique | Sort-Object -CaseSensitive)
 $canonicalEvidenceErrors = @()
 $canonicalEvidenceValid = ($null -ne $gradleCanonicalCounters) -and ($null -ne $gradleProductionInventory)
 if (-not $gradleCanonicalCounters) { $canonicalEvidenceErrors += "Gradle canonical counters are missing: $gradleCountersFile" }
@@ -513,7 +705,7 @@ if (-not $gradleProductionInventory) { $canonicalEvidenceErrors += "Gradle produ
 if ($gradleCanonicalCounters) {
     $workloadEvidence = $gradleCanonicalCounters.workload
     if ($null -ne $workloadEvidence) {
-        $workloadInventory = Test-WorkloadTaskInventory -Workload $workloadEvidence -Policy $policy
+        $workloadInventory = Test-WorkloadTaskInventory -Workload $workloadEvidence -Policy $policy -ExcludedModulePaths $removedModulePaths
         $canonicalEvidenceErrors += $workloadInventory.Errors
     } else {
         $canonicalEvidenceErrors += 'Canonical counters do not contain workload task inventory'
@@ -915,7 +1107,7 @@ foreach ($jf in $junitFiles) {
                 failures = $suite.failures
                 errors = $suite.errors
                 skipped = $suite.skipped
-                required = $true
+                required = -not (Test-OptionalDeviceJUnitReport -ReportPath $relativeJUnitPath.Replace('\', '/') -Workload $gradleCanonicalCounters.workload)
             }
         }
     } catch {
@@ -1030,7 +1222,7 @@ foreach ($s in $suitesList) {
 }
 
 $measurementRuntime = if ($gradleCanonicalCounters) { $gradleCanonicalCounters.measurement_runtime } else { $null }
-$runtimeCheck = if ($measurementRuntime) { Test-MeasurementRuntime -Runtime $measurementRuntime -Policy $policy } else { @{ IsValid = $false; Errors = @('Executed workload did not report its measured JVM/compiler runtime identities') } }
+$runtimeCheck = if ($measurementRuntime) { Test-MeasurementRuntime -Runtime $measurementRuntime -Policy $policy -ExcludedModulePaths $removedModulePaths } else { @{ IsValid = $false; Errors = @('Executed workload did not report its measured JVM/compiler runtime identities') } }
 $isCollectionComplete = $gradleSuccess -and (-not $SkipExecution) -and $cleanPostflight -and $harnessClean -and $harnessFilesStable -and (Test-Path $repoDstXml) -and $canonicalEvidenceValid -and $runtimeCheck.IsValid -and $suitesList.Count -gt 0 -and $junitParseFailures.Count -eq 0
 $collectionStatus = if ($isCollectionComplete) { "Complete" } else { "Incomplete" }
 
@@ -1085,12 +1277,18 @@ Get-ChildItem -Path $runDir -Recurse -File | Where-Object { $_.Name -ne "manifes
 $wrapperProperties = Get-Content -LiteralPath (Join-Path $RepositoryRoot 'gradle/wrapper/gradle-wrapper.properties') -Raw
 $catalogVersions = Get-Content -LiteralPath (Join-Path $RepositoryRoot 'gradle/libs.versions.toml') -Raw
 $gradleVersion = if ($wrapperProperties -match '(?m)^distributionUrl=.*gradle-([0-9]+(?:\.[0-9]+){1,2})-') { $Matches[1] } else { 'unknown' }
-$agpVersion = if ($catalogVersions -match '(?m)^agp\s*=\s*"([^"]+)"') { $Matches[1] } else { 'unknown' }
+$catalogAgpVersion = if ($catalogVersions -match '(?m)^agp\s*=\s*"([^"]+)"') { $Matches[1] } else { 'unknown' }
+$agpVersion = if ($resolvedAgpVersion) { $resolvedAgpVersion } else { $catalogAgpVersion }
+if (-not $SkipExecution -and $catalogAgpVersion -cne $agpVersion) {
+    $collectionErrors += "Catalog AGP $catalogAgpVersion does not match the resolved AGP $agpVersion"
+    $collectionStatus = 'Incomplete'
+}
 $kotlinVersion = if ($catalogVersions -match '(?m)^kotlin\s*=\s*"([^"]+)"') { $Matches[1] } else { 'unknown' }
 $toolchainIdentity = [PSCustomObject]@{
     java = if ($measurementRuntime -and $measurementRuntime.gradle_daemon) { [string]$measurementRuntime.gradle_daemon.java_runtime_version } else { 'unknown' }
     gradle = $gradleVersion
     android_gradle_plugin = $agpVersion
+    android_gradle_plugin_resolution_artifact = if (Test-Path -LiteralPath $resolvedAgpReportPath -PathType Leaf) { 'toolchain-resolution.txt' } else { $null }
     kotlin = $kotlinVersion
     jacoco = '0.8.15'
     runtime = $measurementRuntime
@@ -1113,7 +1311,11 @@ $manifest = [PSCustomObject]@{
     git = [PSCustomObject]@{
         source_commit = $SourceRevision
         source_tree = $sourceTree
+        tested_tree = $sourceTree
         target_commit = $TargetRevision
+        original_target_commit = if ($TargetTransformRecordPath) { $TargetRevision } else { $null }
+        original_target_tree = if ($TargetTransformRecordPath) { $OriginalTargetTree } else { $null }
+        target_transform = if ($TargetTransformRecordPath) { Get-Content -LiteralPath $TargetTransformRecordPath -Raw | ConvertFrom-Json -ErrorAction Stop } else { $null }
         initial_target_ref = if ($InitialTargetRef) { $InitialTargetRef } else { $null }
         clean_preflight = $true
         clean_postflight = $cleanPostflight

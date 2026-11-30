@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" tests="32" skipped="0" failures="0" errors="0" timestamp="2026-11-29T09:48:43.556Z" hostname="LOQ15IRX10-3" time="0.261">
+  <properties/>
+  <testcase name="truncated and oversized callback reports are rejected without fabricated padding()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.012"/>
+  <testcase name="register diagnostics omit adapter state numbers()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.008"/>
+  <testcase name="outgoing stale session report is rejected before reaching Bluetooth()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.005"/>
+  <testcase name="outgoing platform report copy is erased when Bluetooth send throws()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.005"/>
+  <testcase name="[1] adapter-off" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.009"/>
+  <testcase name="[2] profile-lost" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.003"/>
+  <testcase name="[3] registration-lost" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.004"/>
+  <testcase name="[4] registration-renewed" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.063"/>
+  <testcase name="[5] unplug" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.003"/>
+  <testcase name="[6] unregister" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.004"/>
+  <testcase name="[7] close" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.009"/>
+  <testcase name="[8] error" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.003"/>
+  <testcase name="connect diagnostics omit host address and platform exception message()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.013"/>
+  <testcase name="active host disconnect advances generation and erases queued reports()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.003"/>
+  <testcase name="initialize diagnostics omit profile proxy object description()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.003"/>
+  <testcase name="incoming report admission rejects another host and tags active session generation()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.004"/>
+  <testcase name="callback admission copies borrowed bytes bounds queue and erases undelivered owners()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.004"/>
+  <testcase name="never-bonded host is disconnected without becoming the active session()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.004"/>
+  <testcase name="[1] adapter-off" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.009"/>
+  <testcase name="[2] profile-lost" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.006"/>
+  <testcase name="[3] registration-lost" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.007"/>
+  <testcase name="[4] unregister" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.005"/>
+  <testcase name="[5] close" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.007"/>
+  <testcase name="[6] error" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.006"/>
+  <testcase name="outgoing platform report copy is erased after success rejection and driver failure()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.005"/>
+  <testcase name="unplug from another host preserves active report ownership()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.002"/>
+  <testcase name="invalid address diagnostics omit platform exception content()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.003"/>
+  <testcase name="host connecting during bond is deferred and cleared if it disconnects()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.005"/>
+  <testcase name="registration callback forwards connection reports and unplug through the real wrapper()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.013"/>
+  <testcase name="unregister diagnostics omit platform exception content()" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.002"/>
+  <testcase name="[1] set" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.003"/>
+  <testcase name="[2] interrupt" classname="com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest" time="0.003"/>
+  <system-out><![CDATA[Warn: Discarding malformed HID report with 61 bytes
+Warn: Discarding malformed HID report with 63 bytes
+Error: Bluetooth HID report send failed
+Debug: Bluetooth adapter state event received
+Warn: Bluetooth turned OFF — resetting HID proxy and connection state
+Warn: Discarding HID report from a host outside the active session
+Debug: HID_DEVICE profile proxy released (service disconnected)
+Warn: Discarding HID report from a host outside the active session
+Info: onAppStatusChanged registered=false pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: Discarding HID report from a host outside the active session
+Info: onAppStatusChanged registered=true pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: Discarding HID report from a host outside the active session
+Debug: onVirtualCableUnplug device=paired device
+Warn: Discarding HID report from a host outside the active session
+Debug: unregisterApp() called
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: Discarding HID report from a host outside the active session
+Debug: close() called
+Debug: unregisterApp() called
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Warn: Discarding HID report from a host outside the active session
+Warn: Discarding HID report from a host outside the active session
+Info: Paired device connection state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Debug: Device disconnected: paired device
+Info: Paired device connection state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Debug: Device disconnected: paired device
+Warn: Discarding HID report from a host outside the active session
+Info: Paired device connection state event received
+Info: [DIAG] HID diagnostic snapshot captured
+Info: Paired device connection received
+Warn: Rejecting connection from completely unbonded device. No link key present — device has never paired.
+Info: Paired device connection state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection received
+Debug: Paired device is still bonding — deferring connection acceptance until BOND_BONDED.
+Debug: Bluetooth adapter state event received
+Warn: Bluetooth turned OFF — resetting HID proxy and connection state
+Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection received
+Debug: Paired device is still bonding — deferring connection acceptance until BOND_BONDED.
+Debug: HID_DEVICE profile proxy released (service disconnected)
+Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection received
+Debug: Paired device is still bonding — deferring connection acceptance until BOND_BONDED.
+Info: onAppStatusChanged registered=false pluggedDevicePresent=false
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection received
+Debug: Paired device is still bonding — deferring connection acceptance until BOND_BONDED.
+Debug: unregisterApp() called
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection received
+Debug: Paired device is still bonding — deferring connection acceptance until BOND_BONDED.
+Debug: close() called
+Debug: unregisterApp() called
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection received
+Debug: Paired device is still bonding — deferring connection acceptance until BOND_BONDED.
+Info: Paired device bond state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Debug: sendReport dispatched len=62 success=true
+Debug: sendReport dispatched len=62 success=false
+Error: Bluetooth HID report send permission denied
+Debug: onVirtualCableUnplug device=paired device
+Info: Paired device connection state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Info: Paired device connection received
+Debug: Paired device is still bonding — deferring connection acceptance until BOND_BONDED.
+Info: Paired device connection state event received
+Debug: [DIAG] HID diagnostic snapshot unavailable
+Debug: Device disconnected: paired device
+Debug: Pending paired device disconnected — clearing deferred state.
+Info: onAppStatusChanged registered=true pluggedDevicePresent=false
+Info: [DIAG] HID diagnostic snapshot captured
+Info: registerApp: onAppStatusChanged registered=true — registration confirmed
+Info: Paired device connection state event received
+Info: [DIAG] HID diagnostic snapshot captured
+Info: Paired device connecting...
+Info: Paired device connection state event received
+Info: [DIAG] HID diagnostic snapshot captured
+Info: Paired device connection received
+Info: Accepting connection from paired device
+Info: [DIAG] HID diagnostic snapshot captured
+Debug: onSetReport received payloadLen=62
+Debug: onInterruptData received payloadLen=62
+Debug: onInterruptData received payloadLen=62
+Warn: Discarding HID report from a host outside the active session
+Debug: onVirtualCableUnplug device=paired device
+Debug: onVirtualCableUnplug device=paired device
+Debug: onVirtualCableUnplug device=paired device
+Info: Paired device connection state event received
+Info: [DIAG] HID diagnostic snapshot captured
+Info: Device paired device disconnecting...
+Info: Paired device connection state event received
+Info: [DIAG] HID diagnostic snapshot captured
+Debug: Device disconnected: paired device
+Debug: onSetReport received payloadLen=62
+Warn: Discarding HID report from a host outside the active session
+Debug: onSetReport received payloadLen=62
+Debug: onInterruptData received payloadLen=62
+Warn: Discarding HID report from a host outside the active session
+Debug: onInterruptData received payloadLen=62
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

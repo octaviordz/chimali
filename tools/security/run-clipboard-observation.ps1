@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$')][string]$TestPackage,
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$ObserverActivity,
     [Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]{1,64}$')][string]$RunId,
-    [Parameter(Mandatory)][ValidateSet('process-death', 'scheduled-attempt', 'app-switch', 'locked-sleep', 'clipboard-replaced', 'manual-clear', 'repeat-copy', 'copy-rejected')][string]$Case,
+    [Parameter(Mandatory)][ValidateSet('process-death', 'process-termination', 'scheduled-attempt', 'app-switch', 'locked-sleep', 'clipboard-replaced', 'manual-clear', 'repeat-copy', 'copy-rejected')][string]$Case,
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$OutputDirectory,
     [string]$SyntheticInputPath,
     [ValidateRange(0, 120)][int]$ManualUnlockTimeoutSeconds = 0
@@ -61,6 +61,8 @@ $timingVerification = 'unavailable'
 $script:activeStage = 'device-preflight'
 $cleanupSucceeded = $true
 $targetWasStopped = $false
+$targetWasKilled = $false
+$targetKillRequested = $false
 $targetBackgroundConfirmed = $false
 $deviceSlept = $false
 $sleptDuringDeadline = $false
@@ -137,6 +139,8 @@ function Get-PackagePid {
     param([string]$Package)
     if ($null -ne $syntheticScenario) {
         if ($Package -like '*clipboardObserver') { if ($syntheticScenario.InjectedFailureCode -eq 'ProcessIsolationFailed') { return 9999 }; return 4231 }
+        if ($Package -eq $TargetPackage -and $Case -eq 'process-termination' -and $targetKillRequested -and
+            $syntheticScenario.ContainsKey('TargetPidAfterKill')) { return $syntheticScenario.TargetPidAfterKill }
         return 1234
     }
     $result = Invoke-DeviceShell -Command @('ps', '-A', '-o', 'PID,NAME')
@@ -201,6 +205,7 @@ function Get-SanitizedPids {
 
 function Wait-TargetBackground {
     param([string]$Package)
+    if ($null -ne $syntheticScenario) { return [bool]$syntheticScenario.TargetBackgroundConfirmed }
     $deadline = [DateTime]::UtcNow.AddSeconds(5)
     do {
         $activities = Invoke-DeviceShell -Command @('dumpsys', 'activity', 'activities')
@@ -300,6 +305,24 @@ try {
         $targetWasStopped = $true
         if (Get-PackagePid -Package $TargetPackage) { throw 'Target process remained alive after force-stop.' }
         $script:activeStage = 'post-stop-observation'
+    } elseif ($Case -eq 'process-termination') {
+        $script:activeStage = 'target-process-background'
+        $homeKeyResult = Invoke-DeviceShell -Command @('input', 'keyevent', 'KEYCODE_HOME')
+        if ($homeKeyResult.ExitCode -ne 0) { throw 'Home key injection failed before ordinary process termination.' }
+        if (-not (Wait-TargetBackground -Package $TargetPackage)) { throw 'Target foreground state remained before ordinary process termination.' }
+        $targetBackgroundConfirmed = $true
+        $script:activeStage = 'target-process-kill'
+        Start-Sleep -Seconds 2
+        $kill = Invoke-DeviceShell -Command @('am', 'kill', $TargetPackage)
+        if ($kill.ExitCode -ne 0) { throw 'Target process kill failed.' }
+        $targetKillRequested = $true
+        $terminationDeadline = [DateTime]::UtcNow.AddSeconds(5)
+        while ([DateTime]::UtcNow -lt $terminationDeadline -and (Get-PackagePid -Package $TargetPackage)) {
+            Start-Sleep -Milliseconds 250
+        }
+        if (Get-PackagePid -Package $TargetPackage) { throw 'Target process remained alive after am kill.' }
+        $targetWasKilled = $true
+        $script:activeStage = 'post-termination-observation'
     } else {
         if ($Case -eq 'app-switch') {
             $script:activeStage = 'target-app-switch'
@@ -558,7 +581,7 @@ try {
     }
     $pids = Get-SanitizedPids
     $observerPid = [int]$observation.observerPid
-    if (($Case -eq 'process-death' -and $pids.Target) -or
+    if (($Case -in @('process-death', 'process-termination') -and $pids.Target) -or
         ($Case -in @('scheduled-attempt', 'app-switch', 'locked-sleep', 'clipboard-replaced', 'manual-clear', 'repeat-copy', 'copy-rejected') -and -not $pids.Target) -or
         -not $pids.Observer -or $pids.Observer -ne $observerPid) {
         throw 'Target/observer process-isolation check failed.'
@@ -586,6 +609,8 @@ try {
         $auditDisposition.status
     } elseif ($Case -eq 'process-death') {
         'Passed (force-stop observer case)'
+    } elseif ($Case -eq 'process-termination') {
+        'Passed (ordinary background process kill observer case)'
     } elseif ($Case -eq 'manual-clear' -and $attemptOutcomeObserved) {
         "Passed (manual clear submitted; clipboard independently observed as $($observation.classification))"
     } elseif ($Case -eq 'manual-clear') {
@@ -604,7 +629,8 @@ try {
         targetPackage = $TargetPackage
         testPackage = $TestPackage
         targetPidBeforeCase = $targetPidBefore
-        targetPidAfterStop = if ($targetWasStopped) { $pids.Target } else { $null }
+        targetPidAfterStop = if ($targetWasStopped -or $targetWasKilled) { $pids.Target } else { $null }
+        targetTerminationMethod = if ($targetWasStopped) { 'ForceStop' } elseif ($targetWasKilled) { 'AmKillBackgroundProcess' } else { $null }
         targetPidDuringObservation = $pids.Target
         observerPid = $observerPid
         targetReady = $targetReady
@@ -623,6 +649,8 @@ try {
         testCleanup = $testCleanup
         syntheticMarkerCleanupStatus = $syntheticMarkerCleanupStatus
         targetForceStopped = $targetWasStopped
+        targetProcessKillRequested = $targetKillRequested
+        targetProcessKilled = $targetWasKilled
         targetBackgroundConfirmed = $targetBackgroundConfirmed
         sleptDuringDeadline = $sleptDuringDeadline
         secureKeyguardObservedAfterWake = $secureKeyguardObservedAfterWake
@@ -633,6 +661,8 @@ try {
     }
 } catch {
     $failureCode = switch -Regex ($_.Exception.Message) {
+        'Target process kill failed|Target process remained alive after am kill' { 'TargetProcessTerminationFailed'; break }
+        'Home key injection failed before ordinary process termination|Target foreground state remained before ordinary process termination' { 'TargetBackgroundNotConfirmed'; break }
         'Target-ready receipt|Focused matching candidate did not submit|Scheduled cleanup outcome|Clipboard cleanup execution timestamps|Ownership replacement skip did not match|Repeat target-ready receipt|identity or outcome mismatched|scheduled clear was not independently observed|admission was not rejected|Unconfirmed-copy precondition' {
             $behaviorFailure = $true
             'ScopedClipboardBehaviorFailure'
@@ -708,6 +738,9 @@ try {
         clearRejectedAttemptObserved = if ($null -ne $auditDisposition) { $auditDisposition.clearRejectedAttemptObserved } else { [bool]($attemptOutcomeObserved -and $targetOutcome.outcome -eq 'ClearRejected') }
         interruptedAttemptObserved = if ($null -ne $auditDisposition) { $auditDisposition.interruptedAttemptObserved } else { [bool]($attemptOutcomeObserved -and $targetOutcome.outcome -eq 'Interrupted') }
         targetForceStopped = $targetWasStopped
+        targetProcessKillRequested = $targetKillRequested
+        targetProcessKilled = $targetWasKilled
+        targetTerminationMethod = if ($targetWasStopped) { 'ForceStop' } elseif ($targetWasKilled) { 'AmKillBackgroundProcess' } else { $null }
         targetBackgroundConfirmed = $targetBackgroundConfirmed
         sleptDuringDeadline = $sleptDuringDeadline
         secureKeyguardObservedAfterWake = $secureKeyguardObservedAfterWake
