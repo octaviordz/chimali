@@ -1,0 +1,11 @@
+{
+  "candidate_commit": "0fef38a219f01d17fe438899b45caf523c5b033f",
+  "candidate_tree": "eef13cad10e47524ed318f00be5c1036ead71a09",
+  "rows": 347,
+  "source_changed": 0,
+  "source_unchanged": 346,
+  "source_removed": 1,
+  "reviewer_dispositions": "All blank; independent reassessment required",
+  "hash_method": "SHA-256 over raw git show bytes",
+  "local_ci": "Passed; not candidate-bound integration coverage"
+}

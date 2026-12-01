@@ -1,0 +1,1154 @@
+// Scoped and whole-repository JaCoCo coverage for Spec 058.
+// Run: .\gradlew.bat --no-configuration-cache -I tools/hdk-coverage.init.gradle hdkHostCoverage hdkCoverageVerify
+import org.gradle.api.tasks.testing.Test
+import org.gradle.api.tasks.compile.JavaCompile
+import org.gradle.testing.jacoco.tasks.JacocoReport
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+import java.util.concurrent.TimeUnit
+
+gradle.beforeProject { project ->
+    if (project.path == ':feature:fido2') {
+        project.pluginManager.withPlugin('com.android.kotlin.multiplatform.library') {
+            def androidComponents = project.extensions.findByName('androidComponents')
+            if (androidComponents == null) throw new GradleException('Android Components API is unavailable for :feature:fido2 coverage runner filters')
+            def configuredHarnessRoot = gradle.startParameter.projectProperties.get('coverageHarnessRoot')
+            def harnessRoot = configuredHarnessRoot ? new File(configuredHarnessRoot).canonicalFile : gradle.rootProject.projectDir
+            def policyFile = new File(harnessRoot, 'tools/coverage/policy.json')
+            if (!policyFile.isFile()) throw new GradleException("Coverage runner policy is missing: ${policyFile}")
+            def policy = new JsonSlurper().parse(policyFile)
+            def packageClasses = policy.required_workload.routine_device_test_exclusions[':feature:fido2'].collect { it.class_name.toString() }
+            def packages = packageClasses.collect { it.substring(0, it.lastIndexOf('.')) }.unique().sort()
+            def excludedTestClasses = policy.required_workload.routine_device_test_class_exclusions[':feature:fido2']
+                .collect { it.class_name.toString() }
+                .findAll { className ->
+                    def classPath = className.replace('.', File.separator)
+                    ['src/androidDeviceTest/kotlin', 'src/androidDeviceTest/java'].any { sourceRoot ->
+                        new File(project.projectDir, "${sourceRoot}${File.separator}${classPath}.kt").isFile() ||
+                            new File(project.projectDir, "${sourceRoot}${File.separator}${classPath}.java").isFile()
+                    }
+                }
+            androidComponents.onVariants(androidComponents.selector().all(), { variant ->
+                if (variant.name == 'androidMain' && variant.androidTest != null) {
+                    def runnerArguments = variant.androidTest.instrumentationRunnerArguments
+                    if (!packages.isEmpty()) runnerArguments.put('notPackage', packages.join(','))
+                    // AGP serializes instrumentation arguments as comma-delimited key/value
+                    // pairs, so a comma-separated notClass value is truncated to its first
+                    // class. AndroidJUnitRunner supports newline-delimited notTestFile instead.
+                    def notTestFile = gradle.startParameter.projectProperties.get('coverageFidoNotTestFile')
+                    def coverageWorkloadRequested = gradle.startParameter.taskNames.any { taskName ->
+                        taskName.endsWith('hdkHostCoverage') || taskName.endsWith('hdkCoverageAnalyze')
+                    }
+                    if (!excludedTestClasses.isEmpty() && coverageWorkloadRequested && !notTestFile) {
+                        throw new GradleException('coverageFidoNotTestFile is required for policy-derived FIDO2 class exclusions')
+                    }
+                    if (!excludedTestClasses.isEmpty() && notTestFile) runnerArguments.put('notTestFile', notTestFile.toString())
+                }
+            } as org.gradle.api.Action)
+        }
+    }
+    project.pluginManager.apply('jacoco')
+    project.pluginManager.withPlugin('com.android.library') {
+        if (project.path == ':feature:settings') {
+            def androidComponents = project.extensions.findByName('androidComponents')
+            if (androidComponents == null) throw new GradleException('Android Components API is unavailable for :feature:settings coverage test compatibility')
+            androidComponents.beforeVariants(androidComponents.selector().all()) { variantBuilder ->
+                if (variantBuilder.name == 'debug') {
+                    // DEX versions below 040 reject spaces in JVM method names. This test-only debug variant
+                    // uses a legacy backtick-named @Test method and runs only on the authorized API 35 device.
+                    variantBuilder.minSdk = 30
+                }
+            }
+        }
+    }
+    project.extensions.configure(org.gradle.testing.jacoco.plugins.JacocoPluginExtension) { jacocoExtension ->
+        jacocoExtension.toolVersion = '0.8.15'
+    }
+    project.tasks.withType(Test).configureEach { testTask ->
+        def safeTaskName = testTask.name.replaceAll('[^A-Za-z0-9_.-]', '_')
+        testTask.extensions.configure(org.gradle.testing.jacoco.plugins.JacocoTaskExtension) { jacocoTaskExtension ->
+            jacocoTaskExtension.destinationFile = project.layout.buildDirectory.file("jacoco/hdk/${safeTaskName}.exec").get().asFile
+        }
+    }
+}
+
+gradle.projectsEvaluated {
+    def root = gradle.rootProject
+    def configuredHarnessRoot = gradle.startParameter.projectProperties.get('coverageHarnessRoot')
+    def harnessRoot = configuredHarnessRoot
+        ? new File(configuredHarnessRoot).canonicalFile
+        : root.projectDir
+    def commonProject = root.findProject(':core:common')
+    if (commonProject != null) {
+        // Keep the common device-test workload executable on historical target
+        // revisions that predate the runner declaration in core/common/build.gradle.kts.
+        // The candidate may declare the same catalog dependency; Gradle resolves it once.
+        def catalogFile = new File(harnessRoot, 'gradle/libs.versions.toml')
+        def catalogText = catalogFile.isFile() ? catalogFile.getText('UTF-8') : ''
+        def runnerVersion = (catalogText =~ /(?m)^androidx-test-runner\s*=\s*"([^"]+)"\s*$/)
+        if (!runnerVersion.find()) throw new GradleException('The reviewed harness catalog must pin androidx-test-runner for :core:common device tests')
+        if (!commonProject.configurations.findByName('androidDeviceTestImplementation')) {
+            throw new GradleException(':core:common androidDeviceTestImplementation configuration is unavailable')
+        }
+        commonProject.dependencies.add('androidDeviceTestImplementation', "androidx.test:runner:${runnerVersion.group(1)}")
+    }
+    if (!harnessRoot.isDirectory()) throw new GradleException("Coverage harness root is missing: ${harnessRoot}")
+    def policyFile = new File(harnessRoot, 'tools/coverage/policy.json')
+    if (!policyFile.isFile()) throw new GradleException("Authoritative coverage policy is missing: ${policyFile}")
+    def policyValidator = new File(harnessRoot, 'tools/coverage/validate-policy.ps1')
+    if (!policyValidator.isFile()) throw new GradleException("Authoritative coverage policy validator is missing: ${policyValidator}")
+    def validationProcess
+    try {
+        validationProcess = new ProcessBuilder('pwsh', '-NoLogo', '-NoProfile', '-File', policyValidator.absolutePath, '-PolicyPath', policyFile.absolutePath)
+            .directory(harnessRoot).redirectErrorStream(true).start()
+        if (!validationProcess.waitFor(30, TimeUnit.SECONDS)) {
+            validationProcess.destroyForcibly()
+            throw new GradleException('Authoritative PowerShell policy validation exceeded 30 seconds')
+        }
+        def validationOutput = validationProcess.inputStream.getText('UTF-8').trim()
+        if (validationProcess.exitValue() != 0) {
+            throw new GradleException("Authoritative coverage policy validation failed: ${validationOutput}")
+        }
+    } catch (GradleException exception) {
+        throw exception
+    } catch (Exception exception) {
+        throw new GradleException('Could not run the shared PowerShell coverage policy validator (pwsh is required for coverage tasks)', exception)
+    }
+    def policy = new groovy.json.JsonSlurper().parse(policyFile)
+    def removalProperty = gradle.startParameter.projectProperties.get('coverageRemovedModulePaths')
+    def authorizedRemovedPaths = removalProperty ? removalProperty.toString().split(',').collect { it.trim() }.findAll { !it.isEmpty() }.unique() : []
+    if (!authorizedRemovedPaths.isEmpty()) {
+        if (authorizedRemovedPaths != [':core:bluetooth'] || !policy.production_scope.variants.containsKey(':core:bluetooth')) {
+            throw new GradleException('Only the explicitly proof-bound :core:bluetooth removal is accepted for candidate collection')
+        }
+        authorizedRemovedPaths.each { removedPath ->
+            if (root.findProject(removedPath) != null) {
+                throw new GradleException("Removed-module proof is invalid because ${removedPath} is still included in the candidate build")
+            }
+            policy.production_scope.variants.remove(removedPath)
+            policy.tier1_modules.removeAll { it.toString() == removedPath }
+            policy.tier2_gated_modules.removeAll { it.toString() == removedPath }
+        }
+    }
+    def tier1Paths = policy.tier1_modules.collect { it.toString() }
+    def tier2Paths = policy.tier2_gated_modules.collect { it.toString() }
+    def tier1InstructionFloor = policy.tier1_instruction_min_percent as int
+    def tier1BranchFloor = policy.tier1_branch_min_percent as int
+    def tier2InstructionFloor = policy.tier2_instruction_min_percent as int
+    def repositoryInstructionFloor = policy.repository_instruction_min_percent as int
+    def productionSourceRoots = policy.production_scope.source_roots.collect { it.toString() }
+    def configuredVariantPaths = policy.production_scope.variants.keySet().collect { it.toString() } as Set
+    def unknownConfiguredProjects = configuredVariantPaths.findAll { root.findProject(it) == null }.sort()
+    if (!unknownConfiguredProjects.isEmpty()) {
+        throw new GradleException("Configured production ownership references projects that are not included by settings.gradle.kts: ${unknownConfiguredProjects.join(', ')}")
+    }
+    def configuredSourceRootSet = productionSourceRoots.collect { it.replace('\\', '/') } as Set
+    def explicitlyExcludedSourceSets = policy.production_inventory_rules.excluded_source_sets.collect { it.toString() } as Set
+    def isTestSourceSet = { String sourceSet ->
+        def normalized = sourceSet.toLowerCase(Locale.ROOT)
+        normalized in ['test', 'androidtest', 'commontest', 'androidhosttest', 'androiddevicetest', 'iossimulatortest', 'nativetest'] || normalized.endsWith('test') || normalized.startsWith('testfixtures')
+    }
+    def discoverProductionSourceRoots = { project ->
+        def discovered = new TreeSet<String>()
+        // Android com.android.test modules contain instrumentation/benchmark
+        // code under src/main; they are workload code, never app production.
+        if (project.plugins.hasPlugin('com.android.test')) return discovered
+        def srcDirectory = project.file('src')
+        if (srcDirectory.isDirectory()) {
+            project.fileTree(dir: srcDirectory, includes: ['**/*.kt', '**/*.java']).files.each { sourceFile ->
+                def relative = project.projectDir.toPath().relativize(sourceFile.toPath()).toString().replace(File.separator, '/')
+                def parts = relative.split('/')
+                if (parts.length >= 4 && parts[0] == 'src' && !isTestSourceSet(parts[1]) && !(parts[1] in explicitlyExcludedSourceSets) && parts[2] in ['kotlin', 'java']) {
+                    discovered.add(parts[0..2].join('/'))
+                }
+            }
+        }
+        discovered
+    }
+    def unconfiguredProductionRoots = []
+    root.allprojects.findAll { it != root }.each { project ->
+        discoverProductionSourceRoots(project).each { sourceRoot ->
+            if (!(sourceRoot in configuredSourceRootSet)) unconfiguredProductionRoots.add("${project.path}:${sourceRoot}")
+        }
+    }
+    if (!unconfiguredProductionRoots.isEmpty()) {
+        throw new GradleException("Unconfigured production source roots were found; add each reviewed root to policy.production_scope.source_roots before collecting coverage: ${unconfiguredProductionRoots.sort().join(', ')}")
+    }
+    def allProductionProjects = root.allprojects.findAll { project ->
+        project != root && !project.plugins.hasPlugin('com.android.test') && (project.path in configuredVariantPaths || !discoverProductionSourceRoots(project).isEmpty() || productionSourceRoots.any { sourceRoot -> project.file(sourceRoot).exists() })
+    }.sort { it.path }
+    def productionProjectsWithoutOwnership = allProductionProjects.findAll { project -> !(project.path in configuredVariantPaths) }.collect { project ->
+        def roots = discoverProductionSourceRoots(project)
+        "${project.path} [${roots.join(', ')}]"
+    }.sort()
+    if (!productionProjectsWithoutOwnership.isEmpty()) {
+        throw new GradleException("Unmapped production modules have no reviewed production_scope.variants ownership: ${productionProjectsWithoutOwnership.join('; ')}")
+    }
+    def changedPathsFileValue = root.findProperty('coverageChangedPathsFile')?.toString()
+    def changedPathsProvided = changedPathsFileValue != null
+    def changedPathsFile = changedPathsProvided ? new File(changedPathsFileValue) : null
+    if (changedPathsProvided && !changedPathsFile.isAbsolute()) changedPathsFile = new File(root.projectDir, changedPathsFileValue)
+    if (changedPathsProvided && (!changedPathsFile.isFile() || !changedPathsFile.isAbsolute())) {
+        throw new GradleException("coverageChangedPathsFile must name an existing changed-path receipt; resolved '${changedPathsFile.absolutePath}' (exists=${changedPathsFile.isFile()})")
+    }
+    def changedPaths = []
+    if (changedPathsProvided) {
+        def receipt = new groovy.json.JsonSlurper().parse(changedPathsFile, 'UTF-8')
+        def expectedTarget = root.findProperty('coverageChangedPathsTarget')?.toString()?.toLowerCase(Locale.ROOT)
+        def expectedSource = root.findProperty('coverageChangedPathsSource')?.toString()?.toLowerCase(Locale.ROOT)
+        if (!(receipt instanceof Map) || receipt.format != 'chimali.changed-paths' || receipt.schema_version != 1 ||
+            receipt.target_commit != expectedTarget || receipt.source_commit != expectedSource ||
+            !(receipt.paths instanceof List)) {
+            throw new GradleException('coverageChangedPathsFile has an unsupported format/schema or mismatched target/source commit binding')
+        }
+        def seenChangedPaths = new HashSet<String>()
+        receipt.paths.each { rawPath ->
+            if (!(rawPath instanceof String) || rawPath.isEmpty()) {
+                throw new GradleException('coverageChangedPathsFile paths must be nonempty strings')
+            }
+            def path = rawPath.toString()
+            def segments = path.split('/', -1)
+            if (path.startsWith('/') || path.contains('\\') || path.indexOf('\u0000') >= 0 ||
+                path ==~ /^[A-Za-z]:.*/ || segments.any { it.isEmpty() || it == '.' || it == '..' }) {
+                throw new GradleException("coverageChangedPathsFile contains a malformed repository-relative path: ${path}")
+            }
+            if (!seenChangedPaths.add(path)) throw new GradleException("coverageChangedPathsFile contains a duplicate path: ${path}")
+            changedPaths.add(path)
+        }
+    }
+    def sharedChange = changedPaths.any { path ->
+        path ==~ /^(build\.gradle\.kts|settings\.gradle\.kts|gradle\/.*|tools\/.*|\.github\/.*|\.agents\/.*|\.specify\/.*|buildSrc\/.*|gradle\.properties|gradlew|gradlew\.bat|\.gitconfig)$/
+    }
+    def affectedTier2Paths = []
+    allProductionProjects.findAll { it.path !in tier1Paths }.each { project ->
+        def relativeProjectDir = root.projectDir.toPath().relativize(project.projectDir.toPath()).toString().replace(File.separator, '/')
+        if (!changedPathsProvided || sharedChange || changedPaths.any { path -> path == relativeProjectDir || path.startsWith(relativeProjectDir + '/') }) {
+            affectedTier2Paths.add(project.path)
+        }
+    }
+    def effectiveTier2Paths = (tier2Paths + affectedTier2Paths).unique().sort()
+    def selectedPaths = tier1Paths + effectiveTier2Paths
+
+    def selectedProjects = selectedPaths.collect { path ->
+        def candidate = root.findProject(path)
+        if (candidate == null) {
+            throw new GradleException("Required coverage module is missing: ${path}")
+        }
+        candidate
+    }
+
+    def deviceTaskForModule = { String modulePath ->
+        def module = root.findProject(modulePath)
+        if (module == null) throw new GradleException("Required device test module is missing: ${modulePath}")
+        def configuredName = policy.required_workload.device_test_tasks[modulePath]?.toString()
+        if (configuredName == null) throw new GradleException("No exact device test task is configured for ${modulePath}")
+        module.tasks.findByName(configuredName)
+    }
+    def requiredDeviceModules = policy.required_workload.required_device_test_modules.collect { it.toString() }
+    def optionalDeviceModules = policy.required_workload.optional_device_test_modules.collect { it.toString() }
+    def requiredDeviceTaskRecords = requiredDeviceModules.collect { modulePath ->
+        def task = deviceTaskForModule(modulePath)
+        if (task == null) throw new GradleException("Required device test task for ${modulePath} not found")
+        [module_path: modulePath, task: task]
+    }
+    def optionalDeviceTaskRecords = []
+    optionalDeviceModules.each { modulePath ->
+        def task = deviceTaskForModule(modulePath)
+        if (task != null) optionalDeviceTaskRecords.add([module_path: modulePath, task: task])
+    }
+    def deviceCoverageTasks = (requiredDeviceTaskRecords + optionalDeviceTaskRecords).collect { it.task }
+    def rootPath = root.projectDir.toPath().toAbsolutePath().normalize()
+    def relativeJUnitXmlDirectory = { task, boolean deviceTask ->
+        def directory = null
+        if (deviceTask) {
+            directory = task.outputs.files.files.find { output ->
+                output.isDirectory() && output.toPath().toAbsolutePath().normalize().startsWith(rootPath) &&
+                    output.toPath().toString().replace('\\', '/').contains('/outputs/androidTest-results/connected/')
+            }
+        } else {
+            directory = task.reports.junitXml.outputLocation.get().asFile
+        }
+        if (directory == null) return null
+        def normalized = directory.toPath().toAbsolutePath().normalize()
+        if (!normalized.startsWith(rootPath)) return null
+        rootPath.relativize(normalized).toString().replace(File.separator, '/')
+    }
+
+    def coveragePrepare = root.tasks.register('hdkCoveragePrepare') {
+        group = 'verification'
+        description = 'Clears prior execution data so reports only merge this run.'
+        doLast {
+            root.allprojects.each { project ->
+                project.fileTree(dir: project.layout.buildDirectory, includes: ['jacoco/hdk/**/*.exec', 'outputs/code_coverage/**/*.ec'])
+                    .files.each { executionFile ->
+                        if (!executionFile.delete()) {
+                            throw new GradleException("Could not remove prior coverage execution data: ${executionFile}")
+                        }
+                    }
+            }
+        }
+    }
+    // Connected instrumentation tasks share the selected physical device and
+    // its single app/test APK installation. Keep them out of Gradle's parallel
+    // execution even when the root coverage task is invoked with --parallel.
+    deviceCoverageTasks.eachWithIndex { task, index ->
+        task.outputs.upToDateWhen { false }
+        task.mustRunAfter(coveragePrepare)
+        if (index > 0) task.mustRunAfter(deviceCoverageTasks[index - 1])
+        def excludedClasses = task.project.path == ':feature:fido2'
+            ? policy.required_workload.routine_device_test_exclusions[':feature:fido2'].collect { it.class_name.toString() }
+            : []
+        def excludedTestClasses = task.project.path == ':feature:fido2'
+            ? policy.required_workload.routine_device_test_class_exclusions[':feature:fido2'].collect { it.class_name.toString() }
+            : []
+        if (!excludedClasses.isEmpty()) {
+            def excludedPackages = excludedClasses.collect { it.substring(0, it.lastIndexOf('.')) }.unique()
+            if (excludedPackages.size() != 1) {
+                throw new GradleException("${task.path} requires a single AndroidJUnitRunner exclusion package for the policy-defined research classes")
+            }
+            def excludedPackage = excludedPackages[0]
+            def sourceRoots = ['src/androidDeviceTest/kotlin', 'src/androidDeviceTest/java']
+                .collect { new File(task.project.projectDir, it) }
+                .findAll { it.isDirectory() }
+            def packageDeclarations = []
+            sourceRoots.each { sourceRoot ->
+                sourceRoot.eachFileRecurse { sourceFile ->
+                    if (!sourceFile.isFile() || !(sourceFile.name.endsWith('.kt') || sourceFile.name.endsWith('.java'))) return
+                    def declaredPackage = sourceFile.readLines().find { line -> line.trim().startsWith('package ') }
+                    if (declaredPackage?.trim() == "package ${excludedPackage}") {
+                        sourceFile.readLines().each { line ->
+                            def classDeclaration = line =~ /^(?:(?:public|internal|private|protected|abstract|open|final|data|sealed|enum|annotation|value|expect|actual)\s+)*(?:class|object|interface)\s+([A-Za-z_][A-Za-z0-9_]*)/
+                            if (classDeclaration.find()) packageDeclarations << classDeclaration[0][1]
+                        }
+                    }
+                }
+            }
+            def expectedDeclarations = excludedClasses.collect { it.substring(it.lastIndexOf('.') + 1) }.sort()
+            def actualDeclarations = packageDeclarations.unique().sort()
+            def unreviewedDeclarations = actualDeclarations.findAll { !expectedDeclarations.contains(it) }
+            if (!unreviewedDeclarations.isEmpty()) {
+                throw new GradleException("${task.path} will exclude package ${excludedPackage}, but its Android device-test source contains classes not named by routine workload policy: ${unreviewedDeclarations}")
+            }
+            // The reviewed routine exclusion package was introduced after the
+            // historical target. Record only classes present in this revision;
+            // a missing source class cannot affect execution or be claimed as
+            // an applied exclusion.
+            task.extensions.extraProperties.set('hdkPresentRoutineDeviceTestPackageClasses', actualDeclarations.collect { "${excludedPackage}.${it}" })
+        }
+        def sourceRootsForClassExclusions = ['src/androidDeviceTest/kotlin', 'src/androidDeviceTest/java']
+            .collect { new File(task.project.projectDir, it) }
+        def presentExcludedTestClasses = excludedTestClasses.findAll { className ->
+            def classPath = className.replace('.', '/')
+            sourceRootsForClassExclusions.any { sourceRoot ->
+                new File(sourceRoot, "${classPath}.kt").isFile() || new File(sourceRoot, "${classPath}.java").isFile()
+            }
+        }
+        // A trusted harness can measure source revisions from before an explicitly
+        // excluded opt-in test was added. In that revision the runner filter is a
+        // harmless no-op; report only exclusions that exist in the measured sources.
+        def presentPackageClasses = task.extensions.extraProperties.has('hdkPresentRoutineDeviceTestPackageClasses')
+            ? task.extensions.extraProperties.get('hdkPresentRoutineDeviceTestPackageClasses') : []
+        task.extensions.extraProperties.set('hdkExcludedRoutineDeviceTestClasses', presentPackageClasses + presentExcludedTestClasses)
+    }
+
+    // Declare hashing closures before any deferred/task-action closures capture them.
+    // Groovy otherwise resolves these later declarations as dynamic Gradle properties
+    // when generated-source evidence is evaluated from hdkCoverageAnalyze.doLast.
+    def sha256Hex = { byte[] bytes ->
+        MessageDigest.getInstance("SHA-256").digest(bytes).encodeHex().toString()
+    }
+
+    def fileSha256 = { File file ->
+        if (!file.exists()) return ""
+        sha256Hex(file.bytes)
+    }
+
+    def generatedSqlDelightExcludes = { project ->
+        def generatedRoot = project.layout.buildDirectory.dir('generated/sqldelight/code').get().asFile
+        if (!generatedRoot.exists()) return []
+        def patterns = []
+        generatedRoot.eachFileRecurse { generatedFile ->
+            if (generatedFile.isFile() && generatedFile.name.endsWith('.kt')) {
+                def relativePath = generatedRoot.toPath().relativize(generatedFile.toPath()).toString().replace(File.separator, '/')
+                def segments = relativePath.split('/')
+                if (segments.length >= 4) {
+                    def generatedClassPath = segments.drop(2).join('/')
+                    generatedClassPath = generatedClassPath.substring(0, generatedClassPath.length() - '.kt'.length())
+                    patterns.add("${generatedClassPath}.class".toString())
+                    patterns.add("${generatedClassPath}\$*.class".toString())
+                }
+            }
+        }
+        patterns.unique()
+    }
+
+    def generatedSqlDelightExclusionEvidence = { project ->
+        def generatedRoot = project.layout.buildDirectory.dir('generated/sqldelight/code').get().asFile
+        if (!generatedRoot.exists()) return []
+        def evidence = []
+        generatedRoot.eachFileRecurse { generatedFile ->
+            if (generatedFile.isFile() && generatedFile.name.endsWith('.kt')) {
+                def relativePath = generatedRoot.toPath().relativize(generatedFile.toPath()).toString().replace(File.separator, '/')
+                def segments = relativePath.split('/')
+                if (segments.length >= 4) {
+                    def generatedClassPath = segments.drop(2).join('/')
+                    generatedClassPath = generatedClassPath.substring(0, generatedClassPath.length() - '.kt'.length())
+                    evidence.add([
+                        source_path: "build/generated/sqldelight/code/${relativePath}".toString(),
+                        source_sha256: sha256Hex(generatedFile.bytes),
+                        class_patterns: ["${generatedClassPath}.class".toString(), "${generatedClassPath}\$*.class".toString()].sort()
+                    ])
+                }
+            }
+        }
+        evidence.sort { left, right -> left.source_path <=> right.source_path }
+    }
+
+    def coverageClassTrees = { project, classDirectories, includePatterns = null ->
+        root.providers.provider {
+            def generatedExcludes = generatedSqlDelightExcludes(project)
+            if (!generatedExcludes.isEmpty()) {
+                root.logger.lifecycle("${project.path}: excluding ${generatedExcludes.size()} generated SQLDelight class patterns from the coverage denominator")
+            }
+            classDirectories.collect { classDirectory ->
+                def tree = project.fileTree(dir: classDirectory)
+                if (includePatterns != null) tree.include(includePatterns)
+                if (!generatedExcludes.isEmpty()) tree.exclude(generatedExcludes)
+                tree
+            }
+        }
+    }
+
+    // Analyze JaCoCo execution data against the same filtered class file collection as each report,
+    // before the JacocoReport task serializes its XML. Reflection keeps the init script independent
+    // of the buildscript's JaCoCo classpath while still using the pinned 0.8.15 analyzer classes.
+    def analyzeJaCoCoReport = { JacocoReport reportTask ->
+        def jacocoUrls = reportTask.jacocoClasspath.files.collect { it.toURI().toURL() } as URL[]
+        if (jacocoUrls.length == 0) throw new GradleException('Pinned JaCoCo analyzer classpath is empty')
+        // Do not inherit JaCoCo from the Gradle/plugin parent classloader: it can contain an
+        // older analyzer (the app report previously resolved 0.8.14 while security resolved
+        // 0.8.15). A platform parent keeps Java APIs available while forcing JaCoCo and ASM to
+        // resolve from the report task's explicitly configured, pinned analyzer classpath.
+        def jacocoLoader = new URLClassLoader(jacocoUrls, ClassLoader.getPlatformClassLoader())
+        def loaderClass = jacocoLoader.loadClass('org.jacoco.core.tools.ExecFileLoader')
+        def analyzerJar = new File(loaderClass.protectionDomain.codeSource.location.toURI())
+        if (analyzerJar.name != 'org.jacoco.core-0.8.15.jar') {
+            throw new GradleException("Coverage analyzer must load pinned JaCoCo 0.8.15, but resolved ${analyzerJar.name}")
+        }
+        def storeClass = jacocoLoader.loadClass('org.jacoco.core.data.ExecutionDataStore')
+        def visitorClass = jacocoLoader.loadClass('org.jacoco.core.analysis.ICoverageVisitor')
+        def builderClass = jacocoLoader.loadClass('org.jacoco.core.analysis.CoverageBuilder')
+        def analyzerClass = jacocoLoader.loadClass('org.jacoco.core.analysis.Analyzer')
+        def executionLoader = loaderClass.getDeclaredConstructor().newInstance()
+        def executionFiles = reportTask.executionData.files.findAll { it.isFile() && it.length() > 0L }.sort { it.absolutePath }
+        executionFiles.each { loaderClass.getMethod('load', File).invoke(executionLoader, it) }
+        def coverageBuilder = builderClass.getDeclaredConstructor().newInstance()
+        def executionStore = loaderClass.getMethod('getExecutionDataStore').invoke(executionLoader)
+        def analyzer = analyzerClass.getConstructor(storeClass, visitorClass).newInstance(executionStore, coverageBuilder)
+        def classTree = reportTask.classDirectories.asFileTree
+        classTree.visit { details ->
+            if (!details.directory && details.file.name.endsWith('.class')) {
+                try {
+                    analyzerClass.getMethod('analyzeAll', File).invoke(analyzer, details.file)
+                } catch (java.lang.reflect.InvocationTargetException exception) {
+                    def cause = exception.targetException ?: exception
+                    throw new GradleException("JaCoCo rejected incompatible execution data for production class file ${details.file}: ${cause.message}", cause)
+                }
+            }
+        }
+        def classes = builderClass.getMethod('getClasses').invoke(coverageBuilder)
+        def noMatchClasses = builderClass.getMethod('getNoMatchClasses').invoke(coverageBuilder)
+        if (!noMatchClasses.isEmpty()) {
+            def mismatches = noMatchClasses.collect { clazz ->
+                "${clazz.name} (classId=${Long.toUnsignedString(clazz.id)})"
+            }.sort()
+            throw new GradleException("JaCoCo execution data contains class-ID mismatches for measured production classes: ${mismatches.join(', ')}")
+        }
+        def totals = [INSTRUCTION: [covered: java.math.BigInteger.ZERO, missed: java.math.BigInteger.ZERO], BRANCH: [covered: java.math.BigInteger.ZERO, missed: java.math.BigInteger.ZERO]]
+        classes.each { clazz ->
+            ['INSTRUCTION': 'getInstructionCounter', 'BRANCH': 'getBranchCounter'].each { metric, getter ->
+                def counter = clazz.class.getMethod(getter).invoke(clazz)
+                totals[metric].covered = totals[metric].covered.add(java.math.BigInteger.valueOf(counter.coveredCount))
+                totals[metric].missed = totals[metric].missed.add(java.math.BigInteger.valueOf(counter.missedCount))
+            }
+        }
+        def result = [counters: totals, execution_files: executionFiles.collect { [path: it.absolutePath,
+            repository_path: root.projectDir.toPath().relativize(it.toPath()).toString().replace(File.separator, '/'), sha256: fileSha256(it)] },
+            classes: classes.size(), class_names: classes.collect { it.name.toString() }.sort()]
+        jacocoLoader.close()
+        result
+    }
+
+    def reconcileReportAndAnalysis = { Map xmlCoverage, Map analysis, String label ->
+        def result = [present: xmlCoverage.present]
+        ['INSTRUCTION', 'BRANCH'].each { metric ->
+            def analyzed = analysis.counters[metric]
+            def analyzedTotal = analyzed.covered.add(analyzed.missed)
+            def reported = xmlCoverage[metric]
+            if (reported == null) {
+                if (analyzedTotal.signum() != 0) {
+                    throw new GradleException("${label}: JaCoCo XML omitted nonzero ${metric} count from canonical analysis")
+                }
+            } else if (reported.covered != analyzed.covered || reported.missed != analyzed.missed) {
+                throw new GradleException("${label}: JaCoCo XML ${metric} counts disagree with canonical analysis")
+            }
+            result[metric] = [covered: analyzed.covered, missed: analyzed.missed, total: analyzedTotal]
+        }
+        result
+    }
+
+    def retainedClassEntries = { project, targetDirs ->
+        def excludes = generatedSqlDelightExcludes(project)
+        def entries = []
+        targetDirs.each { dir ->
+            if (dir.exists()) {
+                def classFiles = project.fileTree(dir: dir).matching {
+                    include '**/*.class'
+                    if (!excludes.isEmpty()) exclude(excludes)
+                }.files
+                classFiles.each { classFile ->
+                    def relative = dir.toPath().relativize(classFile.toPath()).toString().replace(File.separator, '/')
+                    entries.add([class_id: relative, sha256: fileSha256(classFile)])
+                }
+            }
+        }
+        entries.sort { left, right -> left.class_id <=> right.class_id }
+        def duplicateIds = entries.groupBy { it.class_id }.findAll { id, copies -> copies.size() > 1 }.keySet()
+        if (!duplicateIds.isEmpty()) {
+            throw new GradleException("Duplicate retained production class identities in ${project.path}: ${duplicateIds.sort().join(', ')}")
+        }
+        entries
+    }
+
+    def classInventoryDigest = { entries ->
+        def canonical = entries.collect { "${it.class_id}:${it.sha256}" }.join('\n')
+        sha256Hex(canonical.getBytes('UTF-8'))
+    }
+
+    def emptyExecutionInputs = [:]
+    def ensureEmptyExecutionInput = { project ->
+        def existing = emptyExecutionInputs[project.path]
+        if (existing != null) return existing
+        def emptyExecFile = project.layout.buildDirectory.file("jacoco/hdk/empty-${project.name}.exec").get().asFile
+        def prepareTask = project.tasks.register('hdkPrepareEmptyCoverageData') {
+            group = 'verification'
+            description = 'Provides a valid empty JaCoCo execution input when this module produced no host execution file.'
+            dependsOn(coveragePrepare)
+            mustRunAfter(coveragePrepare)
+            outputs.file(emptyExecFile)
+            doLast {
+                if (!emptyExecFile.exists()) {
+                    emptyExecFile.parentFile.mkdirs()
+                    emptyExecFile.bytes = new byte[0]
+                }
+            }
+        }
+        existing = [file: emptyExecFile, task: prepareTask]
+        emptyExecutionInputs[project.path] = existing
+        existing
+    }
+
+    def reportTasks = []
+    def moduleData = []
+    def pinnedJacocoClasspathFor = { project ->
+        project.configurations.detachedConfiguration(
+            project.dependencies.create('org.jacoco:org.jacoco.ant:0.8.15')
+        )
+    }
+
+    def resolveProjectWorkload = { targetProject ->
+        def configuredVariant = policy.production_scope.variants[targetProject.path]?.toString()
+        if (configuredVariant == null) {
+            throw new GradleException("No reviewed production variant is configured for ${targetProject.path}")
+        }
+        def compilation = policy.production_scope.compilations[configuredVariant]
+        if (compilation == null) {
+            throw new GradleException("${targetProject.path}: variant '${configuredVariant}' has no configured compilation ownership")
+        }
+        def resolveOwnedTasks = { taskNames, String role ->
+            def resolved = []
+            def missing = []
+            taskNames.each { name ->
+                def task = targetProject.tasks.findByName(name.toString())
+                if (task == null) missing.add(name.toString())
+                else resolved.add(task)
+            }
+            if (!missing.isEmpty()) {
+                throw new GradleException("${targetProject.path}: configured ${configuredVariant} ${role} task(s) do not exist: ${missing.join(', ')}")
+            }
+            resolved.unique { it.path }
+        }
+        def compilers = resolveOwnedTasks(compilation.compiler_tasks, 'compiler')
+        def tests = resolveOwnedTasks(compilation.test_tasks, 'host-test')
+        if (compilers.isEmpty()) {
+            throw new GradleException("${targetProject.path}: configured '${configuredVariant}' compilation has no production compiler tasks (${compilation.compiler_tasks.join(', ')})")
+        }
+        [variant: configuredVariant, compilers: compilers, tests: tests]
+    }
+
+    def registerReport = { project, String reportName, boolean scoped ->
+        def workload = resolveProjectWorkload(project)
+        def testTasks = workload.tests
+        def compilerTasks = workload.compilers
+
+        testTasks.each { testTask ->
+            testTask.outputs.upToDateWhen { false }
+            testTask.mustRunAfter(coveragePrepare)
+        }
+
+        def executionFiles = testTasks.collect { task ->
+            task.extensions.getByType(org.gradle.testing.jacoco.plugins.JacocoTaskExtension).destinationFile
+        }
+
+        def deviceExecutionFiles = project.fileTree(dir: project.layout.buildDirectory, includes: ['outputs/code_coverage/**/*.ec'])
+        def emptyExecutionInput = ensureEmptyExecutionInput(project)
+
+        def classDirs = compilerTasks.collectMany { task -> task.outputs.files.files.toList() }.unique()
+        def sourceRoots = productionSourceRoots
+            .collect { project.file(it) }.findAll { it.exists() }
+
+        def isExecutable = {
+            def currentClassDirs = compilerTasks.collectMany { task -> task.outputs.files.files.toList() }.unique()
+            !retainedClassEntries(project, currentClassDirs).isEmpty()
+        }
+
+        def task = project.tasks.register(reportName, JacocoReport) {
+            // Applying the JaCoCo plugin can leave a task bound to an older default classpath
+            // when another plugin configured it first. Bind both XML reporting and canonical
+            // analysis to the exact policy version for every module report.
+            jacocoClasspath = pinnedJacocoClasspathFor(project)
+            // Canonical counters and execution-file attribution are produced from this report
+            // task's live execution data in doFirst. Do not skip that analysis when XML outputs
+            // happen to be up-to-date from an earlier run.
+            outputs.upToDateWhen { false }
+            dependsOn(compilerTasks + [emptyExecutionInput.task])
+            mustRunAfter(testTasks + deviceCoverageTasks)
+            executionData.from(executionFiles, deviceExecutionFiles, emptyExecutionInput.file)
+            sourceDirectories.from(sourceRoots)
+            if (scoped) {
+                classDirectories.from(coverageClassTrees(project, classDirs, ['com/chimali/core/security/hdkeys/**']))
+            } else {
+                classDirectories.from(coverageClassTrees(project, classDirs))
+            }
+            reports {
+                xml.required = true
+                html.required = true
+                csv.required = true
+                xml.outputLocation = project.layout.buildDirectory.file("reports/hdk-coverage/${reportName}.xml")
+                html.outputLocation = project.layout.buildDirectory.dir("reports/hdk-coverage/${reportName}")
+                csv.outputLocation = project.layout.buildDirectory.file("reports/hdk-coverage/${reportName}.csv")
+            }
+            doFirst { reportTask ->
+                reportTask.extensions.extraProperties.set('hdkCanonicalAnalysis', analyzeJaCoCoReport(reportTask))
+            }
+        }
+        reportTasks.add(task)
+        moduleData.add([
+            project: project,
+            tests: testTasks,
+            report: task,
+            reportFile: project.layout.buildDirectory.file("reports/hdk-coverage/${reportName}.xml"),
+            scoped: scoped,
+            isExecutable: isExecutable
+        ])
+        task
+    }
+
+    // Keep canonical report and counter evidence aligned with the complete production
+    // inventory. Tier 2 floor enforcement remains scoped to effectiveTier2Paths below.
+    allProductionProjects.each { project ->
+        registerReport(project, 'hdkModuleCoverage', false)
+    }
+    def securityProject = root.project(':core:security')
+    registerReport(securityProject, 'hdkScopedCoverage', true)
+
+    def repositoryTestTasks = []
+    def repositoryCompilerTasks = []
+    def repositoryEmptyExecTasks = []
+    def repositoryExecFiles = []
+    def repositoryClassDirs = []
+    def repositorySourceRoots = []
+
+    allProductionProjects.each { project ->
+        def workload = resolveProjectWorkload(project)
+        def tests = workload.tests
+        def compilers = workload.compilers
+        def emptyExecutionInput = ensureEmptyExecutionInput(project)
+        repositoryEmptyExecTasks.add(emptyExecutionInput.task)
+        repositoryExecFiles.add(emptyExecutionInput.file)
+        if (compilers.isEmpty() && project.path != ':feature:authenticator') {
+            throw new GradleException("Repository aggregate cannot omit ${project.path}: no production compilations discovered")
+        }
+        repositoryTestTasks.addAll(tests)
+        repositoryCompilerTasks.addAll(compilers)
+        repositoryExecFiles.addAll(tests.collect { it.extensions.getByType(org.gradle.testing.jacoco.plugins.JacocoTaskExtension).destinationFile })
+        repositoryExecFiles.add(project.fileTree(dir: project.layout.buildDirectory, includes: ['outputs/code_coverage/**/*.ec']))
+        if (!compilers.isEmpty()) {
+            repositoryClassDirs.add([project: project, directories: compilers.collectMany { it.outputs.files.files.toList() }.unique()])
+        }
+        productionSourceRoots.each { path ->
+            def sourceRoot = project.file(path)
+            if (sourceRoot.exists()) repositorySourceRoots.add(sourceRoot)
+        }
+    }
+
+    // The repository aggregate includes host suites from modules outside the selected
+    // per-module gate set as well. Run all of them for every capture so workload evidence
+    // and JaCoCo execution data are from this run, never a cached prior test result.
+    repositoryTestTasks.unique().each { testTask ->
+        testTask.outputs.upToDateWhen { false }
+        testTask.mustRunAfter(coveragePrepare)
+    }
+
+    def repositoryReport = root.tasks.register('hdkRepositoryCoverage', JacocoReport) {
+        jacocoClasspath = pinnedJacocoClasspathFor(root)
+        // See the module reports above: canonical analysis must run for every coverage capture.
+        outputs.upToDateWhen { false }
+        dependsOn(repositoryCompilerTasks + repositoryEmptyExecTasks)
+        mustRunAfter(repositoryTestTasks + deviceCoverageTasks)
+        executionData.from(repositoryExecFiles.unique())
+        sourceDirectories.from(repositorySourceRoots.unique())
+        classDirectories.from(repositoryClassDirs.collect { entry ->
+            coverageClassTrees(entry.project, entry.directories)
+        })
+        reports {
+            xml.required = true
+            html.required = true
+            csv.required = true
+            xml.outputLocation = root.layout.buildDirectory.file('reports/hdk-coverage/repository.xml')
+            html.outputLocation = root.layout.buildDirectory.dir('reports/hdk-coverage/repository')
+            csv.outputLocation = root.layout.buildDirectory.file('reports/hdk-coverage/repository.csv')
+        }
+        doFirst { reportTask ->
+            reportTask.extensions.extraProperties.set('hdkCanonicalAnalysis', analyzeJaCoCoReport(reportTask))
+        }
+    }
+
+    root.tasks.register('hdkHostCoverage') {
+        group = 'verification'
+        description = 'Runs configured host/unit tests and produces scoped HDK, affected-module, and repository JaCoCo reports.'
+        dependsOn(repositoryTestTasks)
+        dependsOn(coveragePrepare)
+        dependsOn(deviceCoverageTasks)
+        dependsOn(reportTasks)
+        dependsOn(repositoryReport)
+    }
+
+    root.tasks.register('hdkCoverageAnalyze') {
+        group = 'verification'
+        description = 'Creates canonical Spec 058 counters and retained production inventories after the required workload.'
+        dependsOn(root.tasks.named('hdkHostCoverage'), reportTasks, repositoryReport)
+        mustRunAfter(reportTasks + [repositoryReport])
+        doLast {
+            def failures = []
+            def requiredDeviceTaskEvidence = requiredDeviceTaskRecords.collect { record ->
+                def state = record.task.state
+                def executed = state != null && state.executed && !state.skipped && state.failure == null
+                if (!executed) failures.add("${record.module_path}: required device test task did not complete successfully: ${record.task.path}")
+                [module_path: record.module_path, task_path: record.task.path, executed: executed,
+                    skipped: state != null && state.skipped, failed: state != null && state.failure != null,
+                    excluded_test_classes: record.task.extensions.extraProperties.get('hdkExcludedRoutineDeviceTestClasses'),
+                    junit_xml_directory: relativeJUnitXmlDirectory(record.task, true)]
+            }
+            def optionalDeviceTaskEvidence = optionalDeviceTaskRecords.collect { record ->
+                def state = record.task.state
+                [module_path: record.module_path, task_path: record.task.path,
+                    executed: state != null && state.executed && !state.skipped && state.failure == null,
+                    skipped: state != null && state.skipped, failed: state != null && state.failure != null,
+                    excluded_test_classes: record.task.extensions.extraProperties.get('hdkExcludedRoutineDeviceTestClasses'),
+                    junit_xml_directory: relativeJUnitXmlDirectory(record.task, true)]
+            }
+            def summarize = { File reportFile ->
+                if (!reportFile.isFile()) throw new GradleException("Required JaCoCo XML report is missing: ${reportFile}")
+                // Read a stable snapshot instead of asking the parser to reopen the report
+                // path. On Windows, report replacement can briefly expose a zero-length file
+                // to a dependent task even after the report task has completed.
+                byte[] reportBytes = new byte[0]
+                for (int attempt = 0; attempt < 5; attempt++) {
+                    reportBytes = java.nio.file.Files.readAllBytes(reportFile.toPath())
+                    if (reportBytes.length > 0) break
+                    if (attempt < 4) Thread.sleep(100L)
+                }
+                if (reportBytes.length == 0) throw new GradleException("Required JaCoCo XML report is empty: ${reportFile}")
+                def factory = javax.xml.parsers.DocumentBuilderFactory.newInstance()
+                factory.setFeature('http://apache.org/xml/features/nonvalidating/load-external-dtd', false)
+                factory.setFeature('http://xml.org/sax/features/external-general-entities', false)
+                factory.setFeature('http://xml.org/sax/features/external-parameter-entities', false)
+                factory.setXIncludeAware(false)
+                factory.setExpandEntityReferences(false)
+                factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_DTD, '')
+                factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_SCHEMA, '')
+                def builder = factory.newDocumentBuilder()
+                builder.setEntityResolver({ publicId, systemId -> new org.xml.sax.InputSource(new java.io.StringReader('')) } as org.xml.sax.EntityResolver)
+                def document = builder.parse(new java.io.ByteArrayInputStream(reportBytes))
+                def reportRoot = document.documentElement
+                if (reportRoot == null || reportRoot.nodeName != 'report') throw new GradleException("Malformed JaCoCo report root: ${reportFile}")
+                def counts = [present: true]
+                ['INSTRUCTION', 'LINE', 'BRANCH'].each { type ->
+                    def nodes = []
+                    def children = reportRoot.childNodes
+                    for (int index = 0; index < children.length; index++) {
+                        def child = children.item(index)
+                        if (child.nodeType == org.w3c.dom.Node.ELEMENT_NODE && child.nodeName == 'counter' && child.getAttribute('type') == type) nodes.add(child)
+                    }
+                    if (nodes.size() > 1) throw new GradleException("Duplicate JaCoCo report-level ${type} counters in ${reportFile}")
+                    if (nodes.isEmpty()) {
+                        counts[type] = null
+                    } else {
+                        def covered = new java.math.BigInteger(nodes[0].getAttribute('covered'))
+                        def missed = new java.math.BigInteger(nodes[0].getAttribute('missed'))
+                        if (covered.signum() < 0 || missed.signum() < 0) throw new GradleException("Negative JaCoCo ${type} count in ${reportFile}")
+                        counts[type] = [covered: covered, missed: missed, total: covered.add(missed)]
+                    }
+                }
+                counts
+            }
+
+            def exactFloorPass = { coveredValue, missedValue, minPercentValue ->
+                def covered = new java.math.BigInteger(coveredValue.toString())
+                def missed = new java.math.BigInteger(missedValue.toString())
+                def minimum = new java.math.BigInteger(minPercentValue.toString())
+                def total = covered.add(missed)
+                if (total.signum() == 0) return true
+                def lhs = new java.math.BigInteger('100').multiply(covered)
+                def rhs = minimum.multiply(total)
+                lhs.compareTo(rhs) >= 0
+            }
+
+            def modulesJsonList = []
+            def proofsJsonList = []
+
+            def inventoryProjects = (allProductionProjects + selectedProjects).unique { it.path }.sort { it.path }
+            def inventoryModulesJsonList = inventoryProjects.collect { targetProject ->
+                def workload = resolveProjectWorkload(targetProject)
+                def compilerTasks = workload.compilers
+                def outputDirs = compilerTasks.collectMany { task -> task.outputs.files.files.toList() }.unique()
+                def entries = retainedClassEntries(targetProject, outputDirs)
+                def sourceRoots = productionSourceRoots
+                    .findAll { targetProject.file(it).exists() }
+                    .collect { it.replace('\\', '/') }
+                    .sort()
+                def outputPaths = outputDirs.collect { dir ->
+                    targetProject.projectDir.toPath().relativize(dir.toPath()).toString().replace(File.separator, '/')
+                }.sort()
+                def disposition = entries.isEmpty() ? 'NotApplicable' : 'Applicable'
+                [
+                    module_path: targetProject.path,
+                    project_directory: root.projectDir.toPath().relativize(targetProject.projectDir.toPath()).toString().replace(File.separator, '/'),
+                    tier: (targetProject.path in tier1Paths) ? 1 : 2,
+                    disposition: disposition,
+                    source_roots: sourceRoots,
+                    compiler_tasks: compilerTasks.collect { it.path }.sort(),
+                    selected_variant: workload.variant,
+                    output_directories: outputPaths,
+                    excluded_class_patterns: generatedSqlDelightExcludes(targetProject).sort(),
+                    excluded_class_sources: generatedSqlDelightExclusionEvidence(targetProject),
+                    retained_classes: entries,
+                    class_inventory_digest: classInventoryDigest(entries)
+                ]
+            }
+            def inventoryByModule = inventoryModulesJsonList.collectEntries { [(it.module_path): it] }
+
+            moduleData.each { entry ->
+                if (entry.scoped) return
+                def modPath = entry.project.path
+                def inventoryEntry = inventoryByModule[modPath]
+                if (inventoryEntry == null) throw new GradleException("Missing production inventory for ${modPath}")
+                def isExec = !inventoryEntry.retained_classes.isEmpty()
+                def reportFile = entry.reportFile.get().asFile
+                def reportTask = entry.report.get()
+                def analysis = reportTask.extensions.extraProperties.has('hdkCanonicalAnalysis')
+                    ? reportTask.extensions.extraProperties.get('hdkCanonicalAnalysis') : null
+                if (analysis == null) {
+                    if (isExec) throw new GradleException("${modPath}: JaCoCo analysis result was not captured for executable production classes")
+                    // Gradle skips JacocoReport when its class tree is empty. Replace any stale
+                    // report output with a deterministic empty report and bind zero counters to
+                    // the independently empty retained-class inventory below.
+                    reportFile.parentFile.mkdirs()
+                    reportFile.setText('<?xml version="1.0" encoding="UTF-8"?><report name="' + modPath + '"></report>', 'UTF-8')
+                    analysis = [counters: [INSTRUCTION: [covered: java.math.BigInteger.ZERO, missed: java.math.BigInteger.ZERO],
+                        BRANCH: [covered: java.math.BigInteger.ZERO, missed: java.math.BigInteger.ZERO]], execution_files: [], classes: 0, class_names: []]
+                }
+                def xmlCoverage = summarize(reportFile)
+                def coverage = reconcileReportAndAnalysis(xmlCoverage, analysis, modPath)
+                def repDigest = fileSha256(reportFile)
+                def invDigest = inventoryEntry.class_inventory_digest
+
+                def compatibility = [
+                    status: isExec ? 'Compatible' : 'NotApplicable',
+                    analyzer_identity: 'jacoco-0.8.15',
+                    selected_variant: inventoryEntry.selected_variant,
+                    report_digest: repDigest,
+                    class_inventory_digest: invDigest,
+                    retained_class_count: inventoryEntry.retained_classes.size(),
+                    analyzed_class_count: analysis.classes,
+                    analyzed_class_ids: analysis.class_names,
+                    unmatched_class_count: 0,
+                    unmatched_class_ids: [],
+                    execution_files: analysis.execution_files.collect { input ->
+                        [path: input.path, repository_path: input.repository_path, sha256: input.sha256,
+                         kind: input.path.toLowerCase(Locale.ROOT).endsWith('.ec') ? 'device' : 'host',
+                         selected_variant: inventoryEntry.selected_variant]
+                    }
+                ]
+
+                def modInst = coverage.INSTRUCTION
+                def modBranch = coverage.BRANCH
+                def modTier = (modPath in tier1Paths) ? 1 : 2
+                def disposition = isExec ? "Applicable" : "NotApplicable"
+
+                modulesJsonList.add([
+                    module_path: modPath,
+                    tier: modTier,
+                    disposition: disposition,
+                    instruction: [covered: modInst.covered, missed: modInst.missed, total: modInst.covered + modInst.missed],
+                    branch: [covered: modBranch.covered, missed: modBranch.missed, total: modBranch.covered + modBranch.missed],
+                    report_digest: repDigest,
+                    class_inventory_digest: invDigest,
+                    execution_files: analysis.execution_files,
+                    execution_compatibility: compatibility
+                ])
+
+                if (!isExec || modBranch.total == 0L) {
+                    proofsJsonList.add([
+                        normalization_rule: "AnalyzedZeroProofV1",
+                        module_path: modPath,
+                        analyzer_identity: "jacoco-0.8.15",
+                        report_file: reportFile.name,
+                        report_digest: repDigest,
+                        class_inventory_digest: invDigest,
+                        counters: [
+                            INSTRUCTION: [covered: modInst.covered, missed: modInst.missed, total: modInst.covered + modInst.missed],
+                            BRANCH: [covered: modBranch.covered, missed: modBranch.missed, total: modBranch.covered + modBranch.missed]
+                        ]
+                    ])
+                }
+
+                if (!isExec) {
+                    root.logger.lifecycle("${entry.project.path}: Tier 1 coverage not applicable; no executable production instructions")
+                    return
+                }
+
+                def hostTestTasksWithSources = entry.tests.findAll { testTask -> !testTask.state.noSource }
+                def testsRun = hostTestTasksWithSources.sum { testTask ->
+                    def resultDir = testTask.reports.junitXml.outputLocation.get().asFile
+                    if (!resultDir.isDirectory()) return 0
+                    testTask.project.fileTree(resultDir).matching { include '**/*.xml' }.files.sum { xmlFile ->
+                        def xml = xmlFile.getText('UTF-8')
+                        def matcher = java.util.regex.Pattern.compile('<testcase(?:\\s|>)').matcher(xml)
+                        def count = 0
+                        while (matcher.find()) count++
+                        count
+                    } ?: 0
+                } ?: 0
+
+                if (!hostTestTasksWithSources.isEmpty() && testsRun <= 0) {
+                    failures.add("${entry.project.path}: discovered tests produced zero executions")
+                }
+
+                hostTestTasksWithSources.each { testTask ->
+                    def executionFile = testTask.extensions.getByType(org.gradle.testing.jacoco.plugins.JacocoTaskExtension).destinationFile
+                    if (!executionFile.isFile() || executionFile.length() == 0) {
+                        failures.add("${entry.project.path}: missing or empty current-run JaCoCo execution data: ${executionFile}")
+                    }
+                }
+
+                if (entry.project.path in tier1Paths) {
+                    def inst = coverage.INSTRUCTION
+                    if (inst == null || !exactFloorPass(inst.covered, inst.missed, 60)) {
+                        def pct = (inst == null || inst.total == 0L) ? "0.0%" : String.format("%.3f%%", (100.0 * inst.covered / inst.total))
+                        root.logger.lifecycle("Coverage floor failure: ${entry.project.path} instruction coverage ${pct} is below 60%")
+                    }
+                    def br = coverage.BRANCH
+                    if (br != null && br.total > 0L) {
+                        if (!exactFloorPass(br.covered, br.missed, 60)) {
+                            def pct = String.format("%.3f%%", (100.0 * br.covered / br.total))
+                            root.logger.lifecycle("Coverage floor failure: ${entry.project.path} branch coverage ${pct} is below 60%")
+                        }
+                    }
+                } else if (entry.project.path in effectiveTier2Paths) {
+                    def inst = coverage.INSTRUCTION
+                    if (inst == null || !exactFloorPass(inst.covered, inst.missed, 20)) {
+                        def pct = (inst == null || inst.total == 0L) ? "0.0%" : String.format("%.3f%%", (100.0 * inst.covered / inst.total))
+                        root.logger.lifecycle("Coverage floor failure: ${entry.project.path} Tier 2 instruction coverage ${pct} is below 20%")
+                    }
+                }
+            }
+
+            def repoReportFile = root.layout.buildDirectory.file('reports/hdk-coverage/repository.xml').get().asFile
+            def repositoryXmlCoverage = summarize(repoReportFile)
+            def repositoryAnalysis = repositoryReport.get().extensions.extraProperties.get('hdkCanonicalAnalysis')
+            if (repositoryAnalysis == null) throw new GradleException('Repository JaCoCo analysis result was not captured before XML serialization')
+            def repositoryCoverage = reconcileReportAndAnalysis(repositoryXmlCoverage, repositoryAnalysis, ':repository')
+            def repoRepDigest = fileSha256(repoReportFile)
+            def repoInst = repositoryCoverage.INSTRUCTION
+            def repoBranch = repositoryCoverage.BRANCH
+
+            def daemonJvm = [
+                java_version: System.getProperty('java.specification.version'),
+                java_runtime_version: System.getProperty('java.runtime.version'),
+                java_vendor: System.getProperty('java.vendor'),
+                vm_name: System.getProperty('java.vm.name'),
+                architecture: System.getProperty('os.arch')
+            ]
+            def kotlinExecutionStrategy = gradle.startParameter.projectProperties['kotlin.compiler.execution.strategy']?.toString()
+            if (kotlinExecutionStrategy != 'in-process') {
+                throw new GradleException("Kotlin compiler execution strategy must be measured in-process; found '${kotlinExecutionStrategy ?: 'unknown'}'")
+            }
+            def javaCompilerRuntimes = []
+            def kotlinCompilerRuntimes = []
+            repositoryCompilerTasks.unique { it.path }.sort { it.path }.each { compilerTask ->
+                if (compilerTask instanceof JavaCompile) {
+                    def metadata = compilerTask.javaCompiler.get().metadata
+                    javaCompilerRuntimes.add([
+                        task_path: compilerTask.path,
+                        java_version: metadata.languageVersion.asInt().toString(),
+                        java_runtime_version: metadata.javaRuntimeVersion.toString(),
+                        java_vendor: metadata.vendor.toString(),
+                        source_compatibility: compilerTask.sourceCompatibility,
+                        target_compatibility: compilerTask.targetCompatibility
+                    ])
+                } else if (compilerTask.class.name.toLowerCase(Locale.ROOT).contains('kotlin')) {
+                    def jvmTarget = null
+                    try { jvmTarget = compilerTask.compilerOptions.jvmTarget.orNull?.target } catch (ignored) {}
+                    kotlinCompilerRuntimes.add([
+                        task_path: compilerTask.path,
+                        execution_strategy: kotlinExecutionStrategy,
+                        java_version: daemonJvm.java_version,
+                        java_runtime_version: daemonJvm.java_runtime_version,
+                        java_vendor: daemonJvm.java_vendor,
+                        jvm_target: jvmTarget
+                    ])
+                } else {
+                    throw new GradleException("Cannot identify the runtime used by configured compiler task ${compilerTask.path} (${compilerTask.class.name})")
+                }
+            }
+            def hostTestRuntimes = repositoryTestTasks.unique { it.path }.sort { it.path }.collect { testTask ->
+                def launcher = testTask.javaLauncher.orNull
+                def metadata = launcher == null ? null : launcher.metadata
+                [
+                    task_path: testTask.path,
+                    identity_source: metadata == null ? 'GradleDaemon' : 'JavaLauncher',
+                    java_version: metadata == null ? daemonJvm.java_version : metadata.languageVersion.asInt().toString(),
+                    java_runtime_version: metadata == null ? daemonJvm.java_runtime_version : metadata.javaRuntimeVersion.toString(),
+                    java_vendor: metadata == null ? daemonJvm.java_vendor : metadata.vendor.toString()
+                ]
+            }
+            def measurementRuntime = [
+                schema_version: '1',
+                gradle_daemon: daemonJvm,
+                kotlin_execution_strategy: kotlinExecutionStrategy,
+                java_compilers: javaCompilerRuntimes,
+                kotlin_compilers: kotlinCompilerRuntimes,
+                host_test_jvms: hostTestRuntimes,
+                jacoco_analyzer: [engine: 'jacoco-0.8.15', java_version: daemonJvm.java_version,
+                    java_runtime_version: daemonJvm.java_runtime_version, java_vendor: daemonJvm.java_vendor]
+            ]
+
+            def inventoryFile = root.layout.buildDirectory.file('reports/hdk-coverage/production-inventory.json').get().asFile
+            inventoryFile.parentFile.mkdirs()
+            def inventoryDocument = [
+                schema_version: '1.0',
+                analyzer_identity: 'jacoco-0.8.15',
+                modules: inventoryModulesJsonList
+            ]
+            inventoryFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(inventoryDocument))
+            def inventoryDigest = fileSha256(inventoryFile)
+            proofsJsonList.each { proof -> proof.inventory_digest = inventoryDigest }
+
+            def canonicalCounters = [
+                schema_version: "1.0",
+                analyzer_identity: "jacoco-0.8.15",
+                inventory_digest: inventoryDigest,
+                generated_at: new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'").with { timeZone = TimeZone.getTimeZone('UTC'); format(new Date()) },
+                modules: modulesJsonList,
+                repository: [
+                    instruction: [covered: repoInst.covered, missed: repoInst.missed, total: repoInst.covered + repoInst.missed],
+                    branch: [covered: repoBranch.covered, missed: repoBranch.missed, total: repoBranch.covered + repoBranch.missed],
+                    report_digest: repoRepDigest,
+                    execution_files: repositoryAnalysis.execution_files
+                ],
+                measurement_runtime: measurementRuntime,
+                workload: [
+                    required_device_tasks: requiredDeviceTaskEvidence,
+                    optional_device_tasks: optionalDeviceTaskEvidence,
+                    host_test_tasks: repositoryTestTasks.collect { testTask ->
+                        def state = testTask.state
+                        def noSource = state != null && state.skipped && state.skipMessage == 'NO-SOURCE'
+                        def compiledTestClassCount = testTask.testClassesDirs.files.sum { classDirectory ->
+                            if (!classDirectory.isDirectory()) return 0
+                            def count = 0
+                            classDirectory.eachFileRecurse { compiledFile -> if (compiledFile.isFile() && compiledFile.name.endsWith('.class')) count++ }
+                            count
+                        } ?: 0
+                        [task_path: testTask.path, disposition: noSource ? 'NotApplicable' : 'Applicable',
+                            executed: state != null && state.executed && !state.skipped && state.failure == null,
+                            skipped: state != null && state.skipped, skip_message: state != null ? state.skipMessage : null,
+                            failed: state != null && state.failure != null,
+                            test_scope_proof: noSource ? [task_path: testTask.path, gradle_no_source: true,
+                                compiled_test_class_count: compiledTestClassCount] : null,
+                            junit_xml_directory: relativeJUnitXmlDirectory(testTask, false)]
+                    }
+                ],
+                zero_count_proofs: proofsJsonList
+            ]
+
+            def countersOutFile = root.layout.buildDirectory.file('reports/hdk-coverage/counters.json').get().asFile
+            countersOutFile.parentFile.mkdirs()
+            countersOutFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(canonicalCounters))
+            root.logger.lifecycle("Canonical counters written to ${countersOutFile}")
+            root.logger.lifecycle("Production inventory written to ${inventoryFile}")
+
+            if (repoInst == null || !exactFloorPass(repoInst.covered, repoInst.missed, repositoryInstructionFloor)) {
+                def pct = (repoInst == null || repoInst.total == 0L) ? "0.0%" : String.format("%.3f%%", (100.0 * repoInst.covered / repoInst.total))
+                root.logger.lifecycle("Coverage floor failure: repository instruction coverage ${pct} is below ${repositoryInstructionFloor}%")
+            }
+
+            if (!failures.isEmpty()) {
+                throw new GradleException('HDK coverage evidence is incomplete:\n - ' + failures.join('\n - '))
+            }
+        }
+    }
+
+    root.tasks.register('hdkCoverageVerify') {
+        group = 'verification'
+        description = 'Enforces Spec 058 module and repository coverage floors from canonical analyzed counters.'
+        dependsOn(root.tasks.named('hdkCoverageAnalyze'))
+        doLast {
+            def countersFile = root.layout.buildDirectory.file('reports/hdk-coverage/counters.json').get().asFile
+            if (!countersFile.isFile()) throw new GradleException('Canonical coverage counters are missing')
+            def counters = new groovy.json.JsonSlurper().parse(countersFile)
+            def failures = []
+            def exactFloorPass = { covered, missed, int minimum ->
+                def total = new java.math.BigInteger(covered.toString()).add(new java.math.BigInteger(missed.toString()))
+                if (total.signum() == 0) return true
+                def left = new java.math.BigInteger('100').multiply(new java.math.BigInteger(covered.toString()))
+                def right = new java.math.BigInteger(minimum.toString()).multiply(total)
+                left.compareTo(right) >= 0
+            }
+            tier1Paths.each { modulePath ->
+                def result = counters.modules.find { it.module_path == modulePath }
+                if (result == null) {
+                    failures.add("${modulePath}: canonical module counters missing")
+                } else if ((result.instruction.covered + result.instruction.missed) > 0 &&
+                    !exactFloorPass(result.instruction.covered, result.instruction.missed, tier1InstructionFloor)) {
+                    failures.add("${modulePath}: instruction coverage is below ${tier1InstructionFloor}%")
+                } else if ((result.branch.covered + result.branch.missed) > 0 &&
+                    !exactFloorPass(result.branch.covered, result.branch.missed, tier1BranchFloor)) {
+                    failures.add("${modulePath}: branch coverage is below ${tier1BranchFloor}%")
+                }
+            }
+            effectiveTier2Paths.each { modulePath ->
+                def result = counters.modules.find { it.module_path == modulePath }
+                if (result == null || !exactFloorPass(result.instruction.covered, result.instruction.missed, tier2InstructionFloor)) {
+                    failures.add("${modulePath}: Tier 2 instruction coverage is below ${tier2InstructionFloor}% or counters are missing")
+                }
+            }
+            def repository = counters.repository.instruction
+            if (!exactFloorPass(repository.covered, repository.missed, repositoryInstructionFloor)) {
+                failures.add("repository instruction coverage is below ${repositoryInstructionFloor}% or counters are missing")
+            }
+            if (!failures.isEmpty()) throw new GradleException('HDK coverage floors failed:\n - ' + failures.join('\n - '))
+        }
+    }
+}

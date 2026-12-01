@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RelyingPartyDao.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.data.dao</a> &gt; <span class="el_source">RelyingPartyDao.kt</span></div><h1>RelyingPartyDao.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.data.dao
+
+import app.cash.sqldelight.coroutines.asFlow
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.domain.model.RelyingParty
+import com.chimali.core.domain.time.TimeProvider
+import com.chimali.core.domain.valueobject.RpId
+import com.chimali.fido2.data.database.Fido2Database
+import com.chimali.fido2.data.database.Relying_party as RelyingPartyEntity
+import com.chimali.fido2.data.service.CredentialMetadataProtectionService
+import com.chimali.fido2.domain.model.toOwnedUtf8
+import kotlin.time.Duration.Companion.days
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.datetime.Instant
+import org.koin.core.annotation.Single
+
+/**
+ * Data Access Object for RelyingParty entities using SQLDelight.
+ * Provides database operations for relying party metadata storage.
+ */
+<span class="fc" id="L22">@Single</span>
+<span class="fc" id="L23">class RelyingPartyDao(</span>
+<span class="fc" id="L24">    private val database: Fido2Database,</span>
+<span class="fc" id="L25">    private val timeProvider: TimeProvider,</span>
+<span class="fc" id="L26">    private val metadataProtectionService: CredentialMetadataProtectionService,</span>
+) {
+    /**
+     * Inserts or updates a relying party in the database (Upsert).
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L32">    suspend fun insertOrUpdateRelyingParty(rp: RelyingParty) = writeRelyingParty(rp, insert = true)</span>
+
+    /**
+     * Retrieves a relying party by its ID.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="nc" id="L38">    suspend fun getRelyingPartyById(rpId: RpId): RelyingPartyEntity? = getRelyingPartyByText(rpId.value)</span>
+
+    /** Borrows mutable RP text for one SQL lookup; the returned row transfers to its mapper/caller. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun getRelyingPartyByText(rpId: CharSequence): RelyingPartyEntity? =
+<span class="fc" id="L43">        withRpIdBytes(rpId) { bytes -&gt;</span>
+<span class="fc" id="L44">            database.relyingPartyQueries.select_by_id(id = bytes).executeAsOneOrNull()</span>
+<span class="fc" id="L45">        }</span>
+
+    /**
+     * Retrieves all relying parties from the database.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun getAllRelyingParties(): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; =
+<span class="nc" id="L52">        database.relyingPartyQueries</span>
+<span class="nc" id="L53">            .select_all()</span>
+<span class="nc" id="L54">            .asFlow()</span>
+<span class="nc" id="L55">            .map { query -&gt; query.executeAsList() }</span>
+
+    /**
+     * Updates an existing relying party.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L61">    suspend fun updateRelyingParty(rp: RelyingParty) = writeRelyingParty(rp, insert = false)</span>
+
+    private fun writeRelyingParty(
+        rp: RelyingParty,
+        insert: Boolean,
+    ) {
+<span class="fc" id="L67">        val idBytes = rp.idText.toOwnedUtf8()</span>
+<span class="fc" id="L68">        var nameBytes: ByteArray? = null</span>
+<span class="fc" id="L69">        var encryptedMetadata: ByteArray? = null</span>
+<span class="fc" id="L70">        try {</span>
+<span class="fc" id="L71">            val ownedName = rp.nameText.toOwnedUtf8()</span>
+<span class="fc" id="L72">            nameBytes = ownedName</span>
+<span class="fc" id="L73">            encryptedMetadata = metadataProtectionService.encryptRelyingPartyMetadata(rp.idText)</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">            if (insert) {</span>
+<span class="fc" id="L75">                database.transaction {</span>
+<span class="fc" id="L76">                    val existingCreation =</span>
+<span class="fc" id="L77">                        database.relyingPartyQueries</span>
+<span class="fc" id="L78">                            .select_created_at(idBytes)</span>
+<span class="fc" id="L79">                            .executeAsOneOrNull()</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">                    val incomingLastUsed = rp.lastUsedAt?.toEpochMilliseconds()</span>
+<span class="fc" id="L81">                    val activityTimeIsValid =</span>
+<span class="fc bfc" id="L82" title="All 6 branches covered.">                        existingCreation == null || incomingLastUsed == null || incomingLastUsed &gt;= existingCreation</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">                    require(activityTimeIsValid) {</span>
+<span class="fc" id="L84">                        &quot;Last-used time cannot precede the stored relying-party creation time&quot;</span>
+                    }
+<span class="fc" id="L86">                    database.relyingPartyQueries.insert(</span>
+<span class="fc" id="L87">                        id = idBytes,</span>
+<span class="fc" id="L88">                        created_at = rp.createdAt.toEpochMilliseconds(),</span>
+<span class="fc" id="L89">                        last_used_at = incomingLastUsed,</span>
+                        updated_at =
+<span class="fc" id="L91">                            maxOf(</span>
+<span class="fc" id="L92">                                timeProvider.now(),</span>
+<span class="fc" id="L93">                                rp.createdAt,</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">                                rp.lastUsedAt ?: rp.createdAt,</span>
+<span class="fc" id="L95">                            ).toEpochMilliseconds(),</span>
+<span class="fc" id="L96">                        credential_count = rp.credentialCount.toLong(),</span>
+<span class="fc" id="L97">                        icon_url = rp.iconUrl,</span>
+<span class="pc bpc" id="L98" title="1 of 2 branches missed.">                        is_blocked = if (rp.isBlocked) 1L else 0L,</span>
+<span class="fc" id="L99">                        name = ownedName,</span>
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">                        encrypted_metadata = requireNotNull(encryptedMetadata),</span>
+                    )
+<span class="fc" id="L102">                }</span>
+            } else {
+<span class="fc" id="L104">                database.relyingPartyQueries.update(</span>
+<span class="fc" id="L105">                    id = idBytes,</span>
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">                    last_used_at = rp.lastUsedAt?.toEpochMilliseconds(),</span>
+<span class="fc" id="L107">                    credential_count = rp.credentialCount.toLong(),</span>
+<span class="fc" id="L108">                    icon_url = rp.iconUrl,</span>
+<span class="pc bpc" id="L109" title="1 of 2 branches missed.">                    is_blocked = if (rp.isBlocked) 1L else 0L,</span>
+<span class="fc" id="L110">                    name = ownedName,</span>
+<span class="pc bpc" id="L111" title="1 of 2 branches missed.">                    encrypted_metadata = requireNotNull(encryptedMetadata),</span>
+                )
+            }
+        } finally {
+<span class="fc" id="L115">            idBytes.fill(0)</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">            nameBytes?.fill(0)</span>
+<span class="pc bpc" id="L117" title="1 of 2 branches missed.">            encryptedMetadata?.fill(0)</span>
+        }
+<span class="fc" id="L119">    }</span>
+
+    private inline fun &lt;T&gt; withRpIdBytes(
+        rpId: CharSequence,
+        block: (ByteArray) -&gt; T,
+    ): T {
+<span class="fc" id="L125">        val bytes = rpId.toOwnedUtf8()</span>
+<span class="fc" id="L126">        return try {</span>
+<span class="fc" id="L127">            block(bytes)</span>
+        } finally {
+<span class="fc" id="L129">            bytes.fill(0)</span>
+<span class="fc" id="L130">        }</span>
+    }
+
+    /**
+     * Updates the credential count for a relying party.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun updateCredentialCount(
+        rpId: RpId,
+        count: Int,
+    ) {
+<span class="fc" id="L141">        withRpIdBytes(rpId.value) { rpIdBytes -&gt;</span>
+<span class="pc" id="L142">            database.relyingPartyQueries.update_credential_count(</span>
+<span class="fc" id="L143">                id = rpIdBytes,</span>
+<span class="fc" id="L144">                credential_count = count.toLong(),</span>
+<span class="fc" id="L145">                last_used_at = timeProvider.now().toEpochMilliseconds(),</span>
+<span class="nc" id="L146">            )</span>
+        }
+<span class="nc" id="L148">    }</span>
+
+    /**
+     * Increments the credential count for a relying party.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun incrementCredentialCount(rpId: RpId) {
+<span class="fc" id="L155">        withRpIdBytes(rpId.value) { rpIdBytes -&gt;</span>
+<span class="pc" id="L156">            database.relyingPartyQueries.increment_credential_count(</span>
+<span class="fc" id="L157">                id = rpIdBytes,</span>
+<span class="fc" id="L158">                last_used_at = timeProvider.now().toEpochMilliseconds(),</span>
+<span class="nc" id="L159">            )</span>
+        }
+<span class="nc" id="L161">    }</span>
+
+    /**
+     * Decrements the credential count for a relying party.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun decrementCredentialCount(rpId: RpId) {
+<span class="fc" id="L168">        withRpIdBytes(rpId.value) { rpIdBytes -&gt;</span>
+<span class="pc" id="L169">            database.relyingPartyQueries.decrement_credential_count(</span>
+<span class="fc" id="L170">                id = rpIdBytes,</span>
+<span class="fc" id="L171">                last_used_at = timeProvider.now().toEpochMilliseconds(),</span>
+<span class="nc" id="L172">            )</span>
+        }
+<span class="nc" id="L174">    }</span>
+
+    /**
+     * Updates the last used timestamp for a relying party.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun updateLastUsedAt(rpId: RpId) {
+<span class="fc" id="L181">        withRpIdBytes(rpId.value) { rpIdBytes -&gt;</span>
+<span class="pc" id="L182">            database.relyingPartyQueries.update_last_used_at(</span>
+<span class="fc" id="L183">                id = rpIdBytes,</span>
+<span class="fc" id="L184">                last_used_at = timeProvider.now().toEpochMilliseconds(),</span>
+<span class="nc" id="L185">            )</span>
+        }
+<span class="nc" id="L187">    }</span>
+
+    /**
+     * Blocks or unblocks a relying party.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun updateBlockedStatus(
+        rpId: RpId,
+        isBlocked: Boolean,
+    ) {
+<span class="nc" id="L197">        withRpIdBytes(rpId.value) { rpIdBytes -&gt;</span>
+<span class="nc" id="L198">            database.relyingPartyQueries.update_blocked_status(</span>
+<span class="nc" id="L199">                id = rpIdBytes,</span>
+<span class="nc bnc" id="L200" title="All 2 branches missed.">                is_blocked = if (isBlocked) 1L else 0L,</span>
+<span class="nc" id="L201">            )</span>
+        }
+<span class="nc" id="L203">    }</span>
+
+    /**
+     * Deletes a relying party by its ID.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun deleteRelyingParty(rpId: RpId) {
+<span class="nc" id="L210">        withRpIdBytes(rpId.value) { rpIdBytes -&gt;</span>
+<span class="nc" id="L211">            database.relyingPartyQueries.delete_by_id(id = rpIdBytes)</span>
+        }
+<span class="nc" id="L213">    }</span>
+
+    /** Deletes consent and relying-party metadata together during authenticator reset. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun clearAuthenticatorMetadata() {
+<span class="fc" id="L218">        database.transaction {</span>
+<span class="fc" id="L219">            database.fido2DatabaseQueries.delete_all_user_consent_records()</span>
+<span class="fc" id="L220">            database.fido2DatabaseQueries.delete_all_relying_parties()</span>
+<span class="fc" id="L221">        }</span>
+<span class="fc" id="L222">    }</span>
+
+    /**
+     * Searches relying parties by name.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun searchRelyingParties(query: String): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; {
+<span class="nc" id="L229">        val searchPattern = &quot;%${query.trim()}%&quot;</span>
+<span class="nc" id="L230">        return database.relyingPartyQueries</span>
+<span class="nc" id="L231">            .search_by_name(query = searchPattern)</span>
+<span class="nc" id="L232">            .asFlow()</span>
+<span class="nc" id="L233">            .map { query -&gt; query.executeAsList() }</span>
+    }
+
+    /**
+     * Retrieves relying parties with credentials.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun getRelyingPartiesWithCredentials(): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; =
+<span class="nc" id="L241">        database.relyingPartyQueries</span>
+<span class="nc" id="L242">            .select_with_credentials()</span>
+<span class="nc" id="L243">            .asFlow()</span>
+<span class="nc" id="L244">            .map { query -&gt; query.executeAsList() }</span>
+
+    /**
+     * Retrieves relying parties without credentials.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun getRelyingPartiesWithoutCredentials(): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; =
+<span class="nc" id="L251">        database.relyingPartyQueries</span>
+<span class="nc" id="L252">            .select_without_credentials()</span>
+<span class="nc" id="L253">            .asFlow()</span>
+<span class="nc" id="L254">            .map { query -&gt; query.executeAsList() }</span>
+
+    /**
+     * Retrieves blocked relying parties.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun getBlockedRelyingParties(): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; =
+<span class="nc" id="L261">        database.relyingPartyQueries</span>
+<span class="nc" id="L262">            .select_blocked()</span>
+<span class="nc" id="L263">            .asFlow()</span>
+<span class="nc" id="L264">            .map { query -&gt; query.executeAsList() }</span>
+
+    /**
+     * Retrieves unblocked relying parties.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun getUnblockedRelyingParties(): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; =
+<span class="nc" id="L271">        database.relyingPartyQueries</span>
+<span class="nc" id="L272">            .select_unblocked()</span>
+<span class="nc" id="L273">            .asFlow()</span>
+<span class="nc" id="L274">            .map { query -&gt; query.executeAsList() }</span>
+
+    /**
+     * Retrieves relying parties sorted by credential count (most first).
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="nc" id="L280">    fun getRelyingPartiesByCredentialCount(limit: Int = 50): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; =</span>
+<span class="nc" id="L281">        database.relyingPartyQueries</span>
+<span class="nc" id="L282">            .select_by_credential_count(limit = limit.toLong())</span>
+<span class="nc" id="L283">            .asFlow()</span>
+<span class="nc" id="L284">            .map { query -&gt; query.executeAsList() }</span>
+
+    /**
+     * Retrieves relying parties sorted by last used date (most recent first).
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="nc" id="L290">    fun getRelyingPartiesByLastUsed(limit: Int = 50): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; =</span>
+<span class="nc" id="L291">        database.relyingPartyQueries</span>
+<span class="nc" id="L292">            .select_by_last_used(limit = limit.toLong())</span>
+<span class="nc" id="L293">            .asFlow()</span>
+<span class="nc" id="L294">            .map { query -&gt; query.executeAsList() }</span>
+
+    /**
+     * Retrieves relying parties sorted by creation date (newest first).
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="nc" id="L300">    fun getRelyingPartiesByCreationDate(limit: Int = 50): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; =</span>
+<span class="nc" id="L301">        database.relyingPartyQueries</span>
+<span class="nc" id="L302">            .select_by_creation_date(limit = limit.toLong())</span>
+<span class="nc" id="L303">            .asFlow()</span>
+<span class="nc" id="L304">            .map { query -&gt; query.executeAsList() }</span>
+
+    /**
+     * Retrieves relying parties created within a date range.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun getRelyingPartiesByDateRange(
+        startDate: Instant,
+        endDate: Instant,
+    ): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; =
+<span class="nc" id="L314">        database.relyingPartyQueries</span>
+<span class="nc" id="L315">            .select_by_date_range(</span>
+<span class="nc" id="L316">                start = startDate.toEpochMilliseconds(),</span>
+<span class="nc" id="L317">                end = endDate.toEpochMilliseconds(),</span>
+<span class="nc" id="L318">            ).asFlow()</span>
+<span class="nc" id="L319">            .map { query -&gt; query.executeAsList() }</span>
+
+    /**
+     * Retrieves relying parties that haven't been used in a specified number of days.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun getUnusedRelyingParties(days: Int): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; {
+<span class="nc" id="L326">        val cutoffDate = timeProvider.now().toEpochMilliseconds() - days.days.inWholeMilliseconds</span>
+<span class="nc" id="L327">        return database.relyingPartyQueries</span>
+<span class="nc" id="L328">            .select_unused(cutoff_date = cutoffDate)</span>
+<span class="nc" id="L329">            .asFlow()</span>
+<span class="nc" id="L330">            .map { query -&gt; query.executeAsList() }</span>
+    }
+
+    /**
+     * Counts relying parties in the database.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun countAllRelyingParties(): Long =
+<span class="nc" id="L338">        database.relyingPartyQueries</span>
+<span class="nc" id="L339">            .count_all()</span>
+<span class="nc" id="L340">            .executeAsOne()</span>
+
+    /**
+     * Counts relying parties with credentials.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun countRelyingPartiesWithCredentials(): Long =
+<span class="nc" id="L347">        database.relyingPartyQueries</span>
+<span class="nc" id="L348">            .count_with_credentials()</span>
+<span class="nc" id="L349">            .executeAsOne()</span>
+
+    /**
+     * Counts blocked relying parties.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun countBlockedRelyingParties(): Long =
+<span class="nc" id="L356">        database.relyingPartyQueries</span>
+<span class="nc" id="L357">            .count_blocked()</span>
+<span class="nc" id="L358">            .executeAsOne()</span>
+
+    /**
+     * Checks if a relying party exists.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun relyingPartyExists(rpId: RpId): Boolean =
+<span class="nc" id="L365">        withRpIdBytes(rpId.value) { rpIdBytes -&gt;</span>
+
+<span class="nc" id="L367">            database.relyingPartyQueries</span>
+<span class="nc" id="L368">                .exists_by_id(id = rpIdBytes)</span>
+<span class="nc" id="L369">                .executeAsOne()</span>
+<span class="nc" id="L370">        }</span>
+
+    /**
+     * Checks if a relying party is blocked.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun isRelyingPartyBlocked(rpId: RpId): Boolean =
+<span class="nc" id="L377">        withRpIdBytes(rpId.value) { rpIdBytes -&gt;</span>
+
+<span class="nc bnc" id="L379" title="All 2 branches missed.">            database.relyingPartyQueries</span>
+<span class="nc" id="L380">                .is_blocked(id = rpIdBytes)</span>
+<span class="nc" id="L381">                .executeAsOne() &gt; 0L</span>
+<span class="nc" id="L382">        }</span>
+
+    /**
+     * Retrieves relying parties by domain.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun getRelyingPartiesByDomain(domain: String): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; =
+<span class="nc" id="L389">        database.relyingPartyQueries</span>
+<span class="nc" id="L390">            .select_by_domain(domain = &quot;%$domain%&quot;)</span>
+<span class="nc" id="L391">            .asFlow()</span>
+<span class="nc" id="L392">            .map { query -&gt; query.executeAsList() }</span>
+
+    /**
+     * Retrieves relying parties with specific credential count range.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun getRelyingPartiesByCredentialCountRange(
+        minCount: Int,
+        maxCount: Int,
+    ): Flow&lt;List&lt;RelyingPartyEntity&gt;&gt; =
+<span class="nc" id="L402">        database.relyingPartyQueries</span>
+<span class="nc" id="L403">            .select_by_credential_count_range(</span>
+<span class="nc" id="L404">                min = minCount.toLong(),</span>
+<span class="nc" id="L405">                max = maxCount.toLong(),</span>
+<span class="nc" id="L406">            ).asFlow()</span>
+<span class="nc" id="L407">            .map { query -&gt; query.executeAsList() }</span>
+
+    /**
+     * Updates multiple relying parties in a transaction.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun updateRelyingParties(rps: List&lt;RelyingParty&gt;) {
+<span class="pc" id="L414">        database.transaction { rps.forEach { writeRelyingParty(it, insert = false) } }</span>
+<span class="nc" id="L415">    }</span>
+
+    /**
+     * Deletes multiple relying parties in a transaction.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun deleteRelyingParties(rpIds: List&lt;RpId&gt;): Int {
+<span class="nc" id="L422">        var deletedCount = 0</span>
+<span class="nc" id="L423">        database.transaction {</span>
+<span class="nc" id="L424">            rpIds.forEach { rpId -&gt;</span>
+<span class="nc" id="L425">                withRpIdBytes(rpId.value) { bytes -&gt; database.relyingPartyQueries.delete_by_id(id = bytes) }</span>
+<span class="nc" id="L426">                deletedCount++</span>
+<span class="nc" id="L427">            }</span>
+<span class="nc" id="L428">        }</span>
+<span class="nc" id="L429">        return deletedCount</span>
+    }
+
+    /**
+     * Cleans up relying parties without credentials.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun cleanupEmptyRelyingParties(): Int {
+<span class="nc" id="L437">        database.relyingPartyQueries.delete_empty_relying_parties()</span>
+<span class="nc" id="L438">        return getChangesCount()</span>
+    }
+
+    /**
+     * Gets the number of changes from the last operation.
+     */
+    private suspend fun getChangesCount(): Int =
+<span class="nc" id="L445">        database.relyingPartyQueries</span>
+<span class="nc" id="L446">            .changes()</span>
+<span class="nc" id="L447">            .executeAsOne()</span>
+<span class="nc" id="L448">            .toInt()</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -511,6 +511,19 @@ class PasskeyCredentialTest {
                     credentialId = testCredentialId,
                 )
 
+                // Four-byte UTF-8 code points count as one surrogate pair, not two characters.
+                PasskeyCredential.create(
+                    id = testCredentialIdFromLabel("dGVzdF9pZABkR1Z6ZEY5cFpB"),
+                    rpId = RpId("example.com"),
+                    userId = UserId("user123"),
+                    userName = "😀".repeat(16), // 64 bytes
+                    userDisplayName = "😀".repeat(16),
+                    publicKey = testPublicKey,
+                    derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
+                    aaguid = testAaguid,
+                    credentialId = testCredentialId,
+                )
+
                 assertFailsWith<IllegalArgumentException> {
                     PasskeyCredential.create(
                         id = testCredentialIdFromLabel("dGVzdF9pZABkR1Z6ZEY5cFpB"),
@@ -524,7 +537,27 @@ class PasskeyCredentialTest {
                         credentialId = testCredentialId,
                     )
                 }
+
+                assertFailsWith<IllegalArgumentException> {
+                    PasskeyCredential.create(
+                        id = testCredentialIdFromLabel("dGVzdF9pZABkR1Z6ZEY5cFpB"),
+                        rpId = RpId("example.com"),
+                        userId = UserId("user123"),
+                        userName = "😀".repeat(17), // 68 bytes
+                        userDisplayName = "Test User",
+                        publicKey = testPublicKey,
+                        derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
+                        aaguid = testAaguid,
+                        credentialId = testCredentialId,
+                    )
+                }
             }
+
+        @Test
+        fun `validate rejects malformed UTF-16 names and erases all owned fields`() {
+            assertInvalidCredentialIsRejectedAndErased(userName = "invalid" + '\uD800')
+            assertInvalidCredentialIsRejectedAndErased(userDisplayName = "invalid" + '\uDC00')
+        }
     }
 
     @Test

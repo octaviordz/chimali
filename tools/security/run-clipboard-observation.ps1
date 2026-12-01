@@ -8,12 +8,15 @@ param(
     [Parameter(Mandatory)][ValidateSet('process-death', 'process-termination', 'scheduled-attempt', 'app-switch', 'locked-sleep', 'clipboard-replaced', 'manual-clear', 'repeat-copy', 'copy-rejected')][string]$Case,
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$OutputDirectory,
     [string]$SyntheticInputPath,
-    [ValidateRange(0, 120)][int]$ManualUnlockTimeoutSeconds = 0
+    [ValidateRange(0, 120)][int]$ManualUnlockTimeoutSeconds = 0,
+    [ValidateRange(0, 120)][int]$PostTerminationWaitSeconds = 0
 )
 
 . (Join-Path $PSScriptRoot 'clipboard-observation-classification.ps1')
 Assert-ClipboardObservationClassificationCases
 Assert-ClipboardObservationTimingCases
+Assert-ClipboardPostTerminationWaitCases
+Assert-ClipboardPostTerminationWaitConfiguration -Case $Case -Seconds $PostTerminationWaitSeconds
 
 $syntheticScenario = if ($SyntheticInputPath) { Get-Content -LiteralPath $SyntheticInputPath -Raw | ConvertFrom-Json -AsHashtable -ErrorAction Stop } else { $null }
 $executionMode = Get-ClipboardExecutionMode -SyntheticInput ($null -ne $syntheticScenario)
@@ -68,6 +71,16 @@ $deviceSlept = $false
 $sleptDuringDeadline = $false
 $secureKeyguardObservedAfterWake = $false
 $manualUnlockObserved = $false
+$postTerminationWaitActualMs = 0
+
+function Wait-PostTerminationObservationDelay {
+    if ($PostTerminationWaitSeconds -le 0) { return }
+    $script:activeStage = 'post-termination-wait'
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    Start-Sleep -Seconds $PostTerminationWaitSeconds
+    $timer.Stop()
+    $script:postTerminationWaitActualMs = [long]$timer.ElapsedMilliseconds
+}
 
 if ($TargetPackage -eq $TestPackage) { throw 'Target and observer must be separate packages.' }
 if ($ObserverActivity -notmatch '^com\.chimali\.security\.ClipboardObserverActivity$') {
@@ -304,6 +317,7 @@ try {
         if ($stop.ExitCode -ne 0) { throw 'Target process stop failed.' }
         $targetWasStopped = $true
         if (Get-PackagePid -Package $TargetPackage) { throw 'Target process remained alive after force-stop.' }
+        Wait-PostTerminationObservationDelay
         $script:activeStage = 'post-stop-observation'
     } elseif ($Case -eq 'process-termination') {
         $script:activeStage = 'target-process-background'
@@ -322,6 +336,7 @@ try {
         }
         if (Get-PackagePid -Package $TargetPackage) { throw 'Target process remained alive after am kill.' }
         $targetWasKilled = $true
+        Wait-PostTerminationObservationDelay
         $script:activeStage = 'post-termination-observation'
     } else {
         if ($Case -eq 'app-switch') {
@@ -651,6 +666,8 @@ try {
         targetForceStopped = $targetWasStopped
         targetProcessKillRequested = $targetKillRequested
         targetProcessKilled = $targetWasKilled
+        postTerminationWaitSeconds = $PostTerminationWaitSeconds
+        postTerminationWaitActualMs = $postTerminationWaitActualMs
         targetBackgroundConfirmed = $targetBackgroundConfirmed
         sleptDuringDeadline = $sleptDuringDeadline
         secureKeyguardObservedAfterWake = $secureKeyguardObservedAfterWake
@@ -741,6 +758,8 @@ try {
         targetProcessKillRequested = $targetKillRequested
         targetProcessKilled = $targetWasKilled
         targetTerminationMethod = if ($targetWasStopped) { 'ForceStop' } elseif ($targetWasKilled) { 'AmKillBackgroundProcess' } else { $null }
+        postTerminationWaitSeconds = $PostTerminationWaitSeconds
+        postTerminationWaitActualMs = $postTerminationWaitActualMs
         targetBackgroundConfirmed = $targetBackgroundConfirmed
         sleptDuringDeadline = $sleptDuringDeadline
         secureKeyguardObservedAfterWake = $secureKeyguardObservedAfterWake

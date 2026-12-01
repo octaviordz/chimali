@@ -386,3 +386,29 @@ function Assert-ClipboardObservationTimingCases {
         if ($actual -ne $item.Expected) { throw "Clipboard timing self-check failed for $($item.Outcome): $actual" }
     }
 }
+
+function Assert-ClipboardPostTerminationWaitConfiguration {
+    param(
+        [Parameter(Mandatory)][string]$Case,
+        [ValidateRange(0, 120)][int]$Seconds
+    )
+    if ($Seconds -gt 0 -and $Case -notin @('process-death', 'process-termination')) {
+        throw 'A post-termination observation wait is only valid for process-death or process-termination cases.'
+    }
+}
+
+function Assert-ClipboardPostTerminationWaitCases {
+    Assert-ClipboardPostTerminationWaitConfiguration -Case 'process-death' -Seconds 31
+    Assert-ClipboardPostTerminationWaitConfiguration -Case 'process-termination' -Seconds 31
+    Assert-ClipboardPostTerminationWaitConfiguration -Case 'scheduled-attempt' -Seconds 0
+
+    foreach ($case in @('scheduled-attempt', 'app-switch', 'locked-sleep', 'manual-clear')) {
+        $rejected = $false
+        try {
+            Assert-ClipboardPostTerminationWaitConfiguration -Case $case -Seconds 1
+        } catch {
+            $rejected = $_.Exception.Message -like '*only valid for process-death or process-termination*'
+        }
+        if (-not $rejected) { throw "Post-termination wait configuration self-check failed for $case." }
+    }
+}

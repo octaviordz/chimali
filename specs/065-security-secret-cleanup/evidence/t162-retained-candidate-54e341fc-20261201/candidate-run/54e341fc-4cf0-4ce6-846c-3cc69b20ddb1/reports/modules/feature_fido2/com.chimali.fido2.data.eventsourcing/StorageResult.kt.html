@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StorageResult.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.data.eventsourcing</a> &gt; <span class="el_source">StorageResult.kt</span></div><h1>StorageResult.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.data.eventsourcing
+
+import com.chimali.core.common.annotation.Req
+import kotlinx.coroutines.CancellationException
+
+/** Converts expected persistence, serialization, and encryption failures to the repository Result. */
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+@Suppress(&quot;TooGenericExceptionCaught&quot;, &quot;SwallowedException&quot;) // Storage/provider details must not cross this boundary.
+internal suspend fun &lt;T&gt; captureStorageResult(operation: suspend () -&gt; T): Result&lt;T&gt; =
+<span class="fc" id="L10">    try {</span>
+<span class="fc" id="L11">        Result.success(operation())</span>
+<span class="fc" id="L12">    } catch (cancellation: CancellationException) {</span>
+<span class="fc" id="L13">        throw cancellation</span>
+<span class="fc" id="L14">    } catch (_: Exception) {</span>
+<span class="fc" id="L15">        Result.failure(IllegalStateException(&quot;Passkey storage operation failed&quot;))</span>
+<span class="fc" id="L16">    }</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

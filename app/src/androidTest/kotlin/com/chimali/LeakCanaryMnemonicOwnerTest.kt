@@ -42,7 +42,6 @@ import com.chimali.fido2.presentation.viewmodel.DevToolsIntent
 import com.chimali.fido2.presentation.viewmodel.DevToolsViewModel
 import java.io.File
 import java.io.FileOutputStream
-import java.io.OutputStreamWriter
 import java.lang.reflect.Proxy
 import java.nio.charset.StandardCharsets
 import java.util.Base64
@@ -732,23 +731,17 @@ class LeakCanaryMnemonicOwnerTest {
             mnemonic: CharArray,
             positiveControl: String,
         ) {
-            OutputStreamWriter(File(directory, "expected-markers.txt").outputStream(), StandardCharsets.UTF_8).use {
-                it.write(mnemonic)
-                it.write("\n")
-                it.write("CONTROL:")
-                it.write(positiveControl)
-                it.write("\n")
+            FileOutputStream(File(directory, "expected-markers.txt")).use { output ->
+                output.writeAsciiLine(mnemonic)
+                output.writeAscii("CONTROL:")
+                output.writeAsciiLine(positiveControl)
             }
         }
 
         fun writeBinaryMarker(marker: ByteArray) {
-            OutputStreamWriter(
-                FileOutputStream(File(directory, "expected-markers.txt"), true),
-                StandardCharsets.UTF_8,
-            ).use { writer ->
-                writer.write("B64:")
-                writer.write(Base64.getEncoder().encodeToString(marker))
-                writer.write("\n")
+            FileOutputStream(File(directory, "expected-markers.txt"), true).use { output ->
+                output.writeAscii("B64:")
+                output.writeAsciiLine(Base64.getEncoder().encodeToString(marker))
             }
         }
 
@@ -756,11 +749,9 @@ class LeakCanaryMnemonicOwnerTest {
             passkeyMarker: String,
             positiveControl: String,
         ) {
-            OutputStreamWriter(File(directory, "expected-markers.txt").outputStream(), StandardCharsets.UTF_8).use {
-                it.write(passkeyMarker)
-                it.write("\n")
-                it.write(positiveControl)
-                it.write("\n")
+            FileOutputStream(File(directory, "expected-markers.txt")).use { output ->
+                output.writeAsciiLine(passkeyMarker)
+                output.writeAsciiLine(positiveControl)
             }
         }
 
@@ -768,13 +759,37 @@ class LeakCanaryMnemonicOwnerTest {
             passkeyMarkers: List<String>,
             positiveControl: String,
         ) {
-            OutputStreamWriter(File(directory, "expected-markers.txt").outputStream(), StandardCharsets.UTF_8).use {
-                (passkeyMarkers + positiveControl).forEach { marker ->
-                    if (marker == positiveControl) it.write("CONTROL:")
-                    it.write(marker)
-                    it.write("\n")
-                }
+            FileOutputStream(File(directory, "expected-markers.txt")).use { output ->
+                passkeyMarkers.forEach { marker -> output.writeAsciiLine(marker) }
+                output.writeAscii("CONTROL:")
+                output.writeAsciiLine(positiveControl)
             }
+        }
+
+        /** Synthetic marker dictionaries are ASCII; avoid encoder buffers in the measured app heap. */
+        private fun FileOutputStream.writeAscii(value: CharSequence) {
+            for (index in 0 until value.length) {
+                val codeUnit = value[index].code
+                check(codeUnit <= 0x7f) { "Heap audit markers must be ASCII" }
+                write(codeUnit)
+            }
+        }
+
+        private fun FileOutputStream.writeAscii(value: CharArray) {
+            for (codeUnit in value) {
+                check(codeUnit.code <= 0x7f) { "Heap audit markers must be ASCII" }
+                write(codeUnit.code)
+            }
+        }
+
+        private fun FileOutputStream.writeAsciiLine(value: CharSequence) {
+            writeAscii(value)
+            write('\n'.code)
+        }
+
+        private fun FileOutputStream.writeAsciiLine(value: CharArray) {
+            writeAscii(value)
+            write('\n'.code)
         }
 
         fun checkpoint(stage: String) {

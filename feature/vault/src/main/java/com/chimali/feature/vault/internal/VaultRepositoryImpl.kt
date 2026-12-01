@@ -204,12 +204,17 @@ class VaultRepositoryImpl(
         withContext(Dispatchers.IO) {
             try {
                 val result = aggregateService.execute(id.toString(), VaultCommand.Delete(id.toString()))
-                if (result.isSuccess) {
-                    database.vaultQueries.delete_vault_entry(id.toString())
-                    Outcome.Success(Unit)
-                } else {
+                val deletedState = result.getOrNull()
+                if (deletedState == null) {
                     Logger.e { "VaultRepositoryImpl: Aggregate delete failed while deleting vault item" }
                     Outcome.Error(DomainError.DatabaseError("Failed to delete vault item"))
+                } else {
+                    try {
+                        database.vaultQueries.delete_vault_entry(id.toString())
+                        Outcome.Success(Unit)
+                    } finally {
+                        deletedState.clearSensitiveMemory()
+                    }
                 }
             } catch (e: android.database.SQLException) {
                 Logger.e { "VaultRepositoryImpl: Database failure during delete" }

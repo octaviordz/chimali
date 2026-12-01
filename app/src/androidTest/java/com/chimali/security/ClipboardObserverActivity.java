@@ -26,6 +26,7 @@ import java.util.regex.Pattern;
 public final class ClipboardObserverActivity extends Activity {
     public static final String EXTRA_RUN_ID = "com.chimali.security.extra.RUN_ID";
     public static final String EXTRA_MODE = "com.chimali.security.extra.MODE";
+    public static final String EXTRA_EXPECTED_TOKEN = "com.chimali.security.extra.EXPECTED_TOKEN";
     public static final String MODE_OBSERVE = "observe";
     public static final String MODE_CONTROL_MATCH = "control-match";
     public static final String MODE_CONTROL_MISMATCH = "control-mismatch";
@@ -36,6 +37,7 @@ public final class ClipboardObserverActivity extends Activity {
     private TextView statusView;
     private String pendingRunId;
     private String pendingMode;
+    private String pendingExpectedToken;
     private boolean resultWritten;
 
     @Override
@@ -65,6 +67,7 @@ public final class ClipboardObserverActivity extends Activity {
     private void acceptIntent(Intent intent) {
         pendingRunId = intent.getStringExtra(EXTRA_RUN_ID);
         pendingMode = intent.getStringExtra(EXTRA_MODE);
+        pendingExpectedToken = intent.getStringExtra(EXTRA_EXPECTED_TOKEN);
         if (pendingMode == null) pendingMode = MODE_OBSERVE;
         resultWritten = false;
     }
@@ -80,7 +83,7 @@ public final class ClipboardObserverActivity extends Activity {
     }
 
     private String observe(String runId, String mode) {
-        String expected = readExpectedToken();
+        String expected = pendingExpectedToken == null ? readExpectedToken() : pendingExpectedToken;
         ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
         String controlResult = "not-run";
         if (MODE_CONTROL_MATCH.equals(mode) || MODE_CONTROL_MISMATCH.equals(mode)) {

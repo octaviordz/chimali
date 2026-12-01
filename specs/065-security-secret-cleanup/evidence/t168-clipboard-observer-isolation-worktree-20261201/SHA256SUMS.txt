@@ -1,0 +1,2 @@
+ddecc95aadc775ea9ded6287c92e48e13d3cb1ad3da585606a61147f2a09e809  clipboard-observer-api29.xml
+b4415cc9b37c0996f2f11f3ff16f1f0b3c0217dd0c5cf8ee31e8c340b43930b4  clipboard-observer-api35-emulator.xml

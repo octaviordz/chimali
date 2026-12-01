@@ -7,10 +7,6 @@ import com.chimali.core.domain.time.TimeProvider
 import com.chimali.core.domain.valueobject.CredentialId
 import com.chimali.core.domain.valueobject.RpId
 import com.chimali.core.domain.valueobject.UserId
-import java.nio.ByteBuffer
-import java.nio.CharBuffer
-import java.nio.charset.CodingErrorAction
-import java.nio.charset.StandardCharsets
 import java.security.PublicKey
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.seconds
@@ -120,9 +116,6 @@ class PasskeyCredential internal constructor(
         try {
             validate()
         } catch (failure: IllegalArgumentException) {
-            eraseSensitiveText()
-            throw failure
-        } catch (failure: java.nio.charset.CharacterCodingException) {
             eraseSensitiveText()
             throw failure
         } catch (failure: ArithmeticException) {
@@ -395,20 +388,29 @@ class PasskeyCredential internal constructor(
     private fun SensitiveCredentialText.startsWith(expected: String): Boolean = regionMatches(0, expected)
 
     private fun utf8Size(value: SensitiveCredentialText): Int {
-        val output = ByteBuffer.allocate(Math.multiplyExact(value.length, MAX_UTF8_BYTES_PER_CHARACTER))
-        return try {
-            val encoder =
-                StandardCharsets.UTF_8
-                    .newEncoder()
-                    .onMalformedInput(CodingErrorAction.REPORT)
-                    .onUnmappableCharacter(CodingErrorAction.REPORT)
-            val result = encoder.encode(CharBuffer.wrap(value), output, true)
-            if (result.isError) result.throwException()
-            require(result.isUnderflow) { "Credential text exceeds its validation buffer" }
-            output.position()
-        } finally {
-            output.array().fill(0)
+        var encodedSize = 0
+        var index = 0
+        while (index < value.length) {
+            val character = value[index]
+            val characterSize =
+                when {
+                    character.code <= UTF8_ONE_BYTE_MAX_CODE_UNIT -> 1
+                    character.code <= UTF8_TWO_BYTE_MAX_CODE_UNIT -> 2
+                    character.isHighSurrogate() -> {
+                        require(index + 1 < value.length && value[index + 1].isLowSurrogate()) {
+                            "Credential text contains malformed UTF-16"
+                        }
+                        index++
+                        UTF8_SURROGATE_PAIR_BYTES
+                    }
+                    character.isLowSurrogate() ->
+                        throw IllegalArgumentException("Credential text contains malformed UTF-16")
+                    else -> UTF8_OTHER_BMP_BYTES
+                }
+            encodedSize = Math.addExact(encodedSize, characterSize)
+            index++
         }
+        return encodedSize
     }
 
     /** A fresh copy of the public X.509 encoding persisted with the registration. */
@@ -454,7 +456,10 @@ class PasskeyCredential internal constructor(
         const val MAX_DISPLAY_NAME_LENGTH = 64
         const val MAX_CREDENTIAL_ID_LENGTH = 1023
         const val AAGUID_LENGTH = 16
-        private const val MAX_UTF8_BYTES_PER_CHARACTER = 4
+        private const val UTF8_ONE_BYTE_MAX_CODE_UNIT = 0x7f
+        private const val UTF8_TWO_BYTE_MAX_CODE_UNIT = 0x7ff
+        private const val UTF8_SURROGATE_PAIR_BYTES = 4
+        private const val UTF8_OTHER_BMP_BYTES = 3
         private const val HTTP_SCHEME_LENGTH = 4
         private const val HTTPS_SCHEME_LENGTH = 5
 

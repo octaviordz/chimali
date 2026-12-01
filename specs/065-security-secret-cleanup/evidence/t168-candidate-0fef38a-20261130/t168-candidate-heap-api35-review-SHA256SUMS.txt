@@ -1,0 +1,2 @@
+77077a4afdd7fe7d68310ae4e124d0d1ec7b4ff935a9e8e4e85c90f0719c4af5  t168-candidate-heap-api35-emulator-20261201.md
+f12054dc03aa3742cd94bb086adb2decc85eceddd0bf2f5d75935cf9b9e5c4db  t168-candidate-heap-api35-review-addendum-20261201.md

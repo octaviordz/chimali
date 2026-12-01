@@ -161,7 +161,7 @@ class RegistrationOwnerIntegrationTest {
     }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
-    @ParameterizedTest
+    @ParameterizedTest(name = "RegistrationOwnerIntegrationTest: {displayName} [{index}] {arguments}")
     @ValueSource(strings = ["cancel", "external-cancel", "external-error"])
     fun `ended registration prompt cannot affect a fresh transport request`(mode: String) =
         runTest {
@@ -242,7 +242,7 @@ class RegistrationOwnerIntegrationTest {
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
-    @ParameterizedTest
+    @ParameterizedTest(name = "RegistrationOwnerIntegrationTest: {displayName} [{index}] {arguments}")
     @ValueSource(strings = ["success", "error", "verification-failed"])
     @OptIn(InternalForInheritanceCoroutinesApi::class)
     fun `competing terminal response prevents stale registration result`(mode: String) =
@@ -320,7 +320,7 @@ class RegistrationOwnerIntegrationTest {
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
-    @ParameterizedTest
+    @ParameterizedTest(name = "RegistrationOwnerIntegrationTest: {displayName} [{index}] {arguments}")
     @ValueSource(strings = ["verify", "cancel", "replacement", "teardown"])
     fun `registration consent state owners are erased when replaced or terminated`(terminal: String) =
         runTest {

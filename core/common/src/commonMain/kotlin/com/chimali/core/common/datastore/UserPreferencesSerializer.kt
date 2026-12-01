@@ -12,14 +12,17 @@ object UserPreferencesSerializer : OkioSerializer<UserPreferences> {
     override val defaultValue: UserPreferences = UserPreferences()
 
     override suspend fun readFrom(source: BufferedSource): UserPreferences {
+        var bytes: ByteArray? = null
         try {
-            val bytes = source.readByteArray()
+            bytes = source.readByteArray()
             if (bytes.isEmpty()) return defaultValue
             return ProtoBuf.decodeFromByteArray(UserPreferences.serializer(), bytes)
-        } catch (exception: kotlinx.serialization.SerializationException) {
-            throw CorruptionException("Cannot read proto.", exception)
-        } catch (exception: okio.IOException) {
-            throw CorruptionException("Cannot read proto.", exception)
+        } catch (_: kotlinx.serialization.SerializationException) {
+            throw CorruptionException("Cannot read proto.", null)
+        } catch (_: okio.IOException) {
+            throw CorruptionException("Cannot read proto.", null)
+        } finally {
+            bytes?.fill(0)
         }
     }
 
@@ -28,6 +31,10 @@ object UserPreferencesSerializer : OkioSerializer<UserPreferences> {
         sink: BufferedSink,
     ) {
         val bytes = ProtoBuf.encodeToByteArray(UserPreferences.serializer(), t)
-        sink.write(bytes)
+        try {
+            sink.write(bytes)
+        } finally {
+            bytes.fill(0)
+        }
     }
 }

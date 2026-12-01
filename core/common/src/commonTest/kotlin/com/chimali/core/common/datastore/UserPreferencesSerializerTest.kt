@@ -1,9 +1,12 @@
 package com.chimali.core.common.datastore
 
+import androidx.datastore.core.CorruptionException
 import com.chimali.core.common.annotation.Req
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlinx.coroutines.test.runTest
 import okio.Buffer
 
@@ -121,5 +124,19 @@ class UserPreferencesSerializerTest {
             val deserialized = UserPreferencesSerializer.readFrom(buffer)
             assertEquals("unknown_future_transport_mode", deserialized.bluetoothTransport)
             assertEquals(42L, deserialized.bluetoothTransportSelectedAtEpochMillis)
+        }
+
+    @Test
+    fun malformedInputReturnsSanitizedCorruptionError() =
+        runTest {
+            val source = Buffer().write(byteArrayOf(0xFF.toByte()))
+
+            val error =
+                assertFailsWith<CorruptionException> {
+                    UserPreferencesSerializer.readFrom(source)
+                }
+
+            assertEquals("Cannot read proto.", error.message)
+            assertNull(error.cause)
         }
 }

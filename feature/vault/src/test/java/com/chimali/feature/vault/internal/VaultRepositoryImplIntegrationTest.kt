@@ -1,10 +1,16 @@
 package com.chimali.feature.vault.internal
 
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
+import com.chimali.core.common.result.DomainError
+import com.chimali.core.common.result.Outcome
 import com.chimali.core.common.result.getOrThrow
 import com.chimali.core.data.eventsourcing.EventStoreRepositoryImpl
 import com.chimali.core.data.eventsourcing.SnapshotRepositoryImpl
 import com.chimali.core.database.VaultDatabase
+import com.chimali.core.database.VaultQueries
+import com.chimali.core.domain.eventsourcing.AggregateService
+import com.chimali.core.domain.eventsourcing.vault.VaultCommand
+import com.chimali.core.domain.eventsourcing.vault.VaultState
 import com.chimali.core.security.api.EncryptionManager
 import com.chimali.core.security.api.EventStoreKeyProvider
 import com.chimali.feature.vault.api.VaultItem
@@ -14,6 +20,7 @@ import io.mockk.every
 import io.mockk.mockk
 import java.util.UUID
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.Instant
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -23,6 +30,7 @@ import org.junit.Test
 class VaultRepositoryImplIntegrationTest {
     private lateinit var repository: VaultRepositoryImpl
     private lateinit var database: VaultDatabase
+    private lateinit var aggregateService: CapturingAggregateService
     private val encryption = mockk<EncryptionManager>()
     private val keys = mockk<EventStoreKeyProvider>()
 
@@ -36,11 +44,15 @@ class VaultRepositoryImplIntegrationTest {
         every { encryption.decrypt(any(), any()) } answers { firstArg<ByteArray>().copyOf() }
         val events = EventStoreRepositoryImpl(database, encryption, keys)
         val snapshots = SnapshotRepositoryImpl(database, encryption, keys)
+        aggregateService =
+            CapturingAggregateService(
+                com.chimali.core.data.eventsourcing
+                    .VaultAggregateServiceImpl(events, snapshots),
+            )
         repository =
             VaultRepositoryImpl(
                 database,
-                com.chimali.core.data.eventsourcing
-                    .VaultAggregateServiceImpl(events, snapshots),
+                aggregateService,
             )
     }
 
@@ -61,6 +73,9 @@ class VaultRepositoryImplIntegrationTest {
             assertTrue(reloaded.payload.contentEquals(byteArrayOf(8, 9)))
 
             repository.deleteItem(updated.id).getOrThrow()
+            val deletedState = requireNotNull(aggregateService.lastExecutedState)
+            assertArrayEquals(CharArray(deletedState.title.size), deletedState.title)
+            assertArrayEquals(ByteArray(deletedState.payload.size), deletedState.payload)
             assertTrue(repository.getItems(null).getOrThrow().none { it.id == updated.id })
         }
 
@@ -97,6 +112,63 @@ class VaultRepositoryImplIntegrationTest {
             }
         }
 
+    @Test
+    fun deleteItemClearsReturnedAggregateStateWhenProjectionDeleteFails() =
+        runTest {
+            val id = UUID.randomUUID()
+            val deletedState =
+                VaultState(
+                    id = id.toString(),
+                    type = VaultType.PASSWORD.name,
+                    title = "Synthetic deletion marker".toCharArray(),
+                    payload = byteArrayOf(4, 5, 6),
+                )
+            val queries = mockk<VaultQueries>()
+            val database = mockk<VaultDatabase>()
+            val aggregate = mockk<AggregateService<VaultCommand, VaultState>>()
+            every { database.vaultQueries } returns queries
+            every { queries.delete_vault_entry(id.toString()) } throws IllegalStateException("synthetic failure")
+            coEvery { aggregate.execute(id.toString(), any()) } returns Result.success(deletedState)
+
+            val result = VaultRepositoryImpl(database, aggregate).deleteItem(id)
+
+            assertEquals(
+                DomainError.StorageError("Invalid state during delete"),
+                (result as Outcome.Error).error,
+            )
+            assertArrayEquals(CharArray(deletedState.title.size), deletedState.title)
+            assertArrayEquals(ByteArray(deletedState.payload.size), deletedState.payload)
+        }
+
+    @Test
+    fun deleteItemClearsReturnedAggregateStateWhenProjectionDeleteThrowsSqlException() =
+        runTest {
+            val id = UUID.randomUUID()
+            val deletedState =
+                VaultState(
+                    id = id.toString(),
+                    type = VaultType.PASSWORD.name,
+                    title = "Synthetic SQL deletion marker".toCharArray(),
+                    payload = byteArrayOf(7, 8, 9),
+                )
+            val queries = mockk<VaultQueries>()
+            val database = mockk<VaultDatabase>()
+            val aggregate = mockk<AggregateService<VaultCommand, VaultState>>()
+            every { database.vaultQueries } returns queries
+            every { queries.delete_vault_entry(id.toString()) } throws
+                android.database.SQLException("synthetic SQL failure")
+            coEvery { aggregate.execute(id.toString(), any()) } returns Result.success(deletedState)
+
+            val result = VaultRepositoryImpl(database, aggregate).deleteItem(id)
+
+            assertEquals(
+                DomainError.DatabaseError("Database error during delete"),
+                (result as Outcome.Error).error,
+            )
+            assertArrayEquals(CharArray(deletedState.title.size), deletedState.title)
+            assertArrayEquals(ByteArray(deletedState.payload.size), deletedState.payload)
+        }
+
     private fun item(
         type: VaultType,
         identityId: UUID,
@@ -111,4 +183,24 @@ class VaultRepositoryImplIntegrationTest {
         lastBackedUpAt = null,
         identityId = identityId,
     )
+
+    private class CapturingAggregateService(
+        private val delegate: AggregateService<VaultCommand, VaultState>,
+    ) : AggregateService<VaultCommand, VaultState> {
+        var lastExecutedState: VaultState? = null
+            private set
+
+        override suspend fun getState(
+            aggregateId: String,
+            asOf: Instant?,
+        ): Result<VaultState> = delegate.getState(aggregateId, asOf)
+
+        override suspend fun execute(
+            aggregateId: String,
+            command: VaultCommand,
+        ): Result<VaultState> =
+            delegate.execute(aggregateId, command).also { result ->
+                lastExecutedState = result.getOrNull()
+            }
+    }
 }
