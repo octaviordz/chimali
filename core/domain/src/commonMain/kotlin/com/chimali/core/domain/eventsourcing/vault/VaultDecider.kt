@@ -72,6 +72,8 @@ class VaultDecider : Decider<VaultCommand, VaultState, VaultEvent> {
                 )
             is VaultEvent.Deleted ->
                 state.copy(
+                    title = state.title.copyOf(),
+                    payload = state.payload.copyOf(),
                     isDeleted = true,
                     sequenceNumber = event.sequenceNumber,
                 )

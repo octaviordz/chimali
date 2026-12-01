@@ -18,6 +18,38 @@ import kotlinx.coroutines.test.runTest
 
 class BluetoothHidDeviceWrapperPermissionFailureTest {
     @Test
+    fun `profile proxy permission failure drops platform cause and message`() =
+        runTest {
+            val marker = "synthetic-profile-proxy-permission-detail"
+            val adapter = mockk<BluetoothAdapter>()
+            every { adapter.getProfileProxy(any(), any(), BluetoothProfile.HID_DEVICE) } throws
+                SecurityException(marker)
+            val manager = mockk<BluetoothManager>()
+            every { manager.adapter } returns adapter
+            val context = mockk<Context>(relaxed = true)
+            every { context.getSystemService(Context.BLUETOOTH_SERVICE) } returns manager
+            val wrapper = BluetoothHidDeviceWrapper(context)
+            setPrivateField(wrapper, "isReceiverRegistered", true)
+            val diagnostics = CapturedDiagnostics()
+
+            try {
+                val result = wrapper.initialize()
+                val failure = result.exceptionOrNull()
+
+                assertTrue(failure is Fido2Exception.BluetoothPermissionDenied)
+                assertEquals("Bluetooth permission denied", failure.message)
+                assertEquals(null, failure.cause)
+                diagnostics.assertNoSensitiveValues(marker)
+                verify(exactly = 1) {
+                    adapter.getProfileProxy(any(), any(), BluetoothProfile.HID_DEVICE)
+                }
+            } finally {
+                wrapper.close()
+                diagnostics.close()
+            }
+        }
+
+    @Test
     fun `initialize retries when profile proxy request returns false`() =
         runTest {
             val adapter = mockk<BluetoothAdapter>()
@@ -67,9 +99,37 @@ class BluetoothHidDeviceWrapperPermissionFailureTest {
                     "Bluetooth permission denied while clearing stale HID registration",
                     failure.message,
                 )
+                assertEquals(null, failure.cause)
                 assertTrue(diagnostics.containsMessage("unregisterApp() denied by Bluetooth permission"))
                 diagnostics.assertNoSensitiveValues(marker)
                 verify(exactly = 0) { hid.registerApp(any(), any(), any(), any(), any()) }
+            } finally {
+                wrapper.close()
+                diagnostics.close()
+            }
+        }
+
+    @Test
+    fun `register permission denial is returned without platform cause or message`() =
+        runTest {
+            val marker = "synthetic-register-permission-detail"
+            val adapter = mockk<BluetoothAdapter>(relaxed = true) { every { state } returns BluetoothAdapter.STATE_ON }
+            val hid = mockk<BluetoothHidDevice>(relaxed = true)
+            every { hid.registerApp(any(), any(), any(), any(), any()) } throws SecurityException(marker)
+            val wrapper = BluetoothHidDeviceWrapper(mockk<Context>(relaxed = true))
+            setPrivateField(wrapper, "bluetoothAdapter\$delegate", lazyOf(adapter))
+            setPrivateField(wrapper, "hidDevice", hid)
+            val diagnostics = CapturedDiagnostics()
+
+            try {
+                val result = wrapper.registerApp()
+                val failure = result.exceptionOrNull()
+
+                assertTrue(failure is Fido2Exception.BluetoothPermissionDenied)
+                assertEquals("BLUETOOTH_ADVERTISE permission denied", failure.message)
+                assertEquals(null, failure.cause)
+                assertTrue(diagnostics.containsMessage("registerApp denied by Bluetooth permission"))
+                diagnostics.assertNoSensitiveValues(marker)
             } finally {
                 wrapper.close()
                 diagnostics.close()

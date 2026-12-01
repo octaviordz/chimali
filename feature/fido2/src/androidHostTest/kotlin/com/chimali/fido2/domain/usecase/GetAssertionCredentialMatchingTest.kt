@@ -59,6 +59,7 @@ class GetAssertionCredentialMatchingTest {
             selector,
             crypto,
             ClientDataHashService(),
+            mockk(relaxed = true),
         )
 
     @BeforeTest

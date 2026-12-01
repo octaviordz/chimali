@@ -4,8 +4,6 @@ import com.chimali.core.common.annotation.Req
 import com.chimali.fido2.bluetooth.CtapHidMessage
 import com.chimali.fido2.bluetooth.HidReportParser
 import com.chimali.fido2.data.crypto.CborCodec
-import com.chimali.fido2.data.crypto.HmacSecretProcessor
-import com.chimali.fido2.data.crypto.PrfKeyDerivation
 import com.chimali.fido2.domain.model.GetAssertionOptions
 import com.chimali.fido2.domain.model.UserVerificationRequirement
 import com.chimali.fido2.domain.service.CeremonyLock
@@ -55,8 +53,6 @@ class Ctap2GetAssertionMalformedSelectorTest {
     private val handler =
         Ctap2GetAssertionHandler(
             codec,
-            mockk<HmacSecretProcessor>(),
-            mockk<PrfKeyDerivation>(),
             parser,
             ui,
             useCase,

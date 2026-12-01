@@ -9,12 +9,9 @@ import com.chimali.core.domain.model.CredentialSummary
 import com.chimali.core.domain.valueobject.CredentialId
 import com.chimali.fido2.bluetooth.HidReportParser
 import com.chimali.fido2.data.crypto.CborCodec
-import com.chimali.fido2.data.crypto.HmacSecretProcessor
-import com.chimali.fido2.data.crypto.PrfKeyDerivation
 import com.chimali.fido2.domain.exception.Fido2Exception
 import com.chimali.fido2.domain.model.AssertionObject
 import com.chimali.fido2.domain.model.GetAssertionOptions
-import com.chimali.fido2.domain.model.PrfExtensionInput
 import com.chimali.fido2.domain.model.PublicKeyCredentialDescriptor
 import com.chimali.fido2.domain.model.SensitiveCredentialText
 import com.chimali.fido2.domain.model.UserVerificationRequirement
@@ -66,8 +63,6 @@ private const val ASCII_MAX_VALUE = 0x7F
 @Single
 class Ctap2GetAssertionHandler(
     private val cborCodec: CborCodec,
-    private val hmacSecretProcessor: HmacSecretProcessor,
-    private val prfKeyDerivation: PrfKeyDerivation,
     private val hidReportParser: HidReportParser,
     private val uiEventBus: Fido2UiEventBus,
     private val getAssertionUseCase: GetAssertionUseCase,
@@ -147,10 +142,6 @@ class Ctap2GetAssertionHandler(
         private const val CTAP_CMD_CBOR: Int = 0x10
 
         // Authenticator Data Constants
-
-        private const val AUTH_DATA_FLAGS_INDEX = 32
-
-        private const val FLAG_ED_BIT = 0x80
 
         private const val CLIENT_DATA_HASH_SIZE = 32
     }
@@ -290,7 +281,7 @@ class Ctap2GetAssertionHandler(
                         var responsePayload: ByteArray? = null
 
                         try {
-                            responseCbor = encodeResponse(assertion, options)
+                            responseCbor = encodeResponse(assertion)
 
                             responsePayload = byteArrayOf(CTAP2_OK) + responseCbor
 
@@ -441,6 +432,7 @@ class Ctap2GetAssertionHandler(
     @Suppress("ThrowsCount")
     private fun decodeOptions(params: Map<String, Any>): DecodedAssertionOptions {
         var convertedClientDataHash: ByteArray? = null
+        var ownedOptions: GetAssertionOptions? = null
 
         var rpIdOwner: SensitiveCredentialText? =
 
@@ -589,46 +581,35 @@ class Ctap2GetAssertionHandler(
                     extensions = extensions,
                 )
 
+            ownedOptions = options
             rpIdOwner = null
 
             val convertedHash = convertedClientDataHash
 
+            val decoded = DecodedAssertionOptions(options, convertedHash)
+
+            ownedOptions = null
             convertedClientDataHash = null
 
-            return DecodedAssertionOptions(options, convertedHash)
+            return decoded
         } finally {
             rpIdOwner?.erase()
+
+            ownedOptions?.eraseSensitiveText()
 
             convertedClientDataHash?.fill(0)
         }
     }
 
-    // ── T087a: hmac-secret extension + T088: Response encoding ─────────────────
+    // ── T088: Response encoding ──────────────────────────────────────────────
 
     /**
-
-     * Encodes the GetAssertion response.
-
-     *
-
-     * If the request contained an `hmac-secret` extension, the extension output
-
-     * is appended to authData (with the ED flag set) before signing is complete.
-
-     * Note: The assertion's authData already carries the signature over the base
-
-     * authData; hmac-secret output is added as a separate extensions map in authData.
-
-     * Per CTAP2.1 §12.4, the ED bit and extensions CBOR are appended to authData
-
-     * after signing, and included in the response map as key 0x02.
-
+     * Encodes the GetAssertion response without mutating the use case's signed
+     * authenticator data. Extension data, when supported, must be finalized by
+     * the use case before signing.
      */
 
-    private suspend fun encodeResponse(
-        assertion: AssertionObject,
-        options: GetAssertionOptions,
-    ): ByteArray {
+    private fun encodeResponse(assertion: AssertionObject): ByteArray {
         val responseMap = mutableMapOf<String, Any>()
         val responseUserTextOwners = mutableListOf<SensitiveCredentialText>()
 
@@ -644,17 +625,7 @@ class Ctap2GetAssertionHandler(
             return owner
         }
 
-        var prfOutput: com.chimali.fido2.domain.model.PrfExtensionOutput? = null
-
-        var hmacOutput: ByteArray? = null
-
-        var extensionCbor: ByteArray? = null
-
         var responseCredentialId: ByteArray? = null
-
-        var extensionAuthData: ByteArray? = null
-
-        var finalAuthData: ByteArray? = null
 
         try {
             // 0x01 — credential descriptor
@@ -673,103 +644,9 @@ class Ctap2GetAssertionHandler(
                     )
             }
 
-            // T047: Process hmac-secret / PRF extension.
-
-            // Attempt typed PrfExtensionInput parsing (integer keys 1 and 2) first;
-
-            // fall back to HmacSecretProcessor for legacy flat-ByteArray format.
-
-            // T048: >2 salts → PrfExtensionInput constructor throws → null → omit extension.
-
-            // T049: Missing seed → deriveAll returns null → omit extension gracefully.
-
-            hmacOutput =
-
-                run {
-                    val extData = options.extensions?.get(HmacSecretProcessor.EXTENSION_KEY) ?: return@run null
-
-                    val selectedCredId = assertion.credentialId
-
-                    when (extData) {
-                        // Typed CBOR map format: {1 → salt1, 2 → salt2?}
-
-                        is Map<*, *> -> {
-                            val salt1 = ((extData[1] ?: extData[1L]) as? ByteArray) ?: return@run null
-
-                            val salt2 = (extData[2] ?: extData[2L]) as? ByteArray
-
-                            val salts = listOfNotNull(salt1, salt2)
-
-                            val prfInput =
-
-                                try {
-                                    PrfExtensionInput(salts)
-                                } catch (e: IllegalArgumentException) {
-                                    Logger.w {
-                                        "GetAssertion hmac-secret input was invalid (${e::class.simpleName})"
-                                    }
-
-                                    return@run null
-                                }
-
-                            val derivedOutput = prfKeyDerivation.deriveAll(prfInput, selectedCredId)
-
-                            if (derivedOutput == null) {
-                                Logger.w { "GetAssertion hmac-secret: PRF derivation returned null — omitting (T049)" }
-
-                                return@run null
-                            }
-
-                            prfOutput = derivedOutput
-
-                            Logger.d {
-                                "GetAssertion PRF: derived ${if (derivedOutput.output2 != null) 2 else 1} output(s)"
-                            }
-
-                            // Concatenate output1 [|| output2] for legacy authData embedding.
-
-                            // The typed outputs stay owned here and are erased in the finalizer.
-
-                            derivedOutput.output1 + (derivedOutput.output2 ?: byteArrayOf())
-                        }
-
-                        // Legacy flat ByteArray format (32 or 64 bytes)
-
-                        else -> hmacSecretProcessor.process(selectedCredId, extData)
-                    }
-                }
-
-            // Extend authData with extensions CBOR if hmac-secret output is present
-
-            finalAuthData =
-
-                if (hmacOutput != null) {
-                    val extMap = hmacSecretProcessor.buildAuthDataExtensions(hmacOutput)
-
-                    if (extMap != null) {
-                        // Set the ED bit (0x80) in the flags byte (authData[32])
-
-                        extensionAuthData = assertion.authData.clone()
-
-                        val flags = requireNotNull(extensionAuthData)[AUTH_DATA_FLAGS_INDEX].toInt()
-
-                        requireNotNull(extensionAuthData)[AUTH_DATA_FLAGS_INDEX] = (flags or FLAG_ED_BIT).toByte()
-
-                        // Append CBOR-encoded extensions to authData
-
-                        extensionCbor = cborCodec.encodeToFido2Format(extMap.mapKeys { it.key })
-
-                        requireNotNull(extensionAuthData) + requireNotNull(extensionCbor)
-                    } else {
-                        assertion.authData
-                    }
-                } else {
-                    assertion.authData
-                }
-
             // 0x02 — authData (with optional extension data)
 
-            responseMap[RESP_AUTH_DATA] = requireNotNull(finalAuthData)
+            responseMap[RESP_AUTH_DATA] = assertion.authData
 
             // 0x03 — DER-encoded ECDSA signature: raw bytes
 
@@ -810,17 +687,7 @@ class Ctap2GetAssertionHandler(
             responseUserTextOwners.forEach(SensitiveCredentialText::erase)
             responseUserTextOwners.clear()
 
-            prfOutput?.clear()
-
-            hmacOutput?.fill(0)
-
-            extensionCbor?.fill(0)
-
             responseCredentialId?.fill(0)
-
-            extensionAuthData?.fill(0)
-
-            if (finalAuthData !== assertion.authData) finalAuthData?.fill(0)
         }
     }
 }

@@ -275,7 +275,7 @@ class BluetoothHidCallbackCoordinatorTest {
         }
 
     /** A delayed request rechecks both bond state and lifecycle at execution time. */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @CsvSource("true,true,true", "true,false,false", "false,true,false", "false,false,false")
     @Req("FR-HID-010", "FR-HID-020")
     fun `delayed connect requires advertising and a completed bond`(
@@ -327,7 +327,7 @@ class BluetoothHidCallbackCoordinatorTest {
         }
 
     /** ACL events must be both eligible hosts and bonded while the app is advertising. */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @CsvSource(
         "computer,bonded,true,true",
         "unknown,bonded,true,true",
@@ -425,7 +425,7 @@ class BluetoothHidCallbackCoordinatorTest {
         }
 
     /** Newly bonded devices initiate a delayed request only if advertising with no pending host. */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @CsvSource("true,12,true", "false,12,false", "true,10,false", "true,11,false")
     @Req("FR-HID-010", "FR-HID-020")
     fun `bond broadcast without pending host schedules only eligible reconnect`(
@@ -447,7 +447,7 @@ class BluetoothHidCallbackCoordinatorTest {
     }
 
     /** Permission failures must never turn a host with unreadable trust state into an admitted session. */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @ValueSource(booleans = [false, true])
     @Req("FR-HID-010", "FR-HID-020")
     fun `unreadable bond rejects admission even when platform disconnect fails`(disconnectFails: Boolean) =
@@ -517,7 +517,7 @@ class BluetoothHidCallbackCoordinatorTest {
         }
 
     /** Registration reports one typed outcome and tolerates repeated or canceled callbacks. */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @CsvSource("true,false", "false,false", "true,true", "false,true")
     @Req("FR-HID-010", "FR-HID-020")
     fun `registration callback respects confirmation failure and canceled ownership`(
@@ -604,7 +604,7 @@ class BluetoothHidCallbackCoordinatorTest {
         }
 
     /** A stale plugged-host hint must be disconnected without being admitted as the active host. */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @CsvSource("true,false", "true,true", "false,false")
     @Req("FR-HID-010", "FR-HID-020")
     fun `registration plugged host is not admitted even if stale disconnect fails`(
@@ -627,7 +627,7 @@ class BluetoothHidCallbackCoordinatorTest {
     }
 
     /** GET_REPORT returns the fixed wire report and tolerates a missing proxy or permission loss. */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @ValueSource(strings = ["available", "missing", "denied"])
     @Req("FR-HID-010", "FR-HID-020")
     fun `report readback preserves the session on missing or denied driver`(mode: String) =

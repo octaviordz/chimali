@@ -2,8 +2,6 @@ package com.chimali.fido2.ctap2
 
 import com.chimali.fido2.bluetooth.HidReportParser
 import com.chimali.fido2.data.crypto.CborCodec
-import com.chimali.fido2.data.crypto.HmacSecretProcessor
-import com.chimali.fido2.data.crypto.PrfKeyDerivation
 import com.chimali.fido2.domain.service.CeremonyLock
 import com.chimali.fido2.domain.usecase.GetAssertionUseCase
 import com.chimali.fido2.presentation.navigation.Fido2UiEventBus
@@ -22,8 +20,6 @@ class Ctap2GetAssertionLockTest {
 
     private val getAssertionUseCase = mockk<GetAssertionUseCase>()
     private val cborCodec = mockk<CborCodec>()
-    private val hmacSecretProcessor = mockk<HmacSecretProcessor>()
-    private val prfKeyDerivation = mockk<PrfKeyDerivation>()
     private val hidReportParser = mockk<HidReportParser>()
     private val uiEventBus = mockk<Fido2UiEventBus>(relaxed = true)
     private val ceremonyLock = mockk<CeremonyLock>()
@@ -31,8 +27,6 @@ class Ctap2GetAssertionLockTest {
     private val handler =
         Ctap2GetAssertionHandler(
             cborCodec = cborCodec,
-            hmacSecretProcessor = hmacSecretProcessor,
-            prfKeyDerivation = prfKeyDerivation,
             hidReportParser = hidReportParser,
             uiEventBus = uiEventBus,
             getAssertionUseCase = getAssertionUseCase,

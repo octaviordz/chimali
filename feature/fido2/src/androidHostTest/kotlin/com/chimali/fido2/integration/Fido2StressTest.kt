@@ -179,6 +179,7 @@ class Fido2StressTest {
                 selectCredentialUseCase = selectCredentialUseCase,
                 cryptoService = cryptoService,
                 clientDataHashService = clientDataHashService,
+                assertionExtensionOutputProvider = mockk(relaxed = true),
             )
     }
 

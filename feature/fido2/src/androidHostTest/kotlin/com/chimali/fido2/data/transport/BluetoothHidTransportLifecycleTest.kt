@@ -420,7 +420,7 @@ internal abstract class BluetoothHidTransportLifecycleTestSupport {
                     "5" to mapOf("uv" to true),
                 )
             val parser = reportParser
-            val handler = Ctap2GetAssertionHandler(codec, mockk(), mockk(), parser, bus, useCase, lock)
+            val handler = Ctap2GetAssertionHandler(codec, parser, bus, useCase, lock)
             every { responses.errorResponse(any(), 0x2F.toByte()) } returns listOf(byteArrayOf(0x2F))
             every { responses.keepAliveResponse(any(), any()) } returns listOf(byteArrayOf(0x3B))
             if (useRealWrapper) {

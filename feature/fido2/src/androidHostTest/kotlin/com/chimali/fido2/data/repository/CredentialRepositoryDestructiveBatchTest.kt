@@ -266,6 +266,27 @@ class CredentialRepositoryDestructiveBatchTest {
     /** @see NFR-SEC-041 and TR-AUTH-031 */
     @Req("NFR-SEC-041", "TR-AUTH-031")
     @Test
+    fun `observer failure after batch admission erases the admitted credential`() =
+        runTest {
+            val sourceRow = row.copyRow()
+            val hydrated = mutableListOf<PasskeyCredential>()
+            repository.onDestructiveCredentialCreatedForTest = { credential ->
+                hydrated += credential
+                error("synthetic observer failure")
+            }
+            every { passkeyDao.getAllCredentials() } returns flowOf(listOf(sourceRow))
+
+            assertFailsWith<IllegalStateException> { repository.deleteAllCredentials() }
+
+            assertRowErased(sourceRow)
+            assertEquals(1, hydrated.size)
+            hydrated.forEach(::assertCredentialErased)
+            coVerify(exactly = 0) { passkeyDao.deleteCredential(credential.id) }
+        }
+
+    /** @see NFR-SEC-041 and TR-AUTH-031 */
+    @Req("NFR-SEC-041", "TR-AUTH-031")
+    @Test
     fun `empty storage succeeds and expiry cleanup deletes only expired records`() =
         runTest {
             assertIs<Outcome.Success<*>>(repository.resetAuthenticator())

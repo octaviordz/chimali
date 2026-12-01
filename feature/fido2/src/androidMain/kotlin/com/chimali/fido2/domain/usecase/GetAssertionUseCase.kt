@@ -9,8 +9,10 @@ import com.chimali.core.common.result.getOrElse
 import com.chimali.core.domain.model.CredentialKeyDescriptor
 import com.chimali.core.domain.model.CredentialProtectionPolicy
 import com.chimali.core.domain.model.CredentialSummary
+import com.chimali.fido2.data.crypto.AssertionExtensionOutputProvider
 import com.chimali.fido2.data.crypto.ClientDataHashService
 import com.chimali.fido2.data.crypto.Fido2CryptoService
+import com.chimali.fido2.data.crypto.HmacSecretProcessor
 import com.chimali.fido2.domain.model.AssertionObject
 import com.chimali.fido2.domain.model.GetAssertionOptions
 import com.chimali.fido2.domain.model.PublicKeyCredentialDescriptor
@@ -51,8 +53,10 @@ class GetAssertionUseCase(
     private val selectCredentialUseCase: SelectCredentialUseCase,
     private val cryptoService: Fido2CryptoService,
     private val clientDataHashService: ClientDataHashService,
+    private val assertionExtensionOutputProvider: AssertionExtensionOutputProvider,
 ) {
     internal var onRpIdHashCreatedForTest: ((ByteArray) -> Unit)? = null
+    internal var onBaseAuthDataCreatedForTest: ((ByteArray) -> Unit)? = null
     internal var onAuthDataCreatedForTest: ((ByteArray) -> Unit)? = null
 
     companion object {
@@ -61,6 +65,8 @@ class GetAssertionUseCase(
         private const val MAX_AUTHENTICATOR_COUNTER = 0xFFFF_FFFFL
         private const val FLAG_USER_PRESENT = 0x01
         private const val FLAG_USER_VERIFIED = 0x04
+        private const val FLAG_EXTENSION_DATA = 0x80
+        private const val AUTH_DATA_FLAGS_INDEX = 32
 
         private const val COUNTER_BYTE_3_SHIFT = 24
         private const val COUNTER_BYTE_2_SHIFT = 16
@@ -176,7 +182,9 @@ class GetAssertionUseCase(
                     rpIdOwner.erase()
                 }
             var ownedAuthData: ByteArray? = null
+            var ownedBaseAuthData: ByteArray? = null
             var ownedSignature: ByteArray? = null
+            var extensionCbor: ByteArray? = null
             var outputReleased = false
             try {
                 onRpIdHashCreatedForTest?.invoke(rpIdHash)
@@ -192,12 +200,32 @@ class GetAssertionUseCase(
                     return Outcome.Error(DomainError.DatabaseError(COUNTER_OUT_OF_RANGE))
                 }
                 val newSignCount = signCount + 1
-                val authData =
+                val baseAuthData =
                     buildAuthData(
                         rpIdHash = rpIdHash,
                         userVerified = userVerificationPerformed,
                         signCount = newSignCount,
                     )
+                ownedBaseAuthData = baseAuthData
+                onBaseAuthDataCreatedForTest?.invoke(baseAuthData)
+                extensionCbor =
+                    if (options.extensions?.containsKey(HmacSecretProcessor.EXTENSION_KEY) == true) {
+                        assertionExtensionOutputProvider.encode(options, selectedSummary.credentialId)
+                    } else {
+                        null
+                    }
+                val authData =
+                    if (extensionCbor != null) {
+                        baseAuthData[AUTH_DATA_FLAGS_INDEX] =
+                            (baseAuthData[AUTH_DATA_FLAGS_INDEX].toInt() or FLAG_EXTENSION_DATA).toByte()
+                        (baseAuthData + requireNotNull(extensionCbor)).also {
+                            baseAuthData.fill(0)
+                            ownedBaseAuthData = null
+                        }
+                    } else {
+                        ownedBaseAuthData = null
+                        baseAuthData
+                    }
                 ownedAuthData = authData
                 onAuthDataCreatedForTest?.invoke(authData)
 
@@ -234,15 +262,18 @@ class GetAssertionUseCase(
                         user = null,
                         numberOfCredentials = if (authorizedCandidates.size > 1) authorizedCandidates.size else null,
                     )
+                val success = Outcome.Success(assertion)
                 Logger.d { "Assertion completed" }
                 outputReleased = true
-                return Outcome.Success(assertion)
+                return success
             } finally {
                 rpIdHash.fill(0)
                 if (!outputReleased) {
                     ownedSignature?.fill(0)
                     ownedAuthData?.fill(0)
                 }
+                ownedBaseAuthData?.fill(0)
+                extensionCbor?.fill(0)
             }
         } finally {
             if (prefetchedCandidates == null) candidates.forEach(CredentialSummary::eraseSensitiveText)

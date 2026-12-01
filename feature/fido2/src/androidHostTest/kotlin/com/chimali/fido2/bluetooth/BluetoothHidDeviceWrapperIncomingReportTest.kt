@@ -435,7 +435,7 @@ class BluetoothHidDeviceWrapperIncomingReportTest {
     }
 
     /** Real wrapper session transitions erase abandoned queue owners before notifying the transport. */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @ValueSource(
         strings = [
             "adapter-off", "profile-lost", "registration-lost", "registration-renewed", "unplug",
@@ -482,7 +482,7 @@ class BluetoothHidDeviceWrapperIncomingReportTest {
     }
 
     /** A canceled pending bond must not resurrect a session after its platform lifetime ended. */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @ValueSource(strings = ["adapter-off", "profile-lost", "registration-lost", "unregister", "close", "error"])
     @Req("FR-HID-010", "FR-HID-020")
     fun `late bond completion after callback session loss cannot admit a host`(event: String) {
@@ -541,7 +541,7 @@ class BluetoothHidDeviceWrapperIncomingReportTest {
     }
 
     /** Android report callbacks must use the same active-host admission and copy boundary. */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @ValueSource(strings = ["set", "interrupt"])
     @Req("FR-HID-010", "FR-HID-020")
     fun `platform report callback admits only active host and borrows input`(kind: String) {

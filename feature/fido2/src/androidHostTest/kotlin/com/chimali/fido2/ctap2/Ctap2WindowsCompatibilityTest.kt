@@ -6,8 +6,6 @@ import com.chimali.core.domain.valueobject.CredentialId
 import com.chimali.fido2.bluetooth.CtapHidMessage
 import com.chimali.fido2.bluetooth.HidReportParser
 import com.chimali.fido2.data.crypto.CborCodec
-import com.chimali.fido2.data.crypto.HmacSecretProcessor
-import com.chimali.fido2.data.crypto.PrfKeyDerivation
 import com.chimali.fido2.domain.model.AssertionObject
 import com.chimali.fido2.domain.model.PublicKeyCredentialDescriptor
 import com.chimali.fido2.domain.usecase.GetAssertionUseCase
@@ -61,9 +59,7 @@ class Ctap2WindowsCompatibilityTest {
     @Test
     fun `test Ctap2GetAssertionHandler serializes authData and signature as raw CBOR byte strings`() =
         runTest {
-            val mockHmacProcessor = trackMock(mockk<HmacSecretProcessor>())
             val mockEventBus = trackMock(mockk<Fido2UiEventBus>())
-            val mockPrfDerivation = trackMock(mockk<PrfKeyDerivation>())
             val mockGetAssertionUseCase = trackMock(mockk<GetAssertionUseCase>())
 
             val mockLock = trackMock(mockk<com.chimali.fido2.domain.service.CeremonyLock>(relaxed = true))
@@ -72,8 +68,6 @@ class Ctap2WindowsCompatibilityTest {
             val handler =
                 Ctap2GetAssertionHandler(
                     cborCodec = cborCodec,
-                    hmacSecretProcessor = mockHmacProcessor,
-                    prfKeyDerivation = mockPrfDerivation,
                     hidReportParser = realHidParser,
                     uiEventBus = mockEventBus,
                     getAssertionUseCase = mockGetAssertionUseCase,
@@ -121,9 +115,6 @@ class Ctap2WindowsCompatibilityTest {
 
             val dummyAssertion = createDummyAssertion(dummyCredIdBytes, rawAuthData, rawSignature)
 
-            // Mock HmacProcessor to pass through
-            every { mockHmacProcessor.isPresent(any()) } returns false
-            coEvery { mockHmacProcessor.process(any(), any()) } returns null
             coEvery { mockGetAssertionUseCase.invokeHeadless(any(), listOf(candidate)) } returns
                 Outcome.Success(dummyAssertion)
 

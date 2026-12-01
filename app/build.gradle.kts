@@ -92,6 +92,15 @@ android {
             )
             testProguardFiles("proguard-rules-test.pro")
         }
+        create("benchmark") {
+            // Macrobenchmarks must measure a non-debuggable, release-derived target.
+            // The isolated package suffix prevents installing over a user's Chimali app.
+            initWith(getByName("release"))
+            applicationIdSuffix = ".benchmark"
+            matchingFallbacks += listOf("release")
+            signingConfig = signingConfigs["debug"]
+            isDebuggable = false
+        }
         create("diagnosticRelease") {
             // Production Application graph with an isolated package identity for configured
             // writer instrumentation; this variant is never used as a product delivery build.
@@ -196,6 +205,7 @@ dependencies {
     debugImplementation(libs.leakcanary.android)
     // shrunkDebug is the disposable instrumentation target variant, never the production release.
     add("shrunkDebugImplementation", libs.leakcanary.android)
+    add("benchmarkImplementation", libs.androidx.profileinstaller)
     androidTestImplementation(libs.leakcanary.android.instrumentation)
 }
 

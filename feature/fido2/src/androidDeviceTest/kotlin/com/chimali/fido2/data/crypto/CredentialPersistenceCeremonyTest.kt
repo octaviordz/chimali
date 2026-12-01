@@ -178,6 +178,7 @@ class CredentialPersistenceCeremonyTest {
                         selectCredentialUseCase = SelectCredentialUseCase(),
                         cryptoService = crypto,
                         clientDataHashService = ClientDataHashService(),
+                        assertionExtensionOutputProvider = AssertionExtensionOutputProvider(),
                     )
 
                 algorithmIds.forEachIndexed { index, algorithmId ->
@@ -393,6 +394,7 @@ class CredentialPersistenceCeremonyTest {
                         selectCredentialUseCase = SelectCredentialUseCase(),
                         cryptoService = crypto,
                         clientDataHashService = clientDataHashService,
+                        assertionExtensionOutputProvider = AssertionExtensionOutputProvider(),
                     )
                 val assertionResult =
                     provider.withSessionOwner(ownerKind = MasterSeedOwnerKind.AUTHENTICATOR) {

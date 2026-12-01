@@ -3,6 +3,8 @@ package com.chimali.di
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.chimali.ChimaliApplication
+import com.chimali.core.clipboard.AndroidClipboardManagerService
+import com.chimali.core.clipboard.ClipboardManagerService
 import com.chimali.core.clipboard.di.ClipboardModule
 import com.chimali.core.common.di.DispatchersModule
 import com.chimali.core.common.di.dataStoreModule
@@ -27,7 +29,6 @@ import com.chimali.fido2.di.Fido2Module
 import java.util.UUID
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -62,9 +63,10 @@ class VaultPasskeyWiringTest {
                     modules(modulesInOrder)
                 }
             try {
-                // Loading validates that order cannot overwrite qualified definitions. Do not
-                // instantiate stores here: the application graph owns the same DataStore file.
-                assertNotNull(isolated.koin)
+                // Resolve a production platform binding in both module orders, and avoid
+                // instantiating stores that would use the application's DataStore file.
+                val clipboard = isolated.koin.get<ClipboardManagerService>()
+                assertTrue(clipboard is AndroidClipboardManagerService)
             } finally {
                 isolated.close()
             }

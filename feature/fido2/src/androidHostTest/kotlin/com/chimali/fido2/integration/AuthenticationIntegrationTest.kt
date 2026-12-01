@@ -155,7 +155,7 @@ class AuthenticationIntegrationTest {
     // ── Init → AwaitingUserConsent ────────────────────────────────────────────
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @ValueSource(strings = ["cancel", "external-cancel", "external-error"])
     fun `ended authentication prompt cannot affect a fresh transport request`(mode: String) =
         runTest {
@@ -236,7 +236,7 @@ class AuthenticationIntegrationTest {
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @ValueSource(strings = ["success", "error", "verification-failed"])
     @OptIn(InternalForInheritanceCoroutinesApi::class)
     fun `competing terminal response prevents stale authentication result`(mode: String) =
@@ -316,7 +316,7 @@ class AuthenticationIntegrationTest {
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
-    @ParameterizedTest
+    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
     @ValueSource(strings = ["success", "cancel", "replacement", "teardown"])
     fun `selected assertion copy is erased without erasing its borrowed CTAP source`(terminal: String) =
         runTest {

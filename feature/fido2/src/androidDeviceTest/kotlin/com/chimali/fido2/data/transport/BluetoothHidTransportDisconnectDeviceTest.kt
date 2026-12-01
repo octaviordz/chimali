@@ -22,12 +22,11 @@ import com.chimali.fido2.bluetooth.HidReportParser
 import com.chimali.fido2.ctap2.Ctap2GetAssertionHandler
 import com.chimali.fido2.ctap2.Ctap2MakeCredentialHandler
 import com.chimali.fido2.ctap2.Ctap2ResponseBuilder
+import com.chimali.fido2.data.crypto.AssertionExtensionOutputProvider
 import com.chimali.fido2.data.crypto.CborCodec
 import com.chimali.fido2.data.crypto.ClientDataHashService
 import com.chimali.fido2.data.crypto.Fido2CryptoService
-import com.chimali.fido2.data.crypto.HmacSecretProcessor
 import com.chimali.fido2.data.crypto.PostQuantumCrypto
-import com.chimali.fido2.data.crypto.PrfKeyDerivation
 import com.chimali.fido2.data.crypto.WalletMasterSeedProvider
 import com.chimali.fido2.domain.coordinator.PairedDeviceEventCoordinator
 import com.chimali.fido2.domain.model.UserVerificationRequirement as RequestUserVerificationRequirement
@@ -124,8 +123,6 @@ class BluetoothHidTransportDisconnectDeviceTest {
             val uiEventBus = Fido2UiEventBus()
             val parser = HidReportParser()
             val cborCodec = CborCodec()
-            val hmacSecretProcessor = HmacSecretProcessor(provider)
-            val prfKeyDerivation = PrfKeyDerivation(hmacSecretProcessor)
             val ceremonyLock = CeremonyLock()
             val crypto = Fido2CryptoService(HdkP256, provider, PostQuantumCrypto(), Dispatchers.Default)
             val assertionUseCase =
@@ -135,12 +132,11 @@ class BluetoothHidTransportDisconnectDeviceTest {
                     selectCredentialUseCase = SelectCredentialUseCase(),
                     cryptoService = crypto,
                     clientDataHashService = ClientDataHashService(),
+                    assertionExtensionOutputProvider = AssertionExtensionOutputProvider(),
                 )
             val assertionHandler =
                 Ctap2GetAssertionHandler(
                     cborCodec = cborCodec,
-                    hmacSecretProcessor = hmacSecretProcessor,
-                    prfKeyDerivation = prfKeyDerivation,
                     hidReportParser = parser,
                     uiEventBus = uiEventBus,
                     getAssertionUseCase = assertionUseCase,

@@ -400,15 +400,14 @@ class BluetoothHidDeviceWrapper(
                                     "getProfileProxy returned true - waiting for onServiceConnected callback..."
                                 }
                             }
-                        } catch (e: SecurityException) {
-                            Logger.e(
-                                e,
-                            ) { "SecurityException in getProfileProxy - missing BLUETOOTH_CONNECT permission?" }
+                        } catch (_: SecurityException) {
+                            // Platform exception details can flow to other logger sinks and
+                            // callers. Keep only a fixed diagnostic and a cause-free domain error.
+                            Logger.e { "getProfileProxy denied by Bluetooth permission" }
                             cont.resume(
                                 Result.failure(
                                     Fido2Exception.BluetoothPermissionDenied(
                                         "Bluetooth permission denied",
-                                        e,
                                     ),
                                 ),
                             )
@@ -556,13 +555,12 @@ class BluetoothHidDeviceWrapper(
                                     )
                                 Logger.i { "registerApp() framework return value: $isCallSuccessful" }
                                 isCallSuccessful
-                            } catch (e: SecurityException) {
-                                Logger.e { "SecurityException in registerApp" }
+                            } catch (_: SecurityException) {
+                                Logger.e { "registerApp denied by Bluetooth permission" }
                                 cont.resume(
                                     Result.failure(
                                         Fido2Exception.BluetoothPermissionDenied(
                                             "BLUETOOTH_ADVERTISE permission denied",
-                                            e,
                                         ),
                                     ),
                                 )
@@ -642,11 +640,10 @@ class BluetoothHidDeviceWrapper(
             val isUnregistrationSuccessful = hid.unregisterApp()
             Logger.d { "unregisterApp() result: $isUnregistrationSuccessful" }
             null
-        } catch (e: SecurityException) {
+        } catch (_: SecurityException) {
             Logger.e { "unregisterApp() denied by Bluetooth permission before app registration" }
             Fido2Exception.BluetoothPermissionDenied(
                 "Bluetooth permission denied while clearing stale HID registration",
-                e,
             )
         } catch (_: IllegalStateException) {
             Logger.w { "unregisterApp() threw (non-fatal, proceeding with registerApp)" }

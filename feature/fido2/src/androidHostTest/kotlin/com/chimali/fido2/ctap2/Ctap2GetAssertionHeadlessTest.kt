@@ -4,8 +4,6 @@ import com.chimali.core.common.result.Outcome
 import com.chimali.core.domain.model.CredentialSummary
 import com.chimali.fido2.bluetooth.HidReportParser
 import com.chimali.fido2.data.crypto.CborCodec
-import com.chimali.fido2.data.crypto.HmacSecretProcessor
-import com.chimali.fido2.data.crypto.PrfKeyDerivation
 import com.chimali.fido2.domain.model.AssertionObject
 import com.chimali.fido2.domain.service.CeremonyLock
 import com.chimali.fido2.domain.usecase.GetAssertionUseCase
@@ -34,8 +32,6 @@ class Ctap2GetAssertionHeadlessTest {
 
     private val getAssertionUseCase = mockk<GetAssertionUseCase>()
     private val cborCodec = mockk<CborCodec>()
-    private val hmacSecretProcessor = mockk<HmacSecretProcessor>()
-    private val prfKeyDerivation = mockk<PrfKeyDerivation>()
     private val hidReportParser = mockk<HidReportParser>()
     private val uiEventBus = mockk<Fido2UiEventBus>(relaxed = true)
     private val ceremonyLock = mockk<CeremonyLock>(relaxed = true)
@@ -43,8 +39,6 @@ class Ctap2GetAssertionHeadlessTest {
     private val handler =
         Ctap2GetAssertionHandler(
             cborCodec = cborCodec,
-            hmacSecretProcessor = hmacSecretProcessor,
-            prfKeyDerivation = prfKeyDerivation,
             hidReportParser = hidReportParser,
             uiEventBus = uiEventBus,
             getAssertionUseCase = getAssertionUseCase,
@@ -63,8 +57,6 @@ class Ctap2GetAssertionHeadlessTest {
         clearMocks(
             getAssertionUseCase,
             cborCodec,
-            hmacSecretProcessor,
-            prfKeyDerivation,
             hidReportParser,
             uiEventBus,
             ceremonyLock,
@@ -101,7 +93,6 @@ class Ctap2GetAssertionHeadlessTest {
             coEvery { getAssertionUseCase.findCandidateSummaries(any()) } returns listOf(candidate)
             coEvery { getAssertionUseCase.invokeHeadless(any(), listOf(candidate)) } returns
                 Outcome.Success(assertionObject)
-            coEvery { hmacSecretProcessor.isPresent(any()) } returns false
             coEvery { cborCodec.encodeToFido2Format(any<Map<String, Any>>()) } returns
                 own(byteArrayOf(0x00)) // Dummy response
             every { hidReportParser.encodeResponse(any()) } returns listOf(own(byteArrayOf(0x00)))

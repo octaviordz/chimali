@@ -1,15 +1,25 @@
 package com.chimali.core.common
 
 import android.app.Application
+import android.content.pm.ApplicationInfo
 import co.touchlab.kermit.LogWriter
 import co.touchlab.kermit.Logger
 import co.touchlab.kermit.Severity
 import com.chimali.core.common.annotation.Req
+import io.mockk.every
+import io.mockk.mockk
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class BuildVariantPrivacyTest {
+    object ApplicationActivityThread {
+        var application: Application? = null
+
+        @JvmStatic
+        fun currentApplication(): Application? = application
+    }
+
     class InvocationFailureActivityThread {
         private constructor()
 
@@ -30,6 +40,25 @@ class BuildVariantPrivacyTest {
     }
 
     class MissingMethodActivityThread
+
+    @Test
+    @Req("NFR-SEC-030", "FR-008", "FR-009")
+    fun `debug classification follows Android application flags`() {
+        val application = mockk<Application>()
+        val info = ApplicationInfo()
+        every { application.applicationInfo } returns info
+
+        try {
+            info.flags = ApplicationInfo.FLAG_DEBUGGABLE
+            ApplicationActivityThread.application = application
+            assertTrue(determineAndroidDebugFlag { ApplicationActivityThread::class.java })
+
+            info.flags = 0
+            assertFalse(determineAndroidDebugFlag { ApplicationActivityThread::class.java })
+        } finally {
+            ApplicationActivityThread.application = null
+        }
+    }
 
     @Test
     @Req("NFR-SEC-030", "FR-008", "FR-009")
