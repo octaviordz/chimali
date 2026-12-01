@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="11" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-01T02:44:44" hostname="localhost">
+  <testsuite name="com.chimali.CredentialCryptoProviderTest" tests="3" failures="0" errors="0" skipped="0" time="0.307" timestamp="2026-12-01T02:44:44" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="es256PublicKeyRoundTripAndSignature" classname="com.chimali.CredentialCryptoProviderTest" time="0.125" />
+    <testcase name="ed25519PublicKeyRoundTripAndSignature" classname="com.chimali.CredentialCryptoProviderTest" time="0.057" />
+    <testcase name="mlDsa65PublicKeyRoundTripAndSignature" classname="com.chimali.CredentialCryptoProviderTest" time="0.125" />
+  </testsuite>
+  <testsuite name="com.chimali.LeakCanaryMnemonicOwnerTest" tests="1" failures="0" errors="0" skipped="0" time="1.743" timestamp="2026-12-01T02:44:44" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects" classname="com.chimali.LeakCanaryMnemonicOwnerTest" time="1.743" />
+  </testsuite>
+  <testsuite name="com.chimali.ProductionAppProcessRestartTest" tests="2" failures="0" errors="0" skipped="0" time="0.011" timestamp="2026-12-01T02:44:44" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="recoverAndSignInFreshProductionAppProcess" classname="com.chimali.ProductionAppProcessRestartTest" time="0.005" />
+    <testcase name="registerSyntheticCredentialInProductionAppProcess" classname="com.chimali.ProductionAppProcessRestartTest" time="0.006" />
+  </testsuite>
+  <testsuite name="com.chimali.StartupTest" tests="1" failures="0" errors="0" skipped="0" time="1.421" timestamp="2026-12-01T02:44:44" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="appCreatesAndAttachesComposeContentOnStartup" classname="com.chimali.StartupTest" time="1.421" />
+  </testsuite>
+  <testsuite name="com.chimali.WalletSessionMemoryPressureCallbackTest" tests="1" failures="0" errors="0" skipped="0" time="0.060" timestamp="2026-12-01T02:44:44" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="severeAndroidTrimCallbacksFenceTheProductionWalletGeneration" classname="com.chimali.WalletSessionMemoryPressureCallbackTest" time="0.060" />
+  </testsuite>
+  <testsuite name="com.chimali.di.VaultPasskeyWiringTest" tests="3" failures="0" errors="0" skipped="0" time="1.147" timestamp="2026-12-01T02:44:44" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="productionGraphKeepsVaultAndPasskeyAggregatesQualified" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.151" />
+    <testcase name="productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.010" />
+    <testcase name="productionGraphPersistsVaultTypesAndPasskeyIndependently" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.986" />
+  </testsuite>
+</testsuites>
