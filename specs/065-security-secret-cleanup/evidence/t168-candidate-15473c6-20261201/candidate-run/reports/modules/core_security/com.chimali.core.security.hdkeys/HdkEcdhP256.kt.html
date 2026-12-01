@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HdkEcdhP256.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">security</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.security.hdkeys</a> &gt; <span class="el_source">HdkEcdhP256.kt</span></div><h1>HdkEcdhP256.kt</h1><pre class="source lang-java linenums">package com.chimali.core.security.hdkeys
+
+import com.chimali.core.security.api.HdkKeyPair
+import com.chimali.core.security.api.HdkManager
+import com.chimali.core.security.api.HdkResult
+import java.math.BigInteger
+import java.security.MessageDigest
+import java.security.SecureRandom
+import org.bouncycastle.math.ec.ECPoint
+import org.koin.core.annotation.Single
+
+/**
+ * HDK-ECDH-P256 instantiation as defined in draft-dijkhuis-cfrg-hdkeys-06.
+ *
+ * This is the RECOMMENDED instantiation using:
+ * - G: NIST P-256 (secp256r1)
+ * - H: SHA-256
+ * - BL: Multiplicative blinding
+ * - KEM: DHKEM(P-256, HKDF-SHA256)
+ *
+ * Implements [HdkManager] for integration with the Chimali security module.
+ */
+<span class="fc" id="L23">@Single</span>
+class HdkEcdhP256 : HdkManager {
+    companion object {
+        /**
+         * Application-level instantiation label used in [createContext] per §2.3 of
+         * `draft-dijkhuis-cfrg-hdkeys-06`.
+         *
+         * **T168 verification note**: §4.1 of the spec defines only `DST = &quot;ECDH Key Blind&quot;`
+         * for the HDK-ECDH-P256 concrete instantiation; it does **not** prescribe an `ID` value.
+         * The `ID` used in `CreateContext` (§2.3) is an application-level choice. The value
+         * `&quot;HDK-ECDH-P256-v1&quot;` is a stable, self-describing label that uniquely identifies
+         * this instantiation. It MUST NOT be changed without regenerating all KAT vectors
+         * (T172) and all derived credentials, as it is baked into the `DeriveSalt` preimage.
+         */
+<span class="pc" id="L37">        val ID = &quot;HDK-ECDH-P256-v1&quot;.toByteArray(Charsets.US_ASCII)</span>
+
+        /** Seed length in bytes (= SHA-256 output length, per §2.2 Ns). */
+        const val NS = 32
+
+<span class="fc" id="L42">        private val random = SecureRandom()</span>
+    }
+
+    // --- Core HDK Functions (§2.3–2.5) ---
+
+    /**
+     * CreateContext: Builds the per-index context string per §2.3 of
+     * `draft-dijkhuis-cfrg-hdkeys-06`.
+     *
+     * `ctx = ID || I2OSP(index, 4)`
+     *
+     * [ID] is a 16-byte application-level label. [index] is encoded as a 4-byte
+     * big-endian unsigned integer (I2OSP per RFC 8017). The resulting [ctx] is
+     * passed to [deriveSalt] and [MultiplicativeBlinding.deriveBlindingFactor].
+     *
+     * **Index domain (T179)**: The HDK spec defines indices as `uint32` (0–2^32−1).
+     * This implementation natively uses Kotlin's unsigned 32-bit `UInt`.
+     */
+<span class="fc" id="L60">    internal fun createContext(index: UInt): ByteArray = ID + HashToScalar.i2osp(index, HashToScalar.I2OSP_LEN_4)</span>
+
+    /**
+     * DeriveSalt: Derive child salt from parent salt and context.
+     *
+     * Per §2.4 of draft-dijkhuis-cfrg-hdkeys-06:
+     *   salt' = H(salt || ctx)
+     *
+     * Note: [ctx] is produced by [createContext] as `ID || I2OSP(index, 4)` per §2.3.
+     * The [ID] domain separator is already embedded in [ctx] and MUST NOT be
+     * prepended again to the hash input.
+     */
+    override fun deriveSalt(
+        salt: ByteArray,
+        ctx: ByteArray,
+    ): ByteArray {
+<span class="fc" id="L76">        val digest = MessageDigest.getInstance(&quot;SHA-256&quot;)</span>
+<span class="fc" id="L77">        digest.update(salt)</span>
+<span class="fc" id="L78">        digest.update(ctx)</span>
+<span class="fc" id="L79">        return digest.digest()</span>
+    }
+
+    /**
+     * HDK: The main hierarchical deterministic key derivation function.
+     *
+     * Derives a child (pk', salt', bf') from a parent.
+     *
+     * @param index Child index.
+     * @param pk Parent public key.
+     * @param salt Parent salt.
+     * @param bf Parent blinding factor (null for root).
+     * @return Triple of (blinded public key, derived salt, combined blinding factor).
+     */
+<span class="nc" id="L93">    internal fun hdk(</span>
+        index: UInt,
+        pk: ECPoint,
+        salt: ByteArray,
+<span class="nc" id="L97">        bf: BigInteger? = null,</span>
+    ): Triple&lt;ECPoint, ByteArray, BigInteger&gt; {
+<span class="fc" id="L99">        val ctx = createContext(index)</span>
+<span class="fc" id="L100">        val newSalt = deriveSalt(salt, ctx)</span>
+<span class="fc" id="L101">        val bk = MultiplicativeBlinding.deriveBlindKey(salt)</span>
+<span class="fc" id="L102">        val blindedPk = MultiplicativeBlinding.blindPublicKey(pk, bk, ctx)</span>
+<span class="fc" id="L103">        val bf2 = MultiplicativeBlinding.deriveBlindingFactor(bk, ctx)</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">        val combinedBf = if (bf == null) bf2 else MultiplicativeBlinding.combine(bf, bf2)</span>
+<span class="fc" id="L105">        return Triple(blindedPk, newSalt, combinedBf)</span>
+    }
+
+    /**
+     * Fold: Traverse a path of indices, applying HDK at each step.
+     *
+     * Handles both local indices (UInt) for hierarchical derivation.
+     *
+     * @param path List of unsigned integer indices.
+     * @param pk Starting public key.
+     * @param salt Starting salt.
+     * @param bf Starting blinding factor (null for root).
+     * @return Final (pk, salt, bf) after traversing the full path.
+     */
+<span class="fc" id="L119">    internal fun fold(</span>
+        path: List&lt;UInt&gt;,
+        pk: ECPoint,
+        salt: ByteArray,
+<span class="fc" id="L123">        bf: BigInteger? = null,</span>
+    ): Triple&lt;ECPoint, ByteArray, BigInteger&gt; {
+<span class="fc" id="L125">        var currentPk = pk</span>
+<span class="fc" id="L126">        var currentSalt = salt</span>
+<span class="fc" id="L127">        var currentBf = bf</span>
+
+<span class="fc bfc" id="L129" title="All 2 branches covered.">        for (index in path) {</span>
+<span class="fc" id="L130">            val (newPk, newSalt, newBf) = hdk(index, currentPk, currentSalt, currentBf)</span>
+<span class="fc" id="L131">            currentPk = newPk</span>
+<span class="fc" id="L132">            currentSalt = newSalt</span>
+<span class="fc" id="L133">            currentBf = newBf</span>
+        }
+
+<span class="fc" id="L136">        return Triple(currentPk, currentSalt, currentBf!!)</span>
+    }
+
+    // --- HdkManager Interface Implementation ---
+
+    override fun generateSeed(): ByteArray {
+<span class="fc" id="L142">        val seed = ByteArray(NS)</span>
+<span class="fc" id="L143">        random.nextBytes(seed)</span>
+<span class="fc" id="L144">        return seed</span>
+    }
+
+    override fun generateDeviceKeyPair(): HdkKeyPair {
+<span class="fc" id="L148">        val (sk, pk) = P256Group.generateKeyPair()</span>
+<span class="fc" id="L149">        return HdkKeyPair(</span>
+<span class="fc" id="L150">            privateKey = P256Group.serializeScalar(sk),</span>
+<span class="fc" id="L151">            publicKey = P256Group.serializeElement(pk),</span>
+        )
+    }
+
+    override fun deriveHdk(
+        devicePublicKey: ByteArray,
+        seed: ByteArray,
+        path: List&lt;UInt&gt;,
+    ): HdkResult {
+        // §2.2: Seed MUST be exactly Ns = 32 bytes.
+<span class="fc bfc" id="L161" title="All 4 branches covered.">        require(seed.size == NS) {</span>
+<span class="fc" id="L162">            &quot;HDK seed must be exactly $NS bytes (Ns per §2.2); got ${seed.size}&quot;</span>
+        }
+        // Note: index non-negativity is securely guaranteed by the signature's UInt type.
+<span class="fc" id="L165">        val pk = P256Group.deserializeElement(devicePublicKey)</span>
+<span class="fc" id="L166">        val (derivedPk, derivedSalt, derivedBf) = fold(path, pk, seed)</span>
+<span class="fc" id="L167">        return HdkResult(</span>
+<span class="fc" id="L168">            publicKey = P256Group.serializeElement(derivedPk),</span>
+<span class="fc" id="L169">            salt = derivedSalt,</span>
+<span class="fc" id="L170">            blindingFactor = P256Group.serializeScalar(derivedBf),</span>
+        )
+    }
+
+    override fun blindPrivateKey(
+        devicePrivateKey: ByteArray,
+        blindingFactor: ByteArray,
+    ): ByteArray {
+        // §3.2.2: Private key must be a valid non-zero P-256 scalar (exactly 32 bytes).
+<span class="fc bfc" id="L179" title="All 4 branches covered.">        require(devicePrivateKey.size == NS) {</span>
+<span class="fc" id="L180">            &quot;Private key must be exactly $NS bytes; got ${devicePrivateKey.size}&quot;</span>
+        }
+<span class="fc" id="L182">        val sk = P256Group.deserializeScalar(devicePrivateKey)</span>
+<span class="fc" id="L183">        val bf = P256Group.deserializeScalar(blindingFactor)</span>
+<span class="fc" id="L184">        val blindedSk = MultiplicativeBlinding.blindPrivateKey(sk, bf)</span>
+<span class="fc" id="L185">        return P256Group.serializeScalar(blindedSk)</span>
+    }
+
+    override fun createBlindedSharedSecret(
+        devicePrivateKey: ByteArray,
+        blindingFactor: ByteArray,
+        readerPublicKey: ByteArray,
+    ): ByteArray {
+<span class="nc" id="L193">        val sk = P256Group.deserializeScalar(devicePrivateKey)</span>
+<span class="nc" id="L194">        val bf = P256Group.deserializeScalar(blindingFactor)</span>
+<span class="nc" id="L195">        val pkReader = P256Group.deserializeElement(readerPublicKey)</span>
+<span class="nc" id="L196">        return MultiplicativeBlinding.blindDh(sk, bf, pkReader)</span>
+    }
+
+    override fun requestRemoteDerivation(salt: ByteArray): ByteArray {
+<span class="nc" id="L200">        val (_, pk) = DhKem.deriveKeyPair(salt)</span>
+<span class="nc" id="L201">        return P256Group.serializeElement(pk)</span>
+    }
+
+    override fun acceptRemoteKey(
+        parentSalt: ByteArray,
+        keyHandle: ByteArray,
+        index: UInt,
+        parentPublicKey: ByteArray,
+        expectedPublicKey: ByteArray,
+    ): HdkResult {
+        // Recover the KEM private key from the parent salt
+<span class="nc" id="L212">        val (skR, _) = DhKem.deriveKeyPair(parentSalt)</span>
+
+        // Decapsulate the key handle to recover the salt
+<span class="nc" id="L215">        val newSalt = DhKem.decap(keyHandle, skR)</span>
+
+        // Derive the new HDK at the given index
+<span class="nc" id="L218">        val parentPk = P256Group.deserializeElement(parentPublicKey)</span>
+<span class="nc" id="L219">        val (derivedPk, derivedSalt, derivedBf) = hdk(index, parentPk, newSalt)</span>
+
+        // Verify the public key matches expectations
+<span class="nc" id="L222">        val expectedPk = P256Group.deserializeElement(expectedPublicKey)</span>
+<span class="nc bnc" id="L223" title="All 2 branches missed.">        require(derivedPk.normalize() == expectedPk.normalize()) {</span>
+<span class="nc" id="L224">            &quot;Derived public key does not match expected public key&quot;</span>
+        }
+
+<span class="nc" id="L227">        return HdkResult(</span>
+<span class="nc" id="L228">            publicKey = P256Group.serializeElement(derivedPk),</span>
+<span class="nc" id="L229">            salt = derivedSalt,</span>
+<span class="nc" id="L230">            blindingFactor = P256Group.serializeScalar(derivedBf),</span>
+        )
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

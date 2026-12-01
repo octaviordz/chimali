@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MultiplicativeBlinding.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">security</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.security.hdkeys</a> &gt; <span class="el_source">MultiplicativeBlinding.kt</span></div><h1>MultiplicativeBlinding.kt</h1><pre class="source lang-java linenums">package com.chimali.core.security.hdkeys
+
+import java.math.BigInteger
+import org.bouncycastle.math.ec.ECPoint
+
+/**
+ * Multiplicative key blinding scheme for HDK-ECDH-P256.
+ *
+ * Implements the BL operations defined in draft-dijkhuis-cfrg-hdkeys-06 §3.2.2
+ * using the multiplicative blinding approach over the P-256 group.
+ *
+ * DST = &quot;ECDH Key Blind&quot; for the HDK-ECDH-P256 instantiation.
+ */
+object MultiplicativeBlinding {
+    /** Domain separation tag for HDK-ECDH-P256 blinding. */
+<span class="pc" id="L16">    val DST = &quot;ECDH Key Blind&quot;.toByteArray(Charsets.US_ASCII)</span>
+
+    /**
+     * DeriveBlindKey: Derive a blind key from input keying material.
+     *
+     * bk = SerializeScalar(HashToScalar(ikm))
+     *
+     * @param ikm Input keying material (typically a salt).
+     * @return Blind key as 32 bytes.
+     */
+    fun deriveBlindKey(ikm: ByteArray): ByteArray {
+<span class="fc" id="L27">        val scalar = HashToScalar.compute(ikm, DST)</span>
+<span class="fc" id="L28">        return P256Group.serializeScalar(scalar)</span>
+    }
+
+    /**
+     * DeriveBlindingFactor: Derive a blinding factor from a blind key and context.
+     *
+     * bf = HashToScalar(bk || 0x00 || ctx)
+     *
+     * @param bk Blind key (32 bytes).
+     * @param ctx Context bytes.
+     * @return Blinding factor as a scalar.
+     */
+    fun deriveBlindingFactor(
+        bk: ByteArray,
+        ctx: ByteArray,
+    ): BigInteger {
+<span class="fc" id="L44">        val input = bk + byteArrayOf(0x00) + ctx</span>
+<span class="fc" id="L45">        return HashToScalar.compute(input, DST)</span>
+    }
+
+    /**
+     * BlindPublicKey: Blind a public key using a blind key and context.
+     *
+     * pk' = ScalarMult(pk, DeriveBlindingFactor(bk, ctx))
+     *
+     * @param pk Public key (EC point).
+     * @param bk Blind key (32 bytes).
+     * @param ctx Context bytes.
+     * @return Blinded public key.
+     */
+    fun blindPublicKey(
+        pk: ECPoint,
+        bk: ByteArray,
+        ctx: ByteArray,
+    ): ECPoint {
+<span class="fc" id="L63">        val bf = deriveBlindingFactor(bk, ctx)</span>
+<span class="fc" id="L64">        return P256Group.scalarMult(pk, bf)</span>
+    }
+
+    /**
+     * BlindPrivateKey: Blind a private key by multiplying with the blinding factor.
+     *
+     * sk' = sk * bf mod Order()
+     *
+     * @param sk Private key scalar.
+     * @param bf Blinding factor scalar.
+     * @return Blinded private key scalar.
+     */
+    fun blindPrivateKey(
+        sk: BigInteger,
+        bf: BigInteger,
+<span class="fc" id="L79">    ): BigInteger = sk.multiply(bf).mod(P256Group.ORDER)</span>
+
+    /**
+     * Combine: Combine two blinding factors.
+     *
+     * bf = bf1 * bf2 mod Order()
+     *
+     * @param bf1 First blinding factor.
+     * @param bf2 Second blinding factor.
+     * @return Combined blinding factor.
+     */
+    fun combine(
+        bf1: BigInteger,
+        bf2: BigInteger,
+<span class="fc" id="L93">    ): BigInteger = bf1.multiply(bf2).mod(P256Group.ORDER)</span>
+
+    /**
+     * BlindDH: Create a blinded ECDH shared secret.
+     *
+     * Used for proof of possession: the device computes a shared secret
+     * with the reader without needing the blinded private key directly.
+     *
+     * sharedSecret = CreateSharedSecret(sk, ScalarMult(pkReader, bf))
+     *
+     * @param sk Device private key scalar.
+     * @param bf Combined blinding factor.
+     * @param pkReader Reader's public key.
+     * @return Shared secret bytes.
+     */
+    fun blindDh(
+        sk: BigInteger,
+        bf: BigInteger,
+        pkReader: ECPoint,
+    ): ByteArray {
+<span class="nc" id="L113">        val blindedReaderPk = P256Group.scalarMult(pkReader, bf)</span>
+<span class="nc" id="L114">        return P256Group.createSharedSecret(sk, blindedReaderPk)</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

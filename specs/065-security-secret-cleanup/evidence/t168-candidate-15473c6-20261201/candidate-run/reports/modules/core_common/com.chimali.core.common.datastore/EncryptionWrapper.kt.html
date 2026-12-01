@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EncryptionWrapper.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">common</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.common.datastore</a> &gt; <span class="el_source">EncryptionWrapper.kt</span></div><h1>EncryptionWrapper.kt</h1><pre class="source lang-java linenums">package com.chimali.core.common.datastore
+
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import java.security.KeyStore
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+
+<span class="fc" id="L11">class EncryptionWrapper {</span>
+    companion object {
+        private const val KEY_SIZE = 256
+        private const val IV_SIZE = 12
+        private const val GCM_TAG_LENGTH = 128
+
+        /** Includes cipher and Keystore setup so a setup failure still consumes the plaintext owner. */
+<span class="fc" id="L18">        internal fun encryptUsing(</span>
+            data: ByteArray,
+            createCipher: () -&gt; Cipher,
+            getKey: () -&gt; SecretKey,
+<span class="fc" id="L22">            observeTemporary: (ByteArray) -&gt; Unit = {},</span>
+        ): ByteArray =
+<span class="fc" id="L24">            try {</span>
+<span class="fc" id="L25">                encryptWithCipher(data, createCipher(), getKey(), observeTemporary)</span>
+            } finally {
+<span class="fc" id="L27">                data.fill(0)</span>
+<span class="fc" id="L28">            }</span>
+
+        /** Internal primitive seam for host ownership tests; production obtains the key from Android Keystore. */
+<span class="fc" id="L31">        internal fun encryptWithCipher(</span>
+            data: ByteArray,
+            cipher: Cipher,
+            secretKey: SecretKey,
+<span class="fc" id="L35">            observeTemporary: (ByteArray) -&gt; Unit = {},</span>
+        ): ByteArray {
+<span class="fc" id="L37">            var iv: ByteArray? = null</span>
+<span class="fc" id="L38">            var encrypted: ByteArray? = null</span>
+<span class="fc" id="L39">            try {</span>
+<span class="fc" id="L40">                cipher.init(Cipher.ENCRYPT_MODE, secretKey)</span>
+<span class="fc" id="L41">                iv = cipher.iv</span>
+<span class="fc" id="L42">                observeTemporary(iv)</span>
+<span class="fc" id="L43">                encrypted = cipher.doFinal(data)</span>
+<span class="fc" id="L44">                observeTemporary(encrypted)</span>
+<span class="pc bpc" id="L45" title="2 of 4 branches missed.">                return requireNotNull(iv) + requireNotNull(encrypted)</span>
+            } finally {
+<span class="fc" id="L47">                data.fill(0)</span>
+<span class="pc bpc" id="L48" title="1 of 2 branches missed.">                iv?.fill(0)</span>
+<span class="pc bpc" id="L49" title="1 of 2 branches missed.">                encrypted?.fill(0)</span>
+            }
+        }
+
+        /** Internal primitive seam for host ownership tests; envelope input remains borrowed. */
+<span class="fc" id="L54">        internal fun decryptWithCipher(</span>
+            data: ByteArray,
+            cipher: Cipher,
+            secretKey: SecretKey,
+<span class="fc" id="L58">            observeTemporary: (ByteArray) -&gt; Unit = {},</span>
+        ): ByteArray {
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">            if (data.size &lt; IV_SIZE) return ByteArray(0)</span>
+
+<span class="fc" id="L62">            val iv = data.copyOfRange(0, IV_SIZE)</span>
+<span class="fc" id="L63">            var encrypted: ByteArray? = null</span>
+<span class="fc" id="L64">            try {</span>
+<span class="fc" id="L65">                observeTemporary(iv)</span>
+<span class="fc" id="L66">                encrypted = data.copyOfRange(IV_SIZE, data.size)</span>
+<span class="fc" id="L67">                observeTemporary(encrypted)</span>
+<span class="fc" id="L68">                val spec = GCMParameterSpec(GCM_TAG_LENGTH, iv)</span>
+<span class="fc" id="L69">                cipher.init(Cipher.DECRYPT_MODE, secretKey, spec)</span>
+<span class="fc" id="L70">                return cipher.doFinal(encrypted)</span>
+            } finally {
+<span class="fc" id="L72">                iv.fill(0)</span>
+<span class="pc bpc" id="L73" title="1 of 2 branches missed.">                encrypted?.fill(0)</span>
+            }
+        }
+    }
+
+<span class="fc" id="L78">    private val keyAlias = &quot;chimali_datastore_key&quot;</span>
+<span class="fc" id="L79">    private val keyStore = KeyStore.getInstance(&quot;AndroidKeyStore&quot;).apply { load(null) }</span>
+
+<span class="fc" id="L81">    init {</span>
+<span class="pc bpc" id="L82" title="1 of 2 branches missed.">        if (!keyStore.containsAlias(keyAlias)) {</span>
+<span class="fc" id="L83">            val keyGenerator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, &quot;AndroidKeyStore&quot;)</span>
+<span class="fc" id="L84">            val spec =</span>
+                KeyGenParameterSpec
+<span class="fc" id="L86">                    .Builder(</span>
+<span class="fc" id="L87">                        keyAlias,</span>
+<span class="fc" id="L88">                        KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,</span>
+<span class="fc" id="L89">                    ).setBlockModes(KeyProperties.BLOCK_MODE_GCM)</span>
+<span class="fc" id="L90">                    .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)</span>
+<span class="fc" id="L91">                    .setKeySize(KEY_SIZE)</span>
+<span class="fc" id="L92">                    .build()</span>
+<span class="fc" id="L93">            keyGenerator.init(spec)</span>
+<span class="fc" id="L94">            keyGenerator.generateKey()</span>
+        }
+<span class="fc" id="L96">    }</span>
+
+<span class="fc" id="L98">    private fun getSecretKey(): SecretKey = keyStore.getKey(keyAlias, null) as SecretKey</span>
+
+    /** Encrypts and consumes [data], clearing it and all application-owned temporaries on every exit. */
+    fun encrypt(data: ByteArray): ByteArray =
+<span class="fc" id="L102">        encryptUsing(data, { Cipher.getInstance(&quot;AES/GCM/NoPadding&quot;) }, ::getSecretKey)</span>
+
+    /** Decrypts borrowed [data] and clears its copied IV/ciphertext slices on every exit. */
+    fun decrypt(data: ByteArray): ByteArray =
+<span class="fc" id="L106">        decryptWithCipher(data, Cipher.getInstance(&quot;AES/GCM/NoPadding&quot;), getSecretKey())</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

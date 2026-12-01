@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Fido2TransportService.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.service</a> &gt; <span class="el_source">Fido2TransportService.kt</span></div><h1>Fido2TransportService.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.service
+
+import android.Manifest
+import android.app.ActivityManager
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.os.Build
+import android.os.IBinder
+import androidx.core.app.NotificationCompat
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.common.result.isFailure
+import com.chimali.fido2.data.transport.Fido2Transport
+import com.chimali.fido2.data.transport.ProcessTransportSelection
+import com.chimali.fido2.presentation.navigation.Fido2UiEvent
+import com.chimali.fido2.presentation.navigation.Fido2UiEventBus
+import com.chimali.fido2.presentation.viewmodel.Fido2HomeViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import org.koin.android.ext.android.inject
+
+private const val CHANNEL_ID = &quot;fido2_transport_channel&quot;
+private const val NOTIFICATION_ID = 1001
+private const val AUTH_REQUEST_CHANNEL_ID = &quot;fido2_auth_requests&quot;
+private const val AUTH_REQUEST_NOTIF_ID = 1002
+internal const val AUTH_REQUEST_PUBLIC_TITLE = &quot;Chimali Authenticator&quot;
+internal const val AUTH_REQUEST_PUBLIC_TEXT = &quot;A passkey request is waiting. Unlock Chimali to review it.&quot;
+
+/** Removes an authentication notification whose in-memory request owner died with the process. */
+internal fun clearStaleAuthenticationRequestNotification(context: Context) {
+<span class="fc" id="L47">    val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager</span>
+<span class="fc" id="L48">    notificationManager.cancel(AUTH_REQUEST_NOTIF_ID)</span>
+<span class="fc" id="L49">}</span>
+
+/** Tracks which request currently owns the replaceable authentication notification. */
+<span class="fc" id="L52">internal class AuthenticationNotificationRequestTracker {</span>
+<span class="fc" id="L53">    private val lock = Any()</span>
+    private var activeRequest: Job? = null
+    private var closed = false
+
+    /** Serializes posting with completion/shutdown cancellation so an old cancel cannot win. */
+    fun trackAndPublish(
+        request: Job,
+        publish: () -&gt; Unit,
+    ): Boolean =
+<span class="fc" id="L62">        synchronized(lock) {</span>
+<span class="fc bfc" id="L63" title="All 4 branches covered.">            if (closed || !request.isActive) {</span>
+<span class="fc" id="L64">                false</span>
+            } else {
+<span class="fc" id="L66">                activeRequest = request</span>
+<span class="fc" id="L67">                publish()</span>
+<span class="fc" id="L68">                true</span>
+<span class="fc" id="L69">            }</span>
+<span class="fc" id="L70">        }</span>
+
+    /** Removes the notification only if [request] still owns it, atomically with replacements. */
+    fun completeAndRemove(
+        request: Job,
+        remove: () -&gt; Unit,
+    ): Boolean =
+<span class="fc" id="L77">        synchronized(lock) {</span>
+<span class="fc bfc" id="L78" title="All 2 branches covered.">            if (activeRequest !== request) {</span>
+<span class="fc" id="L79">                false</span>
+            } else {
+<span class="fc" id="L81">                activeRequest = null</span>
+<span class="fc" id="L82">                remove()</span>
+<span class="fc" id="L83">                true</span>
+<span class="fc" id="L84">            }</span>
+<span class="fc" id="L85">        }</span>
+
+    /** Prevents future posts and removes any existing notification during service shutdown. */
+    fun shutdown(remove: () -&gt; Unit) {
+<span class="fc" id="L89">        synchronized(lock) {</span>
+<span class="fc" id="L90">            closed = true</span>
+<span class="fc" id="L91">            activeRequest = null</span>
+<span class="fc" id="L92">            remove()</span>
+<span class="fc" id="L93">        }</span>
+<span class="fc" id="L94">    }</span>
+}
+
+@Req(&quot;FR-008&quot;, &quot;FR-009&quot;)
+internal enum class TransportLifecycleFailure {
+<span class="fc" id="L99">    CONNECT,</span>
+<span class="fc" id="L100">    DISCONNECT,</span>
+<span class="fc" id="L101">    RETRY_CLEANUP,</span>
+<span class="fc" id="L102">    RETRY_CONNECT,</span>
+}
+
+@Req(&quot;FR-008&quot;, &quot;FR-009&quot;)
+internal fun logTransportLifecycleFailure(
+    failure: Result&lt;Unit&gt;,
+    operation: TransportLifecycleFailure,
+) {
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">    if (failure.isSuccess) return</span>
+<span class="fc bfc" id="L111" title="All 4 branches covered.">    when (operation) {</span>
+<span class="fc" id="L112">        TransportLifecycleFailure.CONNECT -&gt; Logger.e { &quot;Transport connect failed&quot; }</span>
+<span class="fc" id="L113">        TransportLifecycleFailure.DISCONNECT -&gt; Logger.w { &quot;Transport disconnect failed&quot; }</span>
+        TransportLifecycleFailure.RETRY_CLEANUP -&gt;
+<span class="fc" id="L115">            Logger.w { &quot;Transport cleanup before retry failed&quot; }</span>
+<span class="fc" id="L116">        TransportLifecycleFailure.RETRY_CONNECT -&gt; Logger.e { &quot;Transport retry failed&quot; }</span>
+    }
+<span class="fc" id="L118">}</span>
+
+/**
+ * Foreground Service that keeps the Bluetooth HID transport alive while
+ * the user navigates away from the Chimali Authenticator screen.
+ *
+ * Without this service, Android kills the CoroutineScope inside
+ * [Fido2HomeViewModel] the moment the Activity leaves the foreground,
+ * which cuts the HID transport within ~5 seconds (process death grace period).
+ *
+ * Lifecycle:
+ * - Started via [ACTION_START] when the user presses &quot;Start Authenticator&quot;.
+ * - Stopped via [ACTION_STOP] when the user presses &quot;Stop Authenticator&quot; or
+ *   explicitly dismisses the notification.
+ */
+<span class="fc" id="L133">class Fido2TransportService : Service() {</span>
+    companion object {
+        /** Explicit action that starts the authenticator foreground service. */
+        @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-030&quot;)
+        const val ACTION_START = &quot;com.chimali.fido2.START_TRANSPORT&quot;
+
+        /** Explicit action that stops the authenticator foreground service. */
+        @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-030&quot;)
+        const val ACTION_STOP = &quot;com.chimali.fido2.STOP_TRANSPORT&quot;
+
+        @Req(&quot;FR-BLE-060&quot;, &quot;FR-BLE-070&quot;, &quot;FR-BT-SEL-040&quot;, &quot;TR-BLE-040&quot;)
+        const val ACTION_RETRY = &quot;com.chimali.fido2.RETRY_TRANSPORT&quot;
+
+        /** Creates an explicit service intent that starts the foreground authenticator transport. */
+        @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-030&quot;)
+        fun startIntent(context: Context) =
+<span class="fc" id="L149">            Intent(context, Fido2TransportService::class.java).apply {</span>
+<span class="fc" id="L150">                action = ACTION_START</span>
+<span class="fc" id="L151">            }</span>
+
+        /** Creates an explicit service intent that disconnects and stops the authenticator transport. */
+        @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-030&quot;)
+        fun stopIntent(context: Context) =
+<span class="fc" id="L156">            Intent(context, Fido2TransportService::class.java).apply {</span>
+<span class="fc" id="L157">                action = ACTION_STOP</span>
+<span class="fc" id="L158">            }</span>
+
+        fun retryIntent(context: Context) =
+<span class="fc" id="L161">            Intent(context, Fido2TransportService::class.java).apply {</span>
+<span class="fc" id="L162">                action = ACTION_RETRY</span>
+<span class="fc" id="L163">            }</span>
+    }
+
+<span class="fc" id="L166">    private val transport: Fido2Transport by inject()</span>
+
+<span class="fc" id="L168">    private val uiEventBus: Fido2UiEventBus by inject()</span>
+
+<span class="fc" id="L170">    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)</span>
+<span class="fc" id="L171">    private val lifecycleMutex = Mutex()</span>
+    private var startJob: Job? = null
+    private var eventCollectorJob: Job? = null
+    private var startRequested = false
+<span class="fc" id="L175">    private val authNotificationRequests = AuthenticationNotificationRequestTracker()</span>
+
+    /** Returns no binder; this service is controlled through explicit start and stop intents. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-030&quot;)
+<span class="nc" id="L179">    override fun onBind(intent: Intent?): IBinder? = null</span>
+
+    /** Creates notification channels before the service begins advertising. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-030&quot;)
+    override fun onCreate() {
+<span class="fc" id="L184">        super.onCreate()</span>
+<span class="fc" id="L185">        createNotificationChannel()</span>
+<span class="fc" id="L186">    }</span>
+
+    /** Starts or stops the transport according to the explicit action and requests sticky restart. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-030&quot;)
+    override fun onStartCommand(
+        intent: Intent?,
+        flags: Int,
+        startId: Int,
+    ): Int {
+<span class="pc bpc" id="L195" title="1 of 2 branches missed.">        val action = intent?.action</span>
+<span class="pc bpc" id="L196" title="1 of 4 branches missed.">        if (action != ACTION_STOP &amp;&amp; !hasForegroundServicePrerequisites()) {</span>
+<span class="nc" id="L197">            Logger.w {</span>
+<span class="nc" id="L198">                &quot;Bluetooth permissions are unavailable; stopping transport service without a foreground restart&quot;</span>
+            }
+<span class="nc" id="L200">            stopForeground(STOP_FOREGROUND_REMOVE)</span>
+<span class="nc" id="L201">            stopSelf(startId)</span>
+<span class="nc" id="L202">            return START_NOT_STICKY</span>
+        }
+
+<span class="pc bpc" id="L205" title="1 of 5 branches missed.">        when (action) {</span>
+<span class="fc" id="L206">            ACTION_START -&gt; startTransport()</span>
+<span class="fc" id="L207">            ACTION_STOP -&gt; stopTransport()</span>
+<span class="fc" id="L208">            ACTION_RETRY -&gt; retryTransport()</span>
+<span class="fc" id="L209">            null -&gt; startTransport()</span>
+        }
+<span class="fc" id="L211">        return START_STICKY // Restart if killed — keeps the key alive</span>
+    }
+
+    /** Cancels service work before delegating final cleanup to the Android service lifecycle. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-030&quot;)
+    override fun onDestroy() {
+<span class="fc" id="L217">        startRequested = false</span>
+<span class="pc bpc" id="L218" title="1 of 2 branches missed.">        startJob?.cancel()</span>
+<span class="pc bpc" id="L219" title="1 of 2 branches missed.">        eventCollectorJob?.cancel()</span>
+<span class="fc" id="L220">        val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager</span>
+<span class="fc" id="L221">        authNotificationRequests.shutdown { notificationManager.cancel(AUTH_REQUEST_NOTIF_ID) }</span>
+<span class="fc" id="L222">        scope.cancel()</span>
+<span class="fc" id="L223">        super.onDestroy()</span>
+<span class="fc" id="L224">    }</span>
+
+    // ── Transport lifecycle ────────────────────────────────────────────────────
+
+    private fun startTransport() {
+<span class="fc" id="L229">        promoteToForeground()</span>
+
+<span class="fc bfc" id="L231" title="All 2 branches covered.">        if (startRequested) return</span>
+<span class="fc" id="L232">        startRequested = true</span>
+
+        // Keep one event collector across repeated ACTION_START intents and retries.
+<span class="fc" id="L235">        ensureEventCollector()</span>
+
+<span class="fc" id="L237">        startJob =</span>
+<span class="fc" id="L238">            scope.launch {</span>
+<span class="fc" id="L239">                lifecycleMutex.withLock {</span>
+<span class="pc bpc" id="L240" title="1 of 2 branches missed.">                    if (!startRequested) return@withLock</span>
+<span class="fc" id="L241">                    val result = transport.connect()</span>
+<span class="fc bfc" id="L242" title="All 2 branches covered.">                    if (result.isFailure) {</span>
+<span class="fc" id="L243">                        logTransportLifecycleFailure(result, TransportLifecycleFailure.CONNECT)</span>
+<span class="fc" id="L244">                        startRequested = false</span>
+<span class="pc bpc" id="L245" title="1 of 2 branches missed.">                        eventCollectorJob?.cancel()</span>
+<span class="fc" id="L246">                        eventCollectorJob = null</span>
+                        // Keep the started service shell available for the UI's explicit Retry action.
+                        // The selected transport failed to activate, so release the foreground state
+                        // but let a later ACTION_RETRY create a fresh activation attempt.
+<span class="fc" id="L250">                        stopForeground(STOP_FOREGROUND_REMOVE)</span>
+                    } else {
+<span class="fc" id="L252">                        Logger.i(&quot;FIDO2 transport is active — service running in foreground&quot;)</span>
+                    }
+<span class="fc" id="L254">                }</span>
+<span class="fc" id="L255">            }</span>
+<span class="fc" id="L256">    }</span>
+
+    private fun stopTransport() {
+<span class="fc" id="L259">        scope.launch {</span>
+<span class="pc bpc" id="L260" title="1 of 2 branches missed.">            startJob?.cancelAndJoin()</span>
+<span class="fc" id="L261">            lifecycleMutex.withLock {</span>
+<span class="pc bpc" id="L262" title="1 of 2 branches missed.">                if (startRequested) {</span>
+<span class="fc" id="L263">                    startRequested = false</span>
+<span class="pc bpc" id="L264" title="1 of 2 branches missed.">                    eventCollectorJob?.cancel()</span>
+<span class="fc" id="L265">                    eventCollectorJob = null</span>
+<span class="fc" id="L266">                    val result = transport.disconnect()</span>
+<span class="pc bpc" id="L267" title="1 of 2 branches missed.">                    if (result.isFailure) logTransportLifecycleFailure(result, TransportLifecycleFailure.DISCONNECT)</span>
+                }
+<span class="fc" id="L269">                stopForeground(STOP_FOREGROUND_REMOVE)</span>
+<span class="fc" id="L270">                stopSelf()</span>
+<span class="fc" id="L271">            }</span>
+<span class="fc" id="L272">        }</span>
+<span class="fc" id="L273">    }</span>
+
+    private fun retryTransport() {
+<span class="fc" id="L276">        scope.launch {</span>
+<span class="pc bpc" id="L277" title="1 of 2 branches missed.">            startJob?.cancelAndJoin()</span>
+<span class="fc" id="L278">            lifecycleMutex.withLock {</span>
+                // A failed start can remove its foreground notification after this retry intent
+                // arrives. Promote only after that attempt has fully completed so its cleanup
+                // cannot leave a successfully retried transport running without foreground state.
+<span class="fc" id="L282">                withContext(Dispatchers.Main.immediate) { promoteToForeground() }</span>
+<span class="fc" id="L283">                val disconnectResult = transport.disconnect()</span>
+<span class="pc bpc" id="L284" title="1 of 2 branches missed.">                if (disconnectResult.isFailure) {</span>
+<span class="nc" id="L285">                    logTransportLifecycleFailure(disconnectResult, TransportLifecycleFailure.RETRY_CLEANUP)</span>
+                }
+<span class="pc bpc" id="L287" title="2 of 4 branches missed.">                (transport as? ProcessTransportSelection)?.retryActivation()</span>
+<span class="fc" id="L288">                startRequested = true</span>
+<span class="fc" id="L289">                ensureEventCollector()</span>
+<span class="fc" id="L290">                val result = transport.connect()</span>
+<span class="pc bpc" id="L291" title="1 of 2 branches missed.">                if (result.isFailure) {</span>
+<span class="nc" id="L292">                    logTransportLifecycleFailure(result, TransportLifecycleFailure.RETRY_CONNECT)</span>
+<span class="nc" id="L293">                    startRequested = false</span>
+<span class="nc bnc" id="L294" title="All 2 branches missed.">                    eventCollectorJob?.cancel()</span>
+<span class="nc" id="L295">                    eventCollectorJob = null</span>
+<span class="nc" id="L296">                    stopForeground(STOP_FOREGROUND_REMOVE)</span>
+<span class="nc" id="L297">                    stopSelf()</span>
+                }
+<span class="fc" id="L299">            }</span>
+<span class="fc" id="L300">        }</span>
+<span class="fc" id="L301">    }</span>
+
+    private fun ensureEventCollector() {
+<span class="pc bpc" id="L304" title="4 of 6 branches missed.">        if (eventCollectorJob?.isActive == true) return</span>
+<span class="fc" id="L305">        eventCollectorJob =</span>
+<span class="fc" id="L306">            uiEventBus.events</span>
+<span class="fc" id="L307">                .onEach { event -&gt;</span>
+<span class="nc bnc" id="L308" title="All 2 branches missed.">                    if (!isAppInForeground()) showAuthRequestNotification(event)</span>
+<span class="pc" id="L309">                }.launchIn(scope)</span>
+<span class="fc" id="L310">    }</span>
+
+    private fun promoteToForeground() {
+<span class="fc" id="L313">        val notification = buildAdvertisingNotification()</span>
+<span class="pc bpc" id="L314" title="1 of 2 branches missed.">        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.Q) {</span>
+<span class="fc" id="L315">            startForeground(</span>
+<span class="fc" id="L316">                NOTIFICATION_ID,</span>
+<span class="fc" id="L317">                notification,</span>
+<span class="fc" id="L318">                ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE,</span>
+            )
+        } else {
+<span class="nc" id="L321">            startForeground(NOTIFICATION_ID, notification)</span>
+        }
+<span class="fc" id="L323">    }</span>
+
+    private fun hasForegroundServicePrerequisites(): Boolean {
+<span class="fc" id="L326">        val sdkInt = Build.VERSION.SDK_INT</span>
+<span class="fc" id="L327">        val hasConnectedDeviceForegroundPermission =</span>
+<span class="pc bpc" id="L328" title="1 of 2 branches missed.">            sdkInt &lt; Build.VERSION_CODES.UPSIDE_DOWN_CAKE ||</span>
+<span class="pc bpc" id="L329" title="1 of 2 branches missed.">                checkSelfPermission(Manifest.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE) ==</span>
+                android.content.pm.PackageManager.PERMISSION_GRANTED
+<span class="fc" id="L331">        val hasBluetoothRuntimePermission =</span>
+<span class="pc bpc" id="L332" title="1 of 2 branches missed.">            sdkInt &lt; Build.VERSION_CODES.S ||</span>
+<span class="fc" id="L333">                listOf(</span>
+<span class="fc" id="L334">                    Manifest.permission.BLUETOOTH_CONNECT,</span>
+<span class="fc" id="L335">                    Manifest.permission.BLUETOOTH_ADVERTISE,</span>
+<span class="fc" id="L336">                    Manifest.permission.BLUETOOTH_SCAN,</span>
+<span class="pc bpc" id="L337" title="1 of 2 branches missed.">                ).any { permission -&gt;</span>
+<span class="pc bpc" id="L338" title="1 of 2 branches missed.">                    checkSelfPermission(permission) == android.content.pm.PackageManager.PERMISSION_GRANTED</span>
+                }
+<span class="fc" id="L340">        return hasConnectedDeviceForegroundServicePrerequisites(</span>
+<span class="fc" id="L341">            sdkInt = sdkInt,</span>
+<span class="fc" id="L342">            foregroundServicePermissionGranted = hasConnectedDeviceForegroundPermission,</span>
+<span class="fc" id="L343">            bluetoothRuntimePermissionGranted = hasBluetoothRuntimePermission,</span>
+        )
+    }
+
+    // ── Notification ──────────────────────────────────────────────────────────
+
+    private fun createNotificationChannel() {
+<span class="fc" id="L350">        val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager</span>
+<span class="fc" id="L351">        val channel =</span>
+<span class="fc" id="L352">            NotificationChannel(</span>
+<span class="fc" id="L353">                CHANNEL_ID,</span>
+<span class="fc" id="L354">                &quot;Chimali Authenticator&quot;,</span>
+                // Silent — no sound/vibration
+<span class="fc" id="L356">                NotificationManager.IMPORTANCE_LOW,</span>
+<span class="fc" id="L357">            ).apply {</span>
+<span class="fc" id="L358">                description = &quot;Keeps the virtual security key active&quot;</span>
+<span class="fc" id="L359">            }</span>
+<span class="fc" id="L360">        nm.createNotificationChannel(channel)</span>
+
+<span class="fc" id="L362">        val authChannel =</span>
+<span class="fc" id="L363">            NotificationChannel(</span>
+<span class="fc" id="L364">                AUTH_REQUEST_CHANNEL_ID,</span>
+<span class="fc" id="L365">                &quot;Authentication Requests&quot;,</span>
+<span class="fc" id="L366">                NotificationManager.IMPORTANCE_HIGH,</span>
+<span class="fc" id="L367">            ).apply {</span>
+<span class="fc" id="L368">                description = &quot;Notifies you when a passkey is requested&quot;</span>
+<span class="fc" id="L369">            }</span>
+<span class="fc" id="L370">        nm.createNotificationChannel(authChannel)</span>
+<span class="fc" id="L371">    }</span>
+
+    private fun buildAdvertisingNotification(): Notification {
+        // Tapping the notification (or the Stop action) will stop the service
+<span class="fc" id="L375">        val stopPendingIntent =</span>
+<span class="fc" id="L376">            PendingIntent.getService(</span>
+<span class="fc" id="L377">                this,</span>
+<span class="fc" id="L378">                0,</span>
+<span class="fc" id="L379">                stopIntent(this),</span>
+<span class="fc" id="L380">                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,</span>
+            )
+
+<span class="fc" id="L383">        return NotificationCompat</span>
+<span class="fc" id="L384">            .Builder(this, CHANNEL_ID)</span>
+<span class="fc" id="L385">            .setContentTitle(&quot;Chimali Authenticator&quot;)</span>
+<span class="fc" id="L386">            .setContentText(&quot;Virtual security key is active&quot;)</span>
+<span class="fc" id="L387">            .setSmallIcon(android.R.drawable.ic_lock_lock)</span>
+<span class="fc" id="L388">            .setPriority(NotificationCompat.PRIORITY_LOW)</span>
+<span class="fc" id="L389">            .setOngoing(true)</span>
+<span class="fc" id="L390">            .addAction(</span>
+<span class="fc" id="L391">                android.R.drawable.ic_media_pause,</span>
+<span class="fc" id="L392">                &quot;Stop&quot;,</span>
+<span class="fc" id="L393">                stopPendingIntent,</span>
+<span class="fc" id="L394">            ).build()</span>
+    }
+
+    private fun isAppInForeground(): Boolean {
+<span class="nc" id="L398">        val processInfo = ActivityManager.RunningAppProcessInfo()</span>
+<span class="nc" id="L399">        ActivityManager.getMyMemoryState(processInfo)</span>
+<span class="nc bnc" id="L400" title="All 2 branches missed.">        return processInfo.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND</span>
+    }
+
+    private fun showAuthRequestNotification(event: Fido2UiEvent) {
+<span class="nc" id="L404">        val (title, text) = authRequestNotificationContent(event)</span>
+<span class="nc" id="L405">        val requestJob =</span>
+<span class="nc" id="L406">            when (event) {</span>
+<span class="nc bnc" id="L407" title="All 2 branches missed.">                is Fido2UiEvent.RegistrationRequested -&gt; event.deferred</span>
+<span class="nc" id="L408">                is Fido2UiEvent.AuthenticationRequested -&gt; event.deferred</span>
+            }
+
+<span class="nc" id="L411">        val launchIntent =</span>
+<span class="nc bnc" id="L412" title="All 2 branches missed.">            packageManager.getLaunchIntentForPackage(packageName)?.apply {</span>
+<span class="nc" id="L413">                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP</span>
+<span class="nc" id="L414">            } ?: return</span>
+
+<span class="nc" id="L416">        val pendingIntent =</span>
+<span class="nc" id="L417">            PendingIntent.getActivity(</span>
+<span class="nc" id="L418">                this,</span>
+<span class="nc" id="L419">                0,</span>
+<span class="nc" id="L420">                launchIntent,</span>
+<span class="nc" id="L421">                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,</span>
+            )
+
+<span class="nc" id="L424">        val notification = buildAuthenticationRequestNotification(this, title, text, pendingIntent)</span>
+
+<span class="nc" id="L426">        val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager</span>
+<span class="nc" id="L427">        val posted =</span>
+<span class="nc" id="L428">            authNotificationRequests.trackAndPublish(requestJob) {</span>
+<span class="nc" id="L429">                nm.notify(AUTH_REQUEST_NOTIF_ID, notification)</span>
+<span class="nc" id="L430">            }</span>
+<span class="nc bnc" id="L431" title="All 2 branches missed.">        if (posted) {</span>
+<span class="nc" id="L432">            requestJob.invokeOnCompletion {</span>
+<span class="nc" id="L433">                authNotificationRequests.completeAndRemove(requestJob) {</span>
+<span class="nc" id="L434">                    nm.cancel(AUTH_REQUEST_NOTIF_ID)</span>
+<span class="nc" id="L435">                }</span>
+<span class="nc" id="L436">            }</span>
+        }
+<span class="nc" id="L438">    }</span>
+}
+
+internal fun buildAuthenticationRequestNotification(
+    context: Context,
+    title: String,
+    text: String,
+    pendingIntent: PendingIntent?,
+): Notification {
+<span class="fc" id="L447">    val publicVersion =</span>
+        NotificationCompat
+<span class="fc" id="L449">            .Builder(context, AUTH_REQUEST_CHANNEL_ID)</span>
+<span class="fc" id="L450">            .setContentTitle(AUTH_REQUEST_PUBLIC_TITLE)</span>
+<span class="fc" id="L451">            .setContentText(AUTH_REQUEST_PUBLIC_TEXT)</span>
+<span class="fc" id="L452">            .setSmallIcon(android.R.drawable.ic_lock_lock)</span>
+<span class="fc" id="L453">            .setCategory(NotificationCompat.CATEGORY_MESSAGE)</span>
+<span class="fc" id="L454">            .build()</span>
+
+<span class="fc" id="L456">    return NotificationCompat</span>
+<span class="fc" id="L457">        .Builder(context, AUTH_REQUEST_CHANNEL_ID)</span>
+<span class="fc" id="L458">        .setContentTitle(title)</span>
+<span class="fc" id="L459">        .setContentText(text)</span>
+<span class="fc" id="L460">        .setSmallIcon(android.R.drawable.ic_lock_lock)</span>
+<span class="fc" id="L461">        .setPriority(NotificationCompat.PRIORITY_HIGH)</span>
+<span class="fc" id="L462">        .setCategory(NotificationCompat.CATEGORY_MESSAGE)</span>
+<span class="fc" id="L463">        .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)</span>
+<span class="fc" id="L464">        .setPublicVersion(publicVersion)</span>
+<span class="fc" id="L465">        .setAutoCancel(true)</span>
+<span class="fc" id="L466">        .setFullScreenIntent(pendingIntent, true)</span>
+<span class="fc" id="L467">        .build()</span>
+}
+
+internal fun authRequestNotificationContent(event: Fido2UiEvent): Pair&lt;String, String&gt; =
+<span class="fc" id="L471">    when (event) {</span>
+<span class="pc bpc" id="L472" title="1 of 2 branches missed.">        is Fido2UiEvent.RegistrationRequested -&gt;</span>
+<span class="nc" id="L473">            &quot;Register Passkey&quot; to &quot;Windows is requesting to register a passkey. Tap to authenticate.&quot;</span>
+<span class="fc" id="L474">        is Fido2UiEvent.AuthenticationRequested -&gt;</span>
+<span class="fc" id="L475">            &quot;Sign In&quot; to</span>
+<span class="fc" id="L476">                &quot;Windows is requesting a passkey for ${event.options.rpIdForTextBoundary()}. Tap to authenticate.&quot;</span>
+<span class="fc" id="L477">    }</span>
+
+internal fun hasConnectedDeviceForegroundServicePrerequisites(
+    sdkInt: Int,
+    foregroundServicePermissionGranted: Boolean,
+    bluetoothRuntimePermissionGranted: Boolean,
+): Boolean =
+<span class="fc bfc" id="L484" title="All 4 branches covered.">    (sdkInt &lt; Build.VERSION_CODES.UPSIDE_DOWN_CAKE || foregroundServicePermissionGranted) &amp;&amp;</span>
+<span class="fc bfc" id="L485" title="All 4 branches covered.">        (sdkInt &lt; Build.VERSION_CODES.S || bluetoothRuntimePermissionGranted)</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

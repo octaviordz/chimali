@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VaultAggregateServiceImpl.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">data</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.data.eventsourcing</a> &gt; <span class="el_source">VaultAggregateServiceImpl.kt</span></div><h1>VaultAggregateServiceImpl.kt</h1><pre class="source lang-java linenums">package com.chimali.core.data.eventsourcing
+
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.domain.eventsourcing.AggregateService
+import com.chimali.core.domain.eventsourcing.DomainEvent
+import com.chimali.core.domain.eventsourcing.EventKind
+import com.chimali.core.domain.eventsourcing.Snapshot
+import com.chimali.core.domain.eventsourcing.vault.VaultCommand
+import com.chimali.core.domain.eventsourcing.vault.VaultDecider
+import com.chimali.core.domain.eventsourcing.vault.VaultEvent
+import com.chimali.core.domain.eventsourcing.vault.VaultState
+import com.chimali.core.domain.eventsourcing.vault.clearSensitiveMemory
+import com.chimali.core.domain.repository.EventStoreRepository
+import com.chimali.core.domain.repository.SnapshotRepository
+import kotlinx.coroutines.CancellationException
+import kotlinx.datetime.Instant
+import org.koin.core.annotation.Single
+
+/**
+ * Implementation of AggregateService for the VaultEntry aggregate.
+ * Orchestrates hydration and command execution with retry logic.
+ */
+<span class="fc" id="L23">@Single</span>
+<span class="fc" id="L24">class VaultAggregateServiceImpl(</span>
+<span class="fc" id="L25">    private val eventStoreRepository: EventStoreRepository,</span>
+<span class="fc" id="L26">    private val snapshotRepository: SnapshotRepository,</span>
+<span class="fc" id="L27">    private val decider: VaultDecider = VaultDecider(),</span>
+<span class="fc" id="L28">) : AggregateService&lt;VaultCommand, VaultState&gt; {</span>
+    companion object {
+        private const val MAX_RETRIES = 3
+        private const val SNAPSHOT_THRESHOLD = 20
+    }
+
+    /**
+     * Reconstructs aggregate state up to the specified point in time or latest.
+     * Uses snapshot hydration when available with fallback to full event fold.
+     *
+     * Traceability: NFR-ARCH-050 (Deterministic Decider fold reconstruction, snapshot acceleration, full fold fallback)
+     */
+    @Req(&quot;NFR-ARCH-050&quot;)
+    override suspend fun getState(
+        aggregateId: String,
+        asOf: Instant?,
+    ): Result&lt;VaultState&gt; =
+<span class="fc" id="L45">        try {</span>
+<span class="fc" id="L46">            getStateOwned(aggregateId, asOf)</span>
+<span class="fc" id="L47">        } catch (cancellation: CancellationException) {</span>
+<span class="fc" id="L48">            throw cancellation</span>
+<span class="fc" id="L49">        } catch (_: Exception) {</span>
+<span class="fc" id="L50">            Result.failure(VaultAggregateRetrievalException())</span>
+<span class="fc" id="L51">        }</span>
+
+    private suspend fun getStateOwned(
+        aggregateId: String,
+        asOf: Instant?,
+    ): Result&lt;VaultState&gt; {
+        // Try to load from snapshot if we're looking for the latest state
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        if (asOf == null) {</span>
+<span class="fc" id="L59">            val snapshotResult = snapshotRepository.getLatest&lt;VaultState&gt;(EventKind.VAULT_ENTRY, aggregateId)</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">            snapshotResult.exceptionOrNull()?.let { failure -&gt;</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">                if (failure is CancellationException) throw failure</span>
+<span class="fc" id="L62">            }</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">            val snapshot = snapshotResult.getOrNull()</span>
+
+<span class="fc bfc" id="L65" title="All 2 branches covered.">            if (snapshot != null) {</span>
+<span class="fc" id="L66">                var replaySucceeded = false</span>
+<span class="fc" id="L67">                try {</span>
+<span class="fc" id="L68">                    val eventsResult =</span>
+<span class="fc" id="L69">                        eventStoreRepository.getEventsFrom(</span>
+<span class="fc" id="L70">                            EventKind.VAULT_ENTRY,</span>
+<span class="fc" id="L71">                            aggregateId,</span>
+<span class="fc" id="L72">                            snapshot.sequenceNumber,</span>
+                        )
+<span class="fc" id="L74">                    val replayResult =</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">                        eventsResult.fold(</span>
+<span class="fc" id="L76">                            onSuccess = { events -&gt; Result.success(evolveOwned(snapshot.state, events)) },</span>
+<span class="fc" id="L77">                            onFailure = { failure -&gt; retrievalFailure(failure) },</span>
+                        )
+<span class="fc" id="L79">                    replaySucceeded = replayResult.isSuccess</span>
+<span class="fc" id="L80">                    return replayResult</span>
+                } finally {
+<span class="fc bfc" id="L82" title="All 2 branches covered.">                    if (!replaySucceeded) {</span>
+<span class="fc" id="L83">                        snapshot.state.clearSensitiveMemory()</span>
+                    }
+                }
+            }
+        }
+
+        // Fallback to full history
+<span class="fc bfc" id="L90" title="All 2 branches covered.">        return eventStoreRepository.getEvents(EventKind.VAULT_ENTRY, aggregateId, asOf).fold(</span>
+<span class="fc" id="L91">            onSuccess = { events -&gt; Result.success(evolveOwned(decider.initialState, events)) },</span>
+<span class="fc" id="L92">            onFailure = { failure -&gt; retrievalFailure(failure) },</span>
+        )
+    }
+
+    /**
+     * Executes a command against the aggregate with optimistic concurrency retry logic.
+     * Appends generated events, takes snapshots at configured intervals, and clears volatile memory.
+     *
+     * Traceability: NFR-ARCH-050 (Append-only commit, bounded optimistic concurrency retry, snapshot generation)
+     * Traceability: NFR-SEC-041 (Sensitive memory zeroization on state transition)
+     */
+    @Req(&quot;NFR-ARCH-050&quot;, &quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override suspend fun execute(
+        aggregateId: String,
+        command: VaultCommand,
+    ): Result&lt;VaultState&gt; =
+<span class="fc" id="L108">        try {</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">            repeat(MAX_RETRIES) {</span>
+<span class="fc" id="L110">                val currentStateResult = getState(aggregateId)</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">                if (currentStateResult.isFailure) return currentStateResult</span>
+
+<span class="fc" id="L113">                val currentState = currentStateResult.getOrThrow()</span>
+<span class="fc" id="L114">                var ownedState = currentState</span>
+<span class="fc" id="L115">                var events: List&lt;VaultEvent&gt; = emptyList()</span>
+<span class="fc" id="L116">                var stateTransferred = false</span>
+<span class="fc" id="L117">                try {</span>
+<span class="fc" id="L118">                    events = decider.decide(currentState, command)</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">                    if (events.isEmpty()) {</span>
+<span class="fc" id="L120">                        stateTransferred = true</span>
+<span class="fc" id="L121">                        return Result.success(currentState)</span>
+                    }
+
+<span class="fc" id="L124">                    val appendResult: Result&lt;Unit&gt; = eventStoreRepository.append(EventKind.VAULT_ENTRY, events)</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">                    if (appendResult.isFailure) {</span>
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">                        appendResult.exceptionOrNull()?.let { failure -&gt;</span>
+<span class="pc bpc" id="L127" title="1 of 2 branches missed.">                            if (failure is CancellationException) throw failure</span>
+<span class="fc" id="L128">                        }</span>
+                        return@repeat
+                    }
+
+<span class="fc" id="L132">                    events.forEach { event -&gt;</span>
+<span class="fc" id="L133">                        val previousState = ownedState</span>
+<span class="fc" id="L134">                        ownedState = decider.evolve(previousState, event)</span>
+<span class="fc bfc" id="L135" title="All 2 branches covered.">                        if (previousState !== ownedState) previousState.clearSensitiveMemory()</span>
+<span class="fc" id="L136">                    }</span>
+
+                    // Check if we should take a snapshot (threshold: 20 events)
+<span class="fc bfc" id="L139" title="All 2 branches covered.">                    if (ownedState.sequenceNumber % SNAPSHOT_THRESHOLD == 0L) {</span>
+<span class="fc" id="L140">                        val snapshotResult =</span>
+<span class="fc" id="L141">                            snapshotRepository.save(</span>
+<span class="fc" id="L142">                                EventKind.VAULT_ENTRY,</span>
+<span class="fc" id="L143">                                Snapshot(</span>
+<span class="fc" id="L144">                                    aggregateId = aggregateId,</span>
+<span class="fc" id="L145">                                    sequenceNumber = ownedState.sequenceNumber,</span>
+<span class="fc" id="L146">                                    state = ownedState,</span>
+                                    timestamp =
+<span class="fc" id="L148">                                        kotlinx.datetime.Clock.System</span>
+<span class="fc" id="L149">                                            .now(),</span>
+                                ),
+                            )
+<span class="pc bpc" id="L152" title="1 of 2 branches missed.">                        snapshotResult.exceptionOrNull()?.let { failure -&gt;</span>
+<span class="nc bnc" id="L153" title="All 2 branches missed.">                            if (failure is CancellationException) throw failure</span>
+<span class="nc" id="L154">                        }</span>
+                    }
+
+<span class="fc" id="L157">                    stateTransferred = true</span>
+<span class="fc" id="L158">                    return Result.success(ownedState)</span>
+                } finally {
+<span class="pc bpc" id="L160" title="1 of 2 branches missed.">                    if (!stateTransferred) ownedState.clearSensitiveMemory()</span>
+<span class="pc" id="L161">                    events.forEach { it.clearSensitiveMemory() }</span>
+                }
+            }
+
+<span class="fc" id="L165">            return Result.failure(IllegalStateException(&quot;Aggregate command execution failed after retries&quot;))</span>
+<span class="fc" id="L166">        } catch (cancellation: CancellationException) {</span>
+<span class="fc" id="L167">            throw cancellation</span>
+<span class="fc" id="L168">        } catch (_: Exception) {</span>
+<span class="fc" id="L169">            Result.failure(IllegalStateException(&quot;Vault aggregate command execution failed&quot;))</span>
+        } finally {
+<span class="fc" id="L171">            command.clearSensitiveMemory()</span>
+<span class="fc" id="L172">        }</span>
+
+    /** Event-store reads transfer each title into the returned state, then release the event owner. */
+    private fun evolveOwned(
+        initial: VaultState,
+        events: List&lt;DomainEvent&gt;,
+    ): VaultState {
+<span class="fc" id="L179">        var state = initial</span>
+<span class="fc" id="L180">        var transferred = false</span>
+<span class="fc" id="L181">        try {</span>
+<span class="fc" id="L182">            events.forEach { domainEvent -&gt;</span>
+<span class="fc" id="L183">                val event = domainEvent as VaultEvent</span>
+<span class="fc" id="L184">                try {</span>
+<span class="fc" id="L185">                    val next = decider.evolve(state, event)</span>
+<span class="fc bfc" id="L186" title="All 2 branches covered.">                    if (state !== next) state.clearSensitiveMemory()</span>
+<span class="fc" id="L187">                    state = next</span>
+                } finally {
+<span class="fc" id="L189">                    event.clearSensitiveMemory()</span>
+                }
+<span class="fc" id="L191">            }</span>
+<span class="fc" id="L192">            transferred = true</span>
+<span class="fc" id="L193">            return state</span>
+        } finally {
+<span class="pc bpc" id="L195" title="1 of 2 branches missed.">            if (!transferred) state.clearSensitiveMemory()</span>
+<span class="pc bpc" id="L196" title="2 of 8 branches missed.">            events.forEach { (it as? VaultEvent)?.clearSensitiveMemory() }</span>
+        }
+    }
+
+    private fun retrievalFailure(failure: Throwable): Result&lt;VaultState&gt; {
+<span class="pc bpc" id="L201" title="1 of 2 branches missed.">        if (failure is CancellationException) throw failure</span>
+<span class="fc" id="L202">        return Result.failure(VaultAggregateRetrievalException())</span>
+    }
+
+<span class="fc" id="L205">    private class VaultAggregateRetrievalException : IllegalStateException(&quot;Vault aggregate event retrieval failed&quot;)</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
