@@ -73,15 +73,18 @@ class VaultAggregateSnapshotReplayOwnershipTest {
             } returns Result.success(subsequentEvents)
 
             val state = service.getState(aggregateId).getOrThrow()
-
-            assertTrue(state.title.contentEquals("title from event".toCharArray()))
-            assertEquals(3L, state.sequenceNumber)
-            assertTrue(snapshotState.title.all { it == '\u0000' })
-            assertTrue(snapshotState.payload.all { it == 0.toByte() })
-            assertTrue(subsequentEvents.single().title!!.all { it == '\u0000' })
-            assertTrue(state.payload.contentEquals(byteArrayOf(1, 2)))
-            coVerify(exactly = 0) { eventStoreRepository.append(EventKind.VAULT_ENTRY, any()) }
-            coVerify(exactly = 0) { snapshotRepository.save(EventKind.VAULT_ENTRY, any<Snapshot<VaultState>>()) }
+            try {
+                assertTrue(state.title.contentEquals("title from event".toCharArray()))
+                assertEquals(3L, state.sequenceNumber)
+                assertTrue(snapshotState.title.all { it == '\u0000' })
+                assertTrue(snapshotState.payload.all { it == 0.toByte() })
+                assertTrue(subsequentEvents.single().title!!.all { it == '\u0000' })
+                assertTrue(state.payload.contentEquals(byteArrayOf(1, 2)))
+                coVerify(exactly = 0) { eventStoreRepository.append(EventKind.VAULT_ENTRY, any()) }
+                coVerify(exactly = 0) { snapshotRepository.save(EventKind.VAULT_ENTRY, any<Snapshot<VaultState>>()) }
+            } finally {
+                state.clearSensitiveMemory()
+            }
         }
 
     @Req("NFR-ARCH-050", "NFR-SEC-041")
@@ -112,13 +115,16 @@ class VaultAggregateSnapshotReplayOwnershipTest {
                 Result.success(emptyList())
 
             val state = service.getState(aggregateId).getOrThrow()
-
-            assertTrue(state === snapshotState)
-            assertTrue(state.title.contentEquals("snapshot title".toCharArray()))
-            assertTrue(state.payload.contentEquals(byteArrayOf(1, 2)))
-            coVerify(exactly = 0) { eventStoreRepository.getEvents(EventKind.VAULT_ENTRY, aggregateId, any()) }
-            coVerify(exactly = 0) { eventStoreRepository.append(EventKind.VAULT_ENTRY, any()) }
-            coVerify(exactly = 0) { snapshotRepository.save(EventKind.VAULT_ENTRY, any<Snapshot<VaultState>>()) }
+            try {
+                assertTrue(state === snapshotState)
+                assertTrue(state.title.contentEquals("snapshot title".toCharArray()))
+                assertTrue(state.payload.contentEquals(byteArrayOf(1, 2)))
+                coVerify(exactly = 0) { eventStoreRepository.getEvents(EventKind.VAULT_ENTRY, aggregateId, any()) }
+                coVerify(exactly = 0) { eventStoreRepository.append(EventKind.VAULT_ENTRY, any()) }
+                coVerify(exactly = 0) { snapshotRepository.save(EventKind.VAULT_ENTRY, any<Snapshot<VaultState>>()) }
+            } finally {
+                state.clearSensitiveMemory()
+            }
         }
 
     @Req("NFR-ARCH-050", "NFR-SEC-041")
@@ -161,14 +167,17 @@ class VaultAggregateSnapshotReplayOwnershipTest {
                 Result.success(listOf(event))
 
             val state = replayService.getState(aggregateId).getOrThrow()
-
-            assertTrue(state === snapshotState)
-            assertTrue(state.title.contentEquals("snapshot title".toCharArray()))
-            assertTrue(state.payload.contentEquals(byteArrayOf(1, 2)))
-            assertTrue(event.title!!.all { it == '\u0000' })
-            assertTrue(event.payload!!.all { it == 0.toByte() })
-            coVerify(exactly = 0) { eventStoreRepository.append(EventKind.VAULT_ENTRY, any()) }
-            coVerify(exactly = 0) { snapshotRepository.save(EventKind.VAULT_ENTRY, any<Snapshot<VaultState>>()) }
+            try {
+                assertTrue(state === snapshotState)
+                assertTrue(state.title.contentEquals("snapshot title".toCharArray()))
+                assertTrue(state.payload.contentEquals(byteArrayOf(1, 2)))
+                assertTrue(event.title!!.all { it == '\u0000' })
+                assertTrue(event.payload!!.all { it == 0.toByte() })
+                coVerify(exactly = 0) { eventStoreRepository.append(EventKind.VAULT_ENTRY, any()) }
+                coVerify(exactly = 0) { snapshotRepository.save(EventKind.VAULT_ENTRY, any<Snapshot<VaultState>>()) }
+            } finally {
+                state.clearSensitiveMemory()
+            }
         }
 
     @Req("NFR-ARCH-050", "NFR-SEC-041")

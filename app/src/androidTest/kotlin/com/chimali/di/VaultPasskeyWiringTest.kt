@@ -2,14 +2,19 @@ package com.chimali.di
 
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import com.chimali.ChimaliApplication
 import com.chimali.core.clipboard.AndroidClipboardManagerService
 import com.chimali.core.clipboard.ClipboardManagerService
 import com.chimali.core.clipboard.di.ClipboardModule
+import com.chimali.core.common.datastore.EncryptionWrapper
+import com.chimali.core.common.datastore.createUserPreferencesDataStore
 import com.chimali.core.common.di.DispatchersModule
 import com.chimali.core.common.di.dataStoreModule
 import com.chimali.core.common.result.Outcome
 import com.chimali.core.data.di.coreDataModule
+import com.chimali.core.database.EncryptedDriverFactory
+import com.chimali.core.database.VaultDatabase
 import com.chimali.core.database.di.databaseModule
 import com.chimali.core.domain.di.DomainModule
 import com.chimali.core.domain.eventsourcing.AggregateService
@@ -22,6 +27,10 @@ import com.chimali.core.domain.model.CredentialKeyDescriptor
 import com.chimali.core.domain.repository.EventStoreRepository
 import com.chimali.core.domain.repository.SnapshotRepository
 import com.chimali.core.domain.valueobject.CredentialId
+import com.chimali.core.security.api.HdkKeyPair
+import com.chimali.core.security.api.ImportMnemonicResult
+import com.chimali.core.security.api.MasterSeedOwnerKind
+import com.chimali.core.security.api.MasterSeedProvider
 import com.chimali.core.security.di.SecurityModule
 import com.chimali.feature.onboarding.di.onboardingModule
 import com.chimali.feature.settings.di.settingsModule
@@ -42,6 +51,7 @@ import org.koin.android.ext.android.getKoin
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.qualifier.named
 import org.koin.dsl.koinApplication
+import org.koin.dsl.module
 import org.koin.ksp.generated.module
 
 @RunWith(AndroidJUnit4::class)
@@ -83,62 +93,66 @@ class VaultPasskeyWiringTest {
 
     @Test
     fun productionGraphKeepsVaultAndPasskeyAggregatesQualified() {
-        val application = ApplicationProvider.getApplicationContext<ChimaliApplication>()
-        val koin = application.getKoin()
-        val vault = koin.get<AggregateService<VaultCommand, VaultState>>(named("vault"))
-        val passkey = koin.get<AggregateService<PasskeyCommand, PasskeyState>>(named("passkey"))
-        val vaultEvents = koin.get<EventStoreRepository>(named("vault"))
-        val passkeyEvents = koin.get<EventStoreRepository>(named("passkey"))
-        val vaultSnapshots = koin.get<SnapshotRepository>(named("vault"))
-        val passkeySnapshots = koin.get<SnapshotRepository>(named("passkey"))
+        val isolated = createIsolatedTestGraph()
+        try {
+            val koin = isolated.koin
+            val vault = koin.get<AggregateService<VaultCommand, VaultState>>(named("vault"))
+            val passkey = koin.get<AggregateService<PasskeyCommand, PasskeyState>>(named("passkey"))
+            val vaultEvents = koin.get<EventStoreRepository>(named("vault"))
+            val passkeyEvents = koin.get<EventStoreRepository>(named("passkey"))
+            val vaultSnapshots = koin.get<SnapshotRepository>(named("vault"))
+            val passkeySnapshots = koin.get<SnapshotRepository>(named("passkey"))
 
-        assertNotSame(vault, passkey)
-        assertNotSame(vaultEvents, passkeyEvents)
-        assertNotSame(vaultSnapshots, passkeySnapshots)
+            assertNotSame(vault, passkey)
+            assertNotSame(vaultEvents, passkeyEvents)
+            assertNotSame(vaultSnapshots, passkeySnapshots)
+        } finally {
+            isolated.close()
+        }
     }
 
     @Test
     fun productionGraphPersistsVaultTypesAndPasskeyIndependently() =
         runBlocking {
-            val application = ApplicationProvider.getApplicationContext<ChimaliApplication>()
-            val koin = application.getKoin()
-            val vault = koin.get<AggregateService<VaultCommand, VaultState>>(named("vault"))
-            val passkey = koin.get<AggregateService<PasskeyCommand, PasskeyState>>(named("passkey"))
-            val identityId = UUID.randomUUID().toString()
-            val vaultIds =
-                listOf(VaultType.PASSWORD, VaultType.CREDIT_CARD, VaultType.NOTE)
-                    .associateWith { UUID.randomUUID().toString() }
-            val passkeyId = UUID.randomUUID().toString()
-
+            val isolated = createIsolatedTestGraph()
             try {
-                vaultIds.forEach { (type, id) ->
-                    vault
-                        .execute(
+                val koin = isolated.koin
+                val vault = koin.get<AggregateService<VaultCommand, VaultState>>(named("vault"))
+                val passkey = koin.get<AggregateService<PasskeyCommand, PasskeyState>>(named("passkey"))
+                val identityId = UUID.randomUUID().toString()
+                val vaultIds =
+                    listOf(VaultType.PASSWORD, VaultType.CREDIT_CARD, VaultType.NOTE)
+                        .associateWith { UUID.randomUUID().toString() }
+                val passkeyId = UUID.randomUUID().toString()
+
+                try {
+                    vaultIds.forEach { (type, id) ->
+                        executeVaultCommandAndClear(
+                            vault,
                             id,
                             VaultCommand.Create(id, type.name, type.name, byteArrayOf(1, 2, 3), identityId),
-                        ).getOrThrow()
-                }
+                        )
+                    }
 
-                vaultIds.forEach { (type, id) ->
-                    val reopened = vault.getState(id).getOrThrow()
-                    assertEquals(type.name, reopened.type)
-                    assertTrue(reopened.payload.contentEquals(byteArrayOf(1, 2, 3)))
-                }
+                    vaultIds.forEach { (type, id) ->
+                        inspectVaultState(vault, id) { reopened ->
+                            assertEquals(type.name, reopened.type)
+                            assertTrue(reopened.payload.contentEquals(byteArrayOf(1, 2, 3)))
+                        }
+                    }
 
-                val passwordId = vaultIds.getValue(VaultType.PASSWORD)
-                vault
-                    .execute(passwordId, VaultCommand.Update(passwordId, title = "updated", payload = byteArrayOf(9)))
-                    .getOrThrow()
-                assertTrue(
-                    vault
-                        .getState(passwordId)
-                        .getOrThrow()
-                        .title
-                        .contentEquals("updated".toCharArray()),
-                )
+                    val passwordId = vaultIds.getValue(VaultType.PASSWORD)
+                    executeVaultCommandAndClear(
+                        vault,
+                        passwordId,
+                        VaultCommand.Update(passwordId, title = "updated", payload = byteArrayOf(9)),
+                    )
+                    inspectVaultState(vault, passwordId) { updated ->
+                        assertTrue(updated.title.contentEquals("updated".toCharArray()))
+                    }
 
-                passkey
-                    .execute(
+                    executePasskeyCommandAndClear(
+                        passkey,
                         passkeyId,
                         PasskeyCommand.Register(
                             id = passkeyId,
@@ -153,72 +167,182 @@ class VaultPasskeyWiringTest {
                             coseAlgorithm = CredentialKeyDescriptor.COSE_ES256,
                             derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
                         ),
-                    ).getOrThrow()
-                passkey.execute(passkeyId, PasskeyCommand.Authenticate(passkeyId, 1)).getOrThrow()
-                assertEquals(1, passkey.getState(passkeyId).getOrThrow().signCount)
-                assertTrue(
-                    vault
-                        .getState(passwordId)
-                        .getOrThrow()
-                        .title
-                        .contentEquals("updated".toCharArray()),
-                )
+                    )
+                    executePasskeyCommandAndClear(passkey, passkeyId, PasskeyCommand.Authenticate(passkeyId, 1))
+                    inspectPasskeyState(passkey, passkeyId) { state -> assertEquals(1, state.signCount) }
+                    inspectVaultState(vault, passwordId) { updated ->
+                        assertTrue(updated.title.contentEquals("updated".toCharArray()))
+                    }
 
-                vaultIds.values.forEach { id ->
-                    vault.execute(id, VaultCommand.Delete(id)).getOrThrow()
-                    assertTrue(vault.getState(id).getOrThrow().isDeleted)
+                    vaultIds.values.forEach { id ->
+                        executeVaultCommandAndClear(vault, id, VaultCommand.Delete(id))
+                        inspectVaultState(vault, id) { deleted -> assertTrue(deleted.isDeleted) }
+                    }
+                } finally {
+                    vaultIds.values.forEach { id -> executeVaultCommandAndClear(vault, id, VaultCommand.Delete(id)) }
+                    executePasskeyCommandAndClear(passkey, passkeyId, PasskeyCommand.Delete(passkeyId))
                 }
             } finally {
-                vaultIds.values.forEach { id -> vault.execute(id, VaultCommand.Delete(id)) }
-                passkey.execute(passkeyId, PasskeyCommand.Delete(passkeyId))
+                isolated.close()
             }
         }
 
     @Test
     fun productionVaultRepositoryDeletesOnlySyntheticEntryFromEncryptedProjection() =
         runBlocking {
-            val koin = ApplicationProvider.getApplicationContext<ChimaliApplication>().getKoin()
-            val vaultService = koin.get<VaultService>()
-            val aggregate = koin.get<AggregateService<VaultCommand, VaultState>>(named("vault"))
-            val itemId = UUID.randomUUID()
-            val item =
-                VaultItem(
-                    id = itemId,
-                    type = VaultType.PASSWORD,
-                    title = "synthetic-t168-delete-marker".toCharArray(),
-                    payload = byteArrayOf(0x53, 0x59, 0x4E, 0x54, 0x48),
-                    crdtState = byteArrayOf(0x43, 0x52, 0x44, 0x54),
-                    dateCreated = "2026-12-01T00:00:00Z",
-                    dateModified = "2026-12-01T00:00:00Z",
-                    lastBackedUpAt = null,
-                    identityId = UUID.randomUUID(),
-                )
-            var cleanupRequired = false
-
+            val isolated = createIsolatedTestGraph()
             try {
-                assertFalse(containsVaultItem(vaultService, itemId))
-                cleanupRequired = true
-                assertTrue(vaultService.saveItem(item) is Outcome.Success)
-                assertTrue(item.title.all { it == '\u0000' })
-                assertTrue(item.payload.all { it == 0.toByte() })
-                assertTrue(item.crdtState.all { it == 0.toByte() })
-                assertTrue(containsVaultItem(vaultService, itemId))
+                val koin = isolated.koin
+                val vaultService = koin.get<VaultService>()
+                val aggregate = koin.get<AggregateService<VaultCommand, VaultState>>(named("vault"))
+                val itemId = UUID.randomUUID()
+                val item =
+                    VaultItem(
+                        id = itemId,
+                        type = VaultType.PASSWORD,
+                        title = "synthetic-t168-delete-marker".toCharArray(),
+                        payload = byteArrayOf(0x53, 0x59, 0x4E, 0x54, 0x48),
+                        crdtState = byteArrayOf(0x43, 0x52, 0x44, 0x54),
+                        dateCreated = "2026-12-01T00:00:00Z",
+                        dateModified = "2026-12-01T00:00:00Z",
+                        lastBackedUpAt = null,
+                        identityId = UUID.randomUUID(),
+                    )
+                var cleanupRequired = false
 
-                assertTrue(vaultService.deleteItem(itemId) is Outcome.Success)
-                cleanupRequired = false
-                assertFalse(containsVaultItem(vaultService, itemId))
-
-                val deletedState = aggregate.getState(itemId.toString()).getOrThrow()
                 try {
-                    assertTrue(deletedState.isDeleted)
+                    assertFalse(containsVaultItem(vaultService, itemId))
+                    cleanupRequired = true
+                    assertTrue(vaultService.saveItem(item) is Outcome.Success)
+                    assertTrue(item.title.all { it == '\u0000' })
+                    assertTrue(item.payload.all { it == 0.toByte() })
+                    assertTrue(item.crdtState.all { it == 0.toByte() })
+                    assertTrue(containsVaultItem(vaultService, itemId))
+
+                    assertTrue(vaultService.deleteItem(itemId) is Outcome.Success)
+                    cleanupRequired = false
+                    assertFalse(containsVaultItem(vaultService, itemId))
+
+                    val deletedState = aggregate.getState(itemId.toString()).getOrThrow()
+                    try {
+                        assertTrue(deletedState.isDeleted)
+                    } finally {
+                        deletedState.clearSensitiveMemory()
+                    }
                 } finally {
-                    deletedState.clearSensitiveMemory()
+                    if (cleanupRequired) vaultService.deleteItem(itemId)
+                    item.clearMemory()
                 }
             } finally {
-                if (cleanupRequired) vaultService.deleteItem(itemId)
-                item.clearMemory()
+                isolated.close()
             }
         }
+
+    private fun createIsolatedTestGraph() =
+        koinApplication {
+            val application = ApplicationProvider.getApplicationContext<ChimaliApplication>()
+            val instrumentationContext = InstrumentationRegistry.getInstrumentation().context
+            val runId = UUID.randomUUID().toString()
+            androidContext(application)
+            modules(
+                DomainModule().module,
+                DispatchersModule().module,
+                SecurityModule().module,
+                module {
+                    single {
+                        createUserPreferencesDataStore {
+                            instrumentationContext.cacheDir.resolve("t168-user-preferences-$runId.pb").absolutePath
+                        }
+                    }
+                    single { EncryptionWrapper() }
+                },
+                module {
+                    single {
+                        EncryptedDriverFactory(
+                            context = application,
+                            masterSeedProvider = get(),
+                        )
+                    }
+                    single {
+                        val factory: EncryptedDriverFactory = get()
+                        VaultDatabase(factory.createDriver(VaultDatabase.Schema, "t168-vault-$runId.db"))
+                    }
+                },
+                coreDataModule,
+                Fido2Module().module,
+                onboardingModule,
+                settingsModule,
+                vaultModule,
+                module { single<MasterSeedProvider> { SyntheticTestMasterSeedProvider() } },
+            )
+        }
+
+    private suspend fun executeVaultCommandAndClear(
+        vault: AggregateService<VaultCommand, VaultState>,
+        id: String,
+        command: VaultCommand,
+    ) {
+        vault.execute(id, command).getOrThrow().clearSensitiveMemory()
+    }
+
+    private suspend fun inspectVaultState(
+        vault: AggregateService<VaultCommand, VaultState>,
+        id: String,
+        inspect: (VaultState) -> Unit,
+    ) {
+        val state = vault.getState(id).getOrThrow()
+        try {
+            inspect(state)
+        } finally {
+            state.clearSensitiveMemory()
+        }
+    }
+
+    private suspend fun executePasskeyCommandAndClear(
+        passkey: AggregateService<PasskeyCommand, PasskeyState>,
+        id: String,
+        command: PasskeyCommand,
+    ) {
+        passkey.execute(id, command).getOrThrow().eraseSensitiveMetadata()
+    }
+
+    private suspend fun inspectPasskeyState(
+        passkey: AggregateService<PasskeyCommand, PasskeyState>,
+        id: String,
+        inspect: (PasskeyState) -> Unit,
+    ) {
+        val state = passkey.getState(id).getOrThrow()
+        try {
+            inspect(state)
+        } finally {
+            state.eraseSensitiveMetadata()
+        }
+    }
+
+    private class SyntheticTestMasterSeedProvider : MasterSeedProvider {
+        override suspend fun <T> withSessionOwner(
+            initialize: Boolean,
+            ownerKind: MasterSeedOwnerKind,
+            operation: suspend (generation: Long) -> T,
+        ): T = operation(1L)
+
+        override fun cancelSessionOwners(ownerKind: MasterSeedOwnerKind) = Unit
+
+        override fun sessionGeneration(): Long = 1L
+
+        override fun isSessionGenerationCurrent(generation: Long): Boolean = generation == 1L
+
+        override fun clearSession() = Unit
+
+        override suspend fun getMasterSeed(): ByteArray = ByteArray(32) { (it + 1).toByte() }
+
+        override suspend fun getDeviceKeyPair(): HdkKeyPair? = null
+
+        override suspend fun getMnemonic(): CharArray? = null
+
+        override suspend fun importMnemonic(mnemonic: CharArray): ImportMnemonicResult =
+            error("The synthetic T168 graph does not import wallet material")
+    }
 
     private suspend fun containsVaultItem(
         vaultService: VaultService,

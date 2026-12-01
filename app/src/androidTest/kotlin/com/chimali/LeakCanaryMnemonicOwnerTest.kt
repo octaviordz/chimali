@@ -8,11 +8,10 @@ import com.chimali.core.clipboard.ClipboardManagerService
 import com.chimali.core.common.datastore.EncryptionWrapper
 import com.chimali.core.common.datastore.createUserPreferencesDataStore
 import com.chimali.core.common.di.DispatchersModule
-import com.chimali.core.common.di.dataStoreModule
 import com.chimali.core.common.result.Outcome
 import com.chimali.core.data.di.coreDataModule
+import com.chimali.core.database.EncryptedDriverFactory
 import com.chimali.core.database.VaultDatabase
-import com.chimali.core.database.di.databaseModule
 import com.chimali.core.domain.di.DomainModule
 import com.chimali.core.domain.eventsourcing.AggregateService
 import com.chimali.core.domain.eventsourcing.vault.VaultCommand
@@ -750,13 +749,36 @@ class LeakCanaryMnemonicOwnerTest {
     ) {
         val testKoin =
             koinApplication {
+                val instrumentationContext = InstrumentationRegistry.getInstrumentation().context
                 androidContext(context)
                 modules(
                     DomainModule().module,
                     DispatchersModule().module,
                     SecurityModule().module,
-                    dataStoreModule,
-                    databaseModule,
+                    module {
+                        single {
+                            createUserPreferencesDataStore {
+                                instrumentationContext.cacheDir
+                                    .resolve("t168-user-preferences-$runSuffix.pb")
+                                    .absolutePath
+                            }
+                        }
+                        single { EncryptionWrapper() }
+                    },
+                    module {
+                        single {
+                            EncryptedDriverFactory(
+                                context = context,
+                                masterSeedProvider = get(),
+                            )
+                        }
+                        single {
+                            val factory: EncryptedDriverFactory = get()
+                            VaultDatabase(
+                                factory.createDriver(VaultDatabase.Schema, "t168-vault-heap-$runSuffix.db"),
+                            )
+                        }
+                    },
                     coreDataModule,
                     vaultModule,
                     module { single<MasterSeedProvider> { SyntheticHeapAuditMasterSeedProvider() } },

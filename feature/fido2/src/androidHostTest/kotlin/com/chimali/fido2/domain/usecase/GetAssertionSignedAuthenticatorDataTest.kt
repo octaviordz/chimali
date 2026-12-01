@@ -27,6 +27,7 @@ import java.security.Signature
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
@@ -142,6 +143,84 @@ class GetAssertionSignedAuthenticatorDataTest {
             assertion.signature.fill(0)
             extensionExpected.fill(0)
             options.eraseSensitiveText()
+        }
+
+    @Test
+    fun `unsupported hmac-secret request signs an assertion without extension output`() =
+        runTest {
+            val summary = createSummary("unsupported-hmac-secret")
+            val clientDataHash = ByteArray(32) { (it + 3).toByte() }
+            val salt = ByteArray(32) { 0x5A }
+            val options =
+                GetAssertionOptions.create(
+                    rpId = rpId,
+                    clientDataHash = clientDataHash,
+                    userVerification = UserVerificationRequirement.DISCOURAGED,
+                    extensions = mapOf("hmac-secret" to mapOf(1 to salt)),
+                )
+            val pair =
+                KeyPairGenerator
+                    .getInstance("EC")
+                    .apply { initialize(256) }
+                    .generateKeyPair()
+            extensionOutputProvider = AssertionExtensionOutputProvider()
+            useCase =
+                GetAssertionUseCase(
+                    credentialRepository,
+                    userVerificationService,
+                    selectCredentialUseCase,
+                    cryptoService,
+                    ClientDataHashService(),
+                    extensionOutputProvider,
+                )
+            coEvery {
+                credentialRepository.getCredentialSummariesForRpText(match { it.contentEquals(rpId.value) })
+            } returns Outcome.Success(listOf(summary))
+            coEvery { selectCredentialUseCase(any()) } returns Outcome.Success(summary)
+            coEvery { credentialRepository.getSignCount(summary.credentialId) } returns Outcome.Success(6L)
+            coEvery { credentialRepository.updateSignCount(summary.credentialId, 7L) } returns Outcome.Success(Unit)
+            coEvery { cryptoService.sign(any(), any(), any()) } coAnswers {
+                val signer = Signature.getInstance("SHA256withECDSA")
+                signer.initSign(pair.private)
+                signer.update(secondArg<ByteArray>())
+                Outcome.Success(signer.sign())
+            }
+
+            var assertion: com.chimali.fido2.domain.model.AssertionObject? = null
+            var signed: ByteArray? = null
+            try {
+                assertion =
+                    assertIs<Outcome.Success<com.chimali.fido2.domain.model.AssertionObject>>(
+                        useCase(options),
+                    ).data
+                val result = requireNotNull(assertion)
+                assertEquals(37, result.authData.size)
+                assertEquals(0, result.authData[32].toInt() and 0x80)
+                val signCount =
+                    result.authData
+                        .sliceArray(33..36)
+                        .fold(0L) { value, byte -> (value shl 8) or (byte.toLong() and 0xFF) }
+                assertEquals(7L, signCount)
+
+                val signingInput = result.authData + clientDataHash
+                signed = signingInput
+                val verifier = Signature.getInstance("SHA256withECDSA")
+                verifier.initVerify(pair.public)
+                verifier.update(signingInput)
+                assertTrue(verifier.verify(result.signature))
+
+                signingInput[32] = (signingInput[32].toInt() xor 0x80).toByte()
+                verifier.initVerify(pair.public)
+                verifier.update(signingInput)
+                assertTrue(!verifier.verify(result.signature))
+            } finally {
+                assertion?.authData?.fill(0)
+                assertion?.signature?.fill(0)
+                signed?.fill(0)
+                salt.fill(0)
+                clientDataHash.fill(0)
+                options.eraseSensitiveText()
+            }
         }
 
     @Test

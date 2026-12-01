@@ -69,10 +69,10 @@ class VaultAggregateServiceImplTest {
             coEvery { eventStoreRepository.getEvents(EventKind.VAULT_ENTRY, aggregateId, any()) } returns
                 Result.success(events)
 
-            val state = service.getState(aggregateId).getOrThrow()
-
-            assertTrue(state.title.contentEquals("title updated".toCharArray()))
-            assertEquals(2L, state.sequenceNumber)
+            withClearedState(service.getState(aggregateId).getOrThrow()) { state ->
+                assertTrue(state.title.contentEquals("title updated".toCharArray()))
+                assertEquals(2L, state.sequenceNumber)
+            }
         }
 
     // Requirement: NFR-ARCH-050 (Snapshot read failures fall back to event history)
@@ -96,11 +96,11 @@ class VaultAggregateServiceImplTest {
             coEvery { eventStoreRepository.getEvents(EventKind.VAULT_ENTRY, aggregateId, null) } returns
                 Result.success(listOf(event))
 
-            val state = service.getState(aggregateId).getOrThrow()
-
-            assertEquals(1L, state.sequenceNumber)
-            assertTrue(state.title.contentEquals("fallback title".toCharArray()))
-            assertTrue(state.payload.contentEquals(byteArrayOf(3, 4)))
+            withClearedState(service.getState(aggregateId).getOrThrow()) { state ->
+                assertEquals(1L, state.sequenceNumber)
+                assertTrue(state.title.contentEquals("fallback title".toCharArray()))
+                assertTrue(state.payload.contentEquals(byteArrayOf(3, 4)))
+            }
             assertTrue(event.title.all { it == '\u0000' })
             assertTrue(event.payload.all { it == 0.toByte() })
         }
@@ -124,14 +124,14 @@ class VaultAggregateServiceImplTest {
             coEvery { eventStoreRepository.getEvents(EventKind.VAULT_ENTRY, aggregateId, t2) } returns
                 Result.success(events)
 
-            val stateAtT1 = service.getState(aggregateId, t1).getOrThrow()
-            val stateAtT2 = service.getState(aggregateId, t2).getOrThrow()
-
-            assertTrue(stateAtT1.title.contentEquals("title 1".toCharArray()))
-            assertEquals(1L, stateAtT1.sequenceNumber)
-
-            assertTrue(stateAtT2.title.contentEquals("title 2".toCharArray()))
-            assertEquals(2L, stateAtT2.sequenceNumber)
+            withClearedState(service.getState(aggregateId, t1).getOrThrow()) { stateAtT1 ->
+                assertTrue(stateAtT1.title.contentEquals("title 1".toCharArray()))
+                assertEquals(1L, stateAtT1.sequenceNumber)
+            }
+            withClearedState(service.getState(aggregateId, t2).getOrThrow()) { stateAtT2 ->
+                assertTrue(stateAtT2.title.contentEquals("title 2".toCharArray()))
+                assertEquals(2L, stateAtT2.sequenceNumber)
+            }
         }
 
     // Requirement: NFR-ARCH-050 (Optimistic concurrency retry on conflict)
@@ -158,11 +158,11 @@ class VaultAggregateServiceImplTest {
                 }
             }
 
-            val state = service.execute(aggregateId, command).getOrThrow()
-
-            assertTrue(state.title.contentEquals("title".toCharArray()))
-            assertEquals(1L, state.sequenceNumber)
-            assertTrue(state.payload.contentEquals(byteArrayOf(0x41, 0x42)))
+            withClearedState(service.execute(aggregateId, command).getOrThrow()) { state ->
+                assertTrue(state.title.contentEquals("title".toCharArray()))
+                assertEquals(1L, state.sequenceNumber)
+                assertTrue(state.payload.contentEquals(byteArrayOf(0x41, 0x42)))
+            }
             assertEquals(List(2) { listOf<Byte>(0x41, 0x42) }, payloadsSeenAtAppend)
             assertTrue(command.title.all { it == '\u0000' })
             assertTrue(commandPayload.all { it == 0.toByte() })
@@ -401,7 +401,7 @@ class VaultAggregateServiceImplTest {
             val result = service.execute(aggregateId, command)
 
             assertTrue(result.isSuccess)
-            assertEquals(20L, result.getOrThrow().sequenceNumber)
+            withClearedState(result.getOrThrow()) { assertEquals(20L, it.sequenceNumber) }
             coVerify(exactly = 1) { snapshotRepository.save(EventKind.VAULT_ENTRY, any<Snapshot<VaultState>>()) }
         }
 
@@ -479,8 +479,10 @@ class VaultAggregateServiceImplTest {
             val result = customService.execute(aggregateId, command)
 
             assertTrue(result.isSuccess)
-            assertTrue(result.getOrThrow().title.contentEquals("title".toCharArray()))
-            assertTrue(result.getOrThrow().payload.contentEquals(byteArrayOf(1)))
+            withClearedState(result.getOrThrow()) { state ->
+                assertTrue(state.title.contentEquals("title".toCharArray()))
+                assertTrue(state.payload.contentEquals(byteArrayOf(1)))
+            }
             assertTrue(events.single().title.all { it == '\u0000' })
             assertTrue(events.single().payload.all { it == 0.toByte() })
             coVerify(exactly = 0) {
@@ -629,10 +631,22 @@ class VaultAggregateServiceImplTest {
             val result = serviceUnderTest.execute(aggregateId, VaultCommand.Update(aggregateId, "new title", null))
 
             assertTrue(result.isSuccess)
-            assertTrue(result.getOrThrow() === initialState)
-            assertTrue(initialState.title.contentEquals("existing title".toCharArray()))
-            assertTrue(initialState.payload.contentEquals(byteArrayOf(1, 2)))
+            withClearedState(result.getOrThrow()) { state ->
+                assertTrue(state === initialState)
+                assertTrue(initialState.title.contentEquals("existing title".toCharArray()))
+                assertTrue(initialState.payload.contentEquals(byteArrayOf(1, 2)))
+            }
             assertTrue(event.title?.all { it == '\u0000' } == true)
             assertTrue(event.payload?.all { it == 0.toByte() } == true)
         }
 }
+
+private inline fun <T> withClearedState(
+    state: VaultState,
+    block: (VaultState) -> T,
+): T =
+    try {
+        block(state)
+    } finally {
+        state.clearSensitiveMemory()
+    }

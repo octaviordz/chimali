@@ -115,15 +115,15 @@ class PasskeyAggregateServiceImplTest {
             coEvery { eventStoreRepository.getEvents(EventKind.PASSKEY, aggregateId, any()) } returns
                 Result.success(events)
 
-            val state = service.getState(aggregateId).getOrThrow()
-
-            assertEquals(1L, state.signCount)
-            assertEquals(2L, state.sequenceNumber)
-            assertEquals("userName", state.userName.concatToString())
-            assertContentEquals(CharArray(4), (events[0] as PasskeyEvent.Registered).rpId)
-            assertContentEquals(CharArray(6), (events[0] as PasskeyEvent.Registered).userId)
-            assertEquals(CredentialKeyDescriptor.COSE_ES256, state.coseAlgorithm)
-            assertEquals(CredentialKeyDescriptor.P256_PROFILE, state.derivationProfile)
+            withErasedState(service.getState(aggregateId).getOrThrow()) { state ->
+                assertEquals(1L, state.signCount)
+                assertEquals(2L, state.sequenceNumber)
+                assertEquals("userName", state.userName.concatToString())
+                assertContentEquals(CharArray(4), (events[0] as PasskeyEvent.Registered).rpId)
+                assertContentEquals(CharArray(6), (events[0] as PasskeyEvent.Registered).userId)
+                assertEquals(CredentialKeyDescriptor.COSE_ES256, state.coseAlgorithm)
+                assertEquals(CredentialKeyDescriptor.P256_PROFILE, state.derivationProfile)
+            }
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
@@ -141,10 +141,10 @@ class PasskeyAggregateServiceImplTest {
             coEvery { eventStoreRepository.getEvents(EventKind.PASSKEY, aggregateId, any()) } returns
                 Result.success(listOf(registered.copyOwnedForTest(), deleted))
 
-            val reconstructed = service.getState(aggregateId).getOrThrow()
-
-            assertTrue(reconstructed.isDeleted)
-            assertEquals(2L, reconstructed.sequenceNumber)
+            withErasedState(service.getState(aggregateId).getOrThrow()) { reconstructed ->
+                assertTrue(reconstructed.isDeleted)
+                assertEquals(2L, reconstructed.sequenceNumber)
+            }
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
@@ -181,16 +181,16 @@ class PasskeyAggregateServiceImplTest {
             coEvery { eventStoreRepository.getEvents(EventKind.PASSKEY, aggregateId, t2) } returns
                 Result.success(listOf(registered.copyOwnedForTest(), events[1]))
 
-            val stateAtT1 = service.getState(aggregateId, t1).getOrThrow()
-            val stateAtT2 = service.getState(aggregateId, t2).getOrThrow()
-
-            assertEquals("userName 1", stateAtT1.userName.concatToString())
-            assertEquals(0L, stateAtT1.signCount)
-            assertEquals(1L, stateAtT1.sequenceNumber)
-
-            assertEquals("userName 1", stateAtT2.userName.concatToString())
-            assertEquals(1L, stateAtT2.signCount)
-            assertEquals(2L, stateAtT2.sequenceNumber)
+            withErasedState(service.getState(aggregateId, t1).getOrThrow()) { stateAtT1 ->
+                assertEquals("userName 1", stateAtT1.userName.concatToString())
+                assertEquals(0L, stateAtT1.signCount)
+                assertEquals(1L, stateAtT1.sequenceNumber)
+            }
+            withErasedState(service.getState(aggregateId, t2).getOrThrow()) { stateAtT2 ->
+                assertEquals("userName 1", stateAtT2.userName.concatToString())
+                assertEquals(1L, stateAtT2.signCount)
+                assertEquals(2L, stateAtT2.sequenceNumber)
+            }
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
@@ -249,10 +249,10 @@ class PasskeyAggregateServiceImplTest {
                     Result.success(Unit),
                 )
 
-            val state = service.execute(aggregateId, command).getOrThrow()
-
-            assertTrue(state.isDeleted)
-            assertEquals(2L, state.sequenceNumber)
+            withErasedState(service.execute(aggregateId, command).getOrThrow()) { state ->
+                assertTrue(state.isDeleted)
+                assertEquals(2L, state.sequenceNumber)
+            }
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
@@ -305,12 +305,17 @@ class PasskeyAggregateServiceImplTest {
 
             val replayed = service.getState(aggregateId, asOf = registered.timestamp).getOrThrow()
             val fromSnapshot = service.getState(aggregateId).getOrThrow()
-
-            assertEquals(replayed, fromSnapshot)
-            assertEquals(CredentialKeyDescriptor.COSE_ML_DSA_65, fromSnapshot.coseAlgorithm)
-            assertEquals(CredentialKeyDescriptor.MLDSA65_PROFILE, fromSnapshot.derivationProfile)
-            assertTrue(fromSnapshot.credentialId.contentEquals(expectedCredentialId))
-            assertContentEquals(ByteArray(registered.credentialId.size), registered.credentialId)
+            try {
+                assertEquals(replayed, fromSnapshot)
+                assertEquals(CredentialKeyDescriptor.COSE_ML_DSA_65, fromSnapshot.coseAlgorithm)
+                assertEquals(CredentialKeyDescriptor.MLDSA65_PROFILE, fromSnapshot.derivationProfile)
+                assertTrue(fromSnapshot.credentialId.contentEquals(expectedCredentialId))
+                assertContentEquals(ByteArray(registered.credentialId.size), registered.credentialId)
+            } finally {
+                replayed.eraseSensitiveMetadata()
+                fromSnapshot.eraseSensitiveMetadata()
+                expectedCredentialId.fill(0)
+            }
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
@@ -478,18 +483,20 @@ class PasskeyAggregateServiceImplTest {
                         coseAlgorithm = CredentialKeyDescriptor.COSE_ES256,
                         derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
                     ),
-                ).getOrThrow()
+                ).getOrThrow().eraseSensitiveMetadata()
 
             repeat(19) { index ->
                 service
                     .execute(
                         aggregateId,
                         PasskeyCommand.Authenticate(aggregateId, (index + 1).toLong()),
-                    ).getOrThrow()
+                    ).getOrThrow().eraseSensitiveMetadata()
             }
 
             io.mockk.coVerify(exactly = 1) { snapshotRepository.save(EventKind.PASSKEY, any<Snapshot<PasskeyState>>()) }
-            assertEquals(20L, service.getState(aggregateId).getOrThrow().sequenceNumber)
+            withErasedState(service.getState(aggregateId).getOrThrow()) {
+                assertEquals(20L, it.sequenceNumber)
+            }
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
@@ -523,18 +530,18 @@ class PasskeyAggregateServiceImplTest {
                 Result.success(Unit)
             }
 
-            val state = service.execute(aggregateId, command).getOrThrow()
-
-            assertContentEquals(CharArray(rpId.size), rpId)
-            assertContentEquals(CharArray(userId.size), userId)
-            assertContentEquals(CharArray(userName.size), userName)
-            assertContentEquals(CharArray(displayName.size), displayName)
-            assertContentEquals(CharArray(storedEvent.rpId.size), storedEvent.rpId)
-            assertContentEquals(CharArray(storedEvent.userId.size), storedEvent.userId)
-            assertContentEquals("rp.example".toCharArray(), state.rpId)
-            assertContentEquals("synthetic-user".toCharArray(), state.userId)
-            assertFalse(state.toString().contains("rp.example"))
-            assertFalse(state.toString().contains("synthetic-user"))
+            withErasedState(service.execute(aggregateId, command).getOrThrow()) { state ->
+                assertContentEquals(CharArray(rpId.size), rpId)
+                assertContentEquals(CharArray(userId.size), userId)
+                assertContentEquals(CharArray(userName.size), userName)
+                assertContentEquals(CharArray(displayName.size), displayName)
+                assertContentEquals(CharArray(storedEvent.rpId.size), storedEvent.rpId)
+                assertContentEquals(CharArray(storedEvent.userId.size), storedEvent.userId)
+                assertContentEquals("rp.example".toCharArray(), state.rpId)
+                assertContentEquals("synthetic-user".toCharArray(), state.userId)
+                assertFalse(state.toString().contains("rp.example"))
+                assertFalse(state.toString().contains("synthetic-user"))
+            }
         }
 
     /** @see FR-003, FR-004 and NFR-SEC-041 */
@@ -604,7 +611,7 @@ class PasskeyAggregateServiceImplTest {
                     ),
                 )
             assertTrue(valid.isSuccess)
-            assertEquals(1L, valid.getOrThrow().sequenceNumber)
+            withErasedState(valid.getOrThrow()) { assertEquals(1L, it.sequenceNumber) }
             io.mockk.coVerify(exactly = 1) { eventStoreRepository.append(EventKind.PASSKEY, any()) }
         }
 
@@ -757,3 +764,13 @@ class PasskeyAggregateServiceImplTest {
             derivationProfile = derivationProfile,
         )
 }
+
+private inline fun <T> withErasedState(
+    state: PasskeyState,
+    block: (PasskeyState) -> T,
+): T =
+    try {
+        block(state)
+    } finally {
+        state.eraseSensitiveMetadata()
+    }

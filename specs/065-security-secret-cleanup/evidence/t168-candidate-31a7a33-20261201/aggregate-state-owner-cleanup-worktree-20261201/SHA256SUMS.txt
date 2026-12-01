@@ -1,0 +1,13 @@
+e5f43ef50f47e52716c6f1faeaaf1bfae5c14b2fb90c424e9a90a68722572b3e  CORE-TEST-com.chimali.core.data.eventsourcing.EventStorePartialDecodeOwnershipTest.xml
+1d6cd28aada69a5cde46f2a19c34853e0f6a403637ea31069a12e8d0d4bb86e2  CORE-TEST-com.chimali.core.data.eventsourcing.EventStoreRepositoryImplTest.xml
+6246a7746d1627b75624fa35aff0fb766ba6685d4b6e0f3d235f3841ed6b1ac1  CORE-TEST-com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest.xml
+910584b21d629350e40bf9efad028a4ea90425c2ac28669e4c8ecc85962d8848  CORE-TEST-com.chimali.core.data.eventsourcing.VaultAggregateServiceImplIntegrationTest.xml
+4add8b8d5c9371ea0be38b9da1bcdbeecbad4b62e3e461c5a0cd2f877506b565  CORE-TEST-com.chimali.core.data.eventsourcing.VaultAggregateServiceImplTest.xml
+72bf8d99ab1869f2d44e24e949c6b5e741a566f2ead68b99d1e72f670e1f22a3  CORE-TEST-com.chimali.core.data.eventsourcing.VaultAggregateSnapshotReplayOwnershipTest.xml
+b92d89d7b3c7c63fecf448bd8a0650e1c23a6175ab870bf02cd147c212888d02  CORE-TEST-com.chimali.core.data.eventsourcing.VaultMetadataBufferOwnershipTest.xml
+3fd7e8f06c5593b083c247a76aefef2475982666d4f62d2a6dc11f6ea0997918  CORE-TEST-com.chimali.core.data.eventsourcing.VaultMetadataLegacyCompatibilityTest.xml
+d7ab309bbb7ce037d43f38c5a626aa14e97c1a579e0ee8e5ff049be280d93fe9  CORE-TEST-com.chimali.core.data.eventsourcing.VaultMutableJsonCodecTest.xml
+72d0ba63786fe440c77f4e3f2229b2c00a10ae994380f02e55888a7ad7f456e4  FIDO2-TEST-com.chimali.fido2.data.eventsourcing.PasskeyAggregateServiceImplTest.xml
+97c0dc509b91d23e5a45b0b1a36d99b6d8dd0b8a3725678a0209636b83245b87  ../../../../../core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImplTest.kt
+2272593ef4d2494c71580ad0b9f22d2793816a5332f0da09554c219bac874362  ../../../../../core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateSnapshotReplayOwnershipTest.kt
+ef0c0de9eb0cce5dec4ac9bc04397b87e112cc4c6ba6c8f5dafd8a212aaf8772  ../../../../../feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyAggregateServiceImplTest.kt
