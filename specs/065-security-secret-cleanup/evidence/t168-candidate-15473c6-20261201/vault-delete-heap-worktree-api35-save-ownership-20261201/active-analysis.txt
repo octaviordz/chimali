@@ -1,0 +1,10 @@
+objects=435506 classes=29978 instances=212009 arrays=193519 roots=27524
+marker=1 kind=synthetic-text-1 hits=9 rooted=1
+  char[] via StickyClass -> android.os.GraphicsEnvironment.static.sInstance -> android.os.GraphicsEnvironment.mClassLoader -> dalvik.system.PathClassLoader.runtimeInternalObjects -> java.lang.Object[][1093] -> com.chimali.LeakCanaryMnemonicOwnerTest.static.heapAuditVaultDeleteItemOwner -> com.chimali.feature.vault.api.VaultItem.title -> char[]
+marker=2 kind=synthetic-text-2 hits=8 rooted=1
+  byte[] via StickyClass -> android.os.GraphicsEnvironment.static.sInstance -> android.os.GraphicsEnvironment.mClassLoader -> dalvik.system.PathClassLoader.runtimeInternalObjects -> java.lang.Object[][1093] -> com.chimali.LeakCanaryMnemonicOwnerTest.static.heapAuditVaultDeleteItemOwner -> com.chimali.feature.vault.api.VaultItem.payload -> byte[]
+marker=3 kind=synthetic-text-3 hits=8 rooted=1
+  byte[] via StickyClass -> android.os.GraphicsEnvironment.static.sInstance -> android.os.GraphicsEnvironment.mClassLoader -> dalvik.system.PathClassLoader.runtimeInternalObjects -> java.lang.Object[][1093] -> com.chimali.LeakCanaryMnemonicOwnerTest.static.heapAuditVaultDeleteItemOwner -> com.chimali.feature.vault.api.VaultItem.crdtState -> byte[]
+marker=4 kind=positive-control hits=3 rooted=2
+  java.lang.String via StickyClass -> android.os.GraphicsEnvironment.static.sInstance -> android.os.GraphicsEnvironment.mClassLoader -> dalvik.system.PathClassLoader.runtimeInternalObjects -> java.lang.Object[][1093] -> com.chimali.LeakCanaryMnemonicOwnerTest.static.heapAuditPositiveControl -> java.lang.String
+  byte[] via StickyClass -> android.os.GraphicsEnvironment.static.sInstance -> android.os.GraphicsEnvironment.mClassLoader -> dalvik.system.PathClassLoader.runtimeInternalObjects -> java.lang.Object[][1093] -> com.chimali.LeakCanaryMnemonicOwnerTest.static.heapAuditPositiveControl -> java.lang.String.value -> byte[]

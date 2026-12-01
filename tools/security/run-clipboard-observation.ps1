@@ -131,7 +131,12 @@ function Write-PrivateRunFile {
 function Read-PrivateRunFile {
     param([string]$Package, [string]$FileName)
     if ($null -ne $syntheticScenario) {
-        $value = if ($FileName -eq $readyFile) { $syntheticScenario.TargetReady } elseif ($FileName -eq $readyFileRepeat) { $syntheticScenario.TargetReadyRepeat } elseif ($FileName -eq $outcomeFileRepeat -or ($Case -ne 'repeat-copy' -and $FileName -eq $outcomeFile)) { $syntheticScenario.TargetReceipt } elseif ($FileName -eq $outcomeFile) { $syntheticScenario.PredecessorReceipt } else { $null }
+        if ($FileName -eq $readyFile) { $value = $syntheticScenario.TargetReady }
+        elseif ($FileName -eq $readyFileRepeat) { $value = $syntheticScenario.TargetReadyRepeat }
+        elseif ($FileName -eq $outcomeFileRepeat) { $value = $syntheticScenario.TargetReceipt }
+        elseif ($FileName -eq $outcomeFile -and $Case -eq 'repeat-copy') { $value = $syntheticScenario.PredecessorReceipt }
+        elseif ($FileName -eq $outcomeFile) { $value = $syntheticScenario.TargetReceipt }
+        else { $value = $null }
         if ($FileName -eq $outcomeFile -and $Case -eq 'repeat-copy' -and $syntheticScenario.PredecessorReadFailure -eq 'PrivateReceiptUnreadable') { return '{invalid' }
         if ($null -eq $value) { return $null }
         return ConvertTo-Json -InputObject $value -Depth 8 -Compress
@@ -152,6 +157,7 @@ function Get-PackagePid {
     param([string]$Package)
     if ($null -ne $syntheticScenario) {
         if ($Package -like '*clipboardObserver') { if ($syntheticScenario.InjectedFailureCode -eq 'ProcessIsolationFailed') { return 9999 }; return 4231 }
+        if ($Package -eq $TargetPackage -and $Case -eq 'process-death' -and $targetWasStopped) { return $null }
         if ($Package -eq $TargetPackage -and $Case -eq 'process-termination' -and $targetKillRequested -and
             $syntheticScenario.ContainsKey('TargetPidAfterKill')) { return $syntheticScenario.TargetPidAfterKill }
         return 1234
@@ -443,14 +449,15 @@ try {
         if ($Case -ne 'copy-rejected') {
         $script:activeStage = 'scheduled-attempt-wait'
         $targetOutcomeJson = $null
-        $attemptDeadline = [DateTime]::UtcNow.AddSeconds(45)
+        $attemptWaitSeconds = if ($null -ne $syntheticScenario -or $Case -in @('process-death', 'process-termination')) { 0 } else { 45 }
+        $attemptDeadline = [DateTime]::UtcNow.AddSeconds($attemptWaitSeconds)
         $waitOutcomeFile = if ($Case -eq 'repeat-copy') { $outcomeFileRepeat } else { $outcomeFile }
         do {
             $targetOutcomeJson = Read-PrivateRunFile -Package $TargetPackage -FileName $waitOutcomeFile
             if ($targetOutcomeJson) { break }
             Start-Sleep -Milliseconds 200
         } while ([DateTime]::UtcNow -lt $attemptDeadline)
-        if (-not $targetOutcomeJson -and $Case -in @('app-switch', 'locked-sleep')) {
+        if (-not $targetOutcomeJson -and $Case -in @('app-switch', 'locked-sleep', 'process-death', 'process-termination')) {
             $targetOutcome = [pscustomobject]@{
                 runId = $RunId
                 generation = $targetReady.generation
@@ -458,6 +465,7 @@ try {
                 terminalStatusElapsedMs = $null
                 outcome = 'NoTerminalOutcomeObserved'
             }
+            $timingVerification = 'unavailable'
         } else {
             if (-not $targetOutcomeJson) { throw 'Scheduled cleanup outcome was unavailable.' }
             $targetOutcome = $targetOutcomeJson | ConvertFrom-Json -ErrorAction Stop
@@ -622,10 +630,14 @@ try {
     }
     $caseStatus = if ($null -ne $auditDisposition) {
         $auditDisposition.status
+    } elseif ($Case -eq 'process-death' -and -not $attemptOutcomeObserved) {
+        'Unverified (force-stop; no terminal cleanup outcome observed)'
+    } elseif ($Case -eq 'process-termination' -and -not $attemptOutcomeObserved) {
+        'Unverified (ordinary process termination; no terminal cleanup outcome observed)'
     } elseif ($Case -eq 'process-death') {
-        'Passed (force-stop observer case)'
+        'Passed (force-stop observer case; cleanup outcome observed)'
     } elseif ($Case -eq 'process-termination') {
-        'Passed (ordinary background process kill observer case)'
+        'Passed (ordinary background process kill observer case; cleanup outcome observed)'
     } elseif ($Case -eq 'manual-clear' -and $attemptOutcomeObserved) {
         "Passed (manual clear submitted; clipboard independently observed as $($observation.classification))"
     } elseif ($Case -eq 'manual-clear') {
@@ -653,6 +665,7 @@ try {
         targetReadyUnconfirmed = $targetReadyUnconfirmed
         targetReadyReject = $targetReadyReject
         targetOutcome = if ($null -ne $auditDisposition) { $auditDisposition.targetOutcome } else { $targetOutcome }
+        terminalOutcomeStatus = if ($Case -in @('process-death','process-termination') -and -not $attemptOutcomeObserved) { 'NoTerminalOutcomeObserved' } else { 'Observed' }
         timingVerification = if ($null -ne $auditDisposition) { $auditDisposition.timingVerification } else { $timingVerification }
         clearRejectedAttemptObserved = if ($null -ne $auditDisposition) { $auditDisposition.clearRejectedAttemptObserved } else { [bool]($attemptOutcomeObserved -and $targetOutcome.outcome -eq 'ClearRejected') }
         interruptedAttemptObserved = if ($null -ne $auditDisposition) { $auditDisposition.interruptedAttemptObserved } else { [bool]($attemptOutcomeObserved -and $targetOutcome.outcome -eq 'Interrupted') }
@@ -745,6 +758,7 @@ try {
         targetReadyUnconfirmed = $targetReadyUnconfirmed
         targetReadyReject = $targetReadyReject
         targetOutcome = if ($null -ne $auditDisposition) { $auditDisposition.targetOutcome } else { $targetOutcome }
+        terminalOutcomeStatus = if ($Case -in @('process-death','process-termination') -and -not $attemptOutcomeObserved) { 'NoTerminalOutcomeObserved' } else { 'Observed' }
         supersededOutcome = $supersededOutcome
         timingVerification = if ($null -ne $auditDisposition) { $auditDisposition.timingVerification } else { $timingVerification }
         observation = if ($null -ne $auditDisposition) { $auditDisposition.observation } else { $observation }

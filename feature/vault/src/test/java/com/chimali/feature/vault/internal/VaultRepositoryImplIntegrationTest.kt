@@ -19,6 +19,7 @@ import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.Instant
 import org.junit.Assert.assertArrayEquals
@@ -30,13 +31,14 @@ import org.junit.Test
 class VaultRepositoryImplIntegrationTest {
     private lateinit var repository: VaultRepositoryImpl
     private lateinit var database: VaultDatabase
+    private lateinit var driver: JdbcSqliteDriver
     private lateinit var aggregateService: CapturingAggregateService
     private val encryption = mockk<EncryptionManager>()
     private val keys = mockk<EventStoreKeyProvider>()
 
     @Before
     fun setUp() {
-        val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
+        driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
         VaultDatabase.Schema.create(driver)
         database = VaultDatabase(driver)
         coEvery { keys.getEventStoreKey(any()) } returns ByteArray(32) { 4 }
@@ -89,6 +91,9 @@ class VaultRepositoryImplIntegrationTest {
             val expectedCrdt = source.crdtState.copyOf()
             try {
                 repository.saveItem(source).getOrThrow()
+                assertArrayEquals(CharArray(source.title.size), source.title)
+                assertArrayEquals(ByteArray(source.payload.size), source.payload)
+                assertArrayEquals(ByteArray(source.crdtState.size), source.crdtState)
 
                 val firstRead = repository.getItems(null).getOrThrow().single()
                 assertArrayEquals(expectedTitle, firstRead.title)
@@ -110,6 +115,19 @@ class VaultRepositoryImplIntegrationTest {
                 expectedPayload.fill(0)
                 expectedCrdt.fill(0)
             }
+        }
+
+    @Test
+    fun getItemsMapsJdbcSqlExceptionToDatabaseOutcome() =
+        runTest {
+            driver.close()
+
+            val result = repository.getItems(null)
+
+            assertEquals(
+                DomainError.DatabaseError("Failed to load vault items"),
+                (result as Outcome.Error).error,
+            )
         }
 
     @Test
@@ -167,6 +185,177 @@ class VaultRepositoryImplIntegrationTest {
             )
             assertArrayEquals(CharArray(deletedState.title.size), deletedState.title)
             assertArrayEquals(ByteArray(deletedState.payload.size), deletedState.payload)
+        }
+
+    @Test
+    fun deleteItemMapsJdbcSqlExceptionAndClearsReturnedAggregateState() =
+        runTest {
+            val id = UUID.randomUUID()
+            val deletedState =
+                VaultState(
+                    id = id.toString(),
+                    type = VaultType.PASSWORD.name,
+                    title = "Synthetic JDBC deletion marker".toCharArray(),
+                    payload = byteArrayOf(17, 18, 19),
+                )
+            val queries = mockk<VaultQueries>()
+            val database = mockk<VaultDatabase>()
+            val aggregate = mockk<AggregateService<VaultCommand, VaultState>>()
+            every { database.vaultQueries } returns queries
+            every { queries.delete_vault_entry(id.toString()) } throws
+                java.sql.SQLException("synthetic JDBC SQL failure")
+            coEvery { aggregate.execute(id.toString(), any()) } returns Result.success(deletedState)
+
+            val result = VaultRepositoryImpl(database, aggregate).deleteItem(id)
+
+            assertEquals(
+                DomainError.DatabaseError("Database error during delete"),
+                (result as Outcome.Error).error,
+            )
+            assertArrayEquals(CharArray(deletedState.title.size), deletedState.title)
+            assertArrayEquals(ByteArray(deletedState.payload.size), deletedState.payload)
+        }
+
+    @Test
+    fun deleteItemClearsReturnedAggregateStateAndPropagatesCancellation() =
+        runTest {
+            val id = UUID.randomUUID()
+            val deletedState =
+                VaultState(
+                    id = id.toString(),
+                    type = VaultType.PASSWORD.name,
+                    title = "Synthetic cancelled deletion marker".toCharArray(),
+                    payload = byteArrayOf(10, 11, 12),
+                )
+            val queries = mockk<VaultQueries>()
+            val database = mockk<VaultDatabase>()
+            val aggregate = mockk<AggregateService<VaultCommand, VaultState>>()
+            every { database.vaultQueries } returns queries
+            val cancellation = CancellationException("synthetic cancellation")
+            every { queries.delete_vault_entry(id.toString()) } throws cancellation
+            coEvery { aggregate.execute(id.toString(), any()) } returns Result.success(deletedState)
+
+            try {
+                val failure = runCatching { VaultRepositoryImpl(database, aggregate).deleteItem(id) }.exceptionOrNull()
+
+                assertTrue(
+                    "delete cancellation must propagate instead of becoming a storage outcome: $failure",
+                    failure is CancellationException,
+                )
+                assertArrayEquals(CharArray(deletedState.title.size), deletedState.title)
+                assertArrayEquals(ByteArray(deletedState.payload.size), deletedState.payload)
+            } finally {
+                deletedState.clearSensitiveMemory()
+            }
+        }
+
+    @Test
+    fun saveItemPropagatesAggregateCancellationAfterClearingCommandBuffers() =
+        runTest {
+            val source = item(VaultType.PASSWORD, UUID.randomUUID())
+            val cancellation = CancellationException("synthetic aggregate cancellation")
+            val aggregate = mockk<AggregateService<VaultCommand, VaultState>>()
+            coEvery { aggregate.execute(any(), any()) } throws cancellation
+            val cancellableRepository = VaultRepositoryImpl(database, aggregate)
+
+            try {
+                val failure = runCatching { cancellableRepository.saveItem(source) }.exceptionOrNull()
+
+                assertTrue(
+                    "save cancellation must propagate instead of becoming a storage outcome: $failure",
+                    failure is CancellationException,
+                )
+                assertArrayEquals(CharArray(source.title.size), source.title)
+                assertArrayEquals(ByteArray(source.payload.size), source.payload)
+                assertArrayEquals(ByteArray(source.crdtState.size), source.crdtState)
+            } finally {
+                source.clearMemory()
+            }
+        }
+
+    @Test
+    fun saveItemClearsAllInputOwnersWhenCancelledBeforeCommandConstruction() =
+        runTest {
+            val source = item(VaultType.PASSWORD, UUID.randomUUID())
+            val cancellation = CancellationException("synthetic lookup cancellation")
+            val queries = mockk<VaultQueries>()
+            val database = mockk<VaultDatabase>()
+            val aggregate = mockk<AggregateService<VaultCommand, VaultState>>()
+            every { database.vaultQueries } returns queries
+            every { queries.get_vault_entry_by_id(source.id.toString()) } throws cancellation
+            val cancellableRepository = VaultRepositoryImpl(database, aggregate)
+
+            val failure = runCatching { cancellableRepository.saveItem(source) }.exceptionOrNull()
+
+            assertTrue(
+                "lookup cancellation must propagate before any aggregate command is created: $failure",
+                failure is CancellationException,
+            )
+            assertArrayEquals(CharArray(source.title.size), source.title)
+            assertArrayEquals(ByteArray(source.payload.size), source.payload)
+            assertArrayEquals(ByteArray(source.crdtState.size), source.crdtState)
+        }
+
+    @Test
+    fun saveItemClearsAllInputOwnersWhenStorageFailsBeforeCommandConstruction() =
+        runTest {
+            val source =
+                item(VaultType.PASSWORD, UUID.randomUUID())
+                    .copy(crdtState = byteArrayOf(21, 22, 23))
+            val queries = mockk<VaultQueries>()
+            val database = mockk<VaultDatabase>()
+            val aggregate = mockk<AggregateService<VaultCommand, VaultState>>()
+            every { database.vaultQueries } returns queries
+            every { queries.get_vault_entry_by_id(source.id.toString()) } throws
+                android.database.SQLException("synthetic lookup failure")
+
+            val result = VaultRepositoryImpl(database, aggregate).saveItem(source)
+
+            assertEquals(
+                DomainError.DatabaseError("Database error during save"),
+                (result as Outcome.Error).error,
+            )
+            assertArrayEquals(CharArray(source.title.size), source.title)
+            assertArrayEquals(ByteArray(source.payload.size), source.payload)
+            assertArrayEquals(ByteArray(source.crdtState.size), source.crdtState)
+        }
+
+    @Test
+    fun saveItemClearsAllSensitiveOwnersWhenProjectionWriteFailsAfterAggregateExecution() =
+        runTest {
+            val source =
+                item(VaultType.PASSWORD, UUID.randomUUID())
+                    .copy(crdtState = byteArrayOf(31, 32, 33))
+            val aggregateState =
+                VaultState(
+                    id = source.id.toString(),
+                    type = source.type.name,
+                    title = "Synthetic aggregate result".toCharArray(),
+                    payload = byteArrayOf(41, 42, 43),
+                    identityId = source.identityId.toString(),
+                )
+            var submittedCommand: VaultCommand? = null
+            val aggregate = mockk<AggregateService<VaultCommand, VaultState>>()
+            coEvery { aggregate.execute(source.id.toString(), any()) } answers {
+                submittedCommand = secondArg()
+                driver.close()
+                Result.success(aggregateState)
+            }
+
+            val result = VaultRepositoryImpl(database, aggregate).saveItem(source)
+
+            assertEquals(
+                DomainError.DatabaseError("Database error during save"),
+                (result as Outcome.Error).error,
+            )
+            assertArrayEquals(CharArray(source.title.size), source.title)
+            assertArrayEquals(ByteArray(source.payload.size), source.payload)
+            assertArrayEquals(ByteArray(source.crdtState.size), source.crdtState)
+            assertArrayEquals(CharArray(aggregateState.title.size), aggregateState.title)
+            assertArrayEquals(ByteArray(aggregateState.payload.size), aggregateState.payload)
+            val createCommand = submittedCommand as VaultCommand.Create
+            assertArrayEquals(CharArray(createCommand.title.size), createCommand.title)
+            assertArrayEquals(ByteArray(createCommand.payload.size), createCommand.payload)
         }
 
     private fun item(

@@ -1,0 +1,8 @@
+
+com.chimali.fido2.data.transport.BluetoothHidTransportDisconnectDeviceTest:.
+
+Time: 2.525
+
+OK (1 test)
+
+

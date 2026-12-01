@@ -1,0 +1,2 @@
+9fa84eddf981ad85e4935d3ce667006bf9a213fc80f5220c3dde4efb2ae21f5e  t168-modified-worktree-clipboard-ui-outcomes-20261201.md
+4720633fdc6c48c18e27034839344f6389a26c0f4385674efe92988126447232  modified-worktree-test/TEST-com.chimali.feature.vault.internal.VaultViewModelTest.xml

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="4" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-01T17:19:07" hostname="localhost">
+  <testsuite name="com.chimali.di.VaultPasskeyWiringTest" tests="4" failures="0" errors="0" skipped="0" time="9.104" timestamp="2026-12-01T17:19:07" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="productionVaultRepositoryDeletesOnlySyntheticEntryFromEncryptedProjection" classname="com.chimali.di.VaultPasskeyWiringTest" time="2.082" />
+    <testcase name="productionGraphKeepsVaultAndPasskeyAggregatesQualified" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.396" />
+    <testcase name="productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.055" />
+    <testcase name="productionGraphPersistsVaultTypesAndPasskeyIndependently" classname="com.chimali.di.VaultPasskeyWiringTest" time="6.571" />
+  </testsuite>
+</testsuites>

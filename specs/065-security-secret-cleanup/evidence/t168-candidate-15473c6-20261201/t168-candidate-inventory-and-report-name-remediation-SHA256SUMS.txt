@@ -1,0 +1,6 @@
+d7ff8cae46533ce1ea1b4dd8ceee69f87963dc36b9ec8f0f37b8ee4e38e1067b  refresh-candidate-source-inventory.py
+20b86522e32bc9b8274cc5bfba4ea43b05d5d8b9469b5c63e931d06f63e03241  verify-candidate-source-inventory.py
+5219613fe6daea0a95613ca34c98d4f98009e45b65d86d7a0401c3f632780923  t168-candidate-source-inventory-refresh-15473c6.json
+44372b4a8e20706a8bd62f1ab798a525b6a4bad05db8de9d5a71a1c9fa127e10  t168-candidate-inventory-and-report-name-remediation-20261201.md
+3ecf05486ad4cc872a52bb293bfdf7ff0ff6600b99a350d4690304027741932c  ../t168-test-display-name-reconciliation-candidate-15473c6-20261201.md
+b6c8f05e8bca6fef16e9282f1ecfa9ce3b885aa66a6769344a84c4ba960423b2  modified-worktree-test/TEST-com.chimali.fido2.data.mapper.AuditTimestampMappingTest.xml

@@ -112,6 +112,9 @@ android {
             // Preserve only the direct Log.println instrumentation seam across R8 so the
             // release-derived sink probe can call it without introducing a test-only bridge.
             proguardFiles("proguard-rules-diagnostic-probe.pro")
+            // Keep the vault service seam reachable to isolated repository instrumentation.
+            // This is a test-only diagnostic seam and is not part of the production release.
+            proguardFiles("proguard-rules-diagnostic-vault.pro")
         }
         create("diagnosticDebug") {
             // Debug Application graph with an isolated package identity for configured

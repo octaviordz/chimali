@@ -1,4 +1,6 @@
-# T168 Candidate API 35 Heap Observations — `0fef38a`
+# T168 Candidate API 35 Heap Observations — `0fef38a` (Corrected Analysis)
+
+> **Correction added 2026-12-01:** The original analysis treated `java.lang.ref.Reference.referent` as a strong edge and reported a passkey marker rooted through Cleaner/ICU. That was an analyzer false positive; the rooted passkey interpretation is withdrawn. All 16 HPROFs were reanalyzed with a reference-aware inspector. Corrected results and method are in [`t168-candidate-0fef38a-api35-reference-aware-heap-correction-20261201.md`](t168-candidate-0fef38a-api35-reference-aware-heap-correction-20261201.md); original output is preserved in the restricted directory.
 
 **Candidate:** commit `0fef38a219f01d17fe438899b45caf523c5b033f` / tree `eef13cad10e47524ed318f00be5c1036ead71a09`
 **Device:** Android Test Device emulator, x86_64, API 35, serial `emulator-5554`
@@ -15,18 +17,18 @@ All four named `LeakCanaryMnemonicOwnerTest` methods ran on `emulator-5554` and 
 |---|---:|---:|---:|---:|
 | Vault note and stored item (7 markers) | 0 rooted | 7/7 rooted | 0 rooted | 0 rooted |
 | Vault password and card (21 markers) | 0 rooted | 21/21 rooted | 0 rooted | 0 rooted |
-| Passkey credential identity (5 markers) | 0 rooted | 5/5 rooted | n/a | **1 marker remains rooted** |
+| Passkey credential identity (5 markers) | 0 rooted | 5/5 rooted | n/a | 0 rooted |
 | Mnemonic lifecycle (4 markers) | 0 rooted | active: 3 markers rooted; derivation: 0 rooted | 0 rooted | 0 rooted |
 
 The exact synthetic positive control remained rooted in every dump (two matching heap objects), exercising the inspector’s positive detection path. In disposed and terminal captures, exact marker bytes still had unrooted heap matches for some cohorts. Unrooted matches do not establish zeroization or physical erasure.
 
-## Remaining rooted passkey marker
+## Superseded preliminary passkey-retention interpretation
 
-The passkey identity terminal HPROF contains two rooted `char[]` instances matching one expected synthetic identity marker. The inspected root path runs through `sun.misc.Cleaner` to `com.android.icu.charset.CharsetEncoderICU.allocatedInput`. This is a Java-heap reachability observation for this emulator run; it does not establish the marker’s external origin, native/provider lifetime, or reclamation timing. The reviewer should reassess the passkey identity owner and test rows using the restricted HPROF, and retain this as unresolved unless a narrower conclusion is supported.
+The preliminary analyzer reported two rooted `char[]` matches in the passkey terminal HPROF through `sun.misc.Cleaner` and `CharsetEncoderICU.allocatedInput`. That path traversed `java.lang.ref.Reference.referent` and was not a strong root path. Reference-aware reanalysis found 0/5 target marker slots strongly reachable at terminal. The earlier rooted-passkey interpretation is withdrawn. Unknown-origin unrooted matches remain and do not establish erasure.
 
 ## Mnemonic and platform comparison
 
-Three expected mnemonic markers were rooted during the active UI/session checkpoint: the ViewModel mnemonic words and cached provider/derived key material. The derivation checkpoint had no rooted expected markers; disposed and terminal checkpoints also had no rooted expected marker. This differs from the API 29 Mi A2 capture, where a mnemonic marker remained rooted after disposal through JDK Cleaner / Android KeyStore `OperationPromise` output. The API 35 result does not resolve that API 29 provider-bound observation, establish provider erasure, or prove the same lifetime on other runtimes.
+Three expected mnemonic markers were rooted during the active UI/session checkpoint: the ViewModel mnemonic words and cached provider/derived key material. The derivation checkpoint had no rooted expected markers; disposed and terminal checkpoints also had no rooted expected marker. Reference-aware reanalysis of the earlier API 29 Mi A2 capture likewise found 0/4 mnemonic slots strongly reachable at disposal and terminal; its initial KeyStore Cleaner/provider-retention interpretation was also withdrawn. These corrected observations do not establish provider erasure or general behavior on other runtimes.
 
 ## Limits
 
@@ -36,6 +38,7 @@ These were synthetic owner tests on an Android Test Device emulator, not a physi
 
 - Candidate capture harness source SHA-256: `534e1a4f73c0555e63a548415fa5ab3f0ec6fb8c39445285fb1a81cf2515abc2`
 - Heap marker inspector source SHA-256: `d5f4ba6dc3b1798a3d1b9345cfc1ede50de23c4b0301d98266c36d896ab10036`
+- Reference-aware reanalysis inspector SHA-256: `095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22`
 - `heapAudit` target APK SHA-256: `4f31efb03b549cffe21edacf55405a958508d3a66d2c40424fcc933ebb788d1d`
 - `heapAudit` instrumentation APK SHA-256: `b9a856ae968af0b017d10ed87ab9f79769da7b775747e3c9b226f600ea9032cd`
 - Four run summaries and their instrumentation output are retained beside the raw HPROFs. Each summary binds the test method, serial, HPROF paths, per-dump hashes, and successful one-test result.

@@ -18,8 +18,11 @@ import io.mockk.unmockkConstructor
 import io.mockk.unmockkStatic
 import io.mockk.verify
 import io.mockk.verifyOrder
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
@@ -337,6 +340,33 @@ class AndroidClipboardManagerServiceTest {
 
             verify(exactly = 1) { clipboardManager.clearPrimaryClip() }
             kotlin.test.assertFalse(service.cleanupStatuses.value.containsKey(receipt.generation))
+        }
+
+    @Test
+    fun `cancelled receipt caller transfers scheduled cleanup to custodian`() =
+        runTest(testDispatcher) {
+            every { clipboardManager.setPrimaryClip(any()) } just Runs
+            every { clipboardManager.clearPrimaryClip() } just Runs
+
+            val receiptReady = CompletableDeferred<Long>()
+            val caller =
+                launch {
+                    val receipt = service.copySensitiveData(TEST_LABEL, TEST_SENSITIVE_DATA.toCharArray()).getOrThrow()
+                    receiptReady.complete(receipt.generation)
+                    awaitCancellation()
+                }
+            runCurrent()
+            val generation = receiptReady.await()
+            assertEquals(CleanupOutcome.Pending, service.cleanupStatuses.value[generation]?.outcome)
+
+            caller.cancel()
+            runCurrent()
+            advanceTimeBy(CLIPBOARD_CLEANUP_DELAY_MS)
+            runCurrent()
+
+            verify(exactly = 1) { clipboardManager.clearPrimaryClip() }
+            kotlin.test.assertFalse(service.cleanupStatuses.value.containsKey(generation))
+            kotlin.test.assertTrue(service.copySensitiveData(TEST_SHORT, "next".toCharArray()).isSuccess)
         }
 
     @Test

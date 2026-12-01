@@ -92,6 +92,9 @@ class VaultRepositoryImpl(
                                 entry.crdt_state.fill(0)
                             }
                         }
+                    } catch (e: java.sql.SQLException) {
+                        Logger.e { "VaultRepositoryImpl: Failed to load vault items" }
+                        Outcome.Error(DomainError.DatabaseError("Failed to load vault items"))
                     } catch (e: android.database.SQLException) {
                         Logger.e { "VaultRepositoryImpl: Failed to load vault items" }
                         Outcome.Error(DomainError.DatabaseError("Failed to load vault items"))
@@ -133,72 +136,82 @@ class VaultRepositoryImpl(
         }
     }
 
-    override suspend fun saveItem(item: VaultItem): Outcome<Unit, DomainError> =
-        withContext(Dispatchers.IO) {
-            try {
-                val exists =
-                    database.vaultQueries.get_vault_entry_by_id(item.id.toString()).executeAsOneOrNull() != null
-
-                val command =
-                    if (!exists) {
-                        VaultCommand.Create(
-                            id = item.id.toString(),
-                            type = item.type.name,
-                            title = item.title.copyOf(),
-                            payload = item.payload,
-                            identityId = item.identityId.toString(),
-                        )
-                    } else {
-                        VaultCommand.Update(
-                            id = item.id.toString(),
-                            title = item.title.copyOf(),
-                            payload = item.payload,
-                        )
-                    }
-
+    override suspend fun saveItem(item: VaultItem): Outcome<Unit, DomainError> {
+        try {
+            return withContext(Dispatchers.IO) {
                 try {
-                    val result = aggregateService.execute(item.id.toString(), command)
+                    val exists =
+                        database.vaultQueries.get_vault_entry_by_id(item.id.toString()).executeAsOneOrNull() != null
 
-                    if (result.isSuccess) {
-                        val state = result.getOrThrow()
-                        try {
-                            var titleBytes: ByteArray? = null
-                            try {
-                                titleBytes = encodeTitle(state.title)
-                                database.vaultQueries.insert_vault_entry(
-                                    id = state.id,
-                                    doc_id = state.id,
-                                    type = state.type,
-                                    title = titleBytes,
-                                    encrypted_payload = state.payload,
-                                    crdt_state = item.crdtState,
-                                    date_created = item.dateCreated,
-                                    date_modified = item.dateModified,
-                                    last_backed_up_at = item.lastBackedUpAt,
-                                    identity_id = state.identityId.ifEmpty { item.identityId.toString() },
-                                )
-                            } finally {
-                                titleBytes?.fill(0)
-                            }
-                        } finally {
-                            state.clearSensitiveMemory()
+                    val command =
+                        if (!exists) {
+                            VaultCommand.Create(
+                                id = item.id.toString(),
+                                type = item.type.name,
+                                title = item.title.copyOf(),
+                                payload = item.payload,
+                                identityId = item.identityId.toString(),
+                            )
+                        } else {
+                            VaultCommand.Update(
+                                id = item.id.toString(),
+                                title = item.title.copyOf(),
+                                payload = item.payload,
+                            )
                         }
-                        Outcome.Success(Unit)
-                    } else {
-                        Logger.e { "VaultRepositoryImpl: Aggregate execution failed while saving vault item" }
-                        Outcome.Error(DomainError.DatabaseError("Failed to save vault item"))
+
+                    try {
+                        val result = aggregateService.execute(item.id.toString(), command)
+
+                        if (result.isSuccess) {
+                            val state = result.getOrThrow()
+                            try {
+                                var titleBytes: ByteArray? = null
+                                try {
+                                    titleBytes = encodeTitle(state.title)
+                                    database.vaultQueries.insert_vault_entry(
+                                        id = state.id,
+                                        doc_id = state.id,
+                                        type = state.type,
+                                        title = titleBytes,
+                                        encrypted_payload = state.payload,
+                                        crdt_state = item.crdtState,
+                                        date_created = item.dateCreated,
+                                        date_modified = item.dateModified,
+                                        last_backed_up_at = item.lastBackedUpAt,
+                                        identity_id = state.identityId.ifEmpty { item.identityId.toString() },
+                                    )
+                                } finally {
+                                    titleBytes?.fill(0)
+                                }
+                            } finally {
+                                state.clearSensitiveMemory()
+                            }
+                            Outcome.Success(Unit)
+                        } else {
+                            Logger.e { "VaultRepositoryImpl: Aggregate execution failed while saving vault item" }
+                            Outcome.Error(DomainError.DatabaseError("Failed to save vault item"))
+                        }
+                    } finally {
+                        command.clearSensitiveMemory()
                     }
-                } finally {
-                    command.clearSensitiveMemory()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: java.sql.SQLException) {
+                    Logger.e { "VaultRepositoryImpl: Database failure during save" }
+                    Outcome.Error(DomainError.DatabaseError("Database error during save"))
+                } catch (e: android.database.SQLException) {
+                    Logger.e { "VaultRepositoryImpl: Database failure during save" }
+                    Outcome.Error(DomainError.DatabaseError("Database error during save"))
+                } catch (e: IllegalStateException) {
+                    Logger.e { "VaultRepositoryImpl: State failure during save" }
+                    Outcome.Error(DomainError.StorageError("Invalid state during save"))
                 }
-            } catch (e: android.database.SQLException) {
-                Logger.e { "VaultRepositoryImpl: Database failure during save" }
-                Outcome.Error(DomainError.DatabaseError("Database error during save"))
-            } catch (e: IllegalStateException) {
-                Logger.e { "VaultRepositoryImpl: State failure during save" }
-                Outcome.Error(DomainError.StorageError("Invalid state during save"))
             }
+        } finally {
+            item.clearMemory()
         }
+    }
 
     override suspend fun deleteItem(id: UUID): Outcome<Unit, DomainError> =
         withContext(Dispatchers.IO) {
@@ -216,6 +229,11 @@ class VaultRepositoryImpl(
                         deletedState.clearSensitiveMemory()
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: java.sql.SQLException) {
+                Logger.e { "VaultRepositoryImpl: Database failure during delete" }
+                Outcome.Error(DomainError.DatabaseError("Database error during delete"))
             } catch (e: android.database.SQLException) {
                 Logger.e { "VaultRepositoryImpl: Database failure during delete" }
                 Outcome.Error(DomainError.DatabaseError("Database error during delete"))

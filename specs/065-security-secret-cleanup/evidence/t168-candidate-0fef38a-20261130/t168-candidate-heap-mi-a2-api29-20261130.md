@@ -1,4 +1,6 @@
-# T168 Candidate Mi A2 Heap Observations — `0fef38a`
+# T168 Candidate Mi A2 Heap Observations — `0fef38a` (Corrected Analysis)
+
+> **Correction added 2026-12-01:** The original analysis below treated `java.lang.ref.Reference.referent` as a strong edge and reported a mnemonic provider-retention path. That was an analyzer false positive; the provider-retention interpretation is withdrawn. All 16 HPROFs were reanalyzed with a reference-aware inspector. The corrected results and method are recorded in [`t168-candidate-0fef38a-reference-aware-heap-correction-20261201.md`](t168-candidate-0fef38a-reference-aware-heap-correction-20261201.md). The original output files remain preserved in the restricted directory.
 
 **Candidate:** `0fef38a219f01d17fe438899b45caf523c5b033f` / tree `eef13cad10e47524ed318f00be5c1036ead71a09`  
 **Device:** Xiaomi Mi A2, Android 10 / API 29, serial `2ac6876`  
@@ -15,13 +17,13 @@ Each named `LeakCanaryMnemonicOwnerTest` method ran once on the physical device 
 | `t168-mia2-vault-detail-retry1-0fef38a` | 7 | 0 rooted | 7/7 rooted | 0 rooted | 0 rooted |
 | `t168-mia2-vault-password-card-0fef38a` | 21 | 0 rooted | 21/21 rooted | 0 rooted | 0 rooted |
 | `t168-mia2-passkey-identity-0fef38a` | 5 | 0 rooted | 5/5 rooted | n/a | 0 rooted |
-| `t168-mia2-mnemonic-0fef38a` | 4 | 0 rooted | active: 3 rooted, derivation: 0 rooted | 1 rooted | 1 rooted |
+| `t168-mia2-mnemonic-0fef38a` | 4 | 0 rooted | active: 3 rooted, derivation: 0 rooted | 0 rooted | 0 rooted |
 
 The exact synthetic positive control remained rooted in every dump, showing the inspector could detect a live expected marker. The disposed and terminal vault/password/card/passkey results had no rooted matches for their expected markers. Unrooted marker matches may remain in heap bytes; they do not prove zeroization or physical erasure.
 
-## Unresolved provider retention
+## Superseded preliminary provider-retention interpretation
 
-The mnemonic test did **not** demonstrate complete cleanup. One expected synthetic marker remained rooted in both disposed and terminal dumps through `sun.misc.Cleaner` → Android `KeyStore$OperationPromise` → `CompletableFuture` → `OperationResult.output` (`byte[]`). Candidate source trace: `WalletMasterSeedProvider.encryptMnemonic` (`feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt:321-336`) clears the UTF-8 plaintext array, encoder backing array, and ciphertext array in `finally`. `EncryptionWrapper.encryptUsing` and `encryptWithCipher` (`core/common/src/androidMain/kotlin/com/chimali/core/common/datastore/EncryptionWrapper.kt:18-49`) also clear the caller plaintext, IV, and `Cipher.doFinal` output. The rooted heap path is outside those app-owned arrays, through the Android KeyStore operation result. This is a provider/runtime-bound retention; the exact correspondence to app input and its reclamation lifetime remain unresolved. Do not characterize it as a product-owned leak or as erased. The active mnemonic also had expected ViewModel/UI-owner reachability. The independent reviewer should inspect the restricted dumps and assess the provider path.
+The preliminary analyzer reported one marker rooted in disposed and terminal dumps through `sun.misc.Cleaner` → Android `KeyStore$OperationPromise` → `CompletableFuture` → `OperationResult.output` (`byte[]`). Reference-aware reanalysis showed that this path traversed `java.lang.ref.Reference.referent`, which is not a strong edge. The corrected analysis found 0/4 rooted marker slots in both disposed and terminal captures. The provider/runtime-retention conclusion above is withdrawn. Unrooted matches remain of unknown origin/lifetime; this result does not prove zeroization, provider/native erasure, or physical erasure. See the correction addendum for the corrected analyzer hash and integrity manifest.
 
 ## Limits
 
@@ -31,6 +33,7 @@ These tests exercise isolated synthetic heap-audit owners, not every production 
 
 - Heap capture harness source SHA-256: `534e1a4f73c0555e63a548415fa5ab3f0ec6fb8c39445285fb1a81cf2515abc2`
 - Marker inspector source SHA-256: `d5f4ba6dc3b1798a3d1b9345cfc1ede50de23c4b0301d98266c36d896ab10036`
+- Reference-aware reanalysis inspector SHA-256: `095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22`
 - `heapAudit` target APK SHA-256: `4f31efb03b549cffe21edacf55405a958508d3a66d2c40424fcc933ebb788d1d`
 - `heapAudit` test APK SHA-256: `b9a856ae968af0b017d10ed87ab9f79769da7b775747e3c9b226f600ea9032cd`
 

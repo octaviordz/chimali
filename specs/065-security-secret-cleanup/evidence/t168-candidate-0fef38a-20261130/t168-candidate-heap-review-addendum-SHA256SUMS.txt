@@ -1,1 +1,1 @@
-5ca47ce27416d3593347f50fd6741d5e0fb182a2b215666689ec7b2e46294d47  t168-candidate-heap-review-addendum-20261130.md
+0e45f80cde2494d992d27ba1a53d46ef32bd904579300f236f7da0d0e5e388ba  t168-candidate-heap-review-addendum-20261130.md

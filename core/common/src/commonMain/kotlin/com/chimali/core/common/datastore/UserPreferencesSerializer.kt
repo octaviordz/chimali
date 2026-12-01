@@ -12,17 +12,19 @@ object UserPreferencesSerializer : OkioSerializer<UserPreferences> {
     override val defaultValue: UserPreferences = UserPreferences()
 
     override suspend fun readFrom(source: BufferedSource): UserPreferences {
-        var bytes: ByteArray? = null
         try {
-            bytes = source.readByteArray()
-            if (bytes.isEmpty()) return defaultValue
-            return ProtoBuf.decodeFromByteArray(UserPreferences.serializer(), bytes)
+            val bytes = source.readByteArray()
+            return withClearedBytes(bytes) { serialized ->
+                if (serialized.isEmpty()) {
+                    defaultValue
+                } else {
+                    ProtoBuf.decodeFromByteArray(UserPreferences.serializer(), serialized)
+                }
+            }
         } catch (_: kotlinx.serialization.SerializationException) {
             throw CorruptionException("Cannot read proto.", null)
         } catch (_: okio.IOException) {
             throw CorruptionException("Cannot read proto.", null)
-        } finally {
-            bytes?.fill(0)
         }
     }
 
@@ -31,10 +33,17 @@ object UserPreferencesSerializer : OkioSerializer<UserPreferences> {
         sink: BufferedSink,
     ) {
         val bytes = ProtoBuf.encodeToByteArray(UserPreferences.serializer(), t)
-        try {
-            sink.write(bytes)
-        } finally {
-            bytes.fill(0)
-        }
+        withClearedBytes(bytes) { serialized -> sink.write(serialized) }
     }
 }
+
+/** Runs [block] with a temporary byte array and erases that array on every exit path. */
+internal inline fun <T> withClearedBytes(
+    bytes: ByteArray,
+    block: (ByteArray) -> T,
+): T =
+    try {
+        block(bytes)
+    } finally {
+        bytes.fill(0)
+    }

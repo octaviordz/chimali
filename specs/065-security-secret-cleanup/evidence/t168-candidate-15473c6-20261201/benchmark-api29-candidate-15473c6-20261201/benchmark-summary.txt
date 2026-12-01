@@ -1,0 +1,14 @@
+NOTE: Your device is running a version of ART where method tracing is known to
+affect performance measurement after trace capture, so method tracing is
+off by default.
+
+To use method tracing, either flash this device, use a different device, or
+enable method tracing with MicrobenchmarkConfig / instrumentation argument, and
+only run one test at a time.
+
+For more information, see https://issuetracker.google.com/issues/316174880
+
+CredentialListScrollBenchmark_scrollCredentialList
+  frameCount           [min 137.0](file://CredentialListScrollBenchmark_scrollCredentialList_iter003_2026-12-01-15-43-02.perfetto-trace),   [median 174.0](file://CredentialListScrollBenchmark_scrollCredentialList_iter002_2026-12-01-15-42-35.perfetto-trace),   [max 195.0](file://CredentialListScrollBenchmark_scrollCredentialList_iter000_2026-12-01-15-41-39.perfetto-trace)
+  frameDurationCpuMs   P50    9.3,   P90   18.0,   P95   24.8,   P99  249.3
+    Traces: Iteration [0](file://CredentialListScrollBenchmark_scrollCredentialList_iter000_2026-12-01-15-41-39.perfetto-trace) [1](file://CredentialListScrollBenchmark_scrollCredentialList_iter001_2026-12-01-15-42-07.perfetto-trace) [2](file://CredentialListScrollBenchmark_scrollCredentialList_iter002_2026-12-01-15-42-35.perfetto-trace) [3](file://CredentialListScrollBenchmark_scrollCredentialList_iter003_2026-12-01-15-43-02.perfetto-trace) [4](file://CredentialListScrollBenchmark_scrollCredentialList_iter004_2026-12-01-15-43-31.perfetto-trace)

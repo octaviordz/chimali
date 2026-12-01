@@ -1,0 +1,4 @@
+7c48962e3e96723ca87756e3fe5edda0523be2eb37d569c870638059e2ec77d8  specs\065-security-secret-cleanup\evidence\t168-candidate-15473c6-20261201\clipboard-receipt-cancellation-worktree-20261201\README.md
+fc08856573bc8bd063fff126cfa509dc706a6a3e2cade6be1878f80b001d1bc8  specs\065-security-secret-cleanup\evidence\t168-candidate-15473c6-20261201\clipboard-receipt-cancellation-worktree-20261201\TEST-AndroidClipboardManagerServiceTest.xml
+2dd6dbc9085ceb4625a9587779dd329b1f3fa5e01ae389c8532fe8b97eb38f8d  core/common/src/androidMain/kotlin/com/chimali/core/clipboard/AndroidClipboardManagerService.kt
+aa54549f4befa1ddb37f79eebbf0eeae7bce12f051c1284849c61ea24a7e67dd  core/common/src/androidHostTest/kotlin/com/chimali/core/clipboard/AndroidClipboardManagerServiceTest.kt
