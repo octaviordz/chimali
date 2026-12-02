@@ -8,11 +8,31 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-class EncryptionWrapper {
+/**
+ * Encrypts recovery data with an Android Keystore key.
+ *
+ * Production callers use the default alias. Tests that need an isolated key must use [forIsolatedTesting] and own its
+ * cleanup without touching the application's recovery key.
+ */
+class EncryptionWrapper private constructor(
+    private val keyAlias: String,
+) {
+    constructor() : this(DEFAULT_KEY_ALIAS)
+
     companion object {
+        private const val DEFAULT_KEY_ALIAS = "chimali_datastore_key"
+        private const val TEST_KEY_ALIAS_PREFIX = "chimali_device_test_"
         private const val KEY_SIZE = 256
         private const val IV_SIZE = 12
         private const val GCM_TAG_LENGTH = 128
+
+        /** Creates an isolated wrapper for a synthetic test that owns and removes [keyAlias]. */
+        fun forIsolatedTesting(keyAlias: String): EncryptionWrapper {
+            require(
+                keyAlias.startsWith(TEST_KEY_ALIAS_PREFIX) && keyAlias.length > TEST_KEY_ALIAS_PREFIX.length,
+            ) { "An isolated device-test alias is required; the production alias is not permitted" }
+            return EncryptionWrapper(keyAlias)
+        }
 
         /** Includes cipher and Keystore setup so a setup failure still consumes the plaintext owner. */
         internal fun encryptUsing(
@@ -75,7 +95,6 @@ class EncryptionWrapper {
         }
     }
 
-    private val keyAlias = "chimali_datastore_key"
     private val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
 
     init {

@@ -62,6 +62,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.Clock
+import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -73,6 +74,8 @@ import org.junit.runner.RunWith
 /** Device-only checks of real Android Keystore, encrypted recovery storage, and SQLite3MC wiring. */
 @RunWith(AndroidJUnit4::class)
 class LocalProfileLifecycleTest {
+    private val testKeyAliases = mutableSetOf<String>()
+
     private companion object {
         const val SQLITE_HEADER_LENGTH = 16
         const val RECOVERY_STORE_RELATIVE_PATH = "hdk-device-tests/%s/user-preferences.pb"
@@ -99,7 +102,7 @@ class LocalProfileLifecycleTest {
             recoveryFile.parentFile?.mkdirs()
             val databaseName = "hdk-device-$testId.db"
             val dataStore = createUserPreferencesDataStore { recoveryFile.absolutePath }
-            val encryption = EncryptionWrapper()
+            val encryption = createIsolatedEncryptionWrapper(testId)
             val provider =
                 WalletMasterSeedProvider(
                     masterSeedGenerator = Bip39MasterSeedGenerator(),
@@ -131,7 +134,7 @@ class LocalProfileLifecycleTest {
                 val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
                 assertNotNull(
                     "Production AES-GCM wrapping key should exist in Android Keystore",
-                    keyStore.getKey("chimali_datastore_key", null),
+                    keyStore.getKey(testEncryptionKeyAlias(testId), null),
                 )
 
                 val factory = EncryptedDriverFactory(context, provider)
@@ -188,7 +191,7 @@ class LocalProfileLifecycleTest {
                 WalletMasterSeedProvider(
                     masterSeedGenerator = Bip39MasterSeedGenerator(),
                     dataStore = dataStore,
-                    encryptionWrapper = EncryptionWrapper(),
+                    encryptionWrapper = createIsolatedEncryptionWrapper(testId),
                     lookupTokenService = HmacMetadataLookupTokenService(),
                     encryptedMetadataService = AesGcmEncryptedMetadataService(),
                 )
@@ -279,7 +282,7 @@ class LocalProfileLifecycleTest {
                 WalletMasterSeedProvider(
                     masterSeedGenerator = Bip39MasterSeedGenerator(),
                     dataStore = dataStore,
-                    encryptionWrapper = EncryptionWrapper(),
+                    encryptionWrapper = createIsolatedEncryptionWrapper(testId),
                     lookupTokenService = HmacMetadataLookupTokenService(),
                     encryptedMetadataService = AesGcmEncryptedMetadataService(),
                 )
@@ -349,7 +352,7 @@ class LocalProfileLifecycleTest {
                 WalletMasterSeedProvider(
                     masterSeedGenerator = Bip39MasterSeedGenerator(),
                     dataStore = dataStore,
-                    encryptionWrapper = EncryptionWrapper(),
+                    encryptionWrapper = createIsolatedEncryptionWrapper(testId),
                     lookupTokenService = HmacMetadataLookupTokenService(),
                     encryptedMetadataService = AesGcmEncryptedMetadataService(),
                 )
@@ -477,7 +480,7 @@ class LocalProfileLifecycleTest {
                 WalletMasterSeedProvider(
                     masterSeedGenerator = Bip39MasterSeedGenerator(),
                     dataStore = dataStore,
-                    encryptionWrapper = EncryptionWrapper(),
+                    encryptionWrapper = createIsolatedEncryptionWrapper(testId),
                     lookupTokenService = HmacMetadataLookupTokenService(),
                     encryptedMetadataService = AesGcmEncryptedMetadataService(),
                 )
@@ -558,7 +561,7 @@ class LocalProfileLifecycleTest {
                 WalletMasterSeedProvider(
                     masterSeedGenerator = Bip39MasterSeedGenerator(),
                     dataStore = dataStore,
-                    encryptionWrapper = EncryptionWrapper(),
+                    encryptionWrapper = createIsolatedEncryptionWrapper(testId),
                     lookupTokenService = HmacMetadataLookupTokenService(),
                     encryptedMetadataService = AesGcmEncryptedMetadataService(),
                 )
@@ -645,7 +648,7 @@ class LocalProfileLifecycleTest {
                 WalletMasterSeedProvider(
                     masterSeedGenerator = Bip39MasterSeedGenerator(),
                     dataStore = dataStore,
-                    encryptionWrapper = EncryptionWrapper(),
+                    encryptionWrapper = createIsolatedEncryptionWrapper(testId),
                     lookupTokenService = lookupTokens,
                     encryptedMetadataService = encryptedMetadata,
                 )
@@ -695,6 +698,26 @@ class LocalProfileLifecycleTest {
                 recoveryFile.parentFile?.deleteRecursively()
             }
         }
+
+    @After
+    fun removeTestOwnedKeystoreAliases() {
+        val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        testKeyAliases.toList().forEach { alias ->
+            keyStore.deleteEntry(alias)
+            assertFalse("The isolated device-test key must be removed", keyStore.containsAlias(alias))
+        }
+        testKeyAliases.clear()
+    }
+
+    private fun createIsolatedEncryptionWrapper(testId: String): EncryptionWrapper {
+        val alias = testEncryptionKeyAlias(testId)
+        val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        check(!keyStore.containsAlias(alias)) { "Refusing to reuse a pre-existing device-test key" }
+        testKeyAliases += alias
+        return EncryptionWrapper.forIsolatedTesting(alias)
+    }
+
+    private fun testEncryptionKeyAlias(testId: String): String = "chimali_device_test_$testId"
 
     private fun deviceTestCredential(
         id: CredentialId,
