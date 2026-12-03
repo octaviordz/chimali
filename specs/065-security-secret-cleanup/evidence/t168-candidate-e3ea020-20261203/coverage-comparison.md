@@ -41,3 +41,9 @@ The capture process reported a post-run `run-as` cleanup warning (`unknown packa
 - `canonical-comparison/accepted-baseline-resolution.json` — resolver output binding the comparison to the accepted transformed target baseline.
 
 The accepted target bundle and baseline index remain in `../t162-retained-candidate-54e341fc-20261201/published-baseline/`; this packet does not rewrite them.
+
+## Exact-candidate clipboard lifecycle supplement
+
+The companion `clipboard-process-termination-api29-api35-20261203/` supplement records six synthetic clipboard observations from the exact e3 source. The scheduled attempt passed on both API 29 and API 35 while the target remained available. After ordinary background process termination, the synthetic marker remained beyond the 30-second scheduled deadline on both devices (`Observed`, not a cleanup pass). Force-stop runs found the marker but have no app terminal outcome (`Unverified`). The independent observer then ownership-checked and cleared only each synthetic marker; all four marker-match runs were verified absent afterward. Both isolated APKs were removed from both devices after capture and package absence was verified.
+
+The clipboard receipts are supplemental runtime evidence only. They do not change the canonical coverage decision, the comparison-only restriction, or the reviewer-owned crosswalk. The reviewer must determine the evidence's applicability to each relevant row; no reviewer disposition is authored here.

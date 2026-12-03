@@ -46,6 +46,19 @@
       ],
       "row_map_rows": 15,
       "promotion_eligible": false
+    },
+    "clipboard_evidence": {
+      "path": "clipboard-process-termination-api29-api35-20261203/README.md",
+      "runs": 6,
+      "devices": [
+        "Mi A2 API 29",
+        "Android 15 API 35 ATD"
+      ],
+      "scheduled_attempts_passed": 2,
+      "ordinary_process_termination_observed": 2,
+      "force_stop_unverified": 2,
+      "packages_uninstalled_and_absence_verified": true,
+      "promotion_eligible": false
     }
   }
 }

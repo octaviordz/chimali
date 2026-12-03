@@ -333,5 +333,61 @@ class HeapEvidenceValidationTests(unittest.TestCase):
         )
 
 
+def clipboard_manifest() -> dict:
+    path = PACKET / VERIFIER.CLIPBOARD_DIR / "clipboard-evidence-manifest.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+class ClipboardEvidenceValidationTests(unittest.TestCase):
+    def test_accepts_exact_candidate_clipboard_receipts(self) -> None:
+        manifest = clipboard_manifest()
+        sources = {
+            path: VERIFIER.git("show", f"{VERIFIER.CANDIDATE}:{path}")
+            for path in VERIFIER.CLIPBOARD_SOURCE_HASHES
+        }
+        self.assertEqual(
+            VERIFIER.validate_clipboard_manifest(
+                manifest, PACKET / VERIFIER.CLIPBOARD_DIR, sources
+            ),
+            [],
+        )
+
+    def test_rejects_clipboard_candidate_tree_mismatch(self) -> None:
+        manifest = clipboard_manifest()
+        manifest["candidate"]["tree"] = "0" * 40
+        self.assertIn(
+            "clipboard evidence candidate identity mismatch",
+            VERIFIER.validate_clipboard_manifest(manifest, PACKET / VERIFIER.CLIPBOARD_DIR),
+        )
+
+    def test_rejects_clipboard_source_not_from_frozen_candidate(self) -> None:
+        manifest = clipboard_manifest()
+        manifest["capture"]["sourceBindings"][0]["sha256"] = "0" * 64
+        self.assertIn(
+            "clipboard evidence source binding mismatch",
+            VERIFIER.validate_clipboard_manifest(manifest, PACKET / VERIFIER.CLIPBOARD_DIR),
+        )
+
+    def test_rejects_changed_or_promoted_process_termination_outcome(self) -> None:
+        manifest = clipboard_manifest()
+        process_run = next(
+            run for run in manifest["capture"]["runs"]
+            if run["case"] == "process-termination"
+        )
+        process_run["expectedStatus"] = "Passed"
+        self.assertIn(
+            f"clipboard receipt outcome mismatch: {process_run['runId']}",
+            VERIFIER.validate_clipboard_manifest(manifest, PACKET / VERIFIER.CLIPBOARD_DIR),
+        )
+
+    def test_rejects_missing_device_package_cleanup(self) -> None:
+        manifest = clipboard_manifest()
+        manifest["capture"]["postCaptureCleanup"]["allPackageAbsenceChecksPassed"] = False
+        self.assertIn(
+            "clipboard audit package cleanup is not verified on both devices",
+            VERIFIER.validate_clipboard_manifest(manifest, PACKET / VERIFIER.CLIPBOARD_DIR),
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

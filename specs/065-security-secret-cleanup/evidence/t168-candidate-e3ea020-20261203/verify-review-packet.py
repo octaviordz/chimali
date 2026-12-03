@@ -39,6 +39,19 @@ BASELINE_TESTED_COMMIT = "7b9636c3d3f95443af0a5bdab6a2aa20089a9ab6"
 BASELINE_TESTED_TREE = "8830363360905650fdf8206b1e5f30a6b8a4d62c"
 TARGET_INVENTORY_DIGEST = "9b83d7169bd1992f42694857037444e949a17339ce10776641daaefbfb8a935c"
 TARGET_COUNTERS_DIGEST = "10a2d3fb2fe0b33f997a19d0b22af5af9986c6c81731b9169c3118cafcdc12b7"
+CLIPBOARD_DIR = "clipboard-process-termination-api29-api35-20261203"
+CLIPBOARD_RUNS = {
+    "e3-api29-scheduled-attempt-20261203": ("scheduled-attempt", "api29", "absent", None, "Verified", "Observed", "marker-not-present-at-observation"),
+    "e3-api35-scheduled-attempt-20261203": ("scheduled-attempt", "api35", "absent", None, "Verified", "Observed", "marker-not-present-at-observation"),
+    "e3-api29-process-term-20261203": ("process-termination", "api29", "marker-match", True, "Verified", "NoTerminalOutcomeObserved", "verified-absent-after-clear-request"),
+    "e3-api35-process-term-20261203": ("process-termination", "api35", "marker-match", True, "Verified", "NoTerminalOutcomeObserved", "verified-absent-after-clear-request"),
+    "e3-api29-process-death-20261203": ("process-death", "api29", "marker-match", True, "unavailable", "NoTerminalOutcomeObserved", "verified-absent-after-clear-request"),
+    "e3-api35-process-death-20261203": ("process-death", "api35", "marker-match", True, "unavailable", "NoTerminalOutcomeObserved", "verified-absent-after-clear-request"),
+}
+CLIPBOARD_SOURCE_HASHES = {
+    "app/src/clipboardAudit/java/com/chimali/security/ClipboardTargetCopyActivity.kt": "069d80cabe960d3d7c5db795bfd74e4138291169eb0231899c562ddb25d0ee66",
+    "tools/security/run-clipboard-observation.ps1": "d3efa0c05e04939345a75bafa17f566cd6e3de8be5716b44d9a3c2ba91187252",
+}
 
 
 def validate_coverage_records(
@@ -299,6 +312,114 @@ def validate_heap_row_map_binding(binding: dict, filename: str, data: bytes, row
     return []
 
 
+def validate_clipboard_manifest(
+    manifest: dict,
+    clipboard_dir: pathlib.Path,
+    candidate_sources: dict[str, bytes] | None = None,
+) -> list[str]:
+    """Validate exact-e3 synthetic clipboard receipts and post-capture cleanup."""
+    errors: list[str] = []
+    if manifest.get("schema") != "chimali.t168.candidate-clipboard-evidence.v1":
+        errors.append("clipboard evidence schema mismatch")
+    candidate = manifest.get("candidate", {})
+    if candidate.get("commit") != CANDIDATE or candidate.get("tree") != TREE:
+        errors.append("clipboard evidence candidate identity mismatch")
+    capture = manifest.get("capture", {})
+    if capture.get("syntheticOnly") is not True or capture.get("clipboardTextIncluded") is not False:
+        errors.append("clipboard evidence must be synthetic and omit clipboard text")
+    sources = {item.get("path"): item.get("sha256") for item in capture.get("sourceBindings", [])}
+    if sources != CLIPBOARD_SOURCE_HASHES:
+        errors.append("clipboard evidence source binding mismatch")
+    if candidate_sources is not None:
+        for path, expected in CLIPBOARD_SOURCE_HASHES.items():
+            source = candidate_sources.get(path)
+            if source is None or hashlib.sha256(source).hexdigest() != expected:
+                errors.append(f"clipboard evidence does not match frozen candidate source: {path}")
+
+    artifacts = {item.get("name"): item for item in capture.get("builtArtifacts", [])}
+    expected_artifacts = {
+        "clipboardAudit target APK": "57fe86767436afa834f23a7e2476e0796cffdf8c522b832d635a147cc7cf8511",
+        "clipboardAudit observer test APK": "d3a257e03234045518bbcefb4b72355ca81629208fe7f2bee2c3d3891932af3",
+    }
+    if set(artifacts) != set(expected_artifacts) or any(
+        artifacts[name].get("sha256") != digest or artifacts[name].get("includedInPacket") is not False
+        for name, digest in expected_artifacts.items()
+    ):
+        errors.append("clipboard evidence built APK identity mismatch")
+
+    runs = capture.get("runs", [])
+    by_id = {run.get("runId"): run for run in runs}
+    if len(runs) != 6 or set(by_id) != set(CLIPBOARD_RUNS):
+        errors.append("clipboard evidence run set mismatch")
+    expected_files: set[str] = set()
+    for run_id, (case, api, classification, sensitive, timing, terminal, cleanup_status) in CLIPBOARD_RUNS.items():
+        run = by_id.get(run_id)
+        if not run:
+            continue
+        device = run.get("device", {})
+        expected_api = 29 if api == "api29" else 35
+        expected_serial = "2ac6876" if api == "api29" else "emulator-5554"
+        if run.get("case") != case or device.get("apiLevel") != expected_api or device.get("adbSerial") != expected_serial:
+            errors.append(f"clipboard evidence device/case mismatch: {run_id}")
+        receipt = run.get("receipt", "")
+        if pathlib.PurePosixPath(receipt).name != receipt.split("/")[-1] or ".." in pathlib.PurePosixPath(receipt).parts:
+            errors.append(f"invalid clipboard receipt path: {run_id}")
+            continue
+        expected_files.add(receipt)
+        path = clipboard_dir / pathlib.PurePosixPath(receipt)
+        try:
+            data = path.read_bytes()
+            record = json.loads(data)
+        except (OSError, json.JSONDecodeError):
+            errors.append(f"clipboard receipt missing or invalid: {run_id}")
+            continue
+        if hashlib.sha256(data).hexdigest() != run.get("receiptSha256"):
+            errors.append(f"clipboard receipt digest mismatch: {run_id}")
+        observation = record.get("observation", {})
+        if (
+            record.get("runId") != run_id
+            or record.get("case") != case
+            or record.get("status") != run.get("expectedStatus")
+            or observation.get("classification") != classification
+            or observation.get("sensitiveFlag") != sensitive
+            or record.get("timingVerification") != timing
+            or record.get("terminalOutcomeStatus") != terminal
+            or record.get("syntheticMarkerCleanupStatus") != cleanup_status
+            or record.get("cleanupSucceeded") is not True
+            or record.get("behaviorFailure") is not False
+            or record.get("observationFailure") not in (None, False)
+        ):
+            errors.append(f"clipboard receipt outcome mismatch: {run_id}")
+        if case == "process-termination" and (
+            record.get("targetTerminationMethod") != "AmKillBackgroundProcess"
+            or record.get("targetProcessKilled") is not True
+            or record.get("targetBackgroundConfirmed") is not True
+            or record.get("waitPastScheduledDeadline") is not True
+            or record.get("scheduledDeadlineObserved") is not True
+        ):
+            errors.append(f"clipboard post-deadline process-termination proof mismatch: {run_id}")
+        if case == "process-death" and record.get("targetForceStopped") is not True:
+            errors.append(f"clipboard force-stop proof mismatch: {run_id}")
+
+    actual_receipts = {
+        path.relative_to(clipboard_dir).as_posix()
+        for path in clipboard_dir.rglob("*.json")
+        if path.name != "clipboard-evidence-manifest.json"
+    }
+    if actual_receipts != expected_files:
+        errors.append("clipboard evidence receipt file set mismatch")
+
+    cleanup = capture.get("postCaptureCleanup", {})
+    if (
+        set(cleanup.get("devices", [])) != {"2ac6876", "emulator-5554"}
+        or set(cleanup.get("packages", [])) != {"com.chimali.clipboardaudit", "com.chimali.clipboardaudit.test"}
+        or cleanup.get("allPackagesUninstalled") is not True
+        or cleanup.get("allPackageAbsenceChecksPassed") is not True
+    ):
+        errors.append("clipboard audit package cleanup is not verified on both devices")
+    return errors
+
+
 def main() -> int:
     errors: list[str] = []
     resolved = git("rev-parse", CANDIDATE).decode().strip()
@@ -464,6 +585,24 @@ def main() -> int:
     ):
         errors.append("crosswalk summary candidate heap disposition mismatch")
 
+    clipboard_dir = PACKET / CLIPBOARD_DIR
+    try:
+        clipboard_manifest = json.loads((clipboard_dir / "clipboard-evidence-manifest.json").read_text(encoding="utf-8"))
+        candidate_sources = {path: candidate_blob(path) for path in CLIPBOARD_SOURCE_HASHES}
+        errors.extend(validate_clipboard_manifest(clipboard_manifest, clipboard_dir, candidate_sources))
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"candidate clipboard evidence unreadable: {exc}")
+    clipboard_summary = coverage_summary.get("clipboard_evidence", {})
+    if (
+        clipboard_summary.get("path") != f"{CLIPBOARD_DIR}/README.md"
+        or clipboard_summary.get("runs") != 6
+        or clipboard_summary.get("scheduled_attempts_passed") != 2
+        or clipboard_summary.get("ordinary_process_termination_observed") != 2
+        or clipboard_summary.get("force_stop_unverified") != 2
+        or clipboard_summary.get("promotion_eligible") is not False
+    ):
+        errors.append("crosswalk summary candidate clipboard disposition mismatch")
+
     manifest = PACKET / "SHA256SUMS.txt"
     listed: set[str] = set()
     for line in manifest.read_text(encoding="ascii").splitlines():
@@ -489,7 +628,7 @@ def main() -> int:
         f"candidate={CANDIDATE} tree={TREE} inventory=732 files/638 usages "
         f"review_rows=348 removed_paths=2 reviewer_fields=blank diagnostic_reports=2 "
         f"coverage_run={RUN_ID} heap_runs=10 heap_checkpoints=40 heap_map_rows=15 comparison=Passed "
-        f"comparison_only=true manifest_entries={len(listed)} errors=0"
+        f"clipboard_runs=6 comparison_only=true manifest_entries={len(listed)} errors=0"
     )
     return 0
 
