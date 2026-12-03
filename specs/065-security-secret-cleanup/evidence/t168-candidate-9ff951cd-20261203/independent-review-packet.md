@@ -66,7 +66,7 @@ The proof is in candidate-run/removed-module-proof.json; copied target inventory
 
 This packet requests a fresh independent security review of candidate 9ff951cd only. The completed 347-row review for candidate 15473c6 is a separate historical review and is not transferred. The 347 rows in t168-independent-review-response-template.csv have blank reviewer fields and require fresh, candidate-bound dispositions.
 
-Review the exact candidate source and evidence for every row, including whether the assertion is adequate, whether runtime and heap evidence applies, the disposition and rationale. Do not treat ordinary test execution or coverage as proof of secret erasure. Candidate-specific supplemental runtime/heap evidence for secret lifecycle is absent; earlier 15473c6 runtime and heap artifacts are not bound to this candidate. Rows without adequate exact-candidate evidence should remain unresolved or be accepted only with a clearly bounded limitation.
+Review the exact candidate source and evidence for every row, including whether the assertion is adequate, whether runtime and heap evidence applies, the disposition and rationale. Do not treat ordinary test execution or coverage as proof of secret erasure. Candidate-bound API 29 physical / API 35 ATD synthetic heap evidence is now provided in `heap-api29-api35-20261203/`. It covers five controlled lifecycle cohorts and records strong-root reachability plus unrooted terminal matches. This evidence is supplementary, does not cover every crosswalk row, and does not establish secure erasure or native/provider/OS cleanup. Earlier 15473c6 runtime and heap artifacts remain unbound to this candidate. Review applicability and limitations row by row; rows without adequate evidence should remain unresolved or be accepted only with a clearly bounded limitation.
 
 Explicitly reassess the previously raised concern areas against this candidate:
 
@@ -86,7 +86,7 @@ Do not infer a production signing/R8, cross-OEM, physical-device, native/provide
 
 1. Check out candidate commit 9ff951cd194e9883a97ab763e7f89abd9a3bc3e9 and confirm tree f22c9ac3bc5a7dded22b2fc1c13273d9eaf77a1c.
 2. Verify SHA256SUMS.txt, then run python verify-packet.py from this packet's repository checkout and python verify-candidate-source-inventory.py. Confirm the decision/run and target provenance digests above.
-3. Independently inspect candidate source, the 347-row template and supporting evidence. Record all five reviewer columns for every row; state Unresolved where required candidate-specific runtime/heap evidence is missing.
+3. Independently inspect candidate source, the 347-row template and supporting evidence, including `heap-api29-api35-20261203/`. Decide row by row whether the five synthetic lifecycle cohorts apply; record all five reviewer columns for every row, and state Unresolved where evidence is absent, out of scope, or too weak.
 4. Add a dated reviewer record with reviewer name/role, exact candidate identity, overall disposition, rationale, accepted limitations, and explicit statuses for the prior concern areas. Keep integration/release acceptance separate.
 5. Return the completed response file and review record with SHA-256 digests. Do not modify the original template or imply that the older candidate review carries forward.
 
@@ -100,6 +100,7 @@ Do not infer a production signing/R8, cross-OEM, physical-device, native/provide
 - source-inventory-delta-from-prior-candidate.csv — prior-to-current candidate security-inventory path/hash changes.
 - comparison-provenance.json, baseline-resolution*.json, coverage-tooling-sha256.txt — portable comparison provenance and trusted tooling identity.
 - coverage-policy-validation.md and coverage-policy-tests.log — 580 passing policy fixtures; removed-module-proof-verification.json — direct target-bound proof validation.
+- heap-api29-api35-20261203/ — candidate-bound synthetic heap supplement; raw HPROFs remain outside Git under restricted access.
 - SHA256SUMS.txt — packet file digests, excluding itself.
 
 
