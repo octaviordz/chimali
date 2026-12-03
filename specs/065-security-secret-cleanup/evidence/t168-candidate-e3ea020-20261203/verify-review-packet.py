@@ -29,6 +29,138 @@ REVIEW_FIELDS = (
 )
 NEW_USAGE = "U-APP-DIAGNOSTIC-VAULT-R8-001"
 NEW_PATH = "app/proguard-rules-diagnostic-vault.pro"
+RUN_ID = "67bfde68-3c5e-452c-a589-81780c0183b6"
+TARGET_COMMIT = "f1fd56baf8641cea99edc7fafa8725fdda21044c"
+BASELINE_RUN_ID = "5826020c-430c-4dc2-82cd-3bee8014a5ae"
+BASELINE_DIGEST = "23a671910c4587f303ee542f4e8cfae3458521feaf89d715ba5f0b26f19e253f"
+BASELINE_TARGET_TREE = "3a41f6da4b81d7d16e3d90afad6f1b0c9d881487"
+BASELINE_TESTED_COMMIT = "7b9636c3d3f95443af0a5bdab6a2aa20089a9ab6"
+BASELINE_TESTED_TREE = "8830363360905650fdf8206b1e5f30a6b8a4d62c"
+TARGET_INVENTORY_DIGEST = "9b83d7169bd1992f42694857037444e949a17339ce10776641daaefbfb8a935c"
+TARGET_COUNTERS_DIGEST = "10a2d3fb2fe0b33f997a19d0b22af5af9986c6c81731b9169c3118cafcdc12b7"
+
+
+def validate_coverage_records(
+    capture: dict,
+    decision: dict,
+    resolution: dict,
+    removal_proof: dict,
+    manifest_digest: str,
+) -> list[str]:
+    """Validate that the exact candidate capture and comparison are bound together."""
+    errors: list[str] = []
+    git_identity = capture.get("git", {})
+    if capture.get("run_id") != RUN_ID or capture.get("purpose") != "Candidate":
+        errors.append("candidate coverage run identity or purpose mismatch")
+    if git_identity.get("source_commit") != CANDIDATE or git_identity.get("source_tree") != TREE:
+        errors.append("candidate coverage source identity mismatch")
+    if git_identity.get("target_commit") != TARGET_COMMIT:
+        errors.append("candidate coverage target identity mismatch")
+    capture_decisions = capture.get("decisions", {})
+    if capture_decisions.get("collection") != "Complete" or capture_decisions.get("tests") != "Passed":
+        errors.append("candidate coverage collection or test result is not passing")
+    suites = capture.get("suites", [])
+    if len(suites) != 303 or sum(int(suite.get("tests", 0)) for suite in suites) != 1936:
+        errors.append("candidate coverage suite or test count mismatch")
+    if any(int(suite.get("failures", 0)) or int(suite.get("errors", 0)) for suite in suites):
+        errors.append("candidate coverage contains failed or errored tests")
+    if any(int(suite.get("skipped", 0)) and suite.get("required") is True for suite in suites):
+        errors.append("a required candidate coverage suite contains skipped tests")
+
+    if decision.get("run_id") != RUN_ID or decision.get("manifest_digest") != manifest_digest:
+        errors.append("canonical decision is not bound to the candidate manifest")
+    if decision.get("decision_type") != "TransformedTargetComparisonOnly":
+        errors.append("canonical decision is not explicitly comparison-only")
+    decision_states = decision.get("decisions", {})
+    expected_states = {
+        "collection": "Complete",
+        "tests": "Passed",
+        "floors": "Passed",
+        "comparison_compatibility": "Compatible",
+        "regression": "Passed",
+        "integration": "Unverified",
+        "publication": "Pending",
+    }
+    for name, expected in expected_states.items():
+        if decision_states.get(name) != expected:
+            errors.append(f"canonical decision state mismatch: {name}")
+    if decision.get("comparison_result") != "Passed" or decision.get("comparison_only") is not True:
+        errors.append("canonical comparison result or comparison-only flag mismatch")
+    if decision.get("promotion_eligible") is not False or decision.get("overall_passed") is not False:
+        errors.append("comparison-only decision incorrectly permits promotion or overall acceptance")
+    repository = decision.get("repository", {})
+    if repository.get("InstructionPercent") != "68.288" or repository.get("Passed") is not True:
+        errors.append("repository aggregate result mismatch")
+
+    if resolution.get("run_id") != BASELINE_RUN_ID or resolution.get("target_commit") != TARGET_COMMIT:
+        errors.append("accepted baseline resolution identity mismatch")
+    if resolution.get("bundle_digest") != BASELINE_DIGEST:
+        errors.append("accepted baseline bundle digest mismatch")
+    if resolution.get("provenance") != "TransformedTargetComparison" or resolution.get("comparison_only") is not True:
+        errors.append("accepted baseline is not marked transformed-target comparison-only")
+
+    if removal_proof.get("candidate_commit") != CANDIDATE or removal_proof.get("candidate_tree") != TREE:
+        errors.append("removed-module proof candidate identity mismatch")
+    if removal_proof.get("target_original_commit") != TARGET_COMMIT:
+        errors.append("removed-module proof target identity mismatch")
+    removals = removal_proof.get("removed_modules", [])
+    if len(removals) != 1 or removals[0].get("module_path") != ":core:bluetooth" or removals[0].get("disposition") != "RemovedFromCandidate":
+        errors.append("removed-module proof disposition mismatch")
+
+    return errors
+
+
+def validate_removed_module_binding(
+    proof: dict,
+    baseline_index: dict,
+    baseline_manifest: dict,
+    inventory_digest: str,
+    counters_digest: str,
+) -> list[str]:
+    """Require a deleted-module claim to match the published target artifacts."""
+    errors: list[str] = []
+    target = baseline_index
+    tested = baseline_manifest.get("git", {})
+    transform = tested.get("target_transform", {})
+    if (
+        target.get("provenance") != "TransformedTargetComparison"
+        or target.get("run_id") != BASELINE_RUN_ID
+        or target.get("bundle_digest") != BASELINE_DIGEST
+        or target.get("target_commit") != TARGET_COMMIT
+        or target.get("target_tree") != BASELINE_TARGET_TREE
+        or target.get("tested_commit") != BASELINE_TESTED_COMMIT
+        or target.get("tested_tree") != BASELINE_TESTED_TREE
+    ):
+        errors.append("published transformed-target index identity mismatch")
+    if (
+        baseline_manifest.get("run_id") != BASELINE_RUN_ID
+        or baseline_manifest.get("purpose") != "Comparison"
+        or tested.get("original_target_commit") != TARGET_COMMIT
+        or tested.get("original_target_tree") != BASELINE_TARGET_TREE
+        or tested.get("source_commit") != BASELINE_TESTED_COMMIT
+        or tested.get("source_tree") != BASELINE_TESTED_TREE
+        or baseline_manifest.get("toolchain", {}).get("android_gradle_plugin") != "9.5.1"
+        or transform.get("tested_commit") != BASELINE_TESTED_COMMIT
+        or transform.get("tested_tree") != BASELINE_TESTED_TREE
+    ):
+        errors.append("published transformed-target manifest identity mismatch")
+    if inventory_digest != TARGET_INVENTORY_DIGEST or counters_digest != TARGET_COUNTERS_DIGEST:
+        errors.append("published target inventory or counters digest mismatch")
+    if (
+        proof.get("target_original_commit") != TARGET_COMMIT
+        or proof.get("target_original_tree") != BASELINE_TARGET_TREE
+        or proof.get("target_tested_commit") != BASELINE_TESTED_COMMIT
+        or proof.get("target_tested_tree") != BASELINE_TESTED_TREE
+        or proof.get("target_inventory_digest") != inventory_digest
+        or proof.get("target_counters_digest") != counters_digest
+    ):
+        errors.append("removed-module proof is not bound to the published target artifacts")
+    if proof.get("candidate_commit") != CANDIDATE or proof.get("candidate_tree") != TREE:
+        errors.append("removed-module proof candidate identity mismatch")
+    removals = proof.get("removed_modules", [])
+    if len(removals) != 1 or removals[0].get("module_path") != ":core:bluetooth" or removals[0].get("disposition") != "RemovedFromCandidate":
+        errors.append("removed-module proof disposition mismatch")
+    return errors
 
 
 def git(*args: str) -> bytes:
@@ -117,6 +249,54 @@ def main() -> int:
         except (OSError, ET.ParseError) as exc:
             errors.append(f"test report unreadable: {relative}: {exc}")
 
+    run_dir = PACKET / "candidate-run" / RUN_ID
+    capture_path = run_dir / "manifest.json"
+    decision_path = PACKET / "canonical-comparison" / "decision.json"
+    resolution_path = PACKET / "canonical-comparison" / "accepted-baseline-resolution.json"
+    removal_proof_path = run_dir / "removed-module-proof.json"
+    try:
+        capture = json.loads(capture_path.read_text(encoding="utf-8"))
+        decision = json.loads(decision_path.read_text(encoding="utf-8"))
+        resolution = json.loads(resolution_path.read_text(encoding="utf-8"))
+        removal_proof = json.loads(removal_proof_path.read_text(encoding="utf-8"))
+        manifest_digest = hashlib.sha256(capture_path.read_bytes()).hexdigest()
+        errors.extend(validate_coverage_records(capture, decision, resolution, removal_proof, manifest_digest))
+        published_root = ROOT / "specs/065-security-secret-cleanup/evidence/t162-retained-candidate-54e341fc-20261201/published-baseline"
+        baseline_index = json.loads((published_root / "baselines/current.json").read_text(encoding="utf-8"))
+        bundle_relative = pathlib.PurePosixPath(baseline_index["bundle_path"])
+        if bundle_relative.is_absolute() or ".." in bundle_relative.parts:
+            errors.append("published target bundle path escapes its evidence root")
+        else:
+            baseline_bundle = published_root.joinpath(*bundle_relative.parts).resolve()
+            if not baseline_bundle.is_relative_to(published_root.resolve()):
+                errors.append("published target bundle path escapes its evidence root")
+            else:
+                baseline_manifest = json.loads((baseline_bundle / "manifest.json").read_text(encoding="utf-8"))
+                inventory_path = baseline_bundle / "inventory.json"
+                counters_path = baseline_bundle / "counters.json"
+                inventory_digest = hashlib.sha256(inventory_path.read_bytes()).hexdigest()
+                counters_digest = hashlib.sha256(counters_path.read_bytes()).hexdigest()
+                errors.extend(
+                    validate_removed_module_binding(
+                        removal_proof,
+                        baseline_index,
+                        baseline_manifest,
+                        inventory_digest,
+                        counters_digest,
+                    )
+                )
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"candidate coverage evidence unreadable: {exc}")
+
+    coverage_summary = summary.get("candidate_coverage", {})
+    if (
+        coverage_summary.get("run_id") != RUN_ID
+        or coverage_summary.get("decision") != "Passed"
+        or coverage_summary.get("comparison_only") is not True
+        or coverage_summary.get("promotion_eligible") is not False
+    ):
+        errors.append("crosswalk summary candidate coverage disposition mismatch")
+
     manifest = PACKET / "SHA256SUMS.txt"
     listed: set[str] = set()
     for line in manifest.read_text(encoding="ascii").splitlines():
@@ -140,7 +320,8 @@ def main() -> int:
         return 1
     print(
         f"candidate={CANDIDATE} tree={TREE} inventory=732 files/638 usages "
-        f"review_rows=348 removed_paths=2 reviewer_fields=blank diagnostic_reports=2 manifest_entries={len(listed)} errors=0"
+        f"review_rows=348 removed_paths=2 reviewer_fields=blank diagnostic_reports=2 "
+        f"coverage_run={RUN_ID} comparison=Passed comparison_only=true manifest_entries={len(listed)} errors=0"
     )
     return 0
 

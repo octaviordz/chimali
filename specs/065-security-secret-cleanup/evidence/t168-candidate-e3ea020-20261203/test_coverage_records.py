@@ -1,0 +1,206 @@
+"""Negative tests for candidate-bound coverage packet validation."""
+
+from __future__ import annotations
+
+import importlib.util
+import pathlib
+import unittest
+
+
+PACKET = pathlib.Path(__file__).resolve().parent
+SPEC = importlib.util.spec_from_file_location(
+    "t168_packet_verifier", PACKET / "verify-review-packet.py"
+)
+assert SPEC and SPEC.loader
+VERIFIER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(VERIFIER)
+
+
+def records() -> tuple[dict, dict, dict, dict, str]:
+    suites = [
+        {"tests": 6, "skipped": 0, "failures": 0, "errors": 0, "required": True}
+        for _ in range(302)
+    ]
+    suites.append({"tests": 124, "skipped": 0, "failures": 0, "errors": 0, "required": True})
+    suites[-1] = {"tests": 5, "skipped": 4, "failures": 0, "errors": 0, "required": False}
+    suites[-2] = {"tests": 125, "skipped": 0, "failures": 0, "errors": 0, "required": True}
+    capture = {
+        "run_id": VERIFIER.RUN_ID,
+        "purpose": "Candidate",
+        "git": {
+            "source_commit": VERIFIER.CANDIDATE,
+            "source_tree": VERIFIER.TREE,
+            "target_commit": VERIFIER.TARGET_COMMIT,
+        },
+        "decisions": {"collection": "Complete", "tests": "Passed"},
+        "suites": suites,
+    }
+    decision = {
+        "decision_type": "TransformedTargetComparisonOnly",
+        "run_id": VERIFIER.RUN_ID,
+        "manifest_digest": "manifest-digest",
+        "decisions": {
+            "collection": "Complete",
+            "tests": "Passed",
+            "floors": "Passed",
+            "comparison_compatibility": "Compatible",
+            "regression": "Passed",
+            "integration": "Unverified",
+            "publication": "Pending",
+        },
+        "comparison_result": "Passed",
+        "comparison_only": True,
+        "promotion_eligible": False,
+        "overall_passed": False,
+        "repository": {"InstructionPercent": "68.288", "Passed": True},
+    }
+    resolution = {
+        "run_id": VERIFIER.BASELINE_RUN_ID,
+        "target_commit": VERIFIER.TARGET_COMMIT,
+        "bundle_digest": VERIFIER.BASELINE_DIGEST,
+        "provenance": "TransformedTargetComparison",
+        "comparison_only": True,
+    }
+    removal_proof = {
+        "candidate_commit": VERIFIER.CANDIDATE,
+        "candidate_tree": VERIFIER.TREE,
+        "target_original_commit": VERIFIER.TARGET_COMMIT,
+        "target_original_tree": VERIFIER.BASELINE_TARGET_TREE,
+        "target_tested_commit": VERIFIER.BASELINE_TESTED_COMMIT,
+        "target_tested_tree": VERIFIER.BASELINE_TESTED_TREE,
+        "target_inventory_digest": VERIFIER.TARGET_INVENTORY_DIGEST,
+        "target_counters_digest": VERIFIER.TARGET_COUNTERS_DIGEST,
+        "removed_modules": [
+            {"module_path": ":core:bluetooth", "disposition": "RemovedFromCandidate"}
+        ],
+    }
+    return capture, decision, resolution, removal_proof, "manifest-digest"
+
+
+class CoverageRecordValidationTests(unittest.TestCase):
+    def test_accepts_exact_comparison_only_candidate_records(self) -> None:
+        self.assertEqual(VERIFIER.validate_coverage_records(*records()), [])
+
+    def test_rejects_candidate_tree_mismatch(self) -> None:
+        capture, decision, resolution, proof, digest = records()
+        capture["git"]["source_tree"] = "0" * 40
+        self.assertIn(
+            "candidate coverage source identity mismatch",
+            VERIFIER.validate_coverage_records(capture, decision, resolution, proof, digest),
+        )
+
+    def test_rejects_skipped_required_suite(self) -> None:
+        capture, decision, resolution, proof, digest = records()
+        capture["suites"][0]["skipped"] = 1
+        self.assertIn(
+            "a required candidate coverage suite contains skipped tests",
+            VERIFIER.validate_coverage_records(capture, decision, resolution, proof, digest),
+        )
+
+    def test_rejects_failed_floor_or_regression_decision(self) -> None:
+        capture, decision, resolution, proof, digest = records()
+        decision["decisions"]["floors"] = "Failed"
+        self.assertIn(
+            "canonical decision state mismatch: floors",
+            VERIFIER.validate_coverage_records(capture, decision, resolution, proof, digest),
+        )
+
+    def test_rejects_promotion_from_comparison_only_evidence(self) -> None:
+        capture, decision, resolution, proof, digest = records()
+        decision["promotion_eligible"] = True
+        self.assertIn(
+            "comparison-only decision incorrectly permits promotion or overall acceptance",
+            VERIFIER.validate_coverage_records(capture, decision, resolution, proof, digest),
+        )
+
+    def test_rejects_altered_or_missing_module_removal_proof(self) -> None:
+        capture, decision, resolution, proof, digest = records()
+        proof["removed_modules"][0]["module_path"] = ":core:database"
+        self.assertIn(
+            "removed-module proof disposition mismatch",
+            VERIFIER.validate_coverage_records(capture, decision, resolution, proof, digest),
+        )
+
+    def test_rejects_baseline_provenance_or_digest_mismatch(self) -> None:
+        capture, decision, resolution, proof, digest = records()
+        resolution["provenance"] = "ArchivedAcceptedRun"
+        self.assertIn(
+            "accepted baseline is not marked transformed-target comparison-only",
+            VERIFIER.validate_coverage_records(capture, decision, resolution, proof, digest),
+        )
+
+
+def removed_module_records() -> tuple[dict, dict, dict, str, str]:
+    _, _, _, proof, _ = records()
+    baseline_index = {
+        "provenance": "TransformedTargetComparison",
+        "run_id": VERIFIER.BASELINE_RUN_ID,
+        "bundle_digest": VERIFIER.BASELINE_DIGEST,
+        "target_commit": VERIFIER.TARGET_COMMIT,
+        "target_tree": VERIFIER.BASELINE_TARGET_TREE,
+        "tested_commit": VERIFIER.BASELINE_TESTED_COMMIT,
+        "tested_tree": VERIFIER.BASELINE_TESTED_TREE,
+    }
+    baseline_manifest = {
+        "run_id": VERIFIER.BASELINE_RUN_ID,
+        "purpose": "Comparison",
+        "toolchain": {"android_gradle_plugin": "9.5.1"},
+        "git": {
+            "original_target_commit": VERIFIER.TARGET_COMMIT,
+            "original_target_tree": VERIFIER.BASELINE_TARGET_TREE,
+            "source_commit": VERIFIER.BASELINE_TESTED_COMMIT,
+            "source_tree": VERIFIER.BASELINE_TESTED_TREE,
+            "target_transform": {
+                "tested_commit": VERIFIER.BASELINE_TESTED_COMMIT,
+                "tested_tree": VERIFIER.BASELINE_TESTED_TREE,
+            },
+        },
+    }
+    return (
+        proof,
+        baseline_index,
+        baseline_manifest,
+        VERIFIER.TARGET_INVENTORY_DIGEST,
+        VERIFIER.TARGET_COUNTERS_DIGEST,
+    )
+
+
+class RemovedModuleBindingTests(unittest.TestCase):
+    def test_accepts_proof_bound_to_published_target_and_candidate(self) -> None:
+        self.assertEqual(VERIFIER.validate_removed_module_binding(*removed_module_records()), [])
+
+    def test_rejects_altered_tested_tree(self) -> None:
+        proof, index, manifest, inventory, counters = removed_module_records()
+        proof["target_tested_tree"] = "0" * 40
+        self.assertIn(
+            "removed-module proof is not bound to the published target artifacts",
+            VERIFIER.validate_removed_module_binding(proof, index, manifest, inventory, counters),
+        )
+
+    def test_rejects_altered_published_inventory(self) -> None:
+        proof, index, manifest, inventory, counters = removed_module_records()
+        inventory = "0" * 64
+        self.assertIn(
+            "published target inventory or counters digest mismatch",
+            VERIFIER.validate_removed_module_binding(proof, index, manifest, inventory, counters),
+        )
+
+    def test_rejects_incomplete_counter_binding(self) -> None:
+        proof, index, manifest, inventory, counters = removed_module_records()
+        proof["target_counters_digest"] = ""
+        self.assertIn(
+            "removed-module proof is not bound to the published target artifacts",
+            VERIFIER.validate_removed_module_binding(proof, index, manifest, inventory, counters),
+        )
+
+    def test_rejects_wrong_original_target_in_index(self) -> None:
+        proof, index, manifest, inventory, counters = removed_module_records()
+        index["target_commit"] = "0" * 40
+        self.assertIn(
+            "published transformed-target index identity mismatch",
+            VERIFIER.validate_removed_module_binding(proof, index, manifest, inventory, counters),
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
