@@ -10,7 +10,6 @@ import com.chimali.core.clipboard.di.ClipboardModule
 import com.chimali.core.common.datastore.EncryptionWrapper
 import com.chimali.core.common.datastore.createUserPreferencesDataStore
 import com.chimali.core.common.di.DispatchersModule
-import com.chimali.core.common.di.dataStoreModule
 import com.chimali.core.common.result.Outcome
 import com.chimali.core.data.di.coreDataModule
 import com.chimali.core.database.EncryptedDriverFactory
@@ -125,19 +124,35 @@ class VaultPasskeyWiringTest {
         val productionClipboard = application.getKoin().get<ClipboardManagerService>()
         assertTrue(productionClipboard is AndroidClipboardManagerService)
 
-        val coreModules =
+        fun coreModules(testDataStoreModule: org.koin.core.module.Module) =
             listOf(
                 DomainModule().module,
                 DispatchersModule().module,
                 SecurityModule().module,
-                dataStoreModule,
+                testDataStoreModule,
                 ClipboardModule().module,
                 databaseModule,
                 coreDataModule,
             )
         val featureModules = listOf(Fido2Module().module, onboardingModule, settingsModule, vaultModule)
 
-        listOf(coreModules + featureModules, featureModules + coreModules).forEach { modulesInOrder ->
+        listOf(true, false).forEachIndexed { index, coreFirst ->
+            val cacheDirectory = ApplicationProvider.getApplicationContext<ChimaliApplication>().cacheDir
+            val testDataStorePath =
+                cacheDirectory
+                    .resolve("t168-module-order-$index-${UUID.randomUUID()}.pb")
+                    .absolutePath
+            val testDataStoreModule =
+                module {
+                    single { createUserPreferencesDataStore { testDataStorePath } }
+                    single { EncryptionWrapper() }
+                }
+            val modulesInOrder =
+                if (coreFirst) {
+                    coreModules(testDataStoreModule) + featureModules
+                } else {
+                    featureModules + coreModules(testDataStoreModule)
+                }
             val isolated =
                 koinApplication {
                     androidContext(application)
