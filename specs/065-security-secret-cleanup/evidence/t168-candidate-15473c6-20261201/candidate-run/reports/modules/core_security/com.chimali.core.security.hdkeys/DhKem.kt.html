@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DhKem.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">security</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.security.hdkeys</a> &gt; <span class="el_source">DhKem.kt</span></div><h1>DhKem.kt</h1><pre class="source lang-java linenums">package com.chimali.core.security.hdkeys
+
+import java.math.BigInteger
+import javax.crypto.Mac
+import javax.crypto.spec.SecretKeySpec
+import org.bouncycastle.math.ec.ECPoint
+
+/**
+ * DHKEM(P-256, HKDF-SHA256) as defined in RFC 9180 §4.1.
+ *
+ * Provides Key Encapsulation Mechanism operations for remote HDK derivation.
+ * Suite ID: &quot;KEM&quot; || I2OSP(0x0010, 2) — DHKEM(P-256, HKDF-SHA256).
+ */
+object DhKem {
+    /** HPKE version label. */
+<span class="nc" id="L16">    private val HPKE_LABEL = &quot;HPKE-v1&quot;.toByteArray(Charsets.US_ASCII)</span>
+
+    /** Suite ID for DHKEM(P-256, HKDF-SHA256): &quot;KEM&quot; || I2OSP(0x0010, 2). */
+    private val SUITE_ID =
+<span class="nc" id="L20">        &quot;KEM&quot;.toByteArray(Charsets.US_ASCII) +</span>
+<span class="nc" id="L21">            HashToScalar.i2osp(0x0010, HashToScalar.I2OSP_LEN_2)</span>
+
+    /** Length of shared secret output (32 bytes). */
+    private const val N_SECRET = 32
+
+    /** Length of a private key (32 bytes). */
+    private const val N_SK = 32
+
+    /** Bitmask for candidate key bytes (0xFF for P-256). */
+    private const val BITMASK = 0xFF
+
+    /** Maximum attempts for key derivation. */
+    private const val MAX_DERIVE_ATTEMPTS = 255
+    private const val MAX_DERIVE_COUNTER = 254
+
+    // --- HKDF (RFC 5869) ---
+
+    /**
+     * HKDF-Extract: Extract a pseudorandom key from salt and input keying material.
+     */
+    fun extract(
+        salt: ByteArray,
+        ikm: ByteArray,
+    ): ByteArray {
+        // RFC 5869 §2.2: if salt is not provided, it is set to a string of HashLen zeros
+<span class="nc bnc" id="L46" title="All 4 branches missed.">        val effectiveSalt = if (salt.isEmpty()) ByteArray(N_SECRET) else salt</span>
+<span class="nc" id="L47">        return hmacSha256(effectiveSalt, ikm)</span>
+    }
+
+    /**
+     * HKDF-Expand: Expand a pseudorandom key to the desired length.
+     */
+    fun expand(
+        prk: ByteArray,
+        info: ByteArray,
+        len: Int,
+    ): ByteArray {
+<span class="nc" id="L58">        val result = ByteArray(len)</span>
+<span class="nc" id="L59">        var offset = 0</span>
+<span class="nc" id="L60">        var tPrev = ByteArray(0)</span>
+<span class="nc" id="L61">        var counter = 1</span>
+
+<span class="nc bnc" id="L63" title="All 2 branches missed.">        while (offset &lt; len) {</span>
+<span class="nc" id="L64">            tPrev = hmacSha256(prk, tPrev + info + HashToScalar.i2osp(counter, HashToScalar.I2OSP_LEN_1))</span>
+<span class="nc" id="L65">            val copyLen = minOf(N_SECRET, len - offset)</span>
+<span class="nc" id="L66">            tPrev.copyInto(result, offset, 0, copyLen)</span>
+<span class="nc" id="L67">            offset += copyLen</span>
+<span class="nc" id="L68">            counter++</span>
+        }
+
+<span class="nc" id="L71">        return result</span>
+    }
+
+    // --- HPKE Labeled Operations ---
+
+    /**
+     * LabeledExtract as defined in RFC 9180.
+     */
+    fun labeledExtract(
+        salt: ByteArray,
+        label: String,
+        ikm: ByteArray,
+    ): ByteArray {
+<span class="nc" id="L84">        val labeledIkm = HPKE_LABEL + SUITE_ID + label.toByteArray(Charsets.US_ASCII) + ikm</span>
+<span class="nc" id="L85">        return extract(salt, labeledIkm)</span>
+    }
+
+    /**
+     * LabeledExpand as defined in RFC 9180.
+     */
+    fun labeledExpand(
+        prk: ByteArray,
+        label: String,
+        info: ByteArray,
+        length: Int,
+    ): ByteArray {
+<span class="nc" id="L97">        val labeledInfo =</span>
+<span class="nc" id="L98">            HashToScalar.i2osp(length, HashToScalar.I2OSP_LEN_2) +</span>
+<span class="nc" id="L99">                HPKE_LABEL + SUITE_ID +</span>
+<span class="nc" id="L100">                label.toByteArray(Charsets.US_ASCII) + info</span>
+<span class="nc" id="L101">        return expand(prk, labeledInfo, length)</span>
+    }
+
+    /**
+     * ExtractAndExpand: Combine DH shared secret with KEM context.
+     */
+    private fun extractAndExpand(
+        dh: ByteArray,
+        kemContext: ByteArray,
+    ): ByteArray {
+<span class="nc" id="L111">        val eaePrk = labeledExtract(&quot;&quot;.toByteArray(), &quot;eae_prk&quot;, dh)</span>
+<span class="nc" id="L112">        return labeledExpand(eaePrk, &quot;shared_secret&quot;, kemContext, N_SECRET)</span>
+    }
+
+    // --- Core KEM Operations ---
+
+    /**
+     * DeriveKeyPair: Deterministically derive a key pair from input keying material.
+     *
+     * Follows the RFC 9180 §7.1.3 algorithm for P-256.
+     *
+     * @param ikm Input keying material.
+     * @return (sk, pk) pair.
+     */
+    fun deriveKeyPair(ikm: ByteArray): Pair&lt;BigInteger, ECPoint&gt; {
+<span class="nc" id="L126">        val dkpPrk = labeledExtract(&quot;&quot;.toByteArray(), &quot;dkp_prk&quot;, ikm)</span>
+
+<span class="nc bnc" id="L128" title="All 2 branches missed.">        DKP_PRK_LOOP@ for (counter in 0..MAX_DERIVE_COUNTER) {</span>
+<span class="nc" id="L129">            val candidateBytes =</span>
+<span class="nc" id="L130">                labeledExpand(</span>
+<span class="nc" id="L131">                    dkpPrk,</span>
+<span class="nc" id="L132">                    &quot;candidate&quot;,</span>
+<span class="nc" id="L133">                    HashToScalar.i2osp(counter, HashToScalar.I2OSP_LEN_1),</span>
+<span class="nc" id="L134">                    N_SK,</span>
+                )
+            // Apply bitmask to first byte
+<span class="nc" id="L137">            candidateBytes[0] = (candidateBytes[0].toInt() and BITMASK).toByte()</span>
+<span class="nc" id="L138">            val sk = BigInteger(1, candidateBytes)</span>
+<span class="nc bnc" id="L139" title="All 4 branches missed.">            if (sk != BigInteger.ZERO &amp;&amp; sk &lt; P256Group.ORDER) {</span>
+<span class="nc" id="L140">                val pk = P256Group.scalarBaseMult(sk)</span>
+<span class="nc" id="L141">                return Pair(sk, pk)</span>
+            }
+        }
+
+<span class="nc" id="L145">        error(&quot;DeriveKeyPair failed after $MAX_DERIVE_ATTEMPTS attempts&quot;)</span>
+    }
+
+    /**
+     * Encap: Encapsulate — generate a shared secret and encapsulated key.
+     *
+     * @param pkR Recipient's public key.
+     * @return (sharedSecret, enc) where enc is the serialized ephemeral public key.
+     */
+    fun encap(pkR: ECPoint): Pair&lt;ByteArray, ByteArray&gt; {
+<span class="nc" id="L155">        val (skE, pkE) = P256Group.generateKeyPair()</span>
+<span class="nc" id="L156">        val dh = P256Group.createSharedSecret(skE, pkR)</span>
+<span class="nc" id="L157">        val enc = P256Group.serializeElement(pkE)</span>
+<span class="nc" id="L158">        val pkRm = P256Group.serializeElement(pkR)</span>
+<span class="nc" id="L159">        val kemContext = enc + pkRm</span>
+<span class="nc" id="L160">        val sharedSecret = extractAndExpand(dh, kemContext)</span>
+<span class="nc" id="L161">        return Pair(sharedSecret, enc)</span>
+    }
+
+    /**
+     * Decap: Decapsulate — recover the shared secret from an encapsulated key.
+     *
+     * @param enc Encapsulated key (serialized ephemeral public key).
+     * @param skR Recipient's private key.
+     * @return Shared secret.
+     */
+    fun decap(
+        enc: ByteArray,
+        skR: BigInteger,
+    ): ByteArray {
+<span class="nc" id="L175">        val pkE = P256Group.deserializeElement(enc)</span>
+<span class="nc" id="L176">        val dh = P256Group.createSharedSecret(skR, pkE)</span>
+<span class="nc" id="L177">        val pkRm = P256Group.serializeElement(P256Group.scalarBaseMult(skR))</span>
+<span class="nc" id="L178">        val kemContext = enc + pkRm</span>
+<span class="nc" id="L179">        return extractAndExpand(dh, kemContext)</span>
+    }
+
+    // --- Internal ---
+
+    private fun hmacSha256(
+        key: ByteArray,
+        data: ByteArray,
+    ): ByteArray {
+<span class="nc" id="L188">        val mac = Mac.getInstance(&quot;HmacSHA256&quot;)</span>
+<span class="nc" id="L189">        mac.init(SecretKeySpec(key, &quot;HmacSHA256&quot;))</span>
+<span class="nc" id="L190">        return mac.doFinal(data)</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

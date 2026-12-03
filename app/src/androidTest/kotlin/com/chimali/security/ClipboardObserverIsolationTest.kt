@@ -9,50 +9,67 @@ import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
-import org.junit.Assume.assumeTrue
 import org.junit.Test
 
-/** Host-controller-driven preflight for observer separation and metadata-only controls. */
+/** Instrumentation preflight for observer separation and metadata-only controls. */
 @RoutineCoverageExcluded
 class ClipboardObserverIsolationTest {
     @Test
-    fun observerControlsRunOutsideTargetProcessAndExposeOnlyClassification() {
+    fun observerUsesSeparateProcessAndMetadataOnlyControls() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val testPackage = instrumentation.context.packageName
         val targetPackage = instrumentation.targetContext.packageName
-        val runId = "control-${UUID.randomUUID()}"
-        val expectedFile = "files/clipboard-observer.expected"
-        val resultFile = "files/clipboard-observer-result-$runId.json"
+        val expectedToken = "control-${UUID.randomUUID()}"
 
         assertNotEquals("Observer must be installed as a separate test package", targetPackage, testPackage)
-        assumeTrue(
-            "The serialized host controller must provision the observer's private token file",
-            shell("run-as $testPackage test -r $expectedFile && echo ready").contains("ready"),
-        )
 
-        val match = launchAndRead(testPackage, runId, resultFile, ClipboardObserverActivity.MODE_CONTROL_MATCH)
-        assertEquals("marker-match", match.getString("classification"))
-        assertEquals("marker-match", match.getString("capabilityControl"))
-        assertNotEquals("Observer must use its declared isolated process", Process.myPid(), match.getInt("observerPid"))
-        assertMetadataOnly(match)
+        try {
+            val match =
+                launchAndRead(
+                    testPackage,
+                    "control-${UUID.randomUUID()}",
+                    ClipboardObserverActivity.MODE_CONTROL_MATCH,
+                    expectedToken,
+                )
+            assertEquals("marker-match", match.getString("classification"))
+            assertEquals("marker-match", match.getString("capabilityControl"))
+            assertEquals(true, match.getBoolean("sensitiveFlag"))
+            assertNotEquals(
+                "Observer must use its declared isolated process",
+                Process.myPid(),
+                match.getInt("observerPid"),
+            )
+            assertMetadataOnly(match)
 
-        val mismatch = launchAndRead(testPackage, runId, resultFile, ClipboardObserverActivity.MODE_CONTROL_MISMATCH)
-        assertEquals("replaced", mismatch.getString("classification"))
-        assertEquals("replaced", mismatch.getString("capabilityControl"))
-        assertNotEquals(
-            "Observer must remain outside the target process",
-            Process.myPid(),
-            mismatch.getInt("observerPid"),
-        )
-        assertMetadataOnly(mismatch)
+            val mismatchRunId = "control-${UUID.randomUUID()}"
+            val mismatch =
+                launchAndRead(
+                    testPackage,
+                    mismatchRunId,
+                    ClipboardObserverActivity.MODE_CONTROL_MISMATCH,
+                    expectedToken,
+                )
+            assertEquals("replaced", mismatch.getString("classification"))
+            assertEquals("replaced", mismatch.getString("capabilityControl"))
+            assertEquals(true, mismatch.getBoolean("sensitiveFlag"))
+            assertNotEquals(
+                "Observer must remain outside the target process",
+                Process.myPid(),
+                mismatch.getInt("observerPid"),
+            )
+            assertMetadataOnly(mismatch)
+        } finally {
+            clearSyntheticClipIfStillOwned(testPackage, expectedToken)
+        }
     }
 
     private fun launchAndRead(
         testPackage: String,
         runId: String,
-        resultFile: String,
         mode: String,
+        expectedToken: String,
     ): JSONObject {
+        val resultFileName = "clipboard-observer-result-$runId.json"
         val component = "$testPackage/${ClipboardObserverActivity::class.java.name}"
         val command =
             listOf(
@@ -62,19 +79,62 @@ class ClipboardObserverIsolationTest {
                 runId,
                 "--es ${ClipboardObserverActivity.EXTRA_MODE}",
                 mode,
+                "--es ${ClipboardObserverActivity.EXTRA_EXPECTED_TOKEN}",
+                expectedToken,
             ).joinToString(" ")
         val start =
             shell(command)
         assertTrue("Observer activity launch failed", start.contains("Status: ok"))
 
-        val deadline = SystemClockForTest.elapsedRealtime() + 10_000L
+        val deadline = android.os.SystemClock.elapsedRealtime() + 10_000L
         var lastOutput = ""
-        while (SystemClockForTest.elapsedRealtime() < deadline) {
-            lastOutput = shell("run-as $testPackage cat $resultFile")
-            runCatching { return JSONObject(lastOutput) }
-            Thread.sleep(100L)
+        try {
+            while (android.os.SystemClock.elapsedRealtime() < deadline) {
+                lastOutput = shell("run-as $testPackage cat files/$resultFileName")
+                val record = runCatching { JSONObject(lastOutput) }.getOrNull()
+                if (record != null) {
+                    assertEquals("Observer result should match the requested run", runId, record.getString("runId"))
+                    return record
+                }
+                Thread.sleep(100L)
+            }
+            throw AssertionError("Observer did not emit a result record: $lastOutput")
+        } finally {
+            shell("run-as $testPackage rm -f files/$resultFileName")
         }
-        throw AssertionError("Observer did not emit a result record: $lastOutput")
+    }
+
+    private fun clearSyntheticClipIfStillOwned(
+        testPackage: String,
+        expectedToken: String,
+    ) {
+        for (token in listOf(expectedToken, MISMATCH_CONTROL_TOKEN)) {
+            val cleanup =
+                launchAndRead(
+                    testPackage,
+                    "cleanup-${UUID.randomUUID()}",
+                    ClipboardObserverActivity.MODE_CLEAR_IF_OWNED,
+                    token,
+                )
+            assertTrue(
+                cleanup.getString("cleanupOutcome") in
+                    setOf("clear-request-submitted", "skipped-replaced-or-absent", "skipped-ownership-unavailable"),
+            )
+        }
+
+        for (token in listOf(expectedToken, MISMATCH_CONTROL_TOKEN)) {
+            val observation =
+                launchAndRead(
+                    testPackage,
+                    "cleanup-verify-${UUID.randomUUID()}",
+                    ClipboardObserverActivity.MODE_OBSERVE,
+                    token,
+                )
+            assertTrue(
+                "Synthetic observer marker should no longer be current",
+                observation.getString("classification") in setOf("absent", "replaced"),
+            )
+        }
     }
 
     private fun shell(command: String): String {
@@ -107,7 +167,7 @@ class ClipboardObserverIsolationTest {
         assertTrue(sensitiveFlag == JSONObject.NULL || sensitiveFlag is Boolean)
     }
 
-    private object SystemClockForTest {
-        fun elapsedRealtime(): Long = android.os.SystemClock.elapsedRealtime()
+    private companion object {
+        const val MISMATCH_CONTROL_TOKEN = "deliberately-different-observer-control"
     }
 }

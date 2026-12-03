@@ -87,6 +87,7 @@ data class VaultItem(
 interface VaultService {
     suspend fun getItems(labelId: UUID?): Outcome<List<VaultItem>, DomainError>
 
+    /** Persists [item] and consumes it, erasing its mutable buffers on every completion path. */
     suspend fun saveItem(item: VaultItem): Outcome<Unit, DomainError>
 
     suspend fun setItemLabels(

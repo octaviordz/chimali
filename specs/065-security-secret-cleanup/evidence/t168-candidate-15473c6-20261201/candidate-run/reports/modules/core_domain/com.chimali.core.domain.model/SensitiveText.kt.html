@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SensitiveText.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">domain</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.domain.model</a> &gt; <span class="el_source">SensitiveText.kt</span></div><h1>SensitiveText.kt</h1><pre class="source lang-java linenums">package com.chimali.core.domain.model
+
+import com.chimali.core.common.annotation.Req
+
+/** Mutable text owner shared by RP, consent and candidate metadata; borrowed views reflect terminal erasure. */
+<span class="fc" id="L6">class SensitiveText private constructor(</span>
+<span class="fc" id="L7">    private val characters: CharArray,</span>
+) : CharSequence {
+    /** Number of UTF-16 units in this owner. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L11">    override val length: Int get() = characters.size</span>
+
+    /** Reads a borrowed code unit without creating text. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L15">    override fun get(index: Int): Char = characters[index]</span>
+
+    /** Returns a borrowed view; the caller must not outlive the owner. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override fun subSequence(
+        startIndex: Int,
+        endIndex: Int,
+    ): CharSequence {
+<span class="fc bfc" id="L23" title="All 10 branches covered.">        require(startIndex in 0..endIndex &amp;&amp; endIndex &lt;= length)</span>
+<span class="fc" id="L24">        return View(this, startIndex, endIndex - startIndex)</span>
+    }
+
+    /** Returns a separately owned character array; its caller must erase it. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L29">    fun copyCharacters(): CharArray = characters.copyOf()</span>
+
+    /** Returns an independent mutable owner with the same value. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L33">    fun copyOwner(): SensitiveText = takeOwnership(characters.copyOf())</span>
+
+    /** Erases all owned characters; borrowed views immediately reflect erasure. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L37">    fun erase() = characters.fill('\u0000')</span>
+
+    /** Materializes only the minimum text required by a compatibility or audited rendering caller. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L41">    fun toBoundaryString(): String = characters.concatToString()</span>
+
+    /** Compares borrowed text without an immutable intermediate. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L45">    fun contentEquals(</span>
+        other: CharSequence,
+<span class="fc" id="L47">        ignoreCase: Boolean = false,</span>
+<span class="fc bfc" id="L48" title="All 4 branches covered.">    ): Boolean = length == other.length &amp;&amp; characters.indices.all { characters[it].equals(other[it], ignoreCase) }</span>
+
+    /** Keeps diagnostic conversion free of RP/account data. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L52">    override fun toString(): String = &quot;[sensitive text]&quot;</span>
+
+    /** Compares owned text by content. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="pc bpc" id="L56" title="1 of 4 branches missed.">    override fun equals(other: Any?): Boolean = other is SensitiveText &amp;&amp; contentEquals(other)</span>
+
+    /** Hashes current characters without a String. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L60">    override fun hashCode(): Int = characters.contentHashCode()</span>
+
+    companion object {
+        /** Copies borrowed text into a new owner; the source remains caller-owned. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        fun copyOf(value: CharSequence): SensitiveText {
+<span class="fc" id="L66">            val characters = CharArray(value.length)</span>
+<span class="fc" id="L67">            copyCharacters(value, characters)</span>
+<span class="fc" id="L68">            return takeOwnership(characters)</span>
+        }
+
+        /** Copies borrowed text into an owned destination and erases it if the copy does not complete. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        internal fun copyCharacters(
+            value: CharSequence,
+            destination: CharArray,
+        ) {
+<span class="fc" id="L77">            var copied = false</span>
+<span class="fc" id="L78">            try {</span>
+<span class="pc bpc" id="L79" title="2 of 4 branches missed.">                require(destination.size == value.length)</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">                for (index in destination.indices) destination[index] = value[index]</span>
+<span class="fc" id="L81">                copied = true</span>
+            } finally {
+<span class="fc" id="L83">                if (!copied) destination.fill('\u0000')</span>
+<span class="fc" id="L84">            }</span>
+<span class="fc" id="L85">        }</span>
+
+        /** Consumes an already allocated buffer, including its terminal erasure obligation. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        fun takeOwnership(value: CharArray): SensitiveText {
+<span class="fc" id="L90">            var transferred = false</span>
+<span class="fc" id="L91">            try {</span>
+<span class="fc" id="L92">                return SensitiveText(value).also { transferred = true }</span>
+            } finally {
+<span class="pc bnc" id="L94" title="All 2 branches missed.">                if (!transferred) value.fill('\u0000')</span>
+            }
+        }
+    }
+
+<span class="fc" id="L99">    private class View(</span>
+<span class="fc" id="L100">        private val owner: SensitiveText,</span>
+<span class="fc" id="L101">        private val start: Int,</span>
+<span class="fc" id="L102">        override val length: Int,</span>
+    ) : CharSequence {
+        /** Reads one code unit through the live owner. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        override fun get(index: Int): Char {
+<span class="fc bfc" id="L107" title="All 6 branches covered.">            require(index in 0 until length)</span>
+<span class="fc" id="L108">            return owner[start + index]</span>
+        }
+
+        /** Returns another view into the same owner. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        override fun subSequence(
+            startIndex: Int,
+            endIndex: Int,
+        ): CharSequence {
+<span class="fc bfc" id="L117" title="All 10 branches covered.">            require(startIndex in 0..endIndex &amp;&amp; endIndex &lt;= length)</span>
+<span class="fc" id="L118">            return View(owner, start + startIndex, endIndex - startIndex)</span>
+        }
+
+        /** Redacts diagnostics for borrowed views. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L123">        override fun toString(): String = &quot;[sensitive text view]&quot;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

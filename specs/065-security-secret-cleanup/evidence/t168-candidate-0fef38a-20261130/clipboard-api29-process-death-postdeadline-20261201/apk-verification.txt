@@ -1,0 +1,9 @@
+Device serial: 2ac6876
+Device API: 29
+Target package: com.chimali.clipboardaudit
+Target installed APK: /data/app/com.chimali.clipboardaudit-pIo5HpSwd94AkhLALZU2lQ==/base.apk
+Target installed APK SHA-256: 67863b6706def4adb7c2fcf09496bce85e8225218c86bfa17beda0f014931c15
+Observer package: com.chimali.clipboardaudit.test
+Observer installed APK: /data/app/com.chimali.clipboardaudit.test-RzQIFcC1J-EIK4QqD2dmrw==/base.apk
+Observer installed APK SHA-256: 287cbab71dc7eca65f616a1e0e53cb6cc6ad3d7a4084bbb392dccfa44b8d5835
+Verification: both APKs were pulled from the connected device before capture and SHA-256 matched the retained candidate values.

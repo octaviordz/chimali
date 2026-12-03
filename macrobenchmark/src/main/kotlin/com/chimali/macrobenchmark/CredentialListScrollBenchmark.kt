@@ -13,6 +13,8 @@ import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
+import java.util.regex.Pattern
+import org.junit.After
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -61,12 +63,12 @@ class CredentialListScrollBenchmark {
             startActivityAndWait()
             dismissNonessentialPermissionPrompts(device)
             assertNotNull(
-                "Cold launch did not open the Credentials Vault; visible text: ${visibleText(device)}",
+                "Cold launch did not open the Credentials Vault",
                 device.wait(Until.findObject(By.text("Credentials Vault")), WAIT_TIMEOUT_MS),
             )
             val initiallyVisible = visibleDatasetTitles(device)
             assertTrue(
-                "Vault did not display synthetic benchmark rows; visible text: ${visibleText(device)}",
+                "Vault did not display synthetic benchmark rows",
                 initiallyVisible.isNotEmpty(),
             )
             repeat(SCROLL_SWIPES) { swipeVaultList(device, down = true) }
@@ -77,12 +79,27 @@ class CredentialListScrollBenchmark {
         }
     }
 
+    @After
+    fun clearSyntheticBenchmarkAppData() {
+        check(targetPackage == BENCHMARK_TARGET_PACKAGE) {
+            "Refusing to clear data for a non-benchmark target"
+        }
+        val output =
+            UiDevice
+                .getInstance(InstrumentationRegistry.getInstrumentation())
+                .executeShellCommand("pm clear $BENCHMARK_TARGET_PACKAGE")
+        check(output.trim() == "Success") {
+            "Could not clear isolated benchmark app data"
+        }
+    }
+
     private fun dismissNonessentialPermissionPrompts(device: UiDevice) {
         repeat(MAX_PERMISSION_PROMPTS) {
-            val denyButton = device.wait(Until.findObject(By.text("DENY")), SHORT_TIMEOUT_MS)
-            val playProtectDecline =
-                if (denyButton == null) device.wait(Until.findObject(By.text("Don't send")), SHORT_TIMEOUT_MS) else null
-            val dismissal = denyButton ?: playProtectDecline ?: return
+            val dismissal =
+                device.wait(
+                    Until.findObject(By.text(Pattern.compile("(?i)(DENY|DON.?T (ALLOW|SEND)|NOT NOW)"))),
+                    SHORT_TIMEOUT_MS,
+                ) ?: return
             try {
                 dismissal.click()
             } catch (_: StaleObjectException) {
@@ -118,8 +135,7 @@ class CredentialListScrollBenchmark {
             requireNotNull(addItem).click()
             val passwordType = device.wait(Until.findObject(By.text("Password")), WAIT_TIMEOUT_MS)
             assertNotNull(
-                "Vault add menu did not expose password entries at ${device.displayWidth}x${device.displayHeight}; " +
-                    "visible labels: ${visibleText(device)}",
+                "Vault add menu did not expose password entries at ${device.displayWidth}x${device.displayHeight}",
                 passwordType,
             )
             requireNotNull(passwordType).click()
@@ -133,7 +149,7 @@ class CredentialListScrollBenchmark {
 
             val saveButton = device.wait(Until.findObject(By.text("Save")), WAIT_TIMEOUT_MS)
             assertNotNull(
-                "Password form did not expose Save; visible labels: ${visibleText(device)}",
+                "Password form did not expose Save",
                 saveButton,
             )
             requireNotNull(saveButton).click()
@@ -141,19 +157,13 @@ class CredentialListScrollBenchmark {
         }
     }
 
-    private fun visibleText(device: UiDevice): String =
-        device
-            .findObjects(By.clazz("android.widget.TextView"))
-            .joinToString(separator = " | ") { it.text }
-
     private fun visibleDatasetTitles(device: UiDevice): Set<String> {
         repeat(ACCESSIBILITY_READ_ATTEMPTS) {
             device.waitForIdle()
             try {
                 return device
-                    .findObjects(By.clazz("android.widget.TextView"))
+                    .findObjects(By.textContains(DATASET_PREFIX))
                     .map { it.text }
-                    .filter { it.contains(DATASET_PREFIX) }
                     .toSet()
             } catch (_: StaleObjectException) {
                 // Compose can replace a visible row node while a list fling is settling.
@@ -193,6 +203,7 @@ class CredentialListScrollBenchmark {
         const val DATASET_SIZE = 12
         const val TITLE_FIELD_INDEX = 0
         const val PASSWORD_FIELD_INDEX = 2
+        const val BENCHMARK_TARGET_PACKAGE = "com.chimali.benchmark"
         const val DATASET_PREFIX = "Benchmark Credential"
         const val DATASET_TITLE = "Benchmark Credential 00"
 

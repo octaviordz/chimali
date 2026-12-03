@@ -1,0 +1,4 @@
+99555c07607deca0d0d1c557b37450b44474c343f68a094ab50594af2d3de70f  specs\065-security-secret-cleanup\evidence\t168-candidate-15473c6-20261201\vault-storage-failure-cleanup-worktree-20261201\README.md
+7fbc43a9572924cdd05b95c293fb69ba467488a88b9ef26f297d2c4862ba63b7  feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultRepositoryImplIntegrationTest.xml
+8043fb50609ea22f41a03c9a61c1cd7cfa4dd0acc7050aa12b1b48b737e313f8  feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultRepositoryImpl.kt
+ced2010a234c6ec0903ff57e7309422092ee1d1918668b7ee3697a95afaab8a6  feature/vault/src/test/java/com/chimali/feature/vault/internal/VaultRepositoryImplIntegrationTest.kt

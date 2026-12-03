@@ -6,6 +6,9 @@ $runner = Join-Path $PSScriptRoot 'run-clipboard-observation.ps1'
 . (Join-Path $PSScriptRoot 'clipboard-observation-classification.ps1')
 if ((Get-ClipboardExecutionMode -SyntheticInput $true) -ne 'simulated' -or
     (Get-ClipboardExecutionMode -SyntheticInput $false) -ne 'physical-device') { throw 'Clipboard execution mode classification failed.' }
+if ((Get-ClipboardObservationCaseStatus -Case 'process-death' -Outcome $null -Observation 'marker-match' -AttemptObserved $false) -ne 'Unverified (force-stop; no terminal cleanup outcome observed)') {
+    throw 'Force-stop without a terminal target outcome must remain Unverified.'
+}
 $testRoot = Join-Path ([IO.Path]::GetTempPath()) ('clipboard-controller-' + [guid]::NewGuid().ToString('N'))
 [void](New-Item -ItemType Directory -Path $testRoot -Force)
 try {

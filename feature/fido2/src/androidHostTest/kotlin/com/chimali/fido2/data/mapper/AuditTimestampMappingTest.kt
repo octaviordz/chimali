@@ -35,7 +35,7 @@ class AuditTimestampMappingTest {
 
     /** @see FR-003, FR-016 and TR-AUTH-031 */
     @Req("FR-003", "FR-016", "NFR-SEC-041", "TR-AUTH-031")
-    @ParameterizedTest
+    @ParameterizedTest(name = "AuditTimestampMappingTest: {displayName} [{index}] {arguments}")
     @ValueSource(strings = ["before-created", "before-activity"])
     fun `RP mapper rejects reversed audit timestamps and erases row bytes`(case: String) {
         val row =
@@ -56,7 +56,7 @@ class AuditTimestampMappingTest {
 
     /** @see FR-003, FR-016 and TR-AUTH-031 */
     @Req("FR-003", "FR-016", "NFR-SEC-041", "TR-AUTH-031")
-    @ParameterizedTest
+    @ParameterizedTest(name = "AuditTimestampMappingTest: {displayName} [{index}] {arguments}")
     @ValueSource(strings = ["before-created", "before-consent"])
     fun `consent mapper rejects reversed audit timestamps and erases row bytes`(case: String) {
         val row =

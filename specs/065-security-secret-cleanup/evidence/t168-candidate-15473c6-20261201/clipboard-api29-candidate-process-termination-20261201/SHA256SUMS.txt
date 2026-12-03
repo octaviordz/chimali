@@ -1,0 +1,2 @@
+cff0c53fc1086ec693f13bb7240a314139acdf2c54b6fc2dbda39b2622f4d161  clipboard-observation-t168cand15473api29termcand1201.json
+c14bbd6b3ee9639b339c69838fe81e2d4556627f6de2fe6cb035266048e51278  README.md

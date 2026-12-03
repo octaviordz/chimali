@@ -146,11 +146,11 @@ class GetAssertionSignedAuthenticatorDataTest {
         }
 
     @Test
-    fun `unsupported requested hmac-secret leaves signed authenticator data unchanged`() =
+    fun `unsupported hmac-secret request signs an assertion without extension output`() =
         runTest {
-            val summary = createSummary("unsupported-extension")
-            val salt = ByteArray(32) { 0x36 }
-            val clientDataHash = ByteArray(32) { (it + 1).toByte() }
+            val summary = createSummary("unsupported-hmac-secret")
+            val clientDataHash = ByteArray(32) { (it + 3).toByte() }
+            val salt = ByteArray(32) { 0x5A }
             val options =
                 GetAssertionOptions.create(
                     rpId = rpId,
@@ -158,7 +158,12 @@ class GetAssertionSignedAuthenticatorDataTest {
                     userVerification = UserVerificationRequirement.DISCOURAGED,
                     extensions = mapOf("hmac-secret" to mapOf(1 to salt)),
                 )
-            val productionFailClosedProvider = AssertionExtensionOutputProvider()
+            val pair =
+                KeyPairGenerator
+                    .getInstance("EC")
+                    .apply { initialize(256) }
+                    .generateKeyPair()
+            extensionOutputProvider = AssertionExtensionOutputProvider()
             useCase =
                 GetAssertionUseCase(
                     credentialRepository,
@@ -166,40 +171,52 @@ class GetAssertionSignedAuthenticatorDataTest {
                     selectCredentialUseCase,
                     cryptoService,
                     ClientDataHashService(),
-                    productionFailClosedProvider,
+                    extensionOutputProvider,
                 )
-            var signedInput: ByteArray? = null
-            var returnedAuthData: ByteArray? = null
-            var returnedSignature: ByteArray? = null
-            var expectedSignedInput: ByteArray? = null
             coEvery {
                 credentialRepository.getCredentialSummariesForRpText(match { it.contentEquals(rpId.value) })
             } returns Outcome.Success(listOf(summary))
             coEvery { selectCredentialUseCase(any()) } returns Outcome.Success(summary)
-            coEvery { credentialRepository.getSignCount(summary.credentialId) } returns Outcome.Success(0L)
-            coEvery { credentialRepository.updateSignCount(summary.credentialId, 1L) } returns Outcome.Success(Unit)
+            coEvery { credentialRepository.getSignCount(summary.credentialId) } returns Outcome.Success(6L)
+            coEvery { credentialRepository.updateSignCount(summary.credentialId, 7L) } returns Outcome.Success(Unit)
             coEvery { cryptoService.sign(any(), any(), any()) } coAnswers {
-                signedInput = secondArg<ByteArray>().copyOf()
-                Outcome.Success(byteArrayOf(0x55))
+                val signer = Signature.getInstance("SHA256withECDSA")
+                signer.initSign(pair.private)
+                signer.update(secondArg<ByteArray>())
+                Outcome.Success(signer.sign())
             }
 
+            var assertion: com.chimali.fido2.domain.model.AssertionObject? = null
+            var signed: ByteArray? = null
             try {
-                val assertion =
+                assertion =
                     assertIs<Outcome.Success<com.chimali.fido2.domain.model.AssertionObject>>(
                         useCase(options),
                     ).data
-                returnedAuthData = assertion.authData
-                returnedSignature = assertion.signature
+                val result = requireNotNull(assertion)
+                assertEquals(37, result.authData.size)
+                assertEquals(0, result.authData[32].toInt() and 0x80)
+                val signCount =
+                    result.authData
+                        .sliceArray(33..36)
+                        .fold(0L) { value, byte -> (value shl 8) or (byte.toLong() and 0xFF) }
+                assertEquals(7L, signCount)
 
-                assertEquals(37, assertion.authData.size)
-                assertEquals(0, assertion.authData[32].toInt() and 0x80)
-                expectedSignedInput = assertion.authData + options.clientDataHash
-                assertContentEquals(expectedSignedInput, requireNotNull(signedInput))
+                val signingInput = result.authData + clientDataHash
+                signed = signingInput
+                val verifier = Signature.getInstance("SHA256withECDSA")
+                verifier.initVerify(pair.public)
+                verifier.update(signingInput)
+                assertTrue(verifier.verify(result.signature))
+
+                signingInput[32] = (signingInput[32].toInt() xor 0x80).toByte()
+                verifier.initVerify(pair.public)
+                verifier.update(signingInput)
+                assertTrue(!verifier.verify(result.signature))
             } finally {
-                returnedAuthData?.fill(0)
-                returnedSignature?.fill(0)
-                expectedSignedInput?.fill(0)
-                signedInput?.fill(0)
+                assertion?.authData?.fill(0)
+                assertion?.signature?.fill(0)
+                signed?.fill(0)
                 salt.fill(0)
                 clientDataHash.fill(0)
                 options.eraseSensitiveText()

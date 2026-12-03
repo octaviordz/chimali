@@ -72,6 +72,44 @@ class PasskeyCredentialTest {
         owners.forEach { owner -> assertEquals("\u0000".repeat(owner.length), owner.toBoundaryString()) }
     }
 
+    private fun assertMalformedCredentialIsRejectedAndErased(
+        userName: String = "synthetic-user",
+        userDisplayName: String = "Synthetic User",
+    ) {
+        val owners =
+            listOf(
+                SensitiveCredentialText.copyOf("https://example.com"),
+                SensitiveCredentialText.copyOf("user123"),
+                SensitiveCredentialText.copyOf(userName),
+                SensitiveCredentialText.copyOf(userDisplayName),
+            )
+        val ownedAaguid = testAaguid.copyOf()
+        val ownedCredentialId = testCredentialId.copyOf()
+
+        assertFailsWith<java.nio.charset.MalformedInputException> {
+            PasskeyCredential(
+                id = testCredentialIdFromLabel("malformed-text-failure"),
+                rpId = owners[0],
+                userId = owners[1],
+                userName = owners[2],
+                userDisplayName = owners[3],
+                publicKey = testPublicKey,
+                signCount = 0L,
+                createdAt = testTimestamp,
+                lastUsedAt = testTimestamp,
+                aaguid = ownedAaguid,
+                credentialId = ownedCredentialId,
+                coseAlgorithm = PasskeyCredential.COSE_ES256,
+                derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
+                credProtectPolicy = 1,
+            )
+        }
+
+        owners.forEach { owner -> assertEquals("\u0000".repeat(owner.length), owner.toBoundaryString()) }
+        assertContentEquals(ByteArray(ownedCredentialId.size), ownedCredentialId)
+        assertContentEquals(testAaguid, ownedAaguid)
+    }
+
     @BeforeTest
     fun setUp() =
         runTest {
@@ -531,7 +569,7 @@ class PasskeyCredentialTest {
                     rpId = RpId("example.com"),
                     userId = UserId("user123"),
                     userName = supplementary64Bytes,
-                    userDisplayName = "Test User",
+                    userDisplayName = supplementary64Bytes,
                     publicKey = testPublicKey,
                     derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
                     aaguid = testAaguid,
@@ -580,6 +618,12 @@ class PasskeyCredentialTest {
                     )
                 }
             }
+
+        @Test
+        fun `validate rejects malformed UTF-16 names and erases all owned fields`() {
+            assertMalformedCredentialIsRejectedAndErased(userName = "invalid" + '\uD800')
+            assertMalformedCredentialIsRejectedAndErased(userDisplayName = "invalid" + '\uDC00')
+        }
     }
 
     @Test

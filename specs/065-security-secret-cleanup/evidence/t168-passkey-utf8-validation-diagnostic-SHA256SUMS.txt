@@ -1,0 +1,4 @@
+3ca1ed6ffe381b2a4b2b0cc8299c718d77dd4a4bbbfe290bcf617758a3ec5334  specs/065-security-secret-cleanup/evidence/t168-passkey-utf8-validation-heap-diagnostic-worktree-20261201.md
+b8ba270b3278823b96d1592b7af74a06ec8dda5ed2638fb9cc6d2e7474745ace  app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt
+6f2839f0b87401d2a0ae2b04c263d5d66ca15fd94a22235771b4bed4bb3c6d04  feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PasskeyCredential.kt
+f8ee8e4e6c98d7e978589043839e6584175a51ca962414592305e7d7d3cfe117  feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/PasskeyCredentialTest.kt

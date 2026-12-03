@@ -1,0 +1,7 @@
+4ab95b5884b95ba573603d00840951c29b8be575e22023ef244107c0055d1049  specs\065-security-secret-cleanup\evidence\t168-candidate-15473c6-20261201\vault-r8-diagnostic-worktree-20261201\README.md
+9e9219bd0c4c7b50cabaf2612e89bc5c6f5c1b20da5e85e871a0f1662d315f99  specs\065-security-secret-cleanup\evidence\t168-candidate-15473c6-20261201\vault-r8-diagnostic-worktree-20261201\TEST-Mi-A2-API29.xml
+1d6f2d19bcdc31bf41b9350f91d140d61783a6ccea526a00e2a28441f4f7f427  app/build/outputs/apk/diagnosticRelease/app-diagnosticRelease.apk
+8405164f8c9b6ff583f05671a6d05241b6e447a8e9c674505f113851366253c2  app/build/outputs/apk/androidTest/diagnosticRelease/app-diagnosticRelease-androidTest.apk
+5691219067050d6518fd71df844bdc7a899c656f905de6fc7df7d97585d7414b  app/src/androidTest/kotlin/com/chimali/di/VaultPasskeyWiringTest.kt
+fe3060c492969a96ea0f162336a83d0e22a0a3739c755f80c61db62c8c33a31a  app/build.gradle.kts
+478a9f46a445e0575a4d54005b3ac9165216b43bec9b79e796b0b06a861d3da8  app/proguard-rules-diagnostic-vault.pro

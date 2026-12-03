@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TransportSettingsViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.presentation.viewmodel</a> &gt; <span class="el_source">TransportSettingsViewModel.kt</span></div><h1>TransportSettingsViewModel.kt</h1><pre class="source lang-java linenums">@file:Suppress(&quot;SwallowedException&quot;)
+
+package com.chimali.fido2.presentation.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import com.chimali.fido2.data.transport.ProcessTransportSelection
+import com.chimali.fido2.domain.repository.BluetoothTransportMode
+import com.chimali.fido2.domain.repository.Fido2SettingsRepository
+import com.chimali.fido2.domain.repository.ProcessTransportState
+import com.chimali.fido2.domain.repository.TransportAvailability
+import com.chimali.fido2.domain.repository.TransportPreferenceResult
+import com.chimali.fido2.domain.repository.TransportSaveResult
+import java.io.IOException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import org.koin.android.annotation.KoinViewModel
+
+<span class="fc" id="L26">@Req(&quot;FR-BT-SEL-010&quot;, &quot;FR-BT-SEL-020&quot;, &quot;FR-BT-SEL-030&quot;, &quot;FR-BT-SEL-040&quot;, &quot;FR-BT-SEL-050&quot;)</span>
+<span class="fc" id="L27">data class TransportSettingsState(</span>
+<span class="fc" id="L28">    val savedChoice: BluetoothTransportMode? = null,</span>
+<span class="fc" id="L29">    val processState: ProcessTransportState =</span>
+<span class="fc" id="L30">        ProcessTransportState(null, TransportAvailability.Loading),</span>
+<span class="fc" id="L31">    val isReading: Boolean = true,</span>
+<span class="fc" id="L32">    val isSaving: Boolean = false,</span>
+<span class="fc" id="L33">    val readError: String? = null,</span>
+<span class="fc" id="L34">    val saveError: String? = null,</span>
+<span class="fc" id="L35">) {</span>
+    val restartRequired: Boolean
+<span class="pc bpc" id="L37" title="1 of 6 branches missed.">        get() = savedChoice != null &amp;&amp; processState.processChoice != null &amp;&amp; savedChoice != processState.processChoice</span>
+}
+
+/** Presents durable selection separately from the immutable mode active in this process. */
+<span class="fc" id="L41">@KoinViewModel</span>
+@Req(&quot;FR-BT-SEL-010&quot;, &quot;FR-BT-SEL-020&quot;, &quot;FR-BT-SEL-030&quot;, &quot;FR-BT-SEL-040&quot;, &quot;FR-BT-SEL-050&quot;)
+<span class="fc" id="L43">class TransportSettingsViewModel(</span>
+<span class="fc" id="L44">    private val settingsRepository: Fido2SettingsRepository,</span>
+<span class="fc" id="L45">    private val processTransportSelection: ProcessTransportSelection,</span>
+) : ViewModel() {
+<span class="fc" id="L47">    private val _state = MutableStateFlow(TransportSettingsState())</span>
+<span class="fc" id="L48">    val state: StateFlow&lt;TransportSettingsState&gt; = _state.asStateFlow()</span>
+<span class="fc" id="L49">    private val readMutex = Mutex()</span>
+<span class="fc" id="L50">    private val saveMutex = Mutex()</span>
+
+<span class="fc" id="L52">    init {</span>
+<span class="fc" id="L53">        viewModelScope.launch {</span>
+<span class="pc" id="L54">            processTransportSelection.state.collect { processState -&gt;</span>
+<span class="fc" id="L55">                _state.value = _state.value.copy(processState = processState)</span>
+<span class="fc" id="L56">            }</span>
+        }
+<span class="fc" id="L58">        retryRead()</span>
+<span class="fc" id="L59">    }</span>
+
+    @Req(&quot;FR-BT-SEL-010&quot;, &quot;FR-BT-SEL-050&quot;)
+    fun retryRead() {
+<span class="fc" id="L63">        viewModelScope.launch {</span>
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">            if (!readMutex.tryLock()) return@launch</span>
+<span class="fc" id="L65">            try {</span>
+<span class="fc" id="L66">                _state.value = _state.value.copy(isReading = true, readError = null)</span>
+<span class="fc" id="L67">                when (val result = settingsRepository.getTransportPreference()) {</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">                    is TransportPreferenceResult.Success -&gt; {</span>
+<span class="fc" id="L69">                        _state.value = _state.value.copy(savedChoice = result.preference.mode, readError = null)</span>
+                    }
+<span class="fc bfc" id="L71" title="All 2 branches covered.">                    is TransportPreferenceResult.InvalidPreference -&gt; {</span>
+<span class="fc" id="L72">                        _state.value =</span>
+<span class="fc" id="L73">                            _state.value.copy(</span>
+<span class="fc" id="L74">                                savedChoice = null,</span>
+<span class="fc" id="L75">                                readError = &quot;invalid_preference&quot;,</span>
+                            )
+                    }
+<span class="fc" id="L78">                    is TransportPreferenceResult.ReadError -&gt; {</span>
+<span class="fc" id="L79">                        _state.value =</span>
+<span class="fc" id="L80">                            _state.value.copy(</span>
+<span class="fc" id="L81">                                savedChoice = null,</span>
+<span class="fc" id="L82">                                readError = &quot;read_failed&quot;,</span>
+                            )
+                    }
+                }
+<span class="nc" id="L86">            } catch (failure: CancellationException) {</span>
+<span class="nc" id="L87">                throw failure</span>
+<span class="fc" id="L88">            } catch (failure: IOException) {</span>
+<span class="fc" id="L89">                Logger.e { &quot;TransportSettingsViewModel: Failed to read transport settings&quot; }</span>
+<span class="fc" id="L90">                _state.value =</span>
+<span class="fc" id="L91">                    _state.value.copy(</span>
+<span class="fc" id="L92">                        savedChoice = null,</span>
+<span class="fc" id="L93">                        readError = &quot;read_failed&quot;,</span>
+                    )
+            } finally {
+<span class="fc" id="L96">                _state.value = _state.value.copy(isReading = false)</span>
+<span class="fc" id="L97">                readMutex.unlock()</span>
+            }
+<span class="fc" id="L99">        }</span>
+<span class="fc" id="L100">    }</span>
+
+    @Req(&quot;FR-BT-SEL-020&quot;, &quot;FR-BT-SEL-030&quot;, &quot;FR-BT-SEL-060&quot;)
+    fun select(mode: BluetoothTransportMode) {
+<span class="fc bfc" id="L104" title="All 2 branches covered.">        if (!canChangePreference(_state.value)) return</span>
+<span class="fc" id="L105">        viewModelScope.launch {</span>
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">            if (!saveMutex.tryLock()) return@launch</span>
+<span class="fc" id="L107">            try {</span>
+<span class="fc" id="L108">                val current = _state.value</span>
+<span class="pc bpc" id="L109" title="1 of 2 branches missed.">                if (!canChangePreference(current)) return@launch</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">                if (current.savedChoice == mode) return@launch</span>
+<span class="fc" id="L111">                _state.value = current.copy(isSaving = true, saveError = null)</span>
+<span class="fc" id="L112">                when (val result = settingsRepository.saveTransportPreference(mode)) {</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">                    is TransportSaveResult.Success -&gt; {</span>
+<span class="fc" id="L114">                        _state.value = _state.value.copy(savedChoice = result.preference.mode, saveError = null)</span>
+                    }
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">                    is TransportSaveResult.InvalidInput -&gt; {</span>
+<span class="nc" id="L117">                        _state.value = _state.value.copy(saveError = &quot;invalid_input&quot;)</span>
+                    }
+<span class="fc" id="L119">                    is TransportSaveResult.WriteError -&gt; {</span>
+<span class="fc" id="L120">                        _state.value = _state.value.copy(saveError = &quot;write_failed&quot;)</span>
+                    }
+                }
+<span class="nc" id="L123">            } catch (failure: CancellationException) {</span>
+<span class="nc" id="L124">                throw failure</span>
+<span class="fc" id="L125">            } catch (failure: IOException) {</span>
+<span class="fc" id="L126">                Logger.e { &quot;TransportSettingsViewModel: Failed to save transport settings&quot; }</span>
+<span class="fc" id="L127">                _state.value =</span>
+<span class="fc" id="L128">                    _state.value.copy(</span>
+<span class="fc" id="L129">                        saveError = &quot;write_failed&quot;,</span>
+                    )
+            } finally {
+<span class="fc" id="L132">                _state.value = _state.value.copy(isSaving = false)</span>
+<span class="pc" id="L133">                saveMutex.unlock()</span>
+            }
+<span class="fc" id="L135">        }</span>
+<span class="fc" id="L136">    }</span>
+
+    private fun canChangePreference(state: TransportSettingsState): Boolean =
+<span class="pc bpc" id="L139" title="1 of 2 branches missed.">        !state.isReading &amp;&amp;</span>
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">            !state.isSaving &amp;&amp;</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">            state.readError == null &amp;&amp;</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">            state.processState.processChoice != null</span>
+
+    @Req(&quot;FR-BT-SEL-030&quot;)
+    fun cancelPendingChange() {
+<span class="fc" id="L146">        processTransportSelection.state.value.processChoice</span>
+<span class="pc bpc" id="L147" title="1 of 2 branches missed.">            ?.let(::select)</span>
+<span class="fc" id="L148">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

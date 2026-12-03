@@ -625,7 +625,11 @@ try {
     $caseStatus = if ($null -ne $auditDisposition) {
         $auditDisposition.status
     } elseif ($Case -eq 'process-death') {
-        'Passed (force-stop observer case)'
+        if (-not $attemptOutcomeObserved) {
+            "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as $($observation.classification))"
+        } else {
+            "Observed (force-stop terminal cleanup outcome observed; clipboard independently observed as $($observation.classification))"
+        }
     } elseif ($Case -eq 'process-termination' -and $WaitPastScheduledDeadline -and -not $scheduledDeadlineObserved) {
         'Unverified (scheduled cleanup deadline not reached at observation)'
     } elseif ($Case -eq 'process-termination' -and $observation.classification -eq 'inaccessible') {
@@ -666,6 +670,7 @@ try {
         interruptedAttemptObserved = if ($null -ne $auditDisposition) { $auditDisposition.interruptedAttemptObserved } else { [bool]($attemptOutcomeObserved -and $targetOutcome.outcome -eq 'Interrupted') }
         supersededOutcome = $supersededOutcome
         attemptOutcomeObserved = $attemptOutcomeObserved
+        terminalOutcomeStatus = if ($Case -in @('process-death', 'process-termination') -and -not $attemptOutcomeObserved) { 'NoTerminalOutcomeObserved' } else { 'Observed' }
         matchControl = $controlMatch
         mismatchControl = $controlMismatch
         observation = if ($null -ne $auditDisposition) { $auditDisposition.observation } else { $observation }
@@ -760,6 +765,7 @@ try {
         syntheticMarkerCleanupStatus = $syntheticMarkerCleanupStatus
         observationFailure = if ($null -ne $auditDisposition) { $auditDisposition.observationFailure } elseif ($failureCode -like 'Observer*') { $failureCode } else { $null }
         attemptOutcomeObserved = if ($null -ne $auditDisposition) { $auditDisposition.attemptOutcomeObserved } else { $attemptOutcomeObserved }
+        terminalOutcomeStatus = if ($Case -in @('process-death', 'process-termination') -and -not $attemptOutcomeObserved) { 'NoTerminalOutcomeObserved' } else { 'Observed' }
         clearRejectedAttemptObserved = if ($null -ne $auditDisposition) { $auditDisposition.clearRejectedAttemptObserved } else { [bool]($attemptOutcomeObserved -and $targetOutcome.outcome -eq 'ClearRejected') }
         interruptedAttemptObserved = if ($null -ne $auditDisposition) { $auditDisposition.interruptedAttemptObserved } else { [bool]($attemptOutcomeObserved -and $targetOutcome.outcome -eq 'Interrupted') }
         targetForceStopped = $targetWasStopped

@@ -13,6 +13,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -63,6 +64,7 @@ class AndroidClipboardManagerService(
         text: CharArray,
     ): Result<ClipboardCopyReceipt> =
         owner.withLock {
+            val callerJob = currentCoroutineContext()[Job]
             val clipboard = manager ?: return@withLock Result.failure(ClipboardError.ClipboardUnavailable())
             val generation = ++nextGeneration
             val admitted =
@@ -139,6 +141,12 @@ class AndroidClipboardManagerService(
                     }
                 jobs[generation]?.invokeOnCompletion { cause ->
                     if (cause is CancellationException) recordInterruptedCleanup(generation, token)
+                }
+                // The caller can be cancelled after this receipt is scheduled but before it
+                // records the returned generation. Custody prevents that receipt from leaking
+                // a bounded status slot; normal caller completion keeps acknowledgement local.
+                callerJob?.invokeOnCompletion { cause ->
+                    if (cause != null) transferToCustodian(generation)
                 }
                 Result.success(ClipboardCopyReceipt(generation, dueAt, publication))
             } catch (cancellation: CancellationException) {

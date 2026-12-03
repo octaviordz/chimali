@@ -1,0 +1,473 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/C:/Users/octav/.gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: :app:connectedShrunkDebugAndroidTest :app:ktlintCheck :app:detekt
+
+> Configure project :app
+WARNING: BuildType 'shrunkDebug' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+Add android.sync.suppressAgpWarnings=DEBUGGABLE_AND_MINIFIED_ENABLED to the gradle.properties file to suppress this warning.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :core:database:preBuild UP-TO-DATE
+> Task :feature:authenticator:preBuild UP-TO-DATE
+> Task :feature:vault:preBuild UP-TO-DATE
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :feature:onboarding:preBuild UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
+> Task :core:database:preReleaseBuild UP-TO-DATE
+> Task :app:preShrunkDebugBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :core:ui:preReleaseBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :feature:onboarding:preReleaseBuild UP-TO-DATE
+> Task :feature:settings:preReleaseBuild UP-TO-DATE
+> Task :core:data:preReleaseBuild UP-TO-DATE
+> Task :feature:authenticator:preReleaseBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :core:common:kmpPartiallyResolvedDependenciesChecker
+> Task :core:security:kmpPartiallyResolvedDependenciesChecker
+> Task :feature:vault:preReleaseBuild UP-TO-DATE
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateShrunkDebugBuildConfig UP-TO-DATE
+> Task :core:database:processReleaseNavigationResources UP-TO-DATE
+> Task :feature:onboarding:processReleaseNavigationResources UP-TO-DATE
+> Task :core:ui:processReleaseNavigationResources UP-TO-DATE
+> Task :core:database:generateReleaseVaultDatabaseInterface UP-TO-DATE
+> Task :feature:vault:processReleaseNavigationResources UP-TO-DATE
+> Task :core:data:generateReleaseResources UP-TO-DATE
+> Task :feature:settings:processReleaseNavigationResources UP-TO-DATE
+> Task :app:generateShrunkDebugResources UP-TO-DATE
+> Task :core:data:processReleaseNavigationResources UP-TO-DATE
+> Task :feature:authenticator:processReleaseNavigationResources UP-TO-DATE
+> Task :core:common:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :core:domain:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :core:security:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :core:security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:domain:kmpPartiallyResolvedDependenciesChecker
+> Task :core:database:generateReleaseResources UP-TO-DATE
+> Task :feature:fido2:kmpPartiallyResolvedDependenciesChecker
+> Task :core:data:javaPreCompileRelease UP-TO-DATE
+> Task :core:ui:javaPreCompileRelease UP-TO-DATE
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :feature:authenticator:generateReleaseResources UP-TO-DATE
+> Task :feature:fido2:generateComposeResClass SKIPPED
+> Task :core:database:javaPreCompileRelease UP-TO-DATE
+> Task :core:ui:generateReleaseResources UP-TO-DATE
+> Task :feature:authenticator:javaPreCompileRelease UP-TO-DATE
+> Task :feature:onboarding:generateReleaseResources UP-TO-DATE
+> Task :feature:onboarding:javaPreCompileRelease UP-TO-DATE
+> Task :feature:settings:generateReleaseResources UP-TO-DATE
+> Task :feature:fido2:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:vault:generateReleaseResources UP-TO-DATE
+> Task :feature:settings:javaPreCompileRelease UP-TO-DATE
+> Task :feature:fido2:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:javaPreCompileShrunkDebug UP-TO-DATE
+> Task :feature:authenticator:packageReleaseResources UP-TO-DATE
+> Task :core:data:packageReleaseResources UP-TO-DATE
+> Task :core:database:packageReleaseResources UP-TO-DATE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :core:common:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :app:packageShrunkDebugResources UP-TO-DATE
+> Task :feature:onboarding:packageReleaseResources UP-TO-DATE
+> Task :core:data:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :core:database:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:fido2:generateResourceAccessorsForCommonMain SKIPPED
+> Task :feature:fido2:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :feature:vault:packageReleaseResources UP-TO-DATE
+> Task :core:data:parseReleaseLocalResources UP-TO-DATE
+> Task :core:database:parseReleaseLocalResources UP-TO-DATE
+> Task :feature:authenticator:parseReleaseLocalResources UP-TO-DATE
+> Task :core:security:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :core:domain:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :feature:fido2:copyAndroidMainComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :core:ui:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:onboarding:parseReleaseLocalResources UP-TO-DATE
+> Task :feature:authenticator:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:fido2:generateCommonMainFido2DatabaseInterface UP-TO-DATE
+> Task :feature:vault:javaPreCompileRelease UP-TO-DATE
+> Task :feature:vault:parseReleaseLocalResources UP-TO-DATE
+> Task :core:ui:packageReleaseResources UP-TO-DATE
+> Task :feature:settings:packageReleaseResources UP-TO-DATE
+> Task :feature:fido2:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :feature:settings:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:onboarding:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:vault:writeReleaseAarMetadata UP-TO-DATE
+> Task :app:mapShrunkDebugSourceSetPaths UP-TO-DATE
+> Task :app:createShrunkDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksShrunkDebug UP-TO-DATE
+> Task :feature:settings:parseReleaseLocalResources UP-TO-DATE
+> Task :feature:onboarding:generateReleaseRFile UP-TO-DATE
+> Task :feature:vault:generateReleaseRFile UP-TO-DATE
+> Task :feature:authenticator:generateReleaseRFile UP-TO-DATE
+> Task :core:ui:parseReleaseLocalResources UP-TO-DATE
+> Task :core:database:generateReleaseRFile UP-TO-DATE
+> Task :core:data:generateReleaseRFile UP-TO-DATE
+> Task :core:data:extractDeepLinksRelease UP-TO-DATE
+> Task :feature:fido2:packageAndroidMainResources UP-TO-DATE
+> Task :core:database:extractDeepLinksRelease UP-TO-DATE
+> Task :feature:authenticator:extractDeepLinksRelease UP-TO-DATE
+> Task :core:ui:extractDeepLinksRelease UP-TO-DATE
+> Task :core:common:processAndroidMainManifest UP-TO-DATE
+> Task :feature:fido2:parseAndroidMainLocalResources UP-TO-DATE
+> Task :core:data:processReleaseManifest UP-TO-DATE
+> Task :core:database:processReleaseManifest UP-TO-DATE
+> Task :feature:settings:generateReleaseRFile UP-TO-DATE
+> Task :core:ui:generateReleaseRFile UP-TO-DATE
+> Task :core:security:processAndroidMainManifest UP-TO-DATE
+> Task :core:domain:processAndroidMainManifest UP-TO-DATE
+> Task :feature:vault:extractDeepLinksRelease UP-TO-DATE
+> Task :feature:fido2:processAndroidMainManifest UP-TO-DATE
+> Task :feature:onboarding:extractDeepLinksRelease UP-TO-DATE
+> Task :feature:settings:extractDeepLinksRelease UP-TO-DATE
+> Task :core:ui:processReleaseManifest UP-TO-DATE
+> Task :core:data:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :core:database:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainRFile UP-TO-DATE
+> Task :core:data:compileReleaseLibraryResources UP-TO-DATE
+> Task :feature:vault:processReleaseManifest UP-TO-DATE
+> Task :app:preShrunkDebugAndroidTestBuild SKIPPED
+> Task :core:database:compileReleaseLibraryResources UP-TO-DATE
+> Task :feature:authenticator:processReleaseManifest UP-TO-DATE
+> Task :app:generateShrunkDebugAssets UP-TO-DATE
+> Task :core:data:generateReleaseAssets UP-TO-DATE
+> Task :feature:settings:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :core:ui:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:vault:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:authenticator:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:onboarding:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:fido2:mapAndroidMainSourceSetPaths UP-TO-DATE
+> Task :feature:settings:processReleaseManifest UP-TO-DATE
+> Task :feature:onboarding:processReleaseManifest UP-TO-DATE
+> Task :feature:authenticator:compileReleaseLibraryResources UP-TO-DATE
+> Task :feature:vault:compileReleaseLibraryResources UP-TO-DATE
+> Task :app:javaPreCompileShrunkDebugAndroidTest UP-TO-DATE
+> Task :app:generateShrunkDebugAndroidTestResources UP-TO-DATE
+> Task :core:database:generateReleaseAssets UP-TO-DATE
+> Task :feature:fido2:compileAndroidMainLibraryResources UP-TO-DATE
+> Task :feature:authenticator:generateReleaseAssets UP-TO-DATE
+> Task :core:data:mergeReleaseAssets UP-TO-DATE
+> Task :app:processShrunkDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :feature:onboarding:compileReleaseLibraryResources UP-TO-DATE
+> Task :feature:onboarding:generateReleaseAssets UP-TO-DATE
+> Task :feature:settings:generateReleaseAssets UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainAssets UP-TO-DATE
+> Task :core:ui:generateReleaseAssets UP-TO-DATE
+> Task :feature:vault:generateReleaseAssets UP-TO-DATE
+> Task :feature:settings:compileReleaseLibraryResources UP-TO-DATE
+> Task :core:ui:compileReleaseLibraryResources UP-TO-DATE
+> Task :core:database:mergeReleaseAssets UP-TO-DATE
+> Task :feature:authenticator:mergeReleaseAssets UP-TO-DATE
+> Task :feature:settings:mergeReleaseAssets UP-TO-DATE
+> Task :feature:vault:mergeReleaseAssets UP-TO-DATE
+> Task :feature:fido2:mergeAndroidMainAssets UP-TO-DATE
+> Task :feature:onboarding:mergeReleaseAssets UP-TO-DATE
+> Task :app:mergeShrunkDebugJniLibFolders UP-TO-DATE
+> Task :app:generateShrunkDebugJacocoPropertiesFile UP-TO-DATE
+> Task :core:common:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :core:domain:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :core:security:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :core:data:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :core:database:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :app:packageShrunkDebugAndroidTestResources UP-TO-DATE
+> Task :core:ui:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:parseShrunkDebugAndroidTestLocalResources UP-TO-DATE
+> Task :core:domain:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:database:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:common:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:data:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:security:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:ui:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:domain:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :core:database:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :app:generateShrunkDebugAndroidTestRFile UP-TO-DATE
+> Task :core:ui:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :core:common:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :core:security:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :core:data:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:fido2:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :app:writeShrunkDebugAppMetadata UP-TO-DATE
+> Task :app:generateShrunkDebugAndroidTestAssets UP-TO-DATE
+> Task :feature:settings:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :app:validateSigningShrunkDebug UP-TO-DATE
+> Task :feature:vault:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :core:ui:mergeReleaseAssets UP-TO-DATE
+> Task :app:writeShrunkDebugSigningConfigVersions UP-TO-DATE
+> Task :feature:authenticator:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :feature:fido2:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :feature:fido2:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :app:mapShrunkDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :feature:settings:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:vault:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:authenticator:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:settings:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:vault:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:onboarding:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :app:compileShrunkDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :feature:authenticator:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :app:validateSigningShrunkDebugAndroidTest UP-TO-DATE
+> Task :feature:onboarding:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:mergeShrunkDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:writeShrunkDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :feature:onboarding:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :app:loadKtlintReporters UP-TO-DATE
+> Task :app:runKtlintCheckOverAndroidTestBenchmarkSourceSet NO-SOURCE
+> Task :app:ktlintAndroidTestBenchmarkSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverAndroidTestClipboardAuditMinifiedSourceSet NO-SOURCE
+> Task :app:ktlintAndroidTestClipboardAuditMinifiedSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverAndroidTestClipboardAuditSourceSet NO-SOURCE
+> Task :app:ktlintAndroidTestClipboardAuditSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+> Task :app:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverAndroidTestDiagnosticDebugSourceSet UP-TO-DATE
+> Task :app:ktlintAndroidTestDiagnosticDebugSourceSetCheck UP-TO-DATE
+> Task :app:runKtlintCheckOverAndroidTestDiagnosticReleaseSourceSet UP-TO-DATE
+> Task :app:ktlintAndroidTestDiagnosticReleaseSourceSetCheck UP-TO-DATE
+> Task :app:runKtlintCheckOverAndroidTestHeapAuditSourceSet NO-SOURCE
+> Task :app:ktlintAndroidTestHeapAuditSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+> Task :app:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverAndroidTestShrunkDebugSourceSet NO-SOURCE
+> Task :app:ktlintAndroidTestShrunkDebugSourceSetCheck SKIPPED
+> Task :core:common:kspAndroidMain UP-TO-DATE
+> Task :core:common:compileAndroidMain UP-TO-DATE
+> Task :core:common:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:security:kspAndroidMain UP-TO-DATE
+> Task :core:security:compileAndroidMain UP-TO-DATE
+> Task :core:security:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:database:compileReleaseKotlin UP-TO-DATE
+> Task :core:database:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:database:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :core:domain:kspAndroidMain UP-TO-DATE
+> Task :core:domain:compileAndroidMain UP-TO-DATE
+> Task :core:domain:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:data:compileReleaseKotlin UP-TO-DATE
+> Task :core:data:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:data:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :core:ui:compileReleaseKotlin UP-TO-DATE
+> Task :core:ui:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:ui:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:authenticator:compileReleaseKotlin NO-SOURCE
+> Task :feature:authenticator:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:authenticator:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:fido2:kspAndroidMain UP-TO-DATE
+> Task :app:mergeShrunkDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeShrunkDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeShrunkDebugAssets UP-TO-DATE
+> Task :app:processShrunkDebugNavigationResources UP-TO-DATE
+> Task :app:compressShrunkDebugAssets UP-TO-DATE
+> Task :app:compileShrunkDebugNavigationResources UP-TO-DATE
+> Task :app:parseShrunkDebugLocalResources UP-TO-DATE
+> Task :core:data:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :core:data:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :app:generateShrunkDebugRFile UP-TO-DATE
+> Task :core:database:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :core:database:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:authenticator:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :core:security:mergeAndroidMainGeneratedProguardFiles UP-TO-DATE
+> Task :feature:authenticator:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :core:domain:mergeAndroidMainGeneratedProguardFiles UP-TO-DATE
+> Task :core:security:exportAndroidMainConsumerProguardFiles UP-TO-DATE
+> Task :core:domain:exportAndroidMainConsumerProguardFiles UP-TO-DATE
+> Task :core:ui:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :core:common:mergeAndroidMainGeneratedProguardFiles UP-TO-DATE
+> Task :core:common:exportAndroidMainConsumerProguardFiles UP-TO-DATE
+> Task :core:common:compressAndroidMainJavaRes UP-TO-DATE
+> Task :core:data:compressReleaseJavaRes UP-TO-DATE
+> Task :core:database:compressReleaseJavaRes UP-TO-DATE
+> Task :core:domain:compressAndroidMainJavaRes UP-TO-DATE
+> Task :core:security:compressAndroidMainJavaRes UP-TO-DATE
+> Task :core:ui:compressReleaseJavaRes UP-TO-DATE
+> Task :core:ui:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :core:common:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :core:data:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :core:database:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :core:domain:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :feature:onboarding:compileReleaseKotlin UP-TO-DATE
+> Task :feature:vault:kspReleaseKotlin UP-TO-DATE
+> Task :feature:onboarding:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:security:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :feature:onboarding:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :feature:onboarding:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:onboarding:compressReleaseJavaRes UP-TO-DATE
+> Task :feature:onboarding:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :core:ui:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :feature:authenticator:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :app:compressShrunkDebugAndroidTestAssets UP-TO-DATE
+> Task :feature:onboarding:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :app:runKtlintCheckOverBenchmarkSourceSet NO-SOURCE
+> Task :app:ktlintBenchmarkSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverClipboardAuditSourceSet UP-TO-DATE
+> Task :app:runKtlintCheckOverClipboardAuditMinifiedSourceSet UP-TO-DATE
+> Task :feature:authenticator:compressReleaseJavaRes NO-SOURCE
+> Task :app:ktlintClipboardAuditMinifiedSourceSetCheck UP-TO-DATE
+> Task :app:ktlintClipboardAuditSourceSetCheck UP-TO-DATE
+> Task :app:runKtlintCheckOverDiagnosticDebugSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverDiagnosticReleaseSourceSet NO-SOURCE
+> Task :app:ktlintDiagnosticDebugSourceSetCheck SKIPPED
+> Task :app:ktlintDiagnosticReleaseSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverDebugSourceSet NO-SOURCE
+> Task :app:ktlintDebugSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverHeapAuditSourceSet UP-TO-DATE
+> Task :app:ktlintHeapAuditSourceSetCheck UP-TO-DATE
+> Task :app:runKtlintCheckOverMainSourceSet UP-TO-DATE
+> Task :app:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+> Task :app:ktlintReleaseSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverShrunkDebugSourceSet NO-SOURCE
+> Task :app:ktlintShrunkDebugSourceSetCheck SKIPPED
+> Task :app:ktlintMainSourceSetCheck UP-TO-DATE
+> Task :app:runKtlintCheckOverTestBenchmarkSourceSet NO-SOURCE
+> Task :app:ktlintTestBenchmarkSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverKotlinScripts UP-TO-DATE
+> Task :app:runKtlintCheckOverTestClipboardAuditSourceSet NO-SOURCE
+> Task :app:ktlintTestClipboardAuditSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestClipboardAuditMinifiedSourceSet NO-SOURCE
+> Task :app:ktlintTestClipboardAuditMinifiedSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+> Task :app:ktlintTestDebugSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestDiagnosticReleaseSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestDiagnosticDebugSourceSet NO-SOURCE
+> Task :app:ktlintTestDiagnosticReleaseSourceSetCheck SKIPPED
+> Task :app:ktlintTestDiagnosticDebugSourceSetCheck SKIPPED
+> Task :app:ktlintKotlinScriptCheck UP-TO-DATE
+> Task :app:runKtlintCheckOverTestFixturesBenchmarkSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesBenchmarkSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestFixturesClipboardAuditMinifiedSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesClipboardAuditMinifiedSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestFixturesClipboardAuditSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestFixturesDiagnosticDebugSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesClipboardAuditSourceSetCheck SKIPPED
+> Task :app:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+> Task :app:ktlintTestFixturesDiagnosticDebugSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestFixturesHeapAuditSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesHeapAuditSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestFixturesDiagnosticReleaseSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+> Task :app:ktlintTestFixturesDiagnosticReleaseSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestFixturesShrunkDebugSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesShrunkDebugSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestHeapAuditSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+> Task :app:ktlintTestHeapAuditSourceSetCheck SKIPPED
+> Task :app:ktlintTestReleaseSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestShrunkDebugSourceSet NO-SOURCE
+> Task :app:ktlintTestShrunkDebugSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestSourceSet UP-TO-DATE
+> Task :app:ktlintTestSourceSetCheck UP-TO-DATE
+> Task :app:checkShrunkDebugAarMetadata UP-TO-DATE
+> Task :app:checkShrunkDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :feature:fido2:compileAndroidMain UP-TO-DATE
+> Task :feature:fido2:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :feature:fido2:mergeAndroidMainGeneratedProguardFiles UP-TO-DATE
+> Task :feature:fido2:exportAndroidMainConsumerProguardFiles UP-TO-DATE
+> Task :feature:fido2:compressAndroidMainJavaRes UP-TO-DATE
+> Task :feature:fido2:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :feature:vault:compileReleaseKotlin UP-TO-DATE
+> Task :feature:vault:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:vault:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:vault:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :feature:vault:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:vault:compressReleaseJavaRes UP-TO-DATE
+> Task :feature:vault:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :app:mergeShrunkDebugResources UP-TO-DATE
+> Task :app:mergeShrunkDebugNativeLibs UP-TO-DATE
+> Task :app:stripShrunkDebugDebugSymbols UP-TO-DATE
+> Task :app:processShrunkDebugMainManifest UP-TO-DATE
+> Task :app:processShrunkDebugManifest UP-TO-DATE
+> Task :app:mergeShrunkDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:checkShrunkDebugDuplicateClasses UP-TO-DATE
+> Task :app:checkShrunkDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:stripShrunkDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:processShrunkDebugManifestForPackage UP-TO-DATE
+> Task :app:mergeShrunkDebugAndroidTestManifest UP-TO-DATE
+> Task :app:processShrunkDebugAndroidTestManifest UP-TO-DATE
+> Task :feature:settings:compileReleaseKotlin UP-TO-DATE
+> Task :feature:settings:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:generateShrunkDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :feature:settings:compressReleaseJavaRes UP-TO-DATE
+> Task :feature:settings:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :feature:settings:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :feature:settings:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:settings:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :app:compileShrunkDebugKotlin UP-TO-DATE
+> Task :app:compileShrunkDebugJavaWithJavac UP-TO-DATE
+> Task :app:compressShrunkDebugJavaRes UP-TO-DATE
+> Task :app:mergeShrunkDebugJavaResource UP-TO-DATE
+> Task :app:processShrunkDebugResources UP-TO-DATE
+> Task :app:processShrunkDebugAndroidTestResources UP-TO-DATE
+> Task :app:bundleShrunkDebugClassesToCompileJar UP-TO-DATE
+> Task :app:mergeShrunkDebugGeneratedProguardFiles UP-TO-DATE
+> Task :app:jacocoShrunkDebug UP-TO-DATE
+> Task :app:produceShrunkDebugComposeMapping UP-TO-DATE
+> Task :app:reportShrunkDebugComposeMappingErrors
+> Task :app:minifyShrunkDebugWithR8 UP-TO-DATE
+> Task :app:mergeShrunkDebugComposeMapping UP-TO-DATE
+> Task :app:convertShrunkResourcesToBinaryShrunkDebug UP-TO-DATE
+> Task :app:packageShrunkDebug UP-TO-DATE
+> Task :app:createShrunkDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:runKtlintCheckOverAndroidTestSourceSet
+
+> Task :app:ktlintAndroidTestSourceSetCheck FAILED
+C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\src\androidTest\kotlin\com\chimali\di\VaultPasskeyWiringTest.kt:158:1 Unexpected indentation (32) (should be 28)
+C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\src\androidTest\kotlin\com\chimali\di\VaultPasskeyWiringTest.kt:159:1 Unexpected indentation (32) (should be 28)
+C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\src\androidTest\kotlin\com\chimali\di\VaultPasskeyWiringTest.kt:160:1 Unexpected indentation (32) (should be 28)
+C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\src\androidTest\kotlin\com\chimali\di\VaultPasskeyWiringTest.kt:161:1 Unexpected indentation (32) (should be 28)
+C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\src\androidTest\kotlin\com\chimali\di\VaultPasskeyWiringTest.kt:162:1 Unexpected indentation (32) (should be 28)
+C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\src\androidTest\kotlin\com\chimali\di\VaultPasskeyWiringTest.kt:163:1 Unexpected indentation (32) (should be 28)
+C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\src\androidTest\kotlin\com\chimali\di\VaultPasskeyWiringTest.kt:164:1 Unexpected indentation (32) (should be 28)
+C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\src\androidTest\kotlin\com\chimali\di\VaultPasskeyWiringTest.kt:165:1 Unexpected indentation (32) (should be 28)
+C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\src\androidTest\kotlin\com\chimali\di\VaultPasskeyWiringTest.kt:166:1 Unexpected indentation (32) (should be 28)
+C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\src\androidTest\kotlin\com\chimali\di\VaultPasskeyWiringTest.kt:167:1 Unexpected indentation (32) (should be 28)
+C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\src\androidTest\kotlin\com\chimali\di\VaultPasskeyWiringTest.kt:168:1 Unexpected indentation (32) (should be 28)
+C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\src\androidTest\kotlin\com\chimali\di\VaultPasskeyWiringTest.kt:169:1 Unexpected indentation (28) (should be 24)
+
+> Task :app:compileShrunkDebugAndroidTestKotlin
+> Task :app:detekt
+
+
+[Incubating] Problems report is available at: file:///C:/TEMP/chimali-sec065-candidate-device-31a7a33-20261201/build/reports/problems/problems-report.html
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:ktlintAndroidTestSourceSetCheck' (registered by plugin 'org.jlleitschuh.gradle.ktlint').
+> A failure occurred while executing org.jlleitschuh.gradle.ktlint.worker.ConsoleReportWorkAction
+   > KtLint found code style violations. Please see the following reports:
+     - C:\TEMP\chimali-sec065-candidate-device-31a7a33-20261201\app\build\reports\ktlint\ktlintAndroidTestSourceSetCheck\ktlintAndroidTestSourceSetCheck.txt
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 26s
+283 actionable tasks: 9 executed, 274 up-to-date
+Configuration cache entry stored.

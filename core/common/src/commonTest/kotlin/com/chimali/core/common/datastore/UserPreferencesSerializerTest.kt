@@ -1,9 +1,13 @@
 package com.chimali.core.common.datastore
 
+import androidx.datastore.core.CorruptionException
 import com.chimali.core.common.annotation.Req
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 import okio.Buffer
 
@@ -122,4 +126,39 @@ class UserPreferencesSerializerTest {
             assertEquals("unknown_future_transport_mode", deserialized.bluetoothTransport)
             assertEquals(42L, deserialized.bluetoothTransportSelectedAtEpochMillis)
         }
+
+    @Test
+    fun malformedInputReturnsSanitizedCorruptionError() =
+        runTest {
+            val source = Buffer().write(byteArrayOf(0xFF.toByte()))
+
+            val error =
+                assertFailsWith<CorruptionException> {
+                    UserPreferencesSerializer.readFrom(source)
+                }
+
+            assertEquals("Cannot read proto.", error.message)
+            assertNull(error.cause)
+        }
+
+    @Test
+    fun temporarySerializedBytesAreClearedAfterSuccessfulUse() {
+        val bytes = byteArrayOf(0x53, 0x45, 0x43)
+
+        val result = withClearedBytes(bytes) { it.size }
+
+        assertEquals(3, result)
+        assertTrue(bytes.all { it == 0.toByte() })
+    }
+
+    @Test
+    fun temporarySerializedBytesAreClearedWhenUseThrows() {
+        val bytes = byteArrayOf(0x53, 0x45, 0x43)
+
+        assertFailsWith<IllegalStateException> {
+            withClearedBytes(bytes) { throw IllegalStateException("synthetic failure") }
+        }
+
+        assertTrue(bytes.all { it == 0.toByte() })
+    }
 }

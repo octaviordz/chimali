@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VaultRepositoryImpl.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">vault</a> &gt; <a href="index.source.html" class="el_package">com.chimali.feature.vault.internal</a> &gt; <span class="el_source">VaultRepositoryImpl.kt</span></div><h1>VaultRepositoryImpl.kt</h1><pre class="source lang-java linenums">package com.chimali.feature.vault.internal
+
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.result.DomainError
+import com.chimali.core.common.result.Outcome
+import com.chimali.core.database.VaultDatabase
+import com.chimali.core.domain.eventsourcing.AggregateService
+import com.chimali.core.domain.eventsourcing.vault.VaultCommand
+import com.chimali.core.domain.eventsourcing.vault.VaultState
+import com.chimali.core.domain.eventsourcing.vault.clearSensitiveMemory
+import com.chimali.feature.vault.api.VaultItem
+import com.chimali.feature.vault.api.VaultService
+import com.chimali.feature.vault.api.VaultType
+import java.nio.ByteBuffer
+import java.nio.CharBuffer
+import java.nio.charset.CodingErrorAction
+import java.nio.charset.StandardCharsets
+import java.util.UUID
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.koin.core.annotation.Single
+
+<span class="fc" id="L24">@Single</span>
+@Suppress(&quot;TooGenericExceptionCaught&quot;)
+<span class="fc" id="L26">class VaultRepositoryImpl(</span>
+<span class="fc" id="L27">    private val database: VaultDatabase,</span>
+<span class="fc" id="L28">    private val aggregateService: AggregateService&lt;VaultCommand, VaultState&gt;,</span>
+) : VaultService {
+<span class="fc" id="L30">    override suspend fun getItems(labelId: UUID?): Outcome&lt;List&lt;VaultItem&gt;, DomainError&gt; {</span>
+<span class="fc" id="L31">        var stagedItems: List&lt;VaultItem&gt;? = null</span>
+<span class="fc" id="L32">        try {</span>
+<span class="fc" id="L33">            val result =</span>
+<span class="fc" id="L34">                withContext(Dispatchers.IO) {</span>
+<span class="fc" id="L35">                    var items: MutableList&lt;VaultItem&gt;? = null</span>
+<span class="fc" id="L36">                    var transferToCaller = false</span>
+<span class="fc" id="L37">                    try {</span>
+<span class="fc" id="L38">                        val entries =</span>
+<span class="pc bpc" id="L39" title="1 of 2 branches missed.">                            if (labelId == null) {</span>
+<span class="fc" id="L40">                                database.vaultQueries.get_vault_entries().executeAsList()</span>
+                            } else {
+<span class="nc" id="L42">                                database.vaultQueries.get_vault_entries_by_label(labelId.toString()).executeAsList()</span>
+                            }
+<span class="fc" id="L44">                        items = ArrayList(entries.size)</span>
+<span class="fc" id="L45">                        try {</span>
+<span class="fc" id="L46">                            entries.forEach { entry -&gt;</span>
+<span class="fc" id="L47">                                var title: CharArray? = null</span>
+<span class="fc" id="L48">                                var payload: ByteArray? = null</span>
+<span class="fc" id="L49">                                var crdtState: ByteArray? = null</span>
+<span class="fc" id="L50">                                var item: VaultItem? = null</span>
+<span class="fc" id="L51">                                try {</span>
+<span class="fc" id="L52">                                    val id = UUID.fromString(entry.id)</span>
+<span class="fc" id="L53">                                    val type = VaultType.valueOf(entry.type)</span>
+<span class="fc" id="L54">                                    val identityId = UUID.fromString(entry.identity_id)</span>
+<span class="fc" id="L55">                                    val ownedTitle = decodeTitle(entry.title)</span>
+<span class="fc" id="L56">                                    title = ownedTitle</span>
+<span class="fc" id="L57">                                    val ownedPayload = entry.encrypted_payload.copyOf()</span>
+<span class="fc" id="L58">                                    payload = ownedPayload</span>
+<span class="fc" id="L59">                                    val ownedCrdtState = entry.crdt_state.copyOf()</span>
+<span class="fc" id="L60">                                    crdtState = ownedCrdtState</span>
+<span class="fc" id="L61">                                    item =</span>
+<span class="fc" id="L62">                                        VaultItem(</span>
+<span class="fc" id="L63">                                            id = id,</span>
+<span class="fc" id="L64">                                            type = type,</span>
+<span class="fc" id="L65">                                            title = ownedTitle,</span>
+<span class="fc" id="L66">                                            payload = ownedPayload,</span>
+<span class="fc" id="L67">                                            crdtState = ownedCrdtState,</span>
+<span class="fc" id="L68">                                            dateCreated = entry.date_created,</span>
+<span class="fc" id="L69">                                            dateModified = entry.date_modified,</span>
+<span class="fc" id="L70">                                            lastBackedUpAt = entry.last_backed_up_at,</span>
+<span class="fc" id="L71">                                            identityId = identityId,</span>
+                                        )
+<span class="fc" id="L73">                                    title = null</span>
+<span class="fc" id="L74">                                    payload = null</span>
+<span class="fc" id="L75">                                    crdtState = null</span>
+<span class="fc" id="L76">                                    items.add(item)</span>
+<span class="fc" id="L77">                                    item = null</span>
+                                } finally {
+<span class="pc bnc" id="L79" title="All 2 branches missed.">                                    title?.fill('\u0000')</span>
+<span class="pc bnc" id="L80" title="All 2 branches missed.">                                    payload?.fill(0)</span>
+<span class="pc bnc" id="L81" title="All 2 branches missed.">                                    crdtState?.fill(0)</span>
+<span class="pc bnc" id="L82" title="All 2 branches missed.">                                    item?.clearMemory()</span>
+<span class="fc" id="L83">                                }</span>
+<span class="fc" id="L84">                            }</span>
+<span class="fc" id="L85">                            stagedItems = items</span>
+<span class="fc" id="L86">                            transferToCaller = true</span>
+<span class="fc" id="L87">                            Outcome.Success(items)</span>
+                        } finally {
+<span class="fc" id="L89">                            entries.forEach { entry -&gt;</span>
+<span class="fc" id="L90">                                entry.title.fill(0)</span>
+<span class="fc" id="L91">                                entry.encrypted_payload.fill(0)</span>
+<span class="fc" id="L92">                                entry.crdt_state.fill(0)</span>
+<span class="fc" id="L93">                            }</span>
+                        }
+<span class="nc" id="L95">                    } catch (e: android.database.SQLException) {</span>
+<span class="nc" id="L96">                        Logger.e { &quot;VaultRepositoryImpl: Failed to load vault items&quot; }</span>
+<span class="nc" id="L97">                        Outcome.Error(DomainError.DatabaseError(&quot;Failed to load vault items&quot;))</span>
+<span class="nc" id="L98">                    } catch (e: IllegalArgumentException) {</span>
+<span class="nc" id="L99">                        Logger.e { &quot;VaultRepositoryImpl: Invalid data in vault entries&quot; }</span>
+<span class="nc" id="L100">                        Outcome.Error(DomainError.StorageError(&quot;Invalid vault data&quot;))</span>
+                    } finally {
+<span class="pc bnc" id="L102" title="All 4 branches missed.">                        if (!transferToCaller) items?.forEach(VaultItem::clearMemory)</span>
+<span class="pc" id="L103">                    }</span>
+                }
+<span class="fc" id="L105">            stagedItems = null // Ownership transfers only after withContext returns to its caller.</span>
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">            return result</span>
+        } finally {
+<span class="pc" id="L108">            stagedItems?.forEach(VaultItem::clearMemory)</span>
+        }
+    }
+
+    private fun decodeTitle(source: ByteArray): CharArray {
+<span class="fc" id="L113">        val decoded = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(source))</span>
+<span class="fc" id="L114">        return try {</span>
+<span class="fc" id="L115">            CharArray(decoded.remaining()).also(decoded::get)</span>
+        } finally {
+<span class="fc" id="L117">            decoded.array().fill('\u0000')</span>
+        }
+    }
+
+    private fun encodeTitle(source: CharArray): ByteArray {
+<span class="fc" id="L122">        val encoded =</span>
+<span class="fc" id="L123">            StandardCharsets.UTF_8</span>
+<span class="fc" id="L124">                .newEncoder()</span>
+<span class="fc" id="L125">                .onMalformedInput(CodingErrorAction.REPLACE)</span>
+<span class="fc" id="L126">                .onUnmappableCharacter(CodingErrorAction.REPLACE)</span>
+<span class="fc" id="L127">                .encode(CharBuffer.wrap(source))</span>
+<span class="fc" id="L128">        return try {</span>
+<span class="fc" id="L129">            ByteArray(encoded.remaining()).also(encoded::get)</span>
+        } finally {
+<span class="fc" id="L131">            encoded.clear()</span>
+<span class="fc bfc" id="L132" title="All 2 branches covered.">            while (encoded.hasRemaining()) encoded.put(0)</span>
+        }
+    }
+
+    override suspend fun saveItem(item: VaultItem): Outcome&lt;Unit, DomainError&gt; =
+<span class="fc" id="L137">        withContext(Dispatchers.IO) {</span>
+<span class="fc" id="L138">            try {</span>
+<span class="fc" id="L139">                val exists =</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">                    database.vaultQueries.get_vault_entry_by_id(item.id.toString()).executeAsOneOrNull() != null</span>
+
+<span class="fc" id="L142">                val command =</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">                    if (!exists) {</span>
+<span class="fc" id="L144">                        VaultCommand.Create(</span>
+<span class="fc" id="L145">                            id = item.id.toString(),</span>
+<span class="fc" id="L146">                            type = item.type.name,</span>
+<span class="fc" id="L147">                            title = item.title.copyOf(),</span>
+<span class="fc" id="L148">                            payload = item.payload,</span>
+<span class="fc" id="L149">                            identityId = item.identityId.toString(),</span>
+                        )
+                    } else {
+<span class="fc" id="L152">                        VaultCommand.Update(</span>
+<span class="fc" id="L153">                            id = item.id.toString(),</span>
+<span class="fc" id="L154">                            title = item.title.copyOf(),</span>
+<span class="fc" id="L155">                            payload = item.payload,</span>
+                        )
+                    }
+
+<span class="fc" id="L159">                try {</span>
+<span class="fc" id="L160">                    val result = aggregateService.execute(item.id.toString(), command)</span>
+
+<span class="fc bfc" id="L162" title="All 2 branches covered.">                    if (result.isSuccess) {</span>
+<span class="fc" id="L163">                        val state = result.getOrThrow()</span>
+<span class="fc" id="L164">                        try {</span>
+<span class="fc" id="L165">                            var titleBytes: ByteArray? = null</span>
+<span class="fc" id="L166">                            try {</span>
+<span class="fc" id="L167">                                titleBytes = encodeTitle(state.title)</span>
+<span class="fc" id="L168">                                database.vaultQueries.insert_vault_entry(</span>
+<span class="fc" id="L169">                                    id = state.id,</span>
+<span class="fc" id="L170">                                    doc_id = state.id,</span>
+<span class="fc" id="L171">                                    type = state.type,</span>
+<span class="fc" id="L172">                                    title = titleBytes,</span>
+<span class="fc" id="L173">                                    encrypted_payload = state.payload,</span>
+<span class="fc" id="L174">                                    crdt_state = item.crdtState,</span>
+<span class="fc" id="L175">                                    date_created = item.dateCreated,</span>
+<span class="fc" id="L176">                                    date_modified = item.dateModified,</span>
+<span class="fc" id="L177">                                    last_backed_up_at = item.lastBackedUpAt,</span>
+<span class="pc bpc" id="L178" title="2 of 4 branches missed.">                                    identity_id = state.identityId.ifEmpty { item.identityId.toString() },</span>
+                                )
+                            } finally {
+<span class="pc bpc" id="L181" title="1 of 2 branches missed.">                                titleBytes?.fill(0)</span>
+                            }
+                        } finally {
+<span class="fc" id="L184">                            state.clearSensitiveMemory()</span>
+                        }
+<span class="fc" id="L186">                        Outcome.Success(Unit)</span>
+                    } else {
+<span class="fc" id="L188">                        Logger.e { &quot;VaultRepositoryImpl: Aggregate execution failed while saving vault item&quot; }</span>
+<span class="fc" id="L189">                        Outcome.Error(DomainError.DatabaseError(&quot;Failed to save vault item&quot;))</span>
+                    }
+                } finally {
+<span class="fc" id="L192">                    command.clearSensitiveMemory()</span>
+                }
+<span class="nc" id="L194">            } catch (e: android.database.SQLException) {</span>
+<span class="nc" id="L195">                Logger.e { &quot;VaultRepositoryImpl: Database failure during save&quot; }</span>
+<span class="nc" id="L196">                Outcome.Error(DomainError.DatabaseError(&quot;Database error during save&quot;))</span>
+<span class="nc" id="L197">            } catch (e: IllegalStateException) {</span>
+<span class="nc" id="L198">                Logger.e { &quot;VaultRepositoryImpl: State failure during save&quot; }</span>
+<span class="pc" id="L199">                Outcome.Error(DomainError.StorageError(&quot;Invalid state during save&quot;))</span>
+<span class="fc" id="L200">            }</span>
+<span class="fc" id="L201">        }</span>
+
+    override suspend fun deleteItem(id: UUID): Outcome&lt;Unit, DomainError&gt; =
+<span class="fc" id="L204">        withContext(Dispatchers.IO) {</span>
+<span class="fc" id="L205">            try {</span>
+<span class="fc" id="L206">                val result = aggregateService.execute(id.toString(), VaultCommand.Delete(id.toString()))</span>
+<span class="pc bpc" id="L207" title="1 of 2 branches missed.">                val deletedState = result.getOrNull()</span>
+<span class="pc bpc" id="L208" title="1 of 2 branches missed.">                if (deletedState == null) {</span>
+<span class="nc" id="L209">                    Logger.e { &quot;VaultRepositoryImpl: Aggregate delete failed while deleting vault item&quot; }</span>
+<span class="nc" id="L210">                    Outcome.Error(DomainError.DatabaseError(&quot;Failed to delete vault item&quot;))</span>
+                } else {
+<span class="fc" id="L212">                    try {</span>
+<span class="fc" id="L213">                        database.vaultQueries.delete_vault_entry(id.toString())</span>
+<span class="fc" id="L214">                        Outcome.Success(Unit)</span>
+                    } finally {
+<span class="fc" id="L216">                        deletedState.clearSensitiveMemory()</span>
+                    }
+                }
+<span class="fc" id="L219">            } catch (e: android.database.SQLException) {</span>
+<span class="fc" id="L220">                Logger.e { &quot;VaultRepositoryImpl: Database failure during delete&quot; }</span>
+<span class="fc" id="L221">                Outcome.Error(DomainError.DatabaseError(&quot;Database error during delete&quot;))</span>
+<span class="fc" id="L222">            } catch (e: IllegalStateException) {</span>
+<span class="fc" id="L223">                Logger.e { &quot;VaultRepositoryImpl: State failure during delete&quot; }</span>
+<span class="fc" id="L224">                Outcome.Error(DomainError.StorageError(&quot;Invalid state during delete&quot;))</span>
+<span class="fc" id="L225">            }</span>
+<span class="fc" id="L226">        }</span>
+
+    override suspend fun setItemLabels(
+        itemId: UUID,
+        labelIds: List&lt;UUID&gt;,
+    ): Outcome&lt;Unit, DomainError&gt; =
+<span class="nc" id="L232">        withContext(Dispatchers.IO) {</span>
+<span class="nc" id="L233">            try {</span>
+<span class="nc" id="L234">                database.transaction {</span>
+<span class="nc" id="L235">                    database.vaultQueries.delete_vault_entry_labels(itemId.toString())</span>
+<span class="nc" id="L236">                    labelIds.forEach { labelId -&gt;</span>
+<span class="nc" id="L237">                        database.vaultQueries.insert_vault_entry_label(itemId.toString(), labelId.toString())</span>
+<span class="nc" id="L238">                    }</span>
+<span class="nc" id="L239">                }</span>
+<span class="nc" id="L240">                Outcome.Success(Unit)</span>
+<span class="nc" id="L241">            } catch (e: CancellationException) {</span>
+<span class="nc" id="L242">                throw e</span>
+<span class="nc" id="L243">            } catch (e: android.database.SQLException) {</span>
+<span class="nc" id="L244">                Logger.e { &quot;VaultRepositoryImpl: Failed to set item labels&quot; }</span>
+<span class="nc" id="L245">                Outcome.Error(DomainError.DatabaseError(&quot;Failed to save item labels&quot;))</span>
+<span class="nc" id="L246">            }</span>
+<span class="nc" id="L247">        }</span>
+
+    @Suppress(&quot;SwallowedException&quot;) // Return stable storage categories without exposing provider details.
+    override suspend fun getItemLabelIds(itemId: UUID): Outcome&lt;List&lt;UUID&gt;, DomainError&gt; =
+<span class="nc" id="L251">        withContext(Dispatchers.IO) {</span>
+<span class="nc" id="L252">            try {</span>
+<span class="nc" id="L253">                Outcome.Success(</span>
+<span class="nc" id="L254">                    database.vaultQueries.get_labels_for_entry(itemId.toString()).executeAsList().map {</span>
+<span class="nc" id="L255">                        UUID.fromString(it.id)</span>
+                    },
+                )
+<span class="nc" id="L258">            } catch (e: CancellationException) {</span>
+<span class="nc" id="L259">                throw e</span>
+<span class="nc" id="L260">            } catch (e: android.database.SQLException) {</span>
+<span class="nc" id="L261">                Outcome.Error(DomainError.DatabaseError(&quot;Failed to load item labels&quot;))</span>
+<span class="nc" id="L262">            } catch (e: IllegalArgumentException) {</span>
+<span class="nc" id="L263">                Outcome.Error(DomainError.StorageError(&quot;Invalid item label data&quot;))</span>
+<span class="nc" id="L264">            }</span>
+<span class="nc" id="L265">        }</span>
+
+    override suspend fun getLabels(): Outcome&lt;List&lt;com.chimali.feature.vault.ui.model.LabelUiModel&gt;, DomainError&gt; =
+<span class="nc" id="L268">        withContext(Dispatchers.IO) {</span>
+<span class="nc" id="L269">            try {</span>
+<span class="nc" id="L270">                val labels =</span>
+<span class="nc" id="L271">                    database.vaultQueries.get_labels().executeAsList().map {</span>
+<span class="nc" id="L272">                        com.chimali.feature.vault.ui.model.LabelUiModel(</span>
+<span class="nc" id="L273">                            id = UUID.fromString(it.id),</span>
+<span class="nc" id="L274">                            name = it.name,</span>
+<span class="nc" id="L275">                            colorHex = it.color_hex,</span>
+<span class="nc" id="L276">                        )</span>
+                    }
+<span class="nc" id="L278">                Outcome.Success(labels)</span>
+<span class="nc" id="L279">            } catch (e: CancellationException) {</span>
+<span class="nc" id="L280">                throw e</span>
+<span class="nc" id="L281">            } catch (e: android.database.SQLException) {</span>
+<span class="nc" id="L282">                Logger.e { &quot;VaultRepositoryImpl: Failed to get labels&quot; }</span>
+<span class="nc" id="L283">                Outcome.Error(DomainError.DatabaseError(&quot;Failed to get labels&quot;))</span>
+<span class="nc" id="L284">            } catch (e: IllegalArgumentException) {</span>
+<span class="nc" id="L285">                Logger.e { &quot;VaultRepositoryImpl: Invalid label data&quot; }</span>
+<span class="nc" id="L286">                Outcome.Error(DomainError.StorageError(&quot;Invalid label data&quot;))</span>
+<span class="nc" id="L287">            }</span>
+<span class="nc" id="L288">        }</span>
+
+    override suspend fun createLabel(
+        name: String,
+        colorHex: String,
+    ): Outcome&lt;com.chimali.feature.vault.ui.model.LabelUiModel, DomainError&gt; =
+<span class="nc" id="L294">        withContext(Dispatchers.IO) {</span>
+<span class="nc" id="L295">            try {</span>
+<span class="nc" id="L296">                val id = UUID.randomUUID()</span>
+<span class="nc" id="L297">                database.vaultQueries.insert_label(id.toString(), colorHex, name)</span>
+<span class="nc" id="L298">                Outcome.Success(</span>
+                    com.chimali.feature.vault.ui.model
+<span class="nc" id="L300">                        .LabelUiModel(id, name, colorHex),</span>
+                )
+<span class="nc" id="L302">            } catch (e: CancellationException) {</span>
+<span class="nc" id="L303">                throw e</span>
+<span class="nc" id="L304">            } catch (e: android.database.SQLException) {</span>
+<span class="nc" id="L305">                Logger.e { &quot;VaultRepositoryImpl: Failed to create label&quot; }</span>
+<span class="nc" id="L306">                Outcome.Error(DomainError.DatabaseError(&quot;Failed to create label&quot;))</span>
+<span class="nc" id="L307">            }</span>
+<span class="nc" id="L308">        }</span>
+
+    override suspend fun deleteLabel(id: UUID): Outcome&lt;Unit, DomainError&gt; =
+<span class="nc" id="L311">        withContext(Dispatchers.IO) {</span>
+<span class="nc" id="L312">            try {</span>
+<span class="nc" id="L313">                database.vaultQueries.delete_label(id.toString())</span>
+<span class="nc" id="L314">                Outcome.Success(Unit)</span>
+<span class="nc" id="L315">            } catch (e: CancellationException) {</span>
+<span class="nc" id="L316">                throw e</span>
+<span class="nc" id="L317">            } catch (e: android.database.SQLException) {</span>
+<span class="nc" id="L318">                Logger.e { &quot;VaultRepositoryImpl: Failed to delete label&quot; }</span>
+<span class="nc" id="L319">                Outcome.Error(DomainError.DatabaseError(&quot;Failed to delete label&quot;))</span>
+<span class="nc" id="L320">            }</span>
+<span class="nc" id="L321">        }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

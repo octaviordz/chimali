@@ -80,7 +80,7 @@ class AuthenticationConsentStateOwnershipTest {
     }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
-    @ParameterizedTest
+    @ParameterizedTest(name = "AuthenticationConsentStateOwnershipTest: {displayName} [{index}] {arguments}")
     @ValueSource(strings = ["verify", "cancel", "replacement", "teardown"])
     fun `consent state RP owners are erased when replaced or terminated`(terminal: String) =
         runTest {

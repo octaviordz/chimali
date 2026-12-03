@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Bip39MasterSeedGenerator.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">security</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.security.impl</a> &gt; <span class="el_source">Bip39MasterSeedGenerator.kt</span></div><h1>Bip39MasterSeedGenerator.kt</h1><pre class="source lang-java linenums">package com.chimali.core.security.impl
+
+import android.icu.text.Normalizer2
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.security.api.MasterSeedGenerator
+import com.chimali.core.security.memory.ErasableCharBuffer
+import com.chimali.core.security.platform.loadResourceLines
+import java.nio.CharBuffer
+import java.security.MessageDigest
+import java.security.SecureRandom
+import javax.crypto.Mac
+import javax.crypto.spec.SecretKeySpec
+import org.koin.core.annotation.Single
+
+/** Mutable normalization boundary so JVM host tests can supply deterministic normalization. */
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+internal fun interface MutableNfkdNormalizer {
+    /**
+     * Writes NFKD-normalized [source] characters into the caller-owned [destination].
+     *
+     * The source is borrowed and must remain valid for this call; the destination remains owned
+     * by its caller, which must erase it after use, including when normalization fails.
+     * Implementations may propagate normalization or destination-append failures.
+     *
+     * @param source borrowed text to normalize
+     * @param destination caller-owned mutable output buffer
+     * @return [Unit] after normalized text has been written
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun normalize(
+        source: CharSequence,
+        destination: ErasableCharBuffer,
+    )
+}
+
+private object AndroidIcuNfkdNormalizer : MutableNfkdNormalizer {
+    /**
+     * Appends Android ICU's NFKD normalization of borrowed [source] into [destination].
+     * The caller retains destination ownership and must erase it after use or on failure.
+     * ICU normalization and destination-append failures propagate to the caller.
+     *
+     * @param source borrowed text to normalize
+     * @param destination caller-owned mutable output buffer
+     * @return [Unit] after normalized text has been written
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override fun normalize(
+        source: CharSequence,
+        destination: ErasableCharBuffer,
+    ) {
+<span class="nc" id="L51">        Normalizer2.getNFKDInstance().normalize(source, destination)</span>
+<span class="nc" id="L52">    }</span>
+}
+
+/** BIP39 English generation and fixed empty-passphrase seed derivation using mutable owners. */
+<span class="fc" id="L56">@Single</span>
+<span class="fc" id="L57">class Bip39MasterSeedGenerator() : MasterSeedGenerator {</span>
+<span class="fc" id="L58">    private var nfkdNormalizer: MutableNfkdNormalizer = AndroidIcuNfkdNormalizer</span>
+<span class="fc" id="L59">    private var wordListLoader: () -&gt; List&lt;String&gt; = { loadResourceLines(&quot;bip39_english.txt&quot;) }</span>
+<span class="fc" id="L60">    private var phraseFactory: (Int) -&gt; CharArray = { size -&gt; CharArray(size) }</span>
+
+    /** Host-test seam; production construction always uses Android ICU. */
+<span class="fc" id="L63">    internal constructor(nfkdNormalizer: MutableNfkdNormalizer) : this() {</span>
+<span class="fc" id="L64">        this.nfkdNormalizer = nfkdNormalizer</span>
+<span class="fc" id="L65">    }</span>
+
+    /** Host-test seams for deterministic phrase-construction failure and cleanup observation. */
+    internal constructor(
+        nfkdNormalizer: MutableNfkdNormalizer,
+        wordListLoader: () -&gt; List&lt;String&gt;,
+        phraseFactory: (Int) -&gt; CharArray,
+<span class="fc" id="L72">    ) : this() {</span>
+<span class="fc" id="L73">        this.nfkdNormalizer = nfkdNormalizer</span>
+<span class="fc" id="L74">        this.wordListLoader = wordListLoader</span>
+<span class="fc" id="L75">        this.phraseFactory = phraseFactory</span>
+<span class="fc" id="L76">    }</span>
+
+<span class="fc" id="L78">    private val wordList: List&lt;String&gt; by lazy {</span>
+<span class="fc" id="L79">        wordListLoader()</span>
+<span class="pc bpc" id="L80" title="2 of 4 branches missed.">            .also { require(it.size == WORD_LIST_SIZE) { &quot;BIP39 wordlist must contain 2048 words&quot; } }</span>
+    }
+
+    /** Generates a mutable 24-word English BIP39 phrase and erases temporary entropy before return. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override fun generateMnemonic(wordCount: Int): CharArray {
+<span class="fc bfc" id="L86" title="All 4 branches covered.">        require(wordCount == PROFILE_WORD_COUNT) { &quot;The wallet profile requires exactly 24 words&quot; }</span>
+<span class="fc" id="L87">        val entropy = ByteArray(ENTROPY_LENGTH)</span>
+<span class="fc" id="L88">        return try {</span>
+<span class="fc" id="L89">            SecureRandom().nextBytes(entropy)</span>
+<span class="fc" id="L90">            entropyToMnemonic(entropy)</span>
+        } finally {
+<span class="fc" id="L92">            entropy.fill(0)</span>
+        }
+    }
+
+    /** Validates a borrowed English mnemonic and returns its full 64-byte, empty-passphrase seed. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override fun deriveSeed(mnemonic: CharArray): ByteArray {
+<span class="fc" id="L99">        val normalized = ErasableCharBuffer(mnemonic.size)</span>
+<span class="fc" id="L100">        var indices: IntArray? = null</span>
+<span class="fc" id="L101">        var entropy: ByteArray? = null</span>
+<span class="fc" id="L102">        var password: ByteArray? = null</span>
+<span class="fc" id="L103">        val salt = EMPTY_PASSPHRASE_SALT.copyOf()</span>
+<span class="fc" id="L104">        var output: ByteArray? = null</span>
+<span class="fc" id="L105">        try {</span>
+<span class="fc" id="L106">            nfkdNormalizer.normalize(CharBuffer.wrap(mnemonic), normalized)</span>
+<span class="fc" id="L107">            indices = parseAndValidateMnemonic(normalized)</span>
+<span class="fc" id="L108">            entropy = indicesToEntropy(indices)</span>
+<span class="fc" id="L109">            password = asciiPhraseBytes(normalized)</span>
+
+<span class="fc" id="L111">            val derived = pbkdf2HmacSha512(password, salt, PBKDF2_ITERATIONS)</span>
+<span class="fc" id="L112">            output = derived</span>
+<span class="fc" id="L113">            return derived.also { output = null }</span>
+        } finally {
+<span class="fc" id="L115">            normalized.erase()</span>
+<span class="pc bpc" id="L116" title="2 of 4 branches missed.">            indices?.fill(0)</span>
+<span class="pc bpc" id="L117" title="2 of 4 branches missed.">            entropy?.fill(0)</span>
+<span class="pc bpc" id="L118" title="2 of 4 branches missed.">            password?.fill(0)</span>
+<span class="fc" id="L119">            salt.fill(0)</span>
+<span class="pc bpc" id="L120" title="1 of 2 branches missed.">            output?.fill(0)</span>
+        }
+    }
+
+    /** Converts borrowed 256-bit entropy to an owned 24-word phrase. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    internal fun entropyToMnemonic(entropy: ByteArray): CharArray {
+<span class="pc bpc" id="L127" title="2 of 4 branches missed.">        require(entropy.size == ENTROPY_LENGTH) { &quot;The current wallet profile requires 256-bit entropy&quot; }</span>
+<span class="fc" id="L128">        val checksum = MessageDigest.getInstance(&quot;SHA-256&quot;).digest(entropy)</span>
+<span class="fc" id="L129">        try {</span>
+<span class="fc" id="L130">            val wordIndices = IntArray(PROFILE_WORD_COUNT)</span>
+<span class="fc" id="L131">            try {</span>
+<span class="fc" id="L132">                populateWordIndices(entropy, checksum, wordIndices)</span>
+<span class="fc" id="L133">                return mnemonicFromIndices(wordIndices)</span>
+            } finally {
+<span class="fc" id="L135">                wordIndices.fill(0)</span>
+            }
+        } finally {
+<span class="fc" id="L138">            checksum.fill(0)</span>
+        }
+    }
+
+    private fun populateWordIndices(
+        entropy: ByteArray,
+        checksum: ByteArray,
+        wordIndices: IntArray,
+    ) {
+<span class="fc bfc" id="L147" title="All 2 branches covered.">        for (word in wordIndices.indices) {</span>
+<span class="fc" id="L148">            var value = 0</span>
+<span class="fc bfc" id="L149" title="All 2 branches covered.">            for (bitInWord in 0 until BITS_PER_WORD) {</span>
+<span class="fc" id="L150">                val sourceBit = word * BITS_PER_WORD + bitInWord</span>
+<span class="fc" id="L151">                val bit =</span>
+<span class="fc bfc" id="L152" title="All 2 branches covered.">                    if (sourceBit &lt; ENTROPY_LENGTH * BITS_PER_BYTE) {</span>
+<span class="fc" id="L153">                        bitAt(entropy, sourceBit)</span>
+                    } else {
+<span class="fc" id="L155">                        bitAt(checksum, sourceBit - ENTROPY_LENGTH * BITS_PER_BYTE)</span>
+                    }
+<span class="fc" id="L157">                value = (value shl 1) or bit</span>
+            }
+<span class="fc" id="L159">            wordIndices[word] = value</span>
+        }
+<span class="fc" id="L161">    }</span>
+
+    private fun mnemonicFromIndices(wordIndices: IntArray): CharArray {
+<span class="fc" id="L164">        val words = wordList</span>
+<span class="fc bfc" id="L165" title="All 2 branches covered.">        val length = wordIndices.sumOf { words[it].length } + wordIndices.lastIndex</span>
+<span class="fc" id="L166">        val ownedPhrase = phraseFactory(length)</span>
+<span class="fc" id="L167">        var completed = false</span>
+<span class="fc" id="L168">        try {</span>
+<span class="fc" id="L169">            var offset = 0</span>
+<span class="fc bfc" id="L170" title="All 2 branches covered.">            for (wordIndex in wordIndices.indices) {</span>
+<span class="fc" id="L171">                val word = words[wordIndices[wordIndex]]</span>
+<span class="fc bfc" id="L172" title="All 2 branches covered.">                for (character in word) {</span>
+<span class="fc" id="L173">                    ownedPhrase[offset++] = character</span>
+                }
+<span class="fc bfc" id="L175" title="All 2 branches covered.">                if (wordIndex != wordIndices.lastIndex) {</span>
+<span class="fc" id="L176">                    ownedPhrase[offset++] = ' '</span>
+                }
+            }
+<span class="fc" id="L179">            completed = true</span>
+<span class="fc" id="L180">            return ownedPhrase</span>
+        } finally {
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">            if (!completed) {</span>
+<span class="fc" id="L183">                ownedPhrase.fill('\u0000')</span>
+            }
+        }
+    }
+
+    private fun parseAndValidateMnemonic(normalized: CharSequence): IntArray {
+<span class="pc bpc" id="L189" title="3 of 10 branches missed.">        require(normalized.isNotEmpty() &amp;&amp; normalized.first() != ' ' &amp;&amp; normalized.last() != ' ') {</span>
+<span class="fc" id="L190">            &quot;Mnemonic must not have leading or trailing whitespace&quot;</span>
+        }
+<span class="fc" id="L192">        val indices = IntArray(PROFILE_WORD_COUNT)</span>
+<span class="fc" id="L193">        var wordNumber = 0</span>
+<span class="fc" id="L194">        var start = 0</span>
+<span class="fc" id="L195">        var completed = false</span>
+<span class="fc" id="L196">        try {</span>
+<span class="pc bpc" id="L197" title="1 of 4 branches missed.">            for (position in 0..normalized.length) {</span>
+<span class="fc bfc" id="L198" title="All 4 branches covered.">                if (position == normalized.length || normalized[position] == ' ') {</span>
+<span class="pc bpc" id="L199" title="2 of 4 branches missed.">                    require(position &gt; start) { &quot;Mnemonic words must use single spaces&quot; }</span>
+<span class="pc bpc" id="L200" title="2 of 4 branches missed.">                    require(wordNumber &lt; PROFILE_WORD_COUNT) { &quot;Mnemonic must contain exactly 24 words&quot; }</span>
+<span class="fc" id="L201">                    val found = findWordIndex(normalized, start, position)</span>
+<span class="fc bfc" id="L202" title="All 4 branches covered.">                    require(found &gt;= 0) { &quot;Mnemonic contains a word outside the English BIP39 list&quot; }</span>
+<span class="fc" id="L203">                    indices[wordNumber++] = found</span>
+<span class="fc" id="L204">                    start = position + 1</span>
+                }
+            }
+<span class="fc bfc" id="L207" title="All 4 branches covered.">            require(wordNumber == PROFILE_WORD_COUNT) { &quot;Mnemonic must contain exactly 24 words&quot; }</span>
+<span class="fc" id="L208">            val entropy = indicesToEntropy(indices)</span>
+<span class="fc" id="L209">            try {</span>
+<span class="fc" id="L210">                val checksum = MessageDigest.getInstance(&quot;SHA-256&quot;).digest(entropy)</span>
+<span class="fc" id="L211">                try {</span>
+<span class="fc bfc" id="L212" title="All 2 branches covered.">                    for (bit in 0 until CHECKSUM_BITS) {</span>
+<span class="fc" id="L213">                        val concatenatedBit = ENTROPY_LENGTH * BITS_PER_BYTE + bit</span>
+<span class="fc" id="L214">                        val wordIndex = concatenatedBit / BITS_PER_WORD</span>
+<span class="fc" id="L215">                        val bitInWord = concatenatedBit % BITS_PER_WORD</span>
+<span class="fc" id="L216">                        val mnemonicBit = (indices[wordIndex] ushr (BITS_PER_WORD - bitInWord - 1)) and 1</span>
+<span class="fc bfc" id="L217" title="All 4 branches covered.">                        require(mnemonicBit == bitAt(checksum, bit)) {</span>
+<span class="fc" id="L218">                            &quot;Mnemonic checksum is invalid&quot;</span>
+                        }
+                    }
+                } finally {
+<span class="fc" id="L222">                    checksum.fill(0)</span>
+                }
+            } finally {
+<span class="fc" id="L225">                entropy.fill(0)</span>
+            }
+<span class="fc" id="L227">            completed = true</span>
+<span class="fc" id="L228">            return indices</span>
+        } finally {
+<span class="pc bpc" id="L230" title="1 of 2 branches missed.">            if (!completed) indices.fill(0)</span>
+        }
+    }
+
+    private fun findWordIndex(
+        phrase: CharSequence,
+        start: Int,
+        end: Int,
+    ): Int {
+<span class="fc" id="L239">        val words = wordList</span>
+<span class="fc bfc" id="L240" title="All 2 branches covered.">        for (wordIndex in words.indices) {</span>
+<span class="fc" id="L241">            val candidate = words[wordIndex]</span>
+<span class="fc bfc" id="L242" title="All 2 branches covered.">            if (candidate.length != end - start) continue</span>
+<span class="fc" id="L243">            var matches = true</span>
+<span class="fc bfc" id="L244" title="All 2 branches covered.">            for (offset in candidate.indices) {</span>
+<span class="fc bfc" id="L245" title="All 2 branches covered.">                if (phrase[start + offset] != candidate[offset]) {</span>
+<span class="fc" id="L246">                    matches = false</span>
+<span class="fc" id="L247">                    break</span>
+                }
+            }
+<span class="fc bfc" id="L250" title="All 2 branches covered.">            if (matches) return wordIndex</span>
+        }
+<span class="fc" id="L252">        return -1</span>
+    }
+
+    private fun indicesToEntropy(indices: IntArray): ByteArray {
+<span class="pc bpc" id="L256" title="2 of 4 branches missed.">        require(indices.size == PROFILE_WORD_COUNT) { &quot;The wallet profile requires 24 words&quot; }</span>
+<span class="fc" id="L257">        val entropy = ByteArray(ENTROPY_LENGTH)</span>
+<span class="fc bfc" id="L258" title="All 2 branches covered.">        for (word in indices.indices) {</span>
+<span class="fc bfc" id="L259" title="All 2 branches covered.">            for (bitInWord in 0 until BITS_PER_WORD) {</span>
+<span class="fc" id="L260">                val value = (indices[word] ushr (BITS_PER_WORD - bitInWord - 1)) and 1</span>
+<span class="fc" id="L261">                val targetBit = word * BITS_PER_WORD + bitInWord</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">                if (targetBit &lt; ENTROPY_LENGTH * BITS_PER_BYTE) setBit(entropy, targetBit, value)</span>
+            }
+        }
+<span class="fc" id="L265">        return entropy</span>
+    }
+
+    private fun asciiPhraseBytes(phrase: CharSequence): ByteArray =
+<span class="fc bfc" id="L269" title="All 2 branches covered.">        ByteArray(phrase.length) { index -&gt;</span>
+<span class="fc" id="L270">            val character = phrase[index]</span>
+<span class="pc bpc" id="L271" title="3 of 6 branches missed.">            require(character.code in 0x00..0x7f) { &quot;Validated English mnemonic must be ASCII&quot; }</span>
+<span class="fc" id="L272">            character.code.toByte()</span>
+<span class="fc" id="L273">        }</span>
+
+    private fun pbkdf2HmacSha512(
+        password: ByteArray,
+        salt: ByteArray,
+        iterations: Int,
+    ): ByteArray {
+<span class="fc" id="L280">        val mac = Mac.getInstance(HMAC_SHA512)</span>
+<span class="fc" id="L281">        mac.init(SecretKeySpec(password, HMAC_SHA512))</span>
+<span class="fc" id="L282">        val block = ByteArray(salt.size + INT_LENGTH)</span>
+<span class="fc" id="L283">        salt.copyInto(block)</span>
+<span class="fc" id="L284">        block[block.lastIndex] = 1</span>
+<span class="fc" id="L285">        val output = ByteArray(SEED_LENGTH)</span>
+<span class="fc" id="L286">        var current: ByteArray? = null</span>
+<span class="fc" id="L287">        var completed = false</span>
+<span class="fc" id="L288">        try {</span>
+<span class="fc" id="L289">            val first = mac.doFinal(block)</span>
+<span class="fc" id="L290">            current = first</span>
+<span class="fc" id="L291">            first.copyInto(output)</span>
+<span class="fc bfc" id="L292" title="All 2 branches covered.">            repeat(iterations - 1) {</span>
+<span class="pc bpc" id="L293" title="1 of 2 branches missed.">                val previous = requireNotNull(current)</span>
+<span class="fc" id="L294">                val next = mac.doFinal(previous)</span>
+<span class="fc" id="L295">                previous.fill(0)</span>
+<span class="fc" id="L296">                current = next</span>
+<span class="fc bfc" id="L297" title="All 2 branches covered.">                for (index in output.indices) output[index] = (output[index].toInt() xor next[index].toInt()).toByte()</span>
+<span class="fc" id="L298">            }</span>
+<span class="fc" id="L299">            completed = true</span>
+<span class="fc" id="L300">            return output</span>
+        } finally {
+<span class="pc bnc" id="L302" title="All 2 branches missed.">            if (!completed) output.fill(0)</span>
+<span class="pc" id="L303">            block.fill(0)</span>
+<span class="pc bpc" id="L304" title="3 of 4 branches missed.">            current?.fill(0)</span>
+        }
+    }
+
+    private fun bitAt(
+        bytes: ByteArray,
+        bitIndex: Int,
+<span class="fc" id="L311">    ): Int = (bytes[bitIndex / BITS_PER_BYTE].toInt() ushr (BITS_PER_BYTE - 1 - bitIndex % BITS_PER_BYTE)) and 1</span>
+
+    private fun setBit(
+        bytes: ByteArray,
+        bitIndex: Int,
+        value: Int,
+    ) {
+<span class="pc bpc" id="L318" title="1 of 2 branches missed.">        if (value != 0) {</span>
+<span class="nc" id="L319">            val byteIndex = bitIndex / BITS_PER_BYTE</span>
+<span class="nc" id="L320">            bytes[byteIndex] =</span>
+<span class="nc" id="L321">                (bytes[byteIndex].toInt() or (1 shl (BITS_PER_BYTE - 1 - bitIndex % BITS_PER_BYTE))).toByte()</span>
+        }
+<span class="fc" id="L323">    }</span>
+
+    private companion object {
+        const val WORD_LIST_SIZE = 2048
+        const val PROFILE_WORD_COUNT = 24
+        const val ENTROPY_LENGTH = 32
+        const val SEED_LENGTH = 64
+        const val BITS_PER_BYTE = 8
+        const val BITS_PER_WORD = 11
+        const val CHECKSUM_BITS = 8
+        const val PBKDF2_ITERATIONS = 2048
+        const val INT_LENGTH = 4
+        const val HMAC_SHA512 = &quot;HmacSHA512&quot;
+<span class="pc" id="L336">        val EMPTY_PASSPHRASE_SALT = byteArrayOf(0x6d, 0x6e, 0x65, 0x6d, 0x6f, 0x6e, 0x69, 0x63)</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

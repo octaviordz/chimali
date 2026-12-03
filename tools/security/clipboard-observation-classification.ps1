@@ -13,6 +13,13 @@ function Get-ClipboardObservationCaseStatus {
         [bool]$AttemptObserved
     )
 
+    if ($Case -eq 'process-death') {
+        if (-not $AttemptObserved -or $null -eq $Outcome) {
+            return 'Unverified (force-stop; no terminal cleanup outcome observed)'
+        }
+        return "Observed (force-stop terminal cleanup outcome: $Outcome)"
+    }
+
     if ($Case -eq 'clipboard-replaced') {
         if (-not $AttemptObserved) { return 'Unverified (clipboard replacement; no cleanup outcome observed)' }
         if ($Outcome -ne 'SkippedReplaced' -or $Observation -ne 'replaced') {
@@ -384,5 +391,34 @@ function Assert-ClipboardObservationTimingCases {
             -CallbackElapsedMs $item.Callback -OwnershipCheckElapsedMs $item.Check `
             -ClearAttemptElapsedMs $item.Clear -Outcome $item.Outcome
         if ($actual -ne $item.Expected) { throw "Clipboard timing self-check failed for $($item.Outcome): $actual" }
+    }
+}
+
+function Assert-ClipboardPostTerminationWaitConfiguration {
+    param(
+        [Parameter(Mandatory)][string]$Case,
+        [ValidateRange(0, 120)][int]$Seconds
+    )
+    if ($Seconds -gt 0 -and $Case -notin @('process-death', 'process-termination')) {
+        throw 'A post-termination observation wait is only valid for process-death or process-termination cases.'
+    }
+}
+
+function Assert-ClipboardPostTerminationWaitCases {
+    if ((Get-ClipboardObservationCaseStatus -Case 'process-death' -Outcome $null -Observation 'marker-match' -AttemptObserved $false) -ne 'Unverified (force-stop; no terminal cleanup outcome observed)') {
+        throw 'Force-stop without a terminal target outcome must remain Unverified.'
+    }
+    Assert-ClipboardPostTerminationWaitConfiguration -Case 'process-death' -Seconds 31
+    Assert-ClipboardPostTerminationWaitConfiguration -Case 'process-termination' -Seconds 31
+    Assert-ClipboardPostTerminationWaitConfiguration -Case 'scheduled-attempt' -Seconds 0
+
+    foreach ($case in @('scheduled-attempt', 'app-switch', 'locked-sleep', 'manual-clear')) {
+        $rejected = $false
+        try {
+            Assert-ClipboardPostTerminationWaitConfiguration -Case $case -Seconds 1
+        } catch {
+            $rejected = $_.Exception.Message -like '*only valid for process-death or process-termination*'
+        }
+        if (-not $rejected) { throw "Post-termination wait configuration self-check failed for $case." }
     }
 }

@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GetUserConsentUseCase.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.domain.usecase</a> &gt; <span class="el_source">GetUserConsentUseCase.kt</span></div><h1>GetUserConsentUseCase.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.domain.usecase
+
+import com.chimali.core.common.result.Outcome
+import com.chimali.core.common.result.exceptionOrNull
+import com.chimali.core.common.result.getOrThrow
+import com.chimali.core.common.result.isFailure
+import com.chimali.core.domain.model.ConsentMethod
+import com.chimali.core.domain.model.ConsentOperationType
+import com.chimali.core.domain.model.RelyingParty
+import com.chimali.core.domain.model.SensitiveText
+import com.chimali.core.domain.model.UserConsentRecord
+import com.chimali.core.domain.valueobject.CredentialId
+import com.chimali.core.domain.valueobject.RpId
+import com.chimali.fido2.domain.exception.Fido2Exception
+import com.chimali.fido2.domain.repository.CredentialRepository
+import com.chimali.fido2.domain.service.UserVerificationRequirement
+import com.chimali.fido2.domain.service.UserVerificationService
+import com.chimali.fido2.domain.service.VerificationContext
+import com.chimali.fido2.domain.service.VerificationMethod
+import kotlin.time.Duration.Companion.minutes
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.flow
+import kotlinx.datetime.Instant
+import org.koin.core.annotation.Factory
+
+/**
+ * Use case for managing user consent in FIDO2 operations.
+ * Handles consent recording, retrieval, and validation.
+ */
+<span class="fc" id="L31">@Factory</span>
+<span class="fc" id="L32">class GetUserConsentUseCase(</span>
+<span class="fc" id="L33">    private val credentialRepository: CredentialRepository,</span>
+<span class="fc" id="L34">    private val userVerificationService: UserVerificationService,</span>
+) {
+    companion object {
+        private const val RECENT_CONSENT_LOOKBACK_LIMIT = 10
+    }
+
+    /**
+     * Records user consent for a specific operation.
+     *
+     * @param rpId The ID of the relying party
+     * @param operationType The type of operation
+     * @param credentialId Optional ID of the credential involved
+     * @param requireVerification Whether user verification is required
+     * @param prompt Custom prompt message for the user
+     * @return Result containing the consent record on success, error on failure
+     */
+<span class="fc" id="L50">    suspend operator fun invoke(</span>
+        rpId: RpId,
+        operationType: ConsentOperationType,
+<span class="fc" id="L53">        credentialId: CredentialId? = null,</span>
+<span class="nc" id="L54">        isVerificationRequired: Boolean = false,</span>
+<span class="fc" id="L55">        prompt: String? = null,</span>
+    ): Result&lt;UserConsentRecord&gt; {
+<span class="fc" id="L57">        return try {</span>
+            // Validate inputs
+<span class="fc" id="L59">            validateConsentRequest(rpId)</span>
+
+            // Check if consent is required for this operation
+<span class="fc" id="L62">            val consentRequired =</span>
+<span class="fc" id="L63">                userVerificationService.isUserVerificationRequired(</span>
+<span class="fc" id="L64">                    rpId = rpId,</span>
+<span class="fc" id="L65">                    operationType = operationType.name,</span>
+                    context =
+<span class="fc bfc" id="L67" title="All 4 branches covered.">                        when (operationType) {</span>
+<span class="fc" id="L68">                            ConsentOperationType.REGISTRATION -&gt; VerificationContext.CREDENTIAL_CREATION</span>
+<span class="fc" id="L69">                            ConsentOperationType.AUTHENTICATION -&gt; VerificationContext.AUTHENTICATION</span>
+<span class="fc" id="L70">                            ConsentOperationType.CREDENTIAL_DELETION -&gt; VerificationContext.CREDENTIAL_DELETION</span>
+<span class="fc" id="L71">                            ConsentOperationType.CREDENTIAL_UPDATE -&gt; VerificationContext.CREDENTIAL_UPDATE</span>
+                        },
+                )
+
+            // If verification is required, perform user verification
+<span class="fc" id="L76">            val verificationResult =</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">                if (isVerificationRequired &amp;&amp;</span>
+<span class="pc bpc" id="L78" title="1 of 2 branches missed.">                    consentRequired == com.chimali.fido2.domain.service.UserVerificationRequirement.REQUIRED</span>
+                ) {
+<span class="fc" id="L80">                    performUserVerificationForConsent()</span>
+                } else {
+                    // Silent/implicit consent — no explicit verification performed
+<span class="fc" id="L83">                    Result.success(</span>
+<span class="fc" id="L84">                        ConsentVerificationResult(</span>
+<span class="fc" id="L85">                            isBiometricUsed = false,</span>
+<span class="fc" id="L86">                            isPinUsed = false,</span>
+<span class="fc" id="L87">                            verificationMethod = null,</span>
+                        ),
+                    )
+                }
+
+<span class="fc bfc" id="L92" title="All 2 branches covered.">            if (verificationResult.isFailure) {</span>
+<span class="fc" id="L93">                return Result.failure(</span>
+<span class="pc bpc" id="L94" title="1 of 2 branches missed.">                    verificationResult.exceptionOrNull()</span>
+<span class="nc" id="L95">                        ?: Fido2Exception.UserVerificationFailed(&quot;User verification failed&quot;),</span>
+                )
+            }
+
+<span class="fc" id="L99">            val verification = verificationResult.getOrThrow()</span>
+
+            // Create consent record
+<span class="fc" id="L102">            val consentRecord =</span>
+<span class="fc" id="L103">                UserConsentRecord.create(</span>
+                    id =
+                        java.util.UUID
+<span class="fc" id="L106">                            .randomUUID()</span>
+<span class="fc" id="L107">                            .toString(),</span>
+<span class="fc" id="L108">                    operationType = operationType,</span>
+<span class="fc" id="L109">                    rpId = rpId,</span>
+<span class="fc" id="L110">                    credentialId = credentialId,</span>
+<span class="fc" id="L111">                    isBiometricUsed = verification.isBiometricUsed,</span>
+<span class="fc" id="L112">                    isPinUsed = verification.isPinUsed,</span>
+                    // Will be populated by actual implementation
+<span class="fc" id="L114">                    ipAddress = null,</span>
+                    // Will be populated by actual implementation
+<span class="fc" id="L116">                    userAgent = null,</span>
+                    // Will be populated by actual implementation
+<span class="fc" id="L118">                    deviceId = null,</span>
+                )
+
+<span class="fc" id="L121">            var transferred = false</span>
+<span class="fc" id="L122">            try {</span>
+                // The repository borrows this record; this use case retains ownership until the
+                // successful result transfers it to its caller.
+<span class="fc" id="L125">                val saveResult = credentialRepository.saveUserConsent(consentRecord)</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">                if (saveResult is Outcome.Error) {</span>
+<span class="fc" id="L127">                    return Result.failure(</span>
+<span class="fc" id="L128">                        Fido2Exception.ConsentStorageFailed(&quot;Failed to save consent&quot;),</span>
+                    )
+                }
+
+<span class="fc" id="L132">                val result = Result.success(consentRecord)</span>
+<span class="fc" id="L133">                transferred = true</span>
+<span class="fc" id="L134">                return result</span>
+            } finally {
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">                if (!transferred) consentRecord.eraseSensitiveText()</span>
+            }
+<span class="fc" id="L138">        } catch (e: IllegalArgumentException) {</span>
+<span class="fc" id="L139">            Result.failure(e)</span>
+<span class="nc" id="L140">        } catch (e: Fido2Exception) {</span>
+<span class="pc" id="L141">            Result.failure(e)</span>
+        }
+    }
+
+    /**
+     * Retrieves recent user consent records.
+     *
+     * @param rpId Optional filter by relying party ID
+     * @param limit Maximum number of records to retrieve
+     * @return Flow of recent consent records
+     */
+<span class="nc" id="L152">    fun getRecentConsentRecords(</span>
+<span class="nc" id="L153">        rpId: RpId? = null,</span>
+<span class="nc" id="L154">        limit: Int = 50,</span>
+<span class="fc" id="L155">    ): Flow&lt;UserConsentRecord&gt; = credentialRepository.getRecentUserConsent(rpId, limit)</span>
+
+    /**
+     * Retrieves consent records for a specific operation type.
+     *
+     * @param operationType The type of operation to filter by
+     * @param rpId Optional filter by relying party ID
+     * @param limit Maximum number of records to retrieve
+     * @return Flow of consent records for the operation type
+     */
+<span class="fc" id="L165">    fun getConsentRecordsByOperationType(</span>
+        operationType: ConsentOperationType,
+<span class="fc" id="L167">        rpId: RpId? = null,</span>
+<span class="fc" id="L168">        limit: Int = 50,</span>
+    ): Flow&lt;UserConsentRecord&gt; =
+<span class="fc" id="L170">        getRecentConsentRecords(rpId, limit)</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">            .filterAndEraseRejected { it.operationType == operationType }</span>
+
+    /**
+     * Retrieves consent records for a specific credential.
+     *
+     * @param credentialId The ID of the credential to filter by
+     * @param limit Maximum number of records to retrieve
+     * @return Flow of consent records for the credential
+     */
+<span class="nc" id="L180">    fun getConsentRecordsByCredential(</span>
+        credentialId: CredentialId,
+<span class="nc" id="L182">        limit: Int = 50,</span>
+    ): Flow&lt;UserConsentRecord&gt; =
+<span class="fc" id="L184">        getRecentConsentRecords(null, limit)</span>
+<span class="fc" id="L185">            .filterAndEraseRejected { it.isForCredential(credentialId) }</span>
+
+    /**
+     * Retrieves consent records for a specific relying party.
+     *
+     * @param rpId The ID of the relying party to filter by
+     * @param limit Maximum number of records to retrieve
+     * @return Flow of consent records for the RP
+     */
+<span class="nc" id="L194">    fun getConsentRecordsByRpId(</span>
+        rpId: RpId,
+<span class="nc" id="L196">        limit: Int = 50,</span>
+    ): Flow&lt;UserConsentRecord&gt; =
+<span class="fc" id="L198">        getRecentConsentRecords(rpId, limit)</span>
+<span class="fc" id="L199">            .filterAndEraseRejected { it.isForRelyingParty(rpId) }</span>
+
+    /**
+     * Retrieves recent consent records within a time range.
+     *
+     * @param startTime Start of the time range
+     * @param endTime End of the time range
+     * @param rpId Optional filter by relying party ID
+     * @return Flow of consent records within the time range
+     */
+<span class="nc" id="L209">    fun getConsentRecordsByTimeRange(</span>
+        startTime: Instant,
+        endTime: Instant,
+<span class="nc" id="L212">        rpId: RpId? = null,</span>
+    ): Flow&lt;UserConsentRecord&gt; =
+<span class="fc" id="L214">        getRecentConsentRecords(rpId, Int.MAX_VALUE)</span>
+<span class="fc" id="L215">            .filterAndEraseRejected {</span>
+<span class="pc bpc" id="L216" title="1 of 4 branches missed.">                it.timestamp &gt; startTime &amp;&amp; it.timestamp &lt; endTime</span>
+<span class="fc" id="L217">            }</span>
+
+    /**
+     * Checks if consent was recently granted for a specific operation.
+     *
+     * @param rpId The ID of the relying party
+     * @param operationType The type of operation
+     * @param minutes Number of minutes to consider as &quot;recent&quot;
+     * @return True if consent was granted recently, false otherwise
+     */
+<span class="nc" id="L227">    suspend fun isRecentConsentGranted(</span>
+        rpId: RpId,
+        operationType: ConsentOperationType,
+<span class="nc" id="L230">        minutes: Int = 5,</span>
+    ): Boolean {
+<span class="fc" id="L232">        var recentConsentFound = false</span>
+<span class="fc" id="L233">        getRecentConsentRecords(rpId, RECENT_CONSENT_LOOKBACK_LIMIT).collect { consent -&gt;</span>
+<span class="fc" id="L234">            try {</span>
+<span class="fc bfc" id="L235" title="All 2 branches covered.">                if (consent.operationType == operationType &amp;&amp;</span>
+<span class="fc bfc" id="L236" title="All 2 branches covered.">                    consent.isRecent(minutes) &amp;&amp;</span>
+<span class="pc bpc" id="L237" title="3 of 4 branches missed.">                    (consent.isRegistrationConsent() || consent.isAuthenticationConsent())</span>
+                ) {
+<span class="fc" id="L239">                    recentConsentFound = true</span>
+                }
+            } finally {
+<span class="fc" id="L242">                consent.eraseSensitiveText()</span>
+            }
+<span class="fc" id="L244">        }</span>
+<span class="fc" id="L245">        return recentConsentFound</span>
+    }
+
+    /**
+     * Retrieves consent statistics.
+     *
+     * @param rpId Optional filter by relying party ID
+     * @return Consent statistics for the specified RP or all RPs
+     */
+<span class="fc" id="L254">    suspend fun getConsentStatistics(rpId: RpId? = null): ConsentStatistics {</span>
+<span class="fc" id="L255">        val consentRecords = mutableListOf&lt;UserConsentRecord&gt;()</span>
+<span class="fc" id="L256">        try {</span>
+<span class="fc" id="L257">            getRecentConsentRecords(rpId, Int.MAX_VALUE).collect { consent -&gt;</span>
+<span class="fc" id="L258">                admitOwnedConsentRecord(consent) { consentRecords.add(consent) }</span>
+<span class="fc" id="L259">            }</span>
+
+<span class="fc" id="L261">            val totalConsents = consentRecords.size</span>
+<span class="fc" id="L262">            val registrationConsents = consentRecords.count { it.isRegistrationConsent() }</span>
+<span class="fc" id="L263">            val authenticationConsents = consentRecords.count { it.isAuthenticationConsent() }</span>
+<span class="fc bfc" id="L264" title="All 2 branches covered.">            val biometricConsents = consentRecords.count { it.getConsentMethod() == ConsentMethod.BIOMETRIC }</span>
+<span class="fc bfc" id="L265" title="All 2 branches covered.">            val pinConsents = consentRecords.count { it.getConsentMethod() == ConsentMethod.PIN }</span>
+<span class="fc bfc" id="L266" title="All 2 branches covered.">            val combinedConsents = consentRecords.count { it.getConsentMethod() == ConsentMethod.BIOMETRIC_AND_PIN }</span>
+<span class="fc" id="L267">            val uniqueRelyingParties = mutableListOf&lt;SensitiveText&gt;()</span>
+<span class="fc" id="L268">            consentRecords.forEach { consent -&gt;</span>
+<span class="fc bfc" id="L269" title="All 2 branches covered.">                if (uniqueRelyingParties.none { it.contentEquals(consent.rpIdText) }) {</span>
+<span class="fc" id="L270">                    uniqueRelyingParties += consent.rpIdText</span>
+                }
+<span class="fc" id="L272">            }</span>
+<span class="fc" id="L273">            val recentConsents = consentRecords.count { it.isRecent(minutes = 60) }</span>
+
+<span class="fc" id="L275">            return ConsentStatistics(</span>
+<span class="fc" id="L276">                totalConsents = totalConsents,</span>
+<span class="fc" id="L277">                registrationConsents = registrationConsents,</span>
+<span class="fc" id="L278">                authenticationConsents = authenticationConsents,</span>
+<span class="fc" id="L279">                biometricConsents = biometricConsents,</span>
+<span class="fc" id="L280">                pinConsents = pinConsents,</span>
+<span class="fc" id="L281">                combinedConsents = combinedConsents,</span>
+<span class="fc" id="L282">                uniqueRelyingParties = uniqueRelyingParties.size,</span>
+<span class="fc" id="L283">                recentConsents = recentConsents,</span>
+<span class="fc" id="L284">                averageConsentsPerDay = calculateAverageConsentsPerDay(consentRecords),</span>
+            )
+        } finally {
+<span class="fc" id="L287">            consentRecords.forEach(UserConsentRecord::eraseSensitiveText)</span>
+        }
+    }
+
+    /**
+     * Validates consent request parameters.
+     */
+    private fun validateConsentRequest(rpId: RpId) {
+<span class="fc bfc" id="L295" title="All 2 branches covered.">        require(RelyingParty.isValidRpId(rpId.value)) {</span>
+<span class="fc" id="L296">            &quot;RP ID must be a valid domain or HTTPS origin&quot;</span>
+        }
+<span class="fc" id="L298">    }</span>
+
+    /**
+     * Performs user verification for consent operations.
+     */
+<span class="fc" id="L303">    private suspend fun performUserVerificationForConsent(): Result&lt;ConsentVerificationResult&gt; {</span>
+<span class="fc" id="L304">        val availability = userVerificationService.getUserVerificationAvailability()</span>
+<span class="fc" id="L305">        val bestMethod = availability.getBestAvailableMethod()</span>
+
+<span class="fc bfc" id="L307" title="All 2 branches covered.">        if (bestMethod == com.chimali.fido2.domain.service.VerificationMethod.NONE) {</span>
+<span class="fc" id="L308">            return Result.failure(</span>
+<span class="fc" id="L309">                Fido2Exception.NoVerificationMethodAvailable(</span>
+<span class="fc" id="L310">                    &quot;User verification is required but no method is available&quot;,</span>
+                ),
+            )
+        }
+
+<span class="fc" id="L315">        return Result.success(</span>
+<span class="fc" id="L316">            ConsentVerificationResult(</span>
+<span class="fc" id="L317">                isBiometricUsed = availability.isBiometricAvailable,</span>
+<span class="fc" id="L318">                isPinUsed = availability.isPinAvailable,</span>
+                verificationMethod =
+<span class="pc bpc" id="L320" title="2 of 4 branches missed.">                    when (bestMethod) {</span>
+                        com.chimali.fido2.domain.service.VerificationMethod.BIOMETRIC -&gt;
+<span class="fc" id="L322">                            VerificationMethod.BIOMETRIC</span>
+                        com.chimali.fido2.domain.service.VerificationMethod.PIN -&gt;
+<span class="fc" id="L324">                            VerificationMethod.PIN</span>
+                        com.chimali.fido2.domain.service.VerificationMethod.BIOMETRIC_AND_PIN -&gt;
+<span class="nc" id="L326">                            VerificationMethod.BIOMETRIC</span>
+<span class="nc" id="L327">                        else -&gt; null</span>
+                    },
+            ),
+        )
+    }
+
+    /**
+     * Calculates the average number of consents per day.
+     */
+    private fun calculateAverageConsentsPerDay(consentRecords: List&lt;UserConsentRecord&gt;): Double {
+<span class="fc" id="L337">        val consents = consentRecords</span>
+<span class="fc bfc" id="L338" title="All 2 branches covered.">        if (consents.isEmpty()) return 0.0</span>
+
+<span class="pc bpc" id="L340" title="1 of 2 branches missed.">        val oldestTimestamp: Instant? = consents.minByOrNull { it.timestamp }?.timestamp</span>
+<span class="pc bpc" id="L341" title="1 of 2 branches missed.">        val newestTimestamp: Instant? = consents.maxByOrNull { it.timestamp }?.timestamp</span>
+
+<span class="pc bpc" id="L343" title="2 of 4 branches missed.">        return if (oldestTimestamp != null &amp;&amp; newestTimestamp != null) {</span>
+<span class="fc" id="L344">            val daysBetween = (newestTimestamp - oldestTimestamp).inWholeDays</span>
+<span class="pc bpc" id="L345" title="1 of 2 branches missed.">            if (daysBetween &gt; 0) {</span>
+<span class="nc" id="L346">                consents.size.toDouble() / daysBetween</span>
+            } else {
+<span class="fc" id="L348">                0.0</span>
+            }
+        } else {
+<span class="nc" id="L351">            0.0</span>
+        }
+    }
+}
+
+/** Transfers a consent record into its collection only after admission succeeds. */
+internal fun admitOwnedConsentRecord(
+    consent: UserConsentRecord,
+    admit: () -&gt; Boolean,
+) {
+<span class="fc" id="L361">    var transferred = false</span>
+<span class="fc" id="L362">    try {</span>
+<span class="fc bfc" id="L363" title="All 2 branches covered.">        check(admit()) { &quot;Consent-record collection admission failed&quot; }</span>
+<span class="fc" id="L364">        transferred = true</span>
+    } finally {
+<span class="fc" id="L366">        if (!transferred) consent.eraseSensitiveText()</span>
+<span class="fc" id="L367">    }</span>
+<span class="fc" id="L368">}</span>
+
+/**
+ * Data class representing consent verification result.
+ */
+<span class="fc" id="L373">data class ConsentVerificationResult(</span>
+<span class="fc" id="L374">    val isBiometricUsed: Boolean,</span>
+<span class="fc" id="L375">    val isPinUsed: Boolean,</span>
+<span class="pc" id="L376">    val verificationMethod: VerificationMethod?,</span>
+)
+
+/**
+ * Data class representing consent statistics.
+ */
+<span class="fc" id="L382">data class ConsentStatistics(</span>
+<span class="fc" id="L383">    val totalConsents: Int,</span>
+<span class="fc" id="L384">    val registrationConsents: Int,</span>
+<span class="fc" id="L385">    val authenticationConsents: Int,</span>
+<span class="fc" id="L386">    val biometricConsents: Int,</span>
+<span class="fc" id="L387">    val pinConsents: Int,</span>
+<span class="fc" id="L388">    val combinedConsents: Int,</span>
+<span class="fc" id="L389">    val uniqueRelyingParties: Int,</span>
+<span class="fc" id="L390">    val recentConsents: Int,</span>
+<span class="fc" id="L391">    val averageConsentsPerDay: Double,</span>
+) {
+    /**
+     * Returns the most used consent method.
+     */
+    fun getMostUsedMethod(): ConsentMethod =
+<span class="fc" id="L397">        when {</span>
+<span class="pc bpc" id="L398" title="1 of 4 branches missed.">            biometricConsents &gt; pinConsents &amp;&amp; biometricConsents &gt; combinedConsents -&gt; ConsentMethod.BIOMETRIC</span>
+<span class="pc bpc" id="L399" title="3 of 4 branches missed.">            pinConsents &gt; biometricConsents &amp;&amp; pinConsents &gt; combinedConsents -&gt; ConsentMethod.PIN</span>
+<span class="pc bpc" id="L400" title="3 of 4 branches missed.">            combinedConsents &gt; biometricConsents &amp;&amp; combinedConsents &gt; pinConsents -&gt; ConsentMethod.BIOMETRIC_AND_PIN</span>
+<span class="fc" id="L401">            else -&gt; ConsentMethod.NONE</span>
+<span class="fc" id="L402">        }</span>
+
+    /**
+     * Returns the total number of verification methods used.
+     */
+    fun getTotalVerificationMethods(): Int =
+<span class="fc" id="L408">        setOfNotNull(</span>
+<span class="fc bfc" id="L409" title="All 2 branches covered.">            if (biometricConsents &gt; 0) ConsentMethod.BIOMETRIC else null,</span>
+<span class="fc bfc" id="L410" title="All 2 branches covered.">            if (pinConsents &gt; 0) ConsentMethod.PIN else null,</span>
+<span class="pc bpc" id="L411" title="1 of 2 branches missed.">            if (combinedConsents &gt; 0) ConsentMethod.BIOMETRIC_AND_PIN else null,</span>
+<span class="fc" id="L412">        ).size</span>
+
+    /**
+     * Returns a summary of the statistics.
+     */
+    fun getSummary(): String {
+<span class="nc" id="L418">        val methods = mutableListOf&lt;String&gt;()</span>
+<span class="nc bnc" id="L419" title="All 2 branches missed.">        if (biometricConsents &gt; 0) methods.add(&quot;Biometric: $biometricConsents&quot;)</span>
+<span class="nc bnc" id="L420" title="All 2 branches missed.">        if (pinConsents &gt; 0) methods.add(&quot;PIN: $pinConsents&quot;)</span>
+<span class="nc bnc" id="L421" title="All 2 branches missed.">        if (combinedConsents &gt; 0) methods.add(&quot;Combined: $combinedConsents&quot;)</span>
+
+<span class="nc bnc" id="L423" title="All 4 branches missed.">        val methodSummary = if (methods.isNotEmpty()) methods.joinToString(&quot;, &quot;) else &quot;None&quot;</span>
+
+<span class="nc" id="L425">        val avgPerDay = &quot;%.2f&quot;.format(averageConsentsPerDay)</span>
+<span class="nc" id="L426">        return &quot;Total: $totalConsents consents (Registration: $registrationConsents, &quot; +</span>
+<span class="nc" id="L427">            &quot;Authentication: $authenticationConsents, Recent: $recentConsents, &quot; +</span>
+<span class="nc" id="L428">            &quot;Avg/day: $avgPerDay) - Methods: $methodSummary&quot;</span>
+    }
+}
+
+@Suppress(&quot;TooGenericExceptionCaught&quot;) // Erasure must run for any predicate failure, including Errors.
+private fun Flow&lt;UserConsentRecord&gt;.filterAndEraseRejected(
+    predicate: (UserConsentRecord) -&gt; Boolean,
+): Flow&lt;UserConsentRecord&gt; =
+<span class="fc" id="L436">    flow {</span>
+<span class="fc" id="L437">        collect { consent -&gt;</span>
+<span class="fc" id="L438">            val accepted =</span>
+<span class="fc" id="L439">                try {</span>
+<span class="fc" id="L440">                    predicate(consent)</span>
+<span class="nc" id="L441">                } catch (failure: Throwable) {</span>
+<span class="nc" id="L442">                    consent.eraseSensitiveText()</span>
+<span class="nc" id="L443">                    throw failure</span>
+                }
+<span class="fc bfc" id="L445" title="All 2 branches covered.">            if (accepted) {</span>
+<span class="fc" id="L446">                var transferred = false</span>
+<span class="fc" id="L447">                try {</span>
+<span class="fc" id="L448">                    emit(consent)</span>
+<span class="fc" id="L449">                    transferred = true</span>
+                } finally {
+<span class="pc bpc" id="L451" title="1 of 2 branches missed.">                    if (!transferred) consent.eraseSensitiveText()</span>
+<span class="fc" id="L452">                }</span>
+            } else {
+<span class="fc" id="L454">                consent.eraseSensitiveText()</span>
+            }
+<span class="fc" id="L456">        }</span>
+<span class="fc" id="L457">    }</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

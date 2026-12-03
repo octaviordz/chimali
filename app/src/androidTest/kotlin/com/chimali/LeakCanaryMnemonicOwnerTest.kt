@@ -7,7 +7,16 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.chimali.core.clipboard.ClipboardManagerService
 import com.chimali.core.common.datastore.EncryptionWrapper
 import com.chimali.core.common.datastore.createUserPreferencesDataStore
+import com.chimali.core.common.di.DispatchersModule
 import com.chimali.core.common.result.Outcome
+import com.chimali.core.data.di.coreDataModule
+import com.chimali.core.database.EncryptedDriverFactory
+import com.chimali.core.database.VaultDatabase
+import com.chimali.core.domain.di.DomainModule
+import com.chimali.core.domain.eventsourcing.AggregateService
+import com.chimali.core.domain.eventsourcing.vault.VaultCommand
+import com.chimali.core.domain.eventsourcing.vault.VaultState
+import com.chimali.core.domain.eventsourcing.vault.clearSensitiveMemory
 import com.chimali.core.domain.valueobject.CredentialId
 import com.chimali.core.domain.valueobject.RpId
 import com.chimali.core.security.api.HdkKeyPair
@@ -15,6 +24,7 @@ import com.chimali.core.security.api.ImportMnemonicResult
 import com.chimali.core.security.api.MasterSeedGenerator
 import com.chimali.core.security.api.MasterSeedOwnerKind
 import com.chimali.core.security.api.MasterSeedProvider
+import com.chimali.core.security.di.SecurityModule
 import com.chimali.core.security.impl.AesGcmEncryptedMetadataService
 import com.chimali.core.security.impl.Bip39MasterSeedGenerator
 import com.chimali.core.security.impl.HmacMetadataLookupTokenService
@@ -30,6 +40,7 @@ import com.chimali.feature.vault.internal.payload.CustomField
 import com.chimali.feature.vault.internal.payload.PasswordPayload
 import com.chimali.feature.vault.internal.payload.SecureNotePayload
 import com.chimali.feature.vault.internal.payload.SensitivePayload
+import com.chimali.feature.vault.internal.vaultModule
 import com.chimali.fido2.data.crypto.WalletMasterSeedProvider
 import com.chimali.fido2.domain.model.PasskeyCredential
 import com.chimali.fido2.domain.repository.CredentialRepository
@@ -42,7 +53,6 @@ import com.chimali.fido2.presentation.viewmodel.DevToolsIntent
 import com.chimali.fido2.presentation.viewmodel.DevToolsViewModel
 import java.io.File
 import java.io.FileOutputStream
-import java.io.OutputStreamWriter
 import java.lang.reflect.Proxy
 import java.nio.charset.StandardCharsets
 import java.util.Base64
@@ -64,9 +74,15 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.qualifier.named
+import org.koin.dsl.koinApplication
+import org.koin.dsl.module
+import org.koin.ksp.generated.module
 
-/** LeakCanary and gated heap checks for synthetic mnemonic and passkey-owner teardown paths. */
+/** LeakCanary and gated heap checks for synthetic mnemonic, passkey, and vault-owner teardown paths. */
 @RoutineCoverageExcluded
+@Suppress("LargeClass") // Keep the isolated heap-audit scenarios with their shared synthetic marker roots.
 class LeakCanaryMnemonicOwnerTest {
     private companion object {
         const val TEST_TIMEOUT_MILLIS = 30_000L
@@ -75,6 +91,9 @@ class LeakCanaryMnemonicOwnerTest {
 
         @Volatile
         var heapAuditPositiveControl: String? = null
+
+        @Volatile
+        var heapAuditVaultDeleteItemOwner: VaultItem? = null
     }
 
     @Test
@@ -692,6 +711,176 @@ class LeakCanaryMnemonicOwnerTest {
         assertTrue("Wallet parent cache reference must be released", parentField.get(provider) == null)
     }
 
+    @Test
+    fun vaultRepositoryDeleteClearsSyntheticReturnedStateOwners() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val sessionId = InstrumentationRegistry.getArguments().getString("sec065HeapRunId")
+        val heapAuditSession = sessionId?.let { HeapAuditCaptureSession(context, it) }
+        val positiveControl = sessionId?.let { "SEC065_POSITIVE_CONTROL_$it" }
+        val runSuffix = sessionId ?: UUID.randomUUID().toString()
+        heapAuditPositiveControl = positiveControl
+        var expectedMarkers: List<String>? = null
+        try {
+            if (heapAuditSession != null && positiveControl != null) {
+                expectedMarkers =
+                    listOf(
+                        "SEC065_VAULT_DELETE_TITLE_$runSuffix",
+                        "SEC065_VAULT_DELETE_PAYLOAD_$runSuffix",
+                        "SEC065_VAULT_DELETE_CRDT_$runSuffix",
+                    )
+                heapAuditSession.writeExpectedMarkers(requireNotNull(expectedMarkers), positiveControl)
+                expectedMarkers = null
+                heapAuditSession.checkpoint("baseline")
+            }
+
+            runBlocking { exerciseSyntheticVaultRepositoryDelete(context, heapAuditSession, runSuffix) }
+            heapAuditSession?.checkpoint("terminal")
+        } finally {
+            expectedMarkers = null
+            heapAuditPositiveControl = null
+            heapAuditSession?.close()
+        }
+    }
+
+    private suspend fun exerciseSyntheticVaultRepositoryDelete(
+        context: android.content.Context,
+        heapAuditSession: HeapAuditCaptureSession?,
+        runSuffix: String,
+    ) {
+        val testKoin =
+            koinApplication {
+                val instrumentationContext = InstrumentationRegistry.getInstrumentation().context
+                androidContext(context)
+                modules(
+                    DomainModule().module,
+                    DispatchersModule().module,
+                    SecurityModule().module,
+                    module {
+                        single {
+                            createUserPreferencesDataStore {
+                                instrumentationContext.cacheDir
+                                    .resolve("t168-user-preferences-$runSuffix.pb")
+                                    .absolutePath
+                            }
+                        }
+                        single { EncryptionWrapper() }
+                    },
+                    module {
+                        single {
+                            EncryptedDriverFactory(
+                                context = context,
+                                masterSeedProvider = get(),
+                            )
+                        }
+                        single {
+                            val factory: EncryptedDriverFactory = get()
+                            VaultDatabase(
+                                factory.createDriver(VaultDatabase.Schema, "t168-vault-heap-$runSuffix.db"),
+                            )
+                        }
+                    },
+                    coreDataModule,
+                    vaultModule,
+                    module { single<MasterSeedProvider> { SyntheticHeapAuditMasterSeedProvider() } },
+                )
+            }
+        val koin = testKoin.koin
+        val vaultService = koin.get<VaultService>()
+        val database = koin.get<VaultDatabase>()
+        val aggregate = koin.get<AggregateService<VaultCommand, VaultState>>(named("vault"))
+        val itemId = UUID.randomUUID()
+        var titleMarker: String? = "SEC065_VAULT_DELETE_TITLE_$runSuffix"
+        var payloadMarker: String? = "SEC065_VAULT_DELETE_PAYLOAD_$runSuffix"
+        var crdtMarker: String? = "SEC065_VAULT_DELETE_CRDT_$runSuffix"
+        var item: VaultItem? =
+            VaultItem(
+                id = itemId,
+                type = VaultType.PASSWORD,
+                title = requireNotNull(titleMarker).toCharArray(),
+                payload = requireNotNull(payloadMarker).toByteArray(StandardCharsets.US_ASCII),
+                crdtState = requireNotNull(crdtMarker).toByteArray(StandardCharsets.US_ASCII),
+                dateCreated = "2026-12-01T00:00:00Z",
+                dateModified = "2026-12-01T00:00:00Z",
+                lastBackedUpAt = null,
+                identityId = UUID.randomUUID(),
+            )
+        var retainedItem: VaultItem? = null
+        var cleanupRequired = false
+
+        try {
+            assertTrue(database.vaultQueries.get_vault_entry_by_id(itemId.toString()).executeAsOneOrNull() == null)
+            cleanupRequired = true
+            assertTrue(vaultService.saveItem(requireNotNull(item)) is Outcome.Success)
+            assertTrue(database.vaultQueries.get_vault_entry_by_id(itemId.toString()).executeAsOneOrNull() != null)
+            assertTrue(requireNotNull(item).title.all { it == '\u0000' })
+            assertTrue(requireNotNull(item).payload.all { it == 0.toByte() })
+            assertTrue(requireNotNull(item).crdtState.all { it == 0.toByte() })
+            item = null
+
+            retainedItem =
+                when (val loaded = vaultService.getItems(null)) {
+                    is Outcome.Success -> loaded.data.first { it.id == itemId }
+                    is Outcome.Error -> error("Synthetic vault reload failed")
+                }
+            heapAuditVaultDeleteItemOwner = requireNotNull(retainedItem)
+            heapAuditSession?.checkpoint("active")
+
+            assertTrue(vaultService.deleteItem(itemId) is Outcome.Success)
+            cleanupRequired = false
+            assertTrue(database.vaultQueries.get_vault_entry_by_id(itemId.toString()).executeAsOneOrNull() == null)
+
+            val deletedState = aggregate.getState(itemId.toString()).getOrThrow()
+            try {
+                assertTrue(deletedState.isDeleted)
+            } finally {
+                deletedState.clearSensitiveMemory()
+            }
+            requireNotNull(retainedItem).clearMemory()
+            retainedItem = null
+            heapAuditVaultDeleteItemOwner = null
+            titleMarker = null
+            payloadMarker = null
+            crdtMarker = null
+            heapAuditSession?.checkpoint("deleted")
+        } finally {
+            if (cleanupRequired) vaultService.deleteItem(itemId)
+            item?.clearMemory()
+            item = null
+            retainedItem?.clearMemory()
+            retainedItem = null
+            heapAuditVaultDeleteItemOwner = null
+            titleMarker = null
+            payloadMarker = null
+            crdtMarker = null
+            testKoin.close()
+        }
+    }
+
+    private class SyntheticHeapAuditMasterSeedProvider : MasterSeedProvider {
+        override suspend fun <T> withSessionOwner(
+            initialize: Boolean,
+            ownerKind: MasterSeedOwnerKind,
+            operation: suspend (generation: Long) -> T,
+        ): T = operation(1L)
+
+        override fun cancelSessionOwners(ownerKind: MasterSeedOwnerKind) = Unit
+
+        override fun sessionGeneration(): Long = 1L
+
+        override fun isSessionGenerationCurrent(generation: Long): Boolean = generation == 1L
+
+        override fun clearSession() = Unit
+
+        override suspend fun getMasterSeed(): ByteArray = ByteArray(32) { (it + 1).toByte() }
+
+        override suspend fun getDeviceKeyPair(): HdkKeyPair? = null
+
+        override suspend fun getMnemonic(): CharArray? = null
+
+        override suspend fun importMnemonic(mnemonic: CharArray): ImportMnemonicResult =
+            error("The synthetic heap-audit provider does not import wallet material")
+    }
+
     private class HeapAuditedMasterSeedGenerator(
         private val delegate: MasterSeedGenerator,
         private val heapAuditSession: HeapAuditCaptureSession?,
@@ -732,23 +921,17 @@ class LeakCanaryMnemonicOwnerTest {
             mnemonic: CharArray,
             positiveControl: String,
         ) {
-            OutputStreamWriter(File(directory, "expected-markers.txt").outputStream(), StandardCharsets.UTF_8).use {
-                it.write(mnemonic)
-                it.write("\n")
-                it.write("CONTROL:")
-                it.write(positiveControl)
-                it.write("\n")
+            FileOutputStream(File(directory, "expected-markers.txt")).use { output ->
+                output.writeAsciiLine(mnemonic)
+                output.writeAscii("CONTROL:")
+                output.writeAsciiLine(positiveControl)
             }
         }
 
         fun writeBinaryMarker(marker: ByteArray) {
-            OutputStreamWriter(
-                FileOutputStream(File(directory, "expected-markers.txt"), true),
-                StandardCharsets.UTF_8,
-            ).use { writer ->
-                writer.write("B64:")
-                writer.write(Base64.getEncoder().encodeToString(marker))
-                writer.write("\n")
+            FileOutputStream(File(directory, "expected-markers.txt"), true).use { output ->
+                output.writeAscii("B64:")
+                output.writeAsciiLine(Base64.getEncoder().encodeToString(marker))
             }
         }
 
@@ -756,11 +939,9 @@ class LeakCanaryMnemonicOwnerTest {
             passkeyMarker: String,
             positiveControl: String,
         ) {
-            OutputStreamWriter(File(directory, "expected-markers.txt").outputStream(), StandardCharsets.UTF_8).use {
-                it.write(passkeyMarker)
-                it.write("\n")
-                it.write(positiveControl)
-                it.write("\n")
+            FileOutputStream(File(directory, "expected-markers.txt")).use { output ->
+                output.writeAsciiLine(passkeyMarker)
+                output.writeAsciiLine(positiveControl)
             }
         }
 
@@ -768,13 +949,37 @@ class LeakCanaryMnemonicOwnerTest {
             passkeyMarkers: List<String>,
             positiveControl: String,
         ) {
-            OutputStreamWriter(File(directory, "expected-markers.txt").outputStream(), StandardCharsets.UTF_8).use {
-                (passkeyMarkers + positiveControl).forEach { marker ->
-                    if (marker == positiveControl) it.write("CONTROL:")
-                    it.write(marker)
-                    it.write("\n")
-                }
+            FileOutputStream(File(directory, "expected-markers.txt")).use { output ->
+                passkeyMarkers.forEach { marker -> output.writeAsciiLine(marker) }
+                output.writeAscii("CONTROL:")
+                output.writeAsciiLine(positiveControl)
             }
+        }
+
+        /** Synthetic marker dictionaries are ASCII; avoid encoder buffers in the measured app heap. */
+        private fun FileOutputStream.writeAscii(value: CharSequence) {
+            for (index in 0 until value.length) {
+                val codeUnit = value[index].code
+                check(codeUnit <= 0x7f) { "Heap audit markers must be ASCII" }
+                write(codeUnit)
+            }
+        }
+
+        private fun FileOutputStream.writeAscii(value: CharArray) {
+            for (codeUnit in value) {
+                check(codeUnit.code <= 0x7f) { "Heap audit markers must be ASCII" }
+                write(codeUnit.code)
+            }
+        }
+
+        private fun FileOutputStream.writeAsciiLine(value: CharSequence) {
+            writeAscii(value)
+            write('\n'.code)
+        }
+
+        private fun FileOutputStream.writeAsciiLine(value: CharArray) {
+            writeAscii(value)
+            write('\n'.code)
         }
 
         fun checkpoint(stage: String) {

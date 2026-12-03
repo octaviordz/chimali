@@ -393,6 +393,313 @@ Detailed final commands, workload, publication receipts, artifact hashes and the
 
 - The same uncommitted remediation diff is now also present in `D:/octav/source/repos/Chimali` on `lab/or/chimali` so the owner can inspect and commit it from that branch. The original `D:/temp/chimali-sec065-remediation-ebbfcd` worktree remains as the preserved source/validation copy. Both are based on `ebbfcd4c`; only one copy should be committed. No files are staged.
 
+## T168 committed-candidate continuation — 2026-12-01
+
+- Current checkout: `D:\octav\source\repos\Chimali`, branch `lab/or/chimali`, commit `0fef38a219f01d17fe438899b45caf523c5b033f`, tree `eef13cad10e47524ed318f00be5c1036ead71a09`; working tree was clean before this handoff update. The owner committed the remediation manually. This supersedes the prior handoff statements that implementation was uncommitted.
+- Full local validation on this exact commit passed: `tools/local-ci.ps1 -NoFix -NoConfigurationCache` (Ktlint, Detekt, release lint, compilation and configured Android Host tests). This is local validation only; no candidate-bound integration/coverage capture or hosted integration acceptance was produced.
+- A new 347-row independent-review packet is under `evidence/t168-candidate-0fef38a-20261130/`. `refresh-crosswalk.py` computes SHA-256 over raw Git blob bytes. Verified crosswalk result: 346 unchanged source blobs vs 00dfb94, one absent source path (the credential-list benchmark moved to the new `:macrobenchmark` module). All reviewer disposition fields are blank. `SHA256SUMS.txt` pins the packet, response CSV, crosswalk summary and generator.
+- Current remote `origin/main` is `f1fd56baf8641cea99edc7fafa8725fdda21044c`. The local accepted coverage index under `D:\octav\coverage-local-validation\baselines\current.json` points to `fa93a40cf34f6e130f7e4c79a4b55886d9afe9f2` and cannot support a comparison against current main. Do not run canonical candidate comparison against it.
+- T168 remains open: independent review of the 347 rows, fresh accepted baseline/candidate comparison, candidate-bound runtime/heap evidence, and reviewer independence record remain outstanding. The prior 00dfb94 packet and reviewer findings are historical and unchanged.
+
+## T168 target refresh review handoff — 2026-12-01
+
+- Fixed the coverage harness classifier so projects applying `com.android.test` are excluded from production ownership discovery. Ordinary unmapped production source modules remain rejected. Change is frozen at local commit `72d7c2a363a380a006cbf4a086602cdb9892bfe6` / tree `324b3a72d6701e425d8b827b458e393de64abfd4` on `codex/unvetted/t168-test-module-coverage`; no push. Full local CI and policy suite 580/580 passed; proof-bound candidate APK preparation passed.
+- Using that harness, transformed target capture `5826020c-430c-4dc2-82cd-3bee8014a5ae` completed on API 35 emulator. Verifier decision is TargetBaselineRefresh Eligible; collection complete, tests and floors passed, publication pending, integration Unverified. Run manifest, inventory, counters and verifier digests are recorded in `evidence/t168-target-refresh-review-72d7c2a-20261201/review-packet.md`.
+- Exact-run reviewer packet and SHA manifest are integrity-checked. All captured artifact hashes verify; current live main still matches `f1fd56baf8641cea99edc7fafa8725fdda21044c`; harness checkout is clean. Reviewer and authenticated owner/admin acceptance are pending. Do not publish until both gates pass. Candidate `0fef38a2` capture must use the newly published target bundle and regenerated exact-tree removal proof.
+
+T168 candidate removal-proof preparation: draft `D:\temp\t168-removed-module-proof-0fef38a-target-5826020c-draft.json` binds candidate `0fef38a`/tree `eef13cad`, protected original main `f1fd56b`/tree `3a41f6d`, tested target `7b9636c`/tree `8830363`, exact target inventory digest and refreshed target counters digest `10a2d3fb...`. The trusted `Test-RemovedModuleProof` function returned valid against the refreshed run counters and `:core:bluetooth` allowance. This remains a draft until target run 5826020c is reviewed and published; do not capture candidate using it before archive read-back.
+
+## T162 refreshed target publication and candidate comparison — 2026-12-01
+
+- Owner acceptance was recorded through the trusted authenticated owner/admin workflow. After the first receipt's retry-directory path was rejected before archive mutation, the workflow was rerun to produce a receipt using the publisher's canonical retained-verification path. No trusted tooling was modified. Guarded publication of target run `5826020c-430c-4dc2-82cd-3bee8014a5ae` then succeeded to `swe/coverage-evidence`; receipt reported `content_readback_verified=true`, archive commit `f882791344e10b2d378ce2cc0abcb615b4ad94d2`. The remote ref and accepted index were re-read, and the acceptance-record digest matched the index. Protected `main` remained `f1fd56baf8641cea99edc7fafa8725fdda21044c` / tree `3a41f6da4b81d7d16e3d90afad6f1b0c9d881487` after comparison.
+- Candidate `0fef38a219f01d17fe438899b45caf523c5b033f` / tree `eef13cad10e47524ed318f00be5c1036ead71a09` capture `54e341fc-4cf0-4ce6-846c-3cc69b20ddb1` completed on the same API 35 x86_64 emulator and harness as the refreshed target. All 1,910 of 1,910 executed tests passed; five non-required tests were skipped. Collection and coverage floors passed. The exact V2 removal proof binds the candidate and refreshed target identities and target inventory/counters; it preserves target Bluetooth counts (304/365 instructions; 12/21 branches) and excludes that removed module from the candidate aggregate (106,555/156,418 instructions; 68.122%).
+- The accepted-index resolver and verifier were replayed from retained evidence with `-ComparisonOnlyTransformedTarget`: compatibility Compatible, regression Passed and `comparison_result=Passed`. Promotion remains false, integration Unverified and `overall_passed=false`; this is not release approval. The post-capture console warned `run-as: unknown package: com.chimali.fido2.test` while attempting to remove the temporary test-filter file after Android had uninstalled the package. This did not create a collection error; file removal could not be independently observed and remains unverified.
+- The refreshed target packet records approval for target refresh only. The owner subsequently identified the third-party reviewer as G.H.; the role and an explicit independence attestation were not supplied, so independence remains unverified. This is disclosed as a record limitation. T162's scoped target publication and comparison evidence is recorded in `evidence/t162-canonical-comparison-5826020c-54e341fc-20261201.md`. The 90.9 MB retention package at `evidence/t162-retained-candidate-54e341fc-20261201/` preserves exact candidate/target bundles, acceptance/review/publication records, trusted harness inputs and a successful comparison replay; after recording G.H., the nested reviewer digest manifests and 7,054-file retention manifest were regenerated and verified with zero mismatches.
+- T162 scoped comparison is complete with limitations. T168 remains unchecked: its 347 owner-outcome dispositions and other runtime/heap/release gates are not closed by this coverage comparison.
+- Cleanup note: the candidate checkout at `D:\temp\chimali-t168-candidate-0fef38a` was clean and its commit is preserved on `lab/or/chimali` and in the retained package. `git worktree remove` unregistered it but failed to delete its generated files (`Invalid argument`); the remaining directory is about 1.14 GB and has no `.git` metadata. A follow-up recursive removal was blocked by automatic safety review. Do not mistake it for an active registered worktree; remove that exact temporary directory manually if space is needed.
+
+
+## T168 continuation update - 2026-12-01
+
+### Current checkout and change boundary
+
+- Checkout: D:/octav/source/repos/Chimali, branch lab/or/chimali, HEAD 0fef38a219f01d17fe438899b45caf523c5b033f / tree eef13cad10e47524ed318f00be5c1036ead71a09.
+- The worktree is modified. T168 source/test changes are unstaged; a large T162 retention/comparison evidence set remains staged. Preserve this mixed state and avoid blanket staging or committing. The owner has asked to commit manually; Codex did not commit.
+- The original independent T168 review is bound to 0fef38a: 347 rows, 4 accepted with limitations, 343 unresolved, overall Do not approve. Preserve its CSV and disposition unchanged.
+
+### Candidate-bound reviewer follow-up
+
+- Reviewer packet: evidence/t168-candidate-0fef38a-20261130/t168-review-follow-up-packet-0fef38a-20261130.md.
+- Packet manifest: evidence/t168-candidate-0fef38a-20261130/t168-review-follow-up-packet-SHA256SUMS.txt; all 23 listed packet/addendum artifacts were rehashed and matched on 2026-12-01.
+- The packet covers candidate-bound clipboard, heap, instrumentation, test-report attribution, inventory-rationale, benchmark-path and Vault returned-state addenda. It requests a separate row-specific supplemental reviewer disposition. The original review remains unchanged and T168 is open.
+- A reviewer can assess this packet now because its captures bind to 0fef38a. Worktree-only remediations below are not part of that candidate and cannot be accepted as candidate fixes until the owner commits them and a refreshed candidate is created.
+
+### Latest modified-worktree implementation and validation
+
+- Clipboard observer harness now provisions its random synthetic expected token through an explicit instrumentation intent extra; targeted .shrunk instrumentation passed 1/1 on API 35 ATD and 1/1 on physical Mi A2/API 29. Evidence: evidence/t168-clipboard-observer-isolation-worktree-20261201.md.
+- Shared preferences serializer clears its temporary protobuf byte buffers and removes parse/I/O causes from the fixed corruption error; common tests and KtLint passed. A synthetic LocalProfileLifecycleTest device run passed 7/7 on Mi A2/API 29. Evidence: evidence/t168-user-preferences-serializer-buffer-cleanup-worktree-20261201.md and evidence/t168-wallet-seed-persistence-device-worktree-20261201/.
+- Passkey UTF-8 sizing no longer instantiates CharsetEncoder; malformed surrogate rejection remains. The synthetic API 35 heap capture found 0/5 expected markers rooted at terminal (positive control remained rooted); unrooted matches remain and no zeroization/physical-erasure claim is made. Evidence: evidence/t168-passkey-heap-worktree-api35-20261201.md; restricted HPROFs are outside Git at D:/SEC065-heap-t168-worktree-api35-20261201.
+- Vault delete now clears the successful aggregate tombstone state in a finally path, including SQL deletion failures. Vault module suite passed 101 tests across 23 reports and KtLint passed; assertions check zeroed arrays and sanitized error results.
+- Macrobenchmark no longer interpolates all visible TextView text into assertion failures. Its teardown clears app data only when the target is exactly com.chimali.benchmark. The benchmark compiled and passed KtLint; physical Mi A2/API 29 connected benchmark passed 1/1 with five measured iterations and asserted pm clear success. Evidence: evidence/t168-benchmark-fixture-cleanup-worktree-api29-20261201.md (manifest alongside it).
+- Full tools/local-ci.ps1 -NoFix -NoConfigurationCache passed on the modified worktree in 227.8 seconds: KtLint, Detekt, release lint, compile-all, unit tests and KMP Android Host tests. The benchmark device test above was separate. This does not establish hosted integration or candidate-bound acceptance.
+- Evidence-index validation after adding the benchmark note passed: 1,083 records, 0 errors, 3,931 artifact hashes and 20/20 synthetic invalid records rejected. The report is at ignored build output build/t168-evidence-validation-post-benchmark-20261201.md.
+
+### Next required sequence
+
+1. The owner manually commits the desired T168 worktree changes while preserving the already staged T162 evidence boundary.
+2. From that exact commit, refresh candidate-bound inventory, coverage/runtime/heap evidence and the independent-review packet; do not transfer old candidate dispositions automatically.
+3. Obtain candidate-specific independent supplemental review. Keep rows unresolved where the new candidate still lacks required evidence and keep T168 unchecked until all specified gates are satisfied.
+
+The latest benchmark source, serializer, Vault, observer, and passkey changes are modified-worktree work only. No push or commit was performed. Current T168 status: open.
+
+## T168 continuation — reference-aware heap correction (2026-12-01)
+
+- Current checkout is `D:\octav\source\repos\Chimali`, branch `lab/or/chimali`, HEAD `cc47ffebca82b082fb5a71511a72de6e22ce0c52`. Candidate `15473c612ff89c472805f945170854afad6d0bc3` is an ancestor; its candidate-bound review remains **Do not approve** with 343 of 347 rows unresolved. The worktree is dirty and the owner commits manually. Do not overwrite the original response or disposition.
+- Found an analyzer defect in `tools/security/HeapMarkerInspector.java`: the previous traversal followed `java.lang.ref.Reference.referent` as a strong edge. This produced false Cleaner/Keystore rooted paths. The current working-tree analyzer skips that weak-reference edge; source SHA-256 is `095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22`.
+- Reanalyzed all 32 candidate-15473c6 HPROFs (16 physical API 29, 16 API 35). All analyses succeeded, all positive controls remained rooted, and the corrected cohorts match: mnemonic 0/4 rooted at disposed/terminal; passkey 0/5 terminal; Vault note 0/7 disposed/terminal; Vault password/card 0/21 disposed/terminal. API 29 raw manifest: 97 entries, SHA-256 `e8298f14604bbf6bd5d3b841f896d4032a050d4d24d784b127198cf0c50e9bc9`; API 35: 95 entries, SHA-256 `331d7c5a41dcace2151a8d72df99bce7e5d282e34136c83d66553945315cefd7`.
+- The same defect affected the earlier candidate `0fef38a`; reanalyzed its 16 API 29 and 16 API 35 HPROFs. The preliminary API 29 mnemonic provider-retention and API 35 passkey Cleaner/ICU rooted-path interpretations are withdrawn. Corrected API 29 mnemonic disposal/terminal is 0/4; corrected API 35 passkey terminal is 0/5. Old-candidate supplements bind 52 files each, with zero digest mismatches; both raw folders have protected root ACLs and no unexpected allow ACEs.
+- Current candidate correction report: `evidence/t168-candidate-15473c6-20261201/t168-reference-aware-heap-analysis-correction-20261201.md`. Candidate reviewer follow-up: `evidence/t168-candidate-15473c6-20261201/t168-independent-review-follow-up-candidate-15473c6-20261201.md`; its 25-entry manifest verifies (SHA-256 `19297fd717b99dc9ad5acca9253171bcb2f18db998f353250d1178e4c9889318`). Old-candidate corrections and refreshed review packet are under `evidence/t168-candidate-0fef38a-20261130/`; the 25-entry packet manifest verifies (SHA-256 `423dca65dee06f91ac710107d73dade51e53129266d79cdb93075b502060fef2`).
+- The independent reviewer must reassess the corrected heap evidence and affected rows. Unrooted marker matches remain of unknown origin/lifetime; no zeroization, provider/native/database, or physical-erasure claim is made. T168 remains unchecked and the original 343 unresolved outcomes remain open.
+- The temporary analyzer class directory `D:\temp\sec065-inspector-refaware-20261201` contains four compiled `.class` files and has no external process reference. Automatic action review blocked both recursive and individually scoped deletion attempts; the directory remains. The previously queried candidate `classes.jar` was not locked at the last check.
+
+## T168 continuation checkpoint — 2026-12-01
+
+- Revalidated the candidate-specific inventory with `verify-candidate-source-inventory.py`: candidate `15473c612ff89c472805f945170854afad6d0bc3` / tree `938fdf7a028a9fbd2ab94c31a2a752dc4f13dd7a`, 731 files, 637 usage rows, zero errors.
+- Revalidated `t168-independent-review-follow-up-SHA256SUMS.txt`: all 25 listed files exist and match their SHA-256 digests. The follow-up response table remains Pending. The existing completed 347-row review is still **Do not approve** with 4 accepted with limitations and 343 unresolved; do not treat it as the new follow-up response.
+- Reran `tools/security/test-clipboard-controller-synthetic.ps1`: all 20 scenarios passed, including force-stop and ordinary process termination with no terminal cleanup receipt, which correctly remain Unverified.
+- `git diff --check` reports CRLF as trailing whitespace in changed files; the repository's intended check is `git -c core.whitespace=cr-at-eol diff --check`. Run that form before commit.
+- The owner reported Windows cannot delete a 261 KB `classes.jar` because OpenJDK has it open. This continuation found active Kotlin compiler daemon PID 74252 and Gradle daemon PID 95804, but did not identify which exact jar is locked. No Gradle build was started during this continuation. Close active IDE sync/build work and stop the daemons before retrying cache cleanup; do not force-delete a locked file.
+- G.H. recorded a candidate-specific follow-up response at `evidence/t168-candidate-15473c6-20261201/t168-independent-review-follow-up-response-15473c6-20261201.md`, SHA-256 `3f3e7036a0bf001a2be8945e2baf8ed61775c48db9bc67b0dc553c535d4bf2ef`; its one-entry response manifest verifies. The 13-row follow-up records 8 narrow acceptances and 5 unresolved outcomes. It does not change the original 347-row response (4 accepted with limitations, 343 unresolved) or overall **Do not approve** disposition.
+- The reviewer accepts, with limitations, the mnemonic Java-heap reachability evidence, observer isolation, benchmark execution, inventory correction, test-report correction (but the changed display-name source remains worktree-only), and LocalProfileLifecycleTest. Passkey, target-app clipboard cleanup after termination, Vault repository deletion erasure, wallet seed provider, and preferences serializer outcomes remain unresolved. Production signing/R8 and complete heap/native/provider/database/media erasure remain open. T168 stays unchecked.
+- The owner's current candidate-bound changes remain uncommitted; owner commits manually. Do not change the original reviewer CSV or mark T168 complete while the unresolved outcomes and candidate-refresh gates remain open.
+
+## T168 clipboard DI production-graph correction — 2026-12-01
+
+- The G.H. follow-up response did not reassess `U-APP-CLIPBOARD-DI-001`. The original matrix says the candidate test does not resolve the clipboard service; this is factually incorrect. Candidate `15473c6` already resolves `ClipboardManagerService` from each separately constructed module order and asserts the concrete Android binding. It does not inspect the actual global `ChimaliApplication` graph.
+- Added `application.getKoin().get<ClipboardManagerService>()` plus an `AndroidClipboardManagerService` assertion to the existing test. The full class passed 4/4 on API 35 ATD and Mi A2/API 29. Full class ran because Gradle ignored the requested single-method filter. Build variant was debuggable `shrunkDebug`, with R8 optimization disabled; no clipboard copy/clear was performed.
+- Evidence packet: `evidence/t168-candidate-15473c6-20261201/clipboard-di-production-graph-worktree-20261201/README.md`; manifest pins two XML reports. It is modified-worktree evidence; the added assertion must be committed and included in a refreshed candidate before reviewer acceptance or candidate-bound claims. Keep the original response and both existing review records unchanged. `U-APP-CLIPBOARD-DI-001` and T168 remain open.
+## T168 continuation — serializer byte-array cleanup test coverage (2026-12-01)
+
+- Current branch remains lab/or/chimali; the owner commits manually. Do not commit or mark T168 complete.
+- Refactored UserPreferencesSerializer to use internal withClearedBytes for the exact serializer-owned byte array on both deserialize and serialize paths. The helper erases its array in its finally block, including exceptional exits.
+- Added common tests for helper cleanup on normal return and thrown failure. :core:common:testAndroidHostTest --tests com.chimali.core.common.datastore.UserPreferencesSerializerTest --no-configuration-cache passed 8/8, zero failures/errors/skips; :core:common:ktlintCheck --no-configuration-cache passed.
+- Evidence bundle: evidence/t168-candidate-15473c6-20261201/serializer-buffer-cleanup-worktree-20261201/; the report and source hash values are recorded in its README and manifest.
+- This remains worktree-only. It does not demonstrate clearing internal Okio/ProtoBuf/DataStore copies, immutable UserPreferences strings, file/heap/provider/native/media remnants, or production R8 behavior. Reviewer row U-PREF-SERIALIZER-001 remains unresolved. The original 347-row review and Do not approve disposition remain unchanged; T168 is open.
+### Additional API 29 serializer integration run
+
+- Reran :feature:fido2:connectedAndroidDeviceTest filtered to LocalProfileLifecycleTest after the shared serializer refactor. The physical Xiaomi Mi A2/API 29 run passed 7/7, zero failures/errors/skips.
+- The instrumentation report, source hashes and APK hash are retained in evidence/t168-candidate-15473c6-20261201/serializer-buffer-cleanup-worktree-20261201/.
+- This synthetic device-test build is not candidate-bound and does not establish heap, DataStore/Okio internal-copy, database/media, provider/native, or production R8 erasure. The shared Keystore alias was not removed because pre-run device state was unknown. U-PREF-SERIALIZER-001 remains unresolved and T168 remains open.
+
+- Follow-up API 35 cohort: the same LocalProfileLifecycleTest passed 7/7 on emulator-5554 (API 35 x86_64 ATD), 0 failures/errors/skips. The XML report is TEST-LocalProfileLifecycleTest-API35-ATD.xml in the evidence bundle. Together the API 29 and API 35 reports provide two synthetic runtime cohorts, not production R8, internal-buffer or physical-erasure proof.
+
+## T168 continuation — Vault repository deletion API 29 heap supplement (2026-12-01)
+
+- Added an API 29 physical Mi A2 capture of the modified-worktree synthetic VaultService delete method. Instrumentation output is OK (1 test). The app/test APK hashes, source identities, capture IDs, HPROF hashes and reference-aware analysis are recorded under evidence/t168-candidate-15473c6-20261201/vault-delete-heap-worktree-api29-20261201/.
+- Counts: baseline title/payload/CRDT markers 0/3, 0/3, 0/3 rooted; active 1/6, 0/4, 1/5; deleted and terminal each 0/7, 0/4, 0/4. The positive control is rooted at every stage (baseline 2/3; other stages 2/2). Active title and CRDT roots pass through the test's explicit static VaultItem owner; payload is not rooted even at active. Unrooted matches remain of unknown origin.
+- Raw HPROFs and marker dictionary remain outside Git in D:\\SEC065-heap-t168-vaultdelete-worktree-api29-20261201. Folder ACL inheritance is disabled; all 13 objects were verified owner/SYSTEM only after correcting cross-volume temp-file ACLs. Audit APKs were uninstalled and no matching heapdump files remained on-device.
+- This is API 29 worktree evidence only. It does not establish SQLCipher/page-cache/provider/native/media or physical erasure or production R8. Reviewer row U-VAULT-REPOSITORY-READ-OWNER-001 remains unresolved, the original Do not approve review remains unchanged, and T168 stays open.
+
+### Focused Vault deletion review handoff
+
+- A focused reassessment packet is available at `evidence/t168-candidate-15473c6-20261201/t168-vault-delete-api29-review-addendum-20261201.md`.
+- It corrects the previous reviewer rationale: the API 29 test resolves `VaultService` from `vaultModule`, which binds `VaultRepositoryImpl`, and uses `databaseModule` backed by `EncryptedDriverFactory` / SQLite3MultipleCiphers. At capture commit `cc47ffeb`, all three production implementation blob IDs matched candidate `15473c6`; the test source and capture were modified-worktree-only. A later cancellation-propagation fix changed `VaultRepositoryImpl`; it is recorded separately and was not in the heap run.
+- The packet requests a narrow disposition for `U-VAULT-REPOSITORY-READ-OWNER-001`, lists remaining database/page/WAL/native/provider/media/R8/candidate-binding limitations, and preserves the original candidate-wide `Do not approve` outcome unless an independent reviewer explicitly records otherwise.
+- Do not treat the reviewer activity log pasted on 2026-12-01 as a disposition. Await the reviewer record in the addendum or a separate signed response. No commit was created; the owner commits manually.
+
+### Vault repository cancellation propagation fix
+
+- A focused regression test first reproduced a defect: JVM `CancellationException` was caught as `IllegalStateException` in `VaultRepositoryImpl.deleteItem` and turned into `StorageError`. Added explicit cancellation rethrows before storage handling in both `saveItem` and `deleteItem`.
+- Tests cover save cancellation after command construction and delete cancellation after aggregate state is returned; both assert cancellation propagation and zeroed sensitive arrays.
+- `:feature:vault:testDebugUnitTest --tests com.chimali.feature.vault.internal.VaultRepositoryImplIntegrationTest --no-configuration-cache --console=plain` passes 6/6; `:feature:vault:ktlintCheck --no-configuration-cache --console=plain` passes. Retained XML and hashes: `evidence/t168-candidate-15473c6-20261201/vault-cancellation-cleanup-worktree-20261201/`.
+- This fix is uncommitted and not candidate-bound. It does not establish Android runtime, SQLCipher/page/WAL, provider/native, or production R8/signing erasure. Include it in the owner's next freeze, then refresh the candidate and affected review/evidence. T168 remains open.
+
+### Full local CI after current T168 worktree changes
+
+- `tools/local-ci.ps1 -NoFix -NoConfigurationCache` passed in 147.05 seconds on 2026-12-01. It completed KtLint, Detekt, release lint, compile-all (including Android test source compilation), unit tests and the configured KMP Android Host Test groups.
+- The first attempt stopped at Detekt `LargeClass` for the expanded `LeakCanaryMnemonicOwnerTest`. Added a documented class-level suppression because the isolated heap-audit scenarios share synthetic marker roots. The full rerun passed.
+- Run record: `evidence/t168-candidate-15473c6-20261201/local-ci-worktree-20261201.md`; source hashes: `local-ci-worktree-20261201-SHA256SUMS.txt`.
+- This validates the modified worktree at HEAD `cc47ffeb` / tree `f3c59769`; it is not candidate-bound. Connected-device tests, hosted integration, production signing/R8 review, and refreshed-candidate independent review remain separate gates. Owner commits manually; no commit was created. T168 remains open.
+
+## T168 continuation — Vault save input cleanup
+
+- Source audit found `VaultRepositoryImpl.saveItem` passed `VaultItem.payload` directly into the aggregate command, so command cleanup zeroed the payload but left the item's title and CRDT buffers for callers. The app's current ViewModel callers already clear submitted items in `finally`, which establishes consume semantics in practice.
+- Made consume semantics explicit in `VaultService.saveItem` documentation. The repository now clears title, payload and CRDT buffers in an outer `finally`, including cancellation before the IO block begins and errors before command creation.
+- Added assertions for successful save, cancellation before aggregate command creation, and cancellation during aggregate execution. The full `:feature:vault:testDebugUnitTest` suite passed 104/104 across 23 reports; `:feature:vault:ktlintCheck` passed.
+- Evidence: `evidence/t168-candidate-15473c6-20261201/vault-save-consumes-input-worktree-20261201/README.md` and its four-entry SHA256SUMS manifest.
+- These source changes are uncommitted and not candidate-bound. They do not prove SQLCipher/WAL/page-cache or heap erasure, production R8/signing, or reviewer acceptance. Owner commits manually. T168 remains open.
+
+## T168 continuation — Vault deletion API 29 verification (2026-12-01)
+
+- On the physical Xiaomi Mi A2/API 29, `LeakCanaryMnemonicOwnerTest.vaultRepositoryDeleteClearsSyntheticReturnedStateOwners` passed 1/1 using the isolated heap-audit target. No `sec065HeapRunId` was supplied, so no HPROF was captured.
+- `VaultPasskeyWiringTest.productionVaultRepositoryDeletesOnlySyntheticEntryFromEncryptedProjection` passed 1/1 using `shrunkDebug` on the Mi A2/API 29 and API 35 ATD emulator. The test used a UUID-addressed synthetic password entry, verified save input buffers were zeroed, verified the encrypted projection row was deleted and the aggregate tombstone was returned, then cleared the returned state.
+- Isolated app/test packages were absent after Gradle cleanup on both devices. The evidence folder `evidence/t168-candidate-15473c6-20261201/vault-delete-ownership-device-worktree-20261201/` contains the three XML reports, their SHA256 manifest, source/APK hashes and scope limits.
+- These runs bind to modified worktree HEAD `cc47ffebca82b082fb5a71511a72de6e22ce0c52` / tree `f3c59769b4a0892d8715ebdda6964f403516b935`, not reviewed candidate `15473c6`. The `shrunkDebug` variant is debuggable and AGP disables optimization/obfuscation; do not call this R8/release validation. Neither test proves SQLCipher/WAL/page-cache, heap, native/provider, media, or physical erasure. The reviewer still marks Vault deletion unresolved, the original candidate response remains **Do not approve** with 343 unresolved rows, and T168 remains open.
+
+## T168 current review position
+
+- G.H.'s 2026-12-01 follow-up response records 8 narrow acceptances with limitations and 5 unresolved supplemental rows. It preserves the original 347-row response and **Do not approve** disposition (343 unresolved).
+- The present worktree fixes and device checks are not candidate-bound. Owner commits manually; after a manual freeze, refresh affected evidence and request a candidate-specific reviewer reassessment. Do not change T168's unchecked status until all required review and runtime gates are satisfied.
+
+## T168 Vault save-ownership heap capture — API 35 (2026-12-01)
+
+- After `VaultRepositoryImpl.saveItem` was changed to consume and clear all submitted item buffers, reran `LeakCanaryMnemonicOwnerTest.vaultRepositoryDeleteClearsSyntheticReturnedStateOwners` with a gated heap capture on API 35 ATD (`emulator-5554`), run ID `t168vaultsaveapi35dec1`. Instrumentation passed 1/1.
+- The test now checks the input item is zeroed after save, reloads the synthetic row into a distinct test-owned `VaultItem`, captures the active checkpoint, deletes the row, explicitly clears the reloaded item and closes the local Koin graph before deleted/terminal checkpoints.
+- Corrected reference-aware inspector `tools/security/HeapMarkerInspector.java` (SHA-256 `095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22`) found baseline 0 rooted target markers; active title 1/9, payload 1/8, CRDT 1/8 rooted through the explicit test owner; deleted/terminal 0/10, 0/7, 0/7 rooted. Positive control is 2/3 rooted in all stages. Exact marker matches remain unrooted after deletion, with unknown origin/lifetime.
+- Raw HPROFs and expected-marker dictionary are outside Git at `D:\SEC065-heap-t168-worktree-api35-20261201\vault-delete-save-ownership-worktree`. The 17-entry external manifest SHA-256 is `cf1b0729f8082f890dac8f842016f08ff79f87a2fdb75af9fc2e9657fddbde4a`; all entries rehashed successfully, and recursive ACL audit found no identities beyond the current operator and SYSTEM after correcting permissions inherited from Windows temp-file staging. Isolated packages were uninstalled and run-created device heapdump paths were absent.
+- Sanitized outputs and limits: `evidence/t168-candidate-15473c6-20261201/vault-delete-heap-worktree-api35-save-ownership-20261201/`. This is modified-worktree evidence at `cc47ffeb` / tree `f3c59769`, not candidate-bound. It demonstrates strong Java-heap reachability only; no zeroization or SQLCipher/WAL/page/native/provider/media/physical erasure claim is made. The Vault reviewer row and T168 remain open.
+
+## T168 current evidence-index validator result (2026-12-01)
+
+- Ran `tools/security/validate-feature-065-evidence.ps1 -ReportRelativePath build/t168-evidence-validation-after-vault-heap-20261201.md` after adding the worktree-only Vault deletion evidence. Result: **1,083 records, 102 errors, 4,156 artifact hashes, 20/20 synthetic invalid examples rejected**. The validator report has no finding against the new Vault deletion device/heap records, but this feature-wide validation is a failure and is not a T037 pass.
+- Existing findings span simulated or unknown-provenance clipboard records, inaccessible/removed historical artifact paths, stale digests in older candidate evidence, and the 00dfb94 response-template digest. That template currently has three conflicting pins: index `f53a07d7...`, its local `SHA256SUMS.txt` `4ac59889...`, and current CSV `b90bd20a...`. Do not rewrite reviewer-owned or historical artifacts to make the validator green. Resolve the provenance and digest conflict explicitly, then address remaining validator errors by row.
+- Full local report: `build/t168-evidence-validation-after-vault-heap-20261201.md` (ignored build output). This is a remediation diagnostic only. T168 remains unchecked and the candidate-wide Do not approve disposition remains unchanged.
+
+## T168 Vault SQL failure cleanup regressions (2026-12-01)
+
+- Added regressions for a JDBC SQL read failure, an Android SQL lookup failure before save command creation, a JDBC SQL save-projection write failure after aggregate execution, and a JDBC SQL delete-projection failure. Both save failures verify submitted input buffers are cleared; the post-aggregate failure also verifies aggregate-state and command buffers. The delete failure verifies the returned tombstone is cleared.
+- The write/delete failures exposed that `java.sql.SQLException` escaped Android-only error mapping. Save and delete now map both JDBC and Android SQL exceptions to the stable database error.
+- All three focused tests passed; the full `:feature:vault:testDebugUnitTest` suite passed 108 tests across 23 reports with 0 failures, 0 errors and 0 skips. `:feature:vault:ktlintCheck` passed.
+- Evidence: `evidence/t168-candidate-15473c6-20261201/vault-storage-failure-cleanup-worktree-20261201/README.md` and `SHA256SUMS.txt`.
+- Modified worktree only, based on HEAD `cc47ffeb` / tree `f3c59769`; not candidate-bound or independently reviewed. Does not establish SQLCipher/WAL/page-cache, heap/native/provider, media or physical erasure. Reviewer outcome and T168 status are unchanged.
+
+## T168 Vault diagnostic R8 run (2026-12-01)
+
+- Updated `VaultPasskeyWiringTest.productionVaultRepositoryDeletesOnlySyntheticEntryFromEncryptedProjection` to inspect the synthetic record through public `VaultService.getItems(null)` calls rather than the generated SQLDelight accessor. The test clears every returned `VaultItem`.
+- The first R8 attempts failed before delete assertions because R8 removed the generated accessor, then the public service method and `Outcome.Success.data` getter needed by the external test APK. Added `app/proguard-rules-diagnostic-vault.pro`, applied only to `diagnosticRelease`, to retain that service/test boundary.
+- Final `diagnosticRelease` connected run passed 1/1 on the physical Mi A2/API 29. It verifies synthetic record creation, service deletion, absence afterward, submitted input buffer zeroing, and the aggregate tombstone cleanup.
+- This variant remains non-production: development/debug signing and diagnostic-only R8 keep rules. It cannot close ordinary production R8/signing or the Vault erasure concern. The run is modified-worktree evidence, not bound to candidate `15473c6`.
+- Report and digests: `evidence/t168-candidate-15473c6-20261201/vault-r8-diagnostic-worktree-20261201/README.md` and `SHA256SUMS.txt`.
+- Gradle removed the isolated `com.chimali.diagnosticrelease` package after the run. The pre-existing `com.chimali.diagnosticrelease.t122probe` package was left untouched.
+- Keep T168 unchecked. The original candidate disposition remains **Do not approve**; candidate refresh and independent reassessment are still required after manual commit, and broader database/page/native/provider/media/heap erasure remains unproven.
+
+## T168 wallet/passkey source audit (2026-12-01)
+
+- Audited `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt`, the root-key/derived-key cleanup paths in `Fido2CryptoService.kt`, `HmacSecretProcessor.kt`, and the reveal lifecycle in `DevToolsViewModel.kt`.
+- The provider wipes cached PRK and parent private material on explicit session clear and last-owner release; initialization clears its temporary mnemonic, BIP39 seed, PRK, parent result and pending parent. Crypto call sites that retrieve PRK clear it and derived mutable buffers in `finally`. Mnemonic reveal retains its mutable owner only for the reveal lifetime and clears on cancellation or teardown.
+- This inspection did not identify a code defect that explains the reviewer’s unrooted terminal heap matches. Their origin remains unknown. The audit is implementation-author evidence only; it does not prove provider/native/physical erasure, production R8 behavior, or independent acceptance.
+- `U-WALLET-MASTER-SEED-PROVIDER-OWNER-001`, `U-CORE-PASSKEY-CREDENTIAL-MODEL-OWNER-001`, the original candidate-wide **Do not approve** decision, and T168 remain open.
+
+## T168 clipboard receipt cancellation handoff (2026-12-01)
+
+- A race existed if the copy caller was cancelled after `setPrimaryClip` and timer scheduling but before the returned generation could be tracked by the ViewModel. The timer would still run, but the receipt might never be acknowledged or transferred, consuming one of the two bounded service receipt slots.
+- `AndroidClipboardManagerService.copySensitiveData` now registers a completion handler on the caller job. Abnormal caller completion transfers that generation to the application custodian; normal completion leaves receipt disposition with the caller. The handler contains no clipboard content or ownership token.
+- New cancellation regression passed, and the full `AndroidClipboardManagerServiceTest` class passed 34/34. `:core:common:ktlintCheck` passed.
+- Evidence and hashes: `evidence/t168-candidate-15473c6-20261201/clipboard-receipt-cancellation-worktree-20261201/README.md` and `SHA256SUMS.txt`.
+- This is modified-worktree host-test evidence only. It does not establish physical clipboard absence or cleanup after process loss and is not candidate-bound or independently reviewed. Keep T168 unchecked and preserve the original candidate-wide **Do not approve** result.
+
+## T168 clipboard receipt evidence digest correction (2026-12-01)
+
+- Rechecked the cancellation-handoff bundle after adding a source comment explaining the caller-job custody transfer. The source digest in `clipboard-receipt-cancellation-worktree-20261201/SHA256SUMS.txt` had become stale; updated it to `2dd6dbc9085ceb4625a9587779dd329b1f3fa5e01ae389c8532fe8b97eb38f8d` and verified all four manifest entries against the retained README, test XML, service source and host test.
+- The comment does not change runtime behavior, so the existing focused verification remains applicable: the Android clipboard service host suite passed 34/34 and KtLint passed. The report and implementation are still worktree-only, not candidate-bound. T168 remains open.
+## T168 continuation — app instrumentation test isolation (2026-12-01)
+
+- Candidate `31a7a33f53803692568ebe4bd13d4a4e9aa2d44e` / tree `b0318380cb0466f59bf8ece7be91c73a81570a03` passed a local CI run earlier. A trusted candidate capture against the then-published target `f1fd56baf8641cea99edc7fafa8725fdda21044c` was incomplete (`130f73bd-5308-401c-8720-518168fafe58`) because app instrumentation failed.
+- Failure analysis found test Koin graphs could collide with the app's `user_preferences.pb` and `vault.db`: a synthetic database key could leave a file that the production app Koin then attempted to open. This contaminated later startup and vault/passkey wiring tests.
+- Current uncommitted changes isolate both test graphs. The heap-audit graph writes preferences to a unique file in the instrumentation package cache and uses a unique database filename. Vault/passkey persistence checks also use unique preferences and database paths with a synthetic seed provider. They no longer open the app's persistent `vault.db` for those assertions.
+- The full `:app:connectedShrunkDebugAndroidTest` suite passed on both devices: 22 tests, 0 failures, 0 errors and 4 gated heap-audit tests skipped on Mi A2/API 29; the same on API 35 ATD. No HPROF was captured. No `pm clear` was issued. Gradle uninstalled the disposable test target packages after the run, which removed their app-private data; `run-as com.chimali.shrunk` reported the package absent on both devices. `:app:ktlintCheck` and `:app:detekt` passed. Retained reports and source SHA-256 values: `evidence/t168-candidate-31a7a33-20261201/worktree-app-test-isolation-20261201/`.
+- This validation is based on a modified worktree and is not a new candidate capture, trusted coverage result, or independent review. Do not replace or amend candidate `31a7a33`'s existing review disposition with this result. Owner commits manually; the changes are currently uncommitted.
+
+### Remaining concrete gates
+
+1. The protected `lab/or/main` target was `99b2dd619625be9ac84f52e2fc976e83ea6dc6d8` / tree `3c07fb33511b3d71fabe02d8212b712c4900c499`. Its current-main coverage capture `a453e57d-d8f0-4760-9bca-5757fcec63eb` failed the required FIDO connected suite (32 failures among 87 tests), so it cannot be reviewed or published as a valid target refresh. Candidate commit `31a7a33` contains fixes in affected Android tests, but the protected target has not incorporated them.
+2. Candidate capture `130f73bd-5308-401c-8720-518168fafe58` remains preserved as incomplete. The app-test-isolation fix is uncommitted, so a clean candidate capture cannot yet bind to it. After owner commit, refresh candidate evidence and repeat the canonical comparison against the correct published target baseline.
+3. G.H.'s review of prior candidate `15473c6` remains **Do not approve** with 343 original rows unresolved. The follow-up addendum records narrow acceptances but withheld candidate-wide approval. The new `31a7a33` response worklist has blank reviewer fields; it needs candidate-bound runtime/heap evidence and independent reassessment after the next freeze.
+4. Still unresolved include physical API 29 clipboard process-termination/force-stop cleanup, passkey and wallet unrooted terminal heap matches of unknown origin, production signing/R8/runtime destinations, and the broader row-by-row review. Existing evidence supports scoped best-effort or Java-heap observations only; do not claim platform/provider/database/physical erasure.
+5. The C: candidate test worktree is `C:\temp\chimali-sec065-candidate-device-31a7a33-20261201`; the trusted harness checkout remains `D:\temp\chimali-t168-trusted-harness-bc3f4ab`. Preserve evidence and clean only these owned temporary worktrees when no longer needed, after verifying they are unused. D: has approximately 0.5 GB free; keep further builds on C:.
+
+T168 remains unchecked. No commit was created.
+
+## T168 continuation — synthetic FIDO app-process restart (2026-12-01)
+
+- Ran the dedicated app-process restart runner from `C:\temp\chimali-sec065-candidate-device-31a7a33-20261201` on Mi A2/API 29 and API 35 ATD. Synthetic P-256 registration passed, the isolated `com.chimali.shrunk` process was force-stopped, and recovery plus assertion-signature verification passed in a fresh process on both devices.
+- The runner removed only `com.chimali.shrunk` and `com.chimali.shrunk.test` in its cleanup. Post-run package-path checks returned no installed APK paths for either package. No user app package was cleared or removed.
+- Report and exact source/APK SHA-256 values: `evidence/t168-candidate-31a7a33-20261201/worktree-process-restart-20261201/README.md` and `SHA256SUMS.txt`.
+- The restart test source and runner match candidate `31a7a33`, but the APKs were built from the worktree with additional uncommitted app-test isolation edits; this is not an exact-candidate run or independent review. It only covers synthetic P-256 registration, encrypted-repository recovery, and signing across process death. It does not close production R8/signing, hmac-secret, live HID, heap/provider erasure, the 347-row review, or T168.
+- Current working changes remain uncommitted; the owner commits manually. Preserve the candidate and previous evidence. T168 remains unchecked.
+
+## T168 exact-candidate process-restart result (2026-12-01)
+
+- The clean detached worktree at `C:\temp\chimali-sec065-exact-31a7a33-20261201` matched candidate `31a7a33f53803692568ebe4bd13d4a4e9aa2d44e` / tree `b0318380cb0466f59bf8ece7be91c73a81570a03` and had no Git changes before or after the run.
+- `tools/run-hdk-app-process-restart-test.ps1` built `shrunkDebug` successfully, then both phases passed on the physical Mi A2/API 29 and API 35 ATD: synthetic P-256 registration, force-stop, recovery in a new app process, and assertion signing/verification. Transcripts, APK/source digests, and limits are in `evidence/t168-candidate-31a7a33-20261201/exact-candidate-process-restart-20261201/`; the reviewer packet and its checksum were updated.
+- The disposable `com.chimali.shrunk` and `com.chimali.shrunk.test` packages were uninstalled by the runner; post-run `pm path` returned no paths on both devices. No user app package was cleared or uninstalled.
+- The temporary exact-candidate checkout was clean and removed after both runs; its transcripts and digests remain in Git evidence. This is exact-candidate implementation-author evidence, but `shrunkDebug` is debuggable and disables optimization/obfuscation. It does not close production R8/signing, `hmac-secret`, live HID, clipboard process-death behavior, heap/provider/database erasure, the 347-row review, target refresh/publication, or canonical coverage comparison.
+- Full candidate coverage capture still requires a clean frozen source state. The two app-test isolation edits remain uncommitted in the main worktree, so owner must commit those changes manually before refreshing candidate capture. T168 remains unchecked.
+
+## T168 hmac-secret scope note (2026-12-01)
+
+- Candidate source inspection found `AssertionExtensionOutputProvider.encode` returns null by design until the complete CTAP key-agreement, salt-authentication and encrypted-output exchange exists. `GetInfo` omits the extension; focused host tests assert the provider returns no output and the extension is not advertised. `GetAssertionUseCase` sets the extension flag only for non-null output and continues the standard signing/counter path otherwise.
+- The separate HmacSecret/PRF helper and CBOR model tests do not prove live extension support. No live Bluetooth HID/interoperability test was run. The candidate reviewer packet now records this distinction and asks the reviewer to keep unsupported-extension behavior separate from unresolved transport/runtime outcomes.
+
+## T168 unsupported hmac-secret assertion regression (2026-12-01)
+
+- Added `GetAssertionSignedAuthenticatorDataTest.unsupported hmac-secret request signs an assertion without extension output`. It exercises the real fail-closed provider and a synthetic request, checks base authData only, confirms counter increment and cryptographic signing over the ordinary assertion, then mutates the extension flag and confirms signature verification fails.
+- Focused host class passed 3/3 with no failures/errors/skips. KtLint passed for the Android host-test source set. Report, XML and hashes are under `evidence/t168-candidate-31a7a33-20261201/hmac-secret-fail-closed-worktree-20261201/`.
+- The FIDO production sources and pre-existing provider/GetInfo tests match candidate HEAD; the added regression is an uncommitted worktree change. It is not live HID evidence and does not mean hmac-secret is implemented. T168 remains open.
+
+## T168 FIDO parameterized test-name follow-up (2026-12-01)
+
+- Followed up the prior duplicate `[1] before-created` concern. `AuditTimestampMappingTest` in candidate `31a7a33` now uses distinct test class/method/index/argument display names.
+- Focused Android host test passed 5/5, with 5 unique names and no failures, errors or skips. The `feature/fido2` subtree in the C: test worktree matched candidate HEAD; unrelated app-test isolation edits remained outside that module. This resolves the specific duplicate-name manifestation at the current candidate source/report but is not a broad test-report attribution audit.
+- XML and hashes: `evidence/t168-candidate-31a7a33-20261201/test-name-remediation-worktree-20261201/README.md` and `SHA256SUMS.txt`. Candidate reviewer packet and its root digest were updated. Independent disposition remains required.
+
+## T168 candidate inventory crosswalk check (2026-12-01)
+
+- Reviewed the structured candidate response worklist: all 347 rows are present; zero `canonical_inventory_file_rationale` fields contain the stale `Fido2Initializer` rationale. The former benchmark path now points to `macrobenchmark/src/main/kotlin/com/chimali/macrobenchmark/CredentialListScrollBenchmark.kt` and is labeled `Moved or newly mapped`.
+- These checks address the old inventory rationale/path concerns at the candidate mapping level only. The reviewer fields remain blank for all 347 rows, and source/runtime/heap applicability still requires independent row-by-row disposition. Reviewer packet hash and root manifest were updated.
+
+## T168 current checkpoint (2026-12-01)
+
+- Current branch HEAD remains `31a7a33f53803692568ebe4bd13d4a4e9aa2d44e`. Uncommitted source changes: two app instrumentation isolation edits and the new hmac-secret fail-closed assertion regression. Evidence index, handoff, and candidate review materials also have uncommitted updates. No commit was created.
+- Candidate evidence root and three nested manifests verify **20/20** listed files. `git diff --check` passes.
+- The candidate response template has 347 rows and 1,735 blank reviewer cells. The worklist has zero stale `Fido2Initializer` file-rationale fields and one moved benchmark mapping. This does not provide independent dispositions.
+- The exact-candidate P-256 restart test passed both phases on API 29 and API 35. Candidate-source-aligned FIDO host follow-up: unsupported hmac-secret signing regression 3/3; AuditTimestampMappingTest 5/5 with unique case names. Both supplemental FIDO tests are uncommitted and not candidate-bound.
+- Current free space at last check: C: approximately 16.3 GB; D: approximately 119 MB. Direct future Gradle builds to a C: worktree. Do not remove unrelated build outputs without verifying ownership and active use.
+- T168 remains unchecked. Next gates: owner manually commits the three source test changes, then candidate refresh/full coverage and target baseline process; independent reviewer dispositions for all rows and applicable evidence; remaining production signing/R8, live HID, clipboard and runtime/heap scope decisions.
+
+## T168 app-test state ownership cleanup (2026-12-01)
+
+- Source review found `AggregateService` explicitly transfers mutable state returned by `getState` and `execute` to the caller, but `VaultPasskeyWiringTest` discarded several returned vault/passkey states without clearing them.
+- Added cleanup helpers so all `VaultState` values returned by reads and commands call `clearSensitiveMemory()`, and all `PasskeyState` values call `eraseSensitiveMetadata()` after assertions or command completion.
+- Revalidated the full app instrumentation suite on Mi A2/API 29 and API 35 ATD: 22 tests total per device, 18 passed, 4 gated heap-audit tests skipped, 0 failures/errors. Android-test KtLint, app KtLint and Detekt passed. Gradle removed the two disposable test packages; post-run `pm path` was empty. No HPROF was captured.
+- Report, device XMLs, full transcript and hash manifest: `evidence/t168-candidate-31a7a33-20261201/worktree-app-test-state-cleanup-20261201/`. Initial combined check caught indentation; fixed before final successful checks, and the failed attempt is retained as `initial-indent-check.txt`.
+- The edits remain uncommitted and this remains modified-worktree evidence. T168 is unchecked; the 347-row independent review and candidate refresh gates remain open.
+
+## T168 evidence manifest verification correction (2026-12-01)
+
+- Rechecked the complete `31a7a33` evidence root after adding the app-test state ownership report. The root manifest and seven nested evidence manifests now verify **35/35 listed artifact files**; there are no missing, malformed or mismatched entries. Removed a self-referential `SHA256SUMS.txt` entry from the app-test submanifest and refreshed its parent pin.
+- This supersedes the earlier checkpoint's 20/20 count; it does not change candidate contents or reviewer status. The response template remains 347 rows with all reviewer fields blank, and T168 remains unchecked.
+- Previous D: space estimate is stale; current check is recorded in the latest T168 capture-blocker section below.
+
+## T168 prior-review cross-reference added to candidate packet (2026-12-01)
+
+- Updated the `31a7a33` independent-review packet to link G.H.'s prior-candidate follow-up response directly and summarize its scope: 8 narrow acceptances with limitations, 5 unresolved supplemental items, and no change to the prior candidate's overall Do not approve disposition. The packet explicitly asks the reviewer to reassess those findings against `31a7a33`; it does not carry prior dispositions forward automatically.
+- New packet SHA-256: `e3631480cc3bb82c29f49a290a94cb0cf5e4c88b969b1ddb7622a6bbf8e7f744`; the candidate evidence root manifest pin and evidence index entry are updated. No reviewer dispositions were entered and no candidate source files changed.
+
+## T168 aggregate returned-state test cleanup (2026-12-01)
+
+- Broadened the state-ownership audit beyond app instrumentation. `VaultAggregateServiceImplTest` and `VaultAggregateSnapshotReplayOwnershipTest` now clear successful `VaultState` values after assertions. `PasskeyAggregateServiceImplTest` similarly erases successful `PasskeyState` values, including replay results and the copied credential ID.
+- Validation in the C: candidate worktree: `:core:data:testDebugUnitTest` passed 56/56 across 9 reports; `:feature:fido2:testAndroidHostTest --tests com.chimali.fido2.data.eventsourcing.PasskeyAggregateServiceImplTest` passed 18/18; both associated KtLint checks passed. Ten XML reports and source hashes are retained at `evidence/t168-candidate-31a7a33-20261201/aggregate-state-owner-cleanup-worktree-20261201/`.
+- These are test-source changes only, not candidate-bound evidence or a production erasure claim. The source edits are copied into the main worktree but remain uncommitted. T168 remains unchecked with all 347 reviewer dispositions pending.
+
+## T168 production aggregate returned-state source audit (2026-12-01)
+
+- Reviewed the `AggregateService` ownership contract and all production aggregate consumers found in `VaultRepositoryImpl` and `CredentialRepositoryImpl`. Successful aggregate states are cleared in `finally` blocks; command/item cleanup is also present on Vault save paths. No missing returned-state cleanup was found in those call paths.
+- The source audit is implementation-author inspection only, not independent review or runtime/heap evidence. It is at `evidence/t168-candidate-31a7a33-20261201/aggregate-return-owner-source-audit-20261201.md` with exact candidate source hashes. The updated packet includes this bounded finding and retains all limitations.
+
+## T168 exact-candidate capture attempt and blocker (2026-12-01)
+
+- Candidate remains `31a7a33f53803692568ebe4bd13d4a4e9aa2d44e` / tree `b0318380cb0466f59bf8ece7be91c73a81570a03`. The published target is current protected remote `origin/main` `f1fd56baf8641cea99edc7fafa8725fdda21044c` / tree `3a41f6da4b81d7d16e3d90afad6f1b0c9d881487`, tested through the accepted single-file AGP 9.5.1 transform and published run `5826020c-430c-4dc2-82cd-3bee8014a5ae`. The local `lab/or/main` `99b2dd6` is not remote `main`. The corrected reviewer packet SHA-256 is `620d582b96b094098910ee6a0216512eb4e9f750bc44ee0ff0a62852d00e278e`; the earlier `e3631480...` hash is superseded.
+- Exact candidate coverage attempt `7c17c065-b142-47be-95d0-3a07110fe08a` on API 35 ATD ended **Incomplete / Failed**. `StartupTest` and three `VaultPasskeyWiringTest` cases hit duplicate active DataStore on `/data/user/0/com.chimali.shrunk/files/datastore/user_preferences.pb`; the candidate synthetic heap-audit Koin graph used the production `dataStoreModule` file path and left the instance active after Koin closure. 4/22 app cases failed, 4 heap-audit gated cases skipped. No canonical counters/inventory and no candidate comparison.
+- Run artifacts and `README.md` are retained under `evidence/t168-candidate-31a7a33-20261201/coverage-capture-attempt-7c17c065-20261201/` with a SHA manifest. Do not use this unsuccessful attempt as comparison or promotion evidence.
+- The current uncommitted worktree has test-only isolation fixes: a unique DataStore cache file for the synthetic Koin fixture and isolated storage for the production vault/passkey graph test. The modified-worktree suite passed 22 tests/device on Mi A2/API 29 and API 35 ATD (18 passed, 4 gated heap-audit skips, no failures/errors). This is not candidate-bound. The owner commits manually; after that commit, verify exact HEAD/tree, regenerate the candidate-bound removal proof, and run a fresh capture followed by canonical resolver/verifier. Do not reuse run `7c17c065` as passing evidence.
+- The `31a7a33` packet remains candidate source-review material but cannot claim full candidate coverage. All 347 reviewer outcome fields remain blank; T168 remains unchecked. The prior candidate `15473c6` review is unchanged and remains **Do not approve**; its dispositions do not carry forward automatically.
+- Latest disk check: C: approximately 14.22 GiB free; D: approximately 5.15 GiB free. Continue builds on C: and retain evidence on D: only while space remains adequate. Cleanup of the temporary checkout `C:/TEMP/chimali-sec065-candidate-clean-31a7a33-20261201` is incomplete: `git worktree remove` unregistered the worktree but failed to delete its remaining folder with Windows `Invalid argument`; the path is no longer in `git worktree list`, and no recursive delete was forced.
+
+## Remediation worktree record — 2026-12-02
+
+The following dated entries document changes and local validation from the remediation freeze `d55cabaa1d58fbab7d7009187ddbf7ee824f277e` (tree `094f440b8994223fd5f47c7aa1e670d0984f2cd2`). They are historical dirty-worktree receipts unless an entry explicitly states otherwise. A refreshed candidate and independent reassessment are still required; T168 remains open.
+
 ### T168 aggregate-state caller cleanup — 2026-12-02
 
 - On the dirty branch codex/sec065-t168-remediation, updated VaultPasskeyWiringTest to clear all returned mutable VaultState and PasskeyState arrays in finally helpers, covering command results and reads, including final cleanup results. Added a helper regression test for successful and exceptional callback exits.

@@ -624,7 +624,7 @@ internal class BluetoothHidTransportLifecycleTest : BluetoothHidTransportLifecyc
         }
 
     /** @see NFR-SEC-041 */
-    @ParameterizedTest
+    @ParameterizedTest(name = "BluetoothHidTransportLifecycleTest: {displayName} [{index}] {arguments}")
     @CsvSource("Idle,false", "Advertising,false", "Connected,true")
     @Req("FR-HID-010", "FR-VAL-020")
     fun `constructor reconciles sender for the initial wrapper snapshot`(
@@ -774,7 +774,7 @@ internal class BluetoothHidTransportLifecycleTest : BluetoothHidTransportLifecyc
             }
         }
 
-    @ParameterizedTest
+    @ParameterizedTest(name = "BluetoothHidTransportLifecycleTest: {displayName} [{index}] {arguments}")
     @ValueSource(strings = ["success", "send-failure", "send-exception", "cancel"])
     @Req("FR-HID-010", "FR-VAL-020")
     fun `response packet remains readable through handoff and is erased afterward`(outcome: String) =
@@ -824,7 +824,7 @@ internal class BluetoothHidTransportLifecycleTest : BluetoothHidTransportLifecyc
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
-    @ParameterizedTest
+    @ParameterizedTest(name = "BluetoothHidTransportLifecycleTest: {displayName} [{index}] {arguments}")
     @ValueSource(strings = ["timeout", "cancel", "transfer-failure", "success"])
     @Req("FR-HID-010", "FR-VAL-020")
     fun `response created before wallet owner transfer is erased or handed off by terminal outcome`(outcome: String) =
@@ -1166,7 +1166,7 @@ internal class BluetoothHidTransportRequestLifecycleTest : BluetoothHidTransport
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
-    @ParameterizedTest
+    @ParameterizedTest(name = "BluetoothHidTransportLifecycleTest: {displayName} [{index}] {arguments}")
     @CsvSource(
         "bootstrap,timeout,false",
         "bootstrap,timeout,true",
@@ -1273,7 +1273,7 @@ internal class BluetoothHidTransportRequestLifecycleTest : BluetoothHidTransport
     }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
-    @ParameterizedTest
+    @ParameterizedTest(name = "BluetoothHidTransportLifecycleTest: {displayName} [{index}] {arguments}")
     @CsvSource(
         "verification,timeout",
         "verification,cancel",
@@ -1357,7 +1357,7 @@ internal class BluetoothHidTransportRequestLifecycleTest : BluetoothHidTransport
     }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
-    @ParameterizedTest
+    @ParameterizedTest(name = "BluetoothHidTransportLifecycleTest: {displayName} [{index}] {arguments}")
     @ValueSource(strings = ["cbor", "apdu"])
     @Req("FR-HID-010", "FR-VAL-020")
     fun `an expired queued request cannot acquire a wallet owner`(route: String) =

@@ -560,22 +560,44 @@ class VaultViewModelTest {
         }
 
     @Test
-    fun `scheduled clear rejection reports cleanup unconfirmed and acknowledges receipt`() =
+    fun `automatic and manual cleanup outcomes never claim clipboard removal`() =
         runTest {
-            every { clipboardManager.cleanupStatuses } returns
-                MutableStateFlow(
-                    mapOf(1L to ClipboardCleanupStatus(1L, CleanupOutcome.ClearRejected, CleanupOrigin.Automatic)),
+            val statuses = MutableStateFlow<Map<Long, ClipboardCleanupStatus>>(emptyMap())
+            val unconfirmedOutcomes =
+                listOf(
+                    CleanupOutcome.ClearRequestSubmitted,
+                    CleanupOutcome.ManualClearSubmitted,
+                    CleanupOutcome.SkippedOwnershipUnavailable,
+                    CleanupOutcome.ClearRejected,
+                    CleanupOutcome.Interrupted,
                 )
+            var nextOutcome = CleanupOutcome.ClearRejected
+            var nextGeneration = 0L
+            every { clipboardManager.cleanupStatuses } returns statuses
             every { clipboardManager.acknowledge(any()) } returns Unit
-            coEvery {
-                clipboardManager.copySensitiveData("Password", any())
-            } returns Result.success(ClipboardCopyReceipt(1L, 30_000L, PublicationStatus.MetadataConfirmed))
+            coEvery { clipboardManager.copySensitiveData("Password", any()) } coAnswers {
+                val generation = ++nextGeneration
+                val origin =
+                    if (nextOutcome ==
+                        CleanupOutcome.ManualClearSubmitted
+                    ) {
+                        CleanupOrigin.Manual
+                    } else {
+                        CleanupOrigin.Automatic
+                    }
+                statuses.value = mapOf(generation to ClipboardCleanupStatus(generation, nextOutcome, origin))
+                Result.success(ClipboardCopyReceipt(generation, 30_000L, PublicationStatus.MetadataConfirmed))
+            }
 
-            viewModel.processIntent(VaultIntent.CopyPassword("secret".toCharArray()))
-            advanceUntilIdle()
+            unconfirmedOutcomes.forEach { outcome ->
+                nextOutcome = outcome
+                statuses.value = emptyMap()
+                viewModel.processIntent(VaultIntent.CopyPassword("synthetic-password".toCharArray()))
+                advanceUntilIdle()
 
-            assertEquals("Clipboard cleanup couldn't be confirmed.", viewModel.state.value.copyMessage)
-            verify { clipboardManager.acknowledge(1L) }
+                assertEquals("Clipboard cleanup couldn't be confirmed.", viewModel.state.value.copyMessage)
+            }
+            verify(exactly = unconfirmedOutcomes.size) { clipboardManager.acknowledge(any()) }
         }
 
     @Test

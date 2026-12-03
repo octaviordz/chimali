@@ -1,0 +1,2 @@
+0a6ce1402f670c0d0c1055b587e1ed0f627d05a57661b4e321ba6b6ef083e4c5  clipboard-observation-t168cand15473api29death2-1201.json
+71a5264c4cb0bdea7ab7ee26bcb454f62f6980c1c2674071a9d1bf7d9867abfc  README.md

@@ -3,7 +3,9 @@ param(
     [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path,
     [string]$FeatureRelativePath = 'specs/065-security-secret-cleanup',
     [string]$ReportRelativePath = 'specs/065-security-secret-cleanup/evidence/evidence-validation.md',
-    [string]$CandidateRevision
+    [string]$CandidateRevision,
+    # Opt in when this validation is being used to require an explicit release claim.
+    [switch]$RequireCandidateReleaseClaim
 )
 
 $ErrorActionPreference = 'Stop'
@@ -587,7 +589,7 @@ for ($rowIndex = 0; $rowIndex -lt $records.Count; $rowIndex++) {
 if ($CandidateRevision -and $candidateEvidenceRows -eq 0) {
     $errorsByRow.Add("No evidence records identify the supplied candidate commit $CandidateRevision; historical and exploratory rows remain retained but are not candidate proof.")
 }
-if ($CandidateRevision -and $candidateReleaseClaims -eq 0) {
+if ($CandidateRevision -and $RequireCandidateReleaseClaim -and $candidateReleaseClaims -eq 0) {
     $errorsByRow.Add("No Passed or Satisfied evidence records identify the supplied candidate commit $CandidateRevision.")
 }
 
@@ -601,6 +603,9 @@ if ($CandidateRevision) {
     $report.Add("- Candidate commit validated in this repository: ``$CandidateRevision``.")
     $report.Add('- Historical/exploratory records: retained and structurally validated, but excluded from candidate proof unless their revision names the supplied full commit and is not marked exploratory.')
     $report.Add("- Candidate evidence records: $candidateEvidenceRows; Passed/Satisfied candidate claims: $candidateReleaseClaims.")
+    if ($candidateReleaseClaims -eq 0) {
+        $report.Add('- No Passed/Satisfied candidate claims are present; this structural validation is not release acceptance.')
+    }
     $report.Add("- Candidate tree verified: ``$candidateTree``; evidence rows must declare this exact tree. Worktree equality is not asserted; this does not prove the dirty checkout equals the candidate commit.")
 } else {
     $report.Add('- Candidate: dirty exploratory worktree; no frozen product candidate supplied.')
@@ -635,6 +640,9 @@ $report.Add('')
 if ($errorsByRow.Count -eq 0) {
     if ($CandidateRevision) {
         $report.Add("Candidate rows satisfy this run's structural, status, date, workload, artifact-access, candidate-identity, and expected-digest checks for the supplied commit token. Historical/exploratory rows are preserved but excluded from candidate proof. Independent review and reviewer access remain separate requirements.")
+        if ($candidateReleaseClaims -eq 0) {
+            $report.Add('No Passed/Satisfied candidate claims are present; this report only validates evidence structure and integrity and does not establish acceptance or release readiness.')
+        }
     } else {
         $report.Add("All parsed rows satisfy this run's structural, status, date, workload, and artifact-access checks. Candidate freshness is not established because the worktree is not frozen.")
     }

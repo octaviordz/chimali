@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "chimali-coverage-v1",
+  "analyzer_identity": "jacoco-0.8.15",
+  "inventory_digest": "",
+  "modules": [
+    {
+      "module_path": ":app",
+      "tier": 2,
+      "disposition": "Missing",
+      "instruction": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "branch": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "report_digest": "",
+      "class_inventory_digest": "",
+      "execution_files": null,
+      "execution_compatibility": null
+    },
+    {
+      "module_path": ":core:common",
+      "tier": 2,
+      "disposition": "Missing",
+      "instruction": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "branch": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "report_digest": "",
+      "class_inventory_digest": "",
+      "execution_files": null,
+      "execution_compatibility": null
+    },
+    {
+      "module_path": ":core:data",
+      "tier": 1,
+      "disposition": "Missing",
+      "instruction": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "branch": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "report_digest": "",
+      "class_inventory_digest": "",
+      "execution_files": null,
+      "execution_compatibility": null
+    },
+    {
+      "module_path": ":core:database",
+      "tier": 2,
+      "disposition": "Missing",
+      "instruction": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "branch": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "report_digest": "",
+      "class_inventory_digest": "",
+      "execution_files": null,
+      "execution_compatibility": null
+    },
+    {
+      "module_path": ":core:domain",
+      "tier": 1,
+      "disposition": "Missing",
+      "instruction": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "branch": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "report_digest": "",
+      "class_inventory_digest": "",
+      "execution_files": null,
+      "execution_compatibility": null
+    },
+    {
+      "module_path": ":core:security",
+      "tier": 1,
+      "disposition": "Missing",
+      "instruction": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "branch": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "report_digest": "",
+      "class_inventory_digest": "",
+      "execution_files": null,
+      "execution_compatibility": null
+    },
+    {
+      "module_path": ":feature:authenticator",
+      "tier": 1,
+      "disposition": "NotApplicable",
+      "instruction": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "branch": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "report_digest": "",
+      "class_inventory_digest": "",
+      "execution_files": null,
+      "execution_compatibility": null
+    },
+    {
+      "module_path": ":feature:fido2",
+      "tier": 1,
+      "disposition": "Missing",
+      "instruction": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "branch": {
+        "covered": 0,
+        "missed": 0,
+        "total": 0
+      },
+      "report_digest": "",
+      "class_inventory_digest": "",
+      "execution_files": null,
+      "execution_compatibility": null
+    }
+  ],
+  "repository": {
+    "instruction": {
+      "covered": 0,
+      "missed": 0,
+      "total": 0
+    },
+    "branch": {
+      "covered": 0,
+      "missed": 0,
+      "total": 0
+    },
+    "report_digest": "",
+    "execution_files": []
+  },
+  "measurement_runtime": null,
+  "zero_count_proofs": []
+}

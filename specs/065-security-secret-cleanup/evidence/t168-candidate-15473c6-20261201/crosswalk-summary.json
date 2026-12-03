@@ -1,0 +1,22 @@
+{
+  "candidate_commit": "15473c612ff89c472805f945170854afad6d0bc3",
+  "candidate_tree": "938fdf7a028a9fbd2ab94c31a2a752dc4f13dd7a",
+  "rows": 347,
+  "source_changed": 7,
+  "source_unchanged": 339,
+  "source_removed": 1,
+  "reviewer_dispositions": "All blank; independent reassessment required",
+  "hash_method": "SHA-256 over raw git show bytes",
+  "local_ci": "Not used as candidate evidence; this packet includes the exact candidate capture and canonical verifier decision.",
+  "candidate_capture": {
+    "run_id": "823b341b-2232-45b5-bf16-5160fe9d5459",
+    "collection": "Complete",
+    "tests": "Passed",
+    "floors": "Passed",
+    "comparison_compatibility": "Compatible",
+    "regression": "Passed",
+    "comparison_result": "Passed (comparison-only; promotion ineligible)",
+    "candidate_bundle_digest": "66ae2542f3ed8d10925c116628aac5ee333e0bfec1239be84710cd6a9ae6d9ca",
+    "manifest_digest": "5259029a69c14a9f4caa154c8579ff527032fa0dfa767fdb7b748cfba3840188"
+  }
+}

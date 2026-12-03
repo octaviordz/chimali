@@ -1,0 +1,2 @@
+5fb1130a1518ca65a2339707f7543d968c09165b89bc6a3012afeb47bf30673d  README.md
+c3057be2fe5a439829e83ca56a73baf948febde3c9d62651b7aa0c469659c4de  TEST-com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest.xml

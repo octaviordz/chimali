@@ -1,0 +1,97 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/C:/Users/octav/.gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Reusing configuration cache.
+> Task :app:loadKtlintReporters UP-TO-DATE
+> Task :app:runKtlintCheckOverAndroidTestHeapAuditSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverAndroidTestShrunkDebugSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverBenchmarkSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverDebugSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverAndroidTestBenchmarkSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverAndroidTestClipboardAuditSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverDiagnosticDebugSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverAndroidTestClipboardAuditMinifiedSourceSet NO-SOURCE
+> Task :app:ktlintAndroidTestShrunkDebugSourceSetCheck SKIPPED
+> Task :app:ktlintAndroidTestBenchmarkSourceSetCheck SKIPPED
+> Task :app:ktlintAndroidTestClipboardAuditSourceSetCheck SKIPPED
+> Task :app:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+> Task :app:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+> Task :app:ktlintAndroidTestHeapAuditSourceSetCheck SKIPPED
+> Task :app:ktlintBenchmarkSourceSetCheck SKIPPED
+> Task :app:ktlintDebugSourceSetCheck SKIPPED
+> Task :app:ktlintAndroidTestClipboardAuditMinifiedSourceSetCheck SKIPPED
+> Task :app:ktlintDiagnosticDebugSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverDiagnosticReleaseSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+> Task :app:ktlintReleaseSourceSetCheck SKIPPED
+> Task :app:ktlintDiagnosticReleaseSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestClipboardAuditSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestBenchmarkSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestClipboardAuditMinifiedSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestDiagnosticReleaseSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestDiagnosticDebugSourceSet NO-SOURCE
+> Task :app:ktlintTestClipboardAuditSourceSetCheck SKIPPED
+> Task :app:ktlintTestBenchmarkSourceSetCheck SKIPPED
+> Task :app:ktlintTestDebugSourceSetCheck SKIPPED
+> Task :app:ktlintTestDiagnosticReleaseSourceSetCheck SKIPPED
+> Task :app:ktlintTestDiagnosticDebugSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverShrunkDebugSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestFixturesBenchmarkSourceSet NO-SOURCE
+> Task :app:ktlintTestClipboardAuditMinifiedSourceSetCheck SKIPPED
+> Task :app:ktlintTestFixturesBenchmarkSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestFixturesClipboardAuditMinifiedSourceSet NO-SOURCE
+> Task :app:detekt UP-TO-DATE
+> Task :app:runKtlintCheckOverTestFixturesClipboardAuditSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesClipboardAuditMinifiedSourceSetCheck SKIPPED
+> Task :app:ktlintShrunkDebugSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestFixturesDiagnosticDebugSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesDiagnosticDebugSourceSetCheck SKIPPED
+> Task :app:ktlintTestFixturesClipboardAuditSourceSetCheck SKIPPED
+> Task :app:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestFixturesDiagnosticReleaseSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverClipboardAuditMinifiedSourceSet UP-TO-DATE
+> Task :app:runKtlintCheckOverAndroidTestDiagnosticReleaseSourceSet UP-TO-DATE
+> Task :app:runKtlintCheckOverHeapAuditSourceSet UP-TO-DATE
+> Task :app:runKtlintCheckOverAndroidTestDiagnosticDebugSourceSet UP-TO-DATE
+> Task :app:runKtlintCheckOverTestFixturesShrunkDebugSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverMainSourceSet UP-TO-DATE
+> Task :app:runKtlintCheckOverAndroidTestSourceSet UP-TO-DATE
+> Task :app:runKtlintCheckOverClipboardAuditSourceSet UP-TO-DATE
+> Task :app:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesShrunkDebugSourceSetCheck SKIPPED
+> Task :app:ktlintTestFixturesDiagnosticReleaseSourceSetCheck SKIPPED
+> Task :app:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestHeapAuditSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestFixturesHeapAuditSourceSet NO-SOURCE
+> Task :app:ktlintTestHeapAuditSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestShrunkDebugSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesHeapAuditSourceSetCheck SKIPPED
+> Task :app:ktlintTestFixturesSourceSetCheck SKIPPED
+> Task :app:ktlintTestShrunkDebugSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+> Task :app:ktlintTestReleaseSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverKotlinScripts UP-TO-DATE
+> Task :app:ktlintAndroidTestDiagnosticReleaseSourceSetCheck UP-TO-DATE
+> Task :app:ktlintAndroidTestDiagnosticDebugSourceSetCheck UP-TO-DATE
+> Task :app:ktlintHeapAuditSourceSetCheck UP-TO-DATE
+> Task :app:ktlintAndroidTestSourceSetCheck UP-TO-DATE
+> Task :app:ktlintMainSourceSetCheck UP-TO-DATE
+> Task :app:ktlintClipboardAuditMinifiedSourceSetCheck UP-TO-DATE
+> Task :app:runKtlintCheckOverTestSourceSet UP-TO-DATE
+> Task :app:ktlintClipboardAuditSourceSetCheck UP-TO-DATE
+> Task :app:ktlintKotlinScriptCheck UP-TO-DATE
+> Task :app:ktlintTestSourceSetCheck UP-TO-DATE
+> Task :app:ktlintCheck UP-TO-DATE
+
+BUILD SUCCESSFUL in 4s
+20 actionable tasks: 20 up-to-date
+Configuration cache entry reused.

@@ -89,6 +89,9 @@ public final class HeapMarkerInspector {
         Iterator<HeapField> fields = instance.readFields().iterator();
         while (fields.hasNext()) {
           HeapField field = fields.next();
+          // GC reference referents are not strong edges. Following this field made weak/soft/phantom
+          // references look like retained owners, including Android Keystore Cleaner referents.
+          if (isReferenceReferent(field)) continue;
           addChild(field.getValue(), ownerId,
               instance.getInstanceClassName() + "." + field.getName(), graph, parents, pending);
         }
@@ -110,6 +113,11 @@ public final class HeapMarkerInspector {
       }
     }
     return parents;
+  }
+
+  private static boolean isReferenceReferent(HeapField field) {
+    return "referent".equals(field.getName())
+        && "java.lang.ref.Reference".equals(field.getDeclaringClass().getName());
   }
 
   private static void addChild(HeapValue value, long ownerId, String edge, HeapGraph graph,
