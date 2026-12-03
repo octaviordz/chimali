@@ -11,7 +11,7 @@
 ## Candidate review packet
 
 - Packet: `specs/065-security-secret-cleanup/evidence/t168-candidate-e3ea020-20261203/independent-review-packet.md`.
-- Full capture, comparison receipt, resolver output, and per-file SHA-256 manifest are in the same candidate packet. `python verify-review-packet.py` passed with 3,681 manifest entries and zero errors.
+- Full capture, comparison receipt, resolver output, and per-file SHA-256 manifest are in the same candidate packet. `python -m unittest test_coverage_records.py -v` passed 12 positive/negative cases, and `python verify-review-packet.py` passed with 3,682 manifest entries and zero errors.
 - The 348-row response template has blank reviewer fields. The independent reviewer still needs to assess all rows, prior runtime/heap evidence applicability, and the known security concerns. Do not mark T168 complete.
 - Candidate-specific diagnosticRelease wiring reports are included. They do not establish production signing/R8, secure erasure, OEM/provider/native behavior, hosted integration, or release readiness.
 - The prior 9ff runtime/heap evidence remains bound to 9ff; reviewer must make row-specific applicability decisions for e3.
