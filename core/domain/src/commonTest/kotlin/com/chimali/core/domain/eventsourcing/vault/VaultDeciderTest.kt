@@ -1,6 +1,7 @@
 package com.chimali.core.domain.eventsourcing.vault
 
 import kotlin.test.Test
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.datetime.Clock
@@ -126,6 +127,8 @@ class VaultDeciderTest {
         val initialState =
             VaultState(
                 id = "test-id",
+                title = "synthetic title".toCharArray(),
+                payload = byteArrayOf(4, 5, 6),
                 sequenceNumber = 1L,
             )
         val event =
@@ -136,7 +139,16 @@ class VaultDeciderTest {
             )
         val state = decider.evolve(initialState, event)
 
-        assertTrue(state.isDeleted)
-        assertEquals(2L, state.sequenceNumber)
+        try {
+            assertTrue(state.isDeleted)
+            assertEquals(2L, state.sequenceNumber)
+            assertTrue(state.title.isEmpty())
+            assertTrue(state.payload.isEmpty())
+            assertEquals("synthetic title", initialState.title.concatToString())
+            assertContentEquals(byteArrayOf(4, 5, 6), initialState.payload)
+        } finally {
+            initialState.clearSensitiveMemory()
+            state.clearSensitiveMemory()
+        }
     }
 }

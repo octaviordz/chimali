@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-02T16:36:24" hostname="localhost">
+  <testsuite name="com.chimali.security.MainActivityForegroundSessionInstrumentedTest" tests="1" failures="0" errors="0" skipped="0" time="47.183" timestamp="2026-12-02T16:36:24" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="stoppingActivityCancelsForegroundOwnersWithoutFencingSession" classname="com.chimali.security.MainActivityForegroundSessionInstrumentedTest" time="47.183" />
+  </testsuite>
+</testsuites>

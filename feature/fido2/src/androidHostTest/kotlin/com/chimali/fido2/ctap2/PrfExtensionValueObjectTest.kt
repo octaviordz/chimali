@@ -1,32 +1,30 @@
 package com.chimali.fido2.ctap2
 
 import com.chimali.core.common.annotation.Req
-import com.chimali.fido2.data.crypto.HmacSecretProcessor
 import com.chimali.fido2.domain.model.PrfExtensionInput
 import com.chimali.fido2.domain.model.PrfExtensionOutput
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * T041 — Integration-level tests for the CTAP2 `hmac-secret` extension parsing
- * in [Ctap2GetAssertionHandler].
+ * T041 — Tests for PRF input validation and output CBOR map shape.
  *
  * These tests verify the typed PRF output CBOR map structure:
  * - One salt → output CBOR map has key 1 only
  * - Two salts → output CBOR map has keys 1 and 2
  * - Three+ salts (>MAX_SALTS) → [PrfExtensionInput] throws → extension is omitted
  *
- * Note: Full end-to-end handler integration requires a live Android device/emulator
- * with Bluetooth HID. These tests focus on the CBOR output map structure logic
- * which is exercised through the PrfExtensionOutput and PrfExtensionInput types.
+ * These tests exercise the typed PRF value objects directly. They do not establish
+ * CTAP `hmac-secret` interoperability or live Bluetooth HID behavior.
  *
  * @see PrfExtensionInput for salt validation
  * @see PrfExtensionOutput.toCborMap for the integer-keyed serialization
  */
-class Ctap2GetAssertionHandlerPrfTest {
+class PrfExtensionValueObjectTest {
     private val output1Bytes = ByteArray(32) { 0xAA.toByte() }
     private val output2Bytes = ByteArray(32) { 0xBB.toByte() }
 
@@ -134,18 +132,13 @@ class Ctap2GetAssertionHandlerPrfTest {
     @Req("NFR-SEC-010", "FR-VAL-020")
     fun threeSalts_prfExtensionInput_throws() {
         val salt = ByteArray(32) { 0x01 }
-        var threw = false
         try {
-            PrfExtensionInput(listOf(salt, salt, salt))
-        } catch (e: IllegalArgumentException) {
-            threw = true
+            assertFailsWith<IllegalArgumentException> {
+                PrfExtensionInput(listOf(salt, salt, salt))
+            }
         } finally {
             salt.fill(0)
         }
-        assertTrue(
-            threw,
-            "PrfExtensionInput with >2 salts must throw IllegalArgumentException (T048)",
-        )
     }
 
     // ── Edge cases ────────────────────────────────────────────────────────────
@@ -156,28 +149,10 @@ class Ctap2GetAssertionHandlerPrfTest {
      */
     @Test
     @Req("NFR-SEC-010", "FR-VAL-020")
-    fun cborMap_integerKeys_not_string_keys() {
+    fun cborMap_containsExpectedIntegerKeys() {
         val prfOutput = PrfExtensionOutput(output1 = output1Bytes, output2 = output2Bytes)
         val cborMap = prfOutput.toCborMap()
 
-        // Keys must be Int, not String (per CTAP2 CBOR encoding spec)
-        assertTrue(
-            cborMap.keys.all { it is Int },
-            "CBOR map keys must be integers (1, 2) per CTAP2 §12.4",
-        )
-    }
-
-    /**
-     * @see NFR-SEC-010
-     * @see FR-VAL-020
-     */
-    @Test
-    @Req("NFR-SEC-010", "FR-VAL-020")
-    fun hmacSecretProcessor_extensionKey_is_hmac_secret_literal() {
-        assertEquals(
-            "hmac-secret",
-            HmacSecretProcessor.EXTENSION_KEY,
-            "EXTENSION_KEY must match the CTAP2 spec string 'hmac-secret'",
-        )
+        assertEquals(setOf(1, 2), cborMap.keys)
     }
 }

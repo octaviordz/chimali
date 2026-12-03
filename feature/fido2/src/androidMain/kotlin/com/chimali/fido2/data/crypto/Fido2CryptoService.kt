@@ -68,8 +68,9 @@ class Fido2CryptoService(
                     }
                 ensureCurrentGeneration(admittedGeneration)
                 val result = GeneratedCredentialPublicKey(publicKey)
+                val success = Outcome.Success(result)
                 publicKey = null
-                Outcome.Success(result)
+                success
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (_: GeneralSecurityException) {
@@ -116,9 +117,9 @@ class Fido2CryptoService(
                         else -> throw IllegalArgumentException("Unsupported credential algorithm")
                     }
                 ensureCurrentGeneration(admittedGeneration)
-                val result = signature
+                val result = Outcome.Success(requireNotNull(signature))
                 signature = null
-                Outcome.Success(result)
+                result
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (_: GeneralSecurityException) {

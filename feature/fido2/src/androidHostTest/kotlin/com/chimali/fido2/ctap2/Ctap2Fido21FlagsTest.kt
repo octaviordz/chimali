@@ -4,12 +4,13 @@ package com.chimali.fido2.ctap2
 
 import com.chimali.fido2.bluetooth.HidReportParser
 import com.chimali.fido2.data.crypto.CborCodec
-import com.chimali.fido2.domain.model.PasskeyCredential
+import com.chimali.fido2.domain.service.AuthenticatorInfo
 import io.mockk.every
 import io.mockk.mockk
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 
@@ -19,7 +20,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
  * Verifies that `authenticatorGetInfo` (0x04) correctly advertises FIDO2.1 capabilities
  * per FR-HID-020, including:
  *   - `FIDO_2_1` in the versions array (key 0x01)
- *   - `credProtect`, `hmac-secret`, `minPinLength` in the extensions array (key 0x02)
+ *   - implemented `credProtect` and `minPinLength` in the extensions array (key 0x02)
  *   - `credProtect=true` and `clientPin=true` in the options map (key 0x04)
  *
  * Also verifies credProtect extension parsing in MakeCredential requests (T056a).
@@ -65,7 +66,6 @@ class Ctap2Fido21FlagsTest {
         private const val USER_ID_SIZE_8 = 8
         private const val ALG_ES256 = -7L
         private const val POLICY_UV_REQUIRED = 3L
-        private const val MAX_MSG_SIZE_1200 = 1200L
         private const val MAX_CRED_COUNT_255 = 255L
 
         private const val CHAR_C = 0x43.toByte()
@@ -137,18 +137,18 @@ class Ctap2Fido21FlagsTest {
     }
 
     /**
-     * T056b: GetInfo must advertise credProtect, hmac-secret, and minPinLength extensions.
+     * T056b: GetInfo advertises implemented extensions and omits unsupported hmac-secret.
      */
     @Test
-    fun `t056b getInfoResponse advertises required FIDO2_1 extensions`() {
+    fun `t056b getInfoResponse advertises implemented FIDO2_1 extensions only`() {
         val raw = buildGetInfoCborMap()
 
         @Suppress("UNCHECKED_CAST")
         val extensions = raw["2"] as? List<String>
         assertNotNull(extensions, "GetInfo key 0x02 (extensions) must be present (FIDO2.1)")
         assertTrue(extensions!!.contains("credProtect"), "Must advertise 'credProtect' extension")
-        assertTrue(extensions.contains("hmac-secret"), "Must advertise 'hmac-secret' extension")
         assertTrue(extensions.contains("minPinLength"), "Must advertise 'minPinLength' extension")
+        assertFalse(extensions.contains("hmac-secret"), "Must not advertise unsupported 'hmac-secret'")
     }
 
     /**
@@ -236,32 +236,22 @@ class Ctap2Fido21FlagsTest {
 
     // ── Helpers ───────────────────────────────────────────────────────────────
 
-    /**
-     * Build the response map the same way Ctap2ResponseBuilder.getInfoResponse does,
-     * for inspection without full round-trip encoding overhead.
-     */
+    /** Inspect the actual response builder so capability assertions cannot drift with a fixture. */
     private fun buildGetInfoCborMap(): Map<String, Any> =
-        mapOf(
-            "1" to listOf("FIDO_2_0", "FIDO_2_1"),
-            "2" to listOf("credProtect", "hmac-secret", "minPinLength"),
-            "3" to dummyAaguid,
-            "4" to
-                mapOf(
-                    "rk" to true,
-                    "up" to true,
-                    "uv" to true,
-                    "clientPin" to true,
-                    "credProtect" to true,
-                    "plat" to false,
-                ),
-            "5" to MAX_MSG_SIZE_1200,
-            "8" to MAX_CRED_COUNT_255,
-            "9" to listOf("usb"),
-            "10" to
-                listOf(
-                    mapOf("alg" to PasskeyCredential.COSE_ES256.toLong(), "type" to "public-key"),
-                    mapOf("alg" to PasskeyCredential.COSE_EDSA.toLong(), "type" to "public-key"),
-                    mapOf("alg" to PasskeyCredential.COSE_ML_DSA_65.toLong(), "type" to "public-key"),
-                ),
+        Ctap2ResponseBuilder(cborCodec, hidReportParser).buildGetInfoResponseMap(
+            AuthenticatorInfo(
+                aaguid = dummyAaguid,
+                version = "test",
+                supportedAlgorithms = listOf("ES256"),
+                supportedTransports = emptyList(),
+                isResidentKeySupported = true,
+                isUserVerificationSupported = true,
+                maxCredentialCount = MAX_CRED_COUNT_255.toInt(),
+                maxCredentialIdLength = MAX_CRED_COUNT_255.toInt(),
+                firmwareVersion = "test",
+                serialNumber = "synthetic",
+                isInitialized = true,
+                isLocked = false,
+            ),
         )
 }

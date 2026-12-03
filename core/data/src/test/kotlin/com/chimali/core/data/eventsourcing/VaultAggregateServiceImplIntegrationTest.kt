@@ -71,10 +71,19 @@ class VaultAggregateServiceImplIntegrationTest {
                     updated.clearSensitiveMemory()
                 }
 
-                service.execute(id, VaultCommand.Delete(id)).getOrThrow().clearSensitiveMemory()
+                val deletedByCommand = service.execute(id, VaultCommand.Delete(id)).getOrThrow()
+                try {
+                    assertTrue(deletedByCommand.isDeleted)
+                    assertTrue(deletedByCommand.title.isEmpty())
+                    assertTrue(deletedByCommand.payload.isEmpty())
+                } finally {
+                    deletedByCommand.clearSensitiveMemory()
+                }
                 val deleted = service.getState(id).getOrThrow()
                 try {
                     assertTrue(deleted.isDeleted)
+                    assertTrue(deleted.title.isEmpty())
+                    assertTrue(deleted.payload.isEmpty())
                 } finally {
                     deleted.clearSensitiveMemory()
                 }

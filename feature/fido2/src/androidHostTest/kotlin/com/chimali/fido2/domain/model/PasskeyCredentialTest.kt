@@ -524,6 +524,61 @@ class PasskeyCredentialTest {
                         credentialId = testCredentialId,
                     )
                 }
+
+                val supplementary64Bytes = "😀".repeat(16)
+                PasskeyCredential.create(
+                    id = testCredentialIdFromLabel("dGVzdF9pZABkR1Z6ZEY5cFpB"),
+                    rpId = RpId("example.com"),
+                    userId = UserId("user123"),
+                    userName = supplementary64Bytes,
+                    userDisplayName = "Test User",
+                    publicKey = testPublicKey,
+                    derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
+                    aaguid = testAaguid,
+                    credentialId = testCredentialId,
+                )
+
+                assertFailsWith<IllegalArgumentException> {
+                    PasskeyCredential.create(
+                        id = testCredentialIdFromLabel("dGVzdF9pZABkR1Z6ZEY5cFpB"),
+                        rpId = RpId("example.com"),
+                        userId = UserId("user123"),
+                        userName = "😀".repeat(17),
+                        userDisplayName = "Test User",
+                        publicKey = testPublicKey,
+                        derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
+                        aaguid = testAaguid,
+                        credentialId = testCredentialId,
+                    )
+                }
+
+                assertFailsWith<java.nio.charset.MalformedInputException> {
+                    PasskeyCredential.create(
+                        id = testCredentialIdFromLabel("dGVzdF9pZABkR1Z6ZEY5cFpB"),
+                        rpId = RpId("example.com"),
+                        userId = UserId("user123"),
+                        userName = "\uD800",
+                        userDisplayName = "Test User",
+                        publicKey = testPublicKey,
+                        derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
+                        aaguid = testAaguid,
+                        credentialId = testCredentialId,
+                    )
+                }
+
+                assertFailsWith<java.nio.charset.MalformedInputException> {
+                    PasskeyCredential.create(
+                        id = testCredentialIdFromLabel("dGVzdF9pZABkR1Z6ZEY5cFpB"),
+                        rpId = RpId("example.com"),
+                        userId = UserId("user123"),
+                        userName = "valid-user",
+                        userDisplayName = "\uDC00",
+                        publicKey = testPublicKey,
+                        derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
+                        aaguid = testAaguid,
+                        credentialId = testCredentialId,
+                    )
+                }
             }
     }
 

@@ -201,6 +201,7 @@ class MultiAlgorithmIntegrationTest {
                 selectCredentialUseCase = selectCredentialUseCase,
                 cryptoService = cryptoService,
                 clientDataHashService = clientDataHashService,
+                assertionExtensionOutputProvider = mockk(relaxed = true),
             )
     }
 

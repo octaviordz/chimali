@@ -59,13 +59,19 @@ internal class DestructiveCredentialBatchReader(
 
         val credentials = mutableListOf<PasskeyCredential>()
         var transferred = false
+        var pendingCredential: PasskeyCredential? = null
         try {
             val cutoff = expiredMaxAgeDays?.let { timeProvider.now() - it.days }
             for (row in rows) {
                 if (cutoff != null && Instant.fromEpochMilliseconds(row.created_at) >= cutoff) continue
                 when (val mapped = row.toDomainModel(publicKeyDecoder, metadataProtectionService)) {
                     is Outcome.Success -> {
+                        // Keep an explicit owner until list admission succeeds. If collection
+                        // growth fails, the newly hydrated object is not yet covered by the
+                        // batch cleanup below.
+                        pendingCredential = mapped.data
                         credentials += mapped.data
+                        pendingCredential = null
                         onCredentialHydrated(mapped.data)
                     }
                     is Outcome.Error -> {
@@ -74,8 +80,9 @@ internal class DestructiveCredentialBatchReader(
                     }
                 }
             }
+            val success = Outcome.Success(credentials)
             transferred = true
-            return Outcome.Success(credentials)
+            return success
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: android.database.SQLException) {
@@ -85,6 +92,7 @@ internal class DestructiveCredentialBatchReader(
             Logger.e { "CredentialRepository: Failed to hydrate destructive credential batch" }
             return Outcome.Error(DomainError.DatabaseError(ENUMERATION_FAILED))
         } finally {
+            pendingCredential?.eraseSensitiveText()
             rows.forEach(PasskeyCredentialEntity::eraseSensitiveMetadata)
             if (!transferred) credentials.forEach(PasskeyCredential::eraseSensitiveText)
         }

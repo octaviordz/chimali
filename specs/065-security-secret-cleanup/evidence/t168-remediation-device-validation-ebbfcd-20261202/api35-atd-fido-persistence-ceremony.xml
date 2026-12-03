@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-02T14:21:04" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.crypto.CredentialPersistenceCeremonyTest" tests="2" failures="0" errors="0" skipped="0" time="5.434" timestamp="2026-12-02T14:21:04" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="persistentCeremoniesRecoverForEverySupportedSignatureAlgorithm" classname="com.chimali.fido2.data.crypto.CredentialPersistenceCeremonyTest" time="4.384" />
+    <testcase name="p256RegistrationAndAssertionRecoverFromEncryptedEventAndProjectionStores" classname="com.chimali.fido2.data.crypto.CredentialPersistenceCeremonyTest" time="1.050" />
+  </testsuite>
+</testsuites>

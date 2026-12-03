@@ -93,6 +93,7 @@ class ClipboardObserverIsolationTest {
                 "elapsedRealtimeMs",
                 "observerPid",
                 "classification",
+                "sensitiveFlag",
                 "windowFocused",
                 "deviceLocked",
                 "capabilityControl",
@@ -102,6 +103,8 @@ class ClipboardObserverIsolationTest {
         )
         assertEquals("not-requested", record.getString("cleanupOutcome"))
         assertTrue(record.getString("classification") in setOf("marker-match", "replaced", "absent", "inaccessible"))
+        val sensitiveFlag = record.get("sensitiveFlag")
+        assertTrue(sensitiveFlag == JSONObject.NULL || sensitiveFlag is Boolean)
     }
 
     private object SystemClockForTest {

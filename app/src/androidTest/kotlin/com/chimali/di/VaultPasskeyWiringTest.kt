@@ -3,6 +3,8 @@ package com.chimali.di
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.chimali.ChimaliApplication
+import com.chimali.core.clipboard.AndroidClipboardManagerService
+import com.chimali.core.clipboard.ClipboardManagerService
 import com.chimali.core.clipboard.di.ClipboardModule
 import com.chimali.core.common.di.DispatchersModule
 import com.chimali.core.common.di.dataStoreModule
@@ -25,9 +27,11 @@ import com.chimali.feature.vault.api.VaultType
 import com.chimali.feature.vault.internal.vaultModule
 import com.chimali.fido2.di.Fido2Module
 import java.util.UUID
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -38,8 +42,68 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.koinApplication
 import org.koin.ksp.generated.module
 
+private inline fun <T> withClearedVaultState(
+    result: Result<VaultState>,
+    block: (VaultState) -> T,
+): T {
+    val state = result.getOrThrow()
+    try {
+        return block(state)
+    } finally {
+        state.clearSensitiveMemory()
+    }
+}
+
+private inline fun <T> withClearedPasskeyState(
+    result: Result<PasskeyState>,
+    block: (PasskeyState) -> T,
+): T {
+    val state = result.getOrThrow()
+    try {
+        return block(state)
+    } finally {
+        state.eraseSensitiveMetadata()
+    }
+}
+
 @RunWith(AndroidJUnit4::class)
 class VaultPasskeyWiringTest {
+    @Test
+    fun ownedAggregateStatesAreClearedAfterSuccessfulAndExceptionalUse() {
+        val vaultTitle = "synthetic-title".toCharArray()
+        val vaultPayload = byteArrayOf(1, 2, 3)
+        val vaultState = VaultState(title = vaultTitle, payload = vaultPayload)
+        withClearedVaultState(Result.success(vaultState)) { state ->
+            assertTrue(state.title.contentEquals("synthetic-title".toCharArray()))
+            assertArrayEquals(byteArrayOf(1, 2, 3), state.payload)
+        }
+        assertArrayEquals(CharArray(vaultTitle.size), vaultTitle)
+        assertArrayEquals(ByteArray(vaultPayload.size), vaultPayload)
+
+        val passkeyRpId = "synthetic.example".toCharArray()
+        val passkeyUser = "synthetic-user".toCharArray()
+        val passkeyCredentialId = byteArrayOf(4, 5, 6)
+        val passkeyState =
+            PasskeyState(
+                rpId = passkeyRpId,
+                userId = passkeyUser,
+                credentialId = passkeyCredentialId,
+            )
+        var callbackThrew = false
+        try {
+            withClearedPasskeyState(Result.success(passkeyState)) {
+                throw IllegalStateException("synthetic callback failure")
+            }
+        } catch (failure: IllegalStateException) {
+            callbackThrew = true
+            assertEquals("synthetic callback failure", failure.message)
+        }
+        assertTrue(callbackThrew)
+        assertArrayEquals(CharArray(passkeyRpId.size), passkeyRpId)
+        assertArrayEquals(CharArray(passkeyUser.size), passkeyUser)
+        assertArrayEquals(ByteArray(passkeyCredentialId.size), passkeyCredentialId)
+    }
+
     @Test
     fun productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder() {
         val application = ApplicationProvider.getApplicationContext<ChimaliApplication>()
@@ -62,9 +126,10 @@ class VaultPasskeyWiringTest {
                     modules(modulesInOrder)
                 }
             try {
-                // Loading validates that order cannot overwrite qualified definitions. Do not
-                // instantiate stores here: the application graph owns the same DataStore file.
-                assertNotNull(isolated.koin)
+                // Resolve a production platform binding in both module orders, and avoid
+                // instantiating stores that would use the application's DataStore file.
+                val clipboard = isolated.koin.get<ClipboardManagerService>()
+                assertTrue(clipboard is AndroidClipboardManagerService)
             } finally {
                 isolated.close()
             }
@@ -99,36 +164,44 @@ class VaultPasskeyWiringTest {
                 listOf(VaultType.PASSWORD, VaultType.CREDIT_CARD, VaultType.NOTE)
                     .associateWith { UUID.randomUUID().toString() }
             val passkeyId = UUID.randomUUID().toString()
+            val attemptedVaultIds = mutableSetOf<String>()
+            val deletedVaultIds = mutableSetOf<String>()
+            val cleanupFailures = mutableListOf<Throwable>()
+            var passkeyRegistrationAttempted = false
+            var primaryFailure: Throwable? = null
 
             try {
                 vaultIds.forEach { (type, id) ->
-                    vault
-                        .execute(
+                    attemptedVaultIds += id
+                    withClearedVaultState(
+                        vault.execute(
                             id,
                             VaultCommand.Create(id, type.name, type.name, byteArrayOf(1, 2, 3), identityId),
-                        ).getOrThrow()
+                        ),
+                    ) {}
                 }
 
                 vaultIds.forEach { (type, id) ->
-                    val reopened = vault.getState(id).getOrThrow()
-                    assertEquals(type.name, reopened.type)
-                    assertTrue(reopened.payload.contentEquals(byteArrayOf(1, 2, 3)))
+                    withClearedVaultState(vault.getState(id)) { reopened ->
+                        assertEquals(type.name, reopened.type)
+                        assertTrue(reopened.payload.contentEquals(byteArrayOf(1, 2, 3)))
+                    }
                 }
 
                 val passwordId = vaultIds.getValue(VaultType.PASSWORD)
-                vault
-                    .execute(passwordId, VaultCommand.Update(passwordId, title = "updated", payload = byteArrayOf(9)))
-                    .getOrThrow()
-                assertTrue(
-                    vault
-                        .getState(passwordId)
-                        .getOrThrow()
-                        .title
-                        .contentEquals("updated".toCharArray()),
-                )
+                withClearedVaultState(
+                    vault.execute(
+                        passwordId,
+                        VaultCommand.Update(passwordId, title = "updated", payload = byteArrayOf(9)),
+                    ),
+                ) {}
+                withClearedVaultState(vault.getState(passwordId)) { updated ->
+                    assertTrue(updated.title.contentEquals("updated".toCharArray()))
+                }
 
-                passkey
-                    .execute(
+                passkeyRegistrationAttempted = true
+                withClearedPasskeyState(
+                    passkey.execute(
                         passkeyId,
                         PasskeyCommand.Register(
                             id = passkeyId,
@@ -143,24 +216,56 @@ class VaultPasskeyWiringTest {
                             coseAlgorithm = CredentialKeyDescriptor.COSE_ES256,
                             derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
                         ),
-                    ).getOrThrow()
-                passkey.execute(passkeyId, PasskeyCommand.Authenticate(passkeyId, 1)).getOrThrow()
-                assertEquals(1, passkey.getState(passkeyId).getOrThrow().signCount)
-                assertTrue(
-                    vault
-                        .getState(passwordId)
-                        .getOrThrow()
-                        .title
-                        .contentEquals("updated".toCharArray()),
-                )
+                    ),
+                ) {}
+                withClearedPasskeyState(passkey.execute(passkeyId, PasskeyCommand.Authenticate(passkeyId, 1))) {}
+                withClearedPasskeyState(passkey.getState(passkeyId)) { passkeyState ->
+                    assertEquals(1, passkeyState.signCount)
+                }
+                withClearedVaultState(vault.getState(passwordId)) { updated ->
+                    assertTrue(updated.title.contentEquals("updated".toCharArray()))
+                }
 
                 vaultIds.values.forEach { id ->
-                    vault.execute(id, VaultCommand.Delete(id)).getOrThrow()
-                    assertTrue(vault.getState(id).getOrThrow().isDeleted)
+                    withClearedVaultState(vault.execute(id, VaultCommand.Delete(id))) {}
+                    deletedVaultIds += id
+                    withClearedVaultState(vault.getState(id)) { deleted ->
+                        assertTrue(deleted.isDeleted)
+                    }
                 }
+            } catch (failure: Throwable) {
+                primaryFailure = failure
+                throw failure
             } finally {
-                vaultIds.values.forEach { id -> vault.execute(id, VaultCommand.Delete(id)) }
-                passkey.execute(passkeyId, PasskeyCommand.Delete(passkeyId))
+                withContext(NonCancellable) {
+                    attemptedVaultIds
+                        .filterNot(deletedVaultIds::contains)
+                        .forEach { id ->
+                            try {
+                                withClearedVaultState(vault.execute(id, VaultCommand.Delete(id))) {}
+                            } catch (cleanupFailure: Throwable) {
+                                cleanupFailures += cleanupFailure
+                            }
+                        }
+                    if (passkeyRegistrationAttempted) {
+                        try {
+                            withClearedPasskeyState(passkey.execute(passkeyId, PasskeyCommand.Delete(passkeyId))) {}
+                        } catch (cleanupFailure: Throwable) {
+                            cleanupFailures += cleanupFailure
+                        }
+                    }
+
+                    val originalFailure = primaryFailure
+                    if (originalFailure != null) {
+                        cleanupFailures.forEach(originalFailure::addSuppressed)
+                    }
+                }
+            }
+
+            if (primaryFailure == null && cleanupFailures.isNotEmpty()) {
+                val firstFailure = cleanupFailures.first()
+                cleanupFailures.drop(1).forEach(firstFailure::addSuppressed)
+                throw firstFailure
             }
         }
 }

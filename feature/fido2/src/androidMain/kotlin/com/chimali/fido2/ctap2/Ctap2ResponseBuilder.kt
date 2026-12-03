@@ -138,7 +138,9 @@ class Ctap2ResponseBuilder(
             // versions — include FIDO_2_1 for CTAP2.1 clients
             KEY_VERSIONS to listOf("FIDO_2_0", "FIDO_2_1"),
             // extensions (FIDO2.1)
-            KEY_EXTENSIONS to listOf("credProtect", "hmac-secret", "minPinLength"),
+            // Do not advertise hmac-secret until CTAP key agreement, salt authentication,
+            // and encrypted output are implemented end to end.
+            KEY_EXTENSIONS to listOf("credProtect", "minPinLength"),
             // aaguid: raw ByteArray (16 bytes)
             KEY_AAGUID to info.aaguid,
             KEY_OPTIONS to
@@ -178,7 +180,7 @@ class Ctap2ResponseBuilder(
         val responseMap = buildGetInfoResponseMap(info, "usb")
         Logger.d {
             "getInfoResponse: versions=[FIDO_2_0,FIDO_2_1] " +
-                "extensions=[credProtect,hmac-secret,minPinLength] aaguid=${info.aaguid.size}bytes"
+                "extensions=[credProtect,minPinLength] aaguid=${info.aaguid.size}bytes"
         }
         return successCborPackets(cid, responseMap)
     }

@@ -2,9 +2,11 @@ package com.chimali.feature.vault.ui
 
 import android.text.InputType
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.platform.AbstractComposeView
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
@@ -24,13 +26,55 @@ import org.junit.runners.Parameterized
 class VaultInputPolicyInstrumentationTest(
     private val type: VaultType,
 ) {
+    private var contentInstalled = false
+
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     @After
     fun clearSyntheticInput() {
-        runCatching { compose.onAllNodes(hasSetTextAction())[0].performTextReplacement("") }
-        compose.setContent {}
+        if (!contentInstalled) return
+
+        var cleanupFailure: Throwable? = null
+
+        fun recordFailure(failure: Throwable) {
+            val firstFailure = cleanupFailure
+            if (firstFailure == null) {
+                cleanupFailure = failure
+            } else {
+                firstFailure.addSuppressed(failure)
+            }
+        }
+
+        val editableFields = compose.onAllNodes(hasSetTextAction())
+        val fieldCount =
+            try {
+                editableFields.fetchSemanticsNodes().size
+            } catch (failure: Throwable) {
+                recordFailure(failure)
+                0
+            }
+
+        for (index in 0 until fieldCount) {
+            try {
+                compose.onAllNodes(hasSetTextAction())[index].performTextReplacement("")
+            } catch (failure: Throwable) {
+                recordFailure(failure)
+            }
+        }
+
+        try {
+            compose.runOnUiThread {
+                val contentRoot = compose.activity.findViewById<ViewGroup>(android.R.id.content)
+                val composeView = contentRoot?.getChildAt(0) as? AbstractComposeView
+                checkNotNull(composeView) { "Synthetic editor ComposeView was not attached to the activity." }
+                composeView.disposeComposition()
+            }
+        } catch (failure: Throwable) {
+            recordFailure(failure)
+        }
+
+        cleanupFailure?.let { throw it }
     }
 
     @Test
@@ -44,6 +88,7 @@ class VaultInputPolicyInstrumentationTest(
                 }
             }
         }
+        contentInstalled = true
         compose.onAllNodes(hasSetTextAction())[0].performTextReplacement("synthetic-sensitive-title")
         compose.onAllNodes(hasSetTextAction())[0].performClick()
         compose.runOnIdle {

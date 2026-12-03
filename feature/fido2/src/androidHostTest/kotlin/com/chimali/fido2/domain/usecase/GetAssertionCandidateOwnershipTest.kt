@@ -34,6 +34,7 @@ class GetAssertionCandidateOwnershipTest {
             mockk<SelectCredentialUseCase>(),
             cryptoService,
             ClientDataHashService(),
+            mockk(relaxed = true),
         )
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */

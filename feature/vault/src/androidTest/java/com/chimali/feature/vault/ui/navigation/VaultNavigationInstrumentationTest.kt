@@ -38,8 +38,8 @@ class VaultNavigationInstrumentationTest {
                 composable(
                     route = VaultDestinations.DETAIL_CARD_ROUTE,
                     arguments = listOf(navArgument("id") { type = NavType.StringType }),
-                ) {
-                    Text("card-detail")
+                ) { entry ->
+                    Text("card-detail:${entry.arguments?.getString("id")}")
                 }
                 composable(
                     route = VaultDestinations.DETAIL_NOTE_ROUTE,
@@ -53,6 +53,6 @@ class VaultNavigationInstrumentationTest {
             }
         }
 
-        composeTestRule.onNodeWithText("card-detail").assertIsDisplayed()
+        composeTestRule.onNodeWithText("card-detail:$itemId").assertIsDisplayed()
     }
 }

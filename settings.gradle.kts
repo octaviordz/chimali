@@ -19,6 +19,7 @@ dependencyResolutionManagement {
 rootProject.name = "Chimali"
 
 include(":app")
+include(":macrobenchmark")
 include(":core:common")
 include(":core:security")
 include(":core:database")

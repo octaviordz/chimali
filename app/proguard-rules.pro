@@ -92,6 +92,10 @@
 # Lifecycle and SavedState (Required for ViewTreeOwner resolution in tests)
 -keep class androidx.lifecycle.** { *; }
 -keep class androidx.savedstate.** { *; }
+# LifecycleRegistry's Android-specific thread check calls ArchTaskExecutor.isMainThread()
+# across this library boundary. Keeping the executor API prevents R8 from removing the
+# concrete override while retaining the lifecycle helper that invokes it.
+-keep class androidx.arch.core.** { *; }
 
 # General Hardening Attributes
 -keepattributes Signature,AnnotationDefault,EnclosingMethod,InnerClasses,SourceFile,LineNumberTable,*Annotation*

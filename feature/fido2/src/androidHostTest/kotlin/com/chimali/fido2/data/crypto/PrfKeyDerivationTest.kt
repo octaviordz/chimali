@@ -26,7 +26,7 @@ import kotlinx.coroutines.test.runTest
  * - [PrfKeyDerivation.deriveAll] returns null (T049) if seed unavailable
  */
 class PrfKeyDerivationTest {
-    private val mockHmacProcessor: HmacSecretProcessor = mockk()
+    private val mockHmacProcessor: CredentialBoundHmacDeriver = mockk()
     private val prfKeyDerivation = PrfKeyDerivation(mockHmacProcessor)
 
     private val salt1 = ByteArray(32) { 0x01 }
@@ -53,7 +53,7 @@ class PrfKeyDerivationTest {
     @Test
     fun derive_outputIs32Bytes() =
         runTest {
-            coEvery { mockHmacProcessor.process(credentialId, salt1) } returns fakeOutput32
+            coEvery { mockHmacProcessor.derive(credentialId, salt1) } returns fakeOutput32
 
             val result = prfKeyDerivation.derive(salt1, credentialId)
 
@@ -69,7 +69,7 @@ class PrfKeyDerivationTest {
     @Test
     fun derive_isDeterministic() =
         runTest {
-            coEvery { mockHmacProcessor.process(credentialId, salt1) } returns fakeOutput32
+            coEvery { mockHmacProcessor.derive(credentialId, salt1) } returns fakeOutput32
 
             val result1 = prfKeyDerivation.derive(salt1, credentialId)
             val result2 = prfKeyDerivation.derive(salt1, credentialId)
@@ -91,7 +91,7 @@ class PrfKeyDerivationTest {
     @Test
     fun derive_returnsNull_whenSeedUnavailable() =
         runTest {
-            coEvery { mockHmacProcessor.process(credentialId, salt1) } returns null
+            coEvery { mockHmacProcessor.derive(credentialId, salt1) } returns null
 
             val result = prfKeyDerivation.derive(salt1, credentialId)
 
@@ -103,8 +103,8 @@ class PrfKeyDerivationTest {
         runTest {
             val deriveMarker = "synthetic-derive-private-credential-id"
             val deriveAllMarker = "synthetic-derive-all-private-credential-id"
-            coEvery { mockHmacProcessor.process(deriveMarker, salt1) } returns fakeOutput32
-            coEvery { mockHmacProcessor.process(deriveAllMarker, salt1) } returns fakeOutput32b
+            coEvery { mockHmacProcessor.derive(deriveMarker, salt1) } returns fakeOutput32
+            coEvery { mockHmacProcessor.derive(deriveAllMarker, salt1) } returns fakeOutput32b
             val diagnostics = CapturedDiagnostics()
             try {
                 assertNotNull(prfKeyDerivation.derive(salt1, deriveMarker))
@@ -125,7 +125,7 @@ class PrfKeyDerivationTest {
     @Test
     fun deriveAll_singleSalt_returnsOutput1Only() =
         runTest {
-            coEvery { mockHmacProcessor.process(credentialId, salt1) } returns fakeOutput32
+            coEvery { mockHmacProcessor.derive(credentialId, salt1) } returns fakeOutput32
 
             val input = PrfExtensionInput.single(salt1)
             val output = prfKeyDerivation.deriveAll(input, credentialId)
@@ -143,8 +143,8 @@ class PrfKeyDerivationTest {
     @Test
     fun deriveAll_dualSalt_returnsBothOutputs() =
         runTest {
-            coEvery { mockHmacProcessor.process(credentialId, salt1) } returns fakeOutput32
-            coEvery { mockHmacProcessor.process(credentialId, salt2) } returns fakeOutput32b
+            coEvery { mockHmacProcessor.derive(credentialId, salt1) } returns fakeOutput32
+            coEvery { mockHmacProcessor.derive(credentialId, salt2) } returns fakeOutput32b
 
             val input = PrfExtensionInput.dual(salt1, salt2)
             val output = prfKeyDerivation.deriveAll(input, credentialId)
@@ -163,7 +163,7 @@ class PrfKeyDerivationTest {
     @Test
     fun deriveAll_returnsNull_whenSeedUnavailable_T049() =
         runTest {
-            coEvery { mockHmacProcessor.process(credentialId, salt1) } returns null
+            coEvery { mockHmacProcessor.derive(credentialId, salt1) } returns null
 
             val input = PrfExtensionInput.single(salt1)
             val output = prfKeyDerivation.deriveAll(input, credentialId)
@@ -180,8 +180,8 @@ class PrfKeyDerivationTest {
     fun `deriveAll erases output one when deriving output two is cancelled`() =
         runTest {
             val firstOutput = ByteArray(32) { 0x35 }
-            coEvery { mockHmacProcessor.process(credentialId, salt1) } returns firstOutput
-            coEvery { mockHmacProcessor.process(credentialId, salt2) } throws CancellationException("synthetic cancel")
+            coEvery { mockHmacProcessor.derive(credentialId, salt1) } returns firstOutput
+            coEvery { mockHmacProcessor.derive(credentialId, salt2) } throws CancellationException("synthetic cancel")
 
             assertFailsWith<CancellationException> {
                 prfKeyDerivation.deriveAll(PrfExtensionInput.dual(salt1, salt2), credentialId)
@@ -198,8 +198,8 @@ class PrfKeyDerivationTest {
     @Test
     fun deriveAll_toCborMap_hasIntegerKeys() =
         runTest {
-            coEvery { mockHmacProcessor.process(credentialId, salt1) } returns fakeOutput32
-            coEvery { mockHmacProcessor.process(credentialId, salt2) } returns fakeOutput32b
+            coEvery { mockHmacProcessor.derive(credentialId, salt1) } returns fakeOutput32
+            coEvery { mockHmacProcessor.derive(credentialId, salt2) } returns fakeOutput32b
 
             val input = PrfExtensionInput.dual(salt1, salt2)
             val output = prfKeyDerivation.deriveAll(input, credentialId)

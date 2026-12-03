@@ -11,8 +11,8 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 
 class PrfKeyDerivationZeroingTest {
-    private val hmacSecretProcessor = mockk<HmacSecretProcessor>()
-    private val prfKeyDerivation = PrfKeyDerivation(hmacSecretProcessor)
+    private val credentialBoundHmacDeriver = mockk<CredentialBoundHmacDeriver>()
+    private val prfKeyDerivation = PrfKeyDerivation(credentialBoundHmacDeriver)
 
     /**
      * @see NFR-SEC-010
@@ -33,8 +33,8 @@ class PrfKeyDerivationZeroingTest {
 
             var result: PrfExtensionOutput? = null
             try {
-                coEvery { hmacSecretProcessor.process(credentialId, salt1) } returns output1.copyOf()
-                coEvery { hmacSecretProcessor.process(credentialId, salt2) } returns output2.copyOf()
+                coEvery { credentialBoundHmacDeriver.derive(credentialId, salt1) } returns output1.copyOf()
+                coEvery { credentialBoundHmacDeriver.derive(credentialId, salt2) } returns output2.copyOf()
 
                 // Act
                 result = prfKeyDerivation.deriveAll(input, credentialId)

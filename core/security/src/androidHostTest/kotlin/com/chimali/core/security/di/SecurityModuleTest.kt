@@ -2,11 +2,14 @@ package com.chimali.core.security.di
 
 import com.chimali.core.security.api.EncryptedMetadataService
 import com.chimali.core.security.api.EventStoreKeyProvider
+import com.chimali.core.security.api.HdkManager
 import com.chimali.core.security.api.MasterSeedProvider
 import com.chimali.core.security.api.MetadataLookupTokenService
+import com.chimali.core.security.hdkeys.HdkP256
 import io.mockk.mockk
 import kotlin.test.AfterTest
 import kotlin.test.assertNotNull
+import kotlin.test.assertSame
 import org.junit.jupiter.api.Test
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
@@ -19,6 +22,13 @@ class SecurityModuleTest : KoinTest {
     @AfterTest
     fun tearDown() {
         stopKoin()
+    }
+
+    @Test
+    fun `verify SecurityModule resolves the annotated HDK binding`() {
+        startKoin { modules(SecurityModule().module) }
+
+        assertSame(HdkP256, get<HdkManager>())
     }
 
     @Test

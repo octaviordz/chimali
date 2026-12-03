@@ -27,7 +27,9 @@ try {
         ,@{ Name='marker-cleanup-unknown-outcome'; Case='scheduled-attempt'; Outcome='ClearRejected'; Clip='marker-match'; TestCleanupOutcome='future-outcome'; CleanupClip='absent'; CleanupStatus='unverified'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Observed' }
         ,@{ Name='marker-cleanup-inconsistent-outcome'; Case='scheduled-attempt'; Outcome='ClearRejected'; Clip='marker-match'; TestCleanupOutcome='skipped-replaced-or-absent'; CleanupClip='marker-match'; CleanupStatus='unverified'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Observed' }
         ,@{ Name='marker-cleanup-observer-failure'; Case='scheduled-attempt'; Outcome='ClearRejected'; Clip='marker-match'; TestCleanupFailureCode='ObserverResultUnavailable'; CleanupStatus='unverified'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Unverified' }
-        ,@{ Name='process-termination-confirmed'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Passed'; TargetBackgroundConfirmed=$true; TargetPidAfterKill=$null }
+        ,@{ Name='process-termination-confirmed'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Observed'; ExpectedStatus='Observed (ordinary process terminated; clipboard independently observed as marker-match before scheduled deadline)'; ExpectedTiming='unavailable'; TargetBackgroundConfirmed=$true; TargetPidAfterKill=$null }
+        ,@{ Name='process-termination-after-deadline-marker-retained'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Observed'; ExpectedStatus='Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)'; ExpectedTiming='Verified'; ObserverElapsedMs=31001; WaitPastScheduledDeadline=$true; ExpectedDeadlineObserved=$true; TargetBackgroundConfirmed=$true; TargetPidAfterKill=$null }
+        ,@{ Name='process-termination-before-deadline'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Unverified'; ExpectedStatus='Unverified (scheduled cleanup deadline not reached at observation)'; ExpectedTiming='Unavailable'; ObserverElapsedMs=30000; WaitPastScheduledDeadline=$true; ExpectedDeadlineObserved=$false; TargetBackgroundConfirmed=$true; TargetPidAfterKill=$null }
         ,@{ Name='process-termination-unconfirmed'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Unverified'; TargetBackgroundConfirmed=$true; TargetPidAfterKill=1234 }
     )
     foreach ($case in $cases) {
@@ -38,13 +40,14 @@ try {
         $receipt = [ordered]@{ runId=$case.Name; generation=$gen; scheduledElapsedMs=30001; callbackElapsedMs=30002; ownershipCheckElapsedMs=30003; clearAttemptElapsedMs=if ($case.Outcome -in @('ClearRequestSubmitted','ClearRejected')) {30004} else {$null}; terminalStatusElapsedMs=30005; outcome=$case.Outcome; cleanupStatus='terminal'; cleanupDetail='synthetic' }
         if ($case.Name -in @('predecessor-missing','predecessor-unreadable')) { $receipt.callbackElapsedMs = 2 }
         $predecessor = if ($case.Pred) { [ordered]@{ runId=$case.Name; generation=10; scheduledElapsedMs=30001; outcome=$case.Pred } } else { $null }
-        $observer = if ($case.Clip) { [ordered]@{ runId=$case.Name; classification=$case.Clip; observedElapsedMs=31000; capabilityControl='passed'; cleanupOutcome='not-requested'; observerPid=4231 } } else { $null }
+        $observerElapsedMs = if ($case.ContainsKey('ObserverElapsedMs')) { [long]$case.ObserverElapsedMs } elseif ($case.Case -eq 'process-termination') { 3660L } else { 31000L }
+        $observer = if ($case.Clip) { [ordered]@{ runId=$case.Name; classification=$case.Clip; elapsedRealtimeMs=$observerElapsedMs; observedElapsedMs=$observerElapsedMs; capabilityControl='passed'; cleanupOutcome='not-requested'; observerPid=4231 } } else { $null }
         $cleanupRecord = if ($case.TestCleanupOutcome) { [ordered]@{runId=$case.Name; classification=$case.CleanupClip; cleanupOutcome=$case.TestCleanupOutcome; observerPid=4231} } else { [ordered]@{runId=$case.Name; classification=$case.Clip; cleanupOutcome='skipped-ownership-unavailable'; observerPid=4231} }
         $input = [ordered]@{ RunId=$case.Name; Case=$case.Case; TargetReady=$ready; TargetReadyRepeat=$readyRepeat; TargetReceipt=$receipt; PredecessorReceipt=$predecessor; PredecessorReadFailure=$case.ReadFailure; ObserverRecord=$observer; TestCleanupRecord=$cleanupRecord; TestCleanupFailureCode=$case.TestCleanupFailureCode; InjectedFailureCode=$case.Failure; TargetBackgroundConfirmed=$case.TargetBackgroundConfirmed; TargetPidAfterKill=$case.TargetPidAfterKill; AttemptObserved=$true; CleanupSucceeded=$case.Cleanup }
         $inputPath = Join-Path $testRoot ($case.Name + '.input.json')
         $outputDir = Join-Path $testRoot $case.Name
         [IO.File]::WriteAllText($inputPath,($input|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
-        $resultText = & pwsh -NoProfile -File $runner -Serial synthetic -TargetPackage com.chimali.synthetic -TestPackage com.chimali.syntheticobserver -ObserverActivity com.chimali.security.ClipboardObserverActivity -RunId $case.Name -Case $case.Case -OutputDirectory $outputDir -SyntheticInputPath $inputPath
+        $resultText = & pwsh -NoProfile -File $runner -Serial synthetic -TargetPackage com.chimali.synthetic -TestPackage com.chimali.syntheticobserver -ObserverActivity com.chimali.security.ClipboardObserverActivity -RunId $case.Name -Case $case.Case -OutputDirectory $outputDir -SyntheticInputPath $inputPath -WaitPastScheduledDeadline:$([bool]$case.WaitPastScheduledDeadline)
         if ($LASTEXITCODE -ne 0) { throw "Controller runner failed for $($case.Name): $resultText" }
         $result = $resultText | ConvertFrom-Json
         $record = Get-Content -LiteralPath $result.artifact -Raw | ConvertFrom-Json
@@ -59,7 +62,9 @@ try {
             'predecessor-mismatch' { 'Failed (scoped clipboard behavior assertion)' }
             'cleanup-failure' { 'Unverified (synthetic cleanup failed)' }
             'marker-cleanup-observer-failure' { 'Unverified (controller or observation failure)'; break }
-            'process-termination-confirmed' { 'Passed (ordinary background process kill observer case)' }
+            'process-termination-confirmed' { 'Observed (ordinary process terminated; clipboard independently observed as marker-match before scheduled deadline)' }
+            'process-termination-after-deadline-marker-retained' { 'Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)' }
+            'process-termination-before-deadline' { 'Unverified (scheduled cleanup deadline not reached at observation)' }
             'process-termination-unconfirmed' { 'Unverified (controller or observation failure)' }
             { $_ -like 'marker-cleanup-*' } { 'Observed (automatic clear rejected; clipboard independently observed as marker-match)'; break }
             default { 'Unverified (controller or observation failure)' }
@@ -75,7 +80,7 @@ try {
             default { $case.Failure }
         }
         $expectedBehavior = $case.Name -in @('clear-marker-retained','predecessor-mismatch')
-        $expectedTiming = if ($case.Name -in @('predecessor-mismatch','predecessor-missing','predecessor-unreadable') -or $case.Case -eq 'process-termination') { 'unavailable' } else { 'Verified' }
+        $expectedTiming = if ($case.ExpectedTiming) { $case.ExpectedTiming } elseif ($case.Name -in @('predecessor-mismatch','predecessor-missing','predecessor-unreadable') -or $case.Case -eq 'process-termination') { 'unavailable' } else { 'Verified' }
         if ($record.status -ne $expectedStatus -or $record.failureCode -ne $expectedFailure -or
             $record.behaviorFailure -ne $expectedBehavior -or $record.timingVerification -ne $expectedTiming) {
             throw "Disposition mismatch for $($case.Name): $($record | ConvertTo-Json -Compress -Depth 8)"
@@ -87,9 +92,15 @@ try {
             ($record.observation | ConvertTo-Json -Compress -Depth 8) -ne ($observer | ConvertTo-Json -Compress -Depth 8)) { throw "Observer record changed for $($case.Name)" }
         $early = $case.Name -in @('predecessor-mismatch','predecessor-missing','predecessor-unreadable','observer-unavailable','process-termination-unconfirmed')
         if ($record.status -notlike "$($case.Expected)*" -or (-not $terminationCase -and ($record.targetOutcome.generation -ne $gen -or $record.targetOutcome.runId -ne $case.Name)) -or ($record.observation.classification -ne $(if ($early) {$null} else {$case.Clip})) -or $record.cleanupSucceeded -ne $case.Cleanup) { throw "Bad emitted JSON for $($case.Name): $($record.status)" }
+        if ($record.status -ne $expectedStatus) { throw "Exact disposition mismatch for $($case.Name): $($record.status)" }
+        if ($case.Case -eq 'process-termination' -and
+            ($record.waitPastScheduledDeadline -ne [bool]$case.WaitPastScheduledDeadline -or
+                $record.scheduledDeadlineObserved -ne [bool]$case.ExpectedDeadlineObserved)) {
+            throw "Scheduled-deadline provenance mismatch for $($case.Name)."
+        }
         if ($case.Failure -and $record.failureCode -ne $case.Failure) { throw "Failure code lost for $($case.Name)" }
         if ($case.Case -eq 'process-termination') {
-            $expectedKilled = $case.Name -eq 'process-termination-confirmed'
+            $expectedKilled = $case.Name -ne 'process-termination-unconfirmed'
             if ($record.targetBackgroundConfirmed -ne $true -or $record.targetProcessKillRequested -ne $true -or
                 $record.targetProcessKilled -ne $expectedKilled -or $record.targetForceStopped -ne $false) {
                 throw "Ordinary process termination provenance mismatch for $($case.Name)."
@@ -99,4 +110,9 @@ try {
         if ($case.Name -in @('predecessor-missing','predecessor-unreadable') -and ($record.failureCode -ne 'PredecessorReceiptUnavailable' -or $record.behaviorFailure -ne $false -or $record.timingVerification -ne 'unavailable')) { throw 'Unavailable predecessor disposition lost.' }
         "PASS $($case.Name): $($record.status)"
     }
+    $negative = & pwsh -NoProfile -File $runner -Serial synthetic -TargetPackage com.chimali.synthetic -TestPackage com.chimali.syntheticobserver -ObserverActivity com.chimali.security.ClipboardObserverActivity -RunId process-termination-option-rejected -Case scheduled-attempt -OutputDirectory (Join-Path $testRoot 'invalid-wait-option') -SyntheticInputPath $inputPath -WaitPastScheduledDeadline 2>&1
+    if ($LASTEXITCODE -eq 0 -or ($negative -join "`n") -notmatch 'valid only for the process-termination case') {
+        throw 'Scheduled-deadline wait option was not rejected for a different case.'
+    }
+    'PASS WaitPastScheduledDeadline rejected for non-termination case'
 } finally { Remove-Item -LiteralPath $testRoot -Recurse -Force }

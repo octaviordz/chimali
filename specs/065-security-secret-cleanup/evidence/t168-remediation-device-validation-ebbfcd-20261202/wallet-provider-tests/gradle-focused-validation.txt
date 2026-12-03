@@ -1,0 +1,249 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/D:/packages/gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+
+> Configure project :app
+WARNING: BuildType 'shrunkDebug' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+Add android.sync.suppressAgpWarnings=DEBUGGABLE_AND_MINIFIED_ENABLED to the gradle.properties file to suppress this warning.
+
+> Task :core:common:kmpPartiallyResolvedDependenciesChecker
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:common:kspAndroidMain UP-TO-DATE
+> Task :core:common:compileAndroidMain UP-TO-DATE
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :core:common:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :core:common:compressAndroidMainJavaRes UP-TO-DATE
+> Task :core:common:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:database:preBuild UP-TO-DATE
+> Task :core:database:preReleaseBuild UP-TO-DATE
+> Task :core:database:generateReleaseResources UP-TO-DATE
+> Task :core:database:packageReleaseResources UP-TO-DATE
+> Task :core:database:processReleaseNavigationResources UP-TO-DATE
+> Task :core:database:parseReleaseLocalResources UP-TO-DATE
+> Task :core:database:generateReleaseRFile UP-TO-DATE
+> Task :core:database:generateReleaseVaultDatabaseInterface UP-TO-DATE
+> Task :core:security:kmpPartiallyResolvedDependenciesChecker
+> Task :core:security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:security:kspAndroidMain UP-TO-DATE
+> Task :core:security:compileAndroidMain UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :core:security:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:database:compileReleaseKotlin UP-TO-DATE
+> Task :core:database:javaPreCompileRelease UP-TO-DATE
+> Task :core:database:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:database:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :core:database:compressReleaseJavaRes UP-TO-DATE
+> Task :core:domain:kmpPartiallyResolvedDependenciesChecker
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:domain:kspAndroidMain UP-TO-DATE
+> Task :core:domain:compileAndroidMain UP-TO-DATE
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :core:domain:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :core:domain:compressAndroidMainJavaRes UP-TO-DATE
+> Task :core:security:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :core:security:compressAndroidMainJavaRes UP-TO-DATE
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :core:ui:preReleaseBuild UP-TO-DATE
+> Task :core:ui:generateReleaseResources UP-TO-DATE
+> Task :core:ui:packageReleaseResources UP-TO-DATE
+> Task :core:ui:processReleaseNavigationResources UP-TO-DATE
+> Task :core:ui:parseReleaseLocalResources UP-TO-DATE
+> Task :core:ui:generateReleaseRFile UP-TO-DATE
+> Task :core:ui:compileReleaseKotlin UP-TO-DATE
+> Task :core:ui:javaPreCompileRelease UP-TO-DATE
+> Task :core:ui:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:ui:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :core:ui:compressReleaseJavaRes UP-TO-DATE
+> Task :core:database:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :core:domain:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:ui:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:fido2:kmpPartiallyResolvedDependenciesChecker
+> Task :feature:fido2:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForCommonMain SKIPPED
+> Task :feature:fido2:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :feature:fido2:copyAndroidMainComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :feature:fido2:packageAndroidMainResources UP-TO-DATE
+> Task :feature:fido2:parseAndroidMainLocalResources UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainRFile UP-TO-DATE
+> Task :feature:fido2:generateCommonMainFido2DatabaseInterface UP-TO-DATE
+> Task :feature:fido2:generateComposeResClass SKIPPED
+> Task :feature:fido2:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :feature:fido2:kspAndroidMain UP-TO-DATE
+> Task :feature:fido2:compileAndroidMain UP-TO-DATE
+> Task :feature:fido2:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :feature:fido2:androidJar UP-TO-DATE
+> Task :feature:fido2:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :feature:fido2:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForCommonTest SKIPPED
+> Task :feature:fido2:kspAndroidHostTest SKIPPED
+> Task :feature:fido2:compressAndroidMainJavaRes UP-TO-DATE
+> Task :feature:fido2:preAndroidHostTestBuild UP-TO-DATE
+> Task :feature:fido2:compressAndroidHostTestJavaRes UP-TO-DATE
+> Task :feature:fido2:extractAndroidHostTestJavaRes UP-TO-DATE
+> Task :feature:fido2:loadKtlintReporters UP-TO-DATE
+> Task :feature:fido2:convertXmlValueResourcesForAndroidDeviceTest NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidDeviceTest NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidDeviceTest NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForAndroidDeviceTest SKIPPED
+> Task :feature:fido2:copyAndroidDeviceTestComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :feature:fido2:preAndroidDeviceTestBuild UP-TO-DATE
+> Task :feature:fido2:generateAndroidDeviceTestResources UP-TO-DATE
+> Task :feature:fido2:packageAndroidDeviceTestResources UP-TO-DATE
+> Task :feature:fido2:processAndroidDeviceTestNavigationResources UP-TO-DATE
+> Task :feature:fido2:parseAndroidDeviceTestLocalResources UP-TO-DATE
+> Task :feature:fido2:generateAndroidDeviceTestRFile UP-TO-DATE
+> Task :feature:fido2:kspAndroidDeviceTest SKIPPED
+> Task :feature:fido2:runKtlintCheckOverAndroidDeviceTestSourceSet UP-TO-DATE
+> Task :feature:fido2:ktlintAndroidDeviceTestSourceSetCheck UP-TO-DATE
+> Task :feature:fido2:runKtlintCheckOverAndroidMainSourceSet UP-TO-DATE
+> Task :feature:fido2:ktlintAndroidMainSourceSetCheck UP-TO-DATE
+> Task :feature:fido2:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForAppleMain SKIPPED
+> Task :feature:fido2:runKtlintCheckOverAppleMainSourceSet NO-SOURCE
+> Task :feature:fido2:ktlintAppleMainSourceSetCheck SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForAppleTest NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAppleTest NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAppleTest NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForAppleTest SKIPPED
+> Task :feature:fido2:runKtlintCheckOverAppleTestSourceSet NO-SOURCE
+> Task :feature:fido2:ktlintAppleTestSourceSetCheck SKIPPED
+> Task :feature:fido2:runKtlintCheckOverCommonMainSourceSet UP-TO-DATE
+> Task :feature:fido2:ktlintCommonMainSourceSetCheck UP-TO-DATE
+> Task :feature:fido2:runKtlintCheckOverCommonTestSourceSet NO-SOURCE
+> Task :feature:fido2:ktlintCommonTestSourceSetCheck SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForIosArm64Main SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForIosMain SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForNativeMain SKIPPED
+> Task :feature:fido2:generateActualResourceCollectorsForIosArm64Main SKIPPED
+> Task :core:common:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :core:common:kspKotlinIosArm64 UP-TO-DATE
+> Task :core:common:compileKotlinIosArm64 SKIPPED
+> Task :core:common:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
+> Task :core:domain:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :core:domain:kspKotlinIosArm64 UP-TO-DATE
+> Task :core:domain:compileKotlinIosArm64 SKIPPED
+> Task :core:security:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :core:security:kspKotlinIosArm64 UP-TO-DATE
+> Task :core:security:compileKotlinIosArm64 SKIPPED
+> Task :feature:fido2:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :feature:fido2:kspKotlinIosArm64 UP-TO-DATE
+> Task :feature:fido2:runKtlintCheckOverIosArm64MainSourceSet NO-SOURCE
+> Task :feature:fido2:ktlintIosArm64MainSourceSetCheck SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForIosArm64Test NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForIosArm64Test NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForIosArm64Test NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForIosArm64Test SKIPPED
+> Task :core:domain:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
+> Task :core:security:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
+> Task :feature:fido2:checkIosArm64MainComposeLibrariesCompatibility
+> Task :feature:fido2:compileKotlinIosArm64 SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForIosTest NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForIosTest NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForIosTest NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForIosTest SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForNativeTest NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForNativeTest NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForNativeTest NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForNativeTest SKIPPED
+> Task :feature:fido2:iosArm64ResolveResourcesFromDependencies UP-TO-DATE
+> Task :feature:fido2:assembleIosArm64MainResources UP-TO-DATE
+> Task :feature:fido2:iosArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :feature:fido2:iosArm64AggregateResources UP-TO-DATE
+> Task :feature:fido2:iosArm64ProcessResources UP-TO-DATE
+> Task :feature:fido2:iosArm64MainKlibrary UP-TO-DATE
+> Task :feature:fido2:kspTestKotlinIosArm64 SKIPPED
+> Task :feature:fido2:runKtlintCheckOverIosArm64TestSourceSet NO-SOURCE
+> Task :feature:fido2:ktlintIosArm64TestSourceSetCheck SKIPPED
+> Task :feature:fido2:runKtlintCheckOverIosMainSourceSet UP-TO-DATE
+> Task :feature:fido2:ktlintIosMainSourceSetCheck UP-TO-DATE
+> Task :feature:fido2:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForIosSimulatorArm64Main SKIPPED
+> Task :feature:fido2:generateActualResourceCollectorsForIosSimulatorArm64Main SKIPPED
+> Task :core:common:kspKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :core:common:compileKotlinIosSimulatorArm64 SKIPPED
+> Task :core:common:exportCrossCompilationMetadataForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :core:domain:kspKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :core:domain:compileKotlinIosSimulatorArm64 SKIPPED
+> Task :core:security:kspKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :core:security:compileKotlinIosSimulatorArm64 SKIPPED
+> Task :feature:fido2:kspKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :feature:fido2:runKtlintCheckOverIosSimulatorArm64MainSourceSet NO-SOURCE
+> Task :feature:fido2:ktlintIosSimulatorArm64MainSourceSetCheck SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForIosSimulatorArm64Test NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForIosSimulatorArm64Test NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForIosSimulatorArm64Test NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForIosSimulatorArm64Test SKIPPED
+> Task :core:domain:exportCrossCompilationMetadataForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :core:security:exportCrossCompilationMetadataForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :feature:fido2:checkIosSimulatorArm64MainComposeLibrariesCompatibility
+> Task :feature:fido2:compileKotlinIosSimulatorArm64 SKIPPED
+> Task :feature:fido2:iosSimulatorArm64ResolveResourcesFromDependencies UP-TO-DATE
+> Task :feature:fido2:assembleIosSimulatorArm64MainResources UP-TO-DATE
+> Task :feature:fido2:iosSimulatorArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :feature:fido2:iosSimulatorArm64AggregateResources UP-TO-DATE
+> Task :feature:fido2:iosSimulatorArm64ProcessResources UP-TO-DATE
+> Task :feature:fido2:iosSimulatorArm64MainKlibrary UP-TO-DATE
+> Task :feature:fido2:kspTestKotlinIosSimulatorArm64 SKIPPED
+> Task :feature:fido2:runKtlintCheckOverIosSimulatorArm64TestSourceSet NO-SOURCE
+> Task :feature:fido2:ktlintIosSimulatorArm64TestSourceSetCheck SKIPPED
+> Task :feature:fido2:runKtlintCheckOverIosTestSourceSet NO-SOURCE
+> Task :feature:fido2:ktlintIosTestSourceSetCheck SKIPPED
+> Task :feature:fido2:runKtlintCheckOverKotlinScripts UP-TO-DATE
+> Task :feature:fido2:ktlintKotlinScriptCheck UP-TO-DATE
+> Task :feature:fido2:runKtlintCheckOverNativeMainSourceSet NO-SOURCE
+> Task :feature:fido2:ktlintNativeMainSourceSetCheck SKIPPED
+> Task :feature:fido2:runKtlintCheckOverNativeTestSourceSet NO-SOURCE
+> Task :feature:fido2:ktlintNativeTestSourceSetCheck SKIPPED
+> Task :feature:fido2:compileAndroidHostTest
+> Task :feature:fido2:runKtlintCheckOverAndroidHostTestSourceSet
+> Task :feature:fido2:detekt
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :feature:fido2:testAndroidHostTest
+> Task :feature:fido2:ktlintAndroidHostTestSourceSetCheck UP-TO-DATE
+> Task :feature:fido2:ktlintCheck UP-TO-DATE
+
+[Incubating] Problems report is available at: file:///D:/temp/chimali-sec065-remediation-ebbfcd/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 21s
+106 actionable tasks: 10 executed, 96 up-to-date

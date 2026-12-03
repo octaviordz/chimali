@@ -8,12 +8,9 @@ import com.chimali.core.domain.valueobject.CredentialId
 import com.chimali.core.domain.valueobject.UserId
 import com.chimali.fido2.bluetooth.HidReportParser
 import com.chimali.fido2.data.crypto.CborCodec
-import com.chimali.fido2.data.crypto.HmacSecretProcessor
-import com.chimali.fido2.data.crypto.PrfKeyDerivation
 import com.chimali.fido2.domain.exception.Fido2Exception
 import com.chimali.fido2.domain.model.AssertionObject
 import com.chimali.fido2.domain.model.GetAssertionOptions
-import com.chimali.fido2.domain.model.PrfExtensionOutput
 import com.chimali.fido2.domain.model.PublicKeyCredentialDescriptor
 import com.chimali.fido2.domain.model.PublicKeyCredentialUserEntity
 import com.chimali.fido2.domain.model.SensitiveCredentialText
@@ -48,8 +45,6 @@ import kotlinx.coroutines.test.runTest
 @Suppress("LargeClass")
 class Ctap2GetAssertionHandlerTest {
     private val cborCodec: CborCodec = mockk()
-    private val hmacSecretProcessor: HmacSecretProcessor = mockk()
-    private val prfKeyDerivation: PrfKeyDerivation = mockk()
     private val hidReportParser: HidReportParser = mockk()
     private val uiEventBus: Fido2UiEventBus = mockk(relaxed = true)
     private val getAssertionUseCase: GetAssertionUseCase = mockk()
@@ -58,8 +53,6 @@ class Ctap2GetAssertionHandlerTest {
     private val handler =
         Ctap2GetAssertionHandler(
             cborCodec,
-            hmacSecretProcessor,
-            prfKeyDerivation,
             hidReportParser,
             uiEventBus,
             getAssertionUseCase,
@@ -87,8 +80,6 @@ class Ctap2GetAssertionHandlerTest {
             val realHandler =
                 Ctap2GetAssertionHandler(
                     realCodec,
-                    hmacSecretProcessor,
-                    prfKeyDerivation,
                     hidReportParser,
                     realEventBus,
                     getAssertionUseCase,
@@ -651,35 +642,28 @@ class Ctap2GetAssertionHandlerTest {
     /** @see NFR-SEC-041 and TR-AUTH-031 */
     @Req("NFR-SEC-041", "TR-AUTH-031")
     @Test
-    fun `handle clears derived outputs after framing while returned packet retains authorized bytes`() =
+    fun `handle clears signed assertion buffers after framing while packet retains encoded bytes`() =
         runTest {
-            val firstOutput = ByteArray(32) { 0x31 }
-            val secondOutput = ByteArray(32) { 0x52 }
-            val firstExpected = firstOutput.copyOf()
-            val secondExpected = secondOutput.copyOf()
-            val authData = ByteArray(37) { 0x20 }
+            val authData = ByteArray(101) { 0x20 }
             authData[32] = 0x01
+            val expectedAuthData = authData.copyOf()
             val signature = ByteArray(64) { 0x63 }
-            val summary = configurePrfResponse(firstOutput, secondOutput, authData, signature)
+            val summary = configureAssertionResponse(authData, signature)
             val packet = handler.handle(cid, requestBytes).single()
 
-            assertTrue(firstOutput.all { it == 0.toByte() })
-            assertTrue(secondOutput.all { it == 0.toByte() })
             assertTrue(authData.all { it == 0.toByte() })
             assertTrue(signature.all { it == 0.toByte() })
-            assertContainsBytes(packet, firstExpected)
-            assertContainsBytes(packet, secondExpected)
+            assertContainsBytes(packet, expectedAuthData)
             coVerify(exactly = 1) { getAssertionUseCase.invokeHeadless(any(), listOf(summary)) }
+            expectedAuthData.fill(0)
             packet.fill(0)
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
     @Req("NFR-SEC-041", "TR-AUTH-031")
     @Test
-    fun `handle clears PRF and assertion buffers when raw response encoding throws`() =
+    fun `handle clears assertion buffers when raw response encoding throws`() =
         runTest {
-            val firstOutput = ByteArray(32) { 0x14 }
-            val secondOutput = ByteArray(32) { 0x27 }
             val authData = ByteArray(37) { 0x35 }
             val signature = ByteArray(64) { 0x48 }
             val user =
@@ -689,7 +673,7 @@ class Ctap2GetAssertionHandlerTest {
                     "synthetic-failure-display",
                 )
             var retainedUserProjection: Map<*, *>? = null
-            configurePrfResponse(firstOutput, secondOutput, authData, signature, userEntity = user)
+            configureAssertionResponse(authData, signature, userEntity = user)
             every { cborCodec.encodeToFido2Format(any()) } answers {
                 val fields = firstArg<Map<String, Any>>()
                 if ("4" !in fields) {
@@ -703,8 +687,6 @@ class Ctap2GetAssertionHandlerTest {
             val response = handler.handleRaw(requestBytes)
 
             assertContentEquals(byteArrayOf(0x7F), response.responseBytes)
-            assertTrue(firstOutput.all { it == 0.toByte() })
-            assertTrue(secondOutput.all { it == 0.toByte() })
             assertTrue(authData.all { it == 0.toByte() })
             assertTrue(signature.all { it == 0.toByte() })
             val encodedUserOwners =
@@ -730,12 +712,9 @@ class Ctap2GetAssertionHandlerTest {
                     "synthetic-display-name",
                 )
             val summary =
-                configurePrfResponse(
-                    byteArrayOf(),
-                    byteArrayOf(),
+                configureAssertionResponse(
                     authData,
                     signature,
-                    derivedOutput = null,
                     userEntity = user,
                 )
             var retainedResponseMap: MutableMap<String, Any>? = null
@@ -766,14 +745,12 @@ class Ctap2GetAssertionHandlerTest {
     /** @see NFR-SEC-041 and TR-AUTH-031 */
     @Req("NFR-SEC-041", "TR-AUTH-031")
     @Test
-    fun `typed hmac-secret extension is omitted when credential seed is unavailable`() =
+    fun `handler preserves authenticator data without appending unsupported extension data`() =
         runTest {
             val authData = ByteArray(37) { 0x24 }
             authData[32] = 0x01
             val signature = ByteArray(64) { 0x35 }
-            val firstOutput = ByteArray(32) { 0x46 }
-            val secondOutput = ByteArray(32) { 0x57 }
-            configurePrfResponse(firstOutput, secondOutput, authData, signature, derivedOutput = null)
+            configureAssertionResponse(authData, signature)
             var encodedKeys: Set<String>? = null
             every { cborCodec.encodeToFido2Format(any()) } answers {
                 val fields = firstArg<Map<String, Any>>()
@@ -784,23 +761,15 @@ class Ctap2GetAssertionHandlerTest {
             val packet = handler.handle(cid, requestBytes).single()
 
             assertEquals(setOf("2", "3"), encodedKeys)
-            assertTrue(firstOutput.all { it == 0x46.toByte() })
-            assertTrue(secondOutput.all { it == 0x57.toByte() })
-            coVerify(exactly = 1) { prfKeyDerivation.deriveAll(any(), "synthetic-credential") }
-            coVerify(exactly = 0) { hmacSecretProcessor.buildAuthDataExtensions(any()) }
+            assertTrue(authData.all { it == 0.toByte() })
             packet.fill(0)
-            firstOutput.fill(0)
-            secondOutput.fill(0)
             authData.fill(0)
             signature.fill(0)
         }
 
-    private fun configurePrfResponse(
-        firstOutput: ByteArray,
-        secondOutput: ByteArray,
+    private fun configureAssertionResponse(
         assertionAuthData: ByteArray,
         assertionSignature: ByteArray,
-        derivedOutput: PrfExtensionOutput? = PrfExtensionOutput(firstOutput, secondOutput),
         userEntity: PublicKeyCredentialUserEntity? = null,
     ): CredentialSummary {
         val salt1 = ByteArray(32) { 0x11 }
@@ -824,22 +793,13 @@ class Ctap2GetAssertionHandlerTest {
             mapOf(
                 "1" to "example.com",
                 "2" to ByteArray(32),
-                "4" to mapOf(HmacSecretProcessor.EXTENSION_KEY to mapOf(1 to salt1, 2 to salt2)),
+                "4" to mapOf("hmac-secret" to mapOf(1 to salt1, 2 to salt2)),
             )
         coEvery { getAssertionUseCase.findCandidateSummaries(any()) } returns listOf(summary)
         coEvery { getAssertionUseCase.invokeHeadless(any(), listOf(summary)) } returns Outcome.Success(assertion)
-        coEvery { prfKeyDerivation.deriveAll(any(), "synthetic-credential") } returns derivedOutput
-        every { hmacSecretProcessor.buildAuthDataExtensions(any()) } answers {
-            mapOf(HmacSecretProcessor.EXTENSION_KEY to firstArg())
-        }
         every { cborCodec.encodeToFido2Format(any()) } answers {
             val values = firstArg<Map<String, Any>>()
-            if (HmacSecretProcessor.EXTENSION_KEY in values) {
-                val output = values[HmacSecretProcessor.EXTENSION_KEY] as ByteArray
-                output.copyOf()
-            } else {
-                (values["2"] as ByteArray).copyOf()
-            }
+            (values["2"] as ByteArray).copyOf()
         }
         every { hidReportParser.encodeResponse(any()) } answers {
             listOf(firstArg<com.chimali.fido2.bluetooth.CtapHidMessage>().payload.copyOf())

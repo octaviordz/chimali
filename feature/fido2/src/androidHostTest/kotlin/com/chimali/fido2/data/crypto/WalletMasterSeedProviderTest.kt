@@ -128,11 +128,44 @@ class WalletMasterSeedProviderTest {
             }
         }
 
+    @Test
+    @Req("NFR-SEC-041", "TR-AUTH-031")
+    fun `mnemonic recovery erases decrypted plaintext and ciphertext copies after successful decoding`() =
+        runTest {
+            val encryptedPayload = Base64.getEncoder().encodeToString(byteArrayOf(0x41))
+            dataStore.updateData { it.copy(encryptedWalletSeed = encryptedPayload) }
+            val decryptedPlaintext = phrase.toByteArray(Charsets.US_ASCII)
+            val expectedMnemonic = phrase.toCharArray()
+            var ciphertextCopy: ByteArray? = null
+            every { encryption.decrypt(any()) } answers {
+                ciphertextCopy = firstArg()
+                decryptedPlaintext
+            }
+
+            try {
+                provider.withSessionOwner(initialize = false) { _ ->
+                    val mnemonic = provider.getMnemonic()
+                    try {
+                        assertContentEquals(expectedMnemonic, requireNotNull(mnemonic))
+                        assertTrue(decryptedPlaintext.all { it == 0.toByte() })
+                        assertTrue(requireNotNull(ciphertextCopy).all { it == 0.toByte() })
+                    } finally {
+                        mnemonic?.fill('\u0000')
+                    }
+                }
+            } finally {
+                decryptedPlaintext.fill(0)
+                expectedMnemonic.fill('\u0000')
+                ciphertextCopy?.fill(0)
+            }
+        }
+
     /** @see NFR-SEC-041 and TR-AUTH-031 */
     @Req("NFR-SEC-041", "TR-AUTH-031")
     @Test
     fun `mnemonic recovery rejects malformed ciphertext empty plaintext and invalid UTF8`() =
         runTest {
+            var ciphertextCopy: ByteArray? = null
             provider.withSessionOwner { _ ->
                 dataStore.updateData { it.copy(encryptedWalletSeed = "%%%not-base64%%") }
                 assertFailsWith<IllegalArgumentException> { provider.getMnemonic() }
@@ -141,17 +174,26 @@ class WalletMasterSeedProviderTest {
                     it.copy(encryptedWalletSeed = Base64.getEncoder().encodeToString(byteArrayOf(1)))
                 }
                 val emptyPlaintext = byteArrayOf()
-                every { encryption.decrypt(any()) } returns emptyPlaintext
+                every { encryption.decrypt(any()) } answers {
+                    ciphertextCopy = firstArg()
+                    emptyPlaintext
+                }
                 assertFailsWith<IllegalArgumentException> { provider.getMnemonic() }
                 assertContentEquals(byteArrayOf(), emptyPlaintext)
+                assertTrue(requireNotNull(ciphertextCopy).all { it == 0.toByte() })
 
                 dataStore.updateData {
                     it.copy(encryptedWalletSeed = Base64.getEncoder().encodeToString(byteArrayOf(2)))
                 }
+                ciphertextCopy = null
                 val malformedUtf8 = byteArrayOf(0xC3.toByte())
-                every { encryption.decrypt(any()) } returns malformedUtf8
+                every { encryption.decrypt(any()) } answers {
+                    ciphertextCopy = firstArg()
+                    malformedUtf8
+                }
                 assertFailsWith<java.nio.charset.CharacterCodingException> { provider.getMnemonic() }
                 assertContentEquals(byteArrayOf(0), malformedUtf8)
+                assertTrue(requireNotNull(ciphertextCopy).all { it == 0.toByte() })
             }
         }
 
@@ -690,7 +732,7 @@ class WalletMasterSeedProviderTest {
                 verify(exactly = 3) { generator.deriveSeed(any()) }
             } finally {
                 previousRoot?.fill(0)
-                replacementSeed?.fill(0)
+                replacementSeed.fill(0)
                 imported.fill('\u0000')
                 seed.fill(0)
             }

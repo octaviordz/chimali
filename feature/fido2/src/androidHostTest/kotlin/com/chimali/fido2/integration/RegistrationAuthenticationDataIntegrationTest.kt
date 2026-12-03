@@ -287,6 +287,7 @@ class RegistrationAuthenticationDataIntegrationTest {
                 selectCredentialUseCase = SelectCredentialUseCase(),
                 cryptoService = cryptoService,
                 clientDataHashService = clientDataHashService,
+                assertionExtensionOutputProvider = mockk(relaxed = true),
             )
     }
 

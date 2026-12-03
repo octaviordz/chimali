@@ -191,6 +191,7 @@ class CredentialProcessRestartTest {
                         selectCredentialUseCase = SelectCredentialUseCase(),
                         cryptoService = crypto,
                         clientDataHashService = ClientDataHashService(),
+                        assertionExtensionOutputProvider = AssertionExtensionOutputProvider(),
                     )
                 provider.withSessionOwner(ownerKind = MasterSeedOwnerKind.AUTHENTICATOR) {
                     val credential =

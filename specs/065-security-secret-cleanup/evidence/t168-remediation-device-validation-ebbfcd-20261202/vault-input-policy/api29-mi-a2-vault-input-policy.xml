@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="3" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-02T17:10:25" hostname="localhost">
+  <testsuite name="com.chimali.feature.vault.ui.VaultInputPolicyInstrumentationTest" tests="3" failures="0" errors="0" skipped="0" time="12.843" timestamp="2026-12-02T17:10:25" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="entryEditorRequestsRestrictedKeyboardRetention[PASSWORD]" classname="com.chimali.feature.vault.ui.VaultInputPolicyInstrumentationTest" time="6.477" />
+    <testcase name="entryEditorRequestsRestrictedKeyboardRetention[CREDIT_CARD]" classname="com.chimali.feature.vault.ui.VaultInputPolicyInstrumentationTest" time="4.438" />
+    <testcase name="entryEditorRequestsRestrictedKeyboardRetention[NOTE]" classname="com.chimali.feature.vault.ui.VaultInputPolicyInstrumentationTest" time="1.928" />
+  </testsuite>
+</testsuites>

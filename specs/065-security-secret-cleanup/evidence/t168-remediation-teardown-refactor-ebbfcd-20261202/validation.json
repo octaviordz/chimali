@@ -1,0 +1,45 @@
+{
+  "run_date": "2026-12-02",
+  "worktree": "D:\\temp\\chimali-sec065-remediation-ebbfcd",
+  "branch": "codex/sec065-t168-remediation",
+  "head": "ebbfcd4c97d9f8803ec6a81aed750ec44bd4c47c",
+  "head_tree": "3e6f40f7deaaab2ef1630c6b4a3202e7c0839b9a",
+  "dirty_entries": 57,
+  "candidate_bound": false,
+  "variant": "shrunkDebug (debuggable; AGP disables optimization/obfuscation)",
+  "test": "VaultPasskeyWiringTest",
+  "command": ".\\gradlew.bat :app:connectedShrunkDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.di.VaultPasskeyWiringTest --no-configuration-cache",
+  "source_file": "app/src/androidTest/kotlin/com/chimali/di/VaultPasskeyWiringTest.kt",
+  "source_sha256": "415f879b059b294ac400ac936b94e28e97ebd4a582d2f6abc333d2d111edb786",
+  "app_apk": "app/build/outputs/apk/shrunkDebug/app-shrunkDebug.apk",
+  "app_apk_sha256": "f1ae777bcc9c87b22e0bac6c6b71ed478e3d28f0856e30fc63f8567305e372b7",
+  "test_apk": "app/build/outputs/apk/androidTest/shrunkDebug/app-shrunkDebug-androidTest.apk",
+  "test_apk_sha256": "f956cafa377fab6608528bdc37269d26358cf997eaf711a864c8ddcbe4261df8",
+  "devices": [
+    {
+      "device": "Mi A2",
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "tests": 4,
+      "api": 29,
+      "report": "api29-mi-a2-vault-passkey-wiring.xml"
+    },
+    {
+      "device": "Android ATD",
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "tests": 4,
+      "api": 35,
+      "report": "api35-atd-vault-passkey-wiring.xml"
+    }
+  ],
+  "full_local_ci": "Passed after teardown refactor; KtLint, Detekt, release lint, compile, unit tests, KMP Android Host tests; 170.14 seconds",
+  "limits": [
+    "Dirty worktree only; no candidate identity",
+    "Debug-derived shrunkDebug does not verify production R8/signing",
+    "Synthetic isolated data only",
+    "No OS/provider/native/heap erasure claim"
+  ]
+}

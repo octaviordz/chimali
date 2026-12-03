@@ -61,6 +61,11 @@ if (-not $SkipLint) {
     Run-Task "Lint (Release)" "$Gradle lintRelease"
 }
 
+# Confirm merged variants retain the debug-only camera boundary and disable backup of app secrets.
+Run-Task "Build Debug/Release Manifests" "$Gradle :app:processDebugMainManifest :app:processReleaseMainManifest"
+Run-Task "Verify Merged Manifest Security Policy" ".\tools\security\verify-debug-camera-manifest.ps1"
+Run-Task "Test Merged Manifest Security Policy" ".\tools\security\test-debug-camera-manifest-verifier.ps1"
+
 # 3. Comprehensive Compilation Phase
 # This ensures ALL modules and features compile correctly, including tests.
 # We run this BEFORE unit tests to fail fast if any module is broken.

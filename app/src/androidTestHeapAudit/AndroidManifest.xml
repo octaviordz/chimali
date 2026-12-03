@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <!-- LeakCanary's test-APK file provider starts before the instrumentation multidex loader
+             and crashes because kotlin.jvm.internal.Intrinsics is unavailable in that process. -->
+        <provider
+            android:name="leakcanary.internal.LeakCanaryFileProvider"
+            tools:node="remove" />
+    </application>
+</manifest>

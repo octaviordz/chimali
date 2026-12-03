@@ -1,0 +1,18 @@
+Manual connected instrumentation command (Mi A2/API 29):
+
+`adb -s 2ac6876 shell am instrument -w -e class com.chimali.security.ClipboardObserverIsolationTest com.chimali.clipboardaudit.test/androidx.test.runner.AndroidJUnitRunner`
+
+Observed result: `OK (1 test)`. The test compared the observer JSON's exact metadata schema, including the always-present nullable `sensitiveFlag`, and accepted only JSON null or Boolean for that value. It also exercised the positive and mismatch controls outside the instrumentation process.
+
+The first Gradle connected invocation was skipped by its precondition because Gradle had reinstalled the test package after host token setup. Its XML is retained as `gradle-preflight-skipped-missing-token.xml` and is **not** counted as a pass. For the successful direct invocation, the test APK was installed, a synthetic token was provisioned in its private app directory, and then the instrumentation command above was run.
+
+Post-test, the observer was started in `clear-if-owned` mode using the exact synthetic mismatch token. Its metadata-only record reported `classification=absent`, `cleanupOutcome=skipped-replaced-or-absent`, and `sensitiveFlag=null`; therefore it requested no clipboard clear. The two temporary audit packages (`com.chimali.clipboardaudit.test` and `com.chimali.clipboardaudit`) were then uninstalled successfully. No clipboard text was read and no real credential was used.
+
+Source SHA-256 values:
+
+- `ClipboardObserverIsolationTest.kt`: `FBA9F95954B36EF07FB6EBE6F12D258231999C0F171D2A573DDF4417A0CE9ABA`
+- `ClipboardObserverActivity.java`: `A0818FC7DC86EB07107289C60ACFFC8E4FB1EF756206AADC86F44A74BD2CF7A6`
+- clipboard audit test APK: `B82C4E6508EF72ACFDA10B9654EEFA5ED15E7F9A22EF616FE6A20FF09D93CF4F`
+- clipboard audit target APK: `249979459A547401589E761BD622CB30FEF8F0B7739C6F9F3BBFF55B8E4EF2B9`
+
+This is physical-device validation of the dirty implementation worktree, not a refreshed-candidate result or independent review. It does not establish production signing/R8 or complete clipboard lifecycle behavior. T168 remains open.

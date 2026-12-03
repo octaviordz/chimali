@@ -74,7 +74,14 @@ internal class SimulatedAssessmentFixture {
     private val registrationUseCase =
         RegisterCredentialUseCase(repository, verificationService, cbor, crypto, settings, ClientDataHashService())
     private val assertionUseCase =
-        GetAssertionUseCase(repository, verificationService, SelectCredentialUseCase(), crypto, ClientDataHashService())
+        GetAssertionUseCase(
+            repository,
+            verificationService,
+            SelectCredentialUseCase(),
+            crypto,
+            ClientDataHashService(),
+            mockk(relaxed = true),
+        )
     private var currentSummary: CredentialSummary? = null
     private var relyingPartyCredential: SimulatedRelyingParty.VerifiedCredential? = null
     private var signingCounter = 0L

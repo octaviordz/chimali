@@ -9,8 +9,10 @@ import org.koin.core.annotation.Single
 /**
  * T043 — PRF key derivation service.
  *
- * Wraps [HmacSecretProcessor]'s low-level HMAC-SHA-256 machinery to expose a
- * typed, domain-level API for the WebAuthn PRF / CTAP2 `hmac-secret` extension.
+ * Wraps [CredentialBoundHmacDeriver]'s low-level HMAC-SHA-256 machinery for local
+ * credential-bound PRF derivation. This class does not implement the CTAP2
+ * `hmac-secret` request/response protocol; that CTAP-facing path fails closed
+ * through [AssertionExtensionOutputProvider] until protocol support is complete.
  *
  * ## Derivation contract
  * For each salt:
@@ -19,15 +21,15 @@ import org.koin.core.annotation.Single
  * where credSecret = HMAC-SHA-256(masterSeed, "hmac-secret" || credentialId)
  * ```
  * Both `credSecret` and intermediate values are zeroised after use inside
- * [HmacSecretProcessor].
+ * [CredentialBoundHmacDeriver].
  *
- * @see HmacSecretProcessor for the low-level implementation.
+ * @see CredentialBoundHmacDeriver for the low-level implementation.
  * @see PrfExtensionInput  for salt validation rules (1–2 salts, 32 bytes each).
  * @see PrfExtensionOutput for the typed output model.
  */
 @Single
 class PrfKeyDerivation(
-    private val hmacSecretProcessor: HmacSecretProcessor,
+    private val credentialBoundHmacDeriver: CredentialBoundHmacDeriver,
 ) {
     companion object {
         private const val TAG = "PrfKeyDerivation"
@@ -39,7 +41,7 @@ class PrfKeyDerivation(
      * Borrows [salt] for this call and does not erase or retain it. A non-null output is an
      * independently owned secret buffer; the caller must erase it after use. A null result
      * means the master seed is unavailable. Cancellation and other failures propagate; internal
-     * HMAC working buffers are erased by [HmacSecretProcessor].
+     * HMAC working buffers are erased by [CredentialBoundHmacDeriver].
      *
      * @param salt Exactly 32-byte salt borrowed from the RP.
      * @param credentialId The credential ID used for per-credential derivation.
@@ -53,10 +55,10 @@ class PrfKeyDerivation(
         require(salt.size == PrfExtensionInput.SALT_SIZE_BYTES) {
             "PRF derive: salt must be exactly ${PrfExtensionInput.SALT_SIZE_BYTES} bytes; got ${salt.size}"
         }
-        return hmacSecretProcessor
-            .process(
+        return credentialBoundHmacDeriver
+            .derive(
                 credentialId = credentialId,
-                extensionData = salt,
+                salt = salt,
             )?.also { output ->
                 Logger.d(TAG) { "PRF output derived" }
             }

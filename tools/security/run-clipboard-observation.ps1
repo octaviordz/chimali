@@ -8,7 +8,8 @@ param(
     [Parameter(Mandatory)][ValidateSet('process-death', 'process-termination', 'scheduled-attempt', 'app-switch', 'locked-sleep', 'clipboard-replaced', 'manual-clear', 'repeat-copy', 'copy-rejected')][string]$Case,
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$OutputDirectory,
     [string]$SyntheticInputPath,
-    [ValidateRange(0, 120)][int]$ManualUnlockTimeoutSeconds = 0
+    [ValidateRange(0, 120)][int]$ManualUnlockTimeoutSeconds = 0,
+    [switch]$WaitPastScheduledDeadline
 )
 
 . (Join-Path $PSScriptRoot 'clipboard-observation-classification.ps1')
@@ -16,6 +17,9 @@ Assert-ClipboardObservationClassificationCases
 Assert-ClipboardObservationTimingCases
 
 $syntheticScenario = if ($SyntheticInputPath) { Get-Content -LiteralPath $SyntheticInputPath -Raw | ConvertFrom-Json -AsHashtable -ErrorAction Stop } else { $null }
+if ($WaitPastScheduledDeadline -and $Case -ne 'process-termination') {
+    throw 'WaitPastScheduledDeadline is valid only for the process-termination case.'
+}
 $executionMode = Get-ClipboardExecutionMode -SyntheticInput ($null -ne $syntheticScenario)
 
 $ErrorActionPreference = 'Stop'
@@ -68,6 +72,7 @@ $deviceSlept = $false
 $sleptDuringDeadline = $false
 $secureKeyguardObservedAfterWake = $false
 $manualUnlockObserved = $false
+$scheduledDeadlineObserved = $false
 
 if ($TargetPackage -eq $TestPackage) { throw 'Target and observer must be separate packages.' }
 if ($ObserverActivity -notmatch '^com\.chimali\.security\.ClipboardObserverActivity$') {
@@ -322,6 +327,13 @@ try {
         }
         if (Get-PackagePid -Package $TargetPackage) { throw 'Target process remained alive after am kill.' }
         $targetWasKilled = $true
+        if ($WaitPastScheduledDeadline -and $null -eq $syntheticScenario) {
+            # The app's scheduled time is 30 seconds after publication, which
+            # precedes process termination. Waiting a further 31 seconds gives
+            # the independent observer a conservative post-deadline checkpoint.
+            $script:activeStage = 'wait-past-scheduled-deadline'
+            Start-Sleep -Seconds 31
+        }
         $script:activeStage = 'post-termination-observation'
     } else {
         if ($Case -eq 'app-switch') {
@@ -530,6 +542,11 @@ try {
         $script:activeStage = if ($attemptOutcomeObserved) { 'scheduled-attempt-observation' } else { 'background-interruption-observation' }
     }
     $observation = Start-Observer -Mode 'observe'
+    if ($Case -eq 'process-termination' -and $WaitPastScheduledDeadline) {
+        $observedElapsedMs = if ($null -ne $observation.elapsedRealtimeMs) { [long]$observation.elapsedRealtimeMs } else { -1L }
+        $scheduledDeadlineObserved = $observedElapsedMs -ge [long]$targetReady.scheduledElapsedMs
+        $timingVerification = if ($scheduledDeadlineObserved) { 'Verified' } else { 'Unavailable' }
+    }
     if ($observation.classification -eq 'marker-match') {
         $syntheticMarkerCleanupStatus = 'unverified'
         $script:activeStage = 'synthetic-clipboard-cleanup'
@@ -609,8 +626,14 @@ try {
         $auditDisposition.status
     } elseif ($Case -eq 'process-death') {
         'Passed (force-stop observer case)'
+    } elseif ($Case -eq 'process-termination' -and $WaitPastScheduledDeadline -and -not $scheduledDeadlineObserved) {
+        'Unverified (scheduled cleanup deadline not reached at observation)'
+    } elseif ($Case -eq 'process-termination' -and $observation.classification -eq 'inaccessible') {
+        'Unverified (clipboard state inaccessible after process termination)'
+    } elseif ($Case -eq 'process-termination' -and $WaitPastScheduledDeadline) {
+        "Observed (ordinary process terminated; clipboard independently observed as $($observation.classification) after scheduled deadline)"
     } elseif ($Case -eq 'process-termination') {
-        'Passed (ordinary background process kill observer case)'
+        "Observed (ordinary process terminated; clipboard independently observed as $($observation.classification) before scheduled deadline)"
     } elseif ($Case -eq 'manual-clear' -and $attemptOutcomeObserved) {
         "Passed (manual clear submitted; clipboard independently observed as $($observation.classification))"
     } elseif ($Case -eq 'manual-clear') {
@@ -652,6 +675,8 @@ try {
         targetProcessKillRequested = $targetKillRequested
         targetProcessKilled = $targetWasKilled
         targetBackgroundConfirmed = $targetBackgroundConfirmed
+        waitPastScheduledDeadline = [bool]$WaitPastScheduledDeadline
+        scheduledDeadlineObserved = $scheduledDeadlineObserved
         sleptDuringDeadline = $sleptDuringDeadline
         secureKeyguardObservedAfterWake = $secureKeyguardObservedAfterWake
         manualUnlockTimeoutSeconds = $ManualUnlockTimeoutSeconds
@@ -742,6 +767,8 @@ try {
         targetProcessKilled = $targetWasKilled
         targetTerminationMethod = if ($targetWasStopped) { 'ForceStop' } elseif ($targetWasKilled) { 'AmKillBackgroundProcess' } else { $null }
         targetBackgroundConfirmed = $targetBackgroundConfirmed
+        waitPastScheduledDeadline = [bool]$WaitPastScheduledDeadline
+        scheduledDeadlineObserved = $scheduledDeadlineObserved
         sleptDuringDeadline = $sleptDuringDeadline
         secureKeyguardObservedAfterWake = $secureKeyguardObservedAfterWake
         manualUnlockTimeoutSeconds = $ManualUnlockTimeoutSeconds

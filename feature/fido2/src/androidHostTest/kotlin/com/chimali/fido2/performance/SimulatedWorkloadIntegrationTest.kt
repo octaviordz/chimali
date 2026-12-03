@@ -108,6 +108,7 @@ class SimulatedWorkloadIntegrationTest {
                         SelectCredentialUseCase(),
                         crypto,
                         ClientDataHashService(),
+                        mockk(relaxed = true),
                     )
                 val options =
                     MakeCredentialOptions
