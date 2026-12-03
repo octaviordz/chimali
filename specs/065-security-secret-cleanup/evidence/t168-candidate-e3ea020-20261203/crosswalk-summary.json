@@ -19,5 +19,22 @@
       "path": "app/proguard-rules-diagnostic-vault.pro",
       "sha256": "b427fc93b51cdde16b039298f79296052e81c1eb359b2e604275fec94b629007"
     }
-  ]
+  ],
+  "candidate_coverage": {
+    "run_id": "67bfde68-3c5e-452c-a589-81780c0183b6",
+    "capture": "Complete",
+    "tests": "Passed",
+    "suites": 303,
+    "test_count": 1936,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "decision": "Passed",
+    "floors": "Passed",
+    "regression": "Passed",
+    "comparison_compatibility": "Compatible",
+    "comparison_only": true,
+    "promotion_eligible": false,
+    "repository_instruction_percent": "68.288"
+  }
 }

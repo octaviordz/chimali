@@ -9,5 +9,4 @@ The application/build source comparison (`app/src`, `core`, `feature`, `macroben
 
 The e3 candidate source inventory adds this file as a candidate-only review row and refreshes the complete 347-row template. The refreshed 348-row template has 345 unchanged source paths, two removed historical paths, and the new diagnostic configuration row. The exact removed paths are in `crosswalk-summary.json`.
 
-The candidate comparison, runtime, and heap captures were not rerun at e3. Their original candidate identity remains 9ff951cd. This delta summary does not transfer those results; the independent reviewer must decide, row by row, whether an earlier artifact applies to e3.
-
+The candidate coverage capture and canonical comparison have now been rerun on exact e3 and are documented in `coverage-comparison.md`. Runtime and heap captures remain bound to 9ff951cd; those prior results are not transferred. The independent reviewer must decide, row by row, whether prior runtime/heap artifacts apply to e3.

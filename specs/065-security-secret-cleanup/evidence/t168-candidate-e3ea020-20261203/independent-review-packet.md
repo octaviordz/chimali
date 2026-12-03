@@ -8,14 +8,15 @@
 - Candidate is the exact committed tree above. The current remediation branch may contain later packet/evidence commits; review the frozen commit, not the branch tip.
 - The only application/build source difference from candidate `9ff951cd194e9883a97ab763e7f89abd9a3bc3e9` is `app/proguard-rules-diagnostic-vault.pro`. It adds R8 keeps for synthetic instrumentation linkage in `diagnosticRelease`. Ordinary `release` does not load this file. The detailed report identifies the resulting test scope and limitations.
 
-This packet requests a fresh, exact-candidate security review of all 348 crosswalk rows. The older candidate packet and its coverage, runtime, and heap evidence remain intact at `../t168-candidate-9ff951cd-20261203/`; they are prior-candidate evidence and do not automatically carry forward. The reviewer must inspect the e3 source delta, verify which earlier artifacts are applicable to e3, and leave unsupported rows unresolved.
+This packet requests a fresh, exact-candidate security review of all 348 crosswalk rows. The older candidate packet and its runtime and heap evidence remain intact at `../t168-candidate-9ff951cd-20261203/`; those remain prior-candidate evidence and do not automatically carry forward. Exact e3 coverage capture and canonical comparison are now included in `coverage-comparison.md` and `candidate-run/`; only the coverage result is candidate-bound to e3. The reviewer must inspect the e3 source delta, verify which earlier artifacts are applicable to e3, and leave unsupported rows unresolved.
 
 ## Candidate-bound artifacts
 
 - `t168-candidate-source-inventory-e3ea020.json` — refreshed to e3 commit/tree and extended with the newly introduced diagnostic R8 file; 732 files and 638 usages.
 - `t168-independent-review-response-template.csv` — 348 rows, candidate source hashes refreshed from e3, including one new row for the diagnostic R8 seam. Reviewer fields are blank. Of the original source paths, 345 still exist with unchanged contents and two historical source paths remain removed; those rows have blank candidate hashes and must be resolved against the replacement paths and code, not silently passed.
 - `crosswalk-summary.json` — records the 348-row refresh, the exact two removed paths, and the candidate-only diagnostic R8 row.
-- `candidate-source-delta.md` — identifies the sole app/build source change from 9ff and explicitly leaves prior runtime/heap/coverage evidence bound to 9ff.
+- `candidate-source-delta.md` — identifies the sole app/build source change from 9ff and distinguishes the new e3 coverage result from prior-candidate runtime/heap evidence.
+- `coverage-comparison.md`, `candidate-run/`, and `canonical-comparison/` — exact e3 candidate capture and canonical comparison against the published transformed target; comparison-only, not integration acceptance.
 - `verify-review-packet.py` — verifies the frozen commit/tree, every refreshed inventory and row source hash, the blank reviewer fields, the removed-path set, both device reports, and the packet digest manifest.
 - [`diagnosticrelease-vault-wiring-20261203/README.md`](diagnosticrelease-vault-wiring-20261203/README.md) — five synthetic `VaultPasskeyWiringTest` cases passed on physical API 29 and API 35 ATD under the minified diagnostic variant.
 - The prior candidate evidence and the complete 9ff reviewer context are in `../t168-candidate-9ff951cd-20261203/independent-review-packet.md`. Reviewers should check its bundle manifest before relying on any prior artifact.
@@ -26,10 +27,9 @@ This packet requests a fresh, exact-candidate security review of all 348 crosswa
 2. Run `python verify-review-packet.py` from this directory. It must report zero errors. Do not modify the response template in place; return a completed copy and hash.
 3. Independently reassess every row. Complete all five reviewer fields: assertion adequacy, runtime applicability/evidence, heap applicability/evidence, disposition, and rationale. Explicitly state `Unresolved` if evidence is missing, not exact-candidate, or insufficient.
 4. Reassess prior concern areas listed in the 9ff packet: clipboard assertions/process termination; exceptional and cancellation cleanup; Bluetooth exception handling and legacy-module relevance; report attribution; inventory descriptions/source paths; FIDO hmac-secret/signing; Vault deletion; and the removed `:core:bluetooth` treatment.
-5. Review the candidate-bound diagnostic run narrowly. It does not establish production signing/R8, secure erasure, platform/provider/native absence, OEM behavior, or release readiness. Do not infer that the earlier 9ff coverage or heap analysis was rerun on e3.
+5. Review the exact e3 coverage capture and canonical comparison in `coverage-comparison.md`, including its comparison-only status and cleanup warning. Review the candidate-bound diagnostic run narrowly. Neither establishes production signing/R8, secure erasure, platform/provider/native absence, OEM behavior, or release readiness. The earlier 9ff runtime and heap analyses were not rerun on e3.
 6. Return the completed response CSV and a dated review record naming reviewer/role, exact candidate, overall disposition, rationale, accepted limitations, prior-concern outcomes, and both artifact hashes.
 
 ## Current disposition
 
-No e3 reviewer response is recorded in this packet. The earlier 9ff response template was also blank. T168 remains open and unchecked. Production signing/R8, hosted integration, and the listed runtime/heap limitations remain unresolved pending evidence and independent review.
-
+The e3 candidate capture and canonical comparison pass collection, test, floor, compatibility, and regression gates; the verifier explicitly marks the result comparison-only and not promotion eligible. No e3 reviewer response is recorded in this packet. T168 remains open and unchecked pending the 348-row independent review, reviewer applicability decisions for prior runtime/heap evidence, and the remaining production/hosted/platform limitations.

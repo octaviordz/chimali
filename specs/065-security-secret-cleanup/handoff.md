@@ -1,3 +1,27 @@
+# T168 handoff — current checkpoint (2026-12-03)
+
+## Current candidate and comparison
+
+- Active worktree: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`. Keep this worktree and the trusted harness until independent review and evidence follow-up are complete.
+- Frozen source candidate: `e3ea020ad9e2610af0a0d21e9754615f0ec18751`, tree `53b4aa7e157181780fe75cd285e9dd16c8838448`. No source edits were made after this candidate commit.
+- Exact e3 capture: run `67bfde68-3c5e-452c-a589-81780c0183b6`; 303 suites / 1,936 tests, complete/passed, no failures/errors. Four skips are in the optional `required=false` LeakCanary suite.
+- Canonical comparison passed collection, test, floors, compatibility, and regression checks against published transformed target run `5826020c-430c-4dc2-82cd-3bee8014a5ae`; repository instruction coverage 68.288%. Live `origin/main` remained `f1fd56baf8641cea99edc7fafa8725fdda21044c`.
+- This is comparison-only. `promotion_eligible=false`; integration is Unverified; publication is Pending. A run-as cleanup warning (`unknown package: com.chimali.fido2.test`) is recorded.
+
+## Candidate review packet
+
+- Packet: `specs/065-security-secret-cleanup/evidence/t168-candidate-e3ea020-20261203/independent-review-packet.md`.
+- Full capture, comparison receipt, resolver output, and per-file SHA-256 manifest are in the same candidate packet. `python verify-review-packet.py` passed with 3,681 manifest entries and zero errors.
+- The 348-row response template has blank reviewer fields. The independent reviewer still needs to assess all rows, prior runtime/heap evidence applicability, and the known security concerns. Do not mark T168 complete.
+- Candidate-specific diagnosticRelease wiring reports are included. They do not establish production signing/R8, secure erasure, OEM/provider/native behavior, hosted integration, or release readiness.
+- The prior 9ff runtime/heap evidence remains bound to 9ff; reviewer must make row-specific applicability decisions for e3.
+
+## Next actions
+
+1. Send the e3 packet to the independent security reviewer; receive a separately completed 348-row response and dated disposition bound to e3 commit/tree.
+2. Validate reviewer artifact hashes and each required field, record accepted limitations and unresolved rows, and update the evidence index/tasks without changing reviewer-authored decisions.
+3. Keep T168 open until the independent review and all remaining implementation/evidence gates are genuinely complete.
+
 # Handoff — Feature 065 Secret Cleanup
 
 ## T168 remediation checkpoint — 2026-11-30

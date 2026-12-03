@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Fido2Exception.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.domain.exception</a> &gt; <span class="el_source">Fido2Exception.kt</span></div><h1>Fido2Exception.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.domain.exception
+
+/**
+ * Sealed hierarchy of all FIDO2 authenticator exceptions.
+ *
+ * Naming convention: every leaf class is a direct companion to the operation that fails.
+ * The [errorCode] is a stable machine-readable identifier used for logging and CTAP2 error mapping.
+ */
+<span class="pc" id="L9">sealed class Fido2Exception(</span>
+    message: String,
+<span class="nc" id="L11">    cause: Throwable? = null,</span>
+<span class="pc" id="L12">    val errorCode: String? = null,</span>
+<span class="pc" id="L13">) : Exception(message, cause) {</span>
+    // ── Cryptographic ─────────────────────────────────────────────────────────
+
+<span class="fc" id="L16">    class CryptographicException(</span>
+        message: String,
+<span class="fc" id="L18">        cause: Throwable? = null,</span>
+<span class="fc" id="L19">    ) : Fido2Exception(message, cause, &quot;CRYPTO_ERROR&quot;)</span>
+
+<span class="nc" id="L21">    class KeyGenerationException(</span>
+        message: String,
+<span class="nc" id="L23">        cause: Throwable? = null,</span>
+<span class="nc" id="L24">    ) : Fido2Exception(message, cause, &quot;KEY_GEN_ERROR&quot;)</span>
+
+    /** Legacy key-generation alias retained for compatibility; also used by RegisterCredentialUseCase. */
+<span class="fc" id="L27">    class KeyGenerationFailed(</span>
+        message: String,
+<span class="fc" id="L29">        cause: Throwable? = null,</span>
+<span class="fc" id="L30">    ) : Fido2Exception(message, cause, &quot;KEY_GEN_FAILED&quot;)</span>
+
+<span class="nc" id="L32">    class SignatureException(</span>
+        message: String,
+<span class="nc" id="L34">        cause: Throwable? = null,</span>
+<span class="nc" id="L35">    ) : Fido2Exception(message, cause, &quot;SIGNATURE_ERROR&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="nc" id="L38">    class SignatureFailed(</span>
+        message: String,
+<span class="nc" id="L40">        cause: Throwable? = null,</span>
+<span class="nc" id="L41">    ) : Fido2Exception(message, cause, &quot;SIGNATURE_FAILED&quot;)</span>
+
+    /** Used by Fido2CryptoService / GetAssertionUseCase for HDK-based signing failures. */
+<span class="fc" id="L44">    class SigningFailed(</span>
+        message: String,
+<span class="fc" id="L46">        cause: Throwable? = null,</span>
+<span class="fc" id="L47">    ) : Fido2Exception(message, cause, &quot;SIGNING_FAILED&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="nc" id="L50">    class SignatureVerificationFailed(</span>
+        message: String,
+<span class="nc" id="L52">        cause: Throwable? = null,</span>
+<span class="nc" id="L53">    ) : Fido2Exception(message, cause, &quot;SIGNATURE_VERIFY_FAILED&quot;)</span>
+
+<span class="fc" id="L55">    class UnsupportedAlgorithmException(</span>
+        message: String,
+<span class="fc" id="L57">        cause: Throwable? = null,</span>
+<span class="fc" id="L58">    ) : Fido2Exception(message, cause, &quot;UNSUPPORTED_ALGORITHM&quot;)</span>
+
+    /** Legacy key-generation alias retained for compatibility; also used by RegisterCredentialUseCase. */
+<span class="fc" id="L61">    @Suppress(&quot;UNUSED_PARAMETER&quot;)</span>
+<span class="fc" id="L62">    class UnsupportedAlgorithm(</span>
+        algorithm: String,
+<span class="fc" id="L64">        cause: Throwable? = null,</span>
+<span class="fc" id="L65">    ) : Fido2Exception(&quot;Unsupported algorithm&quot;, cause, &quot;UNSUPPORTED_ALGORITHM&quot;)</span>
+
+    /** Used by RegisterCredentialUseCase. */
+<span class="fc" id="L68">    @Suppress(&quot;UNUSED_PARAMETER&quot;)</span>
+<span class="fc" id="L69">    class UnsupportedCurve(</span>
+        curve: String,
+<span class="fc" id="L71">        cause: Throwable? = null,</span>
+<span class="fc" id="L72">    ) : Fido2Exception(&quot;Unsupported elliptic curve&quot;, cause, &quot;UNSUPPORTED_CURVE&quot;)</span>
+
+    // ── Key Storage ───────────────────────────────────────────────────────────
+
+<span class="nc" id="L76">    class KeyStoreException(</span>
+        message: String,
+<span class="nc" id="L78">        cause: Throwable? = null,</span>
+<span class="nc" id="L79">    ) : Fido2Exception(message, cause, &quot;KEYSTORE_ERROR&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="nc" id="L82">    class KeyStorageFailed(</span>
+        message: String,
+<span class="nc" id="L84">        cause: Throwable? = null,</span>
+<span class="nc" id="L85">    ) : Fido2Exception(message, cause, &quot;KEY_STORAGE_FAILED&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="fc" id="L88">    @Suppress(&quot;UNUSED_PARAMETER&quot;)</span>
+<span class="fc" id="L89">    class KeyNotFound(</span>
+        alias: String,
+<span class="fc" id="L91">        cause: Throwable? = null,</span>
+<span class="fc" id="L92">    ) : Fido2Exception(&quot;Key not found&quot;, cause, &quot;KEY_NOT_FOUND&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="nc" id="L95">    class KeyDeletionFailed(</span>
+        message: String,
+<span class="nc" id="L97">        cause: Throwable? = null,</span>
+<span class="nc" id="L98">    ) : Fido2Exception(message, cause, &quot;KEY_DELETION_FAILED&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="nc" id="L101">    class KeyRotationFailed(</span>
+        message: String,
+<span class="nc" id="L103">        cause: Throwable? = null,</span>
+<span class="nc" id="L104">    ) : Fido2Exception(message, cause, &quot;KEY_ROTATION_FAILED&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="nc" id="L107">    class KeyDerivationFailed(</span>
+        message: String,
+<span class="nc" id="L109">        cause: Throwable? = null,</span>
+<span class="nc" id="L110">    ) : Fido2Exception(message, cause, &quot;KEY_DERIVATION_FAILED&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="nc" id="L113">    class KeyCleanupFailed(</span>
+        message: String,
+<span class="nc" id="L115">        cause: Throwable? = null,</span>
+<span class="nc" id="L116">    ) : Fido2Exception(message, cause, &quot;KEY_CLEANUP_FAILED&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="nc" id="L119">    class KeyExportFailed(</span>
+        message: String,
+<span class="nc" id="L121">        cause: Throwable? = null,</span>
+<span class="nc" id="L122">    ) : Fido2Exception(message, cause, &quot;KEY_EXPORT_FAILED&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="nc" id="L125">    class KeyImportFailed(</span>
+        message: String,
+<span class="nc" id="L127">        cause: Throwable? = null,</span>
+<span class="nc" id="L128">    ) : Fido2Exception(message, cause, &quot;KEY_IMPORT_FAILED&quot;)</span>
+
+    // ── Encryption / Decryption ───────────────────────────────────────────────
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="nc" id="L133">    class EncryptionFailed(</span>
+        message: String,
+<span class="nc" id="L135">        cause: Throwable? = null,</span>
+<span class="nc" id="L136">    ) : Fido2Exception(message, cause, &quot;ENCRYPTION_FAILED&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="nc" id="L139">    class DecryptionFailed(</span>
+        message: String,
+<span class="nc" id="L141">        cause: Throwable? = null,</span>
+<span class="nc" id="L142">    ) : Fido2Exception(message, cause, &quot;DECRYPTION_FAILED&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="nc" id="L145">    class InvalidEncryptedData(</span>
+        message: String,
+<span class="nc" id="L147">        cause: Throwable? = null,</span>
+<span class="nc" id="L148">    ) : Fido2Exception(message, cause, &quot;INVALID_ENCRYPTED_DATA&quot;)</span>
+
+    /** Legacy crypto-service alias retained for compatibility. */
+<span class="fc" id="L151">    @Suppress(&quot;UNUSED_PARAMETER&quot;)</span>
+<span class="fc" id="L152">    class RpIdMismatch(</span>
+        expected: String,
+        actual: String,
+<span class="fc" id="L155">        cause: Throwable? = null,</span>
+<span class="fc" id="L156">    ) : Fido2Exception(&quot;RP-ID mismatch&quot;, cause, &quot;RP_ID_MISMATCH&quot;)</span>
+
+    // ── Database / Storage ────────────────────────────────────────────────────
+
+<span class="nc" id="L160">    class StorageException(</span>
+        message: String,
+<span class="nc" id="L162">        cause: Throwable? = null,</span>
+<span class="nc" id="L163">    ) : Fido2Exception(message, cause, &quot;STORAGE_ERROR&quot;)</span>
+
+<span class="nc" id="L165">    class DatabaseException(</span>
+        message: String,
+<span class="nc" id="L167">        cause: Throwable? = null,</span>
+<span class="nc" id="L168">    ) : Fido2Exception(message, cause, &quot;DATABASE_ERROR&quot;)</span>
+
+    // ── Credential lifecycle ──────────────────────────────────────────────────
+
+<span class="fc" id="L172">    class CredentialException(</span>
+        message: String,
+<span class="fc" id="L174">        cause: Throwable? = null,</span>
+<span class="fc" id="L175">    ) : Fido2Exception(message, cause, &quot;CREDENTIAL_ERROR&quot;)</span>
+
+<span class="fc" id="L177">    @Suppress(&quot;UNUSED_PARAMETER&quot;)</span>
+<span class="fc" id="L178">    class CredentialNotFoundException(</span>
+        credentialId: String,
+<span class="fc" id="L180">        cause: Throwable? = null,</span>
+<span class="fc" id="L181">    ) : Fido2Exception(&quot;Credential not found&quot;, cause, &quot;CREDENTIAL_NOT_FOUND&quot;)</span>
+
+<span class="fc" id="L183">    @Suppress(&quot;UNUSED_PARAMETER&quot;)</span>
+<span class="fc" id="L184">    class DuplicateCredentialException(</span>
+        rpId: String,
+<span class="fc" id="L186">        cause: Throwable? = null,</span>
+<span class="fc" id="L187">    ) : Fido2Exception(&quot;Duplicate credential for RP&quot;, cause, &quot;DUPLICATE_CREDENTIAL&quot;)</span>
+
+    /** Alias used by CredentialRepositoryImpl / RegisterCredentialUseCase. */
+<span class="fc" id="L190">    class CredentialStorageFailed(</span>
+        message: String,
+<span class="fc" id="L192">        cause: Throwable? = null,</span>
+<span class="fc" id="L193">    ) : Fido2Exception(message, cause, &quot;CREDENTIAL_STORAGE_FAILED&quot;)</span>
+
+    /** Alias used by CredentialRepositoryImpl. */
+<span class="fc" id="L196">    @Suppress(&quot;UNUSED_PARAMETER&quot;)</span>
+<span class="fc" id="L197">    class CredentialNotFound(</span>
+        credentialId: String,
+<span class="fc" id="L199">        cause: Throwable? = null,</span>
+<span class="fc" id="L200">    ) : Fido2Exception(&quot;Credential not found&quot;, cause, &quot;CREDENTIAL_NOT_FOUND&quot;)</span>
+
+    /** Alias used by CredentialRepositoryImpl. */
+<span class="nc" id="L203">    class CredentialUpdateFailed(</span>
+        message: String,
+<span class="nc" id="L205">        cause: Throwable? = null,</span>
+<span class="nc" id="L206">    ) : Fido2Exception(message, cause, &quot;CREDENTIAL_UPDATE_FAILED&quot;)</span>
+
+    /** Alias used by CredentialRepositoryImpl. */
+<span class="nc" id="L209">    class CredentialDeletionFailed(</span>
+        message: String,
+<span class="nc" id="L211">        cause: Throwable? = null,</span>
+<span class="nc" id="L212">    ) : Fido2Exception(message, cause, &quot;CREDENTIAL_DELETION_FAILED&quot;)</span>
+
+    /** Alias used by CredentialRepositoryImpl. */
+<span class="nc" id="L215">    class CredentialCleanupFailed(</span>
+        message: String,
+<span class="nc" id="L217">        cause: Throwable? = null,</span>
+<span class="nc" id="L218">    ) : Fido2Exception(message, cause, &quot;CREDENTIAL_CLEANUP_FAILED&quot;)</span>
+
+    /** Alias used by CredentialRepositoryImpl / RegisterCredentialUseCase. */
+<span class="fc" id="L221">    class CredentialCreationNotAllowed(</span>
+        message: String,
+<span class="fc" id="L223">        cause: Throwable? = null,</span>
+<span class="fc" id="L224">    ) : Fido2Exception(message, cause, &quot;CREDENTIAL_CREATION_NOT_ALLOWED&quot;)</span>
+
+    /** Alias used by RegisterCredentialUseCase. */
+<span class="nc" id="L227">    class CredentialGenerationFailed(</span>
+        message: String,
+<span class="nc" id="L229">        cause: Throwable? = null,</span>
+<span class="nc" id="L230">    ) : Fido2Exception(message, cause, &quot;CREDENTIAL_GENERATION_FAILED&quot;)</span>
+
+    /** Alias used by CredentialRepositoryImpl. */
+<span class="fc" id="L233">    class TooManyCredentials(</span>
+<span class="fc" id="L234">        val limit: Int,</span>
+<span class="fc" id="L235">        cause: Throwable? = null,</span>
+<span class="fc" id="L236">    ) : Fido2Exception(&quot;Credential limit exceeded: max=$limit&quot;, cause, &quot;TOO_MANY_CREDENTIALS&quot;)</span>
+
+    // ── Relying Party ─────────────────────────────────────────────────────────
+
+<span class="nc" id="L240">    class RelyingPartyException(</span>
+        message: String,
+<span class="nc" id="L242">        cause: Throwable? = null,</span>
+<span class="nc" id="L243">    ) : Fido2Exception(message, cause, &quot;RP_ERROR&quot;)</span>
+
+    /** Alias used by CredentialRepositoryImpl. */
+<span class="fc" id="L246">    @Suppress(&quot;UNUSED_PARAMETER&quot;)</span>
+<span class="fc" id="L247">    class RelyingPartyBlocked(</span>
+        rpId: String,
+<span class="fc" id="L249">        cause: Throwable? = null,</span>
+<span class="fc" id="L250">    ) : Fido2Exception(&quot;Relying party is blocked&quot;, cause, &quot;RP_BLOCKED&quot;)</span>
+
+    /** Alias used by CredentialRepositoryImpl. */
+<span class="fc" id="L253">    class RelyingPartyUpdateFailed(</span>
+        message: String,
+<span class="fc" id="L255">        cause: Throwable? = null,</span>
+<span class="fc" id="L256">    ) : Fido2Exception(message, cause, &quot;RP_UPDATE_FAILED&quot;)</span>
+
+    // ── User Consent ──────────────────────────────────────────────────────────
+
+    /** Alias used by GetUserConsentUseCase / RegisterCredentialUseCase. */
+<span class="fc" id="L261">    class ConsentStorageFailed(</span>
+        message: String,
+<span class="fc" id="L263">        cause: Throwable? = null,</span>
+<span class="fc" id="L264">    ) : Fido2Exception(message, cause, &quot;CONSENT_STORAGE_FAILED&quot;)</span>
+
+    /** Alias used by CredentialRepositoryImpl. */
+<span class="nc" id="L267">    class ConsentDeletionFailed(</span>
+        message: String,
+<span class="nc" id="L269">        cause: Throwable? = null,</span>
+<span class="nc" id="L270">    ) : Fido2Exception(message, cause, &quot;CONSENT_DELETION_FAILED&quot;)</span>
+
+    /** Alias used by GetUserConsentUseCase. */
+<span class="nc" id="L273">    class ConsentOperationFailed(</span>
+        message: String,
+<span class="nc" id="L275">        cause: Throwable? = null,</span>
+<span class="nc" id="L276">    ) : Fido2Exception(message, cause, &quot;CONSENT_OPERATION_FAILED&quot;)</span>
+
+    /** Alias used by RegisterCredentialUseCase. */
+<span class="fc" id="L279">    class ConsentDenied(</span>
+        message: String,
+<span class="fc" id="L281">        cause: Throwable? = null,</span>
+<span class="fc" id="L282">    ) : Fido2Exception(message, cause, &quot;CONSENT_DENIED&quot;)</span>
+
+    // ── User Verification ─────────────────────────────────────────────────────
+
+<span class="fc" id="L286">    class UserVerificationException(</span>
+        message: String,
+<span class="fc" id="L288">        cause: Throwable? = null,</span>
+<span class="fc" id="L289">    ) : Fido2Exception(message, cause, &quot;USER_VERIFICATION_ERROR&quot;)</span>
+
+    /** Alias used by GetUserConsentUseCase / RegisterCredentialUseCase. */
+<span class="fc" id="L292">    class UserVerificationFailed(</span>
+        message: String,
+<span class="fc" id="L294">        cause: Throwable? = null,</span>
+<span class="fc" id="L295">    ) : Fido2Exception(message, cause, &quot;USER_VERIFICATION_FAILED&quot;)</span>
+
+    /** Alias used by GetUserConsentUseCase / RegisterCredentialUseCase. */
+<span class="fc" id="L298">    class NoVerificationMethodAvailable(</span>
+<span class="pc" id="L299">        override val message: String = &quot;No applicable user verification method&quot;,</span>
+<span class="fc" id="L300">    ) : Fido2Exception(message, null, &quot;NO_VERIFICATION_METHOD&quot;)</span>
+
+<span class="fc" id="L302">    class InvalidParameter(</span>
+        message: String,
+<span class="fc" id="L304">        cause: Throwable? = null,</span>
+<span class="fc" id="L305">    ) : Fido2Exception(message, cause, &quot;INVALID_PARAMETER&quot;)</span>
+
+<span class="fc" id="L307">    class MissingParameterException(</span>
+        message: String,
+<span class="fc" id="L309">        cause: Throwable? = null,</span>
+<span class="fc" id="L310">    ) : Fido2Exception(message, cause, &quot;MISSING_PARAMETER&quot;)</span>
+
+<span class="fc" id="L312">    class InvalidFormatException(</span>
+        message: String,
+<span class="fc" id="L314">        cause: Throwable? = null,</span>
+<span class="fc" id="L315">    ) : Fido2Exception(message, cause, &quot;INVALID_FORMAT&quot;)</span>
+
+<span class="nc" id="L317">    class BiometricException(</span>
+        message: String,
+<span class="nc" id="L319">        cause: Throwable? = null,</span>
+<span class="nc" id="L320">    ) : Fido2Exception(message, cause, &quot;BIOMETRIC_ERROR&quot;)</span>
+
+<span class="nc" id="L322">    class DeviceLockException(</span>
+        message: String,
+<span class="nc" id="L324">        cause: Throwable? = null,</span>
+<span class="nc" id="L325">    ) : Fido2Exception(message, cause, &quot;DEVICE_LOCK_ERROR&quot;)</span>
+
+    // ── Registration / Authentication ─────────────────────────────────────────
+
+    /** Alias used by RegisterCredentialUseCase. */
+<span class="fc" id="L330">    class RegistrationFailed(</span>
+        message: String,
+<span class="fc" id="L332">        cause: Throwable? = null,</span>
+<span class="fc" id="L333">    ) : Fido2Exception(message, cause, &quot;REGISTRATION_FAILED&quot;)</span>
+
+    /** Alias used by GetAssertionUseCase. */
+<span class="nc" id="L336">    class AuthenticationFailed(</span>
+        message: String,
+<span class="nc" id="L338">        cause: Throwable? = null,</span>
+<span class="nc" id="L339">    ) : Fido2Exception(message, cause, &quot;AUTHENTICATION_FAILED&quot;)</span>
+
+<span class="nc" id="L341">    class AuthenticationException(</span>
+        message: String,
+<span class="nc" id="L343">        cause: Throwable? = null,</span>
+<span class="nc" id="L344">    ) : Fido2Exception(message, cause, &quot;AUTH_ERROR&quot;)</span>
+
+    // ── Transport / Bluetooth ─────────────────────────────────────────────────
+
+<span class="fc" id="L348">    class TransportException(</span>
+        message: String,
+<span class="fc" id="L350">        cause: Throwable? = null,</span>
+<span class="fc" id="L351">    ) : Fido2Exception(message, cause, &quot;TRANSPORT_ERROR&quot;)</span>
+
+<span class="fc" id="L353">    open class BluetoothException(</span>
+        message: String,
+<span class="fc" id="L355">        cause: Throwable? = null,</span>
+<span class="fc" id="L356">    ) : Fido2Exception(message, cause, &quot;BLUETOOTH_ERROR&quot;)</span>
+
+<span class="fc" id="L358">    class BluetoothPermissionDenied(</span>
+        message: String,
+<span class="fc" id="L360">        cause: Throwable? = null,</span>
+<span class="fc" id="L361">    ) : BluetoothException(message, cause)</span>
+
+<span class="fc" id="L363">    class ConnectionException(</span>
+        message: String,
+<span class="fc" id="L365">        cause: Throwable? = null,</span>
+<span class="fc" id="L366">    ) : Fido2Exception(message, cause, &quot;CONNECTION_ERROR&quot;)</span>
+
+    // ── Security ──────────────────────────────────────────────────────────────
+
+<span class="nc" id="L370">    class SecurityException(</span>
+        message: String,
+<span class="nc" id="L372">        cause: Throwable? = null,</span>
+<span class="nc" id="L373">    ) : Fido2Exception(message, cause, &quot;SECURITY_ERROR&quot;)</span>
+
+<span class="nc" id="L375">    class TamperException(</span>
+        message: String,
+<span class="nc" id="L377">        cause: Throwable? = null,</span>
+<span class="nc" id="L378">    ) : Fido2Exception(message, cause, &quot;TAMPER_ERROR&quot;)</span>
+
+    // ── Repository Stats ──────────────────────────────────────────────────────
+
+    /** Used by CredentialRepositoryImpl. */
+<span class="nc" id="L383">    class RepositoryStatistics(</span>
+        message: String,
+<span class="nc" id="L385">        cause: Throwable? = null,</span>
+<span class="nc" id="L386">    ) : Fido2Exception(message, cause, &quot;REPO_STATS_ERROR&quot;)</span>
+
+    // ── Protocol ──────────────────────────────────────────────────────────────
+
+    /** Used by HidReportParser for framing/protocol-level errors. */
+<span class="fc" id="L391">    class ProtocolException(</span>
+        message: String,
+<span class="fc" id="L393">        cause: Throwable? = null,</span>
+<span class="fc" id="L394">    ) : Fido2Exception(message, cause, &quot;PROTOCOL_ERROR&quot;)</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
