@@ -86,7 +86,7 @@ Do not infer a production signing/R8, cross-OEM, physical-device, native/provide
 
 1. Check out candidate commit 9ff951cd194e9883a97ab763e7f89abd9a3bc3e9 and confirm tree f22c9ac3bc5a7dded22b2fc1c13273d9eaf77a1c.
 2. Verify SHA256SUMS.txt, then run python verify-packet.py from this packet's repository checkout and python verify-candidate-source-inventory.py. Confirm the decision/run and target provenance digests above.
-3. Independently inspect candidate source, the 347-row template and supporting evidence, including `heap-api29-api35-20261203/`. Decide row by row whether the five synthetic lifecycle cohorts apply; record all five reviewer columns for every row, and state Unresolved where evidence is absent, out of scope, or too weak.
+3. Independently inspect candidate source, the 347-row template and supporting evidence, including `heap-api29-api35-20261203/` and its `heap-evidence-row-map.csv` navigation aid. Treat the map as an author pointer only, decide row by row whether any evidence applies; record all five reviewer columns for every row, and state Unresolved where evidence is absent, out of scope, or too weak.
 4. Add a dated reviewer record with reviewer name/role, exact candidate identity, overall disposition, rationale, accepted limitations, and explicit statuses for the prior concern areas. Keep integration/release acceptance separate.
 5. Return the completed response file and review record with SHA-256 digests. Do not modify the original template or imply that the older candidate review carries forward.
 
@@ -100,7 +100,7 @@ Do not infer a production signing/R8, cross-OEM, physical-device, native/provide
 - source-inventory-delta-from-prior-candidate.csv — prior-to-current candidate security-inventory path/hash changes.
 - comparison-provenance.json, baseline-resolution*.json, coverage-tooling-sha256.txt — portable comparison provenance and trusted tooling identity.
 - coverage-policy-validation.md and coverage-policy-tests.log — 580 passing policy fixtures; removed-module-proof-verification.json — direct target-bound proof validation.
-- heap-api29-api35-20261203/ — candidate-bound synthetic heap supplement; raw HPROFs remain outside Git under restricted access.
+- heap-api29-api35-20261203/ — candidate-bound synthetic heap supplement, row navigation aid, digest manifest and sanitized per-dump reports; raw HPROFs remain outside Git under restricted access.
 - SHA256SUMS.txt — packet file digests, excluding itself.
 
 

@@ -32,6 +32,8 @@ Across both devices, every cohort showed the expected synthetic values reachable
 
 At each captured disposal/deletion checkpoint and every terminal checkpoint, the inspector found zero sensitive synthetic matches reachable from the enumerated strong roots. However, terminal dumps still contain unrooted synthetic marker matches in every cohort: the match totals are shown in the table. These matches have unknown origin and no reported strong-root path. Vault deletion also has unrooted marker matches in both baseline dumps (9 each), so those post-deletion match counts cannot be attributed to a retained production object. This evidence supports only the narrower finding that the tested synthetic values were no longer strongly reachable through the inspector's enumerated managed-heap edges at those checkpoints.
 
+
+`heap-evidence-row-map.csv` is an author-prepared navigation aid linking 15 related inventory usage IDs to the candidate-bound synthetic cohorts. It records source identity and explicit scope limits but makes no reviewer finding or disposition. It is not an exhaustive applicability decision: the reviewer still assesses all 347 rows independently, may reject any proposed relationship, and must leave unsupported evidence unresolved.
 ## Limits and review instructions
 
 - These are synthetic values in the `heapAudit` test variant; no real credentials or vault contents were used.
