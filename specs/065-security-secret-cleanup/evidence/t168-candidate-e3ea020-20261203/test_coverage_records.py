@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import importlib.util
+import copy
+import json
 import pathlib
 import unittest
 
@@ -199,6 +201,54 @@ class RemovedModuleBindingTests(unittest.TestCase):
         self.assertIn(
             "published transformed-target index identity mismatch",
             VERIFIER.validate_removed_module_binding(proof, index, manifest, inventory, counters),
+        )
+
+
+def heap_manifest() -> dict:
+    path = PACKET / "heap-api29-api35-20261203" / "heap-evidence-manifest.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+class HeapEvidenceValidationTests(unittest.TestCase):
+    def test_accepts_exact_candidate_heap_supplement(self) -> None:
+        manifest = heap_manifest()
+        self.assertEqual(
+            VERIFIER.validate_heap_manifest(manifest, PACKET / "heap-api29-api35-20261203"),
+            [],
+        )
+
+    def test_rejects_heap_candidate_identity_mismatch(self) -> None:
+        manifest = copy.deepcopy(heap_manifest())
+        manifest["candidate"]["tree"] = "0" * 40
+        self.assertIn(
+            "heap evidence candidate identity mismatch",
+            VERIFIER.validate_heap_manifest(manifest, PACKET / "heap-api29-api35-20261203"),
+        )
+
+    def test_rejects_incomplete_checkpoint_set(self) -> None:
+        manifest = copy.deepcopy(heap_manifest())
+        manifest["runs"][0]["checkpoints"].pop()
+        errors = VERIFIER.validate_heap_manifest(manifest, PACKET / "heap-api29-api35-20261203")
+        self.assertTrue(any("run or checkpoint count mismatch" in error for error in errors))
+
+    def test_rejects_altered_sanitized_report_digest(self) -> None:
+        manifest = copy.deepcopy(heap_manifest())
+        manifest["runs"][0]["checkpoints"][0]["inspectorOutputSha256"] = "0" * 64
+        self.assertTrue(
+            any(
+                "sanitized heap output digest mismatch" in error
+                for error in VERIFIER.validate_heap_manifest(
+                    manifest, PACKET / "heap-api29-api35-20261203"
+                )
+            )
+        )
+
+    def test_rejects_unverified_device_cleanup(self) -> None:
+        manifest = copy.deepcopy(heap_manifest())
+        manifest["postCaptureCleanup"]["devices"][0]["absenceVerified"] = False
+        self.assertIn(
+            "isolated heap audit package cleanup is not verified on both devices",
+            VERIFIER.validate_heap_manifest(manifest, PACKET / "heap-api29-api35-20261203"),
         )
 
 

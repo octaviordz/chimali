@@ -35,6 +35,16 @@
     "comparison_compatibility": "Compatible",
     "comparison_only": true,
     "promotion_eligible": false,
-    "repository_instruction_percent": "68.288"
+    "repository_instruction_percent": "68.288",
+    "heap_evidence": {
+      "path": "heap-api29-api35-20261203/README.md",
+      "runs": 10,
+      "checkpoints": 40,
+      "devices": [
+        "Mi A2 API 29",
+        "Android 15 API 35 ATD"
+      ],
+      "promotion_eligible": false
+    }
   }
 }

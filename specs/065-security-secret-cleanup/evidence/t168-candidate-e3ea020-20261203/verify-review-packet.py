@@ -7,6 +7,7 @@ import csv
 import hashlib
 import json
 import pathlib
+import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -171,6 +172,96 @@ def fail(message: str) -> None:
     raise ValueError(message)
 
 
+def validate_heap_manifest(manifest: dict, heap_dir: pathlib.Path) -> list[str]:
+    """Validate exact-candidate heap provenance and sanitized report bindings."""
+    errors: list[str] = []
+    if manifest.get("schema") != "chimali.t168.candidate-heap-evidence.v1":
+        errors.append("heap evidence schema mismatch")
+    candidate = manifest.get("candidate", {})
+    if candidate.get("commit") != CANDIDATE or candidate.get("tree") != TREE:
+        errors.append("heap evidence candidate identity mismatch")
+
+    capture = manifest.get("capture", {})
+    runs = manifest.get("runs", [])
+    expected_methods = {
+        "api29": {
+            "activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects",
+            "credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners",
+            "vaultRepositoryDeleteClearsSyntheticReturnedStateOwners",
+            "vaultDetailDisposalClearsSyntheticNoteAndStoredItemOwners",
+            "vaultPasswordAndCardDisposalClearsSyntheticPayloadOwners",
+        },
+        "api35": {
+            "activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects",
+            "credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners",
+            "vaultRepositoryDeleteClearsSyntheticReturnedStateOwners",
+            "vaultDetailDisposalClearsSyntheticNoteAndStoredItemOwners",
+            "vaultPasswordAndCardDisposalClearsSyntheticPayloadOwners",
+        },
+    }
+    seen: dict[str, set[str]] = {"api29": set(), "api35": set()}
+    checkpoint_count = 0
+    outputs: set[str] = set()
+    for run in runs:
+        device = run.get("device", {})
+        api = str(device.get("apiLevel", ""))
+        tag = "api29" if api == "29" else "api35" if api == "35" else ""
+        method = str(run.get("testMethod", "")).split("#")[-1]
+        if not tag or method not in expected_methods.get(tag, set()):
+            errors.append(f"unexpected heap run device or test: {run.get('runId')}")
+        elif method in seen[tag]:
+            errors.append(f"duplicate heap cohort: {tag}/{method}")
+        else:
+            seen[tag].add(method)
+        if run.get("instrumentationExitCode") != 0 or run.get("instrumentationResult") != "OK (1 test)":
+            errors.append(f"heap instrumentation did not pass: {run.get('runId')}")
+        if run.get("cleanupErrors") != 0:
+            errors.append(f"heap collector cleanup failed: {run.get('runId')}")
+        if not re.fullmatch(r"[0-9a-f]{64}", str(run.get("markerDictionarySha256", ""))):
+            errors.append(f"heap marker dictionary digest missing: {run.get('runId')}")
+        for stage in run.get("checkpoints", []):
+            checkpoint_count += 1
+            hprof = str(stage.get("hprofFile", ""))
+            output = str(stage.get("inspectorOutput", ""))
+            if not hprof.endswith(".hprof") or pathlib.PurePath(hprof).name != hprof:
+                errors.append(f"invalid raw HPROF path in manifest: {hprof}")
+            if pathlib.PurePosixPath(output).name != output or output in outputs:
+                errors.append(f"invalid or duplicate sanitized heap output path: {output}")
+            outputs.add(output)
+            if not re.fullmatch(r"[0-9a-f]{64}", str(stage.get("hprofSha256", ""))) or int(stage.get("hprofBytes", 0)) <= 0:
+                errors.append(f"raw HPROF digest or size missing: {hprof}")
+            if stage.get("markerDictionarySha256") != run.get("markerDictionarySha256"):
+                errors.append(f"marker dictionary binding mismatch: {hprof}")
+            if not re.fullmatch(r"[0-9a-f]{64}", str(stage.get("inspectorOutputSha256", ""))):
+                errors.append(f"sanitized output digest missing: {output}")
+            else:
+                output_path = heap_dir / output
+                if not output_path.is_file() or hashlib.sha256(output_path.read_bytes()).hexdigest() != stage.get("inspectorOutputSha256"):
+                    errors.append(f"sanitized heap output digest mismatch: {output}")
+
+    if len(runs) != 10 or any(seen[tag] != expected_methods[tag] for tag in expected_methods):
+        errors.append("heap evidence must contain the five expected cohorts on API 29 and API 35")
+    if checkpoint_count != 40 or capture.get("runCount") != 10 or capture.get("checkpointCount") != 40:
+        errors.append("heap evidence run or checkpoint count mismatch")
+    if capture.get("instrumentationPasses") != 10 or capture.get("instrumentationFailures") != 0 or capture.get("cleanupErrors") != 0:
+        errors.append("heap evidence pass or cleanup totals mismatch")
+    if capture.get("rawHprofFilesAreNotIncludedInGit") is not True:
+        errors.append("raw heap artifacts must remain outside Git")
+    if len(outputs) != 40 or {p.name for p in heap_dir.glob("*.heap-analysis.txt")} != outputs:
+        errors.append("sanitized heap output file set mismatch")
+    if list(heap_dir.glob("*.hprof")) or list(heap_dir.glob("*expected-markers*")):
+        errors.append("raw heap or marker dictionary was copied into the review packet")
+
+    cleanup = manifest.get("postCaptureCleanup", {})
+    packages = set(cleanup.get("isolatedPackages", []))
+    devices = cleanup.get("devices", [])
+    if packages != {"com.chimali.heapaudit", "com.chimali.heapaudit.test"} or len(devices) != 2 or any(
+        device.get("uninstalled") is not True or device.get("absenceVerified") is not True for device in devices
+    ):
+        errors.append("isolated heap audit package cleanup is not verified on both devices")
+    return errors
+
+
 def main() -> int:
     errors: list[str] = []
     resolved = git("rev-parse", CANDIDATE).decode().strip()
@@ -297,6 +388,34 @@ def main() -> int:
     ):
         errors.append("crosswalk summary candidate coverage disposition mismatch")
 
+    heap_manifest_path = PACKET / "heap-api29-api35-20261203" / "heap-evidence-manifest.json"
+    try:
+        heap_manifest = json.loads(heap_manifest_path.read_text(encoding="utf-8"))
+        errors.extend(validate_heap_manifest(heap_manifest, heap_manifest_path.parent))
+        for key, candidate_path in (
+            ("androidTestSource", "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt"),
+            ("captureScript", "tools/security/run-heap-capture.ps1"),
+        ):
+            fact = heap_manifest.get("deviceBuild", {}).get(key, {})
+            source = candidate_blob(candidate_path)
+            if source is None or hashlib.sha256(source).hexdigest() != fact.get("sha256"):
+                errors.append(f"heap evidence candidate source binding mismatch: {candidate_path}")
+        inspector_source = candidate_blob("tools/security/HeapMarkerInspector.java")
+        if inspector_source is None or hashlib.sha256(inspector_source).hexdigest() != heap_manifest.get("analysisTool", {}).get("source", {}).get("sha256"):
+            errors.append("heap evidence inspector source binding mismatch")
+        if not heap_manifest.get("analysisTool", {}).get("compiledClass", {}).get("sha256"):
+            errors.append("heap evidence compiled inspector identity is missing")
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"candidate heap evidence unreadable: {exc}")
+    heap_summary = coverage_summary.get("heap_evidence", {})
+    if (
+        heap_summary.get("path") != "heap-api29-api35-20261203/README.md"
+        or heap_summary.get("runs") != 10
+        or heap_summary.get("checkpoints") != 40
+        or heap_summary.get("promotion_eligible") is not False
+    ):
+        errors.append("crosswalk summary candidate heap disposition mismatch")
+
     manifest = PACKET / "SHA256SUMS.txt"
     listed: set[str] = set()
     for line in manifest.read_text(encoding="ascii").splitlines():
@@ -321,7 +440,8 @@ def main() -> int:
     print(
         f"candidate={CANDIDATE} tree={TREE} inventory=732 files/638 usages "
         f"review_rows=348 removed_paths=2 reviewer_fields=blank diagnostic_reports=2 "
-        f"coverage_run={RUN_ID} comparison=Passed comparison_only=true manifest_entries={len(listed)} errors=0"
+        f"coverage_run={RUN_ID} heap_runs=10 heap_checkpoints=40 comparison=Passed "
+        f"comparison_only=true manifest_entries={len(listed)} errors=0"
     )
     return 0
 
