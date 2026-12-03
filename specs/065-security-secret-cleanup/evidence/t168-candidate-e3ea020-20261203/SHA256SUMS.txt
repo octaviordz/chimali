@@ -63,7 +63,6 @@
 05177684803554d2fb0dd0616f30acb9ffa83da2b5c1585a97d22b9e5a46173c  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_common/com.chimali.core.clipboard/ClipboardError$PlatformError.html
 051a9ea929265830d5be06fcf86d4b0502be1a26f3256c5b9521a4aa0f9d50cb  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.feature.vault.internal.crypto/VaultCryptoServiceImpl.html
 0531cde20c627ce1b33310a66ddf81d461fcbfa3faf479826221664dd1a2f4b3  heap-api29-api35-20261203/e3b-api29-vault-detail-20261203_active.heap-analysis.txt
-053ca2b41f35d68e326f7b002911a2cf97ff9cedff3682f7ad541342759f45af  independent-review-packet.md
 05469dd5a6ffa759dba2cc74d4142b3282656fdb0e4590f73d2a6a8250cb36b1  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_domain/com.chimali.core.domain.eventsourcing/Snapshot$Companion.html
 05511fdc84da7c5432fd7b63fba30fadf31dcd76f9685fc53f7bde7d7d885416  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.core.clipboard/AndroidClipboardManagerService$copySensitiveData$2$2.html
 05651ff794f684dfa01d451e00ac8454aba9e774a594749d747f46631985e21f  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.presentation.ui/RegistrationProgressIndicator.kt.html
@@ -371,7 +370,6 @@
 18f29c3507485e2272974e3e47c1620b9c44fa65a9de98ddeef49aa59d9ea8b8  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.core.common.result/FunctionalCatching.kt.html
 18f921744b4e237b43512d951ec07d277d998c539b1053f5efae41cfc938a2ba  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/org.koin.ksp.generated/_KSP_ComChimaliCoreDomainTimeTimeProvider.html
 18fc469a9697c6a0e29fad31c22f6d8d9c962ae795ab3d08dd38457a178d8cb3  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.feature.vault.api/VaultIntent$LoadItems.html
-1902e5b61e7704d9361539b35ce43d51ff1bca73ad64d8767a0fb0036c8b5ee1  verify-review-packet.py
 19079a6294501c412b2ee6446ce73ac2d4b2b125ebecb898645fa47fd3213cc5  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.core.domain.valueobject/PasskeyId.kt.html
 1923a1f2d6cabd81521fdcaa3ab7f936bab0a0083d6db529dcbd8e61c135c145  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.domain.exception/Fido2Exception$KeyExportFailed.html
 195b724d4b831fded535e9873dc6d4bd72792efbb3e920387f4013569c5909b3  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/app/com.chimali.navigation/AppNavGraphKt$AppNavGraph$lambda$0$$inlined$map$1$2$1.html
@@ -677,6 +675,7 @@
 2bdaf75fc4ff77c347732f8d4006b3b3996db21c2252de285c056ca32c818e93  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.data.crypto/PublicKeyDecoder.kt.html
 2be4d698bb64f25e94f8c08399f66018e7c092947bc801acb3b918eb9a6580fc  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_common/org.koin.ksp.generated/index.source.html
 2beb101093ce9bd4a862792db12d9b5a9e93b6d246401cafdfa342166aa89e9f  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.service/Fido2TransportService$startTransport$1.html
+2befd8138de63191df7e9efa3e30a189aa07b6ad439b86e686ce5186fad70af8  heap-api29-api35-20261203/heap-evidence-row-map.csv
 2c1971a50ecaff6c3a21b11c66b6bf54be991dbb92523dad115e6f8ae598ee83  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.data.crypto/PublicKeyDecoder.html
 2c1ae9da959232ebc281525722a7b83d53c11d9e48808da4a1b2d2eefb85b4d8  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_vault/com.chimali.feature.vault.ui/PasswordDetailScreenKt$PasswordDetailScreen$2$1.html
 2c21935f8edd1ef7c92269cc19f2352ffd20f969220ba2531da859877e1bacd8  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.domain.model/AttestationObject.kt.html
@@ -759,6 +758,7 @@
 314617bbe2b9a96c9e43ac87b29ac09043eb4afa2bd839953140db11086d376f  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_domain/com.chimali.core.domain.repository/index.source.html
 314aa2975b04ee00e3ec5b6078491f6bcd2e013a79054067b37548c12971f10f  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.core.common.result/DomainError$CryptoError.html
 314c7a774a490075913bb51be7e322c7ac6bf4f1b3fea5140cd8771bdfcfbdd1  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.feature.vault.internal/VaultViewModel$loadItems$1.html
+315c6d016c67df3e5bf893cbc960694eae7fbba6a60a076cfd576d33ea42fab1  verify-review-packet.py
 31690faa93663aac73b11388d875e7340e1bef37248e6a1b55f34e29b1e5bec2  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.presentation.ui/UserVerificationPromptInfo.kt.html
 3172982d88905d50cfe52a23956123b773c8f286f5452f5539e6864ecc008771  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/org.koin.ksp.generated/_KSP_ComChimaliFido2DataRepositoryRelyingPartyRepositoryImpl.html
 31807bfd4c486ffc5e3348fa832209067f51ca365ebcae039bf064fb9dc4e862  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_domain/com.chimali.core.domain.eventsourcing.vault/VaultCommandKt.html
@@ -890,7 +890,6 @@
 39dc9b371eca53c58213b6d9ee85fb29d4f0eb8ef0f10a7e78ed32eafbbaf249  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.core.domain.eventsourcing.vault/VaultEventKt.html
 39dceb60e1c8ab41805d64560b3b15ad149ff3a5119f18e7ec3519547fa10baa  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.core.common.result/DomainError$NotFound.html
 39e3159ca64cb970b352f9b83a79ed0cfe4734ee3ad7bf062feab11695bcbbce  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.presentation.ui/LifecycleClearedStateKt.html
-39f6d66f620454bd370434105ad76d00d6356b76c4a6a184b43a2f2e2700cc02  heap-api29-api35-20261203/SHA256SUMS.txt
 3a0053f0cfdef3d1c7fb57e608a858fb6e2ffe8ecdd1dd6d1e3fe4b0b4dfde8e  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.presentation.ui/LifecycleClearedStateKt$collectAsStateWithLifecycleAndReset$1$1.html
 3a0471acb652edbee3ef46ee90df8e1c4881c5ada8667fd2c72b400701071a9e  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_domain/com.chimali.core.domain.di/DomainModule.kt.html
 3a05100a1247554997c681ac5b94ae65bd45c461b1c5f4f3cfba360308154383  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.presentation.management/CredentialListScreen.kt.html
@@ -968,7 +967,6 @@
 4052cd2d6783cbce3d6c267518b3b2aa10a08c88f4150248f784aa9cd59fced3  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.feature.vault.ui/CreditCardEntryScreenKt.html
 407101bece9ada449cde0c48c2bcd3f27b99bca44ad47350a7ec986eceaf05d3  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_domain/com.chimali.core.domain.eventsourcing/OptimisticConcurrencyException.html
 4079b2ab8fd52c1a430a64ec99c77eb997baa651f5dfda8eb0ec4495eb34d1b0  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.presentation.viewmodel/AuthenticationPromptViewModel$1.html
-4099e1cb85e7a07067339bc04553818a886b75fe65bb98a449b2087a78c1af0a  test_coverage_records.py
 40a19cffc4e3e6c0828ca13e9cae066b2ee308ef79b65fa05e8bb8c3b92f1f54  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_domain/org.koin.ksp.generated/_KSP_ComChimaliCoreDomainUsecasePasskeyCreatePasskeyUseCase.html
 40a4310773b55dfa09faefe971caa63bb91efcc177f422225f7e121da39f529c  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.domain.repository/TransportAvailability$Unavailable.html
 40a5405a5824292a9c39f9e497d23f45b9917c8b41af182720b7ed15e52e2405  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.domain.usecase/ConsentVerificationResult.html
@@ -1175,6 +1173,7 @@
 4fd33f9566c2219e93926ef9b5de801f4bebbf31dee311396869ce7a72f5a5a8  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.presentation.viewmodel/AuthenticationPromptViewModel.html
 4fd70a54005cac5a98702d030d1314193292e96ff20a843ca56101ce2de11dec  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.data.eventsourcing/StorageResult.kt.html
 4fe827d6fe4c40af7067f67eee3bc3fba83e1bf933912eec31d6b7b7daf706c8  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.presentation.viewmodel/AuthenticationState$AwaitingUserConsent.html
+4ff8269ae0990f8dfaa8ab6e1ac7a968ec1c78ecc42fa6459a8a4547e2085d5c  heap-api29-api35-20261203/SHA256SUMS.txt
 5001f7c0547b3875f8e72f95f5937426936de19d8210b6577ad83de5ebd070f1  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/org.koin.ksp.generated/_KSP_ComChimaliFido2PresentationViewmodelFido2HomeViewModel.html
 50075a9eaa575e3b42f39c47ceb2e4e9ff52d9c69a718bc3b760ec82d1e010fa  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.feature.vault.internal/VaultModuleKt.html
 50257f70adf3ebe4d18bb2432a61370dac06dad7a45f235c8e5f376081251ac3  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/app/jacoco-resources/source.gif
@@ -1412,6 +1411,7 @@
 61d39b660f9bc3e0b2609d74e8038a20c281005ca3ccb769a6ef68ca2708c49b  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.data.repository/UserConsentRepositoryImpl.kt.html
 61d9bd711720b06d5da0a697d352ed5b2fe8c8615e731e491608f6c40e48d76f  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.presentation.ui/PairedDevicesSectionKt.html
 61f52f0ed22c3f072ce864a392ebd766af81b67eb3ea37b564787cdd2bbca323  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.feature.vault.ui.model/LabelUiModel.html
+61f9b7eba5ca210f52bcc6a2f0e1f3fecf5f6feccf6101feb9028dd1d7b58e30  crosswalk-summary.json
 6212c8dcaf961e604c34d556c2960599df2a769a96b72397dfc7a7a880181aa5  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.data.transport/BleAdvertiserController$DefaultImpls.html
 623c6434b8f97232604c8e6b1d5b44289cfd8f1169c591755cd761cfc0af8ee2  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.data.eventsourcing/PasskeySnapshotRepositoryImpl$Companion.html
 62629584021c59e74ebdc5bf536a50faa4fd4b14e0f8b7b9cd63838cce539208  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_vault/com.chimali.feature.vault.ui/CreditCardEntryScreenKt$CreditCardEntryScreen$6$2$1$1$7$1$1$1.html
@@ -1847,7 +1847,6 @@
 7c80d9cac2b2b7ebe682d09f8b9290b985354b046bbd9e65df4698299cf818ea  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.domain.service.impl/index.source.html
 7ca3a76b4d1573de80db713646b53f28369dcfc5ee75d041df66b590b7931950  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.core.domain.eventsourcing.passkey/PasskeyDeciderKt.html
 7caff302cb828d231a7674c78e2e883eb1f762a042a960f118deed05a1e34f60  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_vault/com.chimali.feature.vault.internal.payload/PasswordPayload.html
-7cbed5554e6cfd36e0f71702fa02766d143ca86015bae8697076085a2975c65e  heap-api29-api35-20261203/README.md
 7cc731b4f58ca2bc7537f3731e9c65c909a42b79beaad69eaa03ef4aad3b2116  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.presentation.ui/RegistrationPromptScreenKt.html
 7cc883f59537f3a46fbd8ef3315cabc0897ec4a7f47abdefd11e72f58c4f11c2  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.domain.service/UserVerificationService.html
 7cf4482412b66d1da89a15944ecfaae5f04f01e96fe3e5976a1daacb8656c7e5  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.feature.vault.ui.theme/LegibilityColors.html
@@ -1962,6 +1961,7 @@
 84223f760382495fb200b9ddb65e3a9d3ac0490e0a06b81b63d016b272572b5e  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.feature.vault.ui.navigation/ComposableSingletons$VaultNavGraphKt.html
 842e378fbc9301a47ef0f46ac472989b933256ceff64849c7b054f5d02e572e5  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.navigation/AppScreen.html
 84324cb8ac4da5f5b7dbdb22d164513f1d9fca0aef2e06428b1f03fdedb9faf4  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.data.dao/RelyingPartyDao$getRelyingPartiesWithoutCredentials$$inlined$map$1$2$1.html
+8433a4cf0723ea6a13602f5d498f776a7f8fa451dab159ed7a8b74bcd96a9689  test_coverage_records.py
 8443578c38517f6d9e04a7920c4bb2536ba4162ff5e95041f41c60874d86168a  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.domain.exception/Fido2Exception$MissingParameterException.html
 844dbd72799c9b68c717aee4f9aab897edaaa68d8897aa88d1f2bc85ba4c7bee  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_domain/com.chimali.core.domain.eventsourcing.passkey/PasskeyDecider.kt.html
 845f375503cf49a76deb21acce7b9ddd7b8003b0c0ad45600e8093039f0128ac  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_common/org.koin.ksp.generated/ClipboardModuleGencom_chimali_core_clipboard_diKt.html
@@ -1989,7 +1989,6 @@
 8676664329c8e15a774a77200f34924eeeb4ed5cd27c74c2feef411a01fe27e8  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_security/com.chimali.core.security.api/GeneratedCredentialPublicKey.html
 86818858f206d9199e677588dc4c3640a6b423133da6d209ee3b95de4b64484a  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.ctap2.Ctap2ProtocolTest.xml
 868baed055b274e3e5eff0fffdb1166f3f6b1fe3ef58f62678b5354ecbaa2205  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.presentation.ui/PairedDevicesSectionKt$PairedDevicesSection$1$1.html
-86a94bc4699c3e84ff0321c9fbffa083a4a3902cf86e5dabfe052c5205fd98ef  heap-api29-api35-20261203/heap-evidence-manifest.json
 86eab375fe4df041d477a4bef09ebcc0d6a57bb28ae7d786ba1ccef68e07bcbb  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.core.domain.service/Fido2Service.kt.html
 8715079add64c7a5616a33d04e38858d9d824c7f8167fca817cd4bc9bf0ae555  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.feature.vault.internal.crypto/VaultPayloadCodec$Buffers.html
 8729b0bbcd1ded74c457fc2f6aed8dab24848a391d3703b700f3ccdff51108e8  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.service/Fido2TransportServiceKt.html
@@ -2322,6 +2321,7 @@
 9ec176f941682a838cc3d05f992b8a222c907fe037ab303fd345f4520416e412  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/tests/feature/fido2/build/outputs/androidTest-results/connected/androidMain/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml
 9ecee7258c8707bb55ad8e76f42c06244f56ee28296c80949c318eaffd5f6c7f  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.repository.PairedDeviceRepositoryPrivacyTest.xml
 9f171eae2c5d38b04b2e942045666071fa94805025d964fb4f3dba17681c473a  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.domain.model/AttestationConveyancePreference$Companion.html
+9f6a648a1ca34d06e27bf7e36f645554f772e9373b1c20956fe5a6fd7d26d1bd  heap-api29-api35-20261203/heap-evidence-manifest.json
 9f72f16ec1004331fbba219e2f090986b48a6f04995b5fb6bc2a0d74e2074740  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.data.transport/index.source.html
 9f9ae81ff43bdb834fae609db81adb32c5baa31fe921ce34b7b713cd23b46d62  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/org.koin.ksp.generated/_KSP_ComChimaliFido2DomainUsecaseSelectCredentialUseCase.html
 9fcc345480a5b42f6705b4c2ea44b895497b4516c0048864ff279e582ce9bcf1  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.service/Fido2TransportService.kt.html
@@ -2653,7 +2653,6 @@ b444cfa8b993f974312ec2532ba52389a2a30fae3772f3d8ca2a021c4d52c74d  candidate-run/
 b445223d81a2046201cba3629916f1b7b78a635855ae69796c6c9494a99cdd8c  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_common/com.chimali.core.clipboard/ClipboardError.kt.html
 b451f4023a7e12eb99ded11a4a73b74390ec948b2fccfe206be61d3fc67d7781  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_vault/org.koin.ksp.generated/KoinDefault_d8bab20bKt.html
 b454a4640e5a6cb50cec5bdf9e334bd393b97e9cecadd290ac369ddefa0dc6c9  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_domain/com.chimali.core.domain.model/index.html
-b488db420b0d38a1ee7fa5032d0df88e32e22d7a1462ebc8bc45a6f51da8c030  crosswalk-summary.json
 b491cd140f05dd56e0b00c61de3d2d544ba994ab03eb77a32fadced74e635eac  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/core_common/com.chimali.core.common.di/DataStoreModuleKt.html
 b49dd0814c55964e72f5236e9c89132a0e3da7345a80b91b9a0d6992d4d3b682  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.data.transport/ProcessTransportSelection.kt.html
 b4b3fdc2b75421adec5e750312ba4be0934d79b7788d8e4da13a6db035d29479  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.domain.usecase/RegisterCredentialUseCase.html
@@ -3409,6 +3408,7 @@ e91f1d9f24bc2864bff69075b29d81bed62b824c6d673caede0b7a391af91bea  candidate-run/
 e91f2fdbab7d8a04dea940d067748816cd5c0e3bab937aa72024758f8e152e2d  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.domain.model/GetAssertionOptions.kt.html
 e939cb0f0cbc408268df65451a16a1a0f725fd0de4699a2186f418efbeac87f5  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.domain.usecase/GetUserConsentUseCase.html
 e962f43dd879b9b9c4b6d3ffce513af5f84ace684f083640ccc634ae7b2ebd85  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.data.repository/RelyingPartyRepositoryImpl$getAllRelyingParties$1$1.html
+e9663bffa0842f42a0a0828012bcf6563fb07efb5bb51183d60b242cd3f91873  heap-api29-api35-20261203/README.md
 e9780dc3464f28bffa397017f05f06f17ef91e8c2e9494c81c51d71b1a47aa5f  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.bluetooth/BluetoothHidConfig.html
 e99649fff4f2879403c0791a6a94bc013cb9914bc5e7ca2977dbef73410df4e6  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.presentation.ui/PairedDevicesSectionKt$PairedDevicesSection$2$1$1$1$1$1$2$1$1.html
 e99e83c0328caab66c34cb9c0ba6288be0bed636f0f4105b717cb6b09cf297b5  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/tests/core/domain/build/test-results/testAndroidHostTest/TEST-com.chimali.core.domain.valueobject.CredentialIdTest.xml
@@ -3627,6 +3627,7 @@ f830cc5d9fd716e164639463ee0e3e04bdc92f54678afb66ed4ff415079b6de7  candidate-run/
 f83d5860d9713ca706c8cdf7120d1f0abbc46df9cfb1d5ff777934e14788dfbc  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.ui.navigation.VaultDestinationsTest.xml
 f8567033dadbbfc5bb70d6996518b94321636ef35ddfb9759b944ea643c647ee  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.domain.usecase/RegisterCredentialUseCase$invokeWithCredentialOwnerObserver$limit$1.html
 f8734cd18e28c8a1108acc00a0b934e6b0f0070f49a1446253425c8a3a18da81  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.presentation.management/CredentialManagementState.html
+f893efe940e37d53f57c0dd084bdb99aad23998bbaf4378ceb105b2949e49c7d  independent-review-packet.md
 f8b9f65fdd2393d877f854eb7e3405f2d4910fc26e55c41ffaf5a93122ef227f  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.data.transport/FidoBleMessage.html
 f8d412483a1e8778b097f0401911ba64354153f19a148eb615c507f5e492364c  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/repository/com.chimali.fido2.presentation.ui.components/StandardButtonsKt.html
 f8e0bcafd66e996091ab8885e0aaf4cbe0243a65744c9ed635ede6b674dfdffa  candidate-run/67bfde68-3c5e-452c-a589-81780c0183b6/reports/modules/feature_fido2/com.chimali.fido2.presentation.ui/DevelopmentToolsScreenKt.html

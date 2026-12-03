@@ -251,6 +251,87 @@ class HeapEvidenceValidationTests(unittest.TestCase):
             VERIFIER.validate_heap_manifest(manifest, PACKET / "heap-api29-api35-20261203"),
         )
 
+    def test_accepts_exact_candidate_author_row_map(self) -> None:
+        manifest = heap_manifest()
+        with (PACKET / "heap-api29-api35-20261203" / "heap-evidence-row-map.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
+            map_rows = list(VERIFIER.csv.DictReader(stream))
+        with (PACKET / "t168-independent-review-response-template.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
+            review_rows = list(VERIFIER.csv.DictReader(stream))
+        self.assertEqual(VERIFIER.validate_heap_row_map(map_rows, review_rows, manifest), [])
+
+    def test_rejects_row_map_source_mismatch(self) -> None:
+        manifest = heap_manifest()
+        with (PACKET / "heap-api29-api35-20261203" / "heap-evidence-row-map.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
+            map_rows = list(VERIFIER.csv.DictReader(stream))
+        with (PACKET / "t168-independent-review-response-template.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
+            review_rows = list(VERIFIER.csv.DictReader(stream))
+        map_rows[0]["candidate_source_sha256"] = "0" * 64
+        self.assertIn(
+            "heap author row map source binding mismatch: " + map_rows[0]["usage_id"],
+            VERIFIER.validate_heap_row_map(map_rows, review_rows, manifest),
+        )
+
+    def test_rejects_row_map_run_not_in_manifest(self) -> None:
+        manifest = heap_manifest()
+        with (PACKET / "heap-api29-api35-20261203" / "heap-evidence-row-map.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
+            map_rows = list(VERIFIER.csv.DictReader(stream))
+        with (PACKET / "t168-independent-review-response-template.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
+            review_rows = list(VERIFIER.csv.DictReader(stream))
+        map_rows[0]["candidate_heap_run_ids"] = "missing-run"
+        self.assertIn(
+            "heap author row map run binding mismatch: " + map_rows[0]["usage_id"],
+            VERIFIER.validate_heap_row_map(map_rows, review_rows, manifest),
+        )
+
+    def test_rejects_reviewer_disposition_in_author_row_map(self) -> None:
+        manifest = heap_manifest()
+        with (PACKET / "heap-api29-api35-20261203" / "heap-evidence-row-map.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
+            map_rows = list(VERIFIER.csv.DictReader(stream))
+        with (PACKET / "t168-independent-review-response-template.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
+            review_rows = list(VERIFIER.csv.DictReader(stream))
+        map_rows[0]["reviewer_disposition"] = "Accept"
+        self.assertIn(
+            "heap author row map contains a reviewer disposition: " + map_rows[0]["usage_id"],
+            VERIFIER.validate_heap_row_map(map_rows, review_rows, manifest),
+        )
+
+    def test_accepts_manifest_bound_author_row_map(self) -> None:
+        manifest = heap_manifest()
+        path = PACKET / "heap-api29-api35-20261203" / "heap-evidence-row-map.csv"
+        data = path.read_bytes()
+        self.assertEqual(
+            VERIFIER.validate_heap_row_map_binding(
+                manifest["authorNavigationAid"], path.name, data, 15
+            ),
+            [],
+        )
+
+    def test_rejects_altered_author_row_map_digest(self) -> None:
+        manifest = heap_manifest()
+        path = PACKET / "heap-api29-api35-20261203" / "heap-evidence-row-map.csv"
+        binding = copy.deepcopy(manifest["authorNavigationAid"])
+        binding["sha256"] = "0" * 64
+        self.assertIn(
+            "heap author row map manifest binding mismatch",
+            VERIFIER.validate_heap_row_map_binding(binding, path.name, path.read_bytes(), 15),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

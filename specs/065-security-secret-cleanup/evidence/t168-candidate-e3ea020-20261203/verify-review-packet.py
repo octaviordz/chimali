@@ -262,6 +262,43 @@ def validate_heap_manifest(manifest: dict, heap_dir: pathlib.Path) -> list[str]:
     return errors
 
 
+def validate_heap_row_map(
+    map_rows: list[dict], review_rows: list[dict], manifest: dict
+) -> list[str]:
+    """Keep the author navigation aid bound to current source rows and runs."""
+    errors: list[str] = []
+    if len(map_rows) != 15 or len({row.get("usage_id") for row in map_rows}) != 15:
+        errors.append("heap author row map count or usage IDs are invalid")
+    review_by_id = {row.get("usage_id"): row for row in review_rows}
+    run_ids = {run.get("runId") for run in manifest.get("runs", [])}
+    for row in map_rows:
+        usage_id = row.get("usage_id", "")
+        source_row = review_by_id.get(usage_id)
+        if row.get("candidate_commit") != CANDIDATE or row.get("candidate_tree") != TREE:
+            errors.append(f"heap author row map candidate identity mismatch: {usage_id}")
+        if not source_row or any(
+            row.get(field) != source_row.get(field)
+            for field in ("candidate_source_path", "candidate_source_sha256")
+        ):
+            errors.append(f"heap author row map source binding mismatch: {usage_id}")
+        ids = [value.strip() for value in row.get("candidate_heap_run_ids", "").split(";") if value.strip()]
+        if not ids or any(run_id not in run_ids for run_id in ids):
+            errors.append(f"heap author row map run binding mismatch: {usage_id}")
+        if row.get("reviewer_disposition") != "Not provided; independent reviewer decides":
+            errors.append(f"heap author row map contains a reviewer disposition: {usage_id}")
+    return errors
+
+
+def validate_heap_row_map_binding(binding: dict, filename: str, data: bytes, row_count: int) -> list[str]:
+    if (
+        binding.get("file") != filename
+        or binding.get("rows") != row_count
+        or binding.get("sha256") != hashlib.sha256(data).hexdigest()
+    ):
+        return ["heap author row map manifest binding mismatch"]
+    return []
+
+
 def main() -> int:
     errors: list[str] = []
     resolved = git("rev-parse", CANDIDATE).decode().strip()
@@ -392,6 +429,16 @@ def main() -> int:
     try:
         heap_manifest = json.loads(heap_manifest_path.read_text(encoding="utf-8"))
         errors.extend(validate_heap_manifest(heap_manifest, heap_manifest_path.parent))
+        row_map_path = heap_manifest_path.parent / "heap-evidence-row-map.csv"
+        with row_map_path.open(encoding="utf-8-sig", newline="") as stream:
+            row_map = list(csv.DictReader(stream))
+        row_map_binding = heap_manifest.get("authorNavigationAid", {})
+        errors.extend(
+            validate_heap_row_map_binding(
+                row_map_binding, row_map_path.name, row_map_path.read_bytes(), len(row_map)
+            )
+        )
+        errors.extend(validate_heap_row_map(row_map, rows, heap_manifest))
         for key, candidate_path in (
             ("androidTestSource", "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt"),
             ("captureScript", "tools/security/run-heap-capture.ps1"),
@@ -412,6 +459,7 @@ def main() -> int:
         heap_summary.get("path") != "heap-api29-api35-20261203/README.md"
         or heap_summary.get("runs") != 10
         or heap_summary.get("checkpoints") != 40
+        or heap_summary.get("row_map_rows") != 15
         or heap_summary.get("promotion_eligible") is not False
     ):
         errors.append("crosswalk summary candidate heap disposition mismatch")
@@ -440,7 +488,7 @@ def main() -> int:
     print(
         f"candidate={CANDIDATE} tree={TREE} inventory=732 files/638 usages "
         f"review_rows=348 removed_paths=2 reviewer_fields=blank diagnostic_reports=2 "
-        f"coverage_run={RUN_ID} heap_runs=10 heap_checkpoints=40 comparison=Passed "
+        f"coverage_run={RUN_ID} heap_runs=10 heap_checkpoints=40 heap_map_rows=15 comparison=Passed "
         f"comparison_only=true manifest_entries={len(listed)} errors=0"
     )
     return 0

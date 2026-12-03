@@ -37,7 +37,7 @@
       "sha256": "ffadb874b3a4d4d0033afd302e37b26ade2b63d6e23f9bcd568f727304845f01",
       "bytes": 355940
     },
-    "hostJdk": "Microsoft OpenJDK 25.0.5.103",
+    "hostJdk": "Microsoft OpenJDK 25.0.5.1+2-LTS (Microsoft-16142610)",
     "method": "Exact synthetic marker search over String/char[]/byte[]; breadth-first reachability from recorded HPROF GC roots over instance fields, object arrays and static fields; excludes java.lang.ref.Reference.referent edges."
   },
   "capture": {
@@ -626,5 +626,10 @@
         "serial": "emulator-5554"
       }
     ]
+  },
+  "authorNavigationAid": {
+    "file": "heap-evidence-row-map.csv",
+    "rows": 15,
+    "sha256": "2befd8138de63191df7e9efa3e30a189aa07b6ad439b86e686ce5186fad70af8"
   }
 }

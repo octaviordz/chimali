@@ -47,5 +47,6 @@ The evidence supports only the finding that the tested synthetic values were no 
 
 ## Files
 
-- `heap-evidence-manifest.json` — candidate, test/build/tool hashes, device/run metadata, and digest/count for all 40 raw HPROFs, marker dictionaries and sanitized analysis outputs.
+- `heap-evidence-manifest.json` — candidate, test/build/tool hashes, device/run metadata, and digest/count for all 40 raw HPROFs, marker dictionaries, sanitized analysis outputs, and the author row map.
+- `heap-evidence-row-map.csv` — author-prepared navigation aid for 15 candidate source rows, bound to e3 source hashes and run IDs. It contains no reviewer disposition and does not replace independent applicability review.
 - `*.heap-analysis.txt` — sanitized analysis output for each HPROF; marker values are not included.
