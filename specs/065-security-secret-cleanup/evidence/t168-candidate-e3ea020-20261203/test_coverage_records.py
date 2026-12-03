@@ -389,5 +389,57 @@ class ClipboardEvidenceValidationTests(unittest.TestCase):
         )
 
 
+def independent_review_data() -> tuple[list[dict], list[dict], str, str, str]:
+    with (PACKET / "t168-independent-review-response-template.csv").open(
+        encoding="utf-8-sig", newline=""
+    ) as stream:
+        packet_rows = list(VERIFIER.csv.DictReader(stream))
+    with (PACKET / VERIFIER.REVIEW_RESPONSE).open(encoding="utf-8-sig", newline="") as stream:
+        review_rows = list(VERIFIER.csv.DictReader(stream))
+    disposition = (PACKET / VERIFIER.REVIEW_DISPOSITION).read_text(encoding="utf-8")
+    findings = (PACKET / VERIFIER.REVIEW_FINDINGS).read_text(encoding="utf-8")
+    packet_digest = VERIFIER.hashlib.sha256((PACKET / "independent-review-packet.md").read_bytes()).hexdigest()
+    return review_rows, packet_rows, disposition, findings, packet_digest
+
+
+class IndependentReviewValidationTests(unittest.TestCase):
+    def test_accepts_separate_candidate_bound_independent_review(self) -> None:
+        self.assertEqual(VERIFIER.validate_independent_review_rows(*independent_review_data()), [])
+
+    def test_accepts_review_artifact_manifest(self) -> None:
+        self.assertEqual(VERIFIER.validate_independent_review_manifest(PACKET), [])
+
+    def test_rejects_reviewer_edits_to_packet_owned_row_data(self) -> None:
+        review, packet, disposition, findings, digest = independent_review_data()
+        review[0]["candidate_source_sha256"] = "0" * 64
+        self.assertIn(
+            "independent reviewer changed packet-owned row data: " + packet[0]["usage_id"],
+            VERIFIER.validate_independent_review_rows(review, packet, disposition, findings, digest),
+        )
+
+    def test_rejects_blank_reviewer_field(self) -> None:
+        review, packet, disposition, findings, digest = independent_review_data()
+        review[0]["reviewer_rationale"] = " "
+        self.assertIn(
+            "independent review response contains blank field: reviewer_rationale",
+            VERIFIER.validate_independent_review_rows(review, packet, disposition, findings, digest),
+        )
+
+    def test_rejects_mismatched_disposition_tally(self) -> None:
+        review, packet, disposition, findings, digest = independent_review_data()
+        review[0]["reviewer_disposition"] = "Unresolved"
+        self.assertIn(
+            "independent review disposition tally mismatch",
+            VERIFIER.validate_independent_review_rows(review, packet, disposition, findings, digest),
+        )
+
+    def test_rejects_review_bound_to_a_different_packet_hash(self) -> None:
+        review, packet, disposition, findings, _ = independent_review_data()
+        self.assertIn(
+            "independent review disposition is not bound to candidate and reviewed packet",
+            VERIFIER.validate_independent_review_rows(review, packet, disposition, findings, "0" * 64),
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

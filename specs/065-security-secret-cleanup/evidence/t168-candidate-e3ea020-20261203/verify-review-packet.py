@@ -52,6 +52,17 @@ CLIPBOARD_SOURCE_HASHES = {
     "app/src/clipboardAudit/java/com/chimali/security/ClipboardTargetCopyActivity.kt": "069d80cabe960d3d7c5db795bfd74e4138291169eb0231899c562ddb25d0ee66",
     "tools/security/run-clipboard-observation.ps1": "d3efa0c05e04939345a75bafa17f566cd6e3de8be5716b44d9a3c2ba91187252",
 }
+REVIEW_RESPONSE = "t168-independent-review-response-completed.csv"
+REVIEW_DISPOSITION = "t168-independent-review-disposition.md"
+REVIEW_FINDINGS = "t168-independent-security-review-findings.md"
+REVIEW_MANIFEST = "t168-independent-review-final-SHA256SUMS.txt"
+REVIEW_SUPPLEMENT_FILES = {REVIEW_RESPONSE, REVIEW_DISPOSITION, REVIEW_FINDINGS, REVIEW_MANIFEST}
+REVIEW_MANIFEST_FILES = {
+    "independent-review-packet.md",
+    REVIEW_RESPONSE,
+    REVIEW_DISPOSITION,
+    REVIEW_FINDINGS,
+}
 
 
 def validate_coverage_records(
@@ -420,6 +431,78 @@ def validate_clipboard_manifest(
     return errors
 
 
+def validate_independent_review_rows(
+    review_rows: list[dict],
+    packet_rows: list[dict],
+    disposition_text: str,
+    findings_text: str,
+    packet_digest: str,
+) -> list[str]:
+    """Validate a separate reviewer-owned CSV without changing the author template."""
+    errors: list[str] = []
+    if len(review_rows) != 348 or len({row.get("usage_id") for row in review_rows}) != 348:
+        errors.append("independent review response row count or usage IDs are invalid")
+    if [row.get("usage_id") for row in review_rows] != [row.get("usage_id") for row in packet_rows]:
+        errors.append("independent review response usage IDs or order differ from the packet")
+    for field in REVIEW_FIELDS:
+        if any(not (row.get(field) or "").strip() for row in review_rows):
+            errors.append(f"independent review response contains blank field: {field}")
+    for reviewer_row, packet_row in zip(review_rows, packet_rows):
+        if any(
+            reviewer_row.get(key) != packet_row.get(key)
+            for key in packet_row
+            if key not in REVIEW_FIELDS
+        ):
+            errors.append(f"independent reviewer changed packet-owned row data: {packet_row.get('usage_id')}")
+            break
+
+    dispositions = [row.get("reviewer_disposition", "") for row in review_rows]
+    accepted = {row.get("usage_id") for row in review_rows if row.get("reviewer_disposition") == "Accepted with limitations"}
+    unresolved = sum(value == "Unresolved" for value in dispositions)
+    if len(accepted) != 16 or unresolved != 332 or set(dispositions) != {"Accepted with limitations", "Unresolved"}:
+        errors.append("independent review disposition tally mismatch")
+
+    accepted_section = ""
+    if "## Accepted Limitations (16 Rows)" in disposition_text:
+        accepted_section = disposition_text.split("## Accepted Limitations (16 Rows)", 1)[1].split("## Blocking Gaps", 1)[0]
+    recorded_accepted = set(re.findall(r"`(U-[A-Z0-9-]+)`", accepted_section))
+    if recorded_accepted != accepted:
+        errors.append("independent review accepted-row list does not match completed response")
+
+    identity_terms = (CANDIDATE, TREE, packet_digest)
+    if any(term not in disposition_text for term in identity_terms):
+        errors.append("independent review disposition is not bound to candidate and reviewed packet")
+    if any(term not in findings_text for term in (CANDIDATE, TREE)):
+        errors.append("independent review findings are not bound to candidate")
+    if "Pending — Not approved for integration or release" not in disposition_text:
+        errors.append("independent review disposition incorrectly implies integration/release approval")
+    if "Pending" not in findings_text:
+        errors.append("independent review findings disposition is missing")
+    return errors
+
+
+def validate_independent_review_manifest(review_dir: pathlib.Path) -> list[str]:
+    """Verify reviewer-owned addendum hashes, including the packet reviewed."""
+    errors: list[str] = []
+    manifest_path = review_dir / REVIEW_MANIFEST
+    try:
+        entries: dict[str, str] = {}
+        for line in manifest_path.read_text(encoding="ascii").splitlines():
+            digest, relative = line.split("  ", 1)
+            if relative in entries:
+                errors.append(f"duplicate independent review manifest path: {relative}")
+            entries[relative] = digest
+        if set(entries) != REVIEW_MANIFEST_FILES:
+            errors.append("independent review manifest file set mismatch")
+        for relative, digest in entries.items():
+            path = review_dir / pathlib.PurePosixPath(relative)
+            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                errors.append(f"independent review artifact hash mismatch: {relative}")
+    except (OSError, ValueError) as exc:
+        errors.append(f"independent review hash manifest unreadable: {exc}")
+    return errors
+
+
 def main() -> int:
     errors: list[str] = []
     resolved = git("rev-parse", CANDIDATE).decode().strip()
@@ -603,6 +686,31 @@ def main() -> int:
     ):
         errors.append("crosswalk summary candidate clipboard disposition mismatch")
 
+    review_present = {name for name in REVIEW_SUPPLEMENT_FILES if (PACKET / name).is_file()}
+    review_summary = "review=not-yet-recorded"
+    if review_present:
+        if review_present != REVIEW_SUPPLEMENT_FILES:
+            errors.append("independent review supplement is incomplete")
+        else:
+            errors.extend(validate_independent_review_manifest(PACKET))
+            try:
+                response_path = PACKET / REVIEW_RESPONSE
+                with response_path.open(encoding="utf-8-sig", newline="") as stream:
+                    review_rows = list(csv.DictReader(stream))
+                disposition_text = (PACKET / REVIEW_DISPOSITION).read_text(encoding="utf-8")
+                findings_text = (PACKET / REVIEW_FINDINGS).read_text(encoding="utf-8")
+                packet_digest = hashlib.sha256((PACKET / "independent-review-packet.md").read_bytes()).hexdigest()
+                errors.extend(
+                    validate_independent_review_rows(
+                        review_rows, rows, disposition_text, findings_text, packet_digest
+                    )
+                )
+                accepted_count = sum(row.get("reviewer_disposition") == "Accepted with limitations" for row in review_rows)
+                unresolved_count = sum(row.get("reviewer_disposition") == "Unresolved" for row in review_rows)
+                review_summary = f"review_rows={len(review_rows)} accepted_limited={accepted_count} unresolved={unresolved_count}"
+            except (OSError, UnicodeError, csv.Error) as exc:
+                errors.append(f"independent review response unreadable: {exc}")
+
     manifest = PACKET / "SHA256SUMS.txt"
     listed: set[str] = set()
     for line in manifest.read_text(encoding="ascii").splitlines():
@@ -614,7 +722,10 @@ def main() -> int:
     actual = {
         path.relative_to(PACKET).as_posix()
         for path in PACKET.rglob("*")
-        if path.is_file() and path != manifest
+        if path.is_file()
+        and path != manifest
+        and path.name not in REVIEW_SUPPLEMENT_FILES
+        and "__pycache__" not in path.relative_to(PACKET).parts
     }
     if actual != listed:
         errors.append(f"packet manifest file set mismatch: missing={sorted(actual-listed)} extra={sorted(listed-actual)}")
@@ -628,7 +739,7 @@ def main() -> int:
         f"candidate={CANDIDATE} tree={TREE} inventory=732 files/638 usages "
         f"review_rows=348 removed_paths=2 reviewer_fields=blank diagnostic_reports=2 "
         f"coverage_run={RUN_ID} heap_runs=10 heap_checkpoints=40 heap_map_rows=15 comparison=Passed "
-        f"clipboard_runs=6 comparison_only=true manifest_entries={len(listed)} errors=0"
+        f"clipboard_runs=6 {review_summary} comparison_only=true manifest_entries={len(listed)} errors=0"
     )
     return 0
 
