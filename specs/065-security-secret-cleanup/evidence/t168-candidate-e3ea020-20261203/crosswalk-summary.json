@@ -1,0 +1,23 @@
+{
+  "candidate_commit": "e3ea020ad9e2610af0a0d21e9754615f0ec18751",
+  "candidate_tree": "53b4aa7e157181780fe75cd285e9dd16c8838448",
+  "rows": 348,
+  "source_changed": 0,
+  "source_unchanged": 345,
+  "source_removed": 2,
+  "source_removed_paths": [
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/HmacSecretProcessor.kt",
+    "feature/fido2/src/macrobenchmark/kotlin/com/chimali/fido2/performance/CredentialListScrollBenchmark.kt"
+  ],
+  "reviewer_dispositions": "All blank; independent reassessment required",
+  "hash_method": "SHA-256 over raw git show bytes",
+  "local_ci": "Passed; not candidate-bound integration coverage",
+  "source_added": 1,
+  "candidate_only_source_rows": [
+    {
+      "usage_id": "U-APP-DIAGNOSTIC-VAULT-R8-001",
+      "path": "app/proguard-rules-diagnostic-vault.pro",
+      "sha256": "b427fc93b51cdde16b039298f79296052e81c1eb359b2e604275fec94b629007"
+    }
+  ]
+}
