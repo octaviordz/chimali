@@ -272,6 +272,7 @@ class VaultPasskeyWiringTest {
                     }
                 }
                 cleanupFailureToThrow?.let { throw it }
+                Unit
             } finally {
                 isolated.close()
             }
