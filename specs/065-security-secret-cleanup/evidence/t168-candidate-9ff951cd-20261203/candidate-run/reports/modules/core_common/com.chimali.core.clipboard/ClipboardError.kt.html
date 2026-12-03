@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClipboardError.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">common</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.clipboard</a> &gt; <span class="el_source">ClipboardError.kt</span></div><h1>ClipboardError.kt</h1><pre class="source lang-java linenums">package com.chimali.core.clipboard
+
+/**
+ * Sealed class representing all possible clipboard-related errors.
+ * Provides type-safe error handling for clipboard operations.
+ */
+<span class="pc" id="L7">sealed class ClipboardError(</span>
+<span class="nc" id="L8">    message: String? = null,</span>
+<span class="pc" id="L9">) : Exception(message) {</span>
+    /**
+     * Clipboard service is unavailable on this platform/device.
+     */
+<span class="nc" id="L13">    class ClipboardUnavailable : ClipboardError(&quot;Clipboard service unavailable&quot;)</span>
+
+    /** Admission was refused before clipboard publication because receipt capacity is occupied. */
+<span class="fc" id="L16">    class CopyAdmissionRejected : ClipboardError(&quot;Copy is temporarily unavailable. Try again later.&quot;)</span>
+
+    /** Failed to copy data to clipboard; platform exception text is not retained. */
+<span class="fc" id="L19">    @Suppress(&quot;UNUSED_PARAMETER&quot;)</span>
+<span class="fc" id="L20">    class CopyFailed(</span>
+        reason: String,
+<span class="fc" id="L22">        cause: Throwable? = null,</span>
+<span class="fc" id="L23">    ) : ClipboardError(&quot;Copy failed&quot;)</span>
+
+    /** Failed to clear clipboard; platform exception text is not retained. */
+<span class="fc" id="L26">    @Suppress(&quot;UNUSED_PARAMETER&quot;)</span>
+<span class="fc" id="L27">    class ClearFailed(</span>
+        reason: String,
+<span class="fc" id="L29">        cause: Throwable? = null,</span>
+<span class="fc" id="L30">    ) : ClipboardError(&quot;Clear failed&quot;)</span>
+
+    /** Platform-specific clipboard error; platform-provided fields and causes are discarded. */
+<span class="nc" id="L33">    @Suppress(&quot;UNUSED_PARAMETER&quot;)</span>
+<span class="nc" id="L34">    class PlatformError(</span>
+        platform: String,
+        errorCode: String?,
+        errorMessage: String,
+<span class="nc" id="L38">        cause: Throwable? = null,</span>
+<span class="nc" id="L39">    ) : ClipboardError(&quot;Clipboard operation failed&quot;)</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

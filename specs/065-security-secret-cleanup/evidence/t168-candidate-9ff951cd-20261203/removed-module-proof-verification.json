@@ -1,0 +1,29 @@
+{
+  "schema": "T168RemovedModuleProofVerificationV1",
+  "candidate_commit": "9ff951cd194e9883a97ab763e7f89abd9a3bc3e9",
+  "candidate_tree": "f22c9ac3bc5a7dded22b2fc1c13273d9eaf77a1c",
+  "target_original_commit": "f1fd56baf8641cea99edc7fafa8725fdda21044c",
+  "target_original_tree": "3a41f6da4b81d7d16e3d90afad6f1b0c9d881487",
+  "target_tested_commit": "7b9636c3d3f95443af0a5bdab6a2aa20089a9ab6",
+  "target_tested_tree": "8830363360905650fdf8206b1e5f30a6b8a4d62c",
+  "target_inventory_sha256": "9b83d7169bd1992f42694857037444e949a17339ce10776641daaefbfb8a935c",
+  "target_counters_sha256": "10a2d3fb2fe0b33f997a19d0b22af5af9986c6c81731b9169c3118cafcdc12b7",
+  "removed_modules": [
+    ":core:bluetooth"
+  ],
+  "valid": true,
+  "errors": [],
+  "candidate_project_absent": true,
+  "candidate_source_absent": true,
+  "preserved_target_instruction": {
+    "covered": 304,
+    "missed": 61,
+    "total": 365
+  },
+  "preserved_target_branch": {
+    "covered": 12,
+    "missed": 9,
+    "total": 21
+  },
+  "aggregate_decision": "Computed from candidate remaining code; trusted comparison passed"
+}
