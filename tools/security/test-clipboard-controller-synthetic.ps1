@@ -21,6 +21,7 @@ try {
     $cases = @(
         @{ Name='repeat-rejected'; Case='repeat-copy'; Outcome='ClearRejected'; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred='Superseded'; Expected='Observed' },
         @{ Name='replacement-background-ownership-unavailable'; Case='clipboard-replaced'; Outcome='SkippedOwnershipUnavailable'; Clip='replaced'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Passed' },
+        @{ Name='replacement-changed-before-observer-cleanup'; Case='clipboard-replaced'; Outcome='SkippedOwnershipUnavailable'; Clip='replaced'; TestCleanupOutcome='skipped-replaced-or-absent'; CleanupClip='replaced'; CleanupStatus='marker-replaced-after-safe-skip'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Passed' },
         @{ Name='repeat-interrupted'; Case='repeat-copy'; Outcome='Interrupted'; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred='Superseded'; Expected='Observed' },
         @{ Name='clear-absent'; Case='scheduled-attempt'; Outcome='ClearRequestSubmitted'; Clip='absent'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Passed' },
         @{ Name='clear-marker-retained'; Case='repeat-copy'; Outcome='ClearRequestSubmitted'; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred='Superseded'; Expected='Failed' },
@@ -66,6 +67,7 @@ try {
         if ($case.CleanupStatus -and $record.syntheticMarkerCleanupStatus -ne $case.CleanupStatus) { throw "Synthetic marker cleanup mismatch for $($case.Name): $($record.syntheticMarkerCleanupStatus)" }
         $expectedStatus = switch ($case.Name) {
             'replacement-background-ownership-unavailable' { 'Passed (replacement independently observed; automatic cleanup safely skipped because ownership was unavailable)' }
+            'replacement-changed-before-observer-cleanup' { 'Passed (replacement independently observed; automatic cleanup safely skipped because ownership was unavailable)' }
             'repeat-rejected' { 'Observed (automatic clear rejected; clipboard independently observed as marker-match)' }
             'repeat-interrupted' { 'Observed (scheduled cleanup interrupted; clipboard independently observed as marker-match)' }
             'clear-absent' { 'Passed (scheduled cleanup request observed; clipboard independently observed as absent)' }
