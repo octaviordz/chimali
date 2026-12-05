@@ -205,6 +205,144 @@ if seen_clipboard != set(expected_clipboard):
     errors.append("candidate-bound clipboard run set is incomplete")
 if clipboard_manifest.get("postCaptureCleanup", {}).get("targetAndObserverPackagesUninstalled") is not True:
     errors.append("clipboard audit package cleanup is not verified")
+
+# Verify the candidate-bound behavioral follow-up reports referenced by the reviewer packet.
+behavioral_followup = ROOT / "behavioral-followup-evidence.md"
+if not behavioral_followup.is_file():
+    errors.append("candidate behavioral follow-up evidence is missing")
+else:
+    followup_text = behavioral_followup.read_text(encoding="utf-8")
+    for required_text in (
+        COMMIT,
+        TREE,
+        RUN_ID,
+        "hmac-secret",
+        "remains unsupported",
+        "T168 remains open",
+        "production R8/signing",
+    ):
+        if required_text not in followup_text:
+            errors.append(f"behavioral follow-up omits required scope statement: {required_text}")
+
+expected_behavioral_reports = {
+    "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.ctap2.Ctap2Fido21FlagsTest.xml": {
+        "sha256": "81caa6477615d11966ae514400966439f6e8fb046a4bc2865d316f54ee5787ba",
+        "tests": 6,
+        "cases": {"t056b getInfoResponse advertises implemented FIDO2_1 extensions only()"},
+    },
+    "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.AssertionExtensionOutputProviderTest.xml": {
+        "sha256": "812fb3878e01e5be2ccf3ac65b25702d5c73d19a2dd00ae3c9e5a8d3669d711b",
+        "tests": 2,
+        "cases": {"unsupported hmac-secret request produces no authenticator extension output()"},
+    },
+    "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest.xml": {
+        "sha256": "3a10adbfd6eb2adde807799f0e06e531cd7798c4c7b3e24a51bc92788249fa6c",
+        "tests": 3,
+        "cases": {"unsupported hmac-secret request signs an assertion without extension output()"},
+    },
+}
+expected_behavioral_sources = {
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2Fido21FlagsTest.kt": (
+        "f2cc882c0320c556ea1505c7e8207e34d0f46088",
+        "983060758ac4179f327f45f7f661bb2e92f4f0da7265c7d9f72a7f666c17c422",
+    ),
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/AssertionExtensionOutputProviderTest.kt": (
+        "9fe49e2b6b56d7022f1a80c1fc4815d1f0711994",
+        "7cbe6779b458539c55c8fb8cb6599ac5b75efb9638f0429594bf7a6c7d0974e9",
+    ),
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/GetAssertionSignedAuthenticatorDataTest.kt": (
+        "39f67590fb26083c462a403daaba878533e6ee7f",
+        "400c730f49e5843c2ecaffdd1901e91a71577869e088a79d96d7f9c8a73476b7",
+    ),
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/AssertionExtensionOutputProvider.kt": (
+        "ebfa5961ebafd747834d039fcd9f8707ece60a96",
+        "657107fb3ad0b14099495d1e632d2a735e2900c4fad58840d03255cbb2caa2f0",
+    ),
+    "app/src/androidTest/kotlin/com/chimali/di/VaultPasskeyWiringTest.kt": (
+        "62dfa8d6546c798a74a8885ad2197d58b0122ad4",
+        "796f80f1cb49ecba98a0d4d1a24c5b3861e40892bb910837fa7601b023a8ed02",
+    ),
+}
+for source_path, (expected_blob, expected_sha256) in expected_behavioral_sources.items():
+    try:
+        source_bytes = subprocess.check_output(
+            ["git", "cat-file", "blob", f"{COMMIT}:{source_path}"],
+            cwd=ROOT,
+            stderr=subprocess.DEVNULL,
+        )
+    except subprocess.CalledProcessError:
+        errors.append(f"candidate behavioral source unavailable: {source_path}")
+        continue
+    actual_blob = subprocess.check_output(
+        ["git", "rev-parse", f"{COMMIT}:{source_path}"],
+        cwd=ROOT,
+        text=True,
+        stderr=subprocess.DEVNULL,
+    ).strip()
+    if actual_blob != expected_blob:
+        errors.append(f"candidate behavioral source Git blob mismatch: {source_path}")
+    if hashlib.sha256(source_bytes).hexdigest() != expected_sha256:
+        errors.append(f"candidate behavioral source SHA-256 mismatch: {source_path}")
+
+for suffix, expected in expected_behavioral_reports.items():
+    report = run_root / "reports" / "tests" / suffix
+    if not report.is_file():
+        errors.append(f"missing candidate behavioral report: {suffix}")
+        continue
+    if hashlib.sha256(report.read_bytes()).hexdigest() != expected["sha256"]:
+        errors.append(f"candidate behavioral report hash mismatch: {suffix}")
+        continue
+    try:
+        import xml.etree.ElementTree as ET
+
+        suite = ET.parse(report).getroot()
+    except ET.ParseError as exc:
+        errors.append(f"invalid candidate behavioral report {suffix}: {exc}")
+        continue
+    cases = {case.get("name"): case for case in suite.iter("testcase")}
+    if len(cases) != expected["tests"]:
+        errors.append(f"candidate behavioral report case count mismatch: {suffix}")
+    if suite.get("failures") != "0" or suite.get("errors") != "0" or suite.get("skipped") != "0":
+        errors.append(f"candidate behavioral report suite has failures, errors, or skips: {suffix}")
+    if expected["cases"].difference(cases):
+        errors.append(f"candidate behavioral test case missing: {suffix}")
+    for name in expected["cases"].intersection(cases):
+        case = cases[name]
+        if case.find("failure") is not None or case.find("error") is not None or case.find("skipped") is not None:
+            errors.append(f"candidate behavioral test did not pass: {suffix}::{name}")
+
+vault_report = (
+    run_root
+    / "reports/tests/app/build/outputs/androidTest-results/connected/shrunkDebug"
+    / "TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml"
+)
+if not vault_report.is_file():
+    errors.append("candidate synthetic vault deletion report is missing")
+else:
+    if hashlib.sha256(vault_report.read_bytes()).hexdigest() != "4ee9755ab9061a63e04f78779f6f8417816309ef6da13f78f5489928984f7cc6":
+        errors.append("candidate synthetic vault deletion report hash mismatch")
+    try:
+        import xml.etree.ElementTree as ET
+
+        suite = ET.parse(vault_report).getroot()
+        if (
+            suite.get("tests") != "24"
+            or suite.get("failures") != "0"
+            or suite.get("errors") != "0"
+            or suite.get("skipped") != "4"
+        ):
+            errors.append("candidate synthetic vault deletion report suite totals changed")
+        matching = [
+            case
+            for case in suite.iter("testcase")
+            if case.get("name") == "productionVaultRepositoryDeletesOnlySyntheticEntryFromEncryptedProjection"
+        ]
+        if len(matching) != 1:
+            errors.append("expected one exact-candidate synthetic vault deletion test")
+        elif any(matching[0].find(tag) is not None for tag in ("failure", "error", "skipped")):
+            errors.append("exact-candidate synthetic vault deletion test did not pass")
+    except ET.ParseError as exc:
+        errors.append(f"invalid candidate synthetic vault deletion report: {exc}")
 print(
     f"candidate={COMMIT} tree={TREE} run={RUN_ID} reviewer_rows={len(rows)} "
     f"source_files={len(inventory.get('files', []))} usages={len(inventory.get('usages', []))} "

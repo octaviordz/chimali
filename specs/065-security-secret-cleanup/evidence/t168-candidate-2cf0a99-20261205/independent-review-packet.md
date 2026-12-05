@@ -35,6 +35,8 @@ The candidate adds ClipboardErrorTest in common tests. Its exact-candidate XML r
 
 The candidate also updates the vault README to the accepted 30-second best-effort clipboard policy, and includes the clipboard observer controller fix and synthetic replacement checks. These changes are visible in candidate-source-delta.md.
 
+The exact-candidate behavioral follow-up at `behavioral-followup-evidence.md` maps retained host tests for unsupported CTAP `hmac-secret` handling and signed assertions, plus the synthetic vault deletion instrumentation case, to their candidate source blobs, source SHA-256 digests, report paths and report hashes. It states the evidence limits and asks the reviewer to assess the relevant rows; no reviewer disposition is prefilled.
+
 ## Evidence limits and prior concerns
 
 - The capture emitted a post-workload run-as cleanup warning for an unknown temporary test package. The run is recorded Complete and the verifier passed; the warning is retained as a cleanup limitation.
