@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AesGcmEncryptedMetadataService.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">security</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.security.impl</a> &gt; <span class="el_source">AesGcmEncryptedMetadataService.kt</span></div><h1>AesGcmEncryptedMetadataService.kt</h1><pre class="source lang-java linenums">package com.chimali.core.security.impl
+
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.security.api.EncryptedMetadataService
+import java.security.SecureRandom
+import javax.crypto.Cipher
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.SecretKeySpec
+import org.koin.core.annotation.Single
+
+/**
+ * AES-GCM adapter for event and snapshot metadata.
+ *
+ * Callers retain ownership of the input arrays and erase their plaintext/key copies at the
+ * repository boundary. Returned ciphertext or plaintext belongs to the caller. `SecretKeySpec`
+ * and the JCA provider may retain internal key or data copies that this adapter cannot erase;
+ * [clearKey] drops the service's reference to the provisioned key but does not promise physical
+ * erasure of provider-managed storage.
+ */
+<span class="fc" id="L21">@Single</span>
+class AesGcmEncryptedMetadataService : EncryptedMetadataService {
+    companion object {
+        private const val ALGORITHM = &quot;AES/GCM/NoPadding&quot;
+        private const val TAG_LENGTH_BIT = EncryptedMetadataService.TAG_LENGTH_BYTES * 8
+    }
+
+    private var encryptionKey: SecretKey? = null
+<span class="fc" id="L29">    private val secureRandom = SecureRandom()</span>
+
+    /** Copies the borrowed key bytes into a provider-managed key object; the caller retains ownership. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun provisionKey(key: ByteArray) {
+<span class="fc" id="L34">        encryptionKey = SecretKeySpec(key, &quot;AES&quot;)</span>
+<span class="fc" id="L35">    }</span>
+
+    /** Drops the key reference without claiming physical erasure of provider-managed storage. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun clearKey() {
+<span class="fc" id="L40">        encryptionKey = null</span>
+<span class="fc" id="L41">    }</span>
+
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override fun encrypt(
+        plaintext: ByteArray,
+        associatedData: ByteArray?,
+<span class="fc" id="L47">    ): ByteArray = encryptObserved(plaintext, associatedData)</span>
+
+    /** Host-test seam observes adapter-owned arrays at the point this operation releases them. */
+<span class="fc" id="L50">    internal fun encryptObserved(</span>
+        plaintext: ByteArray,
+        associatedData: ByteArray?,
+<span class="fc" id="L53">        onOwnedBuffersReleased: ((List&lt;ByteArray&gt;) -&gt; Unit)? = null,</span>
+    ): ByteArray {
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        val key = checkNotNull(encryptionKey) { &quot;Encryption key not provisioned&quot; }</span>
+<span class="fc" id="L56">        val cipher = Cipher.getInstance(ALGORITHM)</span>
+
+<span class="fc" id="L58">        val nonce = ByteArray(EncryptedMetadataService.NONCE_LENGTH_BYTES)</span>
+<span class="fc" id="L59">        var encrypted: ByteArray? = null</span>
+<span class="fc" id="L60">        try {</span>
+<span class="fc" id="L61">            secureRandom.nextBytes(nonce)</span>
+<span class="fc" id="L62">            val spec = GCMParameterSpec(TAG_LENGTH_BIT, nonce)</span>
+
+<span class="fc" id="L64">            cipher.init(Cipher.ENCRYPT_MODE, key, spec)</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">            if (associatedData != null) {</span>
+<span class="fc" id="L66">                cipher.updateAAD(associatedData)</span>
+            }
+
+<span class="fc" id="L69">            encrypted = cipher.doFinal(plaintext)</span>
+            // Format: VERSION (1 byte) || NONCE (12 bytes) || CIPHERTEXT
+<span class="fc" id="L71">            return ByteArray(1 + nonce.size + encrypted.size).also { envelope -&gt;</span>
+<span class="fc" id="L72">                envelope[0] = EncryptedMetadataService.VERSION_1.toByte()</span>
+<span class="fc" id="L73">                nonce.copyInto(envelope, 1)</span>
+<span class="fc" id="L74">                encrypted.copyInto(envelope, 1 + nonce.size)</span>
+<span class="fc" id="L75">            }</span>
+        } finally {
+<span class="fc" id="L77">            nonce.fill(0)</span>
+<span class="pc bpc" id="L78" title="1 of 2 branches missed.">            encrypted?.fill(0)</span>
+<span class="pc bpc" id="L79" title="1 of 4 branches missed.">            onOwnedBuffersReleased?.invoke(listOfNotNull(nonce, encrypted))</span>
+        }
+    }
+
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override fun decrypt(
+        ciphertext: ByteArray,
+        associatedData: ByteArray?,
+<span class="fc" id="L87">    ): ByteArray = decryptObserved(ciphertext, associatedData)</span>
+
+    /** Host-test seam observes adapter-owned envelope slices on successful and failed operations. */
+<span class="fc" id="L90">    internal fun decryptObserved(</span>
+        ciphertext: ByteArray,
+        associatedData: ByteArray?,
+<span class="fc" id="L93">        onOwnedBuffersReleased: ((List&lt;ByteArray&gt;) -&gt; Unit)? = null,</span>
+    ): ByteArray {
+<span class="fc bfc" id="L95" title="All 2 branches covered.">        val key = checkNotNull(encryptionKey) { &quot;Encryption key not provisioned&quot; }</span>
+<span class="fc bfc" id="L96" title="All 4 branches covered.">        require(ciphertext.size &gt; 1 + EncryptedMetadataService.NONCE_LENGTH_BYTES) { &quot;Invalid ciphertext length&quot; }</span>
+<span class="fc bfc" id="L97" title="All 4 branches covered.">        require(ciphertext[0] == EncryptedMetadataService.VERSION_1.toByte()) { &quot;Unsupported metadata version&quot; }</span>
+
+<span class="fc" id="L99">        val nonce = ciphertext.copyOfRange(1, 1 + EncryptedMetadataService.NONCE_LENGTH_BYTES)</span>
+<span class="fc" id="L100">        val encryptedData = ciphertext.copyOfRange(1 + EncryptedMetadataService.NONCE_LENGTH_BYTES, ciphertext.size)</span>
+<span class="fc" id="L101">        return try {</span>
+<span class="fc" id="L102">            val cipher = Cipher.getInstance(ALGORITHM)</span>
+<span class="fc" id="L103">            val spec = GCMParameterSpec(TAG_LENGTH_BIT, nonce)</span>
+
+<span class="fc" id="L105">            cipher.init(Cipher.DECRYPT_MODE, key, spec)</span>
+<span class="fc bfc" id="L106" title="All 2 branches covered.">            if (associatedData != null) {</span>
+<span class="fc" id="L107">                cipher.updateAAD(associatedData)</span>
+            }
+<span class="fc" id="L109">            cipher.doFinal(encryptedData)</span>
+<span class="fc" id="L110">        } catch (e: java.security.GeneralSecurityException) {</span>
+<span class="fc" id="L111">            throw SecurityException(&quot;Authentication failed: data may be tampered&quot;, e)</span>
+        } finally {
+<span class="fc" id="L113">            nonce.fill(0)</span>
+<span class="fc" id="L114">            encryptedData.fill(0)</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">            onOwnedBuffersReleased?.invoke(listOf(nonce, encryptedData))</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

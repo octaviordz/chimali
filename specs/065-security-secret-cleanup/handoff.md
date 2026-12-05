@@ -2,38 +2,21 @@
 
 ## Current continuation state
 
-- Active worktree: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`. This continuation started from `d32e08b94677a6c79e50c2116210ddb5e8e59ff0` and adds the author-side e3 inventory-path reconciliation validator, tests and evidence-index/task/handoff updates; frozen candidate source and reviewer records remain unchanged.
-- Frozen reviewed candidate remains `e3ea020ad9e2610af0a0d21e9754615f0ec18751`, tree `53b4aa7e157181780fe75cd285e9dd16c8838448`. Do not modify its packet or reviewer-owned response/disposition/findings.
-- The e3 independent review is complete: 348 rows, 16 `Accepted with limitations`, 332 `Unresolved`; overall `Pending — Not approved for integration or release`. Reviewer packet and evidence hashes are recorded in the candidate folder. T168 stays unchecked.
-- The later commits in this worktree add clipboard error sanitization, replacement-observer fixes and documentation. They are not covered by the e3 review. A refreshed candidate and new independent review would be required to use them as candidate-bound evidence.
-- A physical Mi A2/API 29 probe of a temporary `JobScheduler` cleanup fallback showed Android started the job after `am kill`, then denied clipboard metadata access while the app was not in focus. The synthetic clip remained 4.6 seconds past the deadline; an isolated foreground observer then cleared it after an ownership check and verified absence. The ineffective fallback code was removed. Details and SHA-256 manifest: `evidence/t168-clipboard-job-fallback-worktree-20261205/api29-mia2/`.
-- Post-revert `:core:common:ktlintCheck` and the 34-test `AndroidClipboardManagerServiceTest` passed. The isolated `ClipboardObserverIsolationTest` passed 1/1 on the Mi A2. The process-death probe is dirty-worktree supplemental evidence, not candidate-bound or independently reviewed.
-
-## Current candidate and comparison
-
-- Active worktree: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`. Keep this worktree and the trusted harness until independent review and evidence follow-up are complete.
-- Frozen source candidate: `e3ea020ad9e2610af0a0d21e9754615f0ec18751`, tree `53b4aa7e157181780fe75cd285e9dd16c8838448`. No source edits were made after this candidate commit.
-- Exact e3 capture: run `67bfde68-3c5e-452c-a589-81780c0183b6`; 303 suites / 1,936 tests, complete/passed, no failures/errors. Four skips are in the optional `required=false` LeakCanary suite.
-- Canonical comparison passed collection, test, floors, compatibility, and regression checks against published transformed target run `5826020c-430c-4dc2-82cd-3bee8014a5ae`; repository instruction coverage 68.288%. Live `origin/main` remained `f1fd56baf8641cea99edc7fafa8725fdda21044c`.
-- This is comparison-only. `promotion_eligible=false`; integration is Unverified; publication is Pending. A run-as cleanup warning (`unknown package: com.chimali.fido2.test`) is recorded.
-
-## Candidate review packet and disposition
-
-- Packet: `specs/065-security-secret-cleanup/evidence/t168-candidate-e3ea020-20261203/independent-review-packet.md`.
-- Full capture, comparison receipt, resolver output, and per-file SHA-256 manifest are in the same candidate packet. `python -m unittest test_coverage_records.py -v` passed 12 positive/negative cases, and `python verify-review-packet.py` passed with 3,682 manifest entries and zero errors.
-- The response is in `t168-independent-review-response-completed.csv`; the reviewer disposition is `t168-independent-review-disposition.md`, with findings in `t168-independent-security-review-findings.md`. The final review manifest verifies the response. Do not copy those outcomes to a refreshed candidate.
-- Author-prepared follow-ups for the HMAC replacement inventory mapping and moved macrobenchmark path remain separate from the completed e3 review: `evidence/t168-review-followups-e3ea020-20261203/`. The exact-candidate path verifier passes and its 11 positive/negative tests pass; it confirms the reviewed CSV still has the old paths and `Unresolved` outcomes. The HMAC test helper has no standalone row in the 348-row response. Obtain reviewer correction/addenda before revising any disposition.
-- Candidate-specific diagnosticRelease wiring reports are included. They do not establish production signing/R8, secure erasure, OEM/provider/native behavior, hosted integration, or release readiness.
-- Historical 9ff evidence does not transfer to e3. The review includes candidate-specific e3 heap and clipboard supplements, with the stated limits: unrooted matches have unknown origin, no physical/native/provider/storage erasure claim, and process-death clipboard cleanup remains unresolved.
+- Active worktree: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`. The exact application candidate for this checkpoint is commit `2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce` / tree `e31e5db2b5642527429d2e9aa5380389d98a961f`.
+- The independent e3ea020 review is complete: 348 rows, 16 Accepted with limitations and 332 Unresolved; overall Pending and not approved for integration or release. These dispositions apply to e3 only and are not copied forward.
+- A refreshed exact-candidate review packet is ready at `evidence/t168-candidate-2cf0a99-20261205/independent-review-packet.md`. Its new 348-row template is blank and bound to 2cf0a99. The packet checksum and source-inventory verifiers both pass with zero errors.
+- Candidate capture `d7160b74-d02b-4149-8a40-a119394ddae7` completed on Android 15 ATD with 304 suites / 1,937 tests, 1,933 passed, 4 optional skips, and no test failures/errors. Repository instruction coverage is 68.294%; coverage floors passed.
+- Canonical transformed-target comparison passed collection, tests, floors, compatibility and regression against published run `5826020c-430c-4dc2-82cd-3bee8014a5ae`. The target's original commit/tree and AGP 9.5.1 tested commit/tree are separately recorded. The decision remains comparison-only, publication Pending, promotion ineligible and integration Unverified.
+- `:core:bluetooth` is proved RemovedFromCandidate against the exact candidate tree and published target inventory/counters; target counts are preserved and candidate aggregate uses remaining modules.
+- The first local-baseline verification failed closed because the retained working copy lacked 206 artifacts. The failed decision is preserved. The final passing comparison uses all 3,350 files from the exact archive commit; all 3,349 target manifest artifacts are present.
+- Capture retained the post-workload run-as warning (`unknown package: com.chimali.fido2.test`). This is a cleanup limitation, not a test failure.
 
 ## Next actions
 
-1. Continue addressing actionable unresolved rows in source/tests and prepare a refreshed candidate only after the implementation changes are coherent and validated.
-2. Ask the independent reviewer to correct the two e3 inventory-path findings and reassess the exact-e3 macrobenchmark addendum without rewriting the completed 348-row CSV.
-3. Keep process-death cleanup described as best-effort on API 29; background clipboard access was denied, and force-stop/other API/OEM behavior remains unresolved.
-4. Keep production R8/signing, live CTAP2/HID, hosted integration, native/provider/storage erasure, and the remaining 332 row outcomes open until their own evidence and review gates are complete.
-5. Keep T168 unchecked and do not claim integration or release readiness.
-
+1. Send the refreshed 2cf0a99 packet and response template to the independent reviewer. Ask for all 348 rows to be reassessed against this exact candidate, with explicit row outcomes and limitations. Do not carry forward the e3 dispositions.
+2. Keep the candidate's lack of fresh candidate-bound heap and clipboard lifecycle captures explicit. Do not transfer e3's 40 HPROFs or process-termination results to 2cf0a99.
+3. Continue the remaining T168 work: unresolved security rows, production R8/signing, hosted integration, live CTAP2/HID, and platform/provider/native/storage limitations. Keep T168 unchecked until the required evidence and review gates are satisfied.
+4. Preserve the current candidate commit/tree for this packet. Any application-source change requires a new candidate and refreshed capture/review evidence. Keep D: temporary files/worktrees cleaned after their retained packet is verified.
 # Handoff — Feature 065 Secret Cleanup
 
 ## T168 remediation checkpoint — 2026-11-30

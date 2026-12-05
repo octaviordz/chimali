@@ -1,0 +1,15 @@
+{
+  "candidate_commit": "2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce",
+  "candidate_tree": "e31e5db2b5642527429d2e9aa5380389d98a961f",
+  "rows": 348,
+  "source_changed": 1,
+  "source_unchanged": 345,
+  "source_removed": 2,
+  "source_removed_paths": [
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/HmacSecretProcessor.kt",
+    "feature/fido2/src/macrobenchmark/kotlin/com/chimali/fido2/performance/CredentialListScrollBenchmark.kt"
+  ],
+  "reviewer_dispositions": "All blank; independent reassessment required",
+  "hash_method": "SHA-256 over raw git show bytes",
+  "local_ci": "Not assessed by this packet"
+}
