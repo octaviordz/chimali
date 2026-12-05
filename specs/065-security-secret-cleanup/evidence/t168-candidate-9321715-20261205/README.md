@@ -18,6 +18,12 @@ The exact-candidate report `candidate-run/1d32ed62-c8db-4f5b-a3f6-c4ebd9fe683d/r
 
 The capture also retained the known post-workload cleanup warning: `run-as: unknown package: com.chimali.fido2.test`. Do not claim cleanup of that temporary filter file was confirmed.
 
+## Candidate-specific runtime evidence
+
+- `heap-api29-20261205/`: five successful exact-candidate synthetic heap cohorts on the physical Mi A2/API 29, with 20 HPROFs analyzed. Positive control rooted in every dump; no strongly rooted target marker at disposal/deletion or terminal checkpoints. Unrooted hits remain. The API 35 attempt is incomplete and explicitly recorded in the manifest.
+- `clipboard-api29-20261205/`: exact-candidate scheduled cleanup, ordinary process termination, and force-stop observations on the physical Mi A2/API 29. Scheduled cleanup was observed absent; process termination left the synthetic marker past 30 seconds; force-stop cleanup remains Unverified. Observer cleanup was verified.
+- Raw HPROFs, marker dictionaries, capture summaries and controller output remain outside Git in restricted local directories. The included evidence is sanitized. API 35 heap/clipboard, production R8/signing, other OEMs, native/provider/storage erasure and hosted integration remain unverified.
+
 ## Scope and open items
 
 The change after candidate `2cf0a99` is the VaultViewModel deleted-item owner cleanup and its regression test. The previous 2cf0a99 independent-review response, clipboard observations, and heap observations are not dispositions or exact-candidate runtime/heap evidence for this tree. No dispositions carry forward. This evidence set does not establish production signing/R8, hosted integration, live HID, physical device or OEM behavior, or native/provider/storage erasure. T168 remains open pending a new candidate-specific independent review and remaining evidence/gates.

@@ -27,7 +27,7 @@ The new exact-candidate regression `VaultViewModelTest.successful delete erases 
 
 See `candidate-source-delta.md` and `t168-candidate-source-inventory-9321715.json`. The source delta since candidate `2cf0a99` is limited to the ViewModel deleted-item cleanup and its test. The refreshed inventory has 731 files and 637 usage records; five proposal-versus-candidate rationale hash differences remain disclosed in `inventory-refresh-summary.json`.
 
-This packet has no new candidate-9321715 heap or clipboard lifecycle supplement. Candidate `2cf0a99` heap and clipboard results are not candidate-9321715 evidence. Production signing/R8, hosted integration, live HID ceremony, physical API 29 runtime for this tree, OEM/runtime destinations, and native/provider/storage/physical erasure are not established. Preserve these limits in row dispositions.
+Candidate-specific API 29 supplements are now included under `heap-api29-20261205/` and `clipboard-api29-20261205/`. The heap supplement covers five synthetic cohorts on one physical Mi A2; the API 35 heap attempt is incomplete and is excluded. The clipboard supplement covers three synthetic lifecycle cases on that handset. Candidate `2cf0a99` evidence remains separate and is not reused. Production signing/R8, API 35 heap/clipboard, hosted integration, live HID ceremony, other OEM/runtime destinations, and native/provider/storage/physical erasure are not established. Preserve these limits in row dispositions.
 
 ## Required reassessment
 
@@ -44,6 +44,8 @@ For `U-VAULT-ITEM-MUTABLE-OWNER-001`, inspect the exact candidate source and dis
 - `inventory-refresh-summary.json`: rationale refresh diagnostics and retained hash mismatches.
 - `test-report-attribution-audit.json`: exact-run XML audit and the new VaultViewModel regression result.
 - `t168-independent-review-response-template.csv`: 348 rows with reviewer-owned columns blank.
+- `heap-api29-20261205/`: exact-candidate API 29 heap captures analysis, manifest and source-usage navigation map.
+- `clipboard-api29-20261205/`: exact-candidate API 29 sanitized clipboard observations and provenance manifest.
 - `independent-review-instructions.md`: review workflow and return artifacts.
 - `SHA256SUMS.txt`: hashes for packet files other than the manifest itself.
 

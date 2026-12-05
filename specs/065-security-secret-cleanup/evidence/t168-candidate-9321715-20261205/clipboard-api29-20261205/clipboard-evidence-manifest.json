@@ -1,0 +1,87 @@
+{
+  "schema": "SEC065-clipboard-evidence-v1",
+  "candidate": {
+    "commit": "93217150a2639b59cfc425922eb9e28996c28bf0",
+    "tree": "ff52d8c8c27220b4bf4e83778bf36a0fea4824b5"
+  },
+  "capture": {
+    "observer_test_apk_sha256": "a3396edd5cec9e683c2c4de0bec2b9f894457e20c8fa93d21e2b0099679ffa1d",
+    "packages": {
+      "target": "com.chimali.clipboardaudit",
+      "observer": "com.chimali.clipboardaudit.test",
+      "removed_after_capture": true
+    },
+    "controller": {
+      "sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+      "path": "tools/security/run-clipboard-observation.ps1"
+    },
+    "observer_source": {
+      "sha256": "acd092ba8fb10c85044f437af9315ee51908e06f0b82c687f27f67b2ac4af699",
+      "path": "app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java"
+    },
+    "date": "2026-12-05",
+    "target_source": {
+      "sha256": "069d80cabe960d3d7c5db795bfd74e4138291169eb0231899c562ddb25d0ee66",
+      "path": "app/src/clipboardAudit/java/com/chimali/security/ClipboardTargetCopyActivity.kt"
+    },
+    "device": {
+      "kind": "physical handset",
+      "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+      "api_level": 29,
+      "model": "Mi A2",
+      "manufacturer": "Xiaomi",
+      "serial": "2ac6876",
+      "android_release": "10"
+    },
+    "raw_output_directory": "D:\\temp\\SEC065-clipboard-audit-candidate-9321715-20261205",
+    "runs": [
+      {
+        "observed_classification": "marker-match",
+        "receipt_file": "clipboard-observation-932-api29-process-death-20261205.json",
+        "sensitive_flag": true,
+        "synthetic_marker_cleanup": "verified-absent-after-clear-request",
+        "receipt_sha256": "05e49715fa9d7cfd473bbd979e787aa28b5e8e264a330db59849c7d06a615f65",
+        "observer_cleanup_classification": "absent",
+        "timing_verification": "unavailable",
+        "status": "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)",
+        "run_id": "932-api29-process-death-20261205",
+        "case": "process-death",
+        "observer_cleanup_outcome": "clear-request-submitted",
+        "cleanup_succeeded": true
+      },
+      {
+        "observed_classification": "marker-match",
+        "receipt_file": "clipboard-observation-932-api29-process-termination-20261205.json",
+        "sensitive_flag": true,
+        "synthetic_marker_cleanup": "verified-absent-after-clear-request",
+        "receipt_sha256": "f1148f32d0ce8a3df63583306f6c23c6909a04dd01c4539fd1221474a3624959",
+        "observer_cleanup_classification": "absent",
+        "timing_verification": "Verified",
+        "status": "Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)",
+        "run_id": "932-api29-process-termination-20261205",
+        "case": "process-termination",
+        "observer_cleanup_outcome": "clear-request-submitted",
+        "cleanup_succeeded": true
+      },
+      {
+        "observed_classification": "absent",
+        "receipt_file": "clipboard-observation-932-api29-scheduled-20261205.json",
+        "sensitive_flag": null,
+        "synthetic_marker_cleanup": "marker-not-present-at-observation",
+        "receipt_sha256": "c6e7192be504699830e09972ed0a4fe433d4e501facb76a51d7ec917e8ff4cb7",
+        "observer_cleanup_classification": null,
+        "timing_verification": "Verified",
+        "status": "Passed (scheduled cleanup request observed; clipboard independently observed as absent)",
+        "run_id": "932-api29-scheduled-20261205",
+        "case": "scheduled-attempt",
+        "observer_cleanup_outcome": null,
+        "cleanup_succeeded": true
+      }
+    ],
+    "target_apk_sha256": "497ba11ae747f6fed09f5558193f26942f6dfd99c1a4093d99183e1bfe4f536b",
+    "classifier": {
+      "sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4",
+      "path": "tools/security/clipboard-observation-classification.ps1"
+    }
+  }
+}

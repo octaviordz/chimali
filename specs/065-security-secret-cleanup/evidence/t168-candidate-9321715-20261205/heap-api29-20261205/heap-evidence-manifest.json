@@ -1,0 +1,308 @@
+{
+  "analysis_tool": {
+    "library": "LeakCanary Shark 2.14",
+    "compiled_class_sha256": "403b5b6870d569b4aea93645badc47eafc8f303a183471449ecd9e87963685ff",
+    "source": {
+      "path": "tools/security/HeapMarkerInspector.java",
+      "sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22"
+    },
+    "method": "Exact synthetic marker search in String, char[] and byte[]; BFS from recorded GC roots over instance fields, object arrays and static fields; excludes java.lang.ref.Reference.referent edges."
+  },
+  "candidate": {
+    "tree": "ff52d8c8c27220b4bf4e83778bf36a0fea4824b5",
+    "commit": "93217150a2639b59cfc425922eb9e28996c28bf0"
+  },
+  "result_limits": [
+    "API 29 physical Mi A2 only; API 35 heap capture incomplete due process crash and collector timeout.",
+    "Synthetic heapAudit package and controlled markers only.",
+    "Zero strongly rooted matches in disposal/deletion/terminal dumps do not prove zeroization, byte erasure, absence from unrooted heap memory, native/provider/OS cleanup, production R8/signing, process-death behavior, or storage/physical-media erasure.",
+    "The VaultViewModel reload-failure unit regression is not directly exercised by this repository-delete heap cohort."
+  ],
+  "capture": {
+    "test_apk": {
+      "sha256": "15f90e7276516c941af4eadcf2c532af7bb74b6df79f8b2f0dac338e979857f6",
+      "bytes": 4182474
+    },
+    "test_source": {
+      "path": "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt",
+      "sha256": "370f79fe621baa207690b4e98166b01ebb49da7bd4bf8e22396b9197c1659c2c"
+    },
+    "api35_attempts": [
+      {
+        "partial_checkpoints": [],
+        "cleanup_errors": 0,
+        "instrumentation_result": "Process crashed",
+        "run_id": "932-api35-mnemonic-20261205",
+        "checkpoint_count": 0,
+        "instrumentation_exit_code": 0
+      },
+      {
+        "partial_checkpoints": [
+          {
+            "hprof_file": "932-api35-mnemonic-retry1-20261205_baseline.hprof",
+            "hprof_bytes": 41650360,
+            "hprof_sha256": "939ba002d743dabf71178d6b9dc61a8cf0a945fbbd7022f595b762864556110b",
+            "checkpoint": "baseline"
+          },
+          {
+            "hprof_file": "932-api35-mnemonic-retry1-20261205_derivation.hprof",
+            "hprof_bytes": 42816317,
+            "hprof_sha256": "eb409f517aed24bc790e732cf525487b67055360f374b0f85413eef18280aa09",
+            "checkpoint": "derivation"
+          }
+        ],
+        "cleanup_errors": 0,
+        "instrumentation_result": "Incomplete; collector timeout",
+        "run_id": "932-api35-mnemonic-retry1-20261205",
+        "checkpoint_count": 2,
+        "instrumentation_exit_code": -1
+      }
+    ],
+    "collector": {
+      "path": "tools/security/run-heap-capture.ps1",
+      "sha256": "4ee0ee9b35c3a63dfbe8c468ac0f8b949b9bc0aaec78259a5bf41d796ac1f462"
+    },
+    "runs": [
+      {
+        "cleanup_errors": 0,
+        "run_id": "932-api29-mnemonic-20261205",
+        "marker_dictionary_file": "932-api29-mnemonic-20261205_expected-markers.txt",
+        "serial": "2ac6876",
+        "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects",
+        "marker_dictionary_sha256": "f674feefa81c7afdd19e0adb8e5c2b5c5a3d3c1b0349fd71ff1d9ea27772c306",
+        "checkpoints": [
+          {
+            "hprof_file": "932-api29-mnemonic-20261205_baseline.hprof",
+            "hprof_sha256": "7b8dd977652203543a257fcc2786374f91c3c09f156049018a576624067c0e20",
+            "analysis_file": "932-api29-mnemonic-20261205_baseline.hprof.heap-analysis.txt",
+            "analysis_sha256": "c0a5f2f493cf17af452986bedef6c5b09121a6b95c561d964e85013628a98174",
+            "hprof_bytes": 17800147,
+            "checkpoint": "baseline"
+          },
+          {
+            "hprof_file": "932-api29-mnemonic-20261205_derivation.hprof",
+            "hprof_sha256": "263ce20494d34d1e6490b1dc79d62fd6bcf50e124f172e6cc891a514cd175736",
+            "analysis_file": "932-api29-mnemonic-20261205_derivation.hprof.heap-analysis.txt",
+            "analysis_sha256": "40830505e0fac129b6e7c300fab324c2222d53c7ab708ebfb78a2fb8ff3fb04b",
+            "hprof_bytes": 19491281,
+            "checkpoint": "derivation"
+          },
+          {
+            "hprof_file": "932-api29-mnemonic-20261205_active.hprof",
+            "hprof_sha256": "262b5785bb68867c11aac7623cefc502445746c44a021248340b67bbcbe7d9b1",
+            "analysis_file": "932-api29-mnemonic-20261205_active.hprof.heap-analysis.txt",
+            "analysis_sha256": "8dbde4aaec86a6a28fc78742c9c5759b0b541339137b0d7998dc900a87f30bda",
+            "hprof_bytes": 20207540,
+            "checkpoint": "active"
+          },
+          {
+            "hprof_file": "932-api29-mnemonic-20261205_disposed.hprof",
+            "hprof_sha256": "4517fbc599188b045cd690706af8b073d14648ad9a3fd8f47b08c46ead5c28c6",
+            "analysis_file": "932-api29-mnemonic-20261205_disposed.hprof.heap-analysis.txt",
+            "analysis_sha256": "0c7a45f59c90b728564d60b339555cd5f438443634cc11bf6fc50aefe7b3a5e8",
+            "hprof_bytes": 20271847,
+            "checkpoint": "disposed"
+          },
+          {
+            "hprof_file": "932-api29-mnemonic-20261205_terminal.hprof",
+            "hprof_sha256": "8e8e73b1a6cdde3ca1d4bb0ba5adf9cc056317e0df3b5b14df9e7088b74408ac",
+            "analysis_file": "932-api29-mnemonic-20261205_terminal.hprof.heap-analysis.txt",
+            "analysis_sha256": "656c67d372354d189a8a39394f6f5c20bc1512ecb27cd46f138f12e563338058",
+            "hprof_bytes": 20357180,
+            "checkpoint": "terminal"
+          }
+        ],
+        "instrumentation_exit_code": 0,
+        "instrumentation_result": "OK (1 test)"
+      },
+      {
+        "cleanup_errors": 0,
+        "run_id": "932-api29-passkey-20261205",
+        "marker_dictionary_file": "932-api29-passkey-20261205_expected-markers.txt",
+        "serial": "2ac6876",
+        "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners",
+        "marker_dictionary_sha256": "70cb5e117c43d4f79fea3856a29e407241869d9057c5aa6da2d7f840a0b8f270",
+        "checkpoints": [
+          {
+            "hprof_file": "932-api29-passkey-20261205_baseline.hprof",
+            "hprof_sha256": "e8f6b28e3360ea4f10aff1b3661db7ba1a7279a69ea151bc5bc8f47ce7f5b9ed",
+            "analysis_file": "932-api29-passkey-20261205_baseline.hprof.heap-analysis.txt",
+            "analysis_sha256": "d73c472b37b916fc31eb2ce03a1c25a97e30b0491ce4e703807444dfa0ffb39e",
+            "hprof_bytes": 18254832,
+            "checkpoint": "baseline"
+          },
+          {
+            "hprof_file": "932-api29-passkey-20261205_active.hprof",
+            "hprof_sha256": "697b6593cfbc1301e089730bc97f0357d613c9ddea49ac0620a2bfc7a86ddf59",
+            "analysis_file": "932-api29-passkey-20261205_active.hprof.heap-analysis.txt",
+            "analysis_sha256": "433beececd5a8c37d6b59b3b54b2577f439d7c41923d75dedf2bd2cbdc9dfd96",
+            "hprof_bytes": 18843842,
+            "checkpoint": "active"
+          },
+          {
+            "hprof_file": "932-api29-passkey-20261205_terminal.hprof",
+            "hprof_sha256": "7d4df3a5ed8cf99250253386bc6bcd566e42ecb96a2731911537d88c515afcd2",
+            "analysis_file": "932-api29-passkey-20261205_terminal.hprof.heap-analysis.txt",
+            "analysis_sha256": "2e15b95cf4c2c97c5257235e2dfb31e968af00014964652ff7b2584ef8d11dbd",
+            "hprof_bytes": 19011057,
+            "checkpoint": "terminal"
+          }
+        ],
+        "instrumentation_exit_code": 0,
+        "instrumentation_result": "OK (1 test)"
+      },
+      {
+        "cleanup_errors": 0,
+        "run_id": "932-api29-vault-delete-20261205",
+        "marker_dictionary_file": "932-api29-vault-delete-20261205_expected-markers.txt",
+        "serial": "2ac6876",
+        "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultRepositoryDeleteClearsSyntheticReturnedStateOwners",
+        "marker_dictionary_sha256": "da2baabebee6f845343417f3a7f0e713c63d299a9109256b45fb3b9986bfeb51",
+        "checkpoints": [
+          {
+            "hprof_file": "932-api29-vault-delete-20261205_baseline.hprof",
+            "hprof_sha256": "808b85972043ee10bad7aa04f6640599c2bd22a4a7af9b071ea885871637f043",
+            "analysis_file": "932-api29-vault-delete-20261205_baseline.hprof.heap-analysis.txt",
+            "analysis_sha256": "64c717b38ee9a71125cf6697d87797b4ebdbc217e61d0ad18db50606f0bd814f",
+            "hprof_bytes": 17764629,
+            "checkpoint": "baseline"
+          },
+          {
+            "hprof_file": "932-api29-vault-delete-20261205_active.hprof",
+            "hprof_sha256": "9af8addba2268ae1edd754c831447af3dbeb298cf3d228dd5d395ff304f250b5",
+            "analysis_file": "932-api29-vault-delete-20261205_active.hprof.heap-analysis.txt",
+            "analysis_sha256": "b83bb0f6c1b11e4671e43f02ce463ce9d930c91fea2d040643d085f6d5db87bb",
+            "hprof_bytes": 18954862,
+            "checkpoint": "active"
+          },
+          {
+            "hprof_file": "932-api29-vault-delete-20261205_deleted.hprof",
+            "hprof_sha256": "773276cf0b05314d7548a8c6480609791a455ae5fa8b156ca5c5f19dac5f4248",
+            "analysis_file": "932-api29-vault-delete-20261205_deleted.hprof.heap-analysis.txt",
+            "analysis_sha256": "1e6643293991884cb9e86188d2ecb12b4b56504b6f6406acc32413ff2f032999",
+            "hprof_bytes": 19945696,
+            "checkpoint": "deleted"
+          },
+          {
+            "hprof_file": "932-api29-vault-delete-20261205_terminal.hprof",
+            "hprof_sha256": "712689950ed398cb0f73150d05f4ccdcdba94a28229fc5a01f3af788b569e0c4",
+            "analysis_file": "932-api29-vault-delete-20261205_terminal.hprof.heap-analysis.txt",
+            "analysis_sha256": "4950dc9e2b5edb5c5ff71fc8c31488e2ad98bbdee6d528a4cfeb4495dded86ee",
+            "hprof_bytes": 19970658,
+            "checkpoint": "terminal"
+          }
+        ],
+        "instrumentation_exit_code": 0,
+        "instrumentation_result": "OK (1 test)"
+      },
+      {
+        "cleanup_errors": 0,
+        "run_id": "932-api29-vault-detail-20261205",
+        "marker_dictionary_file": "932-api29-vault-detail-20261205_expected-markers.txt",
+        "serial": "2ac6876",
+        "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultDetailDisposalClearsSyntheticNoteAndStoredItemOwners",
+        "marker_dictionary_sha256": "420fe1701e6ae34e89d1818039a006dad1e82b97afd3ca9cad926af0d91f6552",
+        "checkpoints": [
+          {
+            "hprof_file": "932-api29-vault-detail-20261205_baseline.hprof",
+            "hprof_sha256": "c8d92765904f07a617d03f1c1cd5e475b2a7e41f2535de4ee037702264928176",
+            "analysis_file": "932-api29-vault-detail-20261205_baseline.hprof.heap-analysis.txt",
+            "analysis_sha256": "0ec4e2dd262c79fcc1975c721601a44632436e68950323e0abadba6aaf026057",
+            "hprof_bytes": 18258465,
+            "checkpoint": "baseline"
+          },
+          {
+            "hprof_file": "932-api29-vault-detail-20261205_active.hprof",
+            "hprof_sha256": "227b15670c0df2c0e012d3a45663780d3bc9b9bc5ca08142c40302d239a6c77b",
+            "analysis_file": "932-api29-vault-detail-20261205_active.hprof.heap-analysis.txt",
+            "analysis_sha256": "a184876eff06a53e335fc4f437babae8abb08eba4bc046d5838976d11f3412b3",
+            "hprof_bytes": 18629330,
+            "checkpoint": "active"
+          },
+          {
+            "hprof_file": "932-api29-vault-detail-20261205_disposed.hprof",
+            "hprof_sha256": "33104a506dbf84fbb2628edb50f5d0e6816e7815fb4fa324238a16a29ee8802a",
+            "analysis_file": "932-api29-vault-detail-20261205_disposed.hprof.heap-analysis.txt",
+            "analysis_sha256": "41299b8260fee03351001a9df61f528725ed0e50a15378c7dc4d607f27448488",
+            "hprof_bytes": 18739446,
+            "checkpoint": "disposed"
+          },
+          {
+            "hprof_file": "932-api29-vault-detail-20261205_terminal.hprof",
+            "hprof_sha256": "55ca551995b0724d62f9568bbab54fc1cdf2966482c3546cef35d65ff94dff53",
+            "analysis_file": "932-api29-vault-detail-20261205_terminal.hprof.heap-analysis.txt",
+            "analysis_sha256": "19593d08cef2dacb4a2775872d3ef0dde525f7e13f02726a2cb185bb6d0ee9cb",
+            "hprof_bytes": 18802393,
+            "checkpoint": "terminal"
+          }
+        ],
+        "instrumentation_exit_code": 0,
+        "instrumentation_result": "OK (1 test)"
+      },
+      {
+        "cleanup_errors": 0,
+        "run_id": "932-api29-vault-payload-20261205",
+        "marker_dictionary_file": "932-api29-vault-payload-20261205_expected-markers.txt",
+        "serial": "2ac6876",
+        "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultPasswordAndCardDisposalClearsSyntheticPayloadOwners",
+        "marker_dictionary_sha256": "b6dd887a50db8be74d5eb5a20441faff7fc724a6cfbd76eb64ae3ca1805b0b28",
+        "checkpoints": [
+          {
+            "hprof_file": "932-api29-vault-payload-20261205_baseline.hprof",
+            "hprof_sha256": "6108376845ee8f8d38fc3262a2fea80fdccd1dfc2f01279b78d4183907057ca6",
+            "analysis_file": "932-api29-vault-payload-20261205_baseline.hprof.heap-analysis.txt",
+            "analysis_sha256": "6e132a707b3a83e1149b0ce2d5e1fc2e0c7cb62befb5446f50c02f53c65672da",
+            "hprof_bytes": 19235016,
+            "checkpoint": "baseline"
+          },
+          {
+            "hprof_file": "932-api29-vault-payload-20261205_active.hprof",
+            "hprof_sha256": "7b12355c82110faea433043932f6f5ee9b879ab9d0b84f7f8bbd2bb608dc67a6",
+            "analysis_file": "932-api29-vault-payload-20261205_active.hprof.heap-analysis.txt",
+            "analysis_sha256": "7c23494ab23811e3dccf6363b6866b5c5665aa8beb10b7dee2cd17d62b3403c0",
+            "hprof_bytes": 19640305,
+            "checkpoint": "active"
+          },
+          {
+            "hprof_file": "932-api29-vault-payload-20261205_disposed.hprof",
+            "hprof_sha256": "add5c8fbf657afd0fefa8e230684f59ec9cdeb1c80f51fd4870e45bf384c9c4a",
+            "analysis_file": "932-api29-vault-payload-20261205_disposed.hprof.heap-analysis.txt",
+            "analysis_sha256": "85d0d7984152158adb64dbb71108b0ff495b3e8c14d5c29095bd4827f5df3372",
+            "hprof_bytes": 19752168,
+            "checkpoint": "disposed"
+          },
+          {
+            "hprof_file": "932-api29-vault-payload-20261205_terminal.hprof",
+            "hprof_sha256": "9b4d10ec71ce6f08c76c59ffd0e68a3242510f9d634b243fc03e1aceea62d42a",
+            "analysis_file": "932-api29-vault-payload-20261205_terminal.hprof.heap-analysis.txt",
+            "analysis_sha256": "17415d4851386ee6536bba12c5452d345b0d3ca01a715bc0689d4725be55d249",
+            "hprof_bytes": 19816328,
+            "checkpoint": "terminal"
+          }
+        ],
+        "instrumentation_exit_code": 0,
+        "instrumentation_result": "OK (1 test)"
+      }
+    ],
+    "date": "2026-12-05",
+    "target_apk": {
+      "sha256": "ac7b1c3cf0e1287d828b8c6638c61965b9f0078121ce99e06ef652055bb8c5ce",
+      "bytes": 124565755
+    },
+    "device": {
+      "serial": "2ac6876",
+      "manufacturer": "Xiaomi",
+      "model": "Mi A2",
+      "android_release": "10",
+      "api_level": 29,
+      "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+      "kind": "physical handset"
+    },
+    "restricted_raw_artifacts": {
+      "inheritance_disabled": true,
+      "path": "D:\\temp\\SEC065-heap-audit-candidate-9321715-20261205",
+      "access_rule_count": 2
+    }
+  },
+  "schema": "SEC065-heap-evidence-v1"
+}

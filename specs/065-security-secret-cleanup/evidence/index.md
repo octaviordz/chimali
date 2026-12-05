@@ -1622,3 +1622,10 @@ Progress update 2026-12-01 (T168 exact-candidate macrobenchmark): Candidate 1547
 - Limitations: Post-workload `run-as: unknown package: com.chimali.fido2.test` warning; cleanup of the temporary filter file is unconfirmed. No exact-candidate heap or clipboard supplement, production R8/signing, hosted integration, live HID, physical-device/OEM, or native/provider/storage-erasure claim.
 - Status: Candidate capture and comparison Passed within their stated scope. T168 remains open pending independent review of the 348-row refreshed packet and remaining evidence/gates.
 - Artifact links: `evidence/t168-candidate-9321715-20261205/README.md`, `independent-review-packet.md`, `candidate-run/1d32ed62-c8db-4f5b-a3f6-c4ebd9fe683d/`, `canonical-comparison/`, and `SHA256SUMS.txt`.
+
+### T168 candidate 9321715 API 29 supplemental evidence — 2026-12-05
+
+- Added sanitized candidate-bound heap evidence at `t168-candidate-9321715-20261205/heap-api29-20261205/` and clipboard evidence at `.../clipboard-api29-20261205/`. Source identities bind to `93217150a2639b59cfc425922eb9e28996c28bf0` / `ff52d8c8c27220b4bf4e83778bf36a0fea4824b5`.
+- Five physical API 29 heap cohorts passed; 20 HPROFs were analyzed. Positive control was rooted in every dump; no target markers were strongly rooted at disposal/deletion or terminal checkpoints. Unrooted matches remain unknown-origin. The API 35 attempt is incomplete and excluded.
+- Three physical API 29 clipboard observations: scheduled cleanup observed absent; ordinary process termination retained the marker past the 30-second deadline; force-stop cleanup remains Unverified. Observer ownership-checked cleanup succeeded. No API 35 clipboard run was performed.
+- Raw HPROFs, marker dictionaries and capture logs remain in restricted local directories outside Git. Candidate 2cf0a99's 84/264 review remains historical. Candidate 9321715 still requires its own independent review; T168 remains open.
