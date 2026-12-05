@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AndroidLookupTraceEventSink.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.util.performance</a> &gt; <span class="el_source">AndroidLookupTraceEventSink.kt</span></div><h1>AndroidLookupTraceEventSink.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.util.performance
+
+import android.os.Build
+import android.os.Trace
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+
+/** Android trace/logcat sink for secret-free, process-local lookup correlation. */
+<span class="nc" id="L9">internal enum class LookupTraceOutcome(</span>
+<span class="nc" id="L10">    val label: String,</span>
+) {
+<span class="nc" id="L12">    RETURNED(&quot;returned&quot;),</span>
+<span class="nc" id="L13">    CANCELLED(&quot;cancelled&quot;),</span>
+<span class="nc" id="L14">    FAILED(&quot;failed&quot;),</span>
+}
+
+private enum class AsyncTraceAction {
+<span class="nc" id="L18">    BEGIN,</span>
+<span class="nc" id="L19">    END,</span>
+}
+
+internal object AndroidLookupTraceEventSink : CoroutineTraceEventSink {
+    private const val TAG = &quot;ChimaliT062&quot;
+    private const val SEGMENT_NAME = &quot;Fido2.Registration.SettingsLookup.Coroutine&quot;
+<span class="nc" id="L25">    private val logger = Logger.withTag(TAG)</span>
+
+    @Req(&quot;NFR-PERF-030&quot;, &quot;TR-AUTH-031&quot;)
+    fun mapping(
+        context: Fido2OperationTraceContext,
+        lookupCookie: Int,
+        accepted: Boolean,
+    ) {
+<span class="nc" id="L33">        emit(</span>
+<span class="nc" id="L34">            &quot;event=lookup_mapping process_session=${context.processSession} &quot; +</span>
+<span class="nc" id="L35">                &quot;operation_cookie=${context.operationCookie} lookup_trace_cookie=$lookupCookie accepted=$accepted&quot;,</span>
+        )
+<span class="nc" id="L37">    }</span>
+
+    @Req(&quot;NFR-PERF-030&quot;, &quot;TR-AUTH-031&quot;)
+    override fun resumed(
+        context: Fido2OperationTraceContext,
+        traceCookie: Int,
+        threadId: Long,
+        paired: Boolean,
+    ) {
+<span class="nc bnc" id="L46" title="All 2 branches missed.">        if (paired) trace(AsyncTraceAction.BEGIN, traceCookie)</span>
+<span class="nc" id="L47">        emit(</span>
+<span class="nc" id="L48">            &quot;event=coroutine_resume process_session=${context.processSession} &quot; +</span>
+<span class="nc" id="L49">                &quot;operation_cookie=${context.operationCookie} &quot; +</span>
+<span class="nc" id="L50">                &quot;lookup_trace_cookie=${context.correlation.lookupCookie()} &quot; +</span>
+<span class="nc" id="L51">                &quot;segment_cookie=$traceCookie thread_id=$threadId paired=$paired&quot;,</span>
+        )
+<span class="nc" id="L53">    }</span>
+
+    @Req(&quot;NFR-PERF-030&quot;, &quot;TR-AUTH-031&quot;)
+    override fun suspended(
+        context: Fido2OperationTraceContext,
+        traceCookie: Int,
+        threadId: Long,
+        paired: Boolean,
+    ) {
+<span class="nc bnc" id="L62" title="All 2 branches missed.">        if (paired) trace(AsyncTraceAction.END, traceCookie)</span>
+<span class="nc" id="L63">        emit(</span>
+<span class="nc" id="L64">            &quot;event=coroutine_suspend process_session=${context.processSession} &quot; +</span>
+<span class="nc" id="L65">                &quot;operation_cookie=${context.operationCookie} &quot; +</span>
+<span class="nc" id="L66">                &quot;lookup_trace_cookie=${context.correlation.lookupCookie()} &quot; +</span>
+<span class="nc" id="L67">                &quot;segment_cookie=$traceCookie thread_id=$threadId paired=$paired&quot;,</span>
+        )
+<span class="nc" id="L69">    }</span>
+
+    @Req(&quot;NFR-PERF-030&quot;, &quot;TR-AUTH-031&quot;)
+    fun terminal(
+        context: Fido2OperationTraceContext,
+        outcome: LookupTraceOutcome,
+        valid: Boolean,
+        complete: Boolean,
+    ) {
+<span class="nc" id="L78">        emit(</span>
+<span class="nc" id="L79">            &quot;event=lookup_terminal process_session=${context.processSession} &quot; +</span>
+<span class="nc" id="L80">                &quot;operation_cookie=${context.operationCookie} &quot; +</span>
+<span class="nc" id="L81">                &quot;lookup_trace_cookie=${context.correlation.lookupCookie()} &quot; +</span>
+<span class="nc" id="L82">                &quot;outcome=${outcome.label} valid=$valid complete=$complete&quot;,</span>
+        )
+<span class="nc" id="L84">    }</span>
+
+    private fun trace(
+        action: AsyncTraceAction,
+        cookie: Int,
+    ) {
+<span class="nc bnc" id="L90" title="All 4 branches missed.">        if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.Q || !Trace.isEnabled()) {</span>
+<span class="nc" id="L91">            return</span>
+        }
+<span class="nc" id="L93">        runCatching {</span>
+<span class="nc bnc" id="L94" title="All 2 branches missed.">            if (action == AsyncTraceAction.BEGIN) {</span>
+<span class="nc" id="L95">                Trace.beginAsyncSection(SEGMENT_NAME, cookie)</span>
+            } else {
+<span class="nc" id="L97">                Trace.endAsyncSection(SEGMENT_NAME, cookie)</span>
+            }
+<span class="nc" id="L99">        }</span>
+<span class="nc" id="L100">    }</span>
+
+    private fun emit(message: String) {
+<span class="nc" id="L103">        runCatching { logger.i { message } }</span>
+<span class="nc" id="L104">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -1,0 +1,39 @@
+# Independent review instructions — candidate 9321715
+
+## Verify exact identities and packet
+
+Review candidate commit `93217150a2639b59cfc425922eb9e28996c28bf0` / tree `ff52d8c8c27220b4bf4e83778bf36a0fea4824b5`, capture `1d32ed62-c8db-4f5b-a3f6-c4ebd9fe683d`, and the exact transformed-target comparison decision. Run these from the repository root:
+
+```powershell
+python specs/065-security-secret-cleanup/evidence/t168-candidate-9321715-20261205/verify-packet.py
+python specs/065-security-secret-cleanup/evidence/t168-candidate-9321715-20261205/verify-candidate-source-inventory.py
+```
+
+Both must exit successfully. Check the row response template remains blank in all five reviewer-owned columns and all packet hashes validate. Inspect candidate source using the exact commit in the packet; verify evidence paths/hashes directly.
+
+## Complete the row review
+
+Copy `t168-independent-review-response-template.csv` into a separate sibling response folder. Fill every row’s reviewer-owned fields:
+
+- `reviewer_assertion_adequacy`
+- `reviewer_runtime_applicability_and_evidence`
+- `reviewer_heap_applicability_and_evidence`
+- `reviewer_disposition`
+- `reviewer_rationale`
+
+Use `Unresolved` if direct evidence is absent or too weak. Use `Accepted with limitations` only for the narrow behavior that candidate-bound evidence demonstrates, with unsupported scope stated. Reassess all 348 rows; prior candidate `2cf0a99` dispositions do not carry forward.
+
+Explicitly reassess clipboard process termination, exceptional/cancellation cleanup, Bluetooth exception handling and module removal, report attribution, inventory descriptions, credential HMAC/signing, and vault deletion. In particular, the exact candidate has a new host regression for deleting an item when the subsequent list reload fails. It is synthetic ViewModel behavior; it does not establish provider/native/heap erasure. `VaultItem.clearMemory()` exists as a model method; `VaultService.clearMemory()` does not exist on the interface.
+
+This packet contains no candidate-9321715 heap or clipboard lifecycle supplement. Do not treat candidate-2cf0a99 runtime/heap results as exact-candidate observations. The API 35 capture is not physical API 29, production R8/signing, hosted integration, or live HID evidence.
+
+## Return artifacts
+
+In a separate folder, provide:
+
+1. A completed 348-row CSV with all reviewer fields filled.
+2. Reviewer disposition with reviewer identity/role, independence attestation, date, row totals, exact candidate/run identities, rationale, and limitations.
+3. Concise independent security findings, including unresolved release blockers.
+4. A SHA-256 manifest for the three reviewer artifacts.
+
+Keep all packet-owned fields and the original blank template unchanged. An overall Pending / Not approved disposition is appropriate while material rows or release gates remain unresolved. Do not mark T168 complete or this candidate approved for release from the comparison result alone.

@@ -1610,3 +1610,15 @@ Progress update 2026-12-01 (T168 exact-candidate macrobenchmark): Candidate 1547
 - Candidate / tree / run: `2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce` / `e31e5db2b5642527429d2e9aa5380389d98a961f` / `d7160b74-d02b-4149-8a40-a119394ddae7`. Trusted harness: `72d7c2a363a380a006cbf4a086602cdb9892bfe6` / `324b3a72d6701e425d8b827b458e393de64abfd4`.
 - Response verification: 348 usage IDs in exact template order, 29 packet-owned columns unchanged, all five reviewer columns populated. Disposition tally: 84 `Accepted with limitations`, 264 `Unresolved`. The completed CSV is separate; the candidate packet and blank template remain unchanged. Candidate packet verifier: 7,094 files, zero errors; source inventory verifier: 731 files / 637 usages, zero errors.
 - Overall disposition: `Pending — Not approved for integration or release`; T168 remains open. Gaps include missing direct production `VaultService.clearMemory` evidence (`U-VAULT-ITEM-MUTABLE-OWNER-001`), partial `MasterSeedProvider` interface evidence (`U-SEC-MASTER-SEED-PROVIDER-API-001`), production R8/signing, hosted integration, live CTAP2/HID, and platform/native/provider/storage erasure.
+
+## T168 candidate 9321715 — exact capture and comparison
+
+- Requirement: Candidate-specific coverage and evidence after the vault list-owner deletion cleanup.
+- Scope: Candidate `93217150a2639b59cfc425922eb9e28996c28bf0` / tree `ff52d8c8c27220b4bf4e83778bf36a0fea4824b5`; API 35 AOSP ATD; trusted harness `72d7c2a363a380a006cbf4a086602cdb9892bfe6` / `324b3a72d6701e425d8b827b458e393de64abfd4`.
+- Revision: 2026-12-05 exact candidate commit `9321715`.
+- Named procedure: `tools/coverage/capture.ps1 -Purpose Candidate`, followed by the trusted harness `tools/coverage/verify.ps1 -ComparisonOnlyTransformedTarget` against the accepted published baseline.
+- Environment: Windows/JDK 21/Gradle 9.6.0/AGP 9.5.1 candidate; API 35 ATD emulator `emulator-5554`.
+- Expected/observed: Capture `1d32ed62-c8db-4f5b-a3f6-c4ebd9fe683d` completed, 1,938 tests / 304 suites / 4 skips / 0 failures/errors; canonical comparison passed floors, compatibility and regression with 68.325% aggregate instruction coverage. Result is explicitly transformed-target comparison only; promotion false, publication Pending, integration Unverified.
+- Limitations: Post-workload `run-as: unknown package: com.chimali.fido2.test` warning; cleanup of the temporary filter file is unconfirmed. No exact-candidate heap or clipboard supplement, production R8/signing, hosted integration, live HID, physical-device/OEM, or native/provider/storage-erasure claim.
+- Status: Candidate capture and comparison Passed within their stated scope. T168 remains open pending independent review of the 348-row refreshed packet and remaining evidence/gates.
+- Artifact links: `evidence/t168-candidate-9321715-20261205/README.md`, `independent-review-packet.md`, `candidate-run/1d32ed62-c8db-4f5b-a3f6-c4ebd9fe683d/`, `canonical-comparison/`, and `SHA256SUMS.txt`.

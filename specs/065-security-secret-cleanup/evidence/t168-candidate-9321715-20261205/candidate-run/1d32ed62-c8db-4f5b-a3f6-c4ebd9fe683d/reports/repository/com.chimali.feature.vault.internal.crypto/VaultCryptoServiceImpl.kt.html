@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VaultCryptoServiceImpl.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.feature.vault.internal.crypto</a> &gt; <span class="el_source">VaultCryptoServiceImpl.kt</span></div><h1>VaultCryptoServiceImpl.kt</h1><pre class="source lang-java linenums">package com.chimali.feature.vault.internal.crypto
+
+import com.chimali.core.common.result.DomainError
+import com.chimali.core.common.result.Outcome
+import com.chimali.core.security.api.EncryptionManager
+import com.chimali.core.security.api.EventStoreKeyProvider
+import com.chimali.feature.vault.api.VaultItem
+import com.chimali.feature.vault.api.VaultType
+import com.chimali.feature.vault.internal.payload.CreditCardPayload
+import com.chimali.feature.vault.internal.payload.PasswordPayload
+import com.chimali.feature.vault.internal.payload.SecureNotePayload
+import com.chimali.feature.vault.internal.payload.SensitivePayload
+import java.security.GeneralSecurityException
+import java.time.Instant
+import java.util.UUID
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+<span class="fc" id="L21">class VaultCryptoServiceImpl internal constructor(</span>
+<span class="fc" id="L22">    private val encryptionManager: EncryptionManager,</span>
+<span class="fc" id="L23">    private val eventStoreKeyProvider: EventStoreKeyProvider,</span>
+<span class="fc" id="L24">    private val dispatcher: CoroutineDispatcher,</span>
+<span class="fc" id="L25">    private val codec: VaultPayloadCodec,</span>
+<span class="fc" id="L26">    private val observeStagedOutput: (VaultItem) -&gt; Unit = {},</span>
+<span class="fc" id="L27">    private val observeEncryptedOutput: (ByteArray) -&gt; Unit = {},</span>
+<span class="fc" id="L28">) : VaultCryptoService {</span>
+<span class="fc" id="L29">    constructor(</span>
+        encryptionManager: EncryptionManager,
+        eventStoreKeyProvider: EventStoreKeyProvider,
+<span class="fc" id="L32">        dispatcher: CoroutineDispatcher = Dispatchers.Default,</span>
+<span class="fc" id="L33">    ) : this(encryptionManager, eventStoreKeyProvider, dispatcher, VaultPayloadCodec())</span>
+
+    override suspend fun encryptPassword(
+        id: UUID?,
+        payload: PasswordPayload,
+        identityId: UUID,
+    ): Outcome&lt;VaultItem, DomainError&gt; =
+<span class="fc" id="L40">        encrypt(id, payload, payload.title, identityId, VaultType.PASSWORD) { codec.encode(payload) }</span>
+
+    override suspend fun encryptCreditCard(
+        id: UUID?,
+        payload: CreditCardPayload,
+        identityId: UUID,
+    ): Outcome&lt;VaultItem, DomainError&gt; =
+<span class="fc" id="L47">        encrypt(id, payload, payload.title, identityId, VaultType.CREDIT_CARD) { codec.encode(payload) }</span>
+
+    override suspend fun encryptSecureNote(
+        id: UUID?,
+        payload: SecureNotePayload,
+        identityId: UUID,
+    ): Outcome&lt;VaultItem, DomainError&gt; =
+<span class="fc" id="L54">        encrypt(id, payload, payload.title, identityId, VaultType.NOTE) { codec.encode(payload) }</span>
+
+    /** FR-VAULT-026: consume input even when the dispatcher never enters its block. */
+<span class="fc" id="L57">    private suspend fun encrypt(</span>
+        id: UUID?,
+        payload: SensitivePayload,
+        title: CharArray,
+        identityId: UUID,
+        type: VaultType,
+        encode: () -&gt; ByteArray,
+    ): Outcome&lt;VaultItem, DomainError&gt; {
+<span class="fc" id="L65">        var staged: VaultItem? = null</span>
+<span class="fc" id="L66">        try {</span>
+<span class="fc" id="L67">            val result =</span>
+<span class="fc" id="L68">                withContext(dispatcher) {</span>
+<span class="fc" id="L69">                    var key: ByteArray? = null</span>
+<span class="fc" id="L70">                    var plaintext: ByteArray? = null</span>
+<span class="fc" id="L71">                    var encryptedOutput: ByteArray? = null</span>
+<span class="fc" id="L72">                    try {</span>
+<span class="fc" id="L73">                        key = eventStoreKeyProvider.getEventStoreKey(AGGREGATE_LABEL)</span>
+<span class="fc" id="L74">                        plaintext = encode()</span>
+<span class="fc" id="L75">                        encryptedOutput = encryptionManager.encrypt(plaintext, key)</span>
+<span class="pc bpc" id="L76" title="1 of 2 branches missed.">                        observeEncryptedOutput(checkNotNull(encryptedOutput))</span>
+<span class="fc" id="L77">                        val now = Instant.now().toString()</span>
+<span class="fc" id="L78">                        val item =</span>
+<span class="fc" id="L79">                            VaultItem(</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">                                id ?: UUID.randomUUID(),</span>
+<span class="fc" id="L81">                                type,</span>
+<span class="fc" id="L82">                                title.copyOf(),</span>
+<span class="fc" id="L83">                                checkNotNull(encryptedOutput),</span>
+<span class="fc" id="L84">                                ByteArray(0),</span>
+<span class="fc" id="L85">                                now,</span>
+<span class="fc" id="L86">                                now,</span>
+<span class="fc" id="L87">                                null,</span>
+<span class="fc" id="L88">                                identityId,</span>
+                            )
+<span class="fc" id="L90">                        staged = item</span>
+<span class="fc" id="L91">                        encryptedOutput = null</span>
+<span class="fc" id="L92">                        observeStagedOutput(item)</span>
+<span class="fc" id="L93">                        Outcome.Success(item)</span>
+<span class="fc" id="L94">                    } catch (cancelled: CancellationException) {</span>
+<span class="fc" id="L95">                        throw cancelled</span>
+<span class="fc" id="L96">                    } catch (_: GeneralSecurityException) {</span>
+<span class="fc" id="L97">                        protectError(type)</span>
+<span class="fc" id="L98">                    } catch (_: IllegalArgumentException) {</span>
+<span class="fc" id="L99">                        protectError(type)</span>
+<span class="fc" id="L100">                    } catch (_: IllegalStateException) {</span>
+<span class="fc" id="L101">                        keyError()</span>
+                    } finally {
+<span class="pc bpc" id="L103" title="1 of 4 branches missed.">                        plaintext?.fill(0)</span>
+<span class="pc bpc" id="L104" title="1 of 4 branches missed.">                        key?.fill(0)</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">                        encryptedOutput?.fill(0)</span>
+<span class="fc" id="L106">                    }</span>
+                }
+<span class="fc" id="L108">            staged = null // Ownership crossed the dispatcher boundary and transfers to the caller.</span>
+<span class="fc" id="L109">            return result</span>
+        } finally {
+<span class="fc bfc" id="L111" title="All 2 branches covered.">            staged?.clearMemory()</span>
+<span class="fc" id="L112">            payload.clearMemory()</span>
+        }
+    }
+
+    override suspend fun decryptPassword(item: VaultItem): Outcome&lt;PasswordPayload, DomainError&gt; =
+<span class="fc" id="L117">        decrypt(item) { codec.decodePassword(it) }</span>
+
+    override suspend fun decryptCreditCard(item: VaultItem): Outcome&lt;CreditCardPayload, DomainError&gt; =
+<span class="fc" id="L120">        decrypt(item) { codec.decodeCreditCard(it) }</span>
+
+    override suspend fun decryptSecureNote(item: VaultItem): Outcome&lt;SecureNotePayload, DomainError&gt; =
+<span class="fc" id="L123">        decrypt(item) { codec.decodeSecureNote(it) }</span>
+
+    /** FR-VAULT-026: ownership transfers only after successful dispatcher return delivery. */
+<span class="fc" id="L126">    private suspend fun &lt;T : SensitivePayload&gt; decrypt(</span>
+        item: VaultItem,
+        decode: (ByteArray) -&gt; T,
+    ): Outcome&lt;T, DomainError&gt; {
+<span class="fc" id="L130">        var staged: T? = null</span>
+<span class="fc" id="L131">        try {</span>
+<span class="fc" id="L132">            val result =</span>
+<span class="fc" id="L133">                withContext(dispatcher) {</span>
+<span class="fc" id="L134">                    var key: ByteArray? = null</span>
+<span class="fc" id="L135">                    var plaintext: ByteArray? = null</span>
+<span class="fc" id="L136">                    try {</span>
+<span class="fc" id="L137">                        key = eventStoreKeyProvider.getEventStoreKey(AGGREGATE_LABEL)</span>
+<span class="fc" id="L138">                        plaintext = encryptionManager.decrypt(item.payload, key)</span>
+<span class="fc" id="L139">                        val payload = decode(plaintext)</span>
+<span class="fc" id="L140">                        staged = payload</span>
+<span class="fc" id="L141">                        Outcome.Success(payload)</span>
+<span class="fc" id="L142">                    } catch (cancelled: CancellationException) {</span>
+<span class="fc" id="L143">                        throw cancelled</span>
+<span class="fc" id="L144">                    } catch (_: GeneralSecurityException) {</span>
+<span class="fc" id="L145">                        openError(item.type)</span>
+<span class="fc" id="L146">                    } catch (_: IllegalArgumentException) {</span>
+<span class="fc" id="L147">                        openError(item.type)</span>
+<span class="fc" id="L148">                    } catch (_: IllegalStateException) {</span>
+<span class="fc" id="L149">                        keyError()</span>
+                    } finally {
+<span class="fc bfc" id="L151" title="All 2 branches covered.">                        plaintext?.fill(0)</span>
+<span class="fc bfc" id="L152" title="All 2 branches covered.">                        key?.fill(0)</span>
+<span class="fc" id="L153">                    }</span>
+                }
+<span class="fc" id="L155">            staged = null // Ownership has crossed the dispatcher boundary and transfers to the caller.</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">            return result</span>
+        } finally {
+<span class="fc" id="L158">            staged?.clearMemory()</span>
+        }
+    }
+
+    // Never retain parser/provider exceptions: their messages may contain plaintext.
+    private fun protectError(type: VaultType) =
+<span class="fc" id="L164">        Outcome.Error(DomainError.CryptoError(&quot;Unable to protect ${label(type)} payload&quot;))</span>
+
+    private fun openError(type: VaultType) =
+<span class="fc" id="L167">        Outcome.Error(DomainError.CryptoError(&quot;Unable to open ${label(type)} payload&quot;))</span>
+
+<span class="fc" id="L169">    private fun keyError() = Outcome.Error(DomainError.CryptoError(&quot;Vault encryption is not ready&quot;))</span>
+
+    private fun label(type: VaultType): String =
+<span class="fc bfc" id="L172" title="All 3 branches covered.">        when (type) {</span>
+<span class="fc" id="L173">            VaultType.PASSWORD -&gt; &quot;password&quot;</span>
+<span class="fc" id="L174">            VaultType.CREDIT_CARD -&gt; &quot;card&quot;</span>
+<span class="fc" id="L175">            VaultType.NOTE -&gt; &quot;note&quot;</span>
+<span class="fc" id="L176">        }</span>
+
+    companion object {
+        /** FR-VAULT-035: retained v1 key derivation domain; changing it breaks stored entries. */
+        private const val AGGREGATE_LABEL = &quot;chimali_vault_payload_v1&quot;
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

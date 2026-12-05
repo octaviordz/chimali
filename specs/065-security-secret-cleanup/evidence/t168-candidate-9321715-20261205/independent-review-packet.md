@@ -1,0 +1,50 @@
+# Independent security review packet — candidate 9321715
+
+## Review request
+
+Review the exact candidate `93217150a2639b59cfc425922eb9e28996c28bf0` / tree `ff52d8c8c27220b4bf4e83778bf36a0fea4824b5`, the 348-row response template, and the included exact-candidate capture/comparison evidence. Reassess prior concerns and all source rows against this tree. Fill every reviewer-owned field or leave the row unresolved with a specific rationale. This packet is not integration or release approval.
+
+The earlier review of candidate `2cf0a99` is preserved separately (84 Accepted with limitations, 264 Unresolved, overall Pending). None of those dispositions or its clipboard/heap run evidence transfers automatically to this candidate.
+
+## Exact candidate, capture, target, and harness
+
+- Candidate commit/tree: `93217150a2639b59cfc425922eb9e28996c28bf0` / `ff52d8c8c27220b4bf4e83778bf36a0fea4824b5`
+- Candidate capture: `1d32ed62-c8db-4f5b-a3f6-c4ebd9fe683d`, API 35 AOSP ATD
+- Trusted harness: `72d7c2a363a380a006cbf4a086602cdb9892bfe6` / `324b3a72d6701e425d8b827b458e393de64abfd4`
+- Original protected target: `f1fd56baf8641cea99edc7fafa8725fdda21044c` / `3a41f6da4b81d7d16e3d90afad6f1b0c9d881487`
+- Published transformed comparison target: `7b9636c3d3f95443af0a5bdab6a2aa20089a9ab6` / `8830363360905650fdf8206b1e5f30a6b8a4d62c`, AGP `9.5.1`
+- Published target run: `5826020c-430c-4dc2-82cd-3bee8014a5ae`; archive/read-back evidence is included under `published-target-readback/`.
+
+## Capture and comparison result
+
+The exact candidate capture completed with 1,938 tests across 304 suites: 1,934 passed, 4 skipped, no failures/errors. Repository instruction coverage is 68.325%; applicable floors passed. The canonical comparison decision records `TransformedTargetComparisonOnly`, comparison Passed, compatibility Compatible, regression Passed, `promotion_eligible=false`, publication Pending, and integration Unverified. Do not interpret this result as hosted integration or release approval.
+
+The capture records a post-workload cleanup warning (`run-as: unknown package: com.chimali.fido2.test`). Cleanup of that temporary filter file is not confirmed.
+
+The new exact-candidate regression `VaultViewModelTest.successful delete erases and removes listed item when reload fails` is present and passes in the retained 20-case test class XML. It uses synthetic mutable title/payload/CRDT arrays, confirms a deleted item is immediately removed and zeroed when the follow-up reload fails, and does not establish heap/provider/native erasure.
+
+## Candidate source delta and limits
+
+See `candidate-source-delta.md` and `t168-candidate-source-inventory-9321715.json`. The source delta since candidate `2cf0a99` is limited to the ViewModel deleted-item cleanup and its test. The refreshed inventory has 731 files and 637 usage records; five proposal-versus-candidate rationale hash differences remain disclosed in `inventory-refresh-summary.json`.
+
+This packet has no new candidate-9321715 heap or clipboard lifecycle supplement. Candidate `2cf0a99` heap and clipboard results are not candidate-9321715 evidence. Production signing/R8, hosted integration, live HID ceremony, physical API 29 runtime for this tree, OEM/runtime destinations, and native/provider/storage/physical erasure are not established. Preserve these limits in row dispositions.
+
+## Required reassessment
+
+Review all 348 rows and the earlier concern areas: clipboard assertions and process termination, exceptional/cancellation cleanup, Bluetooth exception behavior and removed-module proof, report attribution, inventory rationale accuracy, HMAC/credential signing, and vault deletion.
+
+For `U-VAULT-ITEM-MUTABLE-OWNER-001`, inspect the exact candidate source and distinguish `VaultItem.clearMemory()` from any `VaultService.clearMemory()` method (the latter does not exist on the interface). Consider the new ViewModel deletion/reload-failure regression and the separate repository delete test, while retaining limits around caller-owned references, heap roots, and runtime erasure. Do not edit reviewer-owned fields yourself.
+
+## Packet contents
+
+- `candidate-run/1d32ed62-c8db-4f5b-a3f6-c4ebd9fe683d/`: full capture, counters, inventory, reports, removed-module proof, and source/test outputs.
+- `canonical-comparison/`: trusted comparison decision.
+- `published-target-readback/`: accepted transformed target run and publication read-back.
+- `t168-candidate-source-inventory-9321715.json`: source hashes and usage records refreshed against the exact candidate.
+- `inventory-refresh-summary.json`: rationale refresh diagnostics and retained hash mismatches.
+- `test-report-attribution-audit.json`: exact-run XML audit and the new VaultViewModel regression result.
+- `t168-independent-review-response-template.csv`: 348 rows with reviewer-owned columns blank.
+- `independent-review-instructions.md`: review workflow and return artifacts.
+- `SHA256SUMS.txt`: hashes for packet files other than the manifest itself.
+
+The separate, sibling folder `t168-independent-review-response-9321715-YYYYMMDD/` should contain the reviewer’s completed CSV, disposition, findings, and final hashes. Leave the packet and blank template unchanged. T168 stays open pending required evidence and review.
