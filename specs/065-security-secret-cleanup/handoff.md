@@ -3,9 +3,11 @@
 ## Current continuation state
 
 - Active worktree: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`. The exact application candidate for this checkpoint is commit `2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce` / tree `e31e5db2b5642527429d2e9aa5380389d98a961f`.
-- The independent e3ea020 review is complete: 348 rows, 16 Accepted with limitations and 332 Unresolved; overall Pending and not approved for integration or release. These dispositions apply to e3 only and are not copied forward.
+- The e3ea020 review remains historical: 348 rows, 16 Accepted with limitations and 332 Unresolved; overall Pending. Its dispositions were not copied forward.
+- The candidate-specific review of `2cf0a99` is now recorded in `evidence/t168-independent-review-response-2cf0a99-20261205/`: 348 rows, 84 Accepted with limitations and 264 Unresolved; overall Pending, not approved for integration or release. The reviewer identifies itself as Antigravity (Independent Security Reviewer) and attests independence.
+- Review-package integrity and CSV preservation checks pass. A focused factual clarification is pending for row `U-VAULT-ITEM-MUTABLE-OWNER-001`: the reviewer rationale says there is no production read/clear exercise, but candidate `vaultdelete` calls production `VaultService.getItems` and the returned `VaultItem.clearMemory()`. The separate request is `evidence/t168-review-followups-2cf0a99-20261205/u-vault-item-owner-review-clarification.md`; do not edit the reviewer-owned response pending reviewer correction.
 - A refreshed exact-candidate review packet is ready at `evidence/t168-candidate-2cf0a99-20261205/independent-review-packet.md`. Its new 348-row template is blank and bound to 2cf0a99. The packet includes exact-candidate heap and clipboard lifecycle supplements; e3 evidence is not transferred.
-- Both packet verifiers passed after the latest update: 7,094 packet files with zero errors, and 731 inventory files / 637 usages with zero errors.
+- Review response validation passed: its three-file SHA-256 manifest matches; all 348 usage IDs and 29 packet-owned fields match the original template; all five reviewer fields are populated; the tally is 84 / 264. Both candidate packet verifiers also pass: 7,094 packet files, and 731 inventory files / 637 usages, all with zero errors.
 - Candidate capture `d7160b74-d02b-4149-8a40-a119394ddae7` completed on Android 15 ATD with 304 suites / 1,937 tests, 1,933 passed, 4 optional skips, and no test failures/errors. Repository instruction coverage is 68.294%; coverage floors passed.
 - Canonical transformed-target comparison passed collection, tests, floors, compatibility and regression against published run `5826020c-430c-4dc2-82cd-3bee8014a5ae`. The target's original commit/tree and AGP 9.5.1 tested commit/tree are separately recorded. The decision remains comparison-only, publication Pending, promotion ineligible and integration Unverified.
 - `:core:bluetooth` is proved RemovedFromCandidate against the exact candidate tree and published target inventory/counters; target counts are preserved and candidate aggregate uses remaining modules.
@@ -14,16 +16,23 @@
 
 ## Next actions
 
-1. Send the refreshed 2cf0a99 packet, `independent-review-instructions.md`, and response template to the independent reviewer. Ask for all 348 rows to be reassessed against this exact candidate, with explicit row outcomes and limitations. Do not carry forward the e3 dispositions.
-2. Keep the limits of the fresh candidate-bound heap and clipboard lifecycle captures explicit. Do not transfer e3's 40 HPROFs or process-termination results to 2cf0a99.
-3. Continue the remaining T168 work: unresolved security rows, production R8/signing, hosted integration, live CTAP2/HID, and platform/provider/native/storage limitations. Keep T168 unchecked until the required evidence and review gates are satisfied.
-4. Preserve the current candidate commit/tree for this packet. Any application-source change requires a new candidate and refreshed capture/review evidence. Keep D: temporary files/worktrees cleaned after their retained packet is verified.
+1. Request a focused reviewer correction/clarification for `U-VAULT-ITEM-MUTABLE-OWNER-001`; leave reviewer CSV/disposition files unchanged until the reviewer returns an addendum or revised response.
+2. After that, address or explicitly retain the 264 unresolved rows. The partial `MasterSeedProvider` interface evidence (`U-SEC-MASTER-SEED-PROVIDER-API-001`) remains a separate gap.
+3. Keep production R8/signing, hosted integration (waived and Unverified), live CTAP2/HID, and platform/provider/native/storage limits explicit. T168 remains unchecked until its acceptance requirements and evidence gates are met.
+4. Keep D: temporary files/worktrees cleaned after their retained packet is verified; leave the user's main checkout untouched while its existing changes are pending.
 
 ## Session continuation update — 2026-12-05 (reviewer instructions)
 
 - Added `evidence/t168-candidate-2cf0a99-20261205/independent-review-instructions.md` with exact candidate/run identities, packet verification commands, all five reviewer-owned CSV fields, seven required reassessment areas, evidence limits, and four required reviewer return artifacts. It directs the reviewer to return a sibling response folder, preserving the packet and its blank template unchanged.
 - Linked those instructions from `independent-review-packet.md` and added fail-closed verifier checks for their candidate, tree, run, and deliverable names. The blank CSV and packet-owned evidence identities are unchanged.
 - Refreshed the 7,094-entry packet checksum manifest while preserving its original ordering and line-ending format. The packet and candidate source-inventory verifiers both pass; the reviewer must independently complete the 348 rows. No review outcome is inferred or filled by the implementation author.
+
+## Session continuation update — 2026-12-05 (candidate 2cf0a99 review verified)
+
+- Verified reviewer return package `evidence/t168-independent-review-response-2cf0a99-20261205/`. All three listed digests match, all 348 usage IDs are in template order, all 29 packet-owned CSV columns are unchanged, and all five reviewer columns are populated. The disposition tally matches the CSV: 84 `Accepted with limitations`, 264 `Unresolved`.
+- The response matches candidate `2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce` / tree `e31e5db2b5642527429d2e9aa5380389d98a961f`, run `d7160b74-d02b-4149-8a40-a119394ddae7`, and trusted harness `72d7c2a363a380a006cbf4a086602cdb9892bfe6` / `324b3a72d6701e425d8b827b458e393de64abfd4`. Candidate packet and inventory verifiers pass with zero errors.
+- Overall disposition is `Pending — Not approved for integration or release`; T168 remains open. The review identifies `U-VAULT-ITEM-MUTABLE-OWNER-001` as lacking production `VaultService.clearMemory` proof and `U-SEC-MASTER-SEED-PROVIDER-API-001` as only partially supported through one implementation. The completed response and findings are in the sibling folder; the original blank template and candidate packet remain unchanged.
+- Follow-up: candidate `vaultdelete` evidence appears applicable to the `U-VAULT-ITEM-MUTABLE-OWNER-001` caller-owned item path. A clarification request was prepared at `evidence/t168-review-followups-2cf0a99-20261205/u-vault-item-owner-review-clarification.md` (SHA-256 `4a349537a8a134c45a3cb1aa6f501576d50a0b4f902dd2f8a213567e5674ab8f`). The reviewer may retain `Unresolved` but should reconcile the production `VaultRepositoryImpl.getItems` and `VaultItem.clearMemory()` cohort with the current rationale. Reviewer-owned artifacts have not been edited.
 # Handoff — Feature 065 Secret Cleanup
 
 ## T168 remediation checkpoint — 2026-11-30
