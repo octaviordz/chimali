@@ -4,6 +4,8 @@
 
 Independently review the exact candidate and the 348-row response template in this packet. Reassess the candidate-specific security findings and all earlier review concerns against this tree. Record a disposition and rationale for every row, including whether the supporting runtime or heap evidence applies to this exact candidate. Rows without adequate evidence should remain Unresolved.
 
+Use `independent-review-instructions.md` for the verification commands, reviewer-owned CSV fields, prior concerns to reassess, and required return artifacts.
+
 The completed e3ea020 review is preserved in its original packet. None of its row dispositions are carried forward here. The new template has blank reviewer fields and is bound to candidate 2cf0a99. T168 remains open and this packet is not an integration or release approval.
 
 ## Exact candidate and capture
@@ -55,6 +57,7 @@ The exact-candidate behavioral follow-up at `behavioral-followup-evidence.md` ma
 - t168-candidate-source-inventory-2cf0a99.json: exact candidate inventory covering 731 files and 637 usages.
 - inventory-refresh-summary.json: exact-candidate refresh counts, five retained proposal-hash mismatches, and the rationale/usage rows manually reassessed.
 - test-report-attribution-audit.json: exact-candidate scan summary for all retained JUnit XML reports.
+- independent-review-instructions.md: transferable reviewer workflow and required return artifacts.
 - t168-independent-review-response-template.csv: 348 blank reviewer rows, refreshed against the exact candidate.
 - clipboard-error-hosttest-source-evidence/: focused host-test receipt and hash list; the candidate-bound report is also in candidate-run.
 - heap-api29-api35-20261205/: exact-candidate synthetic heap supplement, sanitized 40-checkpoint analysis, manifest, and row navigation aid.

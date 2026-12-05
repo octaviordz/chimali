@@ -2470,3 +2470,9 @@ Progress correction 2026-12-05 (2cf0a99 candidate-bound lifecycle evidence): bui
 - Corrected the candidate inventory file rationales for `LocalProfileLifecycleTest.kt` and `PrfKeyDerivationZeroingTest.kt`; the old descriptions incorrectly referred to logging initialization and notification cancellation. Corrected their usage rows to exact candidate `2cf0a99` source/report identity, limited claims, and preserved prior revisions.
 - The inventory refresh summary now preserves five proposal/candidate source hash differences and their exact digests. Each mismatch path has an explicit candidate-specific rationale assessment. The differences are disclosed, not treated as hash matches.
 - Added `test-report-attribution-audit.json`, retained `inventory-refresh-summary.json`, and extended both packet/source inventory verifiers for these findings. T168 remains unchecked, with 348 independent reviewer rows blank and release/platform gates unresolved.
+
+### T168 transferable reviewer instructions — 2026-12-05
+
+- Added `independent-review-instructions.md` to the exact 2cf0a99 candidate packet and linked it from the packet. It gives the reviewer exact candidate/run identities, verification commands, the five reviewer-owned CSV fields, required reassessments, evidence limits, and required return artifacts.
+- Extended `verify-packet.py` to fail closed if the instructions omit the candidate commit/tree, capture run, key response fields, or required deliverables. The 348-row blank template and reviewer-owned dispositions remain untouched.
+- Refreshed the 7,094-entry packet manifest while preserving its existing order and LF format. Packet verification passes with zero errors; source-inventory verification passes for 731 files / 637 usages with zero errors. T168 remains open pending independent row review and unresolved release/platform gates.

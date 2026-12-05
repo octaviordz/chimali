@@ -442,6 +442,22 @@ audit = read_json(audit_path) if audit_path.is_file() else {}
 if audit != expected_audit:
     errors.append("test report attribution audit summary does not match exact-candidate XML reports")
 
+review_instructions_path = ROOT / "independent-review-instructions.md"
+if not review_instructions_path.is_file():
+    errors.append("transferable independent-review instructions are missing")
+else:
+    review_instructions = review_instructions_path.read_text(encoding="utf-8")
+    for required in (
+        COMMIT,
+        TREE,
+        RUN_ID,
+        "reviewer_assertion_adequacy",
+        "t168-independent-review-response-completed.csv",
+        "t168-independent-review-final-SHA256SUMS.txt",
+    ):
+        if required not in review_instructions:
+            errors.append(f"reviewer instructions omit required identity/deliverable: {required}")
+
 expected_inventory_mismatches = {
     (
         "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializer.kt",
