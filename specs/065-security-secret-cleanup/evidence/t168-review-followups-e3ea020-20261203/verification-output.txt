@@ -1,0 +1,2 @@
+PASS: exact e3 candidate commit/tree, inventory hashes, source blobs, historical-path absence, and preserved reviewer rows verified.
+Reviewer disposition remains unchanged: 16 Accepted with limitations, 332 Unresolved; overall Pending.

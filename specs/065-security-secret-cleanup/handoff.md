@@ -2,7 +2,7 @@
 
 ## Current continuation state
 
-- Active worktree: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`, HEAD `9907fc5686822e90f9402772f24ff01fd621b2a0`. The implementation checkout is clean at HEAD; the current uncommitted changes are the T168 task note and supplemental API 29 process-death probe evidence.
+- Active worktree: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`. This continuation started from `d32e08b94677a6c79e50c2116210ddb5e8e59ff0` and adds the author-side e3 inventory-path reconciliation validator, tests and evidence-index/task/handoff updates; frozen candidate source and reviewer records remain unchanged.
 - Frozen reviewed candidate remains `e3ea020ad9e2610af0a0d21e9754615f0ec18751`, tree `53b4aa7e157181780fe75cd285e9dd16c8838448`. Do not modify its packet or reviewer-owned response/disposition/findings.
 - The e3 independent review is complete: 348 rows, 16 `Accepted with limitations`, 332 `Unresolved`; overall `Pending — Not approved for integration or release`. Reviewer packet and evidence hashes are recorded in the candidate folder. T168 stays unchecked.
 - The later commits in this worktree add clipboard error sanitization, replacement-observer fixes and documentation. They are not covered by the e3 review. A refreshed candidate and new independent review would be required to use them as candidate-bound evidence.
@@ -22,7 +22,7 @@
 - Packet: `specs/065-security-secret-cleanup/evidence/t168-candidate-e3ea020-20261203/independent-review-packet.md`.
 - Full capture, comparison receipt, resolver output, and per-file SHA-256 manifest are in the same candidate packet. `python -m unittest test_coverage_records.py -v` passed 12 positive/negative cases, and `python verify-review-packet.py` passed with 3,682 manifest entries and zero errors.
 - The response is in `t168-independent-review-response-completed.csv`; the reviewer disposition is `t168-independent-review-disposition.md`, with findings in `t168-independent-security-review-findings.md`. The final review manifest verifies the response. Do not copy those outcomes to a refreshed candidate.
-- Author-prepared follow-ups for the HMAC replacement inventory mapping and moved macrobenchmark path remain separate from the completed e3 review: `evidence/t168-review-followups-e3ea020-20261203/`. Obtain a reviewer correction/addendum before revising any disposition.
+- Author-prepared follow-ups for the HMAC replacement inventory mapping and moved macrobenchmark path remain separate from the completed e3 review: `evidence/t168-review-followups-e3ea020-20261203/`. The exact-candidate path verifier passes and its 11 positive/negative tests pass; it confirms the reviewed CSV still has the old paths and `Unresolved` outcomes. The HMAC test helper has no standalone row in the 348-row response. Obtain reviewer correction/addenda before revising any disposition.
 - Candidate-specific diagnosticRelease wiring reports are included. They do not establish production signing/R8, secure erasure, OEM/provider/native behavior, hosted integration, or release readiness.
 - Historical 9ff evidence does not transfer to e3. The review includes candidate-specific e3 heap and clipboard supplements, with the stated limits: unrooted matches have unknown origin, no physical/native/provider/storage erasure claim, and process-death clipboard cleanup remains unresolved.
 

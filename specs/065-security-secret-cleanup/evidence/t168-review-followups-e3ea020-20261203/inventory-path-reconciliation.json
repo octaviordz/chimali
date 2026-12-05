@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "purpose": "Author-side exact-candidate path reconciliation; does not assign or change reviewer dispositions.",
+  "candidate": {
+    "commit": "e3ea020ad9e2610af0a0d21e9754615f0ec18751",
+    "tree": "53b4aa7e157181780fe75cd285e9dd16c8838448",
+    "inventory_path": "specs/065-security-secret-cleanup/evidence/t168-candidate-e3ea020-20261203/t168-candidate-source-inventory-e3ea020.json",
+    "inventory_sha256": "2b2579a14f4ab943b0f891a93dca884739966d95e48809676fb3c4a686ef6ba7"
+  },
+  "review": {
+    "response_path": "specs/065-security-secret-cleanup/evidence/t168-candidate-e3ea020-20261203/t168-independent-review-response-completed.csv",
+    "response_sha256": "18b5a33b0dc562e7cfbde8f7afa702c92541abd8984aea3870edaefe7359d97a",
+    "expected_rows": 348,
+    "expected_dispositions": {
+      "Accepted with limitations": 16,
+      "Unresolved": 332
+    }
+  },
+  "mappings": [
+    {
+      "inventory_usage_id": "U-FIDO-HMAC-OWNER-TEST-001",
+      "review_usage_id": null,
+      "historical_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/HmacSecretProcessorZeroingTest.kt",
+      "candidate_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/CredentialBoundHmacDeriverZeroingTest.kt",
+      "candidate_sha256": "a168c6174daa1f72659c430dce190f47e6411ef36d93775e365ab0aee24f9079",
+      "candidate_symbol": "CredentialBoundHmacDeriverZeroingTest",
+      "candidate_scope": "Synthetic host tests for local credential-bound PRF derivation and owned-buffer cleanup.",
+      "observed_inventory_symbol": "HmacSecretProcessorZeroingTest",
+      "observed_inventory_revision": "3b349c903db7fa495133d29e71d9ebc802980ef0 tree ea09d615a0386bf9ac4aef64b3356173d00e0774; exact-candidate test-source usage matched to passing host XML in evidence/fido-test-usage-crosswalk-candidate-3b349c-20261122.md",
+      "observed_inventory_previous_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/HmacSecretProcessorZeroingTest.kt",
+      "observed_inventory_path_relation": "Replaced by the credential-bound HMAC deriver cleanup tests; this path change does not by itself establish equivalent hmac-secret behavior.",
+      "relation": "Replaced; the test covers the local credential-bound derivation helper and does not establish CTAP2 hmac-secret protocol coverage.",
+      "reviewed_csv_row": null
+    },
+    {
+      "inventory_usage_id": "U-FIDO-HMAC-PROCESSOR-OWNER-001",
+      "review_usage_id": "U-FIDO-HMAC-PROCESSOR-OWNER-001",
+      "historical_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/HmacSecretProcessor.kt",
+      "candidate_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/CredentialBoundHmacDeriver.kt",
+      "candidate_sha256": "46259c0aa9710bb5315208198e8e6b6bc08edfddc2c87fc21e0ac9d9223489a0",
+      "candidate_symbol": "CredentialBoundHmacDeriver.derive",
+      "candidate_scope": "Derives local credential-bound PRF material; request validation, protocol integration, live CTAP2/HID behavior, and production R8 remain separate unresolved claims.",
+      "observed_inventory_symbol": "HmacSecretProcessor.process and buildAuthDataExtensions",
+      "observed_inventory_revision": "dirty exploratory worktree; source reviewed 2026-11-15",
+      "observed_inventory_previous_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/HmacSecretProcessor.kt",
+      "observed_inventory_path_relation": "Replaced by credential-bound HMAC derivation; reviewer must inspect request validation, key binding, signing integration, and cleanup on this candidate.",
+      "relation": "Replaced by a local credential-bound PRF derivation helper; it is not a CTAP2 hmac-secret protocol implementation.",
+      "reviewed_csv_row": {
+        "candidate_source_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/HmacSecretProcessor.kt",
+        "reviewer_disposition": "Unresolved"
+      }
+    },
+    {
+      "inventory_usage_id": "U-FIDO-CREDENTIAL-LIST-MACROBENCHMARK-RENDER-BOUNDARY-001",
+      "review_usage_id": "U-FIDO-CREDENTIAL-LIST-MACROBENCHMARK-RENDER-BOUNDARY-001",
+      "historical_path": "feature/fido2/src/macrobenchmark/kotlin/com/chimali/fido2/performance/CredentialListScrollBenchmark.kt",
+      "candidate_path": "macrobenchmark/src/main/kotlin/com/chimali/macrobenchmark/CredentialListScrollBenchmark.kt",
+      "candidate_sha256": "b7be8cb1fc9f1750a17ea08e5ce1a53eab26428ead0957062e9ec7c83c25f36f",
+      "candidate_symbol": "CredentialListScrollBenchmark",
+      "candidate_scope": "Frame timing benchmark; it does not measure credential-text retention or prove cross-device renderer, IME, heap, or production behavior.",
+      "observed_inventory_symbol": "CredentialListScrollBenchmark.kt synthetic fixture and rendering-boundary owner",
+      "observed_inventory_revision": "dirty exploratory worktree; source changed/reviewed 2026-11-17",
+      "observed_inventory_previous_path": null,
+      "observed_inventory_path_relation": null,
+      "relation": "Moved to the isolated macrobenchmark module; it was not removed from candidate e3ea020.",
+      "reviewed_csv_row": {
+        "candidate_source_path": "feature/fido2/src/macrobenchmark/kotlin/com/chimali/fido2/performance/CredentialListScrollBenchmark.kt",
+        "reviewer_disposition": "Unresolved"
+      }
+    }
+  ]
+}

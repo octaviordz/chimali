@@ -30,3 +30,17 @@ Please provide a separate, dated correction addendum bound to the candidate and 
 ## State
 
 The original independent review remains intact: 348 rows, 16 `Accepted with limitations`, 332 `Unresolved`, overall `Pending`. This correction does not change those counts or authorize integration, publication, or release. **T168 remains open.**
+
+## Author-side reconciliation validation
+
+The machine-readable crosswalk in `inventory-path-reconciliation.json` binds these three path mappings to the exact e3 commit/tree, candidate source-inventory digest, candidate source blobs, and the unchanged completed reviewer response. Run:
+
+```powershell
+$repoRoot = (Resolve-Path ..\..\..\..).Path
+python .\verify-inventory-path-reconciliation.py --repo $repoRoot --manifest .\inventory-path-reconciliation.json
+python -m unittest test_inventory_path_reconciliation.py -v
+```
+
+The verifier checks that each replacement/moved source path exists in the frozen candidate with its expected SHA-256, the old path is absent, the candidate inventory names the current path and retains the recorded legacy descriptions, and the reviewed CSV still uses its historical paths and unresolved dispositions. It does not amend the candidate snapshot, reviewer CSV, or reviewer disposition. The HMAC test usage has no standalone row in the 348-row reviewer response; it is validated as an inventory mapping only.
+
+The verifier passed against candidate `e3ea020ad9e2610af0a0d21e9754615f0ec18751` / tree `53b4aa7e157181780fe75cd285e9dd16c8838448`; all 11 positive/negative tests passed. Exact output and hashes are listed in `SHA256SUMS.txt`. The two reviewer-mapped rows remain `Unresolved`; the independent reviewer must still issue any correction or revised disposition in a separate addendum. **T168 remains open.**
