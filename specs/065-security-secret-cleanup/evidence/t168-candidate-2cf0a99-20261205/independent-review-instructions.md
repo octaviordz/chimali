@@ -43,7 +43,7 @@ The supplemental evidence does not establish production signing/R8, hosted integ
 
 ## Return these review artifacts
 
-Keep the original packet and blank template unchanged. Return:
+Keep the original packet and blank template unchanged. Put the reviewer response in a separate sibling folder, for example `t168-independent-review-response-2cf0a99-YYYYMMDD/`; do not add reviewer files to the candidate packet directory. Its verifier intentionally requires the original 348-row template to remain blank and checks the packet's complete file set and hashes. Return:
 
 1. `t168-independent-review-response-completed.csv` with all five reviewer fields populated for every row.
 2. `t168-independent-review-disposition.md` with reviewer identity/role, independence statement, date, overall disposition, row totals by disposition, exact candidate/run identity, rationale, and accepted limitations.

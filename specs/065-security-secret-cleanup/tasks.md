@@ -2473,6 +2473,6 @@ Progress correction 2026-12-05 (2cf0a99 candidate-bound lifecycle evidence): bui
 
 ### T168 transferable reviewer instructions — 2026-12-05
 
-- Added `independent-review-instructions.md` to the exact 2cf0a99 candidate packet and linked it from the packet. It gives the reviewer exact candidate/run identities, verification commands, the five reviewer-owned CSV fields, required reassessments, evidence limits, and required return artifacts.
+- Added `independent-review-instructions.md` to the exact 2cf0a99 candidate packet and linked it from the packet. It gives the reviewer exact candidate/run identities, verification commands, the five reviewer-owned CSV fields, required reassessments, evidence limits, and required return artifacts. Review results must be returned in a sibling folder so the original packet and blank template remain intact.
 - Extended `verify-packet.py` to fail closed if the instructions omit the candidate commit/tree, capture run, key response fields, or required deliverables. The 348-row blank template and reviewer-owned dispositions remain untouched.
 - Refreshed the 7,094-entry packet manifest while preserving its existing order and LF format. Packet verification passes with zero errors; source-inventory verification passes for 731 files / 637 usages with zero errors. T168 remains open pending independent row review and unresolved release/platform gates.

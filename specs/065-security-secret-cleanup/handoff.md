@@ -21,7 +21,7 @@
 
 ## Session continuation update — 2026-12-05 (reviewer instructions)
 
-- Added `evidence/t168-candidate-2cf0a99-20261205/independent-review-instructions.md` with exact candidate/run identities, packet verification commands, all five reviewer-owned CSV fields, seven required reassessment areas, evidence limits, and four required reviewer return artifacts.
+- Added `evidence/t168-candidate-2cf0a99-20261205/independent-review-instructions.md` with exact candidate/run identities, packet verification commands, all five reviewer-owned CSV fields, seven required reassessment areas, evidence limits, and four required reviewer return artifacts. It directs the reviewer to return a sibling response folder, preserving the packet and its blank template unchanged.
 - Linked those instructions from `independent-review-packet.md` and added fail-closed verifier checks for their candidate, tree, run, and deliverable names. The blank CSV and packet-owned evidence identities are unchanged.
 - Refreshed the 7,094-entry packet checksum manifest while preserving its original ordering and line-ending format. The packet and candidate source-inventory verifiers both pass; the reviewer must independently complete the 348 rows. No review outcome is inferred or filled by the implementation author.
 # Handoff — Feature 065 Secret Cleanup
