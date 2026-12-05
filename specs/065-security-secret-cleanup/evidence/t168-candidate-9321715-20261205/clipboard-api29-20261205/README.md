@@ -18,4 +18,4 @@ All three receipts report successful harness cleanup. The three sanitized JSON r
 
 These synthetic observations are candidate-bound but cover only one physical API 29 handset and a debuggable, unminified audit variant. They do not establish production signing/R8, API 35 or other OEM behavior, clipboard history/provider behavior, or handling of real credentials. Ordinary process termination left the synthetic marker past the 30-second deadline. Force-stop cleanup has no observable app terminal callback and remains Unverified. This supplement does not change the independent 348-row review template or T168's Pending state.
 
-Both audit packages were removed from the Mi A2 after the run. No candidate-specific API 35 clipboard run was performed.
+Both audit packages were removed from the Mi A2 after the run. The attempted API 35 cohort is documented separately under `../clipboard-api35-attempt-20261205/`; it produced no valid publication or cleanup receipt and remains Unverified.

@@ -27,7 +27,7 @@ The new exact-candidate regression `VaultViewModelTest.successful delete erases 
 
 See `candidate-source-delta.md` and `t168-candidate-source-inventory-9321715.json`. The source delta since candidate `2cf0a99` is limited to the ViewModel deleted-item cleanup and its test. The refreshed inventory has 731 files and 637 usage records; five proposal-versus-candidate rationale hash differences remain disclosed in `inventory-refresh-summary.json`.
 
-Candidate-specific API 29 supplements are now included under `heap-api29-20261205/` and `clipboard-api29-20261205/`. The heap supplement covers five synthetic cohorts on one physical Mi A2; the API 35 heap attempt is incomplete and is excluded. The clipboard supplement covers three synthetic lifecycle cases on that handset. Candidate `2cf0a99` evidence remains separate and is not reused. Production signing/R8, API 35 heap/clipboard, hosted integration, live HID ceremony, other OEM/runtime destinations, and native/provider/storage/physical erasure are not established. Preserve these limits in row dispositions.
+Candidate-specific API 29 supplements are included under `heap-api29-20261205/` and `clipboard-api29-20261205/`. The heap supplement covers five synthetic cohorts on one physical Mi A2; the API 35 heap attempt is incomplete and is excluded. The clipboard supplement covers three synthetic lifecycle cases on that handset. An API 35 clipboard attempt is recorded under `clipboard-api35-attempt-20261205/`: it did not yield a valid target publication receipt, the target activity ANR'd, and observer instrumentation crashed. One persisted metadata-only observation reported absent, but a subsequent ownership-checked clear retry produced no receipt; publication and final cleanup are not established, so API 35 clipboard behavior remains Unverified. Candidate `2cf0a99` evidence remains separate and is not reused. Production signing/R8, API 35 heap/clipboard, hosted integration, live HID ceremony, other OEM/runtime destinations, and native/provider/storage/physical erasure are not established. Preserve these limits in row dispositions.
 
 ## Required reassessment
 
@@ -46,6 +46,7 @@ For `U-VAULT-ITEM-MUTABLE-OWNER-001`, inspect the exact candidate source and dis
 - `t168-independent-review-response-template.csv`: 348 rows with reviewer-owned columns blank.
 - `heap-api29-20261205/`: exact-candidate API 29 heap captures analysis, manifest and source-usage navigation map.
 - `clipboard-api29-20261205/`: exact-candidate API 29 sanitized clipboard observations and provenance manifest.
+- `clipboard-api35-attempt-20261205/`: sanitized record of the incomplete API 35 attempt and its final metadata-only cleanup observation.
 - `independent-review-instructions.md`: review workflow and return artifacts.
 - `SHA256SUMS.txt`: hashes for packet files other than the manifest itself.
 
