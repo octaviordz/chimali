@@ -1,4 +1,13 @@
-# T168 handoff — current checkpoint (2026-12-03)
+# T168 handoff — current checkpoint (2026-12-05)
+
+## Current continuation state
+
+- Active worktree: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`, HEAD `9907fc5686822e90f9402772f24ff01fd621b2a0`. The implementation checkout is clean at HEAD; the current uncommitted changes are the T168 task note and supplemental API 29 process-death probe evidence.
+- Frozen reviewed candidate remains `e3ea020ad9e2610af0a0d21e9754615f0ec18751`, tree `53b4aa7e157181780fe75cd285e9dd16c8838448`. Do not modify its packet or reviewer-owned response/disposition/findings.
+- The e3 independent review is complete: 348 rows, 16 `Accepted with limitations`, 332 `Unresolved`; overall `Pending — Not approved for integration or release`. Reviewer packet and evidence hashes are recorded in the candidate folder. T168 stays unchecked.
+- The later commits in this worktree add clipboard error sanitization, replacement-observer fixes and documentation. They are not covered by the e3 review. A refreshed candidate and new independent review would be required to use them as candidate-bound evidence.
+- A physical Mi A2/API 29 probe of a temporary `JobScheduler` cleanup fallback showed Android started the job after `am kill`, then denied clipboard metadata access while the app was not in focus. The synthetic clip remained 4.6 seconds past the deadline; an isolated foreground observer then cleared it after an ownership check and verified absence. The ineffective fallback code was removed. Details and SHA-256 manifest: `evidence/t168-clipboard-job-fallback-worktree-20261205/api29-mia2/`.
+- Post-revert `:core:common:ktlintCheck` and the 34-test `AndroidClipboardManagerServiceTest` passed. The isolated `ClipboardObserverIsolationTest` passed 1/1 on the Mi A2. The process-death probe is dirty-worktree supplemental evidence, not candidate-bound or independently reviewed.
 
 ## Current candidate and comparison
 
@@ -8,19 +17,22 @@
 - Canonical comparison passed collection, test, floors, compatibility, and regression checks against published transformed target run `5826020c-430c-4dc2-82cd-3bee8014a5ae`; repository instruction coverage 68.288%. Live `origin/main` remained `f1fd56baf8641cea99edc7fafa8725fdda21044c`.
 - This is comparison-only. `promotion_eligible=false`; integration is Unverified; publication is Pending. A run-as cleanup warning (`unknown package: com.chimali.fido2.test`) is recorded.
 
-## Candidate review packet
+## Candidate review packet and disposition
 
 - Packet: `specs/065-security-secret-cleanup/evidence/t168-candidate-e3ea020-20261203/independent-review-packet.md`.
 - Full capture, comparison receipt, resolver output, and per-file SHA-256 manifest are in the same candidate packet. `python -m unittest test_coverage_records.py -v` passed 12 positive/negative cases, and `python verify-review-packet.py` passed with 3,682 manifest entries and zero errors.
-- The 348-row response template has blank reviewer fields. The independent reviewer still needs to assess all rows, prior runtime/heap evidence applicability, and the known security concerns. Do not mark T168 complete.
+- The response is in `t168-independent-review-response-completed.csv`; the reviewer disposition is `t168-independent-review-disposition.md`, with findings in `t168-independent-security-review-findings.md`. The final review manifest verifies the response. Do not copy those outcomes to a refreshed candidate.
+- Author-prepared follow-ups for the HMAC replacement inventory mapping and moved macrobenchmark path remain separate from the completed e3 review: `evidence/t168-review-followups-e3ea020-20261203/`. Obtain a reviewer correction/addendum before revising any disposition.
 - Candidate-specific diagnosticRelease wiring reports are included. They do not establish production signing/R8, secure erasure, OEM/provider/native behavior, hosted integration, or release readiness.
-- The prior 9ff runtime/heap evidence remains bound to 9ff; reviewer must make row-specific applicability decisions for e3.
+- Historical 9ff evidence does not transfer to e3. The review includes candidate-specific e3 heap and clipboard supplements, with the stated limits: unrooted matches have unknown origin, no physical/native/provider/storage erasure claim, and process-death clipboard cleanup remains unresolved.
 
 ## Next actions
 
-1. Send the e3 packet to the independent security reviewer; receive a separately completed 348-row response and dated disposition bound to e3 commit/tree.
-2. Validate reviewer artifact hashes and each required field, record accepted limitations and unresolved rows, and update the evidence index/tasks without changing reviewer-authored decisions.
-3. Keep T168 open until the independent review and all remaining implementation/evidence gates are genuinely complete.
+1. Continue addressing actionable unresolved rows in source/tests and prepare a refreshed candidate only after the implementation changes are coherent and validated.
+2. Ask the independent reviewer to correct the two e3 inventory-path findings and reassess the exact-e3 macrobenchmark addendum without rewriting the completed 348-row CSV.
+3. Keep process-death cleanup described as best-effort on API 29; background clipboard access was denied, and force-stop/other API/OEM behavior remains unresolved.
+4. Keep production R8/signing, live CTAP2/HID, hosted integration, native/provider/storage erasure, and the remaining 332 row outcomes open until their own evidence and review gates are complete.
+5. Keep T168 unchecked and do not claim integration or release readiness.
 
 # Handoff — Feature 065 Secret Cleanup
 

@@ -1,0 +1,20 @@
+Device: Xiaomi Mi A2, Android 10 / API 29
+Run: t168jobdeathapi29
+Target APK: com.chimali.clipboardaudit
+Test observer APK: com.chimali.clipboardaudit.test
+Target process before kill: PID 11347
+Background cleanup job process: PID 11471
+
+Observed log events:
+12-05 10:27:57.634 ActivityManager: Start proc 11471:com.chimali.clipboardaudit/u0a1749 for service {com.chimali.clipboardaudit/com.chimali.core.clipboard.ClipboardCleanupJobService}
+12-05 10:28:00.670 ClipboardService: Denying clipboard access to com.chimali.clipboardaudit, application is not in focus neither is a system service for user 0
+
+Sanitized source and artifact SHA-256 values from the uncommitted worktree build:
+688693b1edcbba79efbbd6be177ca6d82009e47cc05dc6ccad9cc49da5642635  core/common/src/androidMain/kotlin/com/chimali/core/clipboard/AndroidClipboardManagerService.kt
+271b78a61a9f17e8aa4322cdc08dcfb14b8686bd141292185e6a717639b74d39  core/common/src/androidMain/kotlin/com/chimali/core/clipboard/ClipboardCleanupJobService.kt
+e55933f6470e956073303740a276f83fba5a8abdcfaa3c75ae1fb0e6919a07c0  core/common/src/androidMain/kotlin/com/chimali/core/clipboard/ClipboardCleanupJobScheduler.kt
+687b15f9af3cf856d80f36b75e1e180b41c936a386eb427507556ac271a7d5de  core/common/src/androidMain/AndroidManifest.xml
+e4a431b39a45a71543a271930e1602708091c4e67b67bb8a12396dbe6166f582  app/build/outputs/apk/clipboardAudit/app-clipboardAudit.apk
+d3a257e03234045518bbcefb4b72355ca81629208fef7f2bee2c3d3891932af3  app/build/outputs/apk/androidTest/clipboardAudit/app-clipboardAudit-androidTest.apk
+b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4  tools/security/run-clipboard-observation.ps1
+4ab4f06eee38f90a998fb1fa51cd021581f251b01504fffffa7b9fe2438d7215  clipboard-observation-t168jobdeathapi29.json
