@@ -978,3 +978,9 @@ Have the independent reviewer review the exact candidate `9ff951cd...`, all 347 
 - The inventory source refresh found five proposal-vs-candidate hash differences. `inventory-refresh-summary.json` retains each pair of hashes; manual candidate rationales are recorded for all five. The LocalProfile and PRF rows were corrected to exact-candidate source/report evidence and their previous revisions preserved.
 - `verify-packet.py` passes with 7,093 packet files and zero errors; `verify-candidate-source-inventory.py` passes for 731 files/637 usages with zero errors. The 7,093-entry packet checksum manifest was refreshed and verified after both audit JSON additions. `git -c core.whitespace=cr-at-eol diff --check` passes while preserving the inventory's existing CRLF format.
 - No reviewer dispositions were added. The 348-row independent review and production/hosted/live-HID/platform-storage gates remain open. Do not modify the residual build directory the user is deleting.
+
+## Session continuation update — 2026-12-05 (vault delete list-owner cleanup)
+
+- Fixed a stale-owner path in `VaultViewModel`: after deletion succeeds, the matching item is immediately removed from the in-memory list and its mutable `title`, `payload`, and `crdtState` buffers are zeroed before list reload. A failed reload therefore cannot leave a deleted record visible or resident in the ViewModel list.
+- Added a regression in `VaultViewModelTest` for successful deletion followed by reload failure. Focused Gradle test passed: `:feature:vault:testDebugUnitTest --tests com.chimali.feature.vault.internal.VaultViewModelTest`.
+- This source change is after candidate `2cf0a99`; it requires a new exact candidate/capture and reviewer reassessment. The 2cf review row 315 clarification is still pending and reviewer-owned artifacts remain unchanged. Preserve T168 as open.

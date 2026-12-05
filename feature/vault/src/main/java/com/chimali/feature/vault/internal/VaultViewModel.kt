@@ -253,6 +253,7 @@ class VaultViewModel(
                 is Outcome.Success -> {
                     _state.update { it.copy(mutationState = VaultMutationState.SUCCEEDED) }
                     clearSelectedItem()
+                    removeDeletedItemFromList(intent.id)
                     reloadItems()
                 }
                 is Outcome.Error ->
@@ -342,6 +343,16 @@ class VaultViewModel(
                 selectedItemLabelIds = emptySet(),
             )
         }
+    }
+
+    private fun removeDeletedItemFromList(itemId: UUID) {
+        val deletedItems = _state.value.items.filter { it.id == itemId }
+        if (deletedItems.isEmpty()) return
+
+        _state.update { current ->
+            current.copy(items = current.items.filterNot { it.id == itemId })
+        }
+        deletedItems.forEach(VaultItem::clearMemory)
     }
 
     private suspend fun reloadItems() {

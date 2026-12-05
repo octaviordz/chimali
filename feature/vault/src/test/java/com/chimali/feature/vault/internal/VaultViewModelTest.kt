@@ -7,6 +7,7 @@ import com.chimali.core.clipboard.ClipboardCleanupStatus
 import com.chimali.core.clipboard.ClipboardCopyReceipt
 import com.chimali.core.clipboard.ClipboardManagerService
 import com.chimali.core.clipboard.PublicationStatus
+import com.chimali.core.common.result.DomainError
 import com.chimali.core.common.result.Outcome
 import com.chimali.feature.vault.api.VaultIntent
 import com.chimali.feature.vault.api.VaultItem
@@ -352,6 +353,46 @@ class VaultViewModelTest {
             coVerify { vaultService.deleteItem(itemId) }
             assertNull(viewModel.state.value.selectedItem)
             assertNull(viewModel.state.value.selectedPasswordPayload)
+        }
+
+    @Test
+    fun `successful delete erases and removes listed item when reload fails`() =
+        runTest {
+            val itemId = UUID.randomUUID()
+            val title = "synthetic deleted account".toCharArray()
+            val payload = byteArrayOf(11, 22, 33)
+            val crdtState = byteArrayOf(44, 55, 66)
+            val listedItem =
+                VaultItem(
+                    id = itemId,
+                    type = VaultType.PASSWORD,
+                    title = title,
+                    payload = payload,
+                    crdtState = crdtState,
+                    dateCreated = "",
+                    dateModified = "",
+                    lastBackedUpAt = null,
+                    identityId = UUID.randomUUID(),
+                )
+            coEvery { vaultService.getItems(any()) } returnsMany
+                listOf(
+                    Outcome.Success(listOf(listedItem)),
+                    Outcome.Error(DomainError.DatabaseError("synthetic reload failure")),
+                )
+            coEvery { vaultService.deleteItem(itemId) } returns Outcome.Success(Unit)
+
+            viewModel.processIntent(VaultIntent.LoadItems())
+            advanceUntilIdle()
+            assertEquals(listOf(listedItem), viewModel.state.value.items)
+
+            viewModel.processIntent(VaultIntent.DeleteItem(itemId))
+            advanceUntilIdle()
+
+            coVerify { vaultService.deleteItem(itemId) }
+            assertEquals(emptyList<VaultItem>(), viewModel.state.value.items)
+            assertEquals(0, title.count { it != '\u0000' })
+            assertEquals(0, payload.count { it != 0.toByte() })
+            assertEquals(0, crdtState.count { it != 0.toByte() })
         }
 
     @Test
