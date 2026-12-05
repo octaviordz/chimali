@@ -68,6 +68,8 @@ $targetWasStopped = $false
 $targetWasKilled = $false
 $targetKillRequested = $false
 $targetBackgroundConfirmed = $false
+$replacementInjected = $false
+$controlMismatchToken = 'deliberately-different-observer-control'
 $deviceSlept = $false
 $sleptDuringDeadline = $false
 $secureKeyguardObservedAfterWake = $false
@@ -162,7 +164,7 @@ function Get-PackagePid {
 }
 
 function Start-Observer {
-    param([string]$Mode)
+    param([string]$Mode, [AllowNull()][string]$ExpectedToken = $null)
     if ($null -ne $syntheticScenario) {
         if ($Mode -eq 'control-match') { return [pscustomobject]@{capabilityControl='marker-match'} }
         if ($Mode -eq 'control-mismatch') { return [pscustomobject]@{capabilityControl='replaced'} }
@@ -178,12 +180,11 @@ function Start-Observer {
     if ($oldResult.ExitCode -ne 0) { throw 'Prior observer result could not be removed.' }
     $script:activeStage = "observer-launch-$Mode"
     $component = "$TestPackage/$ObserverActivity"
-    $start = Invoke-DeviceShell -Command @(
-        'am', 'start', '-W', '-n', $component,
-        '--es', 'com.chimali.security.extra.RUN_ID', $RunId,
-        '--es', 'com.chimali.security.extra.MODE', $Mode
-    )
-    if ($start.ExitCode -ne 0 -or $start.StdOut -notmatch 'Status: ok') { throw 'Observer activity launch failed.' }
+    $arguments = New-ClipboardObserverLaunchArguments -Component $component -RunId $RunId -Mode $Mode -ExpectedToken $ExpectedToken
+    $start = Invoke-DeviceShell -Command $arguments
+    if ($start.ExitCode -ne 0 -or $start.StdOut -notmatch 'Status: ok') {
+        throw "Observer activity launch failed (exit $($start.ExitCode); $($start.StdOut.Trim()) $($start.StdErr.Trim()))."
+    }
     $script:activeStage = "observer-wait-$Mode-result"
     $deadline = [DateTime]::UtcNow.AddSeconds(10)
     do {
@@ -355,6 +356,8 @@ try {
             $script:activeStage = 'observer-replacement-injection'
             $replacement = Start-Observer -Mode 'control-mismatch'
             if ($replacement.capabilityControl -ne 'replaced') { throw 'Observer replacement injection failed.' }
+            $controlMismatch = $replacement
+            $replacementInjected = $true
         }
         if ($Case -eq 'manual-clear') {
             $script:activeStage = 'target-manual-clear-request'
@@ -547,7 +550,22 @@ try {
         $scheduledDeadlineObserved = $observedElapsedMs -ge [long]$targetReady.scheduledElapsedMs
         $timingVerification = if ($scheduledDeadlineObserved) { 'Verified' } else { 'Unavailable' }
     }
-    if ($observation.classification -eq 'marker-match') {
+    if ($Case -eq 'clipboard-replaced' -and $observation.classification -eq 'replaced') {
+        # The observer deliberately installed this synthetic mismatch clip. Clear it only after
+        # the observer rechecks the same test-only ownership token; never clear an arbitrary
+        # replacement or use the target app's token for this separate fixture entry.
+        $script:activeStage = 'synthetic-replacement-clipboard-cleanup'
+        $testCleanup = Start-Observer -Mode 'clear-if-owned' -ExpectedToken $controlMismatchToken
+        $cleanupClassification = [string]$testCleanup.classification
+        $cleanupOutcome = [string]$testCleanup.cleanupOutcome
+        if ($cleanupOutcome -eq 'clear-request-submitted' -and $cleanupClassification -eq 'absent') {
+            $syntheticMarkerCleanupStatus = 'verified-absent-after-clear-request'
+        } elseif ($cleanupOutcome -eq 'skipped-replaced-or-absent' -and $cleanupClassification -in @('absent', 'replaced')) {
+            $syntheticMarkerCleanupStatus = 'marker-replaced-after-safe-skip'
+        } else {
+            $syntheticMarkerCleanupStatus = 'unverified'
+        }
+    } elseif ($observation.classification -eq 'marker-match') {
         $syntheticMarkerCleanupStatus = 'unverified'
         $script:activeStage = 'synthetic-clipboard-cleanup'
         $testCleanup = Start-Observer -Mode 'clear-if-owned'
@@ -784,6 +802,23 @@ try {
         status = if ($behaviorFailure) { 'Failed (scoped clipboard behavior assertion)' } else { 'Unverified (controller or observation failure)' }
     }
 } finally {
+    if ($replacementInjected -and $null -eq $testCleanup) {
+        try {
+            $script:activeStage = 'synthetic-replacement-clipboard-cleanup'
+            $testCleanup = Start-Observer -Mode 'clear-if-owned' -ExpectedToken $controlMismatchToken
+            if ($testCleanup.cleanupOutcome -eq 'clear-request-submitted' -and $testCleanup.classification -eq 'absent') {
+                $syntheticMarkerCleanupStatus = 'verified-absent-after-clear-request'
+            } elseif ($testCleanup.cleanupOutcome -eq 'skipped-replaced-or-absent' -and $testCleanup.classification -in @('absent', 'replaced')) {
+                $syntheticMarkerCleanupStatus = 'marker-replaced-after-safe-skip'
+            } else {
+                $syntheticMarkerCleanupStatus = 'unverified'
+                $cleanupSucceeded = $false
+            }
+        } catch {
+            $syntheticMarkerCleanupStatus = 'unverified'
+            $cleanupSucceeded = $false
+        }
+    }
     if ($deviceSlept) {
         try {
             [void](Invoke-DeviceShell -Command @('input', 'keyevent', 'KEYCODE_WAKEUP'))
@@ -831,5 +866,7 @@ try {
     if ($null -ne $observerToken) { $observerToken = $null }
 }
 
+$record.testCleanup = $testCleanup
+$record.syntheticMarkerCleanupStatus = $syntheticMarkerCleanupStatus
 $written = Write-ClipboardObservationJsonArtifact -Record $record -OutputDirectory $OutputDirectory -RunId $RunId -CleanupSucceeded $cleanupSucceeded
 [pscustomobject]@{ status=$written.Record.status; artifact=$written.Path; sha256=$written.Sha256 } | ConvertTo-Json -Compress

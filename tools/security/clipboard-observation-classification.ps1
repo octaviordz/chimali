@@ -4,6 +4,25 @@ function Get-ClipboardExecutionMode {
     return 'physical-device'
 }
 
+function New-ClipboardObserverLaunchArguments {
+    param(
+        [Parameter(Mandatory)][string]$Component,
+        [Parameter(Mandatory)][string]$RunId,
+        [Parameter(Mandatory)][string]$Mode,
+        [AllowNull()][string]$ExpectedToken
+    )
+
+    $arguments = @(
+        'am', 'start', '-W', '-n', $Component,
+        '--es', 'com.chimali.security.extra.RUN_ID', $RunId,
+        '--es', 'com.chimali.security.extra.MODE', $Mode
+    )
+    if (-not [string]::IsNullOrEmpty($ExpectedToken)) {
+        $arguments += @('--es', 'com.chimali.security.extra.EXPECTED_TOKEN', $ExpectedToken)
+    }
+    return $arguments
+}
+
 function Get-ClipboardObservationCaseStatus {
     [CmdletBinding()]
     param(
@@ -22,8 +41,11 @@ function Get-ClipboardObservationCaseStatus {
 
     if ($Case -eq 'clipboard-replaced') {
         if (-not $AttemptObserved) { return 'Unverified (clipboard replacement; no cleanup outcome observed)' }
-        if ($Outcome -ne 'SkippedReplaced' -or $Observation -ne 'replaced') {
+        if ($Outcome -notin @('SkippedReplaced', 'SkippedOwnershipUnavailable') -or $Observation -ne 'replaced') {
             return 'Failed (replacement ownership skip was not independently confirmed)'
+        }
+        if ($Outcome -eq 'SkippedOwnershipUnavailable') {
+            return 'Passed (replacement independently observed; automatic cleanup safely skipped because ownership was unavailable)'
         }
         return 'Passed (clipboard replacement detected; automatic cleanup skipped)'
     }
@@ -323,6 +345,7 @@ function Assert-ClipboardObservationClassificationCases {
         @{ Case = 'scheduled-attempt'; Outcome = 'ClearRejected'; Observation = 'marker-match'; AttemptObserved = $true; Expected = 'Observed' },
         @{ Case = 'scheduled-attempt'; Outcome = 'Interrupted'; Observation = 'marker-match'; AttemptObserved = $true; Expected = 'Observed' },
         @{ Case = 'clipboard-replaced'; Outcome = 'SkippedReplaced'; Observation = 'replaced'; AttemptObserved = $true; Expected = 'Passed' },
+        @{ Case = 'clipboard-replaced'; Outcome = 'SkippedOwnershipUnavailable'; Observation = 'replaced'; AttemptObserved = $true; Expected = 'Passed' },
         @{ Case = 'clipboard-replaced'; Outcome = 'ClearRejected'; Observation = 'replaced'; AttemptObserved = $true; Expected = 'Failed' },
         @{ Case = 'clipboard-replaced'; Outcome = 'SkippedReplaced'; Observation = 'marker-match'; AttemptObserved = $true; Expected = 'Failed' },
         @{ Case = 'app-switch'; Outcome = 'SkippedReplaced'; Observation = 'replaced'; AttemptObserved = $true; Expected = 'Passed' },

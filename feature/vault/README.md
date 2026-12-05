@@ -22,7 +22,7 @@ The Secure Credentials Vault provides a secure, local-first storage for sensitiv
 ## Security Policies
 - Avoid `String` for sensitive data whenever possible.
 - Use `payload.clearMemory()` after sensitive operations (e.g., after save or when the item is no longer needed in memory).
-- Clipboard contents are cleared automatically via `ClipboardManagerWrapper`.
+- Copying a password requests a best-effort clipboard clear after 30 seconds through `ClipboardManagerService`. The app skips automatic clearing if it cannot confirm that its own entry is still current, and Android may leave the entry in place if the app is stopped or clipboard access is unavailable. The UI reports an attempted cleanup separately from verified removal.
 
 ## Development
 - **Tests**: 

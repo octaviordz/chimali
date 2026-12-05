@@ -6,6 +6,12 @@ $runner = Join-Path $PSScriptRoot 'run-clipboard-observation.ps1'
 . (Join-Path $PSScriptRoot 'clipboard-observation-classification.ps1')
 if ((Get-ClipboardExecutionMode -SyntheticInput $true) -ne 'simulated' -or
     (Get-ClipboardExecutionMode -SyntheticInput $false) -ne 'physical-device') { throw 'Clipboard execution mode classification failed.' }
+$baseObserverArgs = @(New-ClipboardObserverLaunchArguments -Component 'com.example.test/com.example.Observer' -RunId 'run-id' -Mode 'control-match' -ExpectedToken $null)
+if ($baseObserverArgs -contains 'com.chimali.security.extra.EXPECTED_TOKEN') { throw 'Optional observer token must be omitted when absent.' }
+$ownedCleanupArgs = @(New-ClipboardObserverLaunchArguments -Component 'com.example.test/com.example.Observer' -RunId 'run-id' -Mode 'clear-if-owned' -ExpectedToken 'synthetic-control-token')
+if ($ownedCleanupArgs[-2] -ne 'com.chimali.security.extra.EXPECTED_TOKEN' -or $ownedCleanupArgs[-1] -ne 'synthetic-control-token') {
+    throw 'Ownership-checked observer cleanup must append a complete expected-token argument pair.'
+}
 if ((Get-ClipboardObservationCaseStatus -Case 'process-death' -Outcome $null -Observation 'marker-match' -AttemptObserved $false) -ne 'Unverified (force-stop; no terminal cleanup outcome observed)') {
     throw 'Force-stop without a terminal target outcome must remain Unverified.'
 }
@@ -14,6 +20,7 @@ $testRoot = Join-Path ([IO.Path]::GetTempPath()) ('clipboard-controller-' + [gui
 try {
     $cases = @(
         @{ Name='repeat-rejected'; Case='repeat-copy'; Outcome='ClearRejected'; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred='Superseded'; Expected='Observed' },
+        @{ Name='replacement-background-ownership-unavailable'; Case='clipboard-replaced'; Outcome='SkippedOwnershipUnavailable'; Clip='replaced'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Passed' },
         @{ Name='repeat-interrupted'; Case='repeat-copy'; Outcome='Interrupted'; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred='Superseded'; Expected='Observed' },
         @{ Name='clear-absent'; Case='scheduled-attempt'; Outcome='ClearRequestSubmitted'; Clip='absent'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Passed' },
         @{ Name='clear-marker-retained'; Case='repeat-copy'; Outcome='ClearRequestSubmitted'; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred='Superseded'; Expected='Failed' },
@@ -58,6 +65,7 @@ try {
         if ($record.executionMode -ne $expectedMode) { throw "Execution mode mismatch for $($case.Name): $($record.executionMode)" }
         if ($case.CleanupStatus -and $record.syntheticMarkerCleanupStatus -ne $case.CleanupStatus) { throw "Synthetic marker cleanup mismatch for $($case.Name): $($record.syntheticMarkerCleanupStatus)" }
         $expectedStatus = switch ($case.Name) {
+            'replacement-background-ownership-unavailable' { 'Passed (replacement independently observed; automatic cleanup safely skipped because ownership was unavailable)' }
             'repeat-rejected' { 'Observed (automatic clear rejected; clipboard independently observed as marker-match)' }
             'repeat-interrupted' { 'Observed (scheduled cleanup interrupted; clipboard independently observed as marker-match)' }
             'clear-absent' { 'Passed (scheduled cleanup request observed; clipboard independently observed as absent)' }
