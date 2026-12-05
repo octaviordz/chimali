@@ -1,0 +1,192 @@
+{
+  "schema": "sec065-t168-candidate-clipboard-evidence-v1",
+  "candidate": {
+    "commit": "2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce",
+    "tree": "e31e5db2b5642527429d2e9aa5380389d98a961f",
+    "coverageRun": "d7160b74-d02b-4149-8a40-a119394ddae7"
+  },
+  "build": {
+    "targetApk": {
+      "sha256": "7da00def4b789e869ac24a775c7ab1535a9e922354e5562e8764636ca3b6ae45",
+      "bytes": 124598627
+    },
+    "observerTestApk": {
+      "sha256": "a3396edd5cec9e683c2c4de0bec2b9f894457e20c8fa93d21e2b0099679ffa1d",
+      "bytes": 4182682
+    },
+    "targetSource": {
+      "path": "app/src/clipboardAudit/java/com/chimali/security/ClipboardTargetCopyActivity.kt",
+      "sha256": "069d80cabe960d3d7c5db795bfd74e4138291169eb0231899c562ddb25d0ee66"
+    },
+    "observerSource": {
+      "path": "app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java",
+      "sha256": "acd092ba8fb10c85044f437af9315ee51908e06f0b82c687f27f67b2ac4af699"
+    },
+    "observerTestSource": {
+      "path": "app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt",
+      "sha256": "28ee68d4e452171803b50b4a68357279c2f1a9a13409514bb43e652763a877f2"
+    },
+    "controller": {
+      "path": "tools/security/run-clipboard-observation.ps1",
+      "sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4"
+    },
+    "classification": {
+      "path": "tools/security/clipboard-observation-classification.ps1",
+      "sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4"
+    }
+  },
+  "runs": [
+    {
+      "runId": "c2f-api29-process-death-20261205",
+      "case": "process-death",
+      "device": {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+        "kind": "physical handset"
+      },
+      "status": "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)",
+      "targetOutcome": null,
+      "observation": "marker-match",
+      "sensitiveFlag": true,
+      "observerCleanupOutcome": "not-requested",
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "scheduledDeadlineObserved": false,
+      "cleanupSucceeded": true,
+      "receipt": "clipboard-observation-c2f-api29-process-death-20261205.json",
+      "receiptSha256": "f8ebed6b43e515300d0b4b6528596d2d6d4bdb39b955c964eb3e273a8d9394fa"
+    },
+    {
+      "runId": "c2f-api29-process-termination-20261205",
+      "case": "process-termination",
+      "device": {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+        "kind": "physical handset"
+      },
+      "status": "Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)",
+      "targetOutcome": null,
+      "observation": "marker-match",
+      "sensitiveFlag": true,
+      "observerCleanupOutcome": "not-requested",
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "scheduledDeadlineObserved": true,
+      "cleanupSucceeded": true,
+      "receipt": "clipboard-observation-c2f-api29-process-termination-20261205.json",
+      "receiptSha256": "9adcce6af2773626e6c86396ecbfc011db6acab314da27b53c0948b3771af73d"
+    },
+    {
+      "runId": "c2f-api29-scheduled-20261205",
+      "case": "scheduled-attempt",
+      "device": {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+        "kind": "physical handset"
+      },
+      "status": "Passed (scheduled cleanup request observed; clipboard independently observed as absent)",
+      "targetOutcome": "ClearRequestSubmitted",
+      "observation": "absent",
+      "sensitiveFlag": null,
+      "observerCleanupOutcome": "not-requested",
+      "syntheticMarkerCleanupStatus": "marker-not-present-at-observation",
+      "terminalOutcomeStatus": "Observed",
+      "scheduledDeadlineObserved": false,
+      "cleanupSucceeded": true,
+      "receipt": "clipboard-observation-c2f-api29-scheduled-20261205.json",
+      "receiptSha256": "be96fb5040e52fab1a1a78ab6c3964fe5b599e8946243104df21175af9eb035f"
+    },
+    {
+      "runId": "c2f-api35-process-death-20261205",
+      "case": "process-death",
+      "device": {
+        "serial": "emulator-5554",
+        "manufacturer": "unknown",
+        "model": "Android ATD built for x86_64",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "fingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+        "kind": "Android Test Orchestrator emulator"
+      },
+      "status": "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)",
+      "targetOutcome": null,
+      "observation": "marker-match",
+      "sensitiveFlag": true,
+      "observerCleanupOutcome": "not-requested",
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "scheduledDeadlineObserved": false,
+      "cleanupSucceeded": true,
+      "receipt": "clipboard-observation-c2f-api35-process-death-20261205.json",
+      "receiptSha256": "01c25a2ae0afca74b18c52804f204df68c115701b6176ccf90abb60a558b4c49"
+    },
+    {
+      "runId": "c2f-api35-process-termination-20261205",
+      "case": "process-termination",
+      "device": {
+        "serial": "emulator-5554",
+        "manufacturer": "unknown",
+        "model": "Android ATD built for x86_64",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "fingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+        "kind": "Android Test Orchestrator emulator"
+      },
+      "status": "Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)",
+      "targetOutcome": null,
+      "observation": "marker-match",
+      "sensitiveFlag": true,
+      "observerCleanupOutcome": "not-requested",
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "scheduledDeadlineObserved": true,
+      "cleanupSucceeded": true,
+      "receipt": "clipboard-observation-c2f-api35-process-termination-20261205.json",
+      "receiptSha256": "c0f621751370306da77ee165f688d7c2ab615d7a7264142c55ab9c3285999deb"
+    },
+    {
+      "runId": "c2f-api35-scheduled-attempt-20261205",
+      "case": "scheduled-attempt",
+      "device": {
+        "serial": "emulator-5554",
+        "manufacturer": "unknown",
+        "model": "Android ATD built for x86_64",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "fingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+        "kind": "Android Test Orchestrator emulator"
+      },
+      "status": "Passed (scheduled cleanup request observed; clipboard independently observed as absent)",
+      "targetOutcome": "ClearRequestSubmitted",
+      "observation": "absent",
+      "sensitiveFlag": null,
+      "observerCleanupOutcome": "not-requested",
+      "syntheticMarkerCleanupStatus": "marker-not-present-at-observation",
+      "terminalOutcomeStatus": "Observed",
+      "scheduledDeadlineObserved": false,
+      "cleanupSucceeded": true,
+      "receipt": "clipboard-observation-c2f-api35-scheduled-attempt-20261205.json",
+      "receiptSha256": "04d9300aab340470989d5f5fa6afaa22cab6aaf903a89dfc6545b141e73e9a90"
+    }
+  ],
+  "postCaptureCleanup": {
+    "targetAndObserverPackagesUninstalled": true,
+    "verifiedAbsentOnSerials": [
+      "2ac6876",
+      "emulator-5554"
+    ],
+    "syntheticOnly": true
+  }
+}

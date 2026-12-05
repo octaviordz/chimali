@@ -132,6 +132,79 @@ if inventory.get("commit") != COMMIT or inventory.get("tree") != TREE:
 if len(inventory.get("files", [])) != 731 or len(inventory.get("usages", [])) != 637:
     errors.append("candidate source inventory counts differ from reviewed packet")
 
+heap_root = ROOT / "heap-api29-api35-20261205"
+heap_manifest = read_json(heap_root / "heap-evidence-manifest.json")
+if heap_manifest.get("candidate", {}).get("commit") != COMMIT or heap_manifest.get("candidate", {}).get("tree") != TREE:
+    errors.append("heap evidence candidate identity mismatch")
+if heap_manifest.get("candidate", {}).get("captureRun") != RUN_ID:
+    errors.append("heap evidence coverage capture identity mismatch")
+heap_runs = heap_manifest.get("capture", {}).get("runs", [])
+if len(heap_runs) != 10:
+    errors.append(f"expected ten candidate-bound heap runs, found {len(heap_runs)}")
+heap_checkpoints = 0
+for heap_run in heap_runs:
+    if heap_run.get("instrumentationExitCode") != 0 or heap_run.get("instrumentationResult") != "OK (1 test)" or heap_run.get("cleanupErrors") != 0:
+        errors.append(f"heap run did not pass cleanly: {heap_run.get('runId')}")
+    for checkpoint in heap_run.get("checkpoints", []):
+        heap_checkpoints += 1
+        analysis_path = heap_root / checkpoint.get("analysisFile", "")
+        if not analysis_path.is_file():
+            errors.append(f"missing sanitized heap analysis: {checkpoint.get('analysisFile')}")
+        elif hashlib.sha256(analysis_path.read_bytes()).hexdigest() != checkpoint.get("analysisSha256"):
+            errors.append(f"sanitized heap analysis hash mismatch: {checkpoint.get('analysisFile')}")
+if heap_checkpoints != 40:
+    errors.append(f"expected 40 candidate-bound HPROF analyses, found {heap_checkpoints}")
+with (heap_root / "heap-results.csv").open(encoding="utf-8-sig", newline="") as stream:
+    heap_rows = list(csv.DictReader(stream))
+if len(heap_rows) != 40:
+    errors.append(f"expected 40 heap result rows, found {len(heap_rows)}")
+for heap_row in heap_rows:
+    if int(heap_row.get("positive_control_rooted_hits", "0")) < 1:
+        errors.append(f"heap positive control was not strongly rooted: {heap_row.get('run_id')} {heap_row.get('checkpoint')}")
+    if heap_row.get("checkpoint") in {"disposed", "deleted", "terminal"} and int(heap_row.get("strongly_rooted_synthetic_hits", "-1")) != 0:
+        errors.append(f"synthetic marker remained rooted after disposal: {heap_row.get('run_id')} {heap_row.get('checkpoint')}")
+clipboard_root = ROOT / "clipboard-api29-api35-20261205"
+clipboard_manifest = read_json(clipboard_root / "clipboard-evidence-manifest.json")
+if clipboard_manifest.get("candidate", {}).get("commit") != COMMIT or clipboard_manifest.get("candidate", {}).get("tree") != TREE:
+    errors.append("clipboard evidence candidate identity mismatch")
+if clipboard_manifest.get("candidate", {}).get("coverageRun") != RUN_ID:
+    errors.append("clipboard evidence coverage capture identity mismatch")
+clipboard_runs = clipboard_manifest.get("runs", [])
+if len(clipboard_runs) != 6:
+    errors.append(f"expected six candidate-bound clipboard receipts, found {len(clipboard_runs)}")
+expected_clipboard = {
+    "c2f-api29-scheduled-20261205": ("scheduled-attempt", "Passed (scheduled cleanup request observed; clipboard independently observed as absent)"),
+    "c2f-api35-scheduled-attempt-20261205": ("scheduled-attempt", "Passed (scheduled cleanup request observed; clipboard independently observed as absent)"),
+    "c2f-api29-process-termination-20261205": ("process-termination", "Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)"),
+    "c2f-api35-process-termination-20261205": ("process-termination", "Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)"),
+    "c2f-api29-process-death-20261205": ("process-death", "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)"),
+    "c2f-api35-process-death-20261205": ("process-death", "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)"),
+}
+seen_clipboard = set()
+for clipboard_run in clipboard_runs:
+    run_id = clipboard_run.get("runId")
+    seen_clipboard.add(run_id)
+    if run_id not in expected_clipboard:
+        errors.append(f"unexpected clipboard run ID: {run_id}")
+        continue
+    case, status = expected_clipboard[run_id]
+    if clipboard_run.get("case") != case or clipboard_run.get("status") != status:
+        errors.append(f"clipboard outcome mismatch: {run_id}")
+    receipt = clipboard_root / clipboard_run.get("receipt", "")
+    if not receipt.is_file() or hashlib.sha256(receipt.read_bytes()).hexdigest() != clipboard_run.get("receiptSha256"):
+        errors.append(f"clipboard receipt missing or hash mismatch: {run_id}")
+    if clipboard_run.get("cleanupSucceeded") is not True:
+        errors.append(f"clipboard harness cleanup failed: {run_id}")
+    if clipboard_run.get("case") in {"process-termination", "process-death"} and clipboard_run.get("observation") != "marker-match":
+        errors.append(f"clipboard marker persistence not observed: {run_id}")
+    if clipboard_run.get("case") in {"process-termination", "process-death"} and clipboard_run.get("syntheticMarkerCleanupStatus") != "verified-absent-after-clear-request":
+        errors.append(f"synthetic clipboard observer cleanup not verified: {run_id}")
+    if clipboard_run.get("case") == "process-termination" and clipboard_run.get("scheduledDeadlineObserved") is not True:
+        errors.append(f"clipboard deadline not observed after process termination: {run_id}")
+if seen_clipboard != set(expected_clipboard):
+    errors.append("candidate-bound clipboard run set is incomplete")
+if clipboard_manifest.get("postCaptureCleanup", {}).get("targetAndObserverPackagesUninstalled") is not True:
+    errors.append("clipboard audit package cleanup is not verified")
 print(
     f"candidate={COMMIT} tree={TREE} run={RUN_ID} reviewer_rows={len(rows)} "
     f"source_files={len(inventory.get('files', []))} usages={len(inventory.get('usages', []))} "

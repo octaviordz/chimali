@@ -38,7 +38,7 @@ The candidate also updates the vault README to the accepted 30-second best-effor
 ## Evidence limits and prior concerns
 
 - The capture emitted a post-workload run-as cleanup warning for an unknown temporary test package. The run is recorded Complete and the verifier passed; the warning is retained as a cleanup limitation.
-- This packet does not include fresh candidate-bound clipboard lifecycle or heap captures for 2cf0a99. The e3 clipboard and heap results do not transfer to this candidate. Assess those rows as unresolved unless independently supported here.
+- Fresh candidate-bound heap captures are included under `heap-api29-api35-20261205/`: ten synthetic runs and 40 HPROFs across API 29 Mi A2 and API 35 ATD. The supplement supports only enumerated strong-root reachability; unrooted terminal matches remain and erasure is not established. Six fresh clipboard lifecycle observations are included under `clipboard-api29-api35-20261205/`: scheduled cleanup passed on both devices; the marker remained past deadline after ordinary process termination on both; force-stop app cleanup is Unverified. E3 heap and clipboard evidence was not reused.
 - No production signing/R8, hosted integration, live CTAP2/HID ceremony, OEM/runtime destination, or native/provider/storage/physical-erasure claim is made.
 - The e3 reviewer identified the moved macrobenchmark and replacement credential-bound HMAC helper. The updated source inventory and blank review template expose the current paths. The prior e3 correction request remains separate; do not infer an e3 disposition for this candidate.
 - The source inventory refresh reports two historical proposal-hash mismatches. They are explicitly listed in its JSON and must not be silently treated as matching evidence.
@@ -52,6 +52,8 @@ The candidate also updates the vault README to the accepted 30-second best-effor
 - t168-candidate-source-inventory-2cf0a99.json: exact candidate inventory covering 731 files and 637 usages.
 - t168-independent-review-response-template.csv: 348 blank reviewer rows, refreshed against the exact candidate.
 - clipboard-error-hosttest-source-evidence/: focused host-test receipt and hash list; the candidate-bound report is also in candidate-run.
+- heap-api29-api35-20261205/: exact-candidate synthetic heap supplement, sanitized 40-checkpoint analysis, manifest, and row navigation aid.
+- clipboard-api29-api35-20261205/: six exact-candidate synthetic lifecycle receipts for scheduled cleanup, ordinary process termination, and force-stop on API 29 and API 35.
 - SHA256SUMS.txt: hashes for all packet files except the checksum file itself.
 
 ## Reviewer record
@@ -65,4 +67,3 @@ Disposition:
 Rationale and accepted limitations:
 
 Candidate-specific row-level response: complete t168-independent-review-response-template.csv without changing packet-owned identity or evidence fields.
-
