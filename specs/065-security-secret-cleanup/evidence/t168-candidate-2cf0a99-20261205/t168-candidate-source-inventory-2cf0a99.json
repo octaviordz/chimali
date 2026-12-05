@@ -2838,7 +2838,7 @@
       "source_set": "androidDeviceTest",
       "platform": "androidDevicetest",
       "disposition": "Relevant",
-      "rationale": "Owns FIDO process-wide logging setup and cancels the fixed request notification at fresh process startup because its deferred request owner cannot survive process death.",
+      "rationale": "Android device-test source covers encrypted wallet recovery persistence/reconstruction, Android Keystore-backed wrapping, encrypted FIDO database create/reopen, synthetic credential signing, session fencing, and fixture cleanup. The exact candidate capture includes seven passing LocalProfileLifecycleTest cases on API 35 ATD; this is not physical-device or production R8 evidence.",
       "usage_ids": [
         "U-FIDO-LOCAL-PROFILE-DB-TEST-001"
       ]
@@ -3443,7 +3443,7 @@
       "source_set": "androidHostTest",
       "platform": "androidHosttest",
       "disposition": "Relevant",
-      "rationale": "Owns FIDO process-wide logging setup and cancels the fixed request notification at fresh process startup because its deferred request owner cannot survive process death.",
+      "rationale": "Host test checks that synthetic PRF output buffers are zeroed by PrfExtensionOutput.clear() and that test-owned salts/expected arrays are cleared in finally. It does not cover production protocol, provider, UI, heap, or other copies.",
       "usage_ids": [
         "U-FIDO-PRF-DERIVATION-TEST-OWNER-001"
       ]
@@ -22200,8 +22200,8 @@
     {
       "usage_id": "U-FIDO-LOCAL-PROFILE-DB-TEST-001",
       "inventory_file": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
-      "symbol": "LocalProfileLifecycleTest encrypted database creation/reopen and seed-field checks",
-      "revision": "78812e4d0a2d4ff422e03cd71611d6eb4ab4c57 + dirty exploratory worktree",
+      "symbol": "LocalProfileLifecycleTest encrypted recovery persistence, database reopen, and key/session lifecycle checks",
+      "revision": "Candidate 2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce / tree e31e5db2b5642527429d2e9aa5380389d98a961f; exact candidate capture d7160b74-d02b-4149-8a40-a119394ddae7; API 35 ATD connected report hash-bound in the report-attribution audit",
       "classification_ids": [
         "CLS-KEY-001",
         "CLS-KEY-003",
@@ -22231,22 +22231,34 @@
         "SQLite3MultipleCiphers native driver",
         "SQLDelight Fido2Database"
       ],
-      "ownership_transfer": "Instrumented test owns disposable synthetic preference/database files and provider session; SQLite native driver owns database key material",
-      "purpose": "Exercise Android encrypted seed persistence and FIDO database open/reopen lifecycle",
+      "ownership_transfer": "The device test owns synthetic recovery/database files and provider sessions; the Android Keystore and SQLite3MultipleCiphers native driver own their respective key operations. The exact-candidate API 35 ATD report records seven passing tests; provider/native memory and storage erasure are outside this result.",
+      "purpose": "Android device-test source for encrypted local profile recovery, Android Keystore-backed key wrapping, encrypted FIDO database creation/reopen, synthetic signing, and session lifecycle behavior.",
       "persistence_restrictions": "Synthetic isolated files only; the test source asserts seed value is ciphertext and database lacks plain SQLite magic",
       "logging_restrictions": "Do not log root, derived key, credential/device identifiers or database contents; factory uses fixed failure labels",
       "acquisition_terminal_events": [
         "Test fixture cleanup, provider clearSession and driver close; device artifact disposal/report provenance must be confirmed"
       ],
       "evidence_ids": [
-        "SEC065-DB-005 source wiring review"
+        "candidate-run/d7160b74-d02b-4149-8a40-a119394ddae7/reports/tests/feature/fido2/build/outputs/androidTest-results/connected/androidMain/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml",
+        "evidence/t168-candidate-2cf0a99-20261205/test-report-attribution-audit.json"
       ],
       "finding_ids": [
         "SEC065-DB-005"
       ],
       "assessor": "Codex implementation review",
-      "date": "2026-11-14",
-      "status": "Relevant device-test source; current frozen-candidate/device provenance and full heap behavior remain open"
+      "date": "2026-12-05",
+      "status": "Exact-candidate API 35 ATD XML reports all seven LocalProfileLifecycleTest cases passing. Limited to synthetic Android test behavior; no production R8, physical device, heap/native/provider, or storage-erasure conclusion follows.",
+      "revision_history": [
+        {
+          "preserved_revision": "78812e4d0a2d4ff422e03cd71611d6eb4ab4c57 + dirty exploratory worktree",
+          "revision": "78812e4d0a2d4ff422e03cd71611d6eb4ab4c57 + dirty exploratory worktree",
+          "status": "Relevant device-test source; current frozen-candidate/device provenance and full heap behavior remain open",
+          "evidence_ids": [
+            "SEC065-DB-005 source wiring review"
+          ],
+          "preserved_on": "2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce"
+        }
+      ]
     },
     {
       "usage_id": "U-FIDO-LOG-DIRECTORY-CONTRACT-OWNER-001",
@@ -26402,8 +26414,8 @@
     {
       "usage_id": "U-FIDO-PRF-DERIVATION-TEST-OWNER-001",
       "inventory_file": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PrfKeyDerivationZeroingTest.kt",
-      "symbol": "PRF derivation synthetic source/expected buffer cleanup",
-      "revision": "3b349c903db7fa495133d29e71d9ebc802980ef0 tree ea09d615a0386bf9ac4aef64b3356173d00e0774; exact-candidate test-source usage matched to passing host XML in evidence/fido-test-usage-crosswalk-candidate-3b349c-20261122.md",
+      "symbol": "PrfKeyDerivationZeroingTest synthetic salt and output buffer cleanup",
+      "revision": "Candidate 2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce / tree e31e5db2b5642527429d2e9aa5380389d98a961f; exact-candidate host report in capture d7160b74-d02b-4149-8a40-a119394ddae7 (SHA-256 43da6ca7ebedd9ebc5f25c3e3168adeb2ef7e4732b830af3ac4d0ab9c8a97077)",
       "classification_ids": [
         "CLS-FIDO-007"
       ],
@@ -26424,23 +26436,22 @@
       "borrowers": [
         "PrfKeyDerivation under test"
       ],
-      "ownership_transfer": "Test owns all synthetic byte-array fixtures. retains the source-owned representation while PrfKeyDerivation under test use it for Trace ownership, allowed transformations, diagnostics and terminal cleanup for the mapped source.. The source review identifies no further owner transfer; at the recorded terminal event (JUnit finally/teardown after all assertions.), release or erase only what this owner holds. Actual terminal cleanup remains limited to the linked evidence and status.",
-      "purpose": "Trace ownership, allowed transformations, diagnostics and terminal cleanup for the mapped source.",
+      "ownership_transfer": "The test owns synthetic salts and expected outputs, passes salts to the mocked CredentialBoundHmacDeriver through PrfKeyDerivation, clears PrfExtensionOutput, and clears fixture arrays in finally. It does not establish production protocol/provider/UI copies or heap erasure.",
+      "purpose": "Verify local PrfExtensionOutput.clear() behavior and test-owned synthetic salt/expected-output cleanup.",
       "persistence_restrictions": "No persistence beyond the reviewed source policy; unresolved platform/provider behavior remains explicitly open.",
       "logging_restrictions": "No secret or identifying payload is emitted; fixed labels only where applicable.",
       "acquisition_terminal_events": [
         "JUnit finally/teardown after all assertions."
       ],
       "evidence_ids": [
-        "evidence/prf-derivation-test-fixture-cleanup.md",
-        "T121-CANDIDATE-3B-TEST-CROSSWALK-20261123"
+        "candidate-run/d7160b74-d02b-4149-8a40-a119394ddae7/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.PrfKeyDerivationZeroingTest.xml"
       ],
       "finding_ids": [
         "SEC065-FIDO-007"
       ],
       "assessor": "Codex implementation review",
-      "date": "2026-11-23",
-      "status": "Candidate 3b host XML execution mapping: com.chimali.fido2.data.crypto.PrfKeyDerivationZeroingTest (1 tests; TEST-com.chimali.fido2.data.crypto.PrfKeyDerivationZeroingTest.xml). Test-suite mapping only; independent assertion adequacy and full production owner terminal-outcome coverage remain open.",
+      "date": "2026-12-05",
+      "status": "Exact-candidate host XML reports the single synthetic cleanup test passing. Scope is local value-object and fixture cleanup; production owners, provider copies, and heap behavior remain outside this test.",
       "revision_history": [
         {
           "revision": "dirty exploratory worktree; reconstructed from feature assessment/evidence records 2026-11-16",
@@ -26449,6 +26460,16 @@
             "evidence/prf-derivation-test-fixture-cleanup.md"
           ],
           "preserved_on": "2026-11-23 exact-candidate host crosswalk reassessment"
+        },
+        {
+          "preserved_revision": "3b349c903db7fa495133d29e71d9ebc802980ef0 tree ea09d615a0386bf9ac4aef64b3356173d00e0774; exact-candidate test-source usage matched to passing host XML in evidence/fido-test-usage-crosswalk-candidate-3b349c-20261122.md",
+          "revision": "3b349c903db7fa495133d29e71d9ebc802980ef0 tree ea09d615a0386bf9ac4aef64b3356173d00e0774; exact-candidate test-source usage matched to passing host XML in evidence/fido-test-usage-crosswalk-candidate-3b349c-20261122.md",
+          "status": "Candidate 3b host XML execution mapping: com.chimali.fido2.data.crypto.PrfKeyDerivationZeroingTest (1 tests; TEST-com.chimali.fido2.data.crypto.PrfKeyDerivationZeroingTest.xml). Test-suite mapping only; independent assertion adequacy and full production owner terminal-outcome coverage remain open.",
+          "evidence_ids": [
+            "evidence/prf-derivation-test-fixture-cleanup.md",
+            "T121-CANDIDATE-3B-TEST-CROSSWALK-20261123"
+          ],
+          "preserved_on": "2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce"
         }
       ]
     },

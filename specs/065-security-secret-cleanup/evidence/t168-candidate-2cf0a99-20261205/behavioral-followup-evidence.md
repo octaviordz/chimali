@@ -2,6 +2,8 @@
 
 This supplement records existing tests from the exact candidate capture for the prior review questions about CTAP `hmac-secret`/assertion signing and vault deletion. It adds technical evidence for reviewer assessment; it does not add reviewer dispositions or close any inventory row.
 
+The companion `test-report-attribution-audit.json` scans every JUnit XML report in the candidate run. It reports 269 XML files, 304 suites, 1,937 cases, zero failures/errors, four skips, zero malformed reports, and zero repeated `(classname, name)` pairs within any report. The verifier recomputes these counts from the retained XML files.
+
 ## Candidate binding
 
 - Candidate commit: `2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce`

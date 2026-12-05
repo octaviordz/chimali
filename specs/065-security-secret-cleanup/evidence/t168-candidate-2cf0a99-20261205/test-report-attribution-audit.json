@@ -1,0 +1,13 @@
+{
+  "candidate_commit": "2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce",
+  "candidate_tree": "e31e5db2b5642527429d2e9aa5380389d98a961f",
+  "capture_run": "d7160b74-d02b-4149-8a40-a119394ddae7",
+  "xml_report_files": 269,
+  "test_suites": 304,
+  "test_cases": 1937,
+  "failures": 0,
+  "errors": 0,
+  "skips": 4,
+  "malformed_xml_reports": 0,
+  "duplicate_classname_name_pairs_within_report": 0
+}

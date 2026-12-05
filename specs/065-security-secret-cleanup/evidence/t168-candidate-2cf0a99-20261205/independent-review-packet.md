@@ -43,7 +43,8 @@ The exact-candidate behavioral follow-up at `behavioral-followup-evidence.md` ma
 - Fresh candidate-bound heap captures are included under `heap-api29-api35-20261205/`: ten synthetic runs and 40 HPROFs across API 29 Mi A2 and API 35 ATD. The supplement supports only enumerated strong-root reachability; unrooted terminal matches remain and erasure is not established. Six fresh clipboard lifecycle observations are included under `clipboard-api29-api35-20261205/`: scheduled cleanup passed on both devices; the marker remained past deadline after ordinary process termination on both; force-stop app cleanup is Unverified. E3 heap and clipboard evidence was not reused.
 - No production signing/R8, hosted integration, live CTAP2/HID ceremony, OEM/runtime destination, or native/provider/storage/physical-erasure claim is made.
 - The e3 reviewer identified the moved macrobenchmark and replacement credential-bound HMAC helper. The updated source inventory and blank review template expose the current paths. The prior e3 correction request remains separate; do not infer an e3 disposition for this candidate.
-- The source inventory refresh reports two historical proposal-hash mismatches. They are explicitly listed in its JSON and must not be silently treated as matching evidence.
+- `inventory-refresh-summary.json` retains five historical proposal-hash mismatches with both proposed and exact-candidate hashes. The corresponding candidate source rationales were manually rechecked and recorded in the inventory generator; these mismatches are disclosed and are not represented as hash matches. Two usage rows (`U-FIDO-LOCAL-PROFILE-DB-TEST-001` and `U-FIDO-PRF-DERIVATION-TEST-OWNER-001`) were also corrected against the exact-candidate source and reports. Independent review of those changes is still required.
+- `test-report-attribution-audit.json` is bound to this candidate capture. A scan of all 269 candidate-run JUnit XML files found 304 suites and 1,937 test cases, zero failures/errors, four skips, no malformed XML, and no duplicate `(classname, name)` pairs within a report. The LocalProfile device-test report contains seven passing cases on API 35 ATD; the PRF zeroing host report contains one passing case. This audits names and attribution in the retained reports, not assertion adequacy or hosted CI provenance.
 
 ## Packet contents
 
@@ -52,6 +53,8 @@ The exact-candidate behavioral follow-up at `behavioral-followup-evidence.md` ma
 - published-target-readback/: complete 3,350-file bundle extracted from the exact publication archive commit, its accepted baseline index, and publication receipt. All 3,349 manifest artifact entries are present.
 - superseded-local-baseline-verification/: initial failed decision retained with the reason it was superseded by complete archive read-back.
 - t168-candidate-source-inventory-2cf0a99.json: exact candidate inventory covering 731 files and 637 usages.
+- inventory-refresh-summary.json: exact-candidate refresh counts, five retained proposal-hash mismatches, and the rationale/usage rows manually reassessed.
+- test-report-attribution-audit.json: exact-candidate scan summary for all retained JUnit XML reports.
 - t168-independent-review-response-template.csv: 348 blank reviewer rows, refreshed against the exact candidate.
 - clipboard-error-hosttest-source-evidence/: focused host-test receipt and hash list; the candidate-bound report is also in candidate-run.
 - heap-api29-api35-20261205/: exact-candidate synthetic heap supplement, sanitized 40-checkpoint analysis, manifest, and row navigation aid.

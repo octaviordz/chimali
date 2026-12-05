@@ -33,6 +33,25 @@ def main() -> int:
     if any(path.startswith("feature/fido2/src/macrobenchmark/") for path in paths):
         errors.append("historical macrobenchmark path remains")
 
+    file_by_path = {item["path"]: item for item in inventory["files"]}
+    expected_rationale_fragments = {
+        "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt": "seven passing LocalProfileLifecycleTest cases on API 35 ATD",
+        "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PrfKeyDerivationZeroingTest.kt": "PrfExtensionOutput.clear()",
+    }
+    for path, fragment in expected_rationale_fragments.items():
+        if fragment not in file_by_path.get(path, {}).get("rationale", ""):
+            errors.append(f"candidate-specific source rationale missing or inaccurate: {path}")
+
+    usage_by_id = {item["usage_id"]: item for item in inventory["usages"]}
+    expected_usage_status = {
+        "U-FIDO-LOCAL-PROFILE-DB-TEST-001": "all seven LocalProfileLifecycleTest cases passing",
+        "U-FIDO-PRF-DERIVATION-TEST-OWNER-001": "single synthetic cleanup test passing",
+    }
+    for usage_id, fragment in expected_usage_status.items():
+        usage = usage_by_id.get(usage_id, {})
+        if commit not in usage.get("revision", "") or fragment not in usage.get("status", ""):
+            errors.append(f"candidate-specific usage reassessment missing or stale: {usage_id}")
+
     requests = "".join(f"{commit}:{path}\n" for path in paths).encode("utf-8")
     proc = subprocess.run(
         ["git", "-C", str(ROOT), "cat-file", "--batch"],

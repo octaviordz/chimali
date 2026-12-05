@@ -240,7 +240,47 @@ expected_behavioral_reports = {
         "tests": 3,
         "cases": {"unsupported hmac-secret request signs an assertion without extension output()"},
     },
+    "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.PrfKeyDerivationZeroingTest.xml": {
+        "sha256": "43da6ca7ebedd9ebc5f25c3e3168adeb2ef7e4732b830af3ac4d0ab9c8a97077",
+        "tests": 1,
+        "cases": {"PrfExtensionOutput clear() zeros all output buffers()"},
+    },
 }
+local_profile_report = run_root / "reports/tests/feature/fido2/build/outputs/androidTest-results/connected/androidMain/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml"
+expected_local_profile_cases = {
+    "foregroundOwnerCanEndWhileAuthenticatorOwnerKeepsWalletSessionAlive",
+    "replacingEncryptedWalletFencesAdmittedAndroidProviderOwner",
+    "androidProvidersGenerateAndVerifyAllSupportedCredentialSignatures",
+    "encryptedProjectionReplacementRollsBackEarlierDeletionWhenInsertFails",
+    "severeMemoryTrimLevelsFenceWalletOwnersAndPermitEncryptedReconstruction",
+    "emptyEncryptedRecoveryStoreInitializesAndReconstructsTheSameWalletAndDatabase",
+    "generationFenceDiscardsSynchronousP256DerivationResult",
+}
+if not local_profile_report.is_file():
+    errors.append("candidate LocalProfileLifecycleTest report is missing")
+else:
+    if hashlib.sha256(local_profile_report.read_bytes()).hexdigest() != "2203b068cea7c660b26cdb7a3d02913b4beb9c168fd55d53c106c58be900a9d7":
+        errors.append("candidate LocalProfileLifecycleTest report hash mismatch")
+    try:
+        import xml.etree.ElementTree as ET
+
+        local_root = ET.parse(local_profile_report).getroot()
+        local_cases = {
+            case.get("name"): case
+            for case in local_root.iter("testcase")
+            if case.get("classname") == "com.chimali.fido2.data.crypto.LocalProfileLifecycleTest"
+        }
+        if set(local_cases) != expected_local_profile_cases:
+            errors.append("candidate LocalProfileLifecycleTest case set changed")
+        elif any(
+            local_cases[name].find(tag) is not None
+            for name in local_cases
+            for tag in ("failure", "error", "skipped")
+        ):
+            errors.append("candidate LocalProfileLifecycleTest has a failed, errored, or skipped case")
+    except ET.ParseError as exc:
+        errors.append(f"invalid candidate LocalProfileLifecycleTest report: {exc}")
+
 expected_behavioral_sources = {
     "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2Fido21FlagsTest.kt": (
         "f2cc882c0320c556ea1505c7e8207e34d0f46088",
@@ -343,6 +383,127 @@ else:
             errors.append("exact-candidate synthetic vault deletion test did not pass")
     except ET.ParseError as exc:
         errors.append(f"invalid candidate synthetic vault deletion report: {exc}")
+
+# Recompute the report-name audit over every candidate-run JUnit XML file.
+reports_root = run_root / "reports/tests"
+report_files = report_suites = report_cases = report_failures = report_errors = report_skips = 0
+malformed_reports = []
+duplicate_report_identities = []
+for report_path in reports_root.rglob("*.xml"):
+    report_files += 1
+    try:
+        import xml.etree.ElementTree as ET
+
+        report_root = ET.parse(report_path).getroot()
+    except ET.ParseError as exc:
+        malformed_reports.append(f"{report_path.relative_to(reports_root).as_posix()}: {exc}")
+        continue
+    suites = list(report_root.iter("testsuite"))
+    if report_root.tag == "testsuite" and not suites:
+        suites = [report_root]
+    report_suites += len(suites)
+    cases_in_report = list(report_root.iter("testcase"))
+    report_cases += len(cases_in_report)
+    for suite in suites:
+        report_failures += int(suite.get("failures", "0"))
+        report_errors += int(suite.get("errors", "0"))
+        report_skips += int(suite.get("skipped", "0"))
+    identities = {}
+    for case in cases_in_report:
+        identity = (case.get("classname", ""), case.get("name", ""))
+        identities[identity] = identities.get(identity, 0) + 1
+    duplicate_report_identities.extend(
+        (report_path.relative_to(reports_root).as_posix(), identity, count)
+        for identity, count in identities.items()
+        if count > 1
+    )
+if (report_files, report_suites, report_cases, report_failures, report_errors, report_skips) != (269, 304, 1937, 0, 0, 4):
+    errors.append("candidate JUnit report totals differ from the reviewed capture")
+if malformed_reports:
+    errors.append(f"candidate JUnit XML reports are malformed: {malformed_reports[:3]}")
+if duplicate_report_identities:
+    errors.append(f"candidate JUnit reports contain repeated class/name pairs: {duplicate_report_identities[:3]}")
+
+expected_audit = {
+    "candidate_commit": COMMIT,
+    "candidate_tree": TREE,
+    "capture_run": RUN_ID,
+    "xml_report_files": 269,
+    "test_suites": 304,
+    "test_cases": 1937,
+    "failures": 0,
+    "errors": 0,
+    "skips": 4,
+    "malformed_xml_reports": 0,
+    "duplicate_classname_name_pairs_within_report": 0,
+}
+audit_path = ROOT / "test-report-attribution-audit.json"
+audit = read_json(audit_path) if audit_path.is_file() else {}
+if audit != expected_audit:
+    errors.append("test report attribution audit summary does not match exact-candidate XML reports")
+
+expected_inventory_mismatches = {
+    (
+        "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializer.kt",
+        "aa59d2b7928cbab62ff606ce20f69754a4abbda4da0f5ed3cc11b5f741870cb1",
+        "b9746dec26dfb8033eb3dd9f97fca5d543a39a148af1fcb82b6526372606abb9",
+    ),
+    (
+        "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializerTest.kt",
+        "3f22789e4cbda408ebf3f03135bebafdc1fda127033f2819ffbbac7abb3d5510",
+        "71dcf64e7b16049a95a00cbbf05d7a39377ddb3769f9ce560eb65d2a90d1f219",
+    ),
+    (
+        "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
+        "cd1d41899bf83e34283c9b4238e4ee69b1cb89cac0bf5b3dcece38d8e0533b28",
+        "ac1f24a30d948f914323f8675dfa7e77ad14f9b249ec7cfcfa6e96f6f0e10e8b",
+    ),
+    (
+        "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PrfKeyDerivationZeroingTest.kt",
+        "c1dd50812f5a412faaa1791325c453599e8453b08b9dc336ef21ef3388600be9",
+        "3c5f532e7a13c96bd9d9142f375c258a8b2dec3993606cd47ac3b7d538be0467",
+    ),
+    (
+        "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationConsentStateOwnershipTest.kt",
+        "858d9a527c4540d74d11c0abdb5e30c5b3628f437c6bc624e6ef0d675125ffb7",
+        "5d78a41767bb0643cf8853186e33ed46c68ed31c6079126621f4033e68c40490",
+    ),
+}
+refresh_summary_path = ROOT / "inventory-refresh-summary.json"
+refresh_summary = read_json(refresh_summary_path) if refresh_summary_path.is_file() else {}
+if refresh_summary.get("candidate_commit") != COMMIT or refresh_summary.get("candidate_tree") != TREE:
+    errors.append("candidate inventory refresh summary identity mismatch")
+if refresh_summary.get("files") != 731 or refresh_summary.get("usages") != 637:
+    errors.append("candidate inventory refresh summary counts mismatch")
+reported_mismatches = {
+    (item.get("path"), item.get("inventory_proposal_sha256"), item.get("candidate_sha256"))
+    for item in refresh_summary.get("proposal_hash_mismatch", [])
+}
+if reported_mismatches != expected_inventory_mismatches:
+    errors.append("historical candidate inventory proposal hash mismatches changed")
+reinspected_rationales = set(refresh_summary.get("candidate_reinspected_rationales", []))
+if any(path not in reinspected_rationales for path, _, _ in expected_inventory_mismatches):
+    errors.append("a historical proposal hash mismatch lacks a manual candidate-specific rationale")
+if set(refresh_summary.get("candidate_reinspected_usages", [])) != {
+    "U-FIDO-LOCAL-PROFILE-DB-TEST-001",
+    "U-FIDO-PRF-DERIVATION-TEST-OWNER-001",
+}:
+    errors.append("candidate inventory usage reassessments are incomplete")
+
+inventory_by_path = {item["path"]: item for item in inventory.get("files", [])}
+local_profile_inventory = inventory_by_path.get("feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt", {})
+prf_inventory = inventory_by_path.get("feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PrfKeyDerivationZeroingTest.kt", {})
+if "seven passing LocalProfileLifecycleTest cases" not in local_profile_inventory.get("rationale", ""):
+    errors.append("LocalProfileLifecycleTest source rationale is not candidate-specific")
+if "PrfExtensionOutput.clear()" not in prf_inventory.get("rationale", ""):
+    errors.append("PRF zeroing test source rationale is inaccurate")
+usage_by_id = {item["usage_id"]: item for item in inventory.get("usages", [])}
+local_profile_usage = usage_by_id.get("U-FIDO-LOCAL-PROFILE-DB-TEST-001", {})
+prf_usage = usage_by_id.get("U-FIDO-PRF-DERIVATION-TEST-OWNER-001", {})
+if COMMIT not in local_profile_usage.get("revision", "") or "seven LocalProfileLifecycleTest cases passing" not in local_profile_usage.get("status", ""):
+    errors.append("LocalProfileLifecycleTest usage row is stale or lacks scoped candidate status")
+if COMMIT not in prf_usage.get("revision", "") or "single synthetic cleanup test passing" not in prf_usage.get("status", ""):
+    errors.append("PRF zeroing test usage row is stale or lacks candidate report status")
 print(
     f"candidate={COMMIT} tree={TREE} run={RUN_ID} reviewer_rows={len(rows)} "
     f"source_files={len(inventory.get('files', []))} usages={len(inventory.get('usages', []))} "

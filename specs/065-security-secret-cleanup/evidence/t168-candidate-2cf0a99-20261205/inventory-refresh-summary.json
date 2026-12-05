@@ -1,0 +1,52 @@
+{
+  "candidate_commit": "2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce",
+  "candidate_tree": "e31e5db2b5642527429d2e9aa5380389d98a961f",
+  "files": 731,
+  "usages": 637,
+  "source_hashes_rebound": 731,
+  "source_rationales_updated": 40,
+  "register_hash_matched_rationales": 32,
+  "candidate_reinspected_rationales": [
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializer.kt",
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializerTest.kt",
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/PrfExtensionValueObjectTest.kt",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/CredentialBoundHmacDeriverZeroingTest.kt",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PrfKeyDerivationZeroingTest.kt",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationConsentStateOwnershipTest.kt",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/CredentialBoundHmacDeriver.kt"
+  ],
+  "candidate_reinspected_usages": [
+    "U-FIDO-LOCAL-PROFILE-DB-TEST-001",
+    "U-FIDO-PRF-DERIVATION-TEST-OWNER-001"
+  ],
+  "proposal_hash_mismatch": [
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializer.kt",
+      "inventory_proposal_sha256": "aa59d2b7928cbab62ff606ce20f69754a4abbda4da0f5ed3cc11b5f741870cb1",
+      "candidate_sha256": "b9746dec26dfb8033eb3dd9f97fca5d543a39a148af1fcb82b6526372606abb9"
+    },
+    {
+      "path": "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializerTest.kt",
+      "inventory_proposal_sha256": "3f22789e4cbda408ebf3f03135bebafdc1fda127033f2819ffbbac7abb3d5510",
+      "candidate_sha256": "71dcf64e7b16049a95a00cbbf05d7a39377ddb3769f9ce560eb65d2a90d1f219"
+    },
+    {
+      "path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
+      "inventory_proposal_sha256": "cd1d41899bf83e34283c9b4238e4ee69b1cb89cac0bf5b3dcece38d8e0533b28",
+      "candidate_sha256": "ac1f24a30d948f914323f8675dfa7e77ad14f9b249ec7cfcfa6e96f6f0e10e8b"
+    },
+    {
+      "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PrfKeyDerivationZeroingTest.kt",
+      "inventory_proposal_sha256": "c1dd50812f5a412faaa1791325c453599e8453b08b9dc336ef21ef3388600be9",
+      "candidate_sha256": "3c5f532e7a13c96bd9d9142f375c258a8b2dec3993606cd47ac3b7d538be0467"
+    },
+    {
+      "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationConsentStateOwnershipTest.kt",
+      "inventory_proposal_sha256": "858d9a527c4540d74d11c0abdb5e30c5b3628f437c6bc624e6ef0d675125ffb7",
+      "candidate_sha256": "5d78a41767bb0643cf8853186e33ed46c68ed31c6079126621f4033e68c40490"
+    }
+  ],
+  "output": "specs\\065-security-secret-cleanup\\evidence\\t168-candidate-2cf0a99-20261205\\t168-candidate-source-inventory-2cf0a99.json",
+  "note": "Historical canonical inventory, reviewer response, and original candidate packet are not modified."
+}
