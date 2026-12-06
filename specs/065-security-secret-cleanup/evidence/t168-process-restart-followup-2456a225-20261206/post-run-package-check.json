@@ -1,0 +1,65 @@
+{
+  "schema": "chimali.t168.production-app-process-restart-postcheck.v1",
+  "observed_start_utc": "2026-12-06T20:40:44.776055Z",
+  "observed_end_utc": "2026-12-06T20:40:45.844854Z",
+  "device_serial": "emulator-5554",
+  "checks": [
+    {
+      "name": "model",
+      "command": "adb -s emulator-5554 shell getprop ro.product.model",
+      "exit_code": 0,
+      "output": [
+        "Android ATD built for x86_64"
+      ],
+      "stderr": []
+    },
+    {
+      "name": "product",
+      "command": "adb -s emulator-5554 shell getprop ro.product.name",
+      "exit_code": 0,
+      "output": [
+        "sdk_slim_x86_64"
+      ],
+      "stderr": []
+    },
+    {
+      "name": "release",
+      "command": "adb -s emulator-5554 shell getprop ro.build.version.release",
+      "exit_code": 0,
+      "output": [
+        "15"
+      ],
+      "stderr": []
+    },
+    {
+      "name": "api_level",
+      "command": "adb -s emulator-5554 shell getprop ro.build.version.sdk",
+      "exit_code": 0,
+      "output": [
+        "35"
+      ],
+      "stderr": []
+    },
+    {
+      "name": "target_package",
+      "command": "adb -s emulator-5554 shell pm list packages com.chimali.shrunk",
+      "exit_code": 0,
+      "output": [],
+      "stderr": []
+    },
+    {
+      "name": "test_package",
+      "command": "adb -s emulator-5554 shell pm list packages com.chimali.shrunk.test",
+      "exit_code": 0,
+      "output": [],
+      "stderr": []
+    },
+    {
+      "name": "target_pid",
+      "command": "adb -s emulator-5554 shell pidof com.chimali.shrunk",
+      "exit_code": 1,
+      "output": [],
+      "stderr": []
+    }
+  ]
+}
