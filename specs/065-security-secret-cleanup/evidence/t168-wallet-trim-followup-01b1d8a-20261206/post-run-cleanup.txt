@@ -1,0 +1,10 @@
+isolatedTargetPackage=com.chimali.shrunk
+targetQueryExit=0
+targetQueryOutput=<empty>
+isolatedTestPackage=com.chimali.shrunk.test
+testQueryExit=0
+testQueryOutput=<empty>
+nonTargetPackage=com.chimali
+nonTargetPackageInstallTime=2026-11-14 10:10:46
+nonTargetPackageLastUpdate=2026-11-20 06:15:16
+note=the shrunkDebug variant uses the isolated .shrunk applicationIdSuffix; com.chimali was not targeted

@@ -1,0 +1,78 @@
+{
+  "schema": "chimali.t168.wallet-trim-callback-supplement.v1",
+  "supplementId": "t168-wallet-trim-01b1d8a-20261206",
+  "candidate": {
+    "commit": "01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca",
+    "tree": "5e9342d1a4030efc643a985853cf1d85e5bce902"
+  },
+  "executionCheckout": {
+    "commit": "4d0b365826f92913c44401fc13a1e4c6a02e86ee",
+    "changedPathCountFromCandidate": 7115,
+    "changedNonSpecPathCountFromCandidate": 0
+  },
+  "run": {
+    "date": "2026-12-06",
+    "command": ".\\gradlew.bat :app:connectedShrunkDebugAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.WalletSessionMemoryPressureCallbackTest' --no-configuration-cache --console=plain",
+    "gradleExitCode": 0,
+    "transcript": "gradle-instrumentation-output.txt",
+    "transcriptSha256": "1e41d72798016735365f8a023dad5c2561e2d9c9d8baa3de31a19537cba8671e",
+    "report": "WalletSessionMemoryPressureCallbackTest.xml",
+    "reportSha256": "5b97ca58a418513ead57d4b19be1f6a3f0ab21a95db1475b6cb12a86bb2fb0a3",
+    "resultFile": "test-result-exit-code.txt",
+    "resultFileSha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "tests": 1,
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "device": {
+    "serial": "emulator-5554",
+    "model": "Android ATD built for x86_64",
+    "product": "sdk_slim_x86_64",
+    "apiLevel": 35,
+    "androidRelease": "15"
+  },
+  "toolchain": {
+    "java": "21.0.10+1-b1163.105",
+    "gradle": "9.6.0",
+    "androidGradlePlugin": "9.5.1"
+  },
+  "sourceBindings": [
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/WalletSessionMemoryPressureCallbackTest.kt",
+      "sha256": "082ff9d0ca8c046345a7c97e1a7e643bccf144f9191cf7e52e357691d49fd2f8"
+    },
+    {
+      "path": "app/src/main/kotlin/com/chimali/ChimaliApplication.kt",
+      "sha256": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletSessionMemoryPressure.kt",
+      "sha256": "6e18edde3c57258d3dd433a813fdc6d7dac5b4ea7712d930abde376f89d04ccb"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "fe3060c492969a96ea0f162336a83d0e22a0a3739c755f80c61db62c8c33a31a"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "sha256": "2e3a654f37e04fcb54d5b3640ca924436005306b3a504303b9df7eddb5f33d34"
+    }
+  ],
+  "cleanup": {
+    "record": "post-run-cleanup.txt",
+    "recordSha256": "caa93c8931714d98c0459736132989c309282b9c251fcf8fe75a33e0517ce71b",
+    "targetAndTestPackagesAbsentAfterRun": true,
+    "manualUninstallCommandsSucceeded": false,
+    "note": "The Gradle connected-test task had already removed the isolated .shrunk packages; explicit uninstall calls returned DELETE_FAILED_INTERNAL_ERROR. Read-only package queries then confirmed both isolated packages absent. The separate com.chimali package was not targeted."
+  },
+  "limits": {
+    "canonicalCoverageCaptureUpdated": false,
+    "originalReviewerResponseModified": false,
+    "integrationPromotionEligible": false,
+    "productionR8OrSigningProven": false,
+    "heapErasureProven": false,
+    "oemWideBehaviorProven": false
+  }
+}
