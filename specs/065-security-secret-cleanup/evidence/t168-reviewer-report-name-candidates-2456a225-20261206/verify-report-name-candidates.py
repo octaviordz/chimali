@@ -12,7 +12,7 @@ RUN='24f1564c-3386-4f33-9bc8-99ab3c2b8b2c'
 CSV_NAME='candidate-junit-report-name-candidates.csv'
 MANIFEST_NAME='evidence-manifest.json'
 SUMS_NAME='SHA256SUMS.txt'
-FIELDS=['usage_id','candidate_source_path','candidate_source_sha256','candidate_suite_name','suite_identity','report_path','report_sha256','tests','executed','successful','failed','failures','errors','skipped','attribution_basis','coverage_claim']
+FIELDS=['usage_id','candidate_source_path','candidate_source_sha256','candidate_suite_name','suite_identity','report_path','report_sha256','tests','executed','successful','failed','failures','errors','skipped','test_case_names','attribution_basis','coverage_claim']
 def sha(data:bytes)->str:return hashlib.sha256(data).hexdigest()
 def git(*args:str)->bytes:return subprocess.check_output(['git','-C',str(ROOT),*args],stderr=subprocess.DEVNULL)
 def read_csv(path:pathlib.Path)->list[dict[str,str]]:
@@ -40,7 +40,9 @@ def expected()->tuple[list[dict[str,str]],dict[str,object]]:
   if sha(data)!=expected_sha:continue
   xml=ET.fromstring(data)
   if any(xml.attrib.get(k)!=str(s.get(k)) for k in ('tests','failures','errors','skipped')):continue
-  out.append({'usage_id':row['usage_id'],'candidate_source_path':path,'candidate_source_sha256':srcsha,'candidate_suite_name':s['suite_name'],'suite_identity':s['suite_identity'],'report_path':report,'report_sha256':expected_sha,'tests':str(s['tests']),'executed':str(s['executed']),'successful':str(s['successful']),'failed':str(s['failed']),'failures':str(s['failures']),'errors':str(s['errors']),'skipped':str(s['skipped']),'attribution_basis':'candidate source basename matches one unique captured suite class; report digest and XML counters verified','coverage_claim':'None; independent reviewer must inspect test source/report and judge relevance and scope'})
+  test_case_names=[f"{case.attrib.get('classname',s['suite_name'])}#{case.attrib.get('name','')}" for case in xml.iter('testcase')]
+  if len(test_case_names)!=int(s['tests']):continue
+  out.append({'usage_id':row['usage_id'],'candidate_source_path':path,'candidate_source_sha256':srcsha,'candidate_suite_name':s['suite_name'],'suite_identity':s['suite_identity'],'report_path':report,'report_sha256':expected_sha,'tests':str(s['tests']),'executed':str(s['executed']),'successful':str(s['successful']),'failed':str(s['failed']),'failures':str(s['failures']),'errors':str(s['errors']),'skipped':str(s['skipped']),'test_case_names':json.dumps(test_case_names,ensure_ascii=False,separators=(',',':')),'attribution_basis':'candidate source basename matches one unique captured suite class; report digest and XML counters verified','coverage_claim':'None; independent reviewer must inspect test source/report and judge relevance and scope'})
  out.sort(key=lambda r:(r['usage_id'],r['candidate_suite_name']))
  meta={'candidate_commit':COMMIT,'candidate_tree':TREE,'capture_run_id':RUN,'artifact_type':'reviewer report-presence crosswalk; no coverage conclusion','template_sha256':sha(template_path.read_bytes()),'review_template_rows':len(template),'zero_suite_rows':len(zero),'rows':len(out),'unmatched_zero_suite_rows':len(zero)-len(out),'limitations':['Basename association is only a candidate source-to-suite link.','Report presence and counters do not prove the full security assertion.','Reviewer-owned fields remain blank and unchanged.'],'artifacts':{}}
  return out,meta

@@ -9,7 +9,7 @@
 
 ## Request
 
-Please assess each of the 54 source-to-suite report-presence candidates. For each row, decide whether the report is relevant to the security assertion, only corrects report-presence attribution, supports a narrow acceptance with limitations, or leaves the row unresolved. Explain platform and test-behavior limits. Report presence, zero failures, or a matching basename alone do not prove the security claim.
+Please assess each of the 54 source-to-suite report-presence candidates. The `test_case_names` column gives exact testcase names from the hashed report to make test selection inspectable. For each row, decide whether the report is relevant to the security assertion, only corrects report-presence attribution, supports a narrow acceptance with limitations, or leaves the row unresolved. Explain platform and test-behavior limits. Report presence, zero failures, matching testcase names, or a matching basename alone do not prove the security claim.
 
 The suite-name join is intentionally conservative and does not infer runtime, heap, provider, persistence, or erasure behavior. Some rows may share one suite; for example, an Android host `BuildVariantTest` cannot establish iOS behavior. The reviewer must inspect the exact report and test source.
 
