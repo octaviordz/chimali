@@ -1,0 +1,7 @@
+device=emulator-5554
+command=adb -s emulator-5554 shell pm list packages com.chimali.shrunk
+exit=0
+output=<empty>
+command=adb -s emulator-5554 shell pm list packages com.chimali.shrunk.test
+exit=0
+output=<empty>

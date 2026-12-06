@@ -1,0 +1,98 @@
+{
+  "schema": "chimali.t168.production-app-process-restart-supplement.v1",
+  "supplementId": "t168-process-restart-01b1d8a-20261206",
+  "candidate": {
+    "commit": "01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca",
+    "tree": "5e9342d1a4030efc643a985853cf1d85e5bce902"
+  },
+  "executionCheckout": {
+    "commit": "0128fd379b8d216c620584216ca02556d4df12f0",
+    "changedPathCountFromCandidate": 7108,
+    "changedNonSpecPathCountFromCandidate": 0,
+    "scope": "specs-only overlay; product, test, and build source matches candidate"
+  },
+  "run": {
+    "date": "2026-12-06",
+    "command": ".\\tools\\run-hdk-app-process-restart-test.ps1 -Serial emulator-5554",
+    "script": "tools/run-hdk-app-process-restart-test.ps1",
+    "scriptSha256": "5bcb0cbe6f4537183404a2a0cf6dc0236074560edea7e5709c1869506c0f9a01",
+    "targetPackage": "com.chimali.shrunk",
+    "testPackage": "com.chimali.shrunk.test",
+    "testClass": "com.chimali.ProductionAppProcessRestartTest",
+    "phases": [
+      {
+        "method": "registerSyntheticCredentialInProductionAppProcess",
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0
+      },
+      {
+        "method": "recoverAndSignInFreshProductionAppProcess",
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0
+      }
+    ],
+    "exitCode": 0,
+    "transcript": "instrumentation-output.txt",
+    "transcriptSha256": "87bde260db32fc4e86bc8760d1ae7bf262ddfc8db61ddfaa93085d600a19d3ac"
+  },
+  "device": {
+    "serial": "emulator-5554",
+    "model": "Android ATD built for x86_64",
+    "product": "sdk_slim_x86_64",
+    "apiLevel": 35,
+    "androidRelease": "15"
+  },
+  "toolchain": {
+    "java": "21.0.10+1-b1163.105",
+    "gradle": "9.6.0",
+    "androidGradlePlugin": "9.5.1"
+  },
+  "sourceBindings": [
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/ProductionAppProcessRestartTest.kt",
+      "sha256": "9c6e9fe72187e1d16d3388c00713e167200347b67ebbdf4dcbf6ccdcb420aa72"
+    },
+    {
+      "path": "tools/run-hdk-app-process-restart-test.ps1",
+      "sha256": "5bcb0cbe6f4537183404a2a0cf6dc0236074560edea7e5709c1869506c0f9a01"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "fe3060c492969a96ea0f162336a83d0e22a0a3739c755f80c61db62c8c33a31a"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "sha256": "2e3a654f37e04fcb54d5b3640ca924436005306b3a504303b9df7eddb5f33d34"
+    }
+  ],
+  "builtApksNotCopied": [
+    {
+      "path": "app/build/outputs/apk/shrunkDebug/app-shrunkDebug.apk",
+      "sizeBytes": 126198708,
+      "sha256": "e0c91c0d98d2925588fb5eb99b9d1281e6b29b1dcdbb3dd7e7d4d62b7b8afe4a"
+    },
+    {
+      "path": "app/build/outputs/apk/androidTest/shrunkDebug/app-shrunkDebug-androidTest.apk",
+      "sizeBytes": 4691860,
+      "sha256": "9961ff1087c38d32ae8f6f1fa5f053c751b01062471138d70d611235b3d79a21"
+    }
+  ],
+  "cleanup": {
+    "targetPackageAbsentAfterRun": true,
+    "testPackageAbsentAfterRun": true,
+    "observation": "post-run-package-check.txt",
+    "observationSha256": "c64e56772c9c1d7f789f7e41877cac74a56895d24cbc20c11f32232c7dddd072"
+  },
+  "limits": {
+    "canonicalCoverageCaptureUpdated": false,
+    "originalReviewerResponseModified": false,
+    "integrationPromotionEligible": false,
+    "productionR8OrSigningProven": false,
+    "heapOrProviderErasureProven": false,
+    "liveAuthenticatorInteroperabilityProven": false
+  }
+}
