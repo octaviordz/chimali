@@ -1,0 +1,16 @@
+{
+  "candidate_commit": "01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca",
+  "candidate_tree": "5e9342d1a4030efc643a985853cf1d85e5bce902",
+  "capture_run_id": "ed64c21a-7130-4c12-af91-1b949e1b8076",
+  "artifact_type": "reviewer report-presence crosswalk; no coverage conclusion",
+  "rows": 53,
+  "limitations": [
+    "Basename correspondence is only a candidate source-to-suite association.",
+    "JUnit report presence and passing counters do not prove the reviewer row's full security assertion.",
+    "Reviewer dispositions remain unchanged and reviewer-owned."
+  ],
+  "artifacts": {
+    "candidate-junit-report-name-candidates.csv": "96c4e57d83c099e79bfe7a047a60528bd7a5bf63bce708701ba80f54f434c190",
+    "reviewer-reassessment-request.md": "bb95a607712d3e59fea386bb989a5685f3176f17a25deb26c5817679844e167c"
+  }
+}

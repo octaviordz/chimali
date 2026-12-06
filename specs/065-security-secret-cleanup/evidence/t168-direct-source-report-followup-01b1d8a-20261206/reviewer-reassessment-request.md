@@ -1,0 +1,33 @@
+# Reviewer reassessment request — direct SQLDelight evidence (candidate 01b1d8a)
+
+## Bound candidate
+
+- Commit: `01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca`
+- Tree: `5e9342d1a4030efc643a985853cf1d85e5bce902`
+- Capture run: `ed64c21a-7130-4c12-af91-1b949e1b8076`
+- Existing addendum: `t168-independent-review-addendum-01b1d8a-20261206/`
+- Scope: reassess report attribution and directness for the five rows below. This request does not alter the existing response or addendum.
+
+The 53-row report-name reassessment correctly rejected basename-only matches. This focused request supplies different reports whose test sources directly use the candidate's generated SQLDelight database/query APIs. Please decide whether these reports justify a narrowly scoped row disposition, correct only the factual report-presence rationale, or leave the row unresolved with a specific reason. No test report alone proves all schema/query behavior, production device behavior, provider/native erasure, WAL/page removal, or physical-media erasure.
+
+## Candidate-bound reports and source bindings
+
+All listed reports are within the sealed candidate capture. Test and `.sq` source Git blob IDs below were resolved at the exact candidate commit; report SHA-256 values were computed from the captured XML. All listed XML suites report zero failures, errors, and skips.
+
+| Usage row | Direct report and result | Candidate test source (Git blob) | Candidate `.sq` source (Git blob) | What the test directly exercises | Limits to retain |
+| --- | --- | --- | --- | --- | --- |
+| `U-CONSENT-SQL-001` | `reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.dao.RelyingPartyConsentOwnershipTest.xml`; suite `com.chimali.fido2.data.dao.RelyingPartyConsentOwnershipTest`; 5/5; SHA-256 `1f21da68ea19eee2aff22ec2458604c363507f1dbde580bf55c32a4ddabbc141` | `RelyingPartyConsentOwnershipTest.kt`; `f0eece4729d15c3f785efb6d971565417ddb9f0c` | Creates the real generated `Fido2Database.Schema` on JDBC SQLite, inserts consent through `UserConsentRecordDao`, reads the generated consent row, checks optional IP/user-agent/device columns are null, and checks the consumed RP ID row buffer is zeroed. | Does not cover every consent query or production Android driver; does not prove SQLite page/WAL/backup or physical erasure. Historical consent migration is separately exercised by `Fido2DatabaseCredentialMigrationTest` (2/2; report SHA-256 `203f79dc0b130fd8c54f805a54d93ac810f10bcea67fb60c2ff07144c30b0820`). |
+| `U-FIDO-RP-STATISTICS-QUERY-REMOVAL-001` | Same `RelyingPartyConsentOwnershipTest.xml`; 5/5; SHA-256 `1f21da68ea19eee2aff22ec2458604c363507f1dbde580bf55c32a4ddabbc141` | `RelyingPartyConsentOwnershipTest.kt`; `f0eece4729d15c3f785efb6d971565417ddb9f0c` | Includes an explicit reflection assertion that `RelyingPartyDao` no longer exposes `getRelyingPartyStatistics`. | The test proves the named DAO API is absent. It does not measure heap behavior of a prior projection or claim that all statistics queries/views were removed. |
+| `U-RP-SCHEMA-001` | Same `RelyingPartyConsentOwnershipTest.xml`; 5/5; SHA-256 `1f21da68ea19eee2aff22ec2458604c363507f1dbde580bf55c32a4ddabbc141` | `RelyingPartyConsentOwnershipTest.kt`; `f0eece4729d15c3f785efb6d971565417ddb9f0c` | Uses the generated schema and production `RelyingPartyDao` against JDBC SQLite; inserts and reads an RP with Unicode name and byte-backed ID/name, confirms generated row buffers are erased after mapping, and confirms the returned model retains its own values. | Narrow synthetic host/JDBC path; does not prove all schema queries, Android driver behavior, database-page erasure, or provider/native copies. |
+| `U-PASSKEY-SCHEMA-001` | `reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.database.SearchableMetadataMigrationTest.xml`; suite `com.chimali.fido2.data.database.SearchableMetadataMigrationTest`; 11/11; SHA-256 `73f2b9b3455a1592946a3f8706cb212f4e3ac37ad8d3a5f3254ab8de398ebf54` | `SearchableMetadataMigrationTest.kt`; `7759bef13a58708dc943234cfba7f423e124e2dd` | Creates the generated schema on JDBC SQLite; inserts passkey rows through generated SQLDelight queries, selects them back, and exercises successful, interrupted, malformed-data, rollback and retry migration paths for searchable metadata. | Covers the tested generated passkey schema/query paths only, not every query or production Android/SQLite storage lifetime. `Fido2DatabaseCredentialMigrationTest` also tests real generated-schema migration but is supplemental, not a substitute for every `.sq` query. |
+| `U-VAULT-ITEM-MUTABLE-OWNER-001` | `reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultViewModelTest.xml`; suite `com.chimali.feature.vault.internal.VaultViewModelTest`; 20/20; SHA-256 `58d1c97533e92e1b4185a2b1131938a118edc31034179638e612d786b47d849d` | `VaultViewModelTest.kt`; `81b8e44da2beccb62950dd8c5420a1e609f743f4` | Candidate production `VaultViewModel.kt` (`91c70d59e3748088e49f7bf5eb7b0689c1843f60`) deletes a listed item from ViewModel state, clears its title/payload/CRDT buffers, and requests a reload. The named regression `successful delete erases and removes listed item when reload fails` exercises successful deletion followed by failed reload and asserts the list is empty and all retained buffers are zeroed. | This is a host unit test with a mocked `VaultService`; it verifies caller/ViewModel ownership orchestration, not repository persistence, heap behavior, Android UI/IME copies, R8/signing, or storage/WAL/native erasure. Keep the separate `vaultdelete` heap evidence limited to its repository-level claim. |
+
+## Candidate `.sq` source Git blobs
+
+- `UserConsentRecord.sq`: `52b9aa643bd4d575d87ed81c713c1bccd5a4a41e`
+- `RelyingParty.sq`: `76ba8e2bc08e172928651e710403eeff1c3e7123`
+- `PasskeyCredential.sq`: `e678db3fcbe013bb68ef23e80c560da9e00b43bf`
+
+## Requested reviewer output
+
+For each row, record whether the exact-candidate report was relevant and whether it supports any narrow accepted-with-limitations claim. For `U-VAULT-ITEM-MUTABLE-OWNER-001`, specifically reassess the statement that `VaultViewModel` deletion orchestration is not exercised in this candidate. If changing a disposition, complete all reviewer-owned fields and state the exact remaining limits. Otherwise retain `Unresolved` and correct any report-presence rationale that is now demonstrably inaccurate. Preserve the prior reviewer responses, this request, and the sealed candidate packet. Keep the overall disposition Pending unless all independent closure and release gates are separately met; this supplement is not integration or release approval.

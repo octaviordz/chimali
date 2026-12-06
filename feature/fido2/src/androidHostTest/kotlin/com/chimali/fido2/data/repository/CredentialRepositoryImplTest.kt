@@ -23,6 +23,7 @@ import com.chimali.fido2.data.database.Relying_party
 import com.chimali.fido2.data.service.CredentialMetadataProtectionService
 import com.chimali.fido2.domain.model.PasskeyCredential
 import com.chimali.fido2.domain.model.SensitiveCredentialText
+import com.chimali.fido2.domain.repository.CredentialRepository
 import com.chimali.fido2.testing.CapturedDiagnostics
 import com.chimali.fido2.testing.testCredentialIdFromLabel
 import io.mockk.Runs
@@ -68,7 +69,8 @@ class CredentialRepositoryImplTest {
     private lateinit var publicKeyDecoder: com.chimali.fido2.data.crypto.PublicKeyDecoder
     private lateinit var timeProvider: com.chimali.core.domain.time.TimeProvider
     private lateinit var aggregateService: AggregateService<PasskeyCommand, PasskeyState>
-    private lateinit var repository: CredentialRepositoryImpl
+    private lateinit var repository: CredentialRepository
+    private lateinit var repositoryImpl: CredentialRepositoryImpl
 
     private lateinit var testCredential: PasskeyCredential
     private lateinit var testRp: RelyingParty
@@ -104,7 +106,7 @@ class CredentialRepositoryImplTest {
                         )
                     }
                 }
-            repository =
+            repositoryImpl =
                 CredentialRepositoryImpl(
                     passkeyCredentialDao,
                     relyingPartyDao,
@@ -114,6 +116,7 @@ class CredentialRepositoryImplTest {
                     aggregateService,
                     metadataProtectionService,
                 )
+            repository = repositoryImpl
 
             val keyPairGenerator = KeyPairGenerator.getInstance("EC").apply { initialize(KEY_SIZE_256) }
             testPublicKey = keyPairGenerator.generateKeyPair().public
@@ -1404,7 +1407,7 @@ class CredentialRepositoryImplTest {
                 } else {
                     listOf(testEntity)
                 }
-            repository.onSummaryCreatedForTest = { summary ->
+            repositoryImpl.onSummaryCreatedForTest = { summary ->
                 retained += summary
                 if (scenario == "cancel-after-owner") throw CancellationException("synthetic cancellation")
             }
@@ -1455,7 +1458,7 @@ class CredentialRepositoryImplTest {
             val mismatches = mismatchBytes.map { CredentialId.fromByteArray(it).encoded } + "not-valid!"
             val source = SensitiveCredentialText.copyOf("https://example.com")
             val retained = mutableListOf<CredentialSummary>()
-            repository.onSummaryCreatedForTest = { retained += it }
+            repositoryImpl.onSummaryCreatedForTest = { retained += it }
 
             mismatches.forEach { mismatchId ->
                 val validRow = testEntity.copyCredentialRow()
@@ -1493,7 +1496,7 @@ class CredentialRepositoryImplTest {
             val retained = mutableListOf<CredentialSummary>()
             val row = testEntity.copyCredentialRow()
             val callbackFailure = android.database.SQLException("synthetic summary observer failure")
-            repository.onSummaryCreatedForTest = { summary ->
+            repositoryImpl.onSummaryCreatedForTest = { summary ->
                 retained += summary
                 throw callbackFailure
             }
