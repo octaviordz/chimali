@@ -1,0 +1,50 @@
+{
+  "schema": "chimali.t168.clipboard-di-wiring-review.v1",
+  "candidate": {
+    "commit": "2456a2254ef597ccd63e5e34af9626a04c869720",
+    "tree": "a546944d4dbb5a92c428271ab05e4ab98bbc108f"
+  },
+  "capture_run_id": "24f1564c-3386-4f33-9bc8-99ab3c2b8b2c",
+  "device": {
+    "serial": "emulator-5554",
+    "model": "Android ATD built for x86_64",
+    "product": "sdk_slim_x86_64",
+    "api_level": 35
+  },
+  "build_variant": "shrunkDebug",
+  "source_bindings": [
+    {
+      "path": "app/src/main/kotlin/com/chimali/ChimaliApplication.kt",
+      "sha256": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/clipboard/di/ClipboardModule.kt",
+      "sha256": "6c73163c1b3a6b74ef5a3206da4f64d0e276e685174a5780cfef2c57f698f647"
+    },
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/di/VaultPasskeyWiringTest.kt",
+      "sha256": "796f80f1cb49ecba98a0d4d1a24c5b3861e40892bb910837fa7601b023a8ed02"
+    }
+  ],
+  "review_row": {
+    "usage_id": "U-APP-CLIPBOARD-DI-001",
+    "source_path": "app/src/main/kotlin/com/chimali/ChimaliApplication.kt",
+    "source_sha256": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c"
+  },
+  "report": {
+    "path": "reports/tests/app/build/outputs/androidTest-results/connected/shrunkDebug/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml",
+    "sha256": "81a8dd52099318674445d6080b09c90e4d45d04bbb51ed932bb865b7bbc77ae9",
+    "suite_name": "com.chimali.di.VaultPasskeyWiringTest",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "direct_case": "productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder"
+  },
+  "claim_scope": "Production Application Koin graph resolves ClipboardManagerService to AndroidClipboardManagerService; isolated graph also resolves binding in both core/feature module orders.",
+  "limits": [
+    "Only the named case is attributed to the row; suite-wide 5/5 does not mean all five cases test clipboard DI.",
+    "No clipboard publication, EXTRA_IS_SENSITIVE, ownership, scheduled clear, process-death, or history behavior is tested.",
+    "shrunkDebug is debuggable; production R8/signing and release readiness are not established."
+  ]
+}
