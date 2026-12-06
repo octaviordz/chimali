@@ -33,7 +33,7 @@ Candidate-specific API 29 supplements include the physical Mi A2 heap and clipbo
 
 Review all 348 rows and the earlier concern areas: clipboard assertions and process termination, exceptional/cancellation cleanup, Bluetooth exception behavior and removed-module proof, report attribution, inventory rationale accuracy, HMAC/credential signing, and vault deletion.
 
-For `U-VAULT-ITEM-MUTABLE-OWNER-001`, inspect the exact candidate source and distinguish `VaultItem.clearMemory()` from any `VaultService.clearMemory()` method (the latter does not exist on the interface). Consider the new ViewModel deletion/reload-failure regression and the separate repository delete test, while retaining limits around caller-owned references, heap roots, and runtime erasure. Do not edit reviewer-owned fields yourself.
+For `U-VAULT-ITEM-MUTABLE-OWNER-001`, inspect the exact candidate source and distinguish `VaultItem.clearMemory()` from any `VaultService.clearMemory()` method (the latter does not exist on the interface). The author navigation note `t168-vault-owner-evidence-navigation-9321715.md` identifies the production Koin binding and makes explicit that the API 35 heap test manually clears the returned owner after production deletion; it does not claim the service clears caller-owned references. Also consider the ViewModel deletion/reload-failure regression and the repository owner-independence test, while retaining limits around all callers, heap roots, and runtime erasure. The note is not a reviewer disposition. Do not edit reviewer-owned fields yourself.
 
 ## Packet contents
 
@@ -43,6 +43,7 @@ For `U-VAULT-ITEM-MUTABLE-OWNER-001`, inspect the exact candidate source and dis
 - `t168-candidate-source-inventory-9321715.json`: source hashes and usage records refreshed against the exact candidate.
 - `inventory-refresh-summary.json`: rationale refresh diagnostics and retained hash mismatches.
 - `test-report-attribution-audit.json`: exact-run XML audit and the new VaultViewModel regression result.
+- `t168-vault-owner-evidence-navigation-9321715.md`: author-prepared source/test/run navigation note for the vault mutable-owner row; not a reviewer disposition.
 - `t168-independent-review-response-template.csv`: 348 rows with reviewer-owned columns blank.
 - heap-api29-20261205/: exact-candidate API 29 heap captures, analysis, manifest and source-usage navigation map.
 - heap-api35-20261205/: sanitized exact-candidate API 35 heap evidence for four cohorts, manifest, analysis, and incomplete mnemonic/passkey attempt records.
