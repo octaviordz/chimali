@@ -1,0 +1,16 @@
+{
+  "candidate_commit": "01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca",
+  "candidate_tree": "5e9342d1a4030efc643a985853cf1d85e5bce902",
+  "source_file_count": 731,
+  "usage_count": 637,
+  "source_hash_differences_vs_9321715": [
+    "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultViewModel.kt",
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/VaultDetailOwnershipTest.kt",
+    "tools/security/run-clipboard-observation.ps1"
+  ],
+  "removed_review_template_paths": [
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/HmacSecretProcessor.kt",
+    "feature/fido2/src/macrobenchmark/kotlin/com/chimali/fido2/performance/CredentialListScrollBenchmark.kt"
+  ],
+  "reviewer_dispositions": "None carried forward; all 348 reviewer rows are blank."
+}

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="12" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-06T05:06:40" hostname="localhost">
+  <testsuite name="com.chimali.feature.settings.ui.SettingsScreenTest" tests="12" failures="0" errors="0" skipped="0" time="20.564" timestamp="2026-12-06T05:06:40" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="bluetoothTransportOptionsShowSavedAndActiveStateSeparately" classname="com.chimali.feature.settings.ui.SettingsScreenTest" time="3.571" />
+    <testcase name="retakeOnboardingButtonInvokesCallback" classname="com.chimali.feature.settings.ui.SettingsScreenTest" time="2.106" />
+    <testcase name="loadingTransportSettingsDoNotInventAChoice" classname="com.chimali.feature.settings.ui.SettingsScreenTest" time="1.300" />
+    <testcase name="unavailableProcessChoiceIsNotLabeledActive" classname="com.chimali.feature.settings.ui.SettingsScreenTest" time="1.356" />
+    <testcase name="transportReadFailureKeepsSavedChoiceUnresolvedAndOffersRetry" classname="com.chimali.feature.settings.ui.SettingsScreenTest" time="2.376" />
+    <testcase name="cancelPendingBluetoothChangeInvokesCallback" classname="com.chimali.feature.settings.ui.SettingsScreenTest" time="1.960" />
+    <testcase name="fidoBleSavedChoiceIsSelectedByDefault" classname="com.chimali.feature.settings.ui.SettingsScreenTest" time="1.410" />
+    <testcase name="screenDisplaysEnabledAndDisabledFeatureSelections" classname="com.chimali.feature.settings.ui.SettingsScreenTest" time="1.270" />
+    <testcase name="startingTransportIsNotPresentedAsActive" classname="com.chimali.feature.settings.ui.SettingsScreenTest" time="1.032" />
+    <testcase name="largeTextCanScrollToTransportStatusAndRemainingSettingsActions" classname="com.chimali.feature.settings.ui.SettingsScreenTest" time="1.364" />
+    <testcase name="pendingBleSelectionKeepsClassicDisplayedAsActive" classname="com.chimali.feature.settings.ui.SettingsScreenTest" time="1.404" />
+    <testcase name="screenDisplaysBothFeaturesEnabled" classname="com.chimali.feature.settings.ui.SettingsScreenTest" time="1.415" />
+  </testsuite>
+</testsuites>

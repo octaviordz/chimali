@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EventStoreRepositoryImpl.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">data</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.data.eventsourcing</a> &gt; <span class="el_source">EventStoreRepositoryImpl.kt</span></div><h1>EventStoreRepositoryImpl.kt</h1><pre class="source lang-java linenums">// Raw storage/codec exceptions are deliberately discarded after cancellation is rethrown.
+@file:Suppress(&quot;SwallowedException&quot;, &quot;TooGenericExceptionCaught&quot;)
+
+package com.chimali.core.data.eventsourcing
+
+import com.chimali.core.database.VaultDatabase
+import com.chimali.core.domain.eventsourcing.DomainEvent
+import com.chimali.core.domain.eventsourcing.EventKind
+import com.chimali.core.domain.eventsourcing.vault.VaultEvent
+import com.chimali.core.domain.eventsourcing.vault.clearSensitiveMemory
+import com.chimali.core.domain.repository.EventStoreRepository
+import com.chimali.core.security.api.EncryptionManager
+import com.chimali.core.security.api.EventStoreKeyProvider
+import kotlinx.coroutines.CancellationException
+import kotlinx.datetime.Instant
+import kotlinx.serialization.SerializationException
+import org.koin.core.annotation.Single
+
+/** Decodes a batch as one ownership transfer; no prefix escapes when a later row fails. */
+internal fun &lt;T&gt; decodeOwnedVaultEvents(
+    rows: Iterable&lt;T&gt;,
+    decode: (T) -&gt; VaultEvent,
+): List&lt;VaultEvent&gt; {
+<span class="fc" id="L24">    val owned = mutableListOf&lt;VaultEvent&gt;()</span>
+<span class="fc" id="L25">    var transferred = false</span>
+<span class="fc" id="L26">    try {</span>
+<span class="fc" id="L27">        rows.forEach { row -&gt;</span>
+<span class="fc" id="L28">            val event = decode(row)</span>
+<span class="fc" id="L29">            var appended = false</span>
+<span class="fc" id="L30">            try {</span>
+<span class="fc" id="L31">                owned.add(event)</span>
+<span class="fc" id="L32">                appended = true</span>
+            } finally {
+<span class="pc" id="L34">                if (!appended) event.clearSensitiveMemory()</span>
+<span class="fc" id="L35">            }</span>
+<span class="fc" id="L36">        }</span>
+<span class="fc" id="L37">        transferred = true</span>
+<span class="fc" id="L38">        return owned</span>
+    } finally {
+<span class="pc bpc" id="L40" title="1 of 2 branches missed.">        if (!transferred) owned.forEach(VaultEvent::clearSensitiveMemory)</span>
+    }
+}
+
+/**
+ * Implementation of EventStoreRepository for the VaultDatabase.
+ * Handles serialization and encryption of Vault aggregate events.
+ */
+<span class="fc" id="L48">@Single</span>
+<span class="fc" id="L49">class EventStoreRepositoryImpl(</span>
+<span class="fc" id="L50">    private val database: VaultDatabase,</span>
+<span class="fc" id="L51">    private val encryptionManager: EncryptionManager,</span>
+<span class="fc" id="L52">    private val keyProvider: EventStoreKeyProvider,</span>
+) : EventStoreRepository {
+<span class="fc" id="L54">    override suspend fun append(</span>
+        kind: EventKind,
+        events: List&lt;DomainEvent&gt;,
+    ): Result&lt;Unit&gt; {
+<span class="pc bpc" id="L58" title="1 of 2 branches missed.">        if (kind != EventKind.VAULT_ENTRY) return Result.success(Unit)</span>
+
+<span class="fc" id="L60">        var key: ByteArray? = null</span>
+<span class="fc" id="L61">        return try {</span>
+<span class="fc" id="L62">            val eventStoreKey = keyProvider.getEventStoreKey(&quot;chimali_vault_es_v1&quot;)</span>
+<span class="fc" id="L63">            key = eventStoreKey</span>
+
+<span class="fc" id="L65">            database.transaction {</span>
+<span class="fc" id="L66">                events.forEach { event -&gt;</span>
+<span class="fc" id="L67">                    val vaultEvent =</span>
+<span class="pc bpc" id="L68" title="2 of 4 branches missed.">                        event as? VaultEvent ?: throw SerializationException(&quot;Unsupported Vault event type&quot;)</span>
+<span class="fc" id="L69">                    val plaintext = VaultMutableJsonCodec.encodeEvent(vaultEvent)</span>
+<span class="fc" id="L70">                    try {</span>
+<span class="fc" id="L71">                        val encryptedPayload = encryptionManager.encrypt(plaintext, eventStoreKey)</span>
+<span class="fc" id="L72">                        database.vaultQueries.insert_event(</span>
+<span class="fc" id="L73">                            aggregate_id = event.aggregateId,</span>
+<span class="fc" id="L74">                            sequence_number = event.sequenceNumber,</span>
+<span class="fc" id="L75">                            timestamp = event.timestamp.toString(),</span>
+<span class="fc" id="L76">                            payload = encryptedPayload,</span>
+                        )
+                    } finally {
+<span class="fc" id="L79">                        plaintext.fill(0)</span>
+                    }
+<span class="fc" id="L81">                }</span>
+<span class="fc" id="L82">            }</span>
+<span class="fc" id="L83">            Result.success(Unit)</span>
+<span class="fc" id="L84">        } catch (e: CancellationException) {</span>
+<span class="fc" id="L85">            throw e</span>
+<span class="nc" id="L86">        } catch (e: android.database.SQLException) {</span>
+<span class="nc" id="L87">            Result.failure(IllegalStateException(&quot;Vault event storage operation failed&quot;))</span>
+<span class="fc" id="L88">        } catch (e: SerializationException) {</span>
+<span class="fc" id="L89">            Result.failure(SerializationException(&quot;Vault event serialization failed&quot;))</span>
+<span class="fc" id="L90">        } catch (e: Exception) {</span>
+<span class="fc" id="L91">            Result.failure(IllegalStateException(&quot;Vault event operation failed&quot;))</span>
+        } finally {
+<span class="pc bpc" id="L93" title="1 of 2 branches missed.">            key?.fill(0)</span>
+        }
+    }
+
+<span class="fc" id="L97">    override suspend fun getEvents(</span>
+        kind: EventKind,
+        aggregateId: String,
+        upTo: Instant?,
+    ): Result&lt;List&lt;DomainEvent&gt;&gt; {
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">        if (kind != EventKind.VAULT_ENTRY) return Result.success(emptyList())</span>
+
+<span class="fc" id="L104">        var key: ByteArray? = null</span>
+<span class="fc" id="L105">        return try {</span>
+            // Using a very large timestamp string if upTo is null to fetch all events
+<span class="pc bpc" id="L107" title="2 of 4 branches missed.">            val timestampLimit = upTo?.toString() ?: &quot;9999-12-31T23:59:59Z&quot;</span>
+
+<span class="fc" id="L109">            val eventStoreKey = keyProvider.getEventStoreKey(&quot;chimali_vault_es_v1&quot;)</span>
+<span class="fc" id="L110">            key = eventStoreKey</span>
+
+<span class="fc" id="L112">            val rows =</span>
+<span class="fc" id="L113">                database.vaultQueries</span>
+<span class="fc" id="L114">                    .get_events(</span>
+<span class="fc" id="L115">                        aggregate_id = aggregateId,</span>
+<span class="fc" id="L116">                        timestamp = timestampLimit,</span>
+<span class="fc" id="L117">                    ).executeAsList()</span>
+<span class="fc" id="L118">            val events =</span>
+<span class="fc" id="L119">                decodeOwnedVaultEvents(rows) { row -&gt;</span>
+<span class="fc" id="L120">                    val decryptedPayload = encryptionManager.decrypt(row.payload, eventStoreKey)</span>
+<span class="fc" id="L121">                    try {</span>
+<span class="fc" id="L122">                        VaultMutableJsonCodec.decodeEvent(decryptedPayload)</span>
+                    } finally {
+<span class="fc" id="L124">                        decryptedPayload.fill(0)</span>
+<span class="fc" id="L125">                    }</span>
+                }
+<span class="fc" id="L127">            Result.success(events)</span>
+<span class="nc" id="L128">        } catch (e: CancellationException) {</span>
+<span class="nc" id="L129">            throw e</span>
+<span class="nc" id="L130">        } catch (e: android.database.SQLException) {</span>
+<span class="nc" id="L131">            Result.failure(IllegalStateException(&quot;Vault event storage operation failed&quot;))</span>
+<span class="fc" id="L132">        } catch (e: SerializationException) {</span>
+<span class="fc" id="L133">            Result.failure(SerializationException(&quot;Vault event serialization failed&quot;))</span>
+<span class="fc" id="L134">        } catch (e: Exception) {</span>
+<span class="fc" id="L135">            Result.failure(IllegalStateException(&quot;Vault event operation failed&quot;))</span>
+        } finally {
+<span class="pc bpc" id="L137" title="1 of 2 branches missed.">            key?.fill(0)</span>
+        }
+    }
+
+<span class="fc" id="L141">    override suspend fun getEventsFrom(</span>
+        kind: EventKind,
+        aggregateId: String,
+        fromSequence: Long,
+    ): Result&lt;List&lt;DomainEvent&gt;&gt; {
+<span class="pc bpc" id="L146" title="1 of 2 branches missed.">        if (kind != EventKind.VAULT_ENTRY) return Result.success(emptyList())</span>
+
+<span class="fc" id="L148">        var key: ByteArray? = null</span>
+<span class="fc" id="L149">        return try {</span>
+<span class="fc" id="L150">            val eventStoreKey = keyProvider.getEventStoreKey(&quot;chimali_vault_es_v1&quot;)</span>
+<span class="fc" id="L151">            key = eventStoreKey</span>
+
+<span class="fc" id="L153">            val rows =</span>
+<span class="fc" id="L154">                database.vaultQueries</span>
+<span class="fc" id="L155">                    .get_events_from(</span>
+<span class="fc" id="L156">                        aggregate_id = aggregateId,</span>
+<span class="fc" id="L157">                        sequence_number = fromSequence,</span>
+<span class="fc" id="L158">                    ).executeAsList()</span>
+<span class="fc" id="L159">            val events =</span>
+<span class="fc" id="L160">                decodeOwnedVaultEvents(rows) { row -&gt;</span>
+<span class="fc" id="L161">                    val decryptedPayload = encryptionManager.decrypt(row.payload, eventStoreKey)</span>
+<span class="fc" id="L162">                    try {</span>
+<span class="fc" id="L163">                        VaultMutableJsonCodec.decodeEvent(decryptedPayload)</span>
+                    } finally {
+<span class="fc" id="L165">                        decryptedPayload.fill(0)</span>
+<span class="fc" id="L166">                    }</span>
+                }
+<span class="fc" id="L168">            Result.success(events)</span>
+<span class="nc" id="L169">        } catch (e: CancellationException) {</span>
+<span class="nc" id="L170">            throw e</span>
+<span class="nc" id="L171">        } catch (e: android.database.SQLException) {</span>
+<span class="nc" id="L172">            Result.failure(IllegalStateException(&quot;Vault event storage operation failed&quot;))</span>
+<span class="nc" id="L173">        } catch (e: SerializationException) {</span>
+<span class="nc" id="L174">            Result.failure(SerializationException(&quot;Vault event serialization failed&quot;))</span>
+<span class="nc" id="L175">        } catch (e: Exception) {</span>
+<span class="nc" id="L176">            Result.failure(IllegalStateException(&quot;Vault event operation failed&quot;))</span>
+        } finally {
+<span class="pc bpc" id="L178" title="1 of 2 branches missed.">            key?.fill(0)</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

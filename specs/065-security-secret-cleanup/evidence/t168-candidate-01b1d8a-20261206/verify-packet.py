@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Fail-closed integrity and identity check for the 01b1d8a review packet."""
+import csv
+import hashlib
+import json
+import pathlib
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+PACKET = pathlib.Path(__file__).resolve().parent
+COMMIT = "01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca"
+TREE = "5e9342d1a4030efc643a985853cf1d85e5bce902"
+RUN = "ed64c21a-7130-4c12-af91-1b949e1b8076"
+TARGET = "f1fd56baf8641cea99edc7fafa8725fdda21044c"
+TESTED_TARGET = "7b9636c3d3f95443af0a5bdab6a2aa20089a9ab6"
+TESTED_TREE = "8830363360905650fdf8206b1e5f30a6b8a4d62c"
+TARGET_RUN = "5826020c-430c-4dc2-82cd-3bee8014a5ae"
+
+def sha(path: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""): h.update(block)
+    return h.hexdigest()
+
+def main() -> int:
+    errors: list[str] = []
+    manifest_path = PACKET / "candidate-run" / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    git = manifest["git"]
+    if (manifest.get("run_id"), git.get("source_commit"), git.get("source_tree")) != (RUN, COMMIT, TREE): errors.append("candidate run identity mismatch")
+    if manifest.get("purpose") != "Candidate": errors.append("capture purpose is not Candidate")
+    harness = manifest.get("harness", {})
+    if harness.get("revision") != "72d7c2a363a380a006cbf4a086602cdb9892bfe6" or harness.get("tree") != "324b3a72d6701e425d8b827b458e393de64abfd4" or harness.get("clean") is not True: errors.append("trusted harness identity mismatch")
+    artifacts = manifest.get("artifacts", [])
+    for artifact in artifacts:
+        path = (PACKET / "candidate-run" / artifact["path"]).resolve()
+        if PACKET.resolve() not in path.parents or not path.is_file(): errors.append(f"missing/escaping capture artifact: {artifact.get('path')}"); continue
+        if sha(path) != artifact.get("sha256"): errors.append(f"capture artifact hash mismatch: {artifact.get('path')}")
+    decision = json.loads((PACKET / "canonical-comparison" / "decision.json").read_text(encoding="utf-8"))
+    expected = ("TransformedTargetComparisonOnly", RUN, True, "Passed", False)
+    actual = (decision.get("decision_type"), decision.get("run_id"), decision.get("comparison_only"), decision.get("comparison_result"), decision.get("promotion_eligible"))
+    if actual != expected or decision.get("unmet_reasons") != []: errors.append("canonical comparison decision is not the expected passing comparison-only result")
+    if decision.get("manifest_digest") != sha(manifest_path): errors.append("comparison decision does not bind the capture manifest digest")
+    if decision.get("decisions", {}).get("comparison_compatibility") != "Compatible" or decision.get("decisions", {}).get("regression") != "Passed": errors.append("canonical compatibility/regression gate did not pass")
+    target_root = PACKET / "published-target-readback"
+    index = json.loads((target_root / "baselines" / "current.json").read_text(encoding="utf-8"))
+    if index.get("run_id") != TARGET_RUN or index.get("target_commit") != TARGET or index.get("tested_commit") != TESTED_TARGET or index.get("tested_tree") != TESTED_TREE or index.get("provenance") != "TransformedTargetComparison": errors.append("accepted transformed target index identity mismatch")
+    target_run = target_root / "runs" / TARGET_RUN
+    target_manifest = json.loads((target_run / "manifest.json").read_text(encoding="utf-8"))
+    if target_manifest.get("run_id") != TARGET_RUN or target_manifest.get("git", {}).get("original_target_commit") != TARGET or target_manifest.get("git", {}).get("source_commit") != TESTED_TARGET or target_manifest.get("git", {}).get("tested_tree") != TESTED_TREE: errors.append("published target run identity mismatch")
+    target_artifacts = target_manifest.get("artifacts", [])
+    for artifact in target_artifacts:
+        path = (target_run / artifact["path"]).resolve()
+        if target_root.resolve() not in path.parents or not path.is_file(): errors.append(f"missing/escaping target artifact: {artifact.get('path')}"); continue
+        if sha(path) != artifact.get("sha256"): errors.append(f"target artifact hash mismatch: {artifact.get('path')}")
+    receipt = json.loads((target_root / "target-publication-receipt.json").read_text(encoding="utf-8"))
+    if receipt.get("run_id") != TARGET_RUN or receipt.get("bundle_digest") != index.get("bundle_digest") or receipt.get("status") != "Published" or receipt.get("content_readback_verified") is not True: errors.append("target publication receipt does not bind the accepted read-back")
+    proof = json.loads((PACKET / "candidate-run" / "removed-module-proof.json").read_text(encoding="utf-8"))
+    if proof.get("candidate_commit") != COMMIT or proof.get("candidate_tree") != TREE or proof.get("target_original_commit") != TARGET or proof.get("target_tested_commit") != TESTED_TARGET or proof.get("target_tested_tree") != TESTED_TREE: errors.append("removed-module proof identity mismatch")
+    template = PACKET / "t168-independent-review-response-template.csv"
+    with template.open(encoding="utf-8-sig", newline="") as stream: rows = list(csv.DictReader(stream))
+    reviewer_fields = ("reviewer_assertion_adequacy", "reviewer_runtime_applicability_and_evidence", "reviewer_heap_applicability_and_evidence", "reviewer_disposition", "reviewer_rationale")
+    if len(rows) != 348: errors.append(f"expected 348 review rows, found {len(rows)}")
+    for number, row in enumerate(rows, start=2):
+        if any(row.get(field, "").strip() for field in reviewer_fields): errors.append(f"reviewer-owned fields are not blank at CSV row {number}")
+    xml = ET.parse(PACKET / "VaultDetailOwnershipTest.xml").getroot()
+    if (xml.get("tests"), xml.get("failures"), xml.get("errors"), xml.get("skipped")) != ("12", "0", "0", "0"): errors.append("exact-candidate VaultDetailOwnershipTest report result mismatch")
+    if sum(case.get("name", "").startswith("dismissalDuringLabelLookupSkipsDecryptionAndErasesFetchedItem[") for case in xml.findall("testcase")) != 3: errors.append("three parameterized dismissal regression cases are not present in exact-candidate XML")
+    sums = PACKET / "SHA256SUMS.txt"
+    if not sums.is_file(): errors.append("SHA256SUMS.txt is missing")
+    else:
+        listed: set[str] = set()
+        for line in sums.read_text(encoding="utf-8").splitlines():
+            if not line.strip(): continue
+            digest, rel = line.split("  ", 1); rel = rel.replace("\\", "/"); listed.add(rel)
+            path = (PACKET / pathlib.PurePosixPath(rel)).resolve()
+            if PACKET.resolve() not in path.parents or not path.is_file(): errors.append(f"checksum path missing/escaping: {rel}")
+            elif sha(path) != digest: errors.append(f"packet checksum mismatch: {rel}")
+        actual_files = {p.relative_to(PACKET).as_posix() for p in PACKET.rglob("*") if p.is_file() and p.name != "SHA256SUMS.txt"}
+        if actual_files != listed: errors.append(f"checksum coverage mismatch: unlisted={len(actual_files-listed)} missing={len(listed-actual_files)}")
+    source = subprocess.run([sys.executable, str(PACKET / "verify-candidate-source-inventory.py")], capture_output=True, text=True)
+    if source.returncode: errors.append("source inventory verifier failed: " + source.stdout.strip() + " " + source.stderr.strip())
+    print(f"run={RUN} artifacts={len(artifacts)} review_rows={len(rows)} errors={len(errors)}")
+    for error in errors: print(error, file=sys.stderr)
+    return 1 if errors else 0
+
+if __name__ == "__main__": raise SystemExit(main())

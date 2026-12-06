@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-06T05:09:41.443Z" hostname="LOQ15IRX10-3" time="0.236">
+  <properties/>
+  <testcase name="lateDecodedDetailsAreErasedAfterDismissal[PASSWORD]" classname="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" time="0.133"/>
+  <testcase name="dismissalDuringLabelLookupSkipsDecryptionAndErasesFetchedItem[PASSWORD]" classname="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" time="0.016"/>
+  <testcase name="deliveredDetailsAreErasedOnClearAndViewModelDisposal[PASSWORD]" classname="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" time="0.011"/>
+  <testcase name="lateFetchedItemsAreErasedAfterDismissalBeforeDecryption[PASSWORD]" classname="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" time="0.012"/>
+  <testcase name="lateDecodedDetailsAreErasedAfterDismissal[CREDIT_CARD]" classname="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" time="0.013"/>
+  <testcase name="dismissalDuringLabelLookupSkipsDecryptionAndErasesFetchedItem[CREDIT_CARD]" classname="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" time="0.006"/>
+  <testcase name="deliveredDetailsAreErasedOnClearAndViewModelDisposal[CREDIT_CARD]" classname="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" time="0.007"/>
+  <testcase name="lateFetchedItemsAreErasedAfterDismissalBeforeDecryption[CREDIT_CARD]" classname="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" time="0.005"/>
+  <testcase name="lateDecodedDetailsAreErasedAfterDismissal[NOTE]" classname="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" time="0.012"/>
+  <testcase name="dismissalDuringLabelLookupSkipsDecryptionAndErasesFetchedItem[NOTE]" classname="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" time="0.007"/>
+  <testcase name="deliveredDetailsAreErasedOnClearAndViewModelDisposal[NOTE]" classname="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" time="0.007"/>
+  <testcase name="lateFetchedItemsAreErasedAfterDismissalBeforeDecryption[NOTE]" classname="com.chimali.feature.vault.internal.VaultDetailOwnershipTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

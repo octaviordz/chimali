@@ -1,0 +1,11 @@
+# Candidate source delta — 01b1d8a
+
+Candidate `01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca` / tree `5e9342d1a4030efc643a985853cf1d85e5bce902` supersedes candidate `93217150a2639b59cfc425922eb9e28996c28bf0` for this review refresh.
+
+The product delta is in `feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultViewModel.kt` and `feature/vault/src/test/java/com/chimali/feature/vault/internal/VaultDetailOwnershipTest.kt`. After `getItems()` returns and the coroutine suspends for label lookup, the ViewModel now rechecks request generation and coroutine activity before decrypting. If dismissal invalidated the request, the fetched items are cleared and decryption is skipped. A parameterized regression exercises PASSWORD, CREDIT_CARD, and NOTE and asserts that the fetched title, payload, and CRDT buffers are zeroed without allocating decoded content.
+
+Comparing the inventory to candidate `9321715`, three file hashes differ: the two Vault files above and `tools/security/run-clipboard-observation.ps1`. The latter is part of the refreshed candidate source baseline and must be reviewed from this exact tree; this packet includes no candidate-specific clipboard run. Commit `01b1d8a` itself adds only the two Vault files.
+
+Candidate `01b1d8a` passed the repository pre-commit Local CI checks and the focused `VaultDetailOwnershipTest` before commit. Its exact API 35 ATD capture and comparison are included in this packet. The capture reports 304 suites / 1,944 test cases: 1,940 passed, 4 skipped, 0 failures/errors. `VaultDetailOwnershipTest` reports 12/12 passed. This is host-test evidence and does not establish runtime heap, provider/native/storage erasure.
+
+The source inventory contains 731 source files and 637 mapped usage rows. Three inventory file hashes differ from candidate `9321715`: the two Vault files above and `tools/security/run-clipboard-observation.ps1`. Two previously removed source paths remain listed in the review template with no candidate source hash: `HmacSecretProcessor.kt` and `CredentialListScrollBenchmark.kt`. The reviewer must reassess those rows and the accuracy/applicability of inherited rationale; this packet carries no prior reviewer dispositions.

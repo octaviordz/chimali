@@ -1,0 +1,29 @@
+{
+  "candidate_commit": "01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca",
+  "candidate_tree": "5e9342d1a4030efc643a985853cf1d85e5bce902",
+  "capture_run_id": "ed64c21a-7130-4c12-af91-1b949e1b8076",
+  "suite_count": 304,
+  "test_case_count": 1944,
+  "passed": 1940,
+  "skipped": 4,
+  "failures": 0,
+  "errors": 0,
+  "repository_instruction_covered": 106996,
+  "repository_instruction_total": 156591,
+  "repository_instruction_coverage_percent": 68.328,
+  "focused_report": {
+    "path": "VaultDetailOwnershipTest.xml",
+    "sha256": "42a0e4fb9920dcd91299a0ce34b4233c3663640682a2a21b2004e06e37f68aaf",
+    "suite_name": "com.chimali.feature.vault.internal.VaultDetailOwnershipTest",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_testcase_names": [
+      "dismissalDuringLabelLookupSkipsDecryptionAndErasesFetchedItem[PASSWORD]",
+      "dismissalDuringLabelLookupSkipsDecryptionAndErasesFetchedItem[CREDIT_CARD]",
+      "dismissalDuringLabelLookupSkipsDecryptionAndErasesFetchedItem[NOTE]"
+    ]
+  },
+  "limits": "The exact-candidate coverage manifest records suite outcomes, but this focused XML does not substitute for runtime or heap evidence."
+}

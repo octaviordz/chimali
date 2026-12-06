@@ -1,20 +1,20 @@
-# T168 handoff — current checkpoint (2026-12-05)
+# T168 handoff — current checkpoint (2026-12-06)
 
 ## Current continuation state
 
-- Active evidence worktree: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`. Current candidate: `93217150a2639b59cfc425922eb9e28996c28bf0` / tree `ff52d8c8c27220b4bf4e83778bf36a0fea4824b5`.
-- Candidate capture `1d32ed62-c8db-4f5b-a3f6-c4ebd9fe683d` completed on API 35 ATD with 304 suites / 1,938 tests, 4 skips, no failures/errors. The canonical transformed-target comparison passed floors, compatibility and regression against published target run `5826020c-430c-4dc2-82cd-3bee8014a5ae`; decision remains comparison-only, promotion ineligible, publication Pending and integration Unverified.
-- The candidate-specific review packet is `evidence/t168-candidate-9321715-20261205/independent-review-packet.md`, with transfer instructions in `independent-review-instructions.md`. Its 348-row template is blank. Packet verification passes for 7,129 files; source-inventory verification passes for 731 files / 637 usages, zero errors. Candidate `2cf0a99` review does not carry forward.
-- Candidate-bound API 29 heap and clipboard supplements are retained. API 35 has four successful synthetic heap cohorts (vault delete, passkey disposal, vault detail, and password/card payload); mnemonic disposal attempts remain incomplete. API 35 clipboard results include scheduled cleanup Passed; ordinary process termination Observed with the marker remaining past deadline; force-stop Unverified due to no terminal outcome; first app-switch attempt Unverified; and app-switch retry 2 Passed for the defined ownership-unavailable safe-skip path. Ownership-checked observer cleanup succeeded and both disposable packages were removed after completed runs. These are synthetic observations from one AOSP ATD emulator.
-- The earlier candidate `2cf0a99` review remains historical: 348 rows, 84 Accepted with limitations / 264 Unresolved, overall Pending and not approved for integration or release. Its separate factual clarification for `U-VAULT-ITEM-MUTABLE-OWNER-001` is still reviewer-owned; do not edit the response yourself.
-- `:core:bluetooth` removal proof, transformed-target provenance, and candidate aggregate comparison remain bound to their exact target/candidate inventories. Capture cleanup warning (`run-as: unknown package: com.chimali.fido2.test`) still leaves its temporary filter file unconfirmed.
+- Active evidence worktree: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`. Current candidate is `01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca` / tree `5e9342d1a4030efc643a985853cf1d85e5bce902`.
+- Candidate capture `ed64c21a-7130-4c12-af91-1b949e1b8076` completed on API 35 AOSP ATD: 304 suites / 1,944 test cases (1,940 passed, 4 skipped, 0 failures/errors). Repository instruction coverage is 68.328%. The corrected canonical comparison against accepted transformed target run `5826020c-430c-4dc2-82cd-3bee8014a5ae` passed floors, compatibility, and regression. It is `TransformedTargetComparisonOnly`; promotion is ineligible, publication Pending, integration Unverified.
+- Commit `01b1d8a` adds a generation/coroutine-active guard after the suspendable label lookup in `VaultViewModel.decryptItem`, preventing decryption after dismissal and clearing the fetched item list. The parameterized `VaultDetailOwnershipTest` covers PASSWORD/CREDIT_CARD/NOTE and passes 12/12; repository Local CI and the focused suite passed before commit.
+- The exact-candidate reviewer packet is `evidence/t168-candidate-01b1d8a-20261206/independent-review-packet.md`, with transferable instructions alongside it. Its 7,039-file SHA-256 manifest, candidate and published-target artifact hashes, exact removal proof, 731-file/637-usage inventory, and blank 348-row template pass verification. No 01b1d8a clipboard or heap cohort is included. Do not transfer any earlier candidate dispositions or runtime/heap evidence.
+- The capture reported `run-as: unknown package: com.chimali.fido2.test` during temporary filter cleanup; removal is unconfirmed. The initial comparison attempt omitted the explicit transformed-target switch and failed closed; both that record and the corrected passing decision are in the packet.
+- Candidate `2cf0a99` review remains historical (84 Accepted with limitations / 264 Unresolved; overall Pending). Its factual clarification for `U-VAULT-ITEM-MUTABLE-OWNER-001` remains reviewer-owned. Candidate `9321715` and `2553af2` are superseded by `01b1d8a` for current review.
 
 ## Next actions
 
-1. Have the independent reviewer assess the exact candidate 9321715 packet and all 348 rows; keep the packet-owned template blank and do not transfer candidate 2cf0a99 dispositions.
-2. Have the independent reviewer reassess the API 35 clipboard evidence with its Passed / Observed / Unverified distinctions, including the first app-switch failure and safe-skip retry. Mnemonic disposal also remains incomplete.
-3. Preserve the remaining hosted integration, production R8/signing, live HID, additional OEM/runtime, and provider/native/storage erasure limits. T168 remains unchecked.
-4. Clean temporary worktrees and build artifacts after their retained evidence has been verified; keep the user's main checkout untouched.
+1. Send the `01b1d8a` packet and instructions to the independent reviewer. Keep the 348 reviewer rows blank until their response arrives.
+2. Capture and review new candidate-bound heap/clipboard observations only if needed to satisfy the evidence matrix; prior-candidate results cannot be reused. The current packet accurately lists these cohorts as absent.
+3. Preserve unresolved hosted integration, production R8/signing, live HID, additional OEM/runtime, and provider/native/storage erasure gates. T168 remains unchecked.
+4. Clean task-created checkouts/build artifacts only after retained evidence is verified; leave the user's main checkout untouched.
 
 ## Session continuation update — 2026-12-05 (reviewer instructions)
 

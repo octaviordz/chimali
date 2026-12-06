@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.feature.vault.api.VaultItemMemoryTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-06T05:09:37.839Z" hostname="LOQ15IRX10-3" time="0.083">
+  <properties/>
+  <testcase name="clearMemory erases title payload and CRDT state buffers" classname="com.chimali.feature.vault.api.VaultItemMemoryTest" time="0.075"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
