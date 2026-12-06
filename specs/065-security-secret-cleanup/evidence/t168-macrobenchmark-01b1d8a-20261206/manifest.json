@@ -82,7 +82,13 @@
       "sha256": "4b13c2e5422ab3e9214c4539f7b03684b18d85ab62af77019fb1d915a62640e4"
     },
     "frameCount": {
-      "runs": [187.0, 181.0, 156.0, 152.0, 157.0],
+      "runs": [
+        187.0,
+        181.0,
+        156.0,
+        152.0,
+        157.0
+      ],
       "median": 157.0,
       "minimum": 152.0,
       "maximum": 187.0
@@ -120,6 +126,40 @@
         "sha256": "12361ee1037d1c22172ebea6c93dbf886951746ff06536d9df202f98f223bfab"
       }
     ]
+  },
+  "api35Attempt": {
+    "status": "Failed",
+    "device": {
+      "serial": "emulator-5554",
+      "model": "AOSP ATD built for x86_64",
+      "apiLevel": 35,
+      "release": "15"
+    },
+    "compilationMode": "DEFAULT",
+    "report": {
+      "path": "api35-atd-result.xml",
+      "sha256": "ddaeed5b280c79f537a96bff98a3b0a7a5d67a48462e8f87f508959ba84bc8ec",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "exitCode": {
+      "path": "api35-atd-exit-code.txt",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "value": 1
+    },
+    "metricError": {
+      "path": "api35-atd-metric-error.txt",
+      "sha256": "32e2979c47f1255ff7176eec8a6df5d686679d58af8680785a4a53dfa5228365",
+      "contains": "Observed no expect/actual slices in trace"
+    },
+    "runSummary": {
+      "path": "api35-atd-run-summary.txt",
+      "sha256": "df454b1772b05bbf17a7715d525d51c74d2f3d3c3096268e8b1fdd9cc19bc703"
+    },
+    "traceCollection": "Failed \u2014 adb could not pull iteration 000; no API 35 trace or metrics are retained",
+    "postRunPackageCheck": "Both isolated benchmark packages absent"
   },
   "postRunPackageCheck": "post-run-package-check.txt",
   "reviewResponsePath": "specs/065-security-secret-cleanup/evidence/t168-independent-review-response-01b1d8a-20261206/t168-independent-review-response-completed.csv",

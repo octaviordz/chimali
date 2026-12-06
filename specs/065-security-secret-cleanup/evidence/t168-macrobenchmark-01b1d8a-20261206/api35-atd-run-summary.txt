@@ -1,0 +1,7 @@
+Device: AOSP ATD API 35, serial emulator-5554.
+Command: .\gradlew.bat :macrobenchmark:connectedBenchmarkAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.macrobenchmark.CredentialListScrollBenchmark' --no-configuration-cache --console=plain
+Instrumentation report: tests=1, failures=1, errors=0, skipped=0; test-result-exit-code.txt records 1.
+Failure: FrameTimingMetric raised IllegalStateException: Observed no expect/actual slices in trace. No API 35 benchmark metrics were produced.
+Trace retrieval: Gradle reported that adb could not pull the iteration-000 Perfetto trace to the connected-output path (adb: cannot create ...: Not a directory). The trace is unavailable in retained evidence.
+Post-run: com.chimali.benchmark and com.chimali.macrobenchmark package queries returned empty output with exit code 0.
+Classification: failed API 35 benchmark attempt; do not infer candidate application performance or security failure from this metric-processing failure.
