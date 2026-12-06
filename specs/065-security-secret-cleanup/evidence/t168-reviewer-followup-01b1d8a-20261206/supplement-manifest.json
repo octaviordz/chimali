@@ -1,0 +1,107 @@
+{
+  "schema": "chimali.t168.local-profile-test-supplement.v1",
+  "supplementId": "t168-local-profile-01b1d8a-20261206",
+  "candidate": {
+    "commit": "01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca",
+    "tree": "5e9342d1a4030efc643a985853cf1d85e5bce902"
+  },
+  "originalCaptureRunId": "ed64c21a-7130-4c12-af91-1b949e1b8076",
+  "executionCheckout": {
+    "commit": "dd9a798ab2dcfc8d6335939b3a96c357acec55c4",
+    "changedPathCountFromCandidate": 7099,
+    "changedNonSpecPathCountFromCandidate": 0,
+    "scope": "specs-only checkout overlay; product, test, and build source files equal the candidate commit"
+  },
+  "command": ".\\gradlew.bat :feature:fido2:connectedAndroidDeviceTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.data.crypto.LocalProfileLifecycleTest' --no-configuration-cache --console=plain",
+  "toolchain": {
+    "gradle": "9.6.0",
+    "androidGradlePlugin": "9.5.1",
+    "java": "21.0.10+1-b1163.105"
+  },
+  "testApk": {
+    "localBuildPath": "feature/fido2/build/outputs/apk/androidTest/fido2-androidTest.apk",
+    "sha256": "509b6bb3952d686b8a6f414e7ed28f0c69ce8de1a654bb6ba11188567c2b58f0",
+    "sizeBytes": 163875678,
+    "notCopiedIntoEvidence": true
+  },
+  "sourceBindings": [
+    {
+      "path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
+      "sha256": "ac1f24a30d948f914323f8675dfa7e77ad14f9b249ec7cfcfa6e96f6f0e10e8b"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt",
+      "sha256": "987ee0baa4ff9d2ade6285dd6e4152507bae1835ee55e0e3221fd72d4434f57e"
+    },
+    {
+      "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt",
+      "sha256": "c3b6ae058f7bc422820c3ac3208b41f95de79cb4a83d2b88c6349544830e96e7"
+    },
+    {
+      "path": "core/database/src/main/java/com/chimali/core/database/EncryptedDriverFactory.kt",
+      "sha256": "9fa562c3a46af21c4a382958024c3147c213d0e4f535e7d9f6448a2c38a7bf93"
+    },
+    {
+      "path": "core/common/src/androidMain/kotlin/com/chimali/core/common/datastore/EncryptionWrapper.kt",
+      "sha256": "55ff7209951e476205621bed6757dfc41b9a5ba90cad52b57cdba14903124d40"
+    },
+    {
+      "path": "feature/fido2/build.gradle.kts",
+      "sha256": "4ae8e19d1b8e9d38dff81a134660513700d4d892502ebc216ef9ca26a7245eef"
+    }
+  ],
+  "runs": [
+    {
+      "device": {
+        "serial": "emulator-5554",
+        "model": "Android ATD built for x86_64",
+        "product": "sdk_slim_x86_64",
+        "apiLevel": 35,
+        "release": "15"
+      },
+      "report": "api35-LocalProfileLifecycleTest.xml",
+      "reportSha256": "1d205187a6082f54a31b506578ed789dfea1f40b18cd2fe45c7bc221804fbe63",
+      "timestamp": "2026-12-06T17:01:47",
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "instrumentationExitCode": 0,
+      "resultFile": "api35-test-result-exit-code.txt",
+      "resultFileSha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "device": {
+        "serial": "2ac6876",
+        "model": "Mi A2",
+        "product": "jasmine",
+        "apiLevel": 29,
+        "release": "10"
+      },
+      "report": "api29-LocalProfileLifecycleTest.xml",
+      "reportSha256": "f3f7e589fd1760075a1a715ab045bfbb6add0c88459b0db69609a66de6511e50",
+      "timestamp": "2026-12-06T17:03:01",
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "instrumentationExitCode": 0,
+      "resultFile": "api29-test-result-exit-code.txt",
+      "resultFileSha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  ],
+  "postRunDeviceCleanup": {
+    "check": "adb shell pm list packages filtered to com.chimali.fido2",
+    "matchingPackagesFound": 0,
+    "testCasesCleanTemporaryRecoveryFilesDatabasesAndTestOwnedKeystoreAliases": true
+  },
+  "scope": {
+    "canonicalCoverageCaptureUpdated": false,
+    "candidatePacketModified": false,
+    "existingReviewerResponseModified": false,
+    "productionR8OrSigningProven": false,
+    "heapOrPhysicalErasureProven": false
+  }
+}
