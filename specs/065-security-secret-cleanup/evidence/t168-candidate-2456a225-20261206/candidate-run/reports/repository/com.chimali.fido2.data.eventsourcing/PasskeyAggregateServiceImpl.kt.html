@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PasskeyAggregateServiceImpl.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.data.eventsourcing</a> &gt; <span class="el_source">PasskeyAggregateServiceImpl.kt</span></div><h1>PasskeyAggregateServiceImpl.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.data.eventsourcing
+
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.domain.eventsourcing.AggregateService
+import com.chimali.core.domain.eventsourcing.DomainEvent
+import com.chimali.core.domain.eventsourcing.EventKind
+import com.chimali.core.domain.eventsourcing.Snapshot
+import com.chimali.core.domain.eventsourcing.passkey.PasskeyCommand
+import com.chimali.core.domain.eventsourcing.passkey.PasskeyDecider
+import com.chimali.core.domain.eventsourcing.passkey.PasskeyEvent
+import com.chimali.core.domain.eventsourcing.passkey.PasskeyState
+import com.chimali.core.domain.model.CredentialKeyDescriptor
+import com.chimali.core.domain.repository.EventStoreRepository
+import com.chimali.core.domain.repository.SnapshotRepository
+import com.chimali.core.domain.valueobject.CredentialId
+import kotlinx.coroutines.CancellationException
+import kotlinx.datetime.Clock
+import kotlinx.datetime.Instant
+
+/**
+ * Implementation of AggregateService for the Passkey aggregate.
+ * Orchestrates hydration and command execution with retry logic.
+ */
+<span class="fc" id="L24">class PasskeyAggregateServiceImpl(</span>
+<span class="fc" id="L25">    private val eventStoreRepository: EventStoreRepository,</span>
+<span class="fc" id="L26">    private val snapshotRepository: SnapshotRepository,</span>
+<span class="fc" id="L27">    private val decider: PasskeyDecider = PasskeyDecider(),</span>
+<span class="fc" id="L28">) : AggregateService&lt;PasskeyCommand, PasskeyState&gt; {</span>
+    companion object {
+        private const val MAX_RETRIES = 3
+        private const val SNAPSHOT_THRESHOLD = 20
+        private const val INVALID_COMMAND_MESSAGE = &quot;Invalid passkey command&quot;
+    }
+
+    /** Reconstructs owned aggregate state from the latest snapshot and subsequent events. */
+    @Req(&quot;FR-003&quot;, &quot;FR-013&quot;, &quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override suspend fun getState(
+        aggregateId: String,
+        asOf: Instant?,
+    ): Result&lt;PasskeyState&gt; =
+<span class="fc" id="L41">        try {</span>
+<span class="fc" id="L42">            getStateOwned(aggregateId, asOf)</span>
+<span class="fc" id="L43">        } catch (cancellation: CancellationException) {</span>
+<span class="fc" id="L44">            throw cancellation</span>
+<span class="fc" id="L45">        } catch (_: IllegalArgumentException) {</span>
+<span class="fc" id="L46">            Result.failure(MalformedPasskeyAggregateException())</span>
+<span class="nc" id="L47">        } catch (_: ClassCastException) {</span>
+<span class="nc" id="L48">            Result.failure(MalformedPasskeyAggregateException())</span>
+<span class="nc" id="L49">        } catch (_: IllegalStateException) {</span>
+<span class="nc" id="L50">            Result.failure(MalformedPasskeyAggregateException())</span>
+<span class="nc" id="L51">        } catch (_: Exception) {</span>
+<span class="pc" id="L52">            Result.failure(PasskeyAggregateRetrievalException())</span>
+<span class="fc" id="L53">        }</span>
+
+    // Ownership scopes are intentionally nested so snapshot fallback and transfer cleanup stay paired.
+    @Suppress(&quot;NestedBlockDepth&quot;)
+    private suspend fun getStateOwned(
+        aggregateId: String,
+        asOf: Instant?,
+    ): Result&lt;PasskeyState&gt; {
+        // Try to load from snapshot if we're looking for the latest state
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        if (asOf == null) {</span>
+<span class="fc" id="L63">            val snapshotResult = snapshotRepository.getLatest&lt;PasskeyState&gt;(EventKind.PASSKEY, aggregateId)</span>
+<span class="fc" id="L64">            snapshotResult.exceptionOrNull().throwIfCancellation()</span>
+<span class="pc bpc" id="L65" title="1 of 2 branches missed.">            val snapshot = snapshotResult.getOrNull()</span>
+
+<span class="fc bfc" id="L67" title="All 2 branches covered.">            if (snapshot != null) {</span>
+<span class="fc" id="L68">                val sourceState = snapshot.state</span>
+<span class="fc" id="L69">                val initialState =</span>
+<span class="fc" id="L70">                    try {</span>
+<span class="fc" id="L71">                        validateSnapshot(snapshot, aggregateId)</span>
+<span class="fc" id="L72">                        sourceState.copyWithOwnedMetadata()</span>
+<span class="fc" id="L73">                    } catch (_: InvalidPasskeyStateException) {</span>
+<span class="fc" id="L74">                        null</span>
+                    } finally {
+<span class="fc" id="L76">                        sourceState.eraseSensitiveMetadata()</span>
+                    }
+
+<span class="fc bfc" id="L79" title="All 2 branches covered.">                if (initialState != null) {</span>
+<span class="fc" id="L80">                    var stateTransferred = false</span>
+<span class="fc" id="L81">                    try {</span>
+<span class="fc" id="L82">                        val eventsResult =</span>
+<span class="fc" id="L83">                            eventStoreRepository.getEventsFrom(</span>
+<span class="fc" id="L84">                                EventKind.PASSKEY,</span>
+<span class="fc" id="L85">                                aggregateId,</span>
+<span class="fc" id="L86">                                snapshot.sequenceNumber,</span>
+                            )
+<span class="pc bpc" id="L88" title="1 of 2 branches missed.">                        return eventsResult.fold(</span>
+                            onSuccess = { events -&gt;
+<span class="fc" id="L90">                                val reconstructed = foldOwnedEvents(initialState, events, aggregateId)</span>
+<span class="fc" id="L91">                                stateTransferred = true</span>
+<span class="fc" id="L92">                                Result.success(reconstructed)</span>
+                            },
+                            onFailure = { failure -&gt;
+<span class="nc" id="L95">                                failure.throwIfCancellation()</span>
+<span class="nc" id="L96">                                Result.failure(PasskeyAggregateRetrievalException())</span>
+                            },
+                        )
+                    } finally {
+<span class="fc bfc" id="L100" title="All 2 branches covered.">                        if (!stateTransferred) initialState.eraseSensitiveMetadata()</span>
+                    }
+                }
+            }
+        }
+
+<span class="fc bfc" id="L106" title="All 2 branches covered.">        return eventStoreRepository.getEvents(EventKind.PASSKEY, aggregateId, asOf).fold(</span>
+<span class="fc" id="L107">            onSuccess = { events -&gt; Result.success(foldOwnedEvents(PasskeyState(), events, aggregateId)) },</span>
+            onFailure = { failure -&gt;
+<span class="fc" id="L109">                failure.throwIfCancellation()</span>
+<span class="fc" id="L110">                Result.failure(PasskeyAggregateRetrievalException())</span>
+            },
+        )
+    }
+
+    private fun Throwable?.throwIfCancellation() {
+<span class="fc bfc" id="L116" title="All 2 branches covered.">        if (this is CancellationException) throw this</span>
+<span class="fc" id="L117">    }</span>
+
+<span class="fc" id="L119">    private fun foldOwnedEvents(</span>
+        initialState: PasskeyState,
+        events: List&lt;DomainEvent&gt;,
+        aggregateId: String,
+<span class="fc" id="L123">        eraseEvents: Boolean = true,</span>
+    ): PasskeyState {
+<span class="fc" id="L125">        var state = initialState</span>
+<span class="fc" id="L126">        var returnedState = false</span>
+<span class="fc" id="L127">        try {</span>
+<span class="fc" id="L128">            validateState(state, aggregateId, allowInitial = true)</span>
+<span class="fc" id="L129">            events.forEach { domainEvent -&gt;</span>
+<span class="pc bpc" id="L130" title="2 of 4 branches missed.">                val event = domainEvent as? PasskeyEvent ?: invalidPasskeyState()</span>
+<span class="pc bpc" id="L131" title="2 of 4 branches missed.">                if (event.aggregateId != aggregateId || state.sequenceNumber == Long.MAX_VALUE) {</span>
+<span class="nc" id="L132">                    invalidPasskeyState()</span>
+                }
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">                if (event.sequenceNumber != state.sequenceNumber + 1L) invalidPasskeyState()</span>
+<span class="fc" id="L135">                val evolved =</span>
+<span class="fc" id="L136">                    try {</span>
+<span class="fc" id="L137">                        decider.evolve(state, event)</span>
+<span class="fc" id="L138">                    } catch (_: IllegalArgumentException) {</span>
+<span class="nc" id="L139">                        invalidPasskeyState()</span>
+                    }
+<span class="fc" id="L141">                state.eraseSensitiveMetadata()</span>
+<span class="fc" id="L142">                state = evolved</span>
+<span class="fc" id="L143">                validateState(state, aggregateId, allowInitial = false)</span>
+<span class="fc" id="L144">            }</span>
+<span class="fc" id="L145">            returnedState = true</span>
+<span class="fc" id="L146">            return state</span>
+        } finally {
+<span class="pc bpc" id="L148" title="1 of 2 branches missed.">            if (!returnedState) state.eraseSensitiveMetadata()</span>
+<span class="pc bpc" id="L149" title="1 of 4 branches missed.">            if (eraseEvents) {</span>
+<span class="fc" id="L150">                events.filterIsInstance&lt;PasskeyEvent.Registered&gt;().forEach { it.eraseSensitiveMetadata() }</span>
+            }
+        }
+    }
+
+    private fun validateSnapshot(
+        snapshot: Snapshot&lt;PasskeyState&gt;,
+        aggregateId: String,
+    ) {
+<span class="pc bpc" id="L159" title="1 of 4 branches missed.">        if (snapshot.aggregateId != aggregateId || snapshot.sequenceNumber != snapshot.state.sequenceNumber) {</span>
+<span class="nc" id="L160">            invalidPasskeyState()</span>
+        }
+<span class="fc" id="L162">        validateState(snapshot.state, aggregateId, allowInitial = false)</span>
+<span class="fc" id="L163">    }</span>
+
+    private fun validateState(
+        state: PasskeyState,
+        aggregateId: String,
+        allowInitial: Boolean,
+    ) {
+<span class="fc bfc" id="L170" title="All 2 branches covered.">        if (state.isInitialState()) {</span>
+<span class="pc bpc" id="L171" title="1 of 2 branches missed.">            if (allowInitial) return</span>
+<span class="nc" id="L172">            invalidPasskeyState()</span>
+        }
+<span class="pc bpc" id="L174" title="1 of 6 branches missed.">        if (state.id != aggregateId || state.sequenceNumber &lt;= 0L || state.publicKey.isBlank()) {</span>
+<span class="nc" id="L175">            invalidPasskeyState()</span>
+        }
+<span class="fc" id="L177">        try {</span>
+<span class="fc" id="L178">            validateCredentialKeyDescriptor(state.credentialId, state.coseAlgorithm, state.derivationProfile)</span>
+<span class="fc" id="L179">        } catch (_: IllegalArgumentException) {</span>
+<span class="nc" id="L180">            invalidPasskeyState()</span>
+        }
+<span class="fc" id="L182">    }</span>
+
+    private fun validateCredentialKeyDescriptor(
+        credentialId: ByteArray,
+        coseAlgorithm: Int,
+        derivationProfile: String,
+    ) {
+<span class="pc bpc" id="L189" title="1 of 6 branches missed.">        require(credentialId.size in CredentialId.MIN_CREDENTIAL_ID_BYTES..CredentialId.MAX_CREDENTIAL_ID_BYTES) {</span>
+<span class="fc" id="L190">            &quot;Invalid credential identifier&quot;</span>
+        }
+<span class="fc bfc" id="L192" title="All 2 branches covered.">        require(CredentialKeyDescriptor.profileFor(coseAlgorithm) == derivationProfile) {</span>
+<span class="fc" id="L193">            &quot;Unsupported credential algorithm/profile pair&quot;</span>
+        }
+<span class="fc" id="L195">    }</span>
+
+    private fun PasskeyState.isInitialState(): Boolean =
+<span class="fc bfc" id="L198" title="All 4 branches covered.">        id.isEmpty() &amp;&amp;</span>
+<span class="fc bfc" id="L199" title="All 4 branches covered.">            rpId.isEmpty() &amp;&amp;</span>
+<span class="fc bfc" id="L200" title="All 4 branches covered.">            userId.isEmpty() &amp;&amp;</span>
+<span class="fc bfc" id="L201" title="All 4 branches covered.">            userName.isEmpty() &amp;&amp;</span>
+<span class="fc bfc" id="L202" title="All 4 branches covered.">            userDisplayName.isEmpty() &amp;&amp;</span>
+<span class="fc bfc" id="L203" title="All 4 branches covered.">            credentialId.isEmpty() &amp;&amp;</span>
+<span class="fc bfc" id="L204" title="All 4 branches covered.">            publicKey.isEmpty() &amp;&amp;</span>
+<span class="fc bfc" id="L205" title="All 4 branches covered.">            aaguid.isEmpty() &amp;&amp;</span>
+<span class="fc bfc" id="L206" title="All 2 branches covered.">            signCount == 0L &amp;&amp;</span>
+<span class="fc bfc" id="L207" title="All 2 branches covered.">            !isDeleted &amp;&amp;</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">            sequenceNumber == 0L &amp;&amp;</span>
+<span class="fc bfc" id="L209" title="All 2 branches covered.">            coseAlgorithm == 0 &amp;&amp;</span>
+<span class="fc bfc" id="L210" title="All 4 branches covered.">            derivationProfile.isEmpty()</span>
+
+    /** Applies a command, persists its events, and returns caller-owned reconstructed state. */
+    @Req(&quot;FR-003&quot;, &quot;FR-013&quot;, &quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override suspend fun execute(
+        aggregateId: String,
+        command: PasskeyCommand,
+    ): Result&lt;PasskeyState&gt; =
+<span class="fc" id="L218">        try {</span>
+<span class="fc" id="L219">            executeOwned(aggregateId, command)</span>
+<span class="fc" id="L220">        } catch (cancellation: CancellationException) {</span>
+<span class="fc" id="L221">            throw cancellation</span>
+<span class="fc" id="L222">        } catch (_: Exception) {</span>
+<span class="fc" id="L223">            Result.failure(PasskeyAggregateCommandExecutionException())</span>
+        } finally {
+<span class="fc bfc" id="L225" title="All 4 branches covered.">            (command as? PasskeyCommand.Register)?.eraseSensitiveMetadata()</span>
+<span class="fc" id="L226">        }</span>
+
+    private suspend fun executeOwned(
+        aggregateId: String,
+        command: PasskeyCommand,
+    ): Result&lt;PasskeyState&gt; {
+<span class="fc bfc" id="L232" title="All 2 branches covered.">        repeat(MAX_RETRIES) {</span>
+<span class="fc" id="L233">            val currentStateResult = getState(aggregateId)</span>
+<span class="pc bpc" id="L234" title="1 of 2 branches missed.">            if (currentStateResult.isFailure) return currentStateResult</span>
+
+<span class="fc" id="L236">            val currentState = currentStateResult.getOrThrow()</span>
+<span class="fc" id="L237">            var events: List&lt;PasskeyEvent&gt; = emptyList()</span>
+<span class="fc" id="L238">            var preserveCurrentState = false</span>
+<span class="fc" id="L239">            var stateToReturn: PasskeyState? = null</span>
+<span class="fc" id="L240">            try {</span>
+<span class="fc" id="L241">                try {</span>
+<span class="fc" id="L242">                    validateCommand(aggregateId, currentState, command)</span>
+<span class="fc" id="L243">                    events = decider.decide(currentState, command)</span>
+<span class="fc" id="L244">                } catch (_: IllegalArgumentException) {</span>
+<span class="fc" id="L245">                    return Result.failure(InvalidPasskeyCommandException())</span>
+                }
+
+<span class="fc bfc" id="L248" title="All 2 branches covered.">                if (events.isEmpty()) {</span>
+<span class="fc" id="L249">                    preserveCurrentState = true</span>
+<span class="fc" id="L250">                    return Result.success(currentState)</span>
+                }
+
+                // Validate the complete prospective state before committing authoritative events.
+                // Keep event metadata owned until append has consumed it.
+<span class="fc" id="L255">                val prospectiveState =</span>
+<span class="fc" id="L256">                    try {</span>
+<span class="fc" id="L257">                        foldOwnedEvents(currentState, events, aggregateId, eraseEvents = false)</span>
+<span class="nc" id="L258">                    } catch (_: IllegalArgumentException) {</span>
+<span class="nc" id="L259">                        return Result.failure(InvalidPasskeyCommandException())</span>
+                    }
+<span class="fc" id="L261">                stateToReturn = prospectiveState</span>
+<span class="fc" id="L262">                val appendResult: Result&lt;Unit&gt; = eventStoreRepository.append(EventKind.PASSKEY, events)</span>
+<span class="fc bfc" id="L263" title="All 2 branches covered.">                if (appendResult.isSuccess) {</span>
+<span class="fc" id="L264">                    val state = prospectiveState</span>
+
+                    // Check if we should take a snapshot (threshold: 20 events)
+<span class="fc bfc" id="L267" title="All 2 branches covered.">                    if (state.sequenceNumber % SNAPSHOT_THRESHOLD == 0L) {</span>
+<span class="fc" id="L268">                        val snapshotResult =</span>
+<span class="fc" id="L269">                            snapshotRepository.save(</span>
+<span class="fc" id="L270">                                EventKind.PASSKEY,</span>
+<span class="fc" id="L271">                                Snapshot(</span>
+<span class="fc" id="L272">                                    aggregateId = aggregateId,</span>
+<span class="fc" id="L273">                                    sequenceNumber = state.sequenceNumber,</span>
+<span class="fc" id="L274">                                    state = state,</span>
+<span class="fc" id="L275">                                    timestamp = Clock.System.now(),</span>
+                                ),
+                            )
+<span class="fc bfc" id="L278" title="All 2 branches covered.">                        if (snapshotResult.isFailure) {</span>
+<span class="pc bpc" id="L279" title="1 of 2 branches missed.">                            snapshotResult.exceptionOrNull()?.let { failure -&gt;</span>
+<span class="pc bpc" id="L280" title="1 of 2 branches missed.">                                if (failure is CancellationException) throw failure</span>
+<span class="fc" id="L281">                            }</span>
+<span class="fc" id="L282">                            return Result.failure(PasskeyAggregateSnapshotException())</span>
+                        }
+                    }
+
+<span class="fc" id="L286">                    preserveCurrentState = true</span>
+<span class="fc" id="L287">                    return Result.success(state)</span>
+                }
+<span class="pc bpc" id="L289" title="1 of 2 branches missed.">                appendResult.exceptionOrNull()?.let { failure -&gt;</span>
+<span class="pc bpc" id="L290" title="1 of 2 branches missed.">                    if (failure is CancellationException) throw failure</span>
+<span class="fc" id="L291">                }</span>
+            } finally {
+<span class="pc bpc" id="L293" title="1 of 2 branches missed.">                if (!preserveCurrentState) {</span>
+<span class="pc" id="L294">                    currentState.eraseSensitiveMetadata()</span>
+<span class="pc bpc" id="L295" title="1 of 2 branches missed.">                    stateToReturn?.eraseSensitiveMetadata()</span>
+                }
+<span class="pc" id="L297">                events.filterIsInstance&lt;PasskeyEvent.Registered&gt;().forEach { it.eraseSensitiveMetadata() }</span>
+            }
+<span class="fc" id="L299">        }</span>
+
+<span class="fc" id="L301">        val finalResult: Result&lt;PasskeyState&gt; = Result.failure(PasskeyAggregateRetryException())</span>
+<span class="fc" id="L302">        return finalResult</span>
+    }
+
+    private fun validateCommand(
+        aggregateId: String,
+        state: PasskeyState,
+        command: PasskeyCommand,
+    ) {
+<span class="pc bpc" id="L310" title="2 of 4 branches missed.">        require(aggregateId.isNotBlank()) { INVALID_COMMAND_MESSAGE }</span>
+<span class="fc" id="L311">        when (command) {</span>
+<span class="fc bfc" id="L312" title="All 2 branches covered.">            is PasskeyCommand.Register -&gt; {</span>
+<span class="pc bpc" id="L313" title="3 of 6 branches missed.">                require(command.id == aggregateId &amp;&amp; state.isInitialState()) { INVALID_COMMAND_MESSAGE }</span>
+<span class="fc bfc" id="L314" title="All 4 branches covered.">                require(command.publicKey.isNotBlank()) { INVALID_COMMAND_MESSAGE }</span>
+<span class="fc" id="L315">                validateCredentialKeyDescriptor(command.credentialId, command.coseAlgorithm, command.derivationProfile)</span>
+            }
+<span class="fc bfc" id="L317" title="All 2 branches covered.">            is PasskeyCommand.Authenticate -&gt; {</span>
+<span class="pc bpc" id="L318" title="1 of 8 branches missed.">                require(command.id == aggregateId &amp;&amp; !state.isInitialState() &amp;&amp; !state.isDeleted) {</span>
+<span class="fc" id="L319">                    INVALID_COMMAND_MESSAGE</span>
+                }
+            }
+<span class="fc" id="L322">            is PasskeyCommand.Delete -&gt; {</span>
+<span class="pc bpc" id="L323" title="2 of 8 branches missed.">                require(command.id == aggregateId &amp;&amp; !state.isInitialState() &amp;&amp; !state.isDeleted) {</span>
+<span class="fc" id="L324">                    INVALID_COMMAND_MESSAGE</span>
+                }
+            }
+        }
+<span class="pc bpc" id="L328" title="2 of 4 branches missed.">        require(state.sequenceNumber &lt; Long.MAX_VALUE) { INVALID_COMMAND_MESSAGE }</span>
+<span class="fc" id="L329">    }</span>
+
+<span class="fc" id="L331">    private class InvalidPasskeyStateException : IllegalArgumentException(&quot;Invalid passkey aggregate data&quot;)</span>
+
+<span class="fc" id="L333">    private fun invalidPasskeyState(): Nothing = throw InvalidPasskeyStateException()</span>
+
+<span class="fc" id="L335">    private class MalformedPasskeyAggregateException : IllegalStateException(&quot;Passkey aggregate data is invalid&quot;)</span>
+
+<span class="fc" id="L337">    private class InvalidPasskeyCommandException : IllegalArgumentException(&quot;Passkey command is invalid&quot;)</span>
+
+<span class="fc" id="L339">    private class PasskeyAggregateRetrievalException :</span>
+<span class="fc" id="L340">        IllegalStateException(&quot;Passkey aggregate retrieval failed&quot;)</span>
+
+<span class="fc" id="L342">    private class PasskeyAggregateSnapshotException :</span>
+<span class="fc" id="L343">        IllegalStateException(&quot;Passkey aggregate snapshot save failed&quot;)</span>
+
+<span class="fc" id="L345">    private class PasskeyAggregateRetryException :</span>
+<span class="fc" id="L346">        IllegalStateException(&quot;Passkey aggregate command execution failed after retries&quot;)</span>
+
+<span class="fc" id="L348">    private class PasskeyAggregateCommandExecutionException :</span>
+<span class="fc" id="L349">        IllegalStateException(&quot;Passkey aggregate command execution failed&quot;)</span>
+}
+
+/** Copies snapshot-owned mutable metadata and erases every staged copy if construction fails. */
+<span class="fc" id="L353">internal fun PasskeyState.copyWithOwnedMetadata(</span>
+<span class="fc" id="L354">    copyCharacters: (CharArray) -&gt; CharArray = { it.copyOf() },</span>
+<span class="fc" id="L355">    copyBytes: (ByteArray) -&gt; ByteArray = { it.copyOf() },</span>
+): PasskeyState {
+<span class="fc" id="L357">    var rpIdCopy: CharArray? = null</span>
+<span class="fc" id="L358">    var userIdCopy: CharArray? = null</span>
+<span class="fc" id="L359">    var userNameCopy: CharArray? = null</span>
+<span class="fc" id="L360">    var userDisplayNameCopy: CharArray? = null</span>
+<span class="fc" id="L361">    var credentialIdCopy: ByteArray? = null</span>
+<span class="fc" id="L362">    var transferred = false</span>
+<span class="fc" id="L363">    try {</span>
+<span class="fc" id="L364">        rpIdCopy = copyCharacters(rpId)</span>
+<span class="fc" id="L365">        userIdCopy = copyCharacters(userId)</span>
+<span class="fc" id="L366">        userNameCopy = copyCharacters(userName)</span>
+<span class="fc" id="L367">        userDisplayNameCopy = copyCharacters(userDisplayName)</span>
+<span class="fc" id="L368">        credentialIdCopy = copyBytes(credentialId)</span>
+<span class="fc" id="L369">        return copy(</span>
+<span class="pc bpc" id="L370" title="1 of 2 branches missed.">            rpId = requireNotNull(rpIdCopy),</span>
+<span class="pc bpc" id="L371" title="1 of 2 branches missed.">            userId = requireNotNull(userIdCopy),</span>
+<span class="pc bpc" id="L372" title="1 of 2 branches missed.">            userName = requireNotNull(userNameCopy),</span>
+<span class="pc bpc" id="L373" title="1 of 2 branches missed.">            userDisplayName = requireNotNull(userDisplayNameCopy),</span>
+<span class="pc bpc" id="L374" title="1 of 2 branches missed.">            credentialId = requireNotNull(credentialIdCopy),</span>
+<span class="fc" id="L375">        ).also { transferred = true }</span>
+    } finally {
+<span class="pc bpc" id="L377" title="1 of 2 branches missed.">        if (!transferred) {</span>
+<span class="fc bfc" id="L378" title="All 2 branches covered.">            rpIdCopy?.fill('\u0000')</span>
+<span class="fc bfc" id="L379" title="All 2 branches covered.">            userIdCopy?.fill('\u0000')</span>
+<span class="fc bfc" id="L380" title="All 2 branches covered.">            userNameCopy?.fill('\u0000')</span>
+<span class="fc bfc" id="L381" title="All 2 branches covered.">            userDisplayNameCopy?.fill('\u0000')</span>
+<span class="pc bpc" id="L382" title="1 of 2 branches missed.">            credentialIdCopy?.fill(0)</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

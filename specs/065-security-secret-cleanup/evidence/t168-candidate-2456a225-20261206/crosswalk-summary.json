@@ -1,0 +1,31 @@
+{
+  "candidate_commit": "2456a2254ef597ccd63e5e34af9626a04c869720",
+  "candidate_tree": "a546944d4dbb5a92c428271ab05e4ab98bbc108f",
+  "rows": 348,
+  "source_changed": 0,
+  "source_unchanged": 346,
+  "source_removed": 2,
+  "source_removed_paths": [
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/HmacSecretProcessor.kt",
+    "feature/fido2/src/macrobenchmark/kotlin/com/chimali/fido2/performance/CredentialListScrollBenchmark.kt"
+  ],
+  "reviewer_dispositions": "All blank; independent reassessment required",
+  "hash_method": "SHA-256 over raw git show bytes",
+  "local_ci": "Passed full commit-hook Local CI on 2026-12-06",
+  "capture_run_id": "24f1564c-3386-4f33-9bc8-99ab3c2b8b2c",
+  "suite_count": 305,
+  "test_case_count": 1947,
+  "skipped_count": 4,
+  "failed_count": 0,
+  "error_count": 0,
+  "canonical_comparison": "Passed",
+  "promotion_eligible": false,
+  "integration": "Unverified",
+  "new_direct_mappings": [
+    "U-CONSENT-SQL-001",
+    "U-RP-SCHEMA-001",
+    "U-FIDO-RP-STATISTICS-QUERY-REMOVAL-001",
+    "U-PASSKEY-SCHEMA-001",
+    "U-FIDO-CREDENTIAL-REPOSITORY-API-OWNER-001"
+  ]
+}

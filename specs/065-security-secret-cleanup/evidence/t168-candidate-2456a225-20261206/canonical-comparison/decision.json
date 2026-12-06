@@ -1,0 +1,249 @@
+{
+  "decision_type": "TransformedTargetComparisonOnly",
+  "run_id": "24f1564c-3386-4f33-9bc8-99ab3c2b8b2c",
+  "policy_id": "chimali-coverage-v1",
+  "manifest_digest": "eda85132da418d5a22519085c62be71b477765401bfabd1c8c966f9ace326e6a",
+  "evaluated_at": "2026-12-06T19:37:45Z",
+  "decisions": {
+    "collection": "Complete",
+    "tests": "Passed",
+    "floors": "Passed",
+    "comparison_compatibility": "Compatible",
+    "regression": "Passed",
+    "baseline_refresh": "NotApplicable",
+    "publication": "Pending",
+    "integration": "Unverified"
+  },
+  "baseline_refresh_ready": false,
+  "comparison_only": true,
+  "comparison_result": "Passed",
+  "promotion_eligible": false,
+  "overall_passed": false,
+  "unmet_reasons": [],
+  "modules": [
+    {
+      "Module": ":core:security",
+      "Tier": 1,
+      "Disposition": "Applicable",
+      "Instruction": {
+        "Covered": 3943,
+        "Percent": "83.221",
+        "Passed": true,
+        "Missed": 795
+      },
+      "Branch": {
+        "Percent": "66.912",
+        "Covered": 273,
+        "Applicable": true,
+        "Passed": true,
+        "Missed": 135
+      },
+      "Status": "Passed"
+    },
+    {
+      "Module": ":core:domain",
+      "Tier": 1,
+      "Disposition": "Applicable",
+      "Instruction": {
+        "Covered": 6023,
+        "Percent": "79.47",
+        "Passed": true,
+        "Missed": 1556
+      },
+      "Branch": {
+        "Percent": "73.981",
+        "Covered": 472,
+        "Applicable": true,
+        "Passed": true,
+        "Missed": 166
+      },
+      "Status": "Passed"
+    },
+    {
+      "Module": ":core:data",
+      "Tier": 1,
+      "Disposition": "Applicable",
+      "Instruction": {
+        "Covered": 3663,
+        "Percent": "89.823",
+        "Passed": true,
+        "Missed": 415
+      },
+      "Branch": {
+        "Percent": "80.952",
+        "Covered": 289,
+        "Applicable": true,
+        "Passed": true,
+        "Missed": 68
+      },
+      "Status": "Passed"
+    },
+    {
+      "Module": ":feature:fido2",
+      "Tier": 1,
+      "Disposition": "Applicable",
+      "Instruction": {
+        "Covered": 78814,
+        "Percent": "77.652",
+        "Passed": true,
+        "Missed": 22683
+      },
+      "Branch": {
+        "Percent": "66.093",
+        "Covered": 4530,
+        "Applicable": true,
+        "Passed": true,
+        "Missed": 2324
+      },
+      "Status": "Passed"
+    },
+    {
+      "Module": ":feature:authenticator",
+      "Tier": 1,
+      "Disposition": "NotApplicable",
+      "Status": "Passed",
+      "Reason": "Verified no executable production instructions (AnalyzedZeroProofV1)"
+    },
+    {
+      "Module": ":app",
+      "Tier": 2,
+      "Disposition": "Applicable",
+      "Instruction": {
+        "Covered": 1009,
+        "Percent": "37.288",
+        "Passed": true,
+        "Missed": 1697
+      },
+      "Branch": {
+        "Covered": 42,
+        "Percent": "Reported",
+        "Missed": 97
+      },
+      "Status": "Passed"
+    },
+    {
+      "Module": ":core:common",
+      "Tier": 2,
+      "Disposition": "Applicable",
+      "Instruction": {
+        "Covered": 2086,
+        "Percent": "64.984",
+        "Passed": true,
+        "Missed": 1124
+      },
+      "Branch": {
+        "Covered": 74,
+        "Percent": "Reported",
+        "Missed": 62
+      },
+      "Status": "Passed"
+    },
+    {
+      "Module": ":core:database",
+      "Tier": 2,
+      "Disposition": "Applicable",
+      "Instruction": {
+        "Covered": 405,
+        "Percent": "66.285",
+        "Passed": true,
+        "Missed": 206
+      },
+      "Branch": {
+        "Covered": 19,
+        "Percent": "Reported",
+        "Missed": 17
+      },
+      "Status": "Passed"
+    },
+    {
+      "Module": ":core:ui",
+      "Tier": 2,
+      "Disposition": "Applicable",
+      "Instruction": {
+        "Covered": 46,
+        "Percent": "100",
+        "Passed": true,
+        "Missed": 0
+      },
+      "Branch": {
+        "Covered": 0,
+        "Percent": "Reported",
+        "Missed": 0
+      },
+      "Status": "Passed"
+    },
+    {
+      "Module": ":feature:editor",
+      "Tier": 2,
+      "Disposition": "NotApplicable",
+      "Instruction": {
+        "Covered": 0,
+        "Percent": "N/A",
+        "Passed": true,
+        "Missed": 0
+      },
+      "Branch": {
+        "Covered": 0,
+        "Percent": "Reported",
+        "Missed": 0
+      },
+      "Status": "Passed"
+    },
+    {
+      "Module": ":feature:onboarding",
+      "Tier": 2,
+      "Disposition": "Applicable",
+      "Instruction": {
+        "Covered": 330,
+        "Percent": "20.638",
+        "Passed": true,
+        "Missed": 1269
+      },
+      "Branch": {
+        "Covered": 15,
+        "Percent": "Reported",
+        "Missed": 33
+      },
+      "Status": "Passed"
+    },
+    {
+      "Module": ":feature:settings",
+      "Tier": 2,
+      "Disposition": "Applicable",
+      "Instruction": {
+        "Covered": 1561,
+        "Percent": "94.492",
+        "Passed": true,
+        "Missed": 91
+      },
+      "Branch": {
+        "Covered": 52,
+        "Percent": "Reported",
+        "Missed": 16
+      },
+      "Status": "Passed"
+    },
+    {
+      "Module": ":feature:vault",
+      "Tier": 2,
+      "Disposition": "Applicable",
+      "Instruction": {
+        "Covered": 8112,
+        "Percent": "28.029",
+        "Passed": true,
+        "Missed": 20829
+      },
+      "Branch": {
+        "Covered": 484,
+        "Percent": "Reported",
+        "Missed": 827
+      },
+      "Status": "Passed"
+    }
+  ],
+  "repository": {
+    "InstructionPercent": "68.328",
+    "Passed": true,
+    "Reason": "Meets floor 50%"
+  }
+}
