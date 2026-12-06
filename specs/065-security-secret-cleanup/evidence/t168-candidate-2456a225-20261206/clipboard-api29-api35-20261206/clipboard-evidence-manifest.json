@@ -1,0 +1,429 @@
+{
+  "schema": "chimali.t168.candidate-clipboard-evidence.v1",
+  "candidate": {
+    "commit": "2456a2254ef597ccd63e5e34af9626a04c869720",
+    "tree": "a546944d4dbb5a92c428271ab05e4ab98bbc108f"
+  },
+  "build": {
+    "variant": "clipboardAudit",
+    "sourceBindings": {
+      "targetApk": {
+        "path": "D:\\temp\\chimali-sec065-remediation-ebbfcd\\app\\build\\outputs\\apk\\clipboardAudit\\app-clipboardAudit.apk",
+        "sha256": "bf851c8c284dc0d3029c4c693647571d679895fbfb5ae82edf903dc8aba1bb4f",
+        "bytes": 124745073
+      },
+      "androidTestApk": {
+        "path": "D:\\temp\\chimali-sec065-remediation-ebbfcd\\app\\build\\outputs\\apk\\androidTest\\clipboardAudit\\app-clipboardAudit-androidTest.apk",
+        "sha256": "d3a257e03234045518bbcefb4b72355ca81629208fef7f2bee2c3d3891932af3",
+        "bytes": 4264771
+      },
+      "targetActivitySource": {
+        "path": "D:\\temp\\chimali-sec065-remediation-ebbfcd\\app\\src\\clipboardAudit\\java\\com\\chimali\\security\\ClipboardTargetCopyActivity.kt",
+        "sha256": "069d80cabe960d3d7c5db795bfd74e4138291169eb0231899c562ddb25d0ee66",
+        "bytes": 11200
+      },
+      "observerActivitySource": {
+        "path": "D:\\temp\\chimali-sec065-remediation-ebbfcd\\app\\src\\androidTest\\java\\com\\chimali\\security\\ClipboardObserverActivity.java",
+        "sha256": "acd092ba8fb10c85044f437af9315ee51908e06f0b82c687f27f67b2ac4af699",
+        "bytes": 8540
+      },
+      "observerTestSource": {
+        "path": "D:\\temp\\chimali-sec065-remediation-ebbfcd\\app\\src\\androidTest\\kotlin\\com\\chimali\\security\\ClipboardObserverIsolationTest.kt",
+        "sha256": "28ee68d4e452171803b50b4a68357279c2f1a9a13409514bb43e652763a877f2",
+        "bytes": 6712
+      },
+      "androidTestManifest": {
+        "path": "D:\\temp\\chimali-sec065-remediation-ebbfcd\\app\\src\\androidTest\\AndroidManifest.xml",
+        "sha256": "37d953d80b67c431bbcde21f2159af7a9c70f8a5c44850b869ab4b7898d30202",
+        "bytes": 510
+      },
+      "collector": {
+        "path": "D:\\temp\\chimali-sec065-remediation-ebbfcd\\tools\\security\\run-clipboard-observation.ps1",
+        "sha256": "eaf5eb31980e47f512d015771ec9152cdd45e9b0796b56832e05611e8d4d4c66",
+        "bytes": 53581
+      },
+      "classifier": {
+        "path": "D:\\temp\\chimali-sec065-remediation-ebbfcd\\tools\\security\\clipboard-observation-classification.ps1",
+        "sha256": "0a900a0bd1e71dab5cfc9bfdc9f12ce7e3e77baf7b6f8e9ebcec7d032f393c7f",
+        "bytes": 26411
+      }
+    }
+  },
+  "capture": {
+    "runCount": 11,
+    "devices": [
+      {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "kind": "physical handset"
+      },
+      {
+        "serial": "emulator-5554",
+        "manufacturer": "unknown",
+        "model": "Android ATD built for x86_64",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "kind": "Android Test Orchestrator emulator"
+      }
+    ],
+    "rawOutputDirectory": "D:\\temp\\SEC065-clipboard-candidate-2456a225-20261206",
+    "rawOutputAcl": [
+      {
+        "identity": "NT AUTHORITY\\SYSTEM",
+        "rights": "FullControl",
+        "type": "Allow",
+        "inheritanceFlags": [
+          "ContainerInherit",
+          "ObjectInherit"
+        ]
+      },
+      {
+        "identity": "LOQ15IRX10-3\\octav",
+        "rights": "FullControl",
+        "type": "Allow",
+        "inheritanceFlags": [
+          "ContainerInherit",
+          "ObjectInherit"
+        ]
+      }
+    ],
+    "rawOutputDirectoryInheritanceDisabled": true,
+    "rawMarkerValuesAreNotIncludedInGit": true,
+    "clipboardAuditPackagesUninstalledAndAbsenceVerified": true
+  },
+  "runs": [
+    {
+      "runId": "2456_api29_app_switch_20261206",
+      "case": "app-switch",
+      "device": {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "kind": "physical handset"
+      },
+      "status": "Passed (background ownership unavailable; automatic cleanup safely skipped)",
+      "timingVerification": "Verified",
+      "observationClassification": "marker-match",
+      "sensitiveFlag": true,
+      "targetOutcome": "SkippedOwnershipUnavailable",
+      "attemptOutcomeObserved": true,
+      "terminalOutcomeStatus": "Observed",
+      "targetTerminationMethod": null,
+      "targetBackgroundConfirmed": true,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api29_app_switch_20261206.json",
+        "sha256": "2757dbf13a56dacdafbd0fde9a8747f13e39013867e4e51c5be399659e4d659b",
+        "bytes": 3440
+      }
+    },
+    {
+      "runId": "2456_api29_force_stop_20261206",
+      "case": "process-death",
+      "device": {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "kind": "physical handset"
+      },
+      "status": "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)",
+      "timingVerification": "unavailable",
+      "observationClassification": "marker-match",
+      "sensitiveFlag": true,
+      "targetOutcome": null,
+      "attemptOutcomeObserved": false,
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "targetTerminationMethod": "ForceStop",
+      "targetBackgroundConfirmed": false,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api29_force_stop_20261206.json",
+        "sha256": "dcd88197988ede507250c754db25688d658f41e25e52bfb34f96a48d87a79ca0",
+        "bytes": 3188
+      }
+    },
+    {
+      "runId": "2456_api29_process_termination_20261206",
+      "case": "process-termination",
+      "device": {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "kind": "physical handset"
+      },
+      "status": "Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)",
+      "timingVerification": "Verified",
+      "observationClassification": "marker-match",
+      "sensitiveFlag": true,
+      "targetOutcome": null,
+      "attemptOutcomeObserved": false,
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "targetTerminationMethod": "AmKillBackgroundProcess",
+      "targetBackgroundConfirmed": true,
+      "scheduledDeadlineObserved": true,
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api29_process_termination_20261206.json",
+        "sha256": "6bddbd8ade3a3f89b8a9cc08dce49d40e158b15fea12a846102fb413c4e5b30e",
+        "bytes": 3266
+      }
+    },
+    {
+      "runId": "2456_api29_replaced_20261206",
+      "case": "clipboard-replaced",
+      "device": {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "kind": "physical handset"
+      },
+      "status": "Passed (replacement independently observed; automatic cleanup safely skipped because ownership was unavailable)",
+      "timingVerification": "Verified",
+      "observationClassification": "replaced",
+      "sensitiveFlag": true,
+      "targetOutcome": "SkippedOwnershipUnavailable",
+      "attemptOutcomeObserved": true,
+      "terminalOutcomeStatus": "Observed",
+      "targetTerminationMethod": null,
+      "targetBackgroundConfirmed": false,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api29_replaced_20261206.json",
+        "sha256": "00450ea557cd4be78b32c3a9ee505a07c67839a4c201371581aa04d996518d15",
+        "bytes": 3465
+      }
+    },
+    {
+      "runId": "2456_api29_scheduled_20261206",
+      "case": "scheduled-attempt",
+      "device": {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "kind": "physical handset"
+      },
+      "status": "Passed (scheduled cleanup request observed; clipboard independently observed as absent)",
+      "timingVerification": "Verified",
+      "observationClassification": "absent",
+      "sensitiveFlag": null,
+      "targetOutcome": "ClearRequestSubmitted",
+      "attemptOutcomeObserved": true,
+      "terminalOutcomeStatus": "Observed",
+      "targetTerminationMethod": null,
+      "targetBackgroundConfirmed": false,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "marker-not-present-at-observation",
+      "observerCleanupOutcome": null,
+      "observerCleanupClassification": null,
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api29_scheduled_20261206.json",
+        "sha256": "fe38a1e271a104595d7acd78d19d65d3f0e75601a09f5d58fec25e08cec99388",
+        "bytes": 3128
+      }
+    },
+    {
+      "runId": "2456_api35_app_switch_20261206",
+      "case": "app-switch",
+      "device": {
+        "serial": "emulator-5554",
+        "manufacturer": "unknown",
+        "model": "Android ATD built for x86_64",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "kind": "Android Test Orchestrator emulator"
+      },
+      "status": "Passed (background ownership unavailable; automatic cleanup safely skipped)",
+      "timingVerification": "Verified",
+      "observationClassification": "marker-match",
+      "sensitiveFlag": true,
+      "targetOutcome": "SkippedOwnershipUnavailable",
+      "attemptOutcomeObserved": true,
+      "terminalOutcomeStatus": "Observed",
+      "targetTerminationMethod": null,
+      "targetBackgroundConfirmed": true,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api35_app_switch_20261206.json",
+        "sha256": "fdb324a7c8981571a2a2714aa05dfff106715ed4d5440171e330d34ae7cbc724",
+        "bytes": 3423
+      }
+    },
+    {
+      "runId": "2456_api35_force_stop_20261206",
+      "case": "process-death",
+      "device": {
+        "serial": "emulator-5554",
+        "manufacturer": "unknown",
+        "model": "Android ATD built for x86_64",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "kind": "Android Test Orchestrator emulator"
+      },
+      "status": "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)",
+      "timingVerification": "unavailable",
+      "observationClassification": "marker-match",
+      "sensitiveFlag": true,
+      "targetOutcome": null,
+      "attemptOutcomeObserved": false,
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "targetTerminationMethod": "ForceStop",
+      "targetBackgroundConfirmed": false,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api35_force_stop_20261206.json",
+        "sha256": "1cfc40b5597f7fd84fd1c6d1b3af14cf049978322dc7e94f11de27059d04e1e9",
+        "bytes": 3178
+      }
+    },
+    {
+      "runId": "2456_api35_process_termination_20261206",
+      "case": "process-termination",
+      "device": {
+        "serial": "emulator-5554",
+        "manufacturer": "unknown",
+        "model": "Android ATD built for x86_64",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "kind": "Android Test Orchestrator emulator"
+      },
+      "status": "Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)",
+      "timingVerification": "Verified",
+      "observationClassification": "marker-match",
+      "sensitiveFlag": true,
+      "targetOutcome": null,
+      "attemptOutcomeObserved": false,
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "targetTerminationMethod": "AmKillBackgroundProcess",
+      "targetBackgroundConfirmed": true,
+      "scheduledDeadlineObserved": true,
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api35_process_termination_20261206.json",
+        "sha256": "68663e25e7a6cb264902ffcb982a71dcfaa185aa82741ef9f0a52de35e670f5a",
+        "bytes": 3256
+      }
+    },
+    {
+      "runId": "2456_api35_replaced_20261206",
+      "case": "clipboard-replaced",
+      "device": {
+        "serial": "emulator-5554",
+        "manufacturer": "unknown",
+        "model": "Android ATD built for x86_64",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "kind": "Android Test Orchestrator emulator"
+      },
+      "status": "Unverified (cleanup execution timing is incomplete; Unverified (clipboard replacement; no cleanup outcome observed))",
+      "timingVerification": "unverified",
+      "observationClassification": "replaced",
+      "sensitiveFlag": true,
+      "targetOutcome": "NoTerminalOutcomeObserved",
+      "attemptOutcomeObserved": false,
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "targetTerminationMethod": null,
+      "targetBackgroundConfirmed": false,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api35_replaced_20261206.json",
+        "sha256": "28611d135cafd8459d7c6ef793a4068471e336402a1718c8fa6838dc071388c1",
+        "bytes": 3353
+      }
+    },
+    {
+      "runId": "2456_api35_replaced_retry2_20261206",
+      "case": "clipboard-replaced",
+      "device": {
+        "serial": "emulator-5554",
+        "manufacturer": "unknown",
+        "model": "Android ATD built for x86_64",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "kind": "Android Test Orchestrator emulator"
+      },
+      "status": "Passed (replacement independently observed; automatic cleanup safely skipped because ownership was unavailable)",
+      "timingVerification": "Verified",
+      "observationClassification": "replaced",
+      "sensitiveFlag": true,
+      "targetOutcome": "SkippedOwnershipUnavailable",
+      "attemptOutcomeObserved": true,
+      "terminalOutcomeStatus": "Observed",
+      "targetTerminationMethod": null,
+      "targetBackgroundConfirmed": false,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api35_replaced_retry2_20261206.json",
+        "sha256": "b15106fe4e47480723d28bbc0b17793667559bd4d91b18c79e4c4f0ca5e0f613",
+        "bytes": 3504
+      }
+    },
+    {
+      "runId": "2456_api35_scheduled_20261206",
+      "case": "scheduled-attempt",
+      "device": {
+        "serial": "emulator-5554",
+        "manufacturer": "unknown",
+        "model": "Android ATD built for x86_64",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "kind": "Android Test Orchestrator emulator"
+      },
+      "status": "Passed (scheduled cleanup request observed; clipboard independently observed as absent)",
+      "timingVerification": "Verified",
+      "observationClassification": "absent",
+      "sensitiveFlag": null,
+      "targetOutcome": "ClearRequestSubmitted",
+      "attemptOutcomeObserved": true,
+      "terminalOutcomeStatus": "Observed",
+      "targetTerminationMethod": null,
+      "targetBackgroundConfirmed": false,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "marker-not-present-at-observation",
+      "observerCleanupOutcome": null,
+      "observerCleanupClassification": null,
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api35_scheduled_20261206.json",
+        "sha256": "972e1d9e3ca4512f042dd4f09167cd57b72155880ca0b65775053034a104afbf",
+        "bytes": 3110
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+objects=444793 classes=30136 instances=215798 arrays=198859 roots=27516
+marker=1 kind=synthetic-text-1 hits=7 rooted=0
+marker=2 kind=positive-control hits=3 rooted=2
+  java.lang.String via StickyClass -> android.os.GraphicsEnvironment.static.sInstance -> android.os.GraphicsEnvironment.mClassLoader -> dalvik.system.PathClassLoader.runtimeInternalObjects -> java.lang.Object[][1106] -> com.chimali.LeakCanaryMnemonicOwnerTest.static.heapAuditPositiveControl -> java.lang.String
+  byte[] via StickyClass -> android.os.GraphicsEnvironment.static.sInstance -> android.os.GraphicsEnvironment.mClassLoader -> dalvik.system.PathClassLoader.runtimeInternalObjects -> java.lang.Object[][1106] -> com.chimali.LeakCanaryMnemonicOwnerTest.static.heapAuditPositiveControl -> java.lang.String.value -> byte[]
+marker=3 kind=bytes hits=1 rooted=0
+marker=4 kind=bytes hits=0 rooted=0
+marker=5 kind=bytes hits=0 rooted=0
