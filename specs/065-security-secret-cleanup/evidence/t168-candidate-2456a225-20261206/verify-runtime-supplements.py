@@ -141,7 +141,7 @@ def verify_clipboard() -> tuple[int, int]:
     folder = PACKET / "clipboard-api29-api35-20261206"
     manifest = json.loads((folder / "clipboard-evidence-manifest.json").read_text(encoding="utf-8"))
     require(manifest["candidate"] == {"commit": EXPECTED_COMMIT, "tree": EXPECTED_TREE}, "clipboard candidate identity mismatch")
-    require(manifest["capture"]["runCount"] == 15 and len(manifest["runs"]) == 15, "clipboard observation count mismatch")
+    require(manifest["capture"]["runCount"] == 16 and len(manifest["runs"]) == 16, "clipboard observation count mismatch")
     require(manifest["capture"]["auditPackagesUninstalledAndAbsenceVerified"] is True, "clipboard packages not recorded absent")
     raw = Path(manifest["capture"]["rawOutputDirectory"])
     require(raw.is_dir(), f"restricted clipboard output path is not accessible: {raw}")
@@ -180,7 +180,7 @@ def verify_clipboard() -> tuple[int, int]:
         require(data["runId"] == run["runId"] and data["case"] == run["case"], f"clipboard run identity mismatch: {artifact['file']}")
         statuses[run["case"]] = statuses.get(run["case"], 0) + 1
         run_records[run["runId"]] = data
-    require(statuses == {"scheduled-attempt": 2, "process-termination": 2, "process-death": 2, "app-switch": 2, "clipboard-replaced": 3, "repeat-copy": 1, "manual-clear": 1, "locked-sleep": 2}, f"clipboard case distribution mismatch: {statuses}")
+    require(statuses == {"scheduled-attempt": 2, "process-termination": 2, "process-death": 2, "app-switch": 2, "clipboard-replaced": 3, "repeat-copy": 1, "manual-clear": 1, "locked-sleep": 3}, f"clipboard case distribution mismatch: {statuses}")
     repeat = run_records["2456_api29_repeat_copy_20261206"]
     require(repeat["status"].startswith("Passed") and repeat["timingVerification"] == "Verified" and
             repeat["supersededOutcome"]["outcome"] == "Superseded" and
@@ -193,6 +193,15 @@ def verify_clipboard() -> tuple[int, int]:
     require(sleep["status"].startswith("Unverified") and sleep["failureCode"] == "SecureKeyguardRemained" and
             sleep["secureKeyguardObservedAfterWake"] is True and sleep["targetOutcome"]["outcome"] == "SkippedOwnershipUnavailable" and
             sleep["observation"] is None, "API 29 locked-sleep result was not preserved as unverified")
+    sleep_retry = run_records["2456_api29_locked_sleep_retry_20261206"]
+    require(sleep_retry["status"].startswith("Passed") and sleep_retry["timingVerification"] == "Verified" and
+            sleep_retry["secureKeyguardObservedAfterWake"] is True and sleep_retry["manualUnlockObserved"] is True and
+            sleep_retry["targetOutcome"]["outcome"] == "SkippedOwnershipUnavailable" and
+            sleep_retry["observation"]["classification"] == "marker-match" and
+            sleep_retry["testCleanup"]["cleanupOutcome"] == "clear-request-submitted" and
+            sleep_retry["testCleanup"]["classification"] == "absent" and
+            sleep_retry["syntheticMarkerCleanupStatus"] == "verified-absent-after-clear-request",
+            "API 29 locked-sleep retry did not verify safe skip and observer cleanup")
     emulator_sleep = run_records["2456_api35_locked_sleep_20261206"]
     require(emulator_sleep["status"].startswith("Passed") and emulator_sleep["targetOutcome"]["outcome"] == "SkippedOwnershipUnavailable" and
             emulator_sleep["observation"]["classification"] == "marker-match" and

@@ -50,7 +50,7 @@
     }
   },
   "capture": {
-    "runCount": 15,
+    "runCount": 16,
     "devices": [
       {
         "serial": "2ac6876",
@@ -96,8 +96,8 @@
     "auditPackagesUninstalledAndAbsenceVerified": true,
     "auditPackageCleanupReceipt": {
       "path": "D:\\temp\\SEC065-clipboard-candidate-2456a225-20261206\\audit-package-cleanup.json",
-      "sha256": "0fab9e9e61f5ac1cbeb5b52a5e9b38e84a68fdf3f09ffb207803f7fe89971b28",
-      "bytes": 2526,
+      "sha256": "3e37fefccdf17a300df821d4a140c85deee997494cd1bd988b0092f055767d0a",
+      "bytes": 2525,
       "checkCount": 8
     },
     "ownerAuthorizedPostTestClearReceipt": {
@@ -109,8 +109,8 @@
     },
     "evidenceGenerator": {
       "path": "D:\\temp\\SEC065-clipboard-candidate-2456a225-20261206\\generate_clipboard_packet.py",
-      "sha256": "8acd00ace7c5ae3e6768295073b4f9f44ce456588797057e427eb85d78c331ba",
-      "bytes": 10503
+      "sha256": "355b234ce175164df36ea096a295a8eb7caacbcda96f67f6671fc04895979ea4",
+      "bytes": 10795
     }
   },
   "runs": [
@@ -202,6 +202,36 @@
         "file": "clipboard-observation-2456_api29_locked_sleep_20261206.json",
         "sha256": "76e21d5af48cda239a1127cc067934d727bef441412c8f919c758f08b84a6236",
         "bytes": 2698
+      }
+    },
+    {
+      "runId": "2456_api29_locked_sleep_retry_20261206",
+      "case": "locked-sleep",
+      "device": {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "kind": "physical handset"
+      },
+      "status": "Passed (locked-sleep cleanup safely skipped with outcome SkippedOwnershipUnavailable)",
+      "timingVerification": "Verified",
+      "observationClassification": "marker-match",
+      "sensitiveFlag": true,
+      "targetOutcome": "SkippedOwnershipUnavailable",
+      "attemptOutcomeObserved": true,
+      "terminalOutcomeStatus": "Observed",
+      "targetTerminationMethod": null,
+      "targetBackgroundConfirmed": false,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api29_locked_sleep_retry_20261206.json",
+        "sha256": "7b09abb835072fa6952a7d3af469c3d8e7101da417d7920164e8a288c02823dd",
+        "bytes": 3475
       }
     },
     {

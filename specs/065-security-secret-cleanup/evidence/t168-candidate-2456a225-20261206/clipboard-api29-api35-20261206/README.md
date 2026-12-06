@@ -7,7 +7,7 @@
 
 ## Scope and provenance
 
-Fifteen isolated `clipboardAudit` observations used synthetic markers only on the physical Mi A2/API 29 and Android Test Orchestrator API 35 ATD. The target and observer were separate packages. Raw controller outputs remain at `D:\temp\SEC065-clipboard-candidate-2456a225-20261206` under a restricted ACL; the copied JSON records contain run metadata and classifications, not clipboard text or synthetic marker values. Both audit packages were removed from the devices after observation and package absence was verified.
+Sixteen isolated `clipboardAudit` observations used synthetic markers only on the physical Mi A2/API 29 and Android Test Orchestrator API 35 ATD. The target and observer were separate packages. Raw controller outputs remain at `D:\temp\SEC065-clipboard-candidate-2456a225-20261206` under a restricted ACL; the copied JSON records contain run metadata and classifications, not clipboard text or synthetic marker values. Both audit packages were removed from the devices after observation and package absence was verified.
 
 ## Results
 
@@ -16,6 +16,7 @@ Fifteen isolated `clipboardAudit` observations used synthetic markers only on th
 | API 29 Mi A2 | app-switch (2456_api29_app_switch_20261206) | Passed (background ownership unavailable; automatic cleanup safely skipped) | marker-match / sensitive=True | Verified | clear-request-submitted / absent |
 | API 29 Mi A2 | process-death (2456_api29_force_stop_20261206) | Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match) | marker-match / sensitive=True | unavailable | clear-request-submitted / absent |
 | API 29 Mi A2 | locked-sleep (2456_api29_locked_sleep_20261206) | Unverified (secure keyguard remained after wake; observer blocked) | No in-run observation | Verified | None / None |
+| API 29 Mi A2 | locked-sleep (2456_api29_locked_sleep_retry_20261206) | Passed (locked-sleep cleanup safely skipped with outcome SkippedOwnershipUnavailable) | marker-match / sensitive=True | Verified | clear-request-submitted / absent |
 | API 29 Mi A2 | manual-clear (2456_api29_manual_clear_20261206) | Passed (manual clear submitted; clipboard independently observed as absent) | absent / sensitive=None | unverified | None / None |
 | API 29 Mi A2 | process-termination (2456_api29_process_termination_20261206) | Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline) | marker-match / sensitive=True | Verified | clear-request-submitted / absent |
 | API 29 Mi A2 | repeat-copy (2456_api29_repeat_copy_20261206) | Passed (repeated-copy cleanup request and independent absence observed) | absent / sensitive=None | Verified | None / None |
@@ -33,7 +34,8 @@ Fifteen isolated `clipboardAudit` observations used synthetic markers only on th
 
 - Scheduled cleanup passed on both devices: the controller recorded the scheduled attempt and the independent observer found the marker absent.
 - The API 29 repeated-copy case observed the earlier generation superseded, then confirmed the second generation cleared after its 30-second schedule and the marker was absent. The API 29 explicit manual-clear case confirmed the clear request and independent absence.
-- API 35 locked-sleep passed on the ATD: after simulated sleep/wake, scheduled cleanup safely skipped because ownership was unavailable, then the observer matched and ownership-cleared the synthetic marker. API 29 locked-sleep remains `Unverified`: secure keyguard remained after wake and blocked the observer. A later read-only check still saw `sensitiveFlag=true`; the owner then authorized clearing the current item without ownership confirmation. The explicit-clear receipt records that intervention separately; it does not convert locked-sleep into a pass.
+- API 29 locked-sleep attempt 1 remains `Unverified` because secure keyguard blocked observation. In attempt 2, the runner waited up to 120 seconds for the owner to unlock; after wake, the observer matched the synthetic marker and ownership-checked cleanup verified absence. This passes only the available-observation safe-skip behavior; it does not retroactively change attempt 1 or prove cleanup while the app is prevented from running.
+- API 35 locked-sleep passed on the ATD: after simulated sleep/wake, scheduled cleanup safely skipped because ownership was unavailable, then the observer matched and ownership-cleared the synthetic marker.
 - Ordinary process termination on both devices was `Observed`: the synthetic marker remained after the 30-second deadline. Force-stop on both devices was `Unverified` because the target produced no terminal cleanup outcome; the observer saw the marker in each run.
 - App-switching on both devices and clipboard replacement on API 29 plus the successful API 35 retry passed the safe-skip case when ownership was unavailable. The first API 35 replacement run is retained as `Unverified`: its timing and target terminal receipt were incomplete; a subsequent retry passed the scoped safe-skip assertion.
 - In interrupted cases, observer cleanup used the ownership check and verified its own cleanup where the observation record shows that outcome. This is distinct from the target application automatic cleanup result.
