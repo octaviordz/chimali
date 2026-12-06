@@ -4,15 +4,15 @@
 
 - Active evidence worktree: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`. Current candidate: `93217150a2639b59cfc425922eb9e28996c28bf0` / tree `ff52d8c8c27220b4bf4e83778bf36a0fea4824b5`.
 - Candidate capture `1d32ed62-c8db-4f5b-a3f6-c4ebd9fe683d` completed on API 35 ATD with 304 suites / 1,938 tests, 4 skips, no failures/errors. The canonical transformed-target comparison passed floors, compatibility and regression against published target run `5826020c-430c-4dc2-82cd-3bee8014a5ae`; decision remains comparison-only, promotion ineligible, publication Pending and integration Unverified.
-- The candidate-specific review packet is `evidence/t168-candidate-9321715-20261205/independent-review-packet.md`. Its 348-row template is blank. Packet and source inventory verifiers pass: 7,071 packet files, 731 source files / 637 usages, zero errors. The candidate `2cf0a99` review does not carry forward.
-- Candidate-bound API 29 heap and clipboard supplements are retained. API 35 now has four successful synthetic heap cohorts (vault delete, passkey disposal, vault detail, and password/card payload); mnemonic disposal attempts remain incomplete. The API 35 clipboard attempt still lacks a valid publication receipt and final cleanup confirmation, so clipboard behavior remains Unverified.
+- The candidate-specific review packet is `evidence/t168-candidate-9321715-20261205/independent-review-packet.md`, with transfer instructions in `independent-review-instructions.md`. Its 348-row template is blank. Packet and source inventory verifiers pass: 7,085 packet files, 731 source files / 637 usages, zero errors. Candidate `2cf0a99` review does not carry forward.
+- Candidate-bound API 29 heap and clipboard supplements are retained. API 35 has four successful synthetic heap cohorts (vault delete, passkey disposal, vault detail, and password/card payload); mnemonic disposal attempts remain incomplete. Two API 35 clipboard attempts failed before yielding valid candidate clipboard observations: the first had a target ANR/observer crash, and the retry failed observer attach/start preflight before target launch. API 35 clipboard behavior remains Unverified.
 - The earlier candidate `2cf0a99` review remains historical: 348 rows, 84 Accepted with limitations / 264 Unresolved, overall Pending and not approved for integration or release. Its separate factual clarification for `U-VAULT-ITEM-MUTABLE-OWNER-001` is still reviewer-owned; do not edit the response yourself.
 - `:core:bluetooth` removal proof, transformed-target provenance, and candidate aggregate comparison remain bound to their exact target/candidate inventories. Capture cleanup warning (`run-as: unknown package: com.chimali.fido2.test`) still leaves its temporary filter file unconfirmed.
 
 ## Next actions
 
-1. Provide the refreshed candidate 9321715 packet, including API 29 supplements, the successful single-cohort API 35 vault-delete heap supplement, and incomplete API 35 mnemonic/clipboard attempts, for independent row review.
-2. Retry API 35 runtime/heap evidence only when the emulator is stable; previous candidate-specific results remain incomplete and must not be presented as passes.
+1. Have the independent reviewer assess the exact candidate 9321715 packet and all 348 rows; keep the packet-owned template blank and do not transfer candidate 2cf0a99 dispositions.
+2. Investigate whether API 35 observer instrumentation can be made reliable; retain both failures and do not claim clipboard behavior unless a valid target publication receipt and observation are produced. Mnemonic disposal also remains incomplete.
 3. Preserve the remaining hosted integration, production R8/signing, live HID, additional OEM/runtime, and provider/native/storage erasure limits. T168 remains unchecked.
 4. Clean temporary worktrees and build artifacts after their retained evidence has been verified; keep the user's main checkout untouched.
 
