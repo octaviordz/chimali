@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import pathlib
+import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -70,6 +71,63 @@ def validate_heap_evidence() -> list[str]:
     if len(cleanup.get("devices", [])) != 2 or any(x.get("uninstalled") is not True or x.get("absenceVerified") is not True for x in cleanup.get("devices", [])): errors.append("candidate heap isolated audit package cleanup is not verified")
     return errors
 
+def validate_clipboard_evidence() -> list[str]:
+    errors: list[str] = []
+    evidence = PACKET / "clipboard-api29-api35-20261206"
+    manifest_path = evidence / "clipboard-evidence-manifest.json"
+    if not manifest_path.is_file():
+        return ["candidate clipboard evidence manifest is missing"]
+    clipboard = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if clipboard.get("schema") != "chimali.t168.candidate-clipboard-evidence.v1": errors.append("candidate clipboard evidence schema mismatch")
+    if clipboard.get("candidate") != {"commit": COMMIT, "tree": TREE}: errors.append("candidate clipboard evidence identity mismatch")
+    capture = clipboard.get("capture", {})
+    runs = capture.get("runs", [])
+    if capture.get("runCount") != 6 or len(runs) != 6: errors.append("candidate clipboard run count mismatch")
+    if capture.get("artifactsContainSyntheticTokenValues") is not False: errors.append("candidate clipboard token values are not explicitly excluded")
+    raw_dir = pathlib.Path(capture.get("rawOutputDirectory", ""))
+    if not raw_dir.is_absolute() or PACKET.resolve() in raw_dir.resolve().parents: errors.append("raw clipboard output directory is not external to the packet")
+    allowed_acl = {("NT AUTHORITY\\SYSTEM", "FullControl", "Allow"), ("LOQ15IRX10-3\\octav", "FullControl", "Allow")}
+    acl = {(x.get("identity"), x.get("rights"), x.get("type")) for x in capture.get("rawOutputAcl", [])}
+    if acl != allowed_acl: errors.append("raw clipboard output ACL is not restricted to the recorded operator and SYSTEM")
+    expected_sources = {
+        "app/src/clipboardAudit/java/com/chimali/security/ClipboardTargetCopyActivity.kt",
+        "app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java",
+        "app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt",
+        "app/src/androidTest/AndroidManifest.xml",
+        "tools/security/run-clipboard-observation.ps1",
+        "tools/security/clipboard-observation-classification.ps1",
+    }
+    bindings = clipboard.get("build", {}).get("sourceBindings", {})
+    if set(bindings) != expected_sources: errors.append("candidate clipboard source binding inventory mismatch")
+    for source_path, binding in bindings.items():
+        blob = subprocess.run(["git", "show", f"{COMMIT}:{source_path}"], capture_output=True)
+        if blob.returncode or hashlib.sha256(blob.stdout).hexdigest() != binding.get("sha256"): errors.append(f"candidate clipboard source binding mismatch: {source_path}")
+    artifacts: set[str] = set()
+    seen: set[tuple[int, str]] = set()
+    for run in runs:
+        api = run.get("device", {}).get("apiLevel")
+        case = run.get("case")
+        if api not in (29, 35) or case not in ("scheduled-attempt", "process-termination", "process-death"): errors.append(f"candidate clipboard run identity is invalid: {run.get('runId')}")
+        if (api, case) in seen: errors.append(f"duplicate candidate clipboard scenario: API {api} {case}")
+        seen.add((api, case))
+        name = run.get("artifact", "")
+        artifacts.add(name)
+        path = (evidence / name).resolve()
+        if evidence.resolve() not in path.parents or not path.is_file(): errors.append(f"candidate clipboard observation is missing/escaping: {name}")
+        elif sha(path) != run.get("artifactSha256"): errors.append(f"candidate clipboard observation digest mismatch: {name}")
+        if run.get("cleanupSucceeded") is not True or run.get("syntheticMarkerCleanupStatus") not in ("marker-not-present-at-observation", "verified-absent-after-clear-request"): errors.append(f"candidate clipboard synthetic cleanup is not verified: {run.get('runId')}")
+        if case == "scheduled-attempt" and (not str(run.get("status", "")).startswith("Passed") or run.get("observation") != "absent" or run.get("timingVerification") != "Verified"): errors.append(f"scheduled clipboard result mismatch: API {api}")
+        if case == "process-termination" and (not str(run.get("status", "")).startswith("Observed") or run.get("observation") != "marker-match" or run.get("timingVerification") != "Verified"): errors.append(f"process-termination clipboard result mismatch: API {api}")
+        if case == "process-death" and (not str(run.get("status", "")).startswith("Unverified") or run.get("observation") != "marker-match" or run.get("terminalOutcomeStatus") != "NoTerminalOutcomeObserved"): errors.append(f"process-death clipboard result mismatch: API {api}")
+    if len(seen) != 6: errors.append("candidate clipboard API/scenario matrix is incomplete")
+    if {p.name for p in evidence.glob("clipboard-observation-*.json")} != artifacts: errors.append("candidate clipboard observation file inventory mismatch")
+    for path in evidence.glob("clipboard-observation-*.json"):
+        text = path.read_text(encoding="utf-8")
+        if re.search(r"(?i)\b[0-9a-f]{64}\b", text) or re.search(r'(?i)"[^\"]*(token|secret|clipboardText)[^\"]*"\s*:', text): errors.append(f"synthetic clipboard marker/token content found in packet artifact: {path.name}")
+    cleanup = clipboard.get("postCaptureCleanup", {})
+    if len(cleanup.get("devices", [])) != 2 or any(x.get("uninstalled") is not True or x.get("absenceVerified") is not True for x in cleanup.get("devices", [])): errors.append("candidate clipboard audit package cleanup is not verified")
+    return errors
+
 def main() -> int:
     errors: list[str] = []
     manifest_path = PACKET / "candidate-run" / "manifest.json"
@@ -115,6 +173,7 @@ def main() -> int:
     if (xml.get("tests"), xml.get("failures"), xml.get("errors"), xml.get("skipped")) != ("12", "0", "0", "0"): errors.append("exact-candidate VaultDetailOwnershipTest report result mismatch")
     if sum(case.get("name", "").startswith("dismissalDuringLabelLookupSkipsDecryptionAndErasesFetchedItem[") for case in xml.findall("testcase")) != 3: errors.append("three parameterized dismissal regression cases are not present in exact-candidate XML")
     errors.extend(validate_heap_evidence())
+    errors.extend(validate_clipboard_evidence())
     sums = PACKET / "SHA256SUMS.txt"
     if not sums.is_file(): errors.append("SHA256SUMS.txt is missing")
     else:
@@ -125,7 +184,7 @@ def main() -> int:
             path = (PACKET / pathlib.PurePosixPath(rel)).resolve()
             if PACKET.resolve() not in path.parents or not path.is_file(): errors.append(f"checksum path missing/escaping: {rel}")
             elif sha(path) != digest: errors.append(f"packet checksum mismatch: {rel}")
-        actual_files = {p.relative_to(PACKET).as_posix() for p in PACKET.rglob("*") if p.is_file() and p.name != "SHA256SUMS.txt"}
+        actual_files = {p.relative_to(PACKET).as_posix() for p in PACKET.rglob("*") if p.is_file() and p != sums}
         if actual_files != listed: errors.append(f"checksum coverage mismatch: unlisted={len(actual_files-listed)} missing={len(listed-actual_files)}")
     source = subprocess.run([sys.executable, str(PACKET / "verify-candidate-source-inventory.py")], capture_output=True, text=True)
     if source.returncode: errors.append("source inventory verifier failed: " + source.stdout.strip() + " " + source.stderr.strip())
