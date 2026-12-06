@@ -1,6 +1,6 @@
 # Reviewer reassessment request — source-reference leads for `2456a225`
 
-Please use these rows only as navigation leads while completing the original 348-row review in `t168-candidate-2456a225-20261206/t168-independent-review-response-template.csv`. The source-reference index adds 44 new leads among 272 rows with no canonical suite mapping, after excluding 54 filename-crosswalk rows. It does not change any reviewer-owned field or establish security coverage.
+Please use these rows only as navigation leads while completing the original 348-row review in `t168-candidate-2456a225-20261206/t168-independent-review-response-template.csv`. The source-reference index adds 48 new leads among 272 rows with no canonical suite mapping, after excluding 54 filename-crosswalk rows. It does not change any reviewer-owned field or establish security coverage.
 
 For each lead, verify the source and test hashes, inspect the referenced declaration and exact testcase implementation, and decide whether that testcase supports the specific inventory assertion and its platform. Do not infer relevance from identifier co-occurrence, test pass status, or report presence. A negative or incidental reference should be disregarded; missing or inadequate evidence remains Unresolved. The report digest and counters are bound to candidate capture `24f1564c-3386-4f33-9bc8-99ab3c2b8b2c`. The original candidate and its blank template must remain untouched.
 

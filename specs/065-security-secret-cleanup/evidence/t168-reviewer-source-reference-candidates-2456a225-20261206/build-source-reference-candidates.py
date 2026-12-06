@@ -36,8 +36,9 @@ REVIEW_FIELDS = {
     "reviewer_heap_applicability_and_evidence", "reviewer_disposition", "reviewer_rationale",
 }
 SOURCE_SEGMENT = re.compile(r"/src/(?:commonTest|androidHostTest|androidUnitTest|androidDeviceTest|androidSharedTest|test|android[A-Za-z]*Test[^/]*)/")
-DECLARATION = re.compile(r"\b(?:class|object|interface|enum\s+class|fun)\s+([A-Za-z_][A-Za-z0-9_]*)")
-IDENTIFIER = re.compile(r"\b[A-Z][A-Za-z0-9_]*\b")
+TYPE_DECLARATION = re.compile(r"\b(?:class|object|interface|enum\s+class)\s+([A-Za-z_][A-Za-z0-9_]*)")
+MEMBER_DECLARATION = re.compile(r"\b(?:fun|val|var)\s+([A-Za-z_][A-Za-z0-9_]*)")
+IDENTIFIER = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*\b")
 
 
 def sha(data: bytes) -> str:
@@ -78,7 +79,7 @@ def suite_sources() -> dict[str, list[tuple[str, bytes]]]:
         package = re.search(r"^\s*package\s+([\w.]+)", source, re.MULTILINE)
         if not package:
             continue
-        for class_name in DECLARATION.findall(source):
+        for class_name in TYPE_DECLARATION.findall(source):
             fq_name = f"{package.group(1)}.{class_name}"
             # The exact captured suite must resolve to this one source declaration.
             if len(suites_by_name.get(fq_name, [])) == 1:
@@ -120,7 +121,9 @@ def build_expected() -> tuple[list[dict[str, str]], dict[str, object]]:
         if source_bytes is None or sha(source_bytes) != usage["candidate_source_sha256"]:
             continue
         source_text = source_bytes.decode("utf-8", "replace")
-        declarations = sorted(set(DECLARATION.findall(source_text)))
+        type_declarations = set(TYPE_DECLARATION.findall(source_text))
+        member_declarations = set(MEMBER_DECLARATION.findall(source_text))
+        declarations = sorted(type_declarations | member_declarations)
         symbol_identifiers = set(IDENTIFIER.findall(usage.get("canonical_usage_symbol", "")))
         relevant = set(declarations) & symbol_identifiers
         if not relevant:
@@ -133,7 +136,17 @@ def build_expected() -> tuple[list[dict[str, str]], dict[str, object]]:
             test_text = test_bytes.decode("utf-8", "replace")
             # A self-mapping is useful only when the inventoried source is that test file.
             matched = sorted(name for name in relevant if re.search(rf"\b{re.escape(name)}\b", test_text))
-            if matched:
+            # For a separate test file, require the source's named type to be
+            # referenced as an anchor; a generic member name alone (e.g.
+            # `observe`) is too weak. Self-mapping is allowed only when the
+            # inventoried source is itself the captured test source.
+            anchored_declaration = any(
+                (name in type_declarations or
+                 (name in member_declarations and name[:1].isupper()))
+                and re.search(rf"\b{re.escape(name)}\b", test_text)
+                for name in relevant
+            )
+            if matched and (anchored_declaration or test_path == source_path):
                 test_matches.append((fq_name, test_path, test_bytes, suite, matched))
 
         if len(test_matches) != 1:
