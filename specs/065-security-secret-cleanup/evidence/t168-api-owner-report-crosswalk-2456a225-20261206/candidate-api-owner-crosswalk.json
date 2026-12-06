@@ -1,0 +1,98 @@
+{
+  "schema": "chimali.t168.api-owner-report-crosswalk.v1",
+  "candidate_commit": "2456a2254ef597ccd63e5e34af9626a04c869720",
+  "candidate_tree": "a546944d4dbb5a92c428271ab05e4ab98bbc108f",
+  "capture_run_id": "24f1564c-3386-4f33-9bc8-99ab3c2b8b2c",
+  "reviewer_dispositions_changed": false,
+  "rows": [
+    {
+      "usage_id": "U-SEC-MASTER-SEED-GENERATOR-API-001",
+      "api_source": {
+        "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedGenerator.kt",
+        "sha256": "ff4f83cb66309a5f6f569173a2e053c52b97f781de0517b0f69d89f1c04ed110",
+        "git_blob": "acc3165aa7e799461ad99e11f2a4a10f1511f082"
+      },
+      "implementation_source": {
+        "path": "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGenerator.kt",
+        "sha256": "4aebf8c33c733086ffeb02b981f3ce82b1d66f22872bce9e6dab7a07e092e428",
+        "git_blob": "1d0f0ae65b19d87b2349b433117d1a354303f6d7"
+      },
+      "test_source": {
+        "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGeneratorTest.kt",
+        "sha256": "ebd4341d6198cbc057235339e532fef0f3c68712686e6f95baf3e598c1ba4f1e",
+        "git_blob": "c26b0b7d600b2fdbf3ca53bac94eb62467622313"
+      },
+      "report": {
+        "path": "reports/tests/core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.Bip39MasterSeedGeneratorTest.xml",
+        "sha256": "a61ce0082dd5ea22062133d59524293816e3285c4137845a845b447ccfbf1dbf",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "test_case_names": [
+          "rejects a 24 word phrase with invalid checksum()",
+          "entropy conversion erases partially constructed phrase when word lookup fails()",
+          "derives full 64 byte BIP39 seed for the empty production passphrase()",
+          "rejects non 24 word mnemonic()",
+          "derivation is deterministic and returned seeds have independent ownership()",
+          "derivation borrows and preserves the caller mnemonic()",
+          "entropy conversion includes the BIP39 checksum for 256 bit entropy()",
+          "generated mnemonic is an owned mutable 24 word phrase()",
+          "NFKD normalizes compatibility characters before UTF-8 seed derivation()",
+          "generation rejects every word count except the selected 24 word profile()",
+          "expanding normalization erases replaced and final arrays on failure()",
+          "rejects non canonical spacing without modifying borrowed mnemonic()",
+          "normalization working phrase is cleared when normalization fails()",
+          "rejects unknown English words()"
+        ]
+      },
+      "relationship_limit": "Bip39MasterSeedGenerator implements the common MasterSeedGenerator declaration; the suite instantiates the concrete implementation. Reviewer must decide the extent of interface-contract support."
+    },
+    {
+      "usage_id": "U-SEC-MASTER-SEED-PROVIDER-API-001",
+      "api_source": {
+        "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt",
+        "sha256": "c3b6ae058f7bc422820c3ac3208b41f95de79cb4a83d2b88c6349544830e96e7",
+        "git_blob": "9c66e5c3903527b866ee35c30af600928a7a505e"
+      },
+      "implementation_source": {
+        "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt",
+        "sha256": "987ee0baa4ff9d2ade6285dd6e4152507bae1835ee55e0e3221fd72d4434f57e",
+        "git_blob": "7b55ed8d19fcf73f9b465a80e235785f36d16efe"
+      },
+      "test_source": {
+        "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt",
+        "sha256": "362f28d3bd629dd6922e22a0535267ded504edb44986273f33c7626232e23c5a",
+        "git_blob": "4fd8c0af8d2130b5f5b2b9b98af9f23df57c6426"
+      },
+      "report": {
+        "path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml",
+        "sha256": "35e778a62ee1e5823ee4f774f30f73e190985bccde222261132f988dd617b400",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "test_case_names": [
+          "overlapping owners keep one cache until the last owner releases then reconstruct lazily()",
+          "failed mnemonic encryption erases caller phrase and derived validation seed without persisting()",
+          "parent cancellation during synchronous bootstrap leaves no unowned cache and reconstructs lazily()",
+          "mnemonic recovery erases decrypted plaintext and ciphertext copies after successful decoding()",
+          "foreground loss cancels foreground owner while admitted authenticator owner continues()",
+          "import consumes mutable phrase and replaces current derivation material()",
+          "persisted encrypted mnemonic reconstructs the same root without generating another phrase()",
+          "failed root derivation does not publish a partial cache()",
+          "cancelled owner release waits for wallet replacement then erases without orphaning()",
+          "session clearing fences an in-flight bootstrap and next request reconstructs lazily()",
+          "wallet replacement cancels old owner and next owner derives from imported wallet()",
+          "clean bootstrap stores encrypted mnemonic and returns owned root and parent copies()",
+          "foreground cancellation discards completed synchronous bootstrap before cache publication()",
+          "clear and foreground cancellation release suspended bootstrap owners without parent cancellation()",
+          "mnemonic recovery rejects malformed ciphertext empty plaintext and invalid UTF8()",
+          "provider owns only one root and parent cache and no credential PQ cache()",
+          "session fence cancels its active operation owner()"
+        ]
+      },
+      "relationship_limit": "WalletMasterSeedProvider implements the common MasterSeedProvider declaration; the suite instantiates the concrete implementation. Reviewer must decide the extent of interface-contract support."
+    }
+  ]
+}
