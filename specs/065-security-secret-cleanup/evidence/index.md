@@ -1657,3 +1657,7 @@ Three exact-candidate synthetic replacement attempts are retained. Two old-contr
 ### T168 candidate 9321715 MasterSeedProvider evidence navigation — 2026-12-05
 
 Added an author-prepared map for `U-SEC-MASTER-SEED-PROVIDER-API-001` with exact candidate interface, implementation, test-source, and JUnit report hashes. The candidate-run `WalletMasterSeedProviderTest` report has 17 passing cases across all public provider operations; the API 29 mnemonic heap cohort is partial implementation evidence, while API 35 mnemonic disposal remains incomplete. The note preserves the zero-suite inventory mapping and host/one-implementation/provider-erasure limits. It does not change reviewer-owned fields or disposition.
+
+### T168 candidate 9321715 API 29 clipboard replacement — 2026-12-05
+
+Physical Mi A2/API 29 run `932-api29-clipboard-replaced-20261205` observed the synthetic replacement and target `SkippedOwnershipUnavailable` with timing verified. The controller passed the defined safe-skip behavior; the observer then ownership-checked cleanup and verified absence. Both audit packages were uninstalled and absence verified. The result does not show automatic clearing of replacement content; per-run corrected controller/classifier hashes are recorded in `clipboard-api29-20261205/clipboard-evidence-manifest.json`.

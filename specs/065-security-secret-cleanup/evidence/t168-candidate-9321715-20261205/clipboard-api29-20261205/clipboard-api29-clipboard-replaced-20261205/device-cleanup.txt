@@ -1,0 +1,8 @@
+target-install=Success
+observer-install=Success
+receipt-cleanupSucceeded=true
+target-uninstall=Success
+observer-uninstall=Success
+post-uninstall-target-package-path=absent
+post-uninstall-observer-package-path=absent
+synthetic-marker=ownership-checked observer cleanup verified absent

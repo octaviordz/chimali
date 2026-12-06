@@ -20,6 +20,14 @@ TARGET_COMMIT = "f1fd56baf8641cea99edc7fafa8725fdda21044c"
 TARGET_TESTED_COMMIT = "7b9636c3d3f95443af0a5bdab6a2aa20089a9ab6"
 TARGET_TESTED_TREE = "8830363360905650fdf8206b1e5f30a6b8a4d62c"
 TARGET_RUN = "5826020c-430c-4dc2-82cd-3bee8014a5ae"
+CLIPBOARD_CONTROLLER_HASHES = {
+    "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+    "eaf5eb31980e47f512d015771ec9152cdd45e9b0796b56832e05611e8d4d4c66",
+}
+CLIPBOARD_CLASSIFIER_HASHES = {
+    "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4",
+    "0a900a0bd1e71dab5cfc9bfdc9f12ce7e3e77baf7b6f8e9ebcec7d032f393c7f",
+}
 ERRORS: list[str] = []
 
 
@@ -29,6 +37,49 @@ def read_json(path: pathlib.Path):
 
 def sha256(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate_clipboard_manifest(path: pathlib.Path) -> list[str]:
+    """Validate candidate binding and packet-receipt/tool hashes for one manifest."""
+    errors: list[str] = []
+    try:
+        data = read_json(path)
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"{path.name}: unreadable clipboard manifest: {exc}"]
+
+    candidate = data.get("candidate", {})
+    if candidate.get("commit") != COMMIT or candidate.get("tree") != TREE:
+        errors.append(f"{path.name}: candidate commit/tree mismatch")
+    runs = data.get("runs")
+    if runs is None:
+        runs = data.get("capture", {}).get("runs", [])
+    if not isinstance(runs, list) or not runs:
+        return errors + [f"{path.name}: no clipboard runs"]
+
+    root = path.parent.resolve()
+    for index, run in enumerate(runs):
+        label = f"{path.name}: run {index + 1}"
+        receipt_name = run.get("receipt", run.get("receipt_file"))
+        if not isinstance(receipt_name, str) or not receipt_name:
+            errors.append(f"{label}: missing receipt path")
+            continue
+        receipt_path = (root / pathlib.Path(receipt_name)).resolve()
+        if root not in receipt_path.parents or not receipt_path.is_file():
+            errors.append(f"{label}: receipt is missing or escapes manifest directory")
+            continue
+        packet_digest = run.get("packet_receipt_sha256", run.get("receipt_sha256"))
+        if not isinstance(packet_digest, str) or not re.fullmatch(r"[0-9a-f]{64}", packet_digest):
+            errors.append(f"{label}: missing or malformed packet receipt digest")
+        elif sha256(receipt_path) != packet_digest:
+            errors.append(f"{label}: packet receipt digest mismatch")
+        for field, allowed in (
+            ("controller_sha256", CLIPBOARD_CONTROLLER_HASHES),
+            ("classifier_sha256", CLIPBOARD_CLASSIFIER_HASHES),
+        ):
+            value = run.get(field)
+            if value not in allowed:
+                errors.append(f"{label}: unrecognized {field}")
+    return errors
 
 
 def git_blob(revision: str, path: str) -> bytes | None:
@@ -66,6 +117,12 @@ def main() -> int:
     for rel, path in actual.items():
         if rel in listed and sha256(path) != listed[rel]:
             ERRORS.append(f"checksum mismatch: {rel}")
+
+    for manifest_rel in (
+        "clipboard-api29-20261205/clipboard-evidence-manifest.json",
+        "clipboard-api35-evidence-manifest.json",
+    ):
+        ERRORS.extend(validate_clipboard_manifest(PACKET / manifest_rel))
 
     run_root = PACKET / "candidate-run" / RUN_ID
     manifest = read_json(run_root / "manifest.json")

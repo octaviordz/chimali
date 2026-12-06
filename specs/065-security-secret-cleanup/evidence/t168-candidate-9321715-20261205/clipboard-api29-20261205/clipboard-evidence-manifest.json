@@ -47,7 +47,11 @@
         "run_id": "932-api29-process-death-20261205",
         "case": "process-death",
         "observer_cleanup_outcome": "clear-request-submitted",
-        "cleanup_succeeded": true
+        "cleanup_succeeded": true,
+        "controller_sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+        "classifier_sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4",
+        "packet_receipt_sha256": "9c079f34265a629fa5f11e4c4bc388240790e47c293f97f514b8f9aa7c2f57a3",
+        "receipt_sha256_kind": "raw-capture"
       },
       {
         "observed_classification": "marker-match",
@@ -61,7 +65,11 @@
         "run_id": "932-api29-process-termination-20261205",
         "case": "process-termination",
         "observer_cleanup_outcome": "clear-request-submitted",
-        "cleanup_succeeded": true
+        "cleanup_succeeded": true,
+        "controller_sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+        "classifier_sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4",
+        "packet_receipt_sha256": "f5bdaac2effb8a1c280d3a709b8dceb2d0fc4af0cf805822b9ed3b14a44c54d3",
+        "receipt_sha256_kind": "raw-capture"
       },
       {
         "observed_classification": "absent",
@@ -75,13 +83,51 @@
         "run_id": "932-api29-scheduled-20261205",
         "case": "scheduled-attempt",
         "observer_cleanup_outcome": null,
-        "cleanup_succeeded": true
+        "cleanup_succeeded": true,
+        "controller_sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+        "classifier_sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4",
+        "packet_receipt_sha256": "e1cc3a4a6f23a1a46909c8af42016796ccd80309b2337b3ba7594c4940aa169d",
+        "receipt_sha256_kind": "raw-capture"
+      },
+      {
+        "run_id": "932-api29-clipboard-replaced-20261205",
+        "case": "clipboard-replaced",
+        "receipt_file": "clipboard-api29-clipboard-replaced-20261205/clipboard-observation-932-api29-clipboard-replaced-20261205.json",
+        "receipt_sha256": "49e38e0728f66dffc7f5b36697ee67da01ab94a226e359d57494ab8299c88140",
+        "controller_sha256": "eaf5eb31980e47f512d015771ec9152cdd45e9b0796b56832e05611e8d4d4c66",
+        "classifier_sha256": "0a900a0bd1e71dab5cfc9bfdc9f12ce7e3e77baf7b6f8e9ebcec7d032f393c7f",
+        "observed_classification": "replaced",
+        "sensitive_flag": true,
+        "timing_verification": "Verified",
+        "target_outcome": "SkippedOwnershipUnavailable",
+        "status": "Passed (replacement independently observed; automatic cleanup safely skipped because ownership was unavailable)",
+        "observer_cleanup_classification": "absent",
+        "observer_cleanup_outcome": "clear-request-submitted",
+        "synthetic_marker_cleanup": "verified-absent-after-clear-request",
+        "cleanup_succeeded": true,
+        "packages_removed_and_absence_verified": true,
+        "packet_receipt_sha256": "49e38e0728f66dffc7f5b36697ee67da01ab94a226e359d57494ab8299c88140",
+        "receipt_sha256_kind": "captured-in-packet"
       }
     ],
     "target_apk_sha256": "497ba11ae747f6fed09f5558193f26942f6dfd99c1a4093d99183e1bfe4f536b",
     "classifier": {
       "sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4",
       "path": "tools/security/clipboard-observation-classification.ps1"
+    },
+    "corrected_controller": {
+      "sha256": "eaf5eb31980e47f512d015771ec9152cdd45e9b0796b56832e05611e8d4d4c66",
+      "path": "tools/security/run-clipboard-observation.ps1",
+      "applies_to_run_ids": [
+        "932-api29-clipboard-replaced-20261205"
+      ]
+    },
+    "corrected_classifier": {
+      "sha256": "0a900a0bd1e71dab5cfc9bfdc9f12ce7e3e77baf7b6f8e9ebcec7d032f393c7f",
+      "path": "tools/security/clipboard-observation-classification.ps1",
+      "applies_to_run_ids": [
+        "932-api29-clipboard-replaced-20261205"
+      ]
     }
   }
 }
