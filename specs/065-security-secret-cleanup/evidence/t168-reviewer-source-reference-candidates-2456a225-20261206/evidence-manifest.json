@@ -9,6 +9,14 @@
   "prior_filename_crosswalk_rows": 54,
   "new_unique_source_reference_rows": 48,
   "still_unmapped_zero_suite_rows": 170,
+  "unmapped_review_queue_rows": 170,
+  "unmapped_reason_counts": {
+    "multiple-unique-captured-test-source-matches": 61,
+    "no-captured-test-source-reference": 37,
+    "no-declared-identifier-in-inventory-symbol": 47,
+    "only-unanchored-generic-member-reference": 24,
+    "source-removed-from-candidate": 1
+  },
   "reviewer_fields_changed": 0,
   "limitations": [
     "An identifier occurring in a test source does not establish that the test exercises the security assertion.",
@@ -18,7 +26,8 @@
   "prior_filename_crosswalk_sha256": "bc336626a8cf40ddec38bcf54bbe2d3ce1b9598de0ad8a52a3ab14fae69bc64f",
   "artifacts": {
     "candidate-source-reference-candidates.csv": "84c426c625328d4be642110bc8d997aee7d1ce1688e44a8423ba04d389bddde8",
-    "README.md": "6710195557418d3f4325e68054a3c437e58630fb228ccf99326e17ad18d49edc",
-    "reviewer-reassessment-request.md": "6a245948c140f804fd88c121c5c0f40ebd9e43e5c5607c31e2e285daacea94a5"
+    "unmapped-zero-suite-review-queue.csv": "9e7041a1ab9abfb8b1f43901f14d04fa25f4dffbe754fd6de55539be3f528bc6",
+    "README.md": "c01b5501b8d00ad0d9618815d9718e4a01a91644b89bcbacd129a3362afc3471",
+    "reviewer-reassessment-request.md": "b931ce40dc48f40df2dfb73b860fe9119e6d498c30fb16f773134c67b1ada60f"
   }
 }
