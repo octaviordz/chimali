@@ -23,6 +23,53 @@ def sha(path: pathlib.Path) -> str:
         for block in iter(lambda: stream.read(1024 * 1024), b""): h.update(block)
     return h.hexdigest()
 
+def validate_heap_evidence() -> list[str]:
+    errors: list[str] = []
+    evidence = PACKET / "heap-api29-api35-20261206"
+    manifest_path = evidence / "heap-evidence-manifest.json"
+    if not manifest_path.is_file():
+        return ["candidate heap evidence manifest is missing"]
+    heap = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if heap.get("schema") != "chimali.t168.candidate-heap-evidence.v1": errors.append("candidate heap evidence schema mismatch")
+    if heap.get("candidate") != {"commit": COMMIT, "tree": TREE}: errors.append("candidate heap evidence identity mismatch")
+    capture = heap.get("capture", {})
+    if (capture.get("runCount"), capture.get("checkpointCount"), capture.get("instrumentationPasses"), capture.get("instrumentationFailures"), capture.get("cleanupErrors")) != (10, 40, 10, 0, 0): errors.append("candidate heap capture totals mismatch")
+    if capture.get("rawHprofFilesAreNotIncludedInGit") is not True or capture.get("rawMarkerDictionariesAreNotIncludedInGit") is not True: errors.append("raw heap artifacts are not explicitly excluded from Git")
+    raw_dir = pathlib.Path(capture.get("rawArtifactDirectory", ""))
+    if not raw_dir.is_absolute() or PACKET.resolve() in raw_dir.resolve().parents: errors.append("raw heap artifact directory is not external to the packet")
+    allowed_acl = {("NT AUTHORITY\\SYSTEM", "FullControl", "Allow"), ("LOQ15IRX10-3\\octav", "FullControl", "Allow")}
+    acl = {(x.get("identity"), x.get("rights"), x.get("type")) for x in capture.get("rawArtifactAcl", [])}
+    if acl != allowed_acl: errors.append("raw heap artifact ACL is not restricted to the recorded operator and SYSTEM")
+    runs = heap.get("runs", [])
+    if len(runs) != 10 or sum(len(x.get("checkpoints", [])) for x in runs) != 40: errors.append("candidate heap run/checkpoint inventory mismatch")
+    analysis_files: set[str] = set()
+    source_hashes = {
+        "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt": heap.get("deviceBuild", {}).get("androidTestSource", {}).get("sha256"),
+        "tools/security/run-heap-capture.ps1": heap.get("deviceBuild", {}).get("captureScript", {}).get("sha256"),
+        "tools/security/HeapMarkerInspector.java": heap.get("analysisTool", {}).get("source", {}).get("sha256"),
+    }
+    for source_path, expected_hash in source_hashes.items():
+        blob = subprocess.run(["git", "show", f"{COMMIT}:{source_path}"], capture_output=True)
+        if blob.returncode or hashlib.sha256(blob.stdout).hexdigest() != expected_hash: errors.append(f"candidate heap source binding mismatch: {source_path}")
+    for run in runs:
+        if run.get("instrumentationExitCode") != 0 or run.get("instrumentationResult") != "OK (1 test)" or run.get("cleanupErrors") != 0: errors.append(f"candidate heap run did not pass cleanly: {run.get('runId')}")
+        if run.get("device", {}).get("apiLevel") not in (29, 35): errors.append(f"candidate heap device API is unexpected: {run.get('runId')}")
+        for checkpoint in run.get("checkpoints", []):
+            name = checkpoint.get("analysisFile", "")
+            analysis_files.add(name)
+            path = (evidence / name).resolve()
+            if evidence.resolve() not in path.parents or not path.is_file(): errors.append(f"candidate heap analysis report is missing/escaping: {name}")
+            elif sha(path) != checkpoint.get("analysisSha256"): errors.append(f"candidate heap analysis report digest mismatch: {name}")
+            if checkpoint.get("positiveControlRooted") != 2: errors.append(f"candidate heap positive control reachability mismatch: {run.get('runId')} {checkpoint.get('checkpoint')}")
+            if checkpoint.get("checkpoint") in ("disposed", "deleted", "terminal") and checkpoint.get("sensitiveMarkerRooted") != 0: errors.append(f"candidate heap terminal/disposal rooted marker count is nonzero: {run.get('runId')} {checkpoint.get('checkpoint')}")
+            if checkpoint.get("checkpoint") == "active" and checkpoint.get("sensitiveMarkerRooted", 0) == 0: errors.append(f"candidate heap active owner marker was not reachable: {run.get('runId')}")
+    actual_reports = {p.name for p in evidence.glob("*.heap-analysis.txt")}
+    if len(analysis_files) != 40 or actual_reports != analysis_files: errors.append("candidate heap sanitized report inventory mismatch")
+    if any(p.suffix == ".hprof" or "expected-markers" in p.name or "instrumentation.txt" in p.name for p in evidence.rglob("*")): errors.append("raw heap or marker artifacts were copied into the review packet")
+    cleanup = heap.get("postCaptureCleanup", {})
+    if len(cleanup.get("devices", [])) != 2 or any(x.get("uninstalled") is not True or x.get("absenceVerified") is not True for x in cleanup.get("devices", [])): errors.append("candidate heap isolated audit package cleanup is not verified")
+    return errors
+
 def main() -> int:
     errors: list[str] = []
     manifest_path = PACKET / "candidate-run" / "manifest.json"
@@ -67,6 +114,7 @@ def main() -> int:
     xml = ET.parse(PACKET / "VaultDetailOwnershipTest.xml").getroot()
     if (xml.get("tests"), xml.get("failures"), xml.get("errors"), xml.get("skipped")) != ("12", "0", "0", "0"): errors.append("exact-candidate VaultDetailOwnershipTest report result mismatch")
     if sum(case.get("name", "").startswith("dismissalDuringLabelLookupSkipsDecryptionAndErasesFetchedItem[") for case in xml.findall("testcase")) != 3: errors.append("three parameterized dismissal regression cases are not present in exact-candidate XML")
+    errors.extend(validate_heap_evidence())
     sums = PACKET / "SHA256SUMS.txt"
     if not sums.is_file(): errors.append("SHA256SUMS.txt is missing")
     else:

@@ -29,7 +29,7 @@ The run includes a candidate-bound `:core:bluetooth` removal proof bound to the 
 
 ## Evidence gaps and scope limits
 
-This packet has no new candidate-specific physical clipboard, runtime lifecycle, or heap/HPROF cohorts for `01b1d8a`. Do not transfer candidate `2cf0a99`, `9321715`, or `2553af2` clipboard/heap observations. Rows requiring such evidence remain unresolved or must be narrowly dispositioned using other exact-candidate evidence. Production signing/R8, live HID ceremony, OEM/runtime destinations beyond this AOSP ATD, hosted integration, native/provider/database/page-cache behavior, zeroization, and physical-media erasure are not established.
+Candidate-specific synthetic heap cohorts for `01b1d8a` are included under `heap-api29-api35-20261206/`: ten passing `heapAudit` runs across five lifecycle cohorts on physical API 29 and API 35 ATD, with 40 HPROFs analyzed. The evidence supports only that the tested markers were not reachable from the inspector's enumerated strong GC roots at disposal/deletion and terminal checkpoints. Unrooted marker matches remain with unknown origin. There is no new candidate-specific clipboard observation. Do not transfer candidate `2cf0a99`, `9321715`, or `2553af2` clipboard/heap dispositions. Rows requiring other evidence remain unresolved or must be narrowly dispositioned using exact-candidate evidence. Production signing/R8, live HID ceremony, OEM/runtime destinations beyond these two environments, hosted integration, native/provider/database/page-cache behavior, zeroization, and physical-media erasure are not established.
 
 Review all prior concern areas against this exact tree: clipboard assertions and post-termination behavior; exceptional/cancellation cleanup; Bluetooth exception handling and removed-module treatment; test-report attribution; inventory rationale accuracy; HMAC/credential-signing behavior; vault deletion and owner lifecycle; and the new stale-detail dismissal race. The reviewer owns row dispositions and overall review status.
 
@@ -42,6 +42,7 @@ Review all prior concern areas against this exact tree: clipboard assertions and
 - `t168-candidate-source-inventory-01b1d8a.json`: 731 source-file hashes and 637 usage rows refreshed to this exact commit/tree.
 - `t168-independent-review-response-template.csv`: 348 rows; all reviewer-owned fields are blank.
 - `VaultDetailOwnershipTest.xml`: exact-candidate focused suite report.
+- `heap-api29-api35-20261206/`: sanitized exact-candidate heap analysis, cohort summary, and digest-bound manifest. Raw HPROFs, marker dictionaries, and instrumentation transcripts are retained outside Git under the restricted directory recorded in the manifest.
 - `candidate-source-delta.md`, `crosswalk-summary.json`, `inventory-refresh-summary.json`, and `test-report-attribution-audit.json`: source and test provenance summaries.
 - `verify-packet.py` and `verify-candidate-source-inventory.py`: fail-closed packet and source-identity checks.
 - `SHA256SUMS.txt`: SHA-256 hashes for all packet files other than the checksum file itself.
