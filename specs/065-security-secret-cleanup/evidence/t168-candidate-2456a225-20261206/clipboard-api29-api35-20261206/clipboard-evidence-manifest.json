@@ -50,7 +50,7 @@
     }
   },
   "capture": {
-    "runCount": 11,
+    "runCount": 15,
     "devices": [
       {
         "serial": "2ac6876",
@@ -93,13 +93,25 @@
     "rawOutputDirectoryInheritanceDisabled": true,
     "rawMarkerValuesAreNotIncludedInGit": true,
     "clipboardAuditPackagesUninstalledAndAbsenceVerified": true,
+    "auditPackagesUninstalledAndAbsenceVerified": true,
     "auditPackageCleanupReceipt": {
       "path": "D:\\temp\\SEC065-clipboard-candidate-2456a225-20261206\\audit-package-cleanup.json",
-      "sha256": "6f72b329d0644d1395725a1bad7dde555bec1925d9075df49a1fc1ec1c5c2ab5",
-      "bytes": 2530,
+      "sha256": "0fab9e9e61f5ac1cbeb5b52a5e9b38e84a68fdf3f09ffb207803f7fe89971b28",
+      "bytes": 2526,
       "checkCount": 8
     },
-    "auditPackagesUninstalledAndAbsenceVerified": true
+    "ownerAuthorizedPostTestClearReceipt": {
+      "file": "owner-authorized-clipboard-clear.json",
+      "path": "D:\\temp\\SEC065-clipboard-candidate-2456a225-20261206\\owner-authorized-clipboard-clear.json",
+      "sha256": "eafe9f42f25c38851f9a9e88bbfcc24492a9e02e42dd0234ccde4b7e16df36ff",
+      "bytes": 1259,
+      "authorization": "Owner authorized clearing the current clipboard item without a verified ownership token."
+    },
+    "evidenceGenerator": {
+      "path": "D:\\temp\\SEC065-clipboard-candidate-2456a225-20261206\\generate_clipboard_packet.py",
+      "sha256": "8acd00ace7c5ae3e6768295073b4f9f44ce456588797057e427eb85d78c331ba",
+      "bytes": 10503
+    }
   },
   "runs": [
     {
@@ -163,6 +175,66 @@
       }
     },
     {
+      "runId": "2456_api29_locked_sleep_20261206",
+      "case": "locked-sleep",
+      "device": {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "kind": "physical handset"
+      },
+      "status": "Unverified (controller or observation failure)",
+      "timingVerification": "Verified",
+      "observationClassification": null,
+      "sensitiveFlag": null,
+      "targetOutcome": "SkippedOwnershipUnavailable",
+      "attemptOutcomeObserved": true,
+      "terminalOutcomeStatus": "Observed",
+      "targetTerminationMethod": null,
+      "targetBackgroundConfirmed": false,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "not-needed",
+      "observerCleanupOutcome": null,
+      "observerCleanupClassification": null,
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api29_locked_sleep_20261206.json",
+        "sha256": "76e21d5af48cda239a1127cc067934d727bef441412c8f919c758f08b84a6236",
+        "bytes": 2698
+      }
+    },
+    {
+      "runId": "2456_api29_manual_clear_20261206",
+      "case": "manual-clear",
+      "device": {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "kind": "physical handset"
+      },
+      "status": "Passed (manual clear submitted; clipboard independently observed as absent)",
+      "timingVerification": "unverified",
+      "observationClassification": "absent",
+      "sensitiveFlag": null,
+      "targetOutcome": "ManualClearSubmitted",
+      "attemptOutcomeObserved": true,
+      "terminalOutcomeStatus": "Observed",
+      "targetTerminationMethod": null,
+      "targetBackgroundConfirmed": false,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "marker-not-present-at-observation",
+      "observerCleanupOutcome": null,
+      "observerCleanupClassification": null,
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api29_manual_clear_20261206.json",
+        "sha256": "d9d3f24985e923f141296621412ded8f6ad77cece89c55040b2f6dc17ef09114",
+        "bytes": 3115
+      }
+    },
+    {
       "runId": "2456_api29_process_termination_20261206",
       "case": "process-termination",
       "device": {
@@ -190,6 +262,36 @@
         "file": "clipboard-observation-2456_api29_process_termination_20261206.json",
         "sha256": "6bddbd8ade3a3f89b8a9cc08dce49d40e158b15fea12a846102fb413c4e5b30e",
         "bytes": 3266
+      }
+    },
+    {
+      "runId": "2456_api29_repeat_copy_20261206",
+      "case": "repeat-copy",
+      "device": {
+        "serial": "2ac6876",
+        "manufacturer": "Xiaomi",
+        "model": "Mi A2",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "kind": "physical handset"
+      },
+      "status": "Passed (repeated-copy cleanup request and independent absence observed)",
+      "timingVerification": "Verified",
+      "observationClassification": "absent",
+      "sensitiveFlag": null,
+      "targetOutcome": "ClearRequestSubmitted",
+      "attemptOutcomeObserved": true,
+      "terminalOutcomeStatus": "Observed",
+      "targetTerminationMethod": null,
+      "targetBackgroundConfirmed": false,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "marker-not-present-at-observation",
+      "observerCleanupOutcome": null,
+      "observerCleanupClassification": null,
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api29_repeat_copy_20261206.json",
+        "sha256": "f8125523248489f77a2e96b5399b593268c674130c35a67c316c91ce32f3ed3e",
+        "bytes": 3729
       }
     },
     {
@@ -310,6 +412,36 @@
         "file": "clipboard-observation-2456_api35_force_stop_20261206.json",
         "sha256": "1cfc40b5597f7fd84fd1c6d1b3af14cf049978322dc7e94f11de27059d04e1e9",
         "bytes": 3178
+      }
+    },
+    {
+      "runId": "2456_api35_locked_sleep_20261206",
+      "case": "locked-sleep",
+      "device": {
+        "serial": "emulator-5554",
+        "manufacturer": "unknown",
+        "model": "Android ATD built for x86_64",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "kind": "Android Test Orchestrator emulator"
+      },
+      "status": "Passed (locked-sleep cleanup safely skipped with outcome SkippedOwnershipUnavailable)",
+      "timingVerification": "Verified",
+      "observationClassification": "marker-match",
+      "sensitiveFlag": true,
+      "targetOutcome": "SkippedOwnershipUnavailable",
+      "attemptOutcomeObserved": true,
+      "terminalOutcomeStatus": "Observed",
+      "targetTerminationMethod": null,
+      "targetBackgroundConfirmed": false,
+      "scheduledDeadlineObserved": false,
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "observationArtifact": {
+        "file": "clipboard-observation-2456_api35_locked_sleep_20261206.json",
+        "sha256": "9c08d7c82c1422480a7d4d8c52cf71d407326323557198cbcc47369cdb18cf0e",
+        "bytes": 3451
       }
     },
     {

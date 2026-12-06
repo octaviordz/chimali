@@ -1,0 +1,28 @@
+{
+  "schema": "chimali.t168.owner-authorized-clipboard-clear.v1",
+  "candidateCommit": "2456a2254ef597ccd63e5e34af9626a04c869720",
+  "candidateTree": "a546944d4dbb5a92c428271ab05e4ab98bbc108f",
+  "device": {
+    "serial": "2ac6876",
+    "manufacturer": "Xiaomi",
+    "model": "Mi A2",
+    "androidRelease": "10",
+    "apiLevel": 29
+  },
+  "authorization": "Owner authorized clearing the current clipboard item without a verified ownership token.",
+  "targetClearReceipt": {
+    "runId": "2456_api29_owner_explicit_clear_20261206",
+    "stage": "clear-success"
+  },
+  "postClearMetadataObservation": {
+    "runId": "2456_api29_owner_clear_metadata_check_20261206",
+    "classification": "inaccessible",
+    "sensitiveFlag": null,
+    "deviceLocked": false,
+    "windowFocused": true,
+    "cleanupOutcome": "not-requested"
+  },
+  "interpretation": "The app clear operation reported success and the observer found no sensitive flag. The observer could not classify ownership because the temporary token was removed after the interrupted locked-sleep run. This is owner-authorized explicit clearing, not evidence of automatic locked-sleep cleanup.",
+  "clipboardTextOrTokenRecorded": false,
+  "auditPackagesAbsentAfterCapture": true
+}

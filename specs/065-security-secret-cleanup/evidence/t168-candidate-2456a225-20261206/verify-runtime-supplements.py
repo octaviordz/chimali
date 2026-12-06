@@ -141,15 +141,26 @@ def verify_clipboard() -> tuple[int, int]:
     folder = PACKET / "clipboard-api29-api35-20261206"
     manifest = json.loads((folder / "clipboard-evidence-manifest.json").read_text(encoding="utf-8"))
     require(manifest["candidate"] == {"commit": EXPECTED_COMMIT, "tree": EXPECTED_TREE}, "clipboard candidate identity mismatch")
-    require(manifest["capture"]["runCount"] == 11 and len(manifest["runs"]) == 11, "clipboard observation count mismatch")
+    require(manifest["capture"]["runCount"] == 15 and len(manifest["runs"]) == 15, "clipboard observation count mismatch")
     require(manifest["capture"]["auditPackagesUninstalledAndAbsenceVerified"] is True, "clipboard packages not recorded absent")
     raw = Path(manifest["capture"]["rawOutputDirectory"])
     require(raw.is_dir(), f"restricted clipboard output path is not accessible: {raw}")
     verify_cleanup_receipt(manifest)
+    owner_clear = manifest["capture"]["ownerAuthorizedPostTestClearReceipt"]
+    owner_clear_path = folder / owner_clear["file"]
+    require(owner_clear_path.is_file() and owner_clear_path.stat().st_size == owner_clear["bytes"] and
+            sha(owner_clear_path) == owner_clear["sha256"], "owner-authorized clear receipt hash/size mismatch")
+    owner_clear_data = json.loads(owner_clear_path.read_text(encoding="utf-8"))
+    require(owner_clear_data["candidateCommit"] == EXPECTED_COMMIT and owner_clear_data["candidateTree"] == EXPECTED_TREE and
+            owner_clear_data["clipboardTextOrTokenRecorded"] is False, "owner-authorized clear receipt identity/privacy mismatch")
+    require(owner_clear_data["targetClearReceipt"]["stage"] == "clear-success" and
+            owner_clear_data["postClearMetadataObservation"]["sensitiveFlag"] is None and
+            owner_clear_data["postClearMetadataObservation"]["cleanupOutcome"] == "not-requested", "owner-authorized clear result mismatch")
     for name, item in manifest["build"]["sourceBindings"].items():
         if name not in {"targetApk", "androidTestApk"}:
             verify_repo_source(EXPECTED_COMMIT, item, name)
     statuses = {}
+    run_records = {}
     for run in manifest["runs"]:
         artifact = run["observationArtifact"]
         committed = folder / artifact["file"]
@@ -168,7 +179,25 @@ def verify_clipboard() -> tuple[int, int]:
         inspect(data)
         require(data["runId"] == run["runId"] and data["case"] == run["case"], f"clipboard run identity mismatch: {artifact['file']}")
         statuses[run["case"]] = statuses.get(run["case"], 0) + 1
-    require(statuses == {"scheduled-attempt": 2, "process-termination": 2, "process-death": 2, "app-switch": 2, "clipboard-replaced": 3}, f"clipboard case distribution mismatch: {statuses}")
+        run_records[run["runId"]] = data
+    require(statuses == {"scheduled-attempt": 2, "process-termination": 2, "process-death": 2, "app-switch": 2, "clipboard-replaced": 3, "repeat-copy": 1, "manual-clear": 1, "locked-sleep": 2}, f"clipboard case distribution mismatch: {statuses}")
+    repeat = run_records["2456_api29_repeat_copy_20261206"]
+    require(repeat["status"].startswith("Passed") and repeat["timingVerification"] == "Verified" and
+            repeat["supersededOutcome"]["outcome"] == "Superseded" and
+            repeat["targetOutcome"]["outcome"] == "ClearRequestSubmitted" and
+            repeat["observation"]["classification"] == "absent", "API 29 repeated-copy behavior mismatch")
+    manual = run_records["2456_api29_manual_clear_20261206"]
+    require(manual["status"].startswith("Passed") and manual["targetOutcome"]["outcome"] == "ManualClearSubmitted" and
+            manual["observation"]["classification"] == "absent", "API 29 manual-clear behavior mismatch")
+    sleep = run_records["2456_api29_locked_sleep_20261206"]
+    require(sleep["status"].startswith("Unverified") and sleep["failureCode"] == "SecureKeyguardRemained" and
+            sleep["secureKeyguardObservedAfterWake"] is True and sleep["targetOutcome"]["outcome"] == "SkippedOwnershipUnavailable" and
+            sleep["observation"] is None, "API 29 locked-sleep result was not preserved as unverified")
+    emulator_sleep = run_records["2456_api35_locked_sleep_20261206"]
+    require(emulator_sleep["status"].startswith("Passed") and emulator_sleep["targetOutcome"]["outcome"] == "SkippedOwnershipUnavailable" and
+            emulator_sleep["observation"]["classification"] == "marker-match" and
+            emulator_sleep["testCleanup"]["cleanupOutcome"] == "clear-request-submitted" and
+            emulator_sleep["testCleanup"]["classification"] == "absent", "API 35 locked-sleep evidence mismatch")
     return verify_sums(folder), len(manifest["runs"])
 
 
