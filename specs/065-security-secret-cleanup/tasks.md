@@ -2533,3 +2533,6 @@ Progress update 2026-12-06 (wallet trim callback supplement): Ran `:app:connecte
 
 
 Reviewer handoff index 2026-12-06: Consolidated the report-attribution correction and three independently verified candidate-bound supplements in `evidence/t168-reviewer-reassessment-index-01b1d8a-20261206.md`. The reviewer response remains 84 Accepted with limitations / 264 Unresolved and Pending. T168 remains open pending reviewer addendum and remaining release/evidence gates.
+
+
+Progress update 2026-12-06 (FIDO notification privacy supplement): Ran `:feature:fido2:connectedAndroidDeviceTest` for `Fido2AuthNotificationPrivacyDeviceTest` on API 35 AOSP ATD. Both synthetic cases passed (redacted public notification content and removal from Android NotificationManager); 0 failures, errors, or skips. Exact candidate test and production source hashes, report, transcript, and post-run package absence are verified in `evidence/t168-fido-notification-followup-01b1d8a-20261206/`. Added this reassessment item to the reviewer index for `U-FIDO-AUTH-NOTIFICATION-PRIVACY-DEVICE-TEST-001`. T168 remains open.

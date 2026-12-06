@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-06T17:28:17" hostname="localhost">
+  <testsuite name="com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest" tests="2" failures="0" errors="0" skipped="0" time="0.141" timestamp="2026-12-06T17:28:17" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="cleanupRemovesSyntheticAuthenticationNotificationFromAndroidManager" classname="com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest" time="0.110" />
+    <testcase name="authenticationNotificationUsesRedactedPublicVersion" classname="com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest" time="0.031" />
+  </testsuite>
+</testsuites>

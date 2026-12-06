@@ -1,0 +1,4 @@
+device=emulator-5554
+query=adb -s emulator-5554 shell pm list packages com.chimali.fido2
+exit=0
+output=<empty>

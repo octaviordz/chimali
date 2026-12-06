@@ -1,0 +1,78 @@
+{
+  "schema": "chimali.t168.fido-notification-privacy-supplement.v1",
+  "supplementId": "t168-fido-notification-01b1d8a-20261206",
+  "candidate": {
+    "commit": "01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca",
+    "tree": "5e9342d1a4030efc643a985853cf1d85e5bce902"
+  },
+  "executionCheckout": {
+    "commit": "768c54c2cde3260c2ab661f3dbdda4b570c58034",
+    "changedPathCountFromCandidate": 7125,
+    "changedNonSpecPathCountFromCandidate": 0
+  },
+  "run": {
+    "date": "2026-12-06",
+    "command": ".\\gradlew.bat :feature:fido2:connectedAndroidDeviceTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest' --no-configuration-cache --console=plain",
+    "gradleExitCode": 0,
+    "transcript": "gradle-instrumentation-output.txt",
+    "transcriptSha256": "ca04d5a6bba9ce68bfb797ae46c31a2b0bbde8dfad5890ea9bb2ac6f273b5aa0",
+    "report": "Fido2AuthNotificationPrivacyDeviceTest.xml",
+    "reportSha256": "a349fb8df6dcf4f0d7fb4ec45738976aa1895943f27dcc75df1bf4a4f368aab9",
+    "tests": 2,
+    "passed": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "device": {
+    "serial": "emulator-5554",
+    "model": "Android ATD built for x86_64",
+    "product": "sdk_slim_x86_64",
+    "apiLevel": 35,
+    "androidRelease": "15"
+  },
+  "sourceBindings": [
+    {
+      "path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/service/Fido2AuthNotificationPrivacyDeviceTest.kt",
+      "sha256": "08e55545df625c3a6675d471db7ae1044a58c490f36d69dcac0dabd7b54cfc1b"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/service/Fido2TransportService.kt",
+      "sha256": "49b53662bd1eb2af38236e1c6ce3ea68970e93172819bf4ebe4c6009a4481006"
+    },
+    {
+      "path": "feature/fido2/src/androidDeviceTest/AndroidManifest.xml",
+      "sha256": "45f41bd928139472af5a3a8e8ed5c289cca49a829ba08f259a0c4256b6850b1d"
+    },
+    {
+      "path": "feature/fido2/build.gradle.kts",
+      "sha256": "4ae8e19d1b8e9d38dff81a134660513700d4d892502ebc216ef9ca26a7245eef"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "sha256": "2e3a654f37e04fcb54d5b3640ca924436005306b3a504303b9df7eddb5f33d34"
+    }
+  ],
+  "resultFile": {
+    "path": "test-result-exit-code.txt",
+    "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "exitCode": 0
+  },
+  "postRunCleanup": {
+    "path": "post-run-package-check.txt",
+    "sha256": "c7eaedebc2d1c7782616bf6264f62d198dc302bdc21ea823effd150f93790f88",
+    "testPackageAbsent": true
+  },
+  "toolchain": {
+    "java": "21.0.10+1-b1163.105",
+    "gradle": "9.6.0",
+    "androidGradlePlugin": "9.5.1"
+  },
+  "limits": {
+    "canonicalCoverageCaptureUpdated": false,
+    "originalReviewerResponseModified": false,
+    "productionR8OrSigningProven": false,
+    "heapOrProviderErasureProven": false,
+    "oemWideBehaviorProven": false
+  }
+}
