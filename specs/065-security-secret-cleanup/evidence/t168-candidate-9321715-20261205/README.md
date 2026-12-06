@@ -41,3 +41,7 @@ The capture also retained the known post-workload cleanup warning: `run-as: unkn
 The change after candidate `2cf0a99` is the VaultViewModel deleted-item owner cleanup and its regression test. The previous 2cf0a99 independent-review response, clipboard observations, and heap observations are not dispositions or exact-candidate runtime/heap evidence for this tree. No dispositions carry forward. This evidence set does not establish production signing/R8, hosted integration, live HID, physical device or OEM behavior, or native/provider/storage erasure. T168 remains open pending a new candidate-specific independent review and remaining evidence/gates.
 
 The `published-target-readback/` files are a copy of the accepted target bundle/readback from the earlier packet; the publication identity and bundle digest are unchanged.
+
+## Provider review navigation
+
+`t168-master-seed-provider-evidence-navigation-9321715.md` maps the exact candidate interface, its single production implementation, the 17-case candidate-run host report, and the partial API 29 mnemonic heap cohort for `U-SEC-MASTER-SEED-PROVIDER-API-001`. It is author-prepared navigation only; the row remains blank for reviewer disposition, the API 35 mnemonic cohort is incomplete, and no broad provider/native erasure claim is made.
