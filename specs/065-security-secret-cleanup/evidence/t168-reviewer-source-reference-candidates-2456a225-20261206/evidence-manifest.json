@@ -7,8 +7,8 @@
   "template_rows": 348,
   "zero_suite_rows": 272,
   "prior_filename_crosswalk_rows": 54,
-  "new_unique_source_reference_rows": 39,
-  "still_unmapped_zero_suite_rows": 179,
+  "new_unique_source_reference_rows": 44,
+  "still_unmapped_zero_suite_rows": 174,
   "reviewer_fields_changed": 0,
   "limitations": [
     "An identifier occurring in a test source does not establish that the test exercises the security assertion.",
@@ -17,8 +17,8 @@
   ],
   "prior_filename_crosswalk_sha256": "bc336626a8cf40ddec38bcf54bbe2d3ce1b9598de0ad8a52a3ab14fae69bc64f",
   "artifacts": {
-    "candidate-source-reference-candidates.csv": "99be6dba5600bc11d9827b3a70f30b85d4370e6cca1d2ee8bd7be0e8637db39a",
-    "README.md": "a66b89cf5810a96cf6db2dbe057767b7d1eebca7484f42c0f78acc1b32debfa3",
-    "reviewer-reassessment-request.md": "8cbfe3806725c3063caa0256d19a78bcc4fc7a12063a003546f7129d8be58d39"
+    "candidate-source-reference-candidates.csv": "d7b0f0243dace015f5bf0362251c3b54ce9de50dc6846c43ef25b5d18c857b87",
+    "README.md": "7610e2eb739e5533a9380b285f312192d412a53a6b4105868b7e2640505d3624",
+    "reviewer-reassessment-request.md": "a6d67f52a23a721fca1644804736ed779187f2d1c8b2dc154a04f4bf97eafe81"
   }
 }

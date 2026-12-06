@@ -36,7 +36,7 @@ REVIEW_FIELDS = {
     "reviewer_heap_applicability_and_evidence", "reviewer_disposition", "reviewer_rationale",
 }
 SOURCE_SEGMENT = re.compile(r"/src/(?:commonTest|androidHostTest|androidUnitTest|androidDeviceTest|androidSharedTest|test|android[A-Za-z]*Test[^/]*)/")
-DECLARATION = re.compile(r"\b(?:class|object|interface|enum\s+class)\s+([A-Za-z_][A-Za-z0-9_]*)")
+DECLARATION = re.compile(r"\b(?:class|object|interface|enum\s+class|fun)\s+([A-Za-z_][A-Za-z0-9_]*)")
 IDENTIFIER = re.compile(r"\b[A-Z][A-Za-z0-9_]*\b")
 
 
@@ -248,11 +248,12 @@ Return the full 348-row disposition and overall review in a separate sibling res
         "README.md": sha((HERE / "README.md").read_bytes()),
         "reviewer-reassessment-request.md": sha((HERE / "reviewer-reassessment-request.md").read_bytes()),
     }
-    (HERE / MANIFEST_NAME).write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    (HERE / MANIFEST_NAME).write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8", newline="\n")
     sum_names = ["README.md", "reviewer-reassessment-request.md", pathlib.Path(__file__).name, CSV_NAME, MANIFEST_NAME]
     (HERE / SUMS_NAME).write_text(
         "\n".join(f"{sha((HERE / name).read_bytes())}  {name}" for name in sum_names) + "\n",
         encoding="ascii",
+        newline="\n",
     )
 
 

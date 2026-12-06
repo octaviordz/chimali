@@ -1,6 +1,6 @@
 # Candidate source-reference navigation leads — `2456a225`
 
-This supplemental index identifies **39 new candidate links** among the **272** reviewer rows whose canonical template has `matching_suite_count=0`, after excluding the 54 rows already covered by the filename crosswalk. It leaves 179 zero-suite rows without a unique source-reference lead.
+This supplemental index identifies **44 new candidate links** among the **272** reviewer rows whose canonical template has `matching_suite_count=0`, after excluding the 54 rows already covered by the filename crosswalk. It leaves 174 zero-suite rows without a unique source-reference lead.
 
 Each row binds a source declaration, one unique captured test class that contains the same exact identifier, that test-source hash, the candidate-run JUnit report digest/counters, and its testcase names. This is an author-generated navigation aid only. Identifier co-occurrence does **not** establish an exercised assertion, security coverage, or a reviewer disposition. Some candidates may be irrelevant or incidental; the reviewer must inspect the actual source and testcase body and retain Unresolved where the test does not support the row.
 
