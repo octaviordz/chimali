@@ -36,4 +36,4 @@ In particular, the six rows kept unresolved by the `01b1d8a` addendum remain sub
 
 ## Packet integrity
 
-Run `python verify-candidate-packet.py` and `python verify-candidate-source-inventory.py` from this directory. `SHA256SUMS.txt` covers every packet file except itself.
+Run `python verify-candidate-packet.py`, `python verify-candidate-source-inventory.py`, and `python verify-runtime-supplements.py` from this directory. The runtime verifier requires access to the restricted raw paths listed in the supplement manifests. `SHA256SUMS.txt` covers every packet file except itself.

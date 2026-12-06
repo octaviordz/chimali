@@ -1,8 +1,8 @@
 # T168 candidate 2456a225 clipboard evidence: API 29 and API 35
 
-**Candidate:** `2456a2254ef597ccd63e5e34af9626a04c869720`  
-**Tree:** `a546944d4dbb5a92c428271ab05e4ab98bbc108f`  
-**Capture date:** 2026-12-06  
+**Candidate:** `2456a2254ef597ccd63e5e34af9626a04c869720`
+**Tree:** `a546944d4dbb5a92c428271ab05e4ab98bbc108f`
+**Capture date:** 2026-12-06
 **Disposition:** Candidate-bound synthetic observations for independent review; T168 remains open.
 
 ## Scope and provenance
@@ -33,6 +33,9 @@ Eleven isolated `clipboardAudit` runs used synthetic markers only on the physica
 - In interrupted cases, observer cleanup used the ownership check and verified its own cleanup where the observation record shows that outcome. This is distinct from the target application automatic cleanup result.
 - Results are limited to the debuggable synthetic audit target, one physical API 29 handset, and one API 35 emulator. They do not establish production signing/R8, OEM-wide behavior, OS clipboard history removal, secure erasure, or unconditional post-termination cleanup.
 - The review CSV remains blank. These observations do not change reviewer dispositions or close T168.
+
+
+The restricted raw directory also contains `audit-package-cleanup.json`, a sanitized receipt showing all four heap/clipboard audit package IDs absent and stopped on both devices after testing. Its digest is bound in `clipboard-evidence-manifest.json`.
 
 ## Files
 

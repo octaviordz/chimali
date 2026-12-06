@@ -1,8 +1,8 @@
 # T168 candidate 2456a225 heap evidence: API 29 and API 35
 
-**Candidate:** `2456a2254ef597ccd63e5e34af9626a04c869720`  
-**Tree:** `a546944d4dbb5a92c428271ab05e4ab98bbc108f`  
-**Capture date:** 2026-12-06  
+**Candidate:** `2456a2254ef597ccd63e5e34af9626a04c869720`
+**Tree:** `a546944d4dbb5a92c428271ab05e4ab98bbc108f`
+**Capture date:** 2026-12-06
 **Disposition:** Candidate-bound synthetic heap supplement for independent review. T168 remains open.
 
 ## Scope and provenance
@@ -36,6 +36,9 @@ All 40 dumps retained a rooted positive control (2–3 matches), confirming the 
 - Two test environments and five explicit owners; not a resolution of the 348-row security review.
 - Zero rooted matches do not prove byte zeroization, absence from unrooted managed heap, native/provider/OS cleanup, production R8/signing behavior, process-death cleanup, or database/physical-media erasure.
 - The separate reviewer response template remains blank. This supplement does not transfer older-candidate dispositions or change any reviewer-owned field.
+
+
+The restricted raw directory also contains `audit-package-cleanup.json`, a sanitized receipt showing all four heap/clipboard audit package IDs absent and stopped on both devices after testing. Its digest is bound in `heap-evidence-manifest.json`.
 
 ## Files
 

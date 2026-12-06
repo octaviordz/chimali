@@ -78,7 +78,14 @@
     ],
     "rawArtifactDirectoryInheritanceDisabled": true,
     "rawHprofFilesAreNotIncludedInGit": true,
-    "rawMarkerDictionariesAreNotIncludedInGit": true
+    "rawMarkerDictionariesAreNotIncludedInGit": true,
+    "auditPackageCleanupReceipt": {
+      "path": "D:\\temp\\SEC065-heap-candidate-2456a225-20261206\\audit-package-cleanup.json",
+      "sha256": "6f72b329d0644d1395725a1bad7dde555bec1925d9075df49a1fc1ec1c5c2ab5",
+      "bytes": 2530,
+      "checkCount": 8
+    },
+    "auditPackagesUninstalledAndAbsenceVerified": true
   },
   "runs": [
     {
