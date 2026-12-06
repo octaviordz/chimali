@@ -31,6 +31,7 @@ import com.chimali.core.security.impl.HmacMetadataLookupTokenService
 import com.chimali.coverage.RoutineCoverageExcluded
 import com.chimali.feature.vault.api.VaultIntent
 import com.chimali.feature.vault.api.VaultItem
+import com.chimali.feature.vault.api.VaultMutationState
 import com.chimali.feature.vault.api.VaultService
 import com.chimali.feature.vault.api.VaultType
 import com.chimali.feature.vault.internal.VaultViewModel
@@ -712,7 +713,7 @@ class LeakCanaryMnemonicOwnerTest {
     }
 
     @Test
-    fun vaultRepositoryDeleteClearsSyntheticReturnedStateOwners() {
+    fun vaultViewModelDeleteClearsSyntheticListedItemOwners() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val sessionId = InstrumentationRegistry.getArguments().getString("sec065HeapRunId")
         val heapAuditSession = sessionId?.let { HeapAuditCaptureSession(context, it) }
@@ -733,7 +734,19 @@ class LeakCanaryMnemonicOwnerTest {
                 heapAuditSession.checkpoint("baseline")
             }
 
-            runBlocking { exerciseSyntheticVaultRepositoryDelete(context, heapAuditSession, runSuffix) }
+            val activityScenario = launchHeapAuditOwnerHostActivity()
+            try {
+                runBlocking {
+                    exerciseSyntheticVaultViewModelDelete(
+                        context,
+                        heapAuditSession,
+                        runSuffix,
+                        activityScenario,
+                    )
+                }
+            } finally {
+                activityScenario.close()
+            }
             heapAuditSession?.checkpoint("terminal")
         } finally {
             expectedMarkers = null
@@ -742,10 +755,11 @@ class LeakCanaryMnemonicOwnerTest {
         }
     }
 
-    private suspend fun exerciseSyntheticVaultRepositoryDelete(
+    private suspend fun exerciseSyntheticVaultViewModelDelete(
         context: android.content.Context,
         heapAuditSession: HeapAuditCaptureSession?,
         runSuffix: String,
+        activityScenario: ActivityScenario<out ComponentActivity>,
     ) {
         val testKoin =
             koinApplication {
@@ -788,6 +802,26 @@ class LeakCanaryMnemonicOwnerTest {
         val vaultService = koin.get<VaultService>()
         val database = koin.get<VaultDatabase>()
         val aggregate = koin.get<AggregateService<VaultCommand, VaultState>>(named("vault"))
+        val clipboard =
+            Proxy.newProxyInstance(
+                ClipboardManagerService::class.java.classLoader,
+                arrayOf(ClipboardManagerService::class.java),
+            ) { _, method, _ ->
+                when (method.name) {
+                    "toString" -> "SyntheticHeapAuditClipboardService"
+                    else -> null
+                }
+            } as ClipboardManagerService
+        val crypto =
+            Proxy.newProxyInstance(
+                VaultCryptoService::class.java.classLoader,
+                arrayOf(VaultCryptoService::class.java),
+            ) { _, method, _ ->
+                when (method.name) {
+                    "toString" -> "SyntheticHeapAuditVaultCryptoService"
+                    else -> null
+                }
+            } as VaultCryptoService
         val itemId = UUID.randomUUID()
         var titleMarker: String? = "SEC065_VAULT_DELETE_TITLE_$runSuffix"
         var payloadMarker: String? = "SEC065_VAULT_DELETE_PAYLOAD_$runSuffix"
@@ -805,6 +839,7 @@ class LeakCanaryMnemonicOwnerTest {
                 identityId = UUID.randomUUID(),
             )
         var retainedItem: VaultItem? = null
+        var viewModel: VaultViewModel? = null
         var cleanupRequired = false
 
         try {
@@ -817,15 +852,29 @@ class LeakCanaryMnemonicOwnerTest {
             assertTrue(requireNotNull(item).crdtState.all { it == 0.toByte() })
             item = null
 
+            val owner = VaultViewModel(vaultService, clipboard, crypto)
+            viewModel = owner
+            activityScenario.onActivity { activity ->
+                activity.viewModelStore.put("synthetic-vault-delete-owner", owner)
+            }
+            owner.processIntent(VaultIntent.LoadItems())
+            withTimeout(TEST_TIMEOUT_MILLIS) {
+                owner.state.first { state -> state.items.any { it.id == itemId } && !state.isLoading }
+            }
             retainedItem =
-                when (val loaded = vaultService.getItems(null)) {
-                    is Outcome.Success -> loaded.data.first { it.id == itemId }
-                    is Outcome.Error -> error("Synthetic vault reload failed")
-                }
+                owner.state.value.items
+                    .single { it.id == itemId }
             heapAuditVaultDeleteItemOwner = requireNotNull(retainedItem)
             heapAuditSession?.checkpoint("active")
 
-            assertTrue(vaultService.deleteItem(itemId) is Outcome.Success)
+            owner.processIntent(VaultIntent.DeleteItem(itemId))
+            withTimeout(TEST_TIMEOUT_MILLIS) {
+                owner.state.first { state ->
+                    state.items.none { it.id == itemId } &&
+                        state.mutationState == VaultMutationState.SUCCEEDED &&
+                        !state.isLoading
+                }
+            }
             cleanupRequired = false
             assertTrue(database.vaultQueries.get_vault_entry_by_id(itemId.toString()).executeAsOneOrNull() == null)
 
@@ -835,12 +884,24 @@ class LeakCanaryMnemonicOwnerTest {
             } finally {
                 deletedState.clearSensitiveMemory()
             }
-            requireNotNull(retainedItem).clearMemory()
+            assertTrue(
+                "ViewModel deletion must erase the list-owned title",
+                requireNotNull(retainedItem).title.all { it == '\u0000' },
+            )
+            assertTrue(
+                "ViewModel deletion must erase the list-owned payload",
+                requireNotNull(retainedItem).payload.all { it == 0.toByte() },
+            )
+            assertTrue(
+                "ViewModel deletion must erase the list-owned CRDT state",
+                requireNotNull(retainedItem).crdtState.all { it == 0.toByte() },
+            )
             retainedItem = null
             heapAuditVaultDeleteItemOwner = null
             titleMarker = null
             payloadMarker = null
             crdtMarker = null
+            viewModel = null
             heapAuditSession?.checkpoint("deleted")
         } finally {
             if (cleanupRequired) vaultService.deleteItem(itemId)
@@ -848,6 +909,7 @@ class LeakCanaryMnemonicOwnerTest {
             item = null
             retainedItem?.clearMemory()
             retainedItem = null
+            viewModel = null
             heapAuditVaultDeleteItemOwner = null
             titleMarker = null
             payloadMarker = null

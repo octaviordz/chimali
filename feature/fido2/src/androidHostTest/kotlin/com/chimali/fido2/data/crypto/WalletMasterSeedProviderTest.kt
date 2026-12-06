@@ -8,6 +8,7 @@ import com.chimali.core.security.api.EncryptedMetadataService
 import com.chimali.core.security.api.ImportMnemonicResult
 import com.chimali.core.security.api.MasterSeedGenerator
 import com.chimali.core.security.api.MasterSeedOwnerKind
+import com.chimali.core.security.api.MasterSeedProvider
 import com.chimali.core.security.api.MetadataLookupTokenService
 import io.mockk.every
 import io.mockk.mockk
@@ -48,7 +49,8 @@ class WalletMasterSeedProviderTest {
     private val encryption = mockk<EncryptionWrapper>()
     private val lookupTokens = mockk<MetadataLookupTokenService>()
     private val encryptedMetadata = mockk<EncryptedMetadataService>()
-    private val provider = WalletMasterSeedProvider(generator, dataStore, encryption, lookupTokens, encryptedMetadata)
+    private val provider: MasterSeedProvider =
+        WalletMasterSeedProvider(generator, dataStore, encryption, lookupTokens, encryptedMetadata)
 
     init {
         every { generator.generateMnemonic(any()) } answers { phrase.toCharArray() }
