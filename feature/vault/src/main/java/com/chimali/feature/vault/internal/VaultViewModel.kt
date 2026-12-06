@@ -291,6 +291,9 @@ class VaultViewModel(
                 val item = fetchedItems.find { it.id == intent.id }
                 if (item != null) {
                     val labelIds = vaultService.getItemLabelIds(intent.id)
+                    if (generation != detailGeneration || !currentCoroutineContext()[Job]!!.isActive) {
+                        return@launch
+                    }
                     val selectedLabelIds = (labelIds as? Outcome.Success)?.data?.toSet() ?: emptySet()
                     val dec =
                         when (item.type) {
