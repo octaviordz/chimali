@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Build/verify conservative source-reference leads for candidate 2456a225."""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+
+HERE = pathlib.Path(__file__).resolve().parent
+EVIDENCE = HERE.parent
+PACKET = EVIDENCE / "t168-candidate-2456a225-20261206"
+COMMIT = "2456a2254ef597ccd63e5e34af9626a04c869720"
+TREE = "a546944d4dbb5a92c428271ab05e4ab98bbc108f"
+RUN_ID = "24f1564c-3386-4f33-9bc8-99ab3c2b8b2c"
+CSV_NAME = "candidate-source-reference-candidates.csv"
+MANIFEST_NAME = "evidence-manifest.json"
+SUMS_NAME = "SHA256SUMS.txt"
+NAME_CROSSWALK = EVIDENCE / "t168-reviewer-report-name-candidates-2456a225-20261206" / "candidate-junit-report-name-candidates.csv"
+FIELDS = [
+    "usage_id", "candidate_source_path", "candidate_source_sha256",
+    "source_declared_identifiers", "candidate_test_source_path",
+    "candidate_test_source_sha256", "matched_identifiers", "suite_name",
+    "suite_identity", "report_path", "report_sha256", "tests", "executed",
+    "successful", "failed", "failures", "errors", "skipped", "test_case_names",
+    "attribution_basis", "coverage_claim",
+]
+REVIEW_FIELDS = {
+    "reviewer_assertion_adequacy", "reviewer_runtime_applicability_and_evidence",
+    "reviewer_heap_applicability_and_evidence", "reviewer_disposition", "reviewer_rationale",
+}
+SOURCE_SEGMENT = re.compile(r"/src/(?:commonTest|androidHostTest|androidUnitTest|androidDeviceTest|androidSharedTest|test|android[A-Za-z]*Test[^/]*)/")
+DECLARATION = re.compile(r"\b(?:class|object|interface|enum\s+class)\s+([A-Za-z_][A-Za-z0-9_]*)")
+IDENTIFIER = re.compile(r"\b[A-Z][A-Za-z0-9_]*\b")
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def git(*args: str) -> bytes:
+    return subprocess.check_output(["git", "-C", str(HERE.parents[3]), *args], stderr=subprocess.DEVNULL)
+
+
+def git_blob(path: str) -> bytes | None:
+    try:
+        return git("show", f"{COMMIT}:{path}")
+    except subprocess.CalledProcessError:
+        return None
+
+
+def read_csv(path: pathlib.Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def suite_sources() -> dict[str, list[tuple[str, bytes]]]:
+    names = git("ls-tree", "-r", "--name-only", COMMIT).decode("utf-8").splitlines()
+    manifest = json.loads((PACKET / "candidate-run" / "manifest.json").read_text(encoding="utf-8"))
+    suites_by_name: dict[str, list[dict[str, object]]] = {}
+    for suite in manifest["suites"]:
+        suites_by_name.setdefault(str(suite["suite_name"]), []).append(suite)
+
+    found: dict[str, list[tuple[str, bytes]]] = {}
+    for path in names:
+        if not SOURCE_SEGMENT.search("/" + path) or not path.endswith((".kt", ".java")):
+            continue
+        data = git_blob(path)
+        if data is None:
+            continue
+        source = data.decode("utf-8", "replace")
+        package = re.search(r"^\s*package\s+([\w.]+)", source, re.MULTILINE)
+        if not package:
+            continue
+        for class_name in DECLARATION.findall(source):
+            fq_name = f"{package.group(1)}.{class_name}"
+            # The exact captured suite must resolve to this one source declaration.
+            if len(suites_by_name.get(fq_name, [])) == 1:
+                found.setdefault(fq_name, []).append((path, data))
+    return {name: items for name, items in found.items() if len(items) == 1}
+
+
+def build_expected() -> tuple[list[dict[str, str]], dict[str, object]]:
+    if git("rev-parse", f"{COMMIT}^{{tree}}").decode().strip() != TREE:
+        raise ValueError("candidate tree identity mismatch")
+
+    template_path = PACKET / "t168-independent-review-response-template.csv"
+    template = read_csv(template_path)
+    if len(template) != 348:
+        raise ValueError("expected the untouched 348-row reviewer template")
+    if any(any(row.get(column, "") for column in REVIEW_FIELDS) for row in template):
+        raise ValueError("reviewer-owned template fields are no longer blank")
+
+    run_manifest_path = PACKET / "candidate-run" / "manifest.json"
+    run = json.loads(run_manifest_path.read_text(encoding="utf-8"))
+    if run.get("run_id") != RUN_ID or run.get("purpose") != "Candidate":
+        raise ValueError("candidate capture run identity mismatch")
+    if (run.get("git", {}).get("source_commit") != COMMIT or
+            run.get("git", {}).get("source_tree") != TREE):
+        raise ValueError("candidate capture is not bound to the expected commit/tree")
+
+    artifacts = {item["path"]: item["sha256"] for item in run["artifacts"]}
+    suites = {str(item["suite_name"]): item for item in run["suites"]}
+    test_sources = suite_sources()
+    existing_name_rows = read_csv(NAME_CROSSWALK)
+    existing_name_ids = {row["usage_id"] for row in existing_name_rows}
+    rows: list[dict[str, str]] = []
+
+    for usage in template:
+        if usage.get("matching_suite_count") != "0" or usage["usage_id"] in existing_name_ids:
+            continue
+        source_path = usage["candidate_source_path"]
+        source_bytes = git_blob(source_path)
+        if source_bytes is None or sha(source_bytes) != usage["candidate_source_sha256"]:
+            continue
+        source_text = source_bytes.decode("utf-8", "replace")
+        declarations = sorted(set(DECLARATION.findall(source_text)))
+        symbol_identifiers = set(IDENTIFIER.findall(usage.get("canonical_usage_symbol", "")))
+        relevant = set(declarations) & symbol_identifiers
+        if not relevant:
+            continue
+
+        test_matches: list[tuple[str, str, bytes, dict[str, object], list[str]]] = []
+        for fq_name, sources in test_sources.items():
+            suite = suites[fq_name]
+            test_path, test_bytes = sources[0]
+            test_text = test_bytes.decode("utf-8", "replace")
+            # A self-mapping is useful only when the inventoried source is that test file.
+            matched = sorted(name for name in relevant if re.search(rf"\b{re.escape(name)}\b", test_text))
+            if matched:
+                test_matches.append((fq_name, test_path, test_bytes, suite, matched))
+
+        if len(test_matches) != 1:
+            continue
+        fq_name, test_path, test_bytes, suite, matched = test_matches[0]
+        report_path = "reports/tests/" + str(suite["suite_identity"]).split("|", 1)[0]
+        expected_report_hash = artifacts.get(report_path)
+        report_file = PACKET / "candidate-run" / report_path
+        if not expected_report_hash or not report_file.is_file():
+            continue
+        report_bytes = report_file.read_bytes()
+        if sha(report_bytes) != expected_report_hash:
+            continue
+        xml = ET.fromstring(report_bytes)
+        # Some Gradle XML files aggregate multiple test classes. The capture
+        # manifest records one suite per class, so compare only that class's
+        # testcase nodes rather than the XML document-level aggregate totals.
+        class_cases = [case for case in xml.iter("testcase") if case.attrib.get("classname") == fq_name]
+        observed = {
+            "tests": len(class_cases),
+            "failures": sum(case.find("failure") is not None for case in class_cases),
+            "errors": sum(case.find("error") is not None for case in class_cases),
+            "skipped": sum(case.find("skipped") is not None for case in class_cases),
+        }
+        observed["executed"] = observed["tests"] - observed["skipped"]
+        observed["successful"] = observed["executed"] - observed["failures"] - observed["errors"]
+        for key, actual in observed.items():
+            if actual != int(suite.get(key, -1)):
+                raise ValueError(f"JUnit testcase counters disagree with captured manifest: {report_path} [{fq_name}] ({key})")
+        test_cases = [f"{fq_name}#{case.attrib.get('name', '')}" for case in class_cases]
+
+        rows.append({
+            "usage_id": usage["usage_id"],
+            "candidate_source_path": source_path,
+            "candidate_source_sha256": usage["candidate_source_sha256"],
+            "source_declared_identifiers": json.dumps(declarations, separators=(",", ":")),
+            "candidate_test_source_path": test_path,
+            "candidate_test_source_sha256": sha(test_bytes),
+            "matched_identifiers": json.dumps(matched, separators=(",", ":")),
+            "suite_name": fq_name,
+            "suite_identity": str(suite["suite_identity"]),
+            "report_path": report_path,
+            "report_sha256": expected_report_hash,
+            "tests": str(suite["tests"]),
+            "executed": str(suite["executed"]),
+            "successful": str(suite["successful"]),
+            "failed": str(suite["failed"]),
+            "failures": str(suite["failures"]),
+            "errors": str(suite["errors"]),
+            "skipped": str(suite["skipped"]),
+            "test_case_names": json.dumps(test_cases, ensure_ascii=False, separators=(",", ":")),
+            "attribution_basis": "exact candidate source declaration identifier also occurs in one unique captured test source; source/test/report hashes and JUnit counters verified",
+            "coverage_claim": "None; identifier co-occurrence is navigation only and independent reviewer must inspect assertion relevance, behavior, and platform scope",
+        })
+
+    rows.sort(key=lambda row: (row["usage_id"], row["suite_name"]))
+    zero_suite_count = sum(row.get("matching_suite_count") == "0" for row in template)
+    meta: dict[str, object] = {
+        "candidate_commit": COMMIT,
+        "candidate_tree": TREE,
+        "capture_run_id": RUN_ID,
+        "artifact_type": "exact-candidate source-reference navigation leads; no coverage conclusion",
+        "template_sha256": sha(template_path.read_bytes()),
+        "template_rows": len(template),
+        "zero_suite_rows": zero_suite_count,
+        "prior_filename_crosswalk_rows": len(existing_name_rows),
+        "new_unique_source_reference_rows": len(rows),
+        "still_unmapped_zero_suite_rows": zero_suite_count - len(existing_name_rows) - len(rows),
+        "reviewer_fields_changed": 0,
+        "limitations": [
+            "An identifier occurring in a test source does not establish that the test exercises the security assertion.",
+            "A captured JUnit report proves only report presence and the listed testcase results.",
+            "Reviewer-owned fields and original candidate packet remain unchanged.",
+        ],
+        "prior_filename_crosswalk_sha256": sha(NAME_CROSSWALK.read_bytes()),
+        "artifacts": {},
+    }
+    return rows, meta
+
+
+def write_artifacts(rows: list[dict[str, str]], meta: dict[str, object]) -> None:
+    csv_path = HERE / CSV_NAME
+    with csv_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+    readme = f"""# Candidate source-reference navigation leads — `2456a225`
+
+This supplemental index identifies **{len(rows)} new candidate links** among the **{meta['zero_suite_rows']}** reviewer rows whose canonical template has `matching_suite_count=0`, after excluding the {meta['prior_filename_crosswalk_rows']} rows already covered by the filename crosswalk. It leaves {meta['still_unmapped_zero_suite_rows']} zero-suite rows without a unique source-reference lead.
+
+Each row binds a source declaration, one unique captured test class that contains the same exact identifier, that test-source hash, the candidate-run JUnit report digest/counters, and its testcase names. This is an author-generated navigation aid only. Identifier co-occurrence does **not** establish an exercised assertion, security coverage, or a reviewer disposition. Some candidates may be irrelevant or incidental; the reviewer must inspect the actual source and testcase body and retain Unresolved where the test does not support the row.
+
+Candidate: `{COMMIT}` / tree `{TREE}`; exact capture `{RUN_ID}`. The original 348-row candidate response template remains unchanged and all reviewer-owned cells remain blank. This supplement does not transfer or modify any previous-candidate review.
+
+Run `python build-source-reference-candidates.py` to verify. Use `--refresh` only to regenerate the CSV, metadata, instructions, and checksums from the exact candidate and sealed reports.
+"""
+    (HERE / "README.md").write_text(readme, encoding="utf-8", newline="\n")
+
+    request = f"""# Reviewer reassessment request — source-reference leads for `2456a225`
+
+Please use these rows only as navigation leads while completing the original 348-row review in `{PACKET.name}/t168-independent-review-response-template.csv`. The source-reference index adds {len(rows)} new leads among 272 rows with no canonical suite mapping, after excluding {meta['prior_filename_crosswalk_rows']} filename-crosswalk rows. It does not change any reviewer-owned field or establish security coverage.
+
+For each lead, verify the source and test hashes, inspect the referenced declaration and exact testcase implementation, and decide whether that testcase supports the specific inventory assertion and its platform. Do not infer relevance from identifier co-occurrence, test pass status, or report presence. A negative or incidental reference should be disregarded; missing or inadequate evidence remains Unresolved. The report digest and counters are bound to candidate capture `{RUN_ID}`. The original candidate and its blank template must remain untouched.
+
+Return the full 348-row disposition and overall review in a separate sibling response folder, not in this aid. Include any row-specific rationale and the final response artifact digests. The current overall T168 state remains Pending.
+"""
+    (HERE / "reviewer-reassessment-request.md").write_text(request, encoding="utf-8", newline="\n")
+
+    meta["artifacts"] = {
+        CSV_NAME: sha(csv_path.read_bytes()),
+        "README.md": sha((HERE / "README.md").read_bytes()),
+        "reviewer-reassessment-request.md": sha((HERE / "reviewer-reassessment-request.md").read_bytes()),
+    }
+    (HERE / MANIFEST_NAME).write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    sum_names = ["README.md", "reviewer-reassessment-request.md", pathlib.Path(__file__).name, CSV_NAME, MANIFEST_NAME]
+    (HERE / SUMS_NAME).write_text(
+        "\n".join(f"{sha((HERE / name).read_bytes())}  {name}" for name in sum_names) + "\n",
+        encoding="ascii",
+    )
+
+
+def verify_artifacts(rows: list[dict[str, str]], meta: dict[str, object]) -> None:
+    actual_rows = read_csv(HERE / CSV_NAME)
+    if actual_rows != rows:
+        raise ValueError("source-reference crosswalk differs from regenerated candidate-bound results")
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    request = (HERE / "reviewer-reassessment-request.md").read_text(encoding="utf-8")
+    if str(meta["new_unique_source_reference_rows"]) not in readme or "does **not** establish" not in readme:
+        raise ValueError("README is missing the generated row count or navigation-only limitation")
+    if "does not change any reviewer-owned field" not in request or "remains Unresolved" not in request:
+        raise ValueError("reviewer request omits the navigation-only/fail-closed direction")
+    meta["artifacts"] = {
+        CSV_NAME: sha((HERE / CSV_NAME).read_bytes()),
+        "README.md": sha((HERE / "README.md").read_bytes()),
+        "reviewer-reassessment-request.md": sha((HERE / "reviewer-reassessment-request.md").read_bytes()),
+    }
+    if json.loads((HERE / MANIFEST_NAME).read_text(encoding="utf-8")) != meta:
+        raise ValueError("evidence manifest differs from regenerated identities/counts/digests")
+    sums = {}
+    for line in (HERE / SUMS_NAME).read_text(encoding="ascii").splitlines():
+        digest, name = line.split("  ", 1)
+        sums[name] = digest
+    expected_names = {"README.md", "reviewer-reassessment-request.md", pathlib.Path(__file__).name, CSV_NAME, MANIFEST_NAME}
+    if set(sums) != expected_names:
+        raise ValueError("SHA256SUMS.txt does not cover the exact artifact set")
+    for name, expected in sums.items():
+        if sha((HERE / name).read_bytes()) != expected:
+            raise ValueError(f"checksum mismatch: {name}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--refresh", action="store_true")
+    args = parser.parse_args()
+    rows, meta = build_expected()
+    if args.refresh:
+        write_artifacts(rows, meta)
+    else:
+        verify_artifacts(rows, meta)
+    print(
+        f"candidate={COMMIT[:8]} run={RUN_ID} zero_suite_rows={meta['zero_suite_rows']} "
+        f"filename_leads={meta['prior_filename_crosswalk_rows']} "
+        f"source_reference_leads={len(rows)} remaining_unmapped={meta['still_unmapped_zero_suite_rows']} "
+        "reviewer_fields_changed=0 coverage_claims=0"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError, ET.ParseError, json.JSONDecodeError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise SystemExit(1)

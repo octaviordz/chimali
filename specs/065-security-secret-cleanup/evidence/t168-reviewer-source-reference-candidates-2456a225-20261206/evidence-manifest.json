@@ -1,0 +1,24 @@
+{
+  "candidate_commit": "2456a2254ef597ccd63e5e34af9626a04c869720",
+  "candidate_tree": "a546944d4dbb5a92c428271ab05e4ab98bbc108f",
+  "capture_run_id": "24f1564c-3386-4f33-9bc8-99ab3c2b8b2c",
+  "artifact_type": "exact-candidate source-reference navigation leads; no coverage conclusion",
+  "template_sha256": "0dd25985a4fdfc766285d5e3ec637aae713fb5e567cacccfc2aee9d35654c0b6",
+  "template_rows": 348,
+  "zero_suite_rows": 272,
+  "prior_filename_crosswalk_rows": 54,
+  "new_unique_source_reference_rows": 39,
+  "still_unmapped_zero_suite_rows": 179,
+  "reviewer_fields_changed": 0,
+  "limitations": [
+    "An identifier occurring in a test source does not establish that the test exercises the security assertion.",
+    "A captured JUnit report proves only report presence and the listed testcase results.",
+    "Reviewer-owned fields and original candidate packet remain unchanged."
+  ],
+  "prior_filename_crosswalk_sha256": "bc336626a8cf40ddec38bcf54bbe2d3ce1b9598de0ad8a52a3ab14fae69bc64f",
+  "artifacts": {
+    "candidate-source-reference-candidates.csv": "99be6dba5600bc11d9827b3a70f30b85d4370e6cca1d2ee8bd7be0e8637db39a",
+    "README.md": "a66b89cf5810a96cf6db2dbe057767b7d1eebca7484f42c0f78acc1b32debfa3",
+    "reviewer-reassessment-request.md": "8cbfe3806725c3063caa0256d19a78bcc4fc7a12063a003546f7129d8be58d39"
+  }
+}
