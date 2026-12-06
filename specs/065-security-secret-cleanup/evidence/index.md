@@ -1629,3 +1629,9 @@ Progress update 2026-12-01 (T168 exact-candidate macrobenchmark): Candidate 1547
 - Five physical API 29 heap cohorts passed; 20 HPROFs were analyzed. Positive control was rooted in every dump; no target markers were strongly rooted at disposal/deletion or terminal checkpoints. Unrooted matches remain unknown-origin. The API 35 attempt is incomplete and excluded.
 - Three physical API 29 clipboard observations: scheduled cleanup observed absent; ordinary process termination retained the marker past the 30-second deadline; force-stop cleanup remains Unverified. Observer ownership-checked cleanup succeeded. No API 35 clipboard run was performed.
 - Raw HPROFs, marker dictionaries and capture logs remain in restricted local directories outside Git. Candidate 2cf0a99's 84/264 review remains historical. Candidate 9321715 still requires its own independent review; T168 remains open.
+
+### T168 candidate 2cf0a99 reviewer return verified — 2026-12-05
+
+The reviewer return artifacts for candidate `2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce` / tree `e31e5db2b5642527429d2e9aa5380389d98a961f` / run `d7160b74-d02b-4149-8a40-a119394ddae7` are present at `t168-independent-review-response-2cf0a99-20261205/`. The completed CSV has 348 rows, all reviewer fields populated, with 84 `Accepted with limitations` and 264 `Unresolved`; overall review is Pending and not approved for integration/release. The three returned artifact hashes match the report. This historical candidate review does not transfer to candidate 9321715. T168 remains open.
+
+Candidate `9321715` API 35 clipboard retry is retained under `t168-candidate-9321715-20261205/clipboard-api35-retry-20261205/`. Observer preflight failed before target launch; no clipboard behavior was measured, and API 35 clipboard behavior remains Unverified.
