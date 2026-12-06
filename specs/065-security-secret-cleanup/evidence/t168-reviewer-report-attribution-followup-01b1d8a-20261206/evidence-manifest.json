@@ -1,0 +1,18 @@
+{
+  "schema": "chimali.t168.unmapped-report-attribution-crosswalk.v1",
+  "candidate": {
+    "commit": "01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca",
+    "tree": "5e9342d1a4030efc643a985853cf1d85e5bce902",
+    "captureRunId": "ed64c21a-7130-4c12-af91-1b949e1b8076"
+  },
+  "reviewerResponse": {
+    "path": "t168-independent-review-response-01b1d8a-20261206/t168-independent-review-response-completed.csv",
+    "sha256": "66a42f11fda07c40f66a1cad62ad2c5685e87c4248a076ff5c0512f7f932633e"
+  },
+  "crosswalk": "unmapped-report-crosswalk.csv",
+  "crosswalkSha256": "eaeecc5a9bc723a678866545102932b61c256ea37b8962947d00aba701acaa39",
+  "crosswalkRowCount": 10,
+  "scope": "Exact candidate JUnit reports exist for these rows but are unmapped by the usage crosswalk; report presence does not imply disposition acceptance.",
+  "originalReviewerResponseModified": false,
+  "sealedCandidatePacketModified": false
+}
