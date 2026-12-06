@@ -1,0 +1,59 @@
+{
+  "schema": "chimali.t168.removed-source-reconciliation.v1",
+  "candidate": {
+    "commit": "01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca",
+    "tree": "5e9342d1a4030efc643a985853cf1d85e5bce902",
+    "captureRunId": "ed64c21a-7130-4c12-af91-1b949e1b8076"
+  },
+  "removal": {
+    "commit": "d55cabaa1d58fbab7d7009187ddbf7ee824f277e",
+    "parent": "ebbfcd4c97d9f8803ec6a81aed750ec44bd4c47c"
+  },
+  "sources": [
+    {
+      "id": "U-FIDO-HMAC-PROCESSOR-OWNER-001",
+      "oldPath": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/HmacSecretProcessor.kt",
+      "oldParentSha256": "c7f2a3eeaa03d57a0d895c20bf0a098a07ad9d5be4eb9e490e5bea81ed966982",
+      "replacementPath": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/CredentialBoundHmacDeriver.kt",
+      "replacementSha256": "46259c0aa9710bb5315208198e8e6b6bc08edfddc2c87fc21e0ac9d9223489a0",
+      "reviewRows": ["U-FIDO-HMAC-PROCESSOR-OWNER-001"],
+      "reports": [
+        {
+          "path": "specs/065-security-secret-cleanup/evidence/t168-candidate-01b1d8a-20261206/candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.ctap2.Ctap2Fido21FlagsTest.xml",
+          "sha256": "3b914c1d7e466ff576a8b9a99ac951b309c55428f3a587af6c62435360828c20",
+          "suite": "com.chimali.fido2.ctap2.Ctap2Fido21FlagsTest",
+          "tests": 6
+        },
+        {
+          "path": "specs/065-security-secret-cleanup/evidence/t168-candidate-01b1d8a-20261206/candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.AssertionExtensionOutputProviderTest.xml",
+          "sha256": "64fd353831b4329b51619f9ade967256104a7489997959823e84f169dab01f96",
+          "suite": "com.chimali.fido2.data.crypto.AssertionExtensionOutputProviderTest",
+          "tests": 2
+        },
+        {
+          "path": "specs/065-security-secret-cleanup/evidence/t168-candidate-01b1d8a-20261206/candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest.xml",
+          "sha256": "43e129155c6061138d6f2f51d08a718aad075e87b8069b77a3b864c0cd953d5a",
+          "suite": "com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest",
+          "tests": 3
+        }
+      ]
+    },
+    {
+      "id": "U-FIDO-CREDENTIAL-LIST-MACROBENCHMARK-RENDER-BOUNDARY-001",
+      "oldPath": "feature/fido2/src/macrobenchmark/kotlin/com/chimali/fido2/performance/CredentialListScrollBenchmark.kt",
+      "oldParentSha256": "d5589a46a2abe443bd8582f8059b6f9759dd641601d22e47ad502f8c2eace48c",
+      "replacementPath": "macrobenchmark/src/main/kotlin/com/chimali/macrobenchmark/CredentialListScrollBenchmark.kt",
+      "replacementSha256": "b7be8cb1fc9f1750a17ea08e5ce1a53eab26428ead0957062e9ec7c83c25f36f",
+      "reviewRows": ["U-FIDO-CREDENTIAL-LIST-MACROBENCHMARK-RENDER-BOUNDARY-001"],
+      "reports": []
+    }
+  ],
+  "reviewResponsePath": "specs/065-security-secret-cleanup/evidence/t168-independent-review-response-01b1d8a-20261206/t168-independent-review-response-completed.csv",
+  "reviewerDispositionBeforeAddendum": "Unresolved",
+  "scopeLimits": [
+    "No live CTAP2/HID interoperability claim",
+    "No production R8/signing claim",
+    "No provider/native/heap/physical erasure claim",
+    "No candidate-bound macrobenchmark result"
+  ]
+}
