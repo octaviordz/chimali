@@ -450,7 +450,7 @@ try {
             if ($targetOutcomeJson) { break }
             Start-Sleep -Milliseconds 200
         } while ([DateTime]::UtcNow -lt $attemptDeadline)
-        if (-not $targetOutcomeJson -and $Case -in @('app-switch', 'locked-sleep')) {
+        if (-not $targetOutcomeJson -and $Case -in @('app-switch', 'locked-sleep', 'clipboard-replaced')) {
             $targetOutcome = [pscustomobject]@{
                 runId = $RunId
                 generation = $targetReady.generation
@@ -688,7 +688,7 @@ try {
         interruptedAttemptObserved = if ($null -ne $auditDisposition) { $auditDisposition.interruptedAttemptObserved } else { [bool]($attemptOutcomeObserved -and $targetOutcome.outcome -eq 'Interrupted') }
         supersededOutcome = $supersededOutcome
         attemptOutcomeObserved = $attemptOutcomeObserved
-        terminalOutcomeStatus = if ($Case -in @('process-death', 'process-termination') -and -not $attemptOutcomeObserved) { 'NoTerminalOutcomeObserved' } else { 'Observed' }
+        terminalOutcomeStatus = if ($Case -in @('process-death', 'process-termination', 'app-switch', 'locked-sleep', 'clipboard-replaced') -and -not $attemptOutcomeObserved) { 'NoTerminalOutcomeObserved' } else { 'Observed' }
         matchControl = $controlMatch
         mismatchControl = $controlMismatch
         observation = if ($null -ne $auditDisposition) { $auditDisposition.observation } else { $observation }
@@ -783,7 +783,7 @@ try {
         syntheticMarkerCleanupStatus = $syntheticMarkerCleanupStatus
         observationFailure = if ($null -ne $auditDisposition) { $auditDisposition.observationFailure } elseif ($failureCode -like 'Observer*') { $failureCode } else { $null }
         attemptOutcomeObserved = if ($null -ne $auditDisposition) { $auditDisposition.attemptOutcomeObserved } else { $attemptOutcomeObserved }
-        terminalOutcomeStatus = if ($Case -in @('process-death', 'process-termination') -and -not $attemptOutcomeObserved) { 'NoTerminalOutcomeObserved' } else { 'Observed' }
+        terminalOutcomeStatus = if ($Case -in @('process-death', 'process-termination', 'app-switch', 'locked-sleep', 'clipboard-replaced') -and -not $attemptOutcomeObserved) { 'NoTerminalOutcomeObserved' } else { 'Observed' }
         clearRejectedAttemptObserved = if ($null -ne $auditDisposition) { $auditDisposition.clearRejectedAttemptObserved } else { [bool]($attemptOutcomeObserved -and $targetOutcome.outcome -eq 'ClearRejected') }
         interruptedAttemptObserved = if ($null -ne $auditDisposition) { $auditDisposition.interruptedAttemptObserved } else { [bool]($attemptOutcomeObserved -and $targetOutcome.outcome -eq 'Interrupted') }
         targetForceStopped = $targetWasStopped

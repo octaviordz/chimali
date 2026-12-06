@@ -1,0 +1,185 @@
+{
+  "schema": "SEC065-clipboard-evidence-v1",
+  "candidate": {
+    "commit": "93217150a2639b59cfc425922eb9e28996c28bf0",
+    "tree": "ff52d8c8c27220b4bf4e83778bf36a0fea4824b5"
+  },
+  "capture_run": "1d32ed62-c8db-4f5b-a3f6-c4ebd9fe683d",
+  "device": {
+    "kind": "AOSP ATD emulator",
+    "fingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+    "api_level": 35,
+    "android_release": "15",
+    "serial": "emulator-5554"
+  },
+  "execution_mode_note": "The controller JSON field physical-device is a generic non-synthetic label and does not identify hardware. The fingerprint above identifies an emulator.",
+  "packages": {
+    "target": "com.chimali.clipboardaudit",
+    "observer": "com.chimali.clipboardaudit.test",
+    "removed_after_each_completed_run": true,
+    "absence_verified_after_each_completed_run": true
+  },
+  "artifacts": {
+    "target_apk_sha256": "497ba11ae747f6fed09f5558193f26942f6dfd99c1a4093d99183e1bfe4f536b",
+    "observer_test_apk_sha256": "a3396edd5cec9e683c2c4de0bec2b9f894457e20c8fa93d21e2b0099679ffa1d",
+    "controller": {
+      "path": "tools/security/run-clipboard-observation.ps1",
+      "sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4"
+    },
+    "classifier": {
+      "path": "tools/security/clipboard-observation-classification.ps1",
+      "sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4"
+    }
+  },
+  "runs": [
+    {
+      "run_id": "932-api35-scheduled-retry3-20261205",
+      "case": "scheduled-attempt",
+      "receipt": "clipboard-api35-retry3-20261205/clipboard-observation-932-api35-scheduled-retry3-20261205.json",
+      "receipt_sha256": "3655760f3c44ea694cb3e7b1d01533ed0f0595ac2f7b5452e6a7323098569efb",
+      "status": "Passed (scheduled cleanup request observed; clipboard independently observed as absent)",
+      "observed_classification": "absent",
+      "sensitive_flag": null,
+      "timing_verification": "Verified",
+      "synthetic_marker_cleanup": "marker-not-present-at-observation",
+      "cleanup_succeeded": true,
+      "controller_sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+      "classifier_sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4"
+    },
+    {
+      "run_id": "932-api35-process-termination-20261205",
+      "case": "process-termination",
+      "receipt": "clipboard-api35-process-termination-20261205/clipboard-observation-932-api35-process-termination-20261205.json",
+      "receipt_sha256": "3426d158d7b51a177ba553f911b885c825c044dbfa1bc7dc96fdf7834fc57346",
+      "status": "Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)",
+      "observed_classification": "marker-match",
+      "sensitive_flag": true,
+      "timing_verification": "Verified",
+      "synthetic_marker_cleanup": "verified-absent-after-clear-request",
+      "cleanup_succeeded": true,
+      "controller_sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+      "classifier_sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4"
+    },
+    {
+      "run_id": "932-api35-process-death-20261205",
+      "case": "process-death",
+      "receipt": "clipboard-api35-process-death-20261205/clipboard-observation-932-api35-process-death-20261205.json",
+      "receipt_sha256": "559b372ba589df47e8f621dc4c74001cfabcfafbdcf4db2266d8266365085360",
+      "status": "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)",
+      "observed_classification": "marker-match",
+      "sensitive_flag": true,
+      "terminal_outcome_status": "NoTerminalOutcomeObserved",
+      "timing_verification": "unavailable",
+      "synthetic_marker_cleanup": "verified-absent-after-clear-request",
+      "cleanup_succeeded": true,
+      "controller_sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+      "classifier_sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4"
+    },
+    {
+      "run_id": "932-api35-app-switch-20261205",
+      "case": "app-switch",
+      "receipt": "clipboard-api35-app-switch-20261205/clipboard-observation-932-api35-app-switch-20261205.json",
+      "receipt_sha256": "18bf6fc16002c1727fb9f7299ba50d8c26b33da7ef0ea75c9031729befa9f1ed",
+      "status": "Unverified (cleanup execution timing is incomplete; Unverified (background interruption; no terminal cleanup outcome was observed))",
+      "observed_classification": "marker-match",
+      "sensitive_flag": true,
+      "terminal_outcome_status": "NoTerminalOutcomeObserved",
+      "timing_verification": "unverified",
+      "synthetic_marker_cleanup": "verified-absent-after-clear-request",
+      "cleanup_succeeded": true,
+      "controller_sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+      "classifier_sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4"
+    },
+    {
+      "run_id": "932-api35-app-switch-retry2-20261205",
+      "case": "app-switch",
+      "receipt": "clipboard-api35-app-switch-retry2-20261205/clipboard-observation-932-api35-app-switch-retry2-20261205.json",
+      "receipt_sha256": "0656c63901848865d28ecc2f00352b3e3f62b164a9b953dceb1bc92552f712d9",
+      "status": "Passed (background ownership unavailable; automatic cleanup safely skipped)",
+      "observed_classification": "marker-match",
+      "sensitive_flag": true,
+      "target_outcome": "SkippedOwnershipUnavailable",
+      "terminal_outcome_status": "Observed",
+      "timing_verification": "Verified",
+      "synthetic_marker_cleanup": "verified-absent-after-clear-request",
+      "cleanup_succeeded": true,
+      "controller_sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+      "classifier_sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4"
+    },
+    {
+      "run_id": "932-api35-clipboard-replaced-20261205",
+      "case": "clipboard-replaced",
+      "receipt": "clipboard-api35-clipboard-replaced-20261205/clipboard-observation-932-api35-clipboard-replaced-20261205.json",
+      "receipt_sha256": "e4061527dc153f03e807531033e62d287bff8b40d905b5c136fa2e5f2d8402d6",
+      "controller_sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+      "status": "Failed (scoped clipboard behavior assertion)",
+      "interpretation": "Old controller classified missing target receipt as a behavioral failure. No terminal target outcome or final independent observation was recorded; do not infer product cleanup failure.",
+      "target_publication": "MetadataConfirmed",
+      "replacement_control": "replaced",
+      "cleanup_succeeded": true,
+      "classifier_sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4"
+    },
+    {
+      "run_id": "932-api35-clipboard-replaced-retry2-20261205",
+      "case": "clipboard-replaced",
+      "receipt": "clipboard-api35-clipboard-replaced-retry2-20261205/clipboard-observation-932-api35-clipboard-replaced-retry2-20261205.json",
+      "receipt_sha256": "bca6b2295835828defd19e10b416b3fb728971dfa046a44a3e0ca5936b8d56a8",
+      "controller_sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+      "status": "Failed (scoped clipboard behavior assertion)",
+      "interpretation": "Old controller classified missing target receipt as a behavioral failure. No terminal target outcome or final independent observation was recorded; do not infer product cleanup failure.",
+      "target_publication": "MetadataConfirmed",
+      "replacement_control": "replaced",
+      "cleanup_succeeded": true,
+      "classifier_sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4"
+    },
+    {
+      "run_id": "932-api35-clipboard-replaced-retry3-20261205",
+      "case": "clipboard-replaced",
+      "receipt": "clipboard-api35-clipboard-replaced-retry3-20261205/clipboard-observation-932-api35-clipboard-replaced-retry3-20261205.json",
+      "receipt_sha256": "b3e62ad966e81a1b79d978d0c3235d772858874ec1593aaeb318ca3db499676d",
+      "controller_sha256": "eaf5eb31980e47f512d015771ec9152cdd45e9b0796b56832e05611e8d4d4c66",
+      "status": "Unverified (cleanup execution timing is incomplete; Unverified (clipboard replacement; no cleanup outcome observed))",
+      "target_publication": "MetadataConfirmed",
+      "replacement_control": "replaced",
+      "attempt_outcome_observed": false,
+      "terminal_outcome_status": "NoTerminalOutcomeObserved",
+      "observed_classification": "replaced",
+      "sensitive_flag": true,
+      "timing_verification": "unverified",
+      "synthetic_marker_cleanup": "verified-absent-after-clear-request",
+      "cleanup_succeeded": true,
+      "classifier_sha256": "0a900a0bd1e71dab5cfc9bfdc9f12ce7e3e77baf7b6f8e9ebcec7d032f393c7f"
+    }
+  ],
+  "scope_limits": [
+    "Synthetic markers only; no real credential used",
+    "One AOSP ATD API 35 emulator; not a physical handset or OEM cohort",
+    "The first app-switch attempt was Unverified; the retry passed the defined safe-skip behavior when ownership was unavailable",
+    "No production R8/signing, clipboard history, heap, native, provider, storage, or physical-erasure claim"
+  ],
+  "controller": {
+    "path": "tools/security/run-clipboard-observation.ps1",
+    "sha256": "b64a7644f82818c8b09d1e4d9afc1e3b386a4310026d5c5fa523ce174d18eab4",
+    "applies_to": "Original API 35 runs; superseded only for the corrected replacement retry 3."
+  },
+  "classifier": {
+    "path": "tools/security/clipboard-observation-classification.ps1",
+    "sha256": "5e7673ce29c9266d259f0fed0e8992ea93c61879e6e22e1dc401231ba70b04b4",
+    "applies_to": "Original API 35 runs; superseded only for the corrected replacement retry 3."
+  },
+  "corrected_controller": {
+    "path": "tools/security/run-clipboard-observation.ps1",
+    "sha256": "eaf5eb31980e47f512d015771ec9152cdd45e9b0796b56832e05611e8d4d4c66",
+    "applies_to_run_ids": [
+      "932-api35-clipboard-replaced-retry3-20261205"
+    ],
+    "change_note": "Missing terminal receipt for clipboard-replaced is classified Unverified, not as a product behavior failure."
+  },
+  "corrected_classifier": {
+    "path": "tools/security/clipboard-observation-classification.ps1",
+    "sha256": "0a900a0bd1e71dab5cfc9bfdc9f12ce7e3e77baf7b6f8e9ebcec7d032f393c7f",
+    "applies_to_run_ids": [
+      "932-api35-clipboard-replaced-retry3-20261205"
+    ]
+  }
+}

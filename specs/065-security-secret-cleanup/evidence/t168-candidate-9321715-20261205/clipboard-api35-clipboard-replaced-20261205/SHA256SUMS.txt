@@ -1,0 +1,3 @@
+e4061527dc153f03e807531033e62d287bff8b40d905b5c136fa2e5f2d8402d6  clipboard-observation-932-api35-clipboard-replaced-20261205.json
+d455bedf44e89eddcdf4e5ae25e8de2c0e84c85bd2f4eb6c6f6af813927ed10d  device-cleanup.txt
+eaf7649ca41c3a0fe54f2c4bcad0de527bfa5099b882baecdb7063dc3622176c  README.md

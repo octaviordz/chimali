@@ -346,6 +346,7 @@ function Assert-ClipboardObservationClassificationCases {
         @{ Case = 'scheduled-attempt'; Outcome = 'Interrupted'; Observation = 'marker-match'; AttemptObserved = $true; Expected = 'Observed' },
         @{ Case = 'clipboard-replaced'; Outcome = 'SkippedReplaced'; Observation = 'replaced'; AttemptObserved = $true; Expected = 'Passed' },
         @{ Case = 'clipboard-replaced'; Outcome = 'SkippedOwnershipUnavailable'; Observation = 'replaced'; AttemptObserved = $true; Expected = 'Passed' },
+        @{ Case = 'clipboard-replaced'; Outcome = $null; Observation = 'replaced'; AttemptObserved = $false; Expected = 'Unverified' },
         @{ Case = 'clipboard-replaced'; Outcome = 'ClearRejected'; Observation = 'replaced'; AttemptObserved = $true; Expected = 'Failed' },
         @{ Case = 'clipboard-replaced'; Outcome = 'SkippedReplaced'; Observation = 'marker-match'; AttemptObserved = $true; Expected = 'Failed' },
         @{ Case = 'app-switch'; Outcome = 'SkippedReplaced'; Observation = 'replaced'; AttemptObserved = $true; Expected = 'Passed' },

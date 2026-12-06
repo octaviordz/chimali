@@ -1,0 +1,3 @@
+559b372ba589df47e8f621dc4c74001cfabcfafbdcf4db2266d8266365085360  clipboard-observation-932-api35-process-death-20261205.json
+4d888a9c0f7b4bd3315dc77f9f3c5c928ccad97333c5187d9479d771d582d50c  device-cleanup.txt
+ff729fa4507df8df9e7cf5f4680e83c8b75eadfe68f6a4bdf540621ebb4a191c  README.md
