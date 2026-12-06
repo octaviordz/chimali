@@ -1,0 +1,6 @@
+Device: Xiaomi Mi A2, Android 10 / API 29, serial 2ac6876
+Command: adb -s 2ac6876 shell pm list packages com.chimali.benchmark
+Observed output: empty; exit code 0 (isolated benchmark target absent after run).
+Command: adb -s 2ac6876 shell pm list packages com.chimali.macrobenchmark
+Observed output: empty; exit code 0 (instrumentation package absent after run).
+The benchmark test teardown also completed successfully; its @After guard only clears com.chimali.benchmark.

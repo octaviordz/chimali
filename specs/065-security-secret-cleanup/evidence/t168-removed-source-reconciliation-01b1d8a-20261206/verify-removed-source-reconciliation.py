@@ -105,6 +105,14 @@ def main() -> int:
             elif rows[row_id]["reviewer_disposition"] != MANIFEST["reviewerDispositionBeforeAddendum"]:
                 errors.append(f"reviewer disposition changed unexpectedly: {row_id}")
 
+    macrobenchmark_manifest = ROOT / Path(MANIFEST["macrobenchmarkEvidenceSupplementPath"]) / "manifest.json"
+    if not macrobenchmark_manifest.is_file():
+        errors.append("relocated benchmark evidence supplement is missing")
+    else:
+        macrobenchmark = json.loads(macrobenchmark_manifest.read_text(encoding="utf-8"))
+        if macrobenchmark["candidate"]["commit"] != candidate or macrobenchmark["candidate"]["tree"] != candidate_tree:
+            errors.append("relocated benchmark evidence is bound to a different candidate")
+
     if errors:
         print("errors=" + str(len(errors)))
         for error in errors:
@@ -115,7 +123,7 @@ def main() -> int:
         "tree=" + candidate_tree,
         "removed_paths=" + str(len(MANIFEST["sources"])),
         "hmac_reports=3/11 tests passed",
-        "benchmark_reports=none",
+        "macrobenchmarkSupplement=linked",
         "review_rows=2 remain Unresolved pending reviewer reassessment",
         "errors=0",
     )

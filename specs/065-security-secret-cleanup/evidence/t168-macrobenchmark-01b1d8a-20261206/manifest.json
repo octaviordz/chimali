@@ -1,0 +1,136 @@
+{
+  "schema": "chimali.t168.macrobenchmark-evidence.v1",
+  "supplementId": "t168-macrobenchmark-01b1d8a-20261206",
+  "candidate": {
+    "commit": "01b1d8ac76f4be3e93498b2fcd1b8f995861d1ca",
+    "tree": "5e9342d1a4030efc643a985853cf1d85e5bce902",
+    "captureRunId": "ed64c21a-7130-4c12-af91-1b949e1b8076"
+  },
+  "execution": {
+    "commit": "578688edc82e5b4427ee1fe6ffbf889bd6743a02",
+    "nonSpecDiffPathCountFromCandidate": 0,
+    "gradle": "9.6.0",
+    "androidGradlePlugin": "9.5.1",
+    "java": "21.0.10+1-b1163.105",
+    "command": ".\\gradlew.bat :macrobenchmark:connectedBenchmarkAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.macrobenchmark.CredentialListScrollBenchmark' --no-configuration-cache --console=plain",
+    "exitCode": 0,
+    "buildSuccessful": true
+  },
+  "device": {
+    "serial": "2ac6876",
+    "model": "Mi A2",
+    "brand": "xiaomi",
+    "device": "jasmine_sprout",
+    "apiLevel": 29,
+    "release": "10",
+    "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys"
+  },
+  "build": {
+    "targetPackage": "com.chimali.benchmark",
+    "instrumentationPackage": "com.chimali.macrobenchmark",
+    "targetVariant": "benchmark",
+    "targetReleaseDerived": true,
+    "targetR8MinificationTaskExecuted": true,
+    "targetDebugSigned": true,
+    "compilationMode": "Ignore",
+    "startupMode": "COLD",
+    "iterations": 5,
+    "syntheticCredentialCount": 12,
+    "performanceThresholdDefined": false,
+    "appApk": {
+      "sizeBytes": 62875980,
+      "sha256": "d15b068d6ba6349068c8fabcf803202f985b09618f5ec1408b02a505ad6d03fd"
+    },
+    "macrobenchmarkApk": {
+      "sizeBytes": 55331899,
+      "sha256": "54c214483e21ea04e61a6fb548c321c0af87d5defd83b13f0da4d6b7d364cbf5"
+    }
+  },
+  "sourceBindings": [
+    {
+      "path": "macrobenchmark/src/main/kotlin/com/chimali/macrobenchmark/CredentialListScrollBenchmark.kt",
+      "sha256": "b7be8cb1fc9f1750a17ea08e5ce1a53eab26428ead0957062e9ec7c83c25f36f"
+    },
+    {
+      "path": "macrobenchmark/build.gradle.kts",
+      "sha256": "a50fb5d3ad04fbe007f43c290262397dd13ac482d323a2548ed78741c97d7fdc"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "fe3060c492969a96ea0f162336a83d0e22a0a3739c755f80c61db62c8c33a31a"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "sha256": "2e3a654f37e04fcb54d5b3640ca924436005306b3a504303b9df7eddb5f33d34"
+    }
+  ],
+  "result": {
+    "report": {
+      "path": "TEST-Mi-A2-10.xml",
+      "sha256": "b857726fa0ee28824334e918616472f26374cfc4cecd39c9f88e055dc61aef8f",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "benchmarkData": {
+      "path": "benchmarkData.json",
+      "sha256": "9e850ead24ccf4c196e1fde5da9fa47c2d2cc6cf5701cdb5da72ead213f5d64e"
+    },
+    "metricsText": {
+      "path": "benchmark-metrics.txt",
+      "sha256": "4b13c2e5422ab3e9214c4539f7b03684b18d85ab62af77019fb1d915a62640e4"
+    },
+    "frameCount": {
+      "runs": [187.0, 181.0, 156.0, 152.0, 157.0],
+      "median": 157.0,
+      "minimum": 152.0,
+      "maximum": 187.0
+    },
+    "frameDurationCpuMs": {
+      "P50": 8.917031,
+      "P90": 17.6995624,
+      "P95": 25.8463752,
+      "P99": 252.78392272
+    },
+    "perfettoTraces": [
+      {
+        "path": "CredentialListScrollBenchmark_scrollCredentialList_iter000_2026-12-06-17-56-20.perfetto-trace",
+        "sizeBytes": 2297221,
+        "sha256": "b9c3577c199a4411893280438b62df7820a98e62cb9b5571da1ff9af78cebb1c"
+      },
+      {
+        "path": "CredentialListScrollBenchmark_scrollCredentialList_iter001_2026-12-06-17-56-50.perfetto-trace",
+        "sizeBytes": 2223714,
+        "sha256": "bc5c7af911fbcb355874baeb654d80ed7dbb7e8e98afc2bb6d1073b13befcfe1"
+      },
+      {
+        "path": "CredentialListScrollBenchmark_scrollCredentialList_iter002_2026-12-06-17-57-18.perfetto-trace",
+        "sizeBytes": 2503562,
+        "sha256": "314e6a1cb3077432ca41db3bf164935c70939f5224b06f5b7ded1258b68adb4d"
+      },
+      {
+        "path": "CredentialListScrollBenchmark_scrollCredentialList_iter003_2026-12-06-17-57-47.perfetto-trace",
+        "sizeBytes": 2275858,
+        "sha256": "583f8795ded0450afd45edbc1419321ce9b8a28fa5f1c8ba05411fcdf5c1c039"
+      },
+      {
+        "path": "CredentialListScrollBenchmark_scrollCredentialList_iter004_2026-12-06-17-58-17.perfetto-trace",
+        "sizeBytes": 2237062,
+        "sha256": "12361ee1037d1c22172ebea6c93dbf886951746ff06536d9df202f98f223bfab"
+      }
+    ]
+  },
+  "postRunPackageCheck": "post-run-package-check.txt",
+  "reviewResponsePath": "specs/065-security-secret-cleanup/evidence/t168-independent-review-response-01b1d8a-20261206/t168-independent-review-response-completed.csv",
+  "reviewRowId": "U-FIDO-CREDENTIAL-LIST-MACROBENCHMARK-RENDER-BOUNDARY-001",
+  "reviewerDispositionBeforeAddendum": "Unresolved",
+  "scopeLimits": [
+    "Single physical API 29 device",
+    "No performance pass/fail threshold was defined",
+    "No Compose/IME/heap-retention or zeroization claim",
+    "No API 35 or OEM-wide claim",
+    "No production signing claim",
+    "No canonical capture or candidate review disposition is changed"
+  ]
+}

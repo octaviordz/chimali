@@ -49,6 +49,7 @@
     }
   ],
   "reviewResponsePath": "specs/065-security-secret-cleanup/evidence/t168-independent-review-response-01b1d8a-20261206/t168-independent-review-response-completed.csv",
+  "macrobenchmarkEvidenceSupplementPath": "specs/065-security-secret-cleanup/evidence/t168-macrobenchmark-01b1d8a-20261206/",
   "reviewerDispositionBeforeAddendum": "Unresolved",
   "scopeLimits": [
     "No live CTAP2/HID interoperability claim",
