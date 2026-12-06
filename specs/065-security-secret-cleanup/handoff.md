@@ -1035,6 +1035,13 @@ Have the independent reviewer review the exact candidate `9ff951cd...`, all 347 
 - Added semantic verification for the API 29 and API 35 clipboard manifests: both must bind to candidate `9321715` and its tree, every packet receipt must resolve within the manifest directory and match its packet digest, and each run must use a recognized controller/classifier digest. Added five positive/negative unit cases covering valid evidence, changed candidate identity, altered receipt digest, path escape and unknown controller hash.
 - Refreshed the API 29 manifest and packet checksum indexes. `test_clipboard_manifest_verifier.py` passes all five tests; candidate packet verification passes with 7,129 files and zero errors; candidate source inventory verification passes with 731 files / 637 usages and zero errors. The 9321715 reviewer response remains pending, so T168 remains open.
 
+## T168 implementation continuation — stale vault detail fetch (2026-12-05)
+
+- Found a sensitive ownership leak in `VaultViewModel.decryptItem`: when `getItems(null)` returned after the selected detail was dismissed, the generation check returned before taking ownership of and clearing the fetched `VaultItem` buffers.
+- The stale-result path now erases every fetched item's title, payload and CRDT buffers before returning. Errors from an obsolete request no longer overwrite current detail state.
+- Added a delayed-fetch regression to `VaultDetailOwnershipTest`; the focused parameterized test class passed for all three vault item types.
+- This source change is after candidate `9321715`; the existing 9321715 packet and its pending reviewer response do not cover it. Next: commit/freeze this implementation, refresh exact-candidate capture and inventory/evidence, then issue a new candidate-bound reviewer packet. T168 remains open.
+
 ## T168 continuation — API 35 clipboard replacement follow-up (2026-12-05)
 
 - Current evidence worktree: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`; candidate source remains `93217150a2639b59cfc425922eb9e28996c28bf0` / tree `ff52d8c8c27220b4bf4e83778bf36a0fea4824b5`.

@@ -274,12 +274,17 @@ class VaultViewModel(
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, errorMessage = null) }
             val stored = vaultService.getItems(null)
-            if (generation != detailGeneration) return@launch
             if (stored is Outcome.Error) {
-                _state.update { it.copy(isLoading = false, errorMessage = SAFE_VAULT_ERROR_MESSAGE) }
+                if (generation == detailGeneration) {
+                    _state.update { it.copy(isLoading = false, errorMessage = SAFE_VAULT_ERROR_MESSAGE) }
+                }
                 return@launch
             }
             val fetchedItems = (stored as Outcome.Success).data
+            if (generation != detailGeneration) {
+                fetchedItems.forEach(VaultItem::clearMemory)
+                return@launch
+            }
             var transferredItem: VaultItem? = null
             try {
                 if (generation != detailGeneration) return@launch

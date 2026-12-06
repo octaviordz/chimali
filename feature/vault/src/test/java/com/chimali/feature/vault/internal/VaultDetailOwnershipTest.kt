@@ -97,6 +97,39 @@ class VaultDetailOwnershipTest(
         }
 
     @Test
+    fun lateFetchedItemsAreErasedAfterDismissalBeforeDecryption() =
+        runTest {
+            val gate = CompletableDeferred<Unit>()
+            val fetchedItem =
+                VaultItem(
+                    identity,
+                    type,
+                    "late title".toCharArray(),
+                    byteArrayOf(1, 2, 3),
+                    byteArrayOf(4, 5),
+                    "created",
+                    "modified",
+                    null,
+                    identity,
+                )
+            coEvery { service.getItems(null) } coAnswers {
+                gate.await()
+                Outcome.Success(listOf(fetchedItem))
+            }
+
+            vm.processIntent(VaultIntent.DecryptItem(identity))
+            runCurrent()
+            vm.processIntent(VaultIntent.ClearSelectedItem)
+            gate.complete(Unit)
+            advanceUntilIdle()
+
+            assertTrue(fetchedItem.title.all { it == '\u0000' })
+            assertTrue(fetchedItem.payload.all { it == 0.toByte() })
+            assertTrue(fetchedItem.crdtState.all { it == 0.toByte() })
+            assertNull(vm.state.value.selectedItem)
+        }
+
+    @Test
     fun deliveredDetailsAreErasedOnClearAndViewModelDisposal() =
         runTest {
             val gate = CompletableDeferred(Unit)
