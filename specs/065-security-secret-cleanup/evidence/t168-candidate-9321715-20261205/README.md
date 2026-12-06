@@ -20,10 +20,11 @@ The capture also retained the known post-workload cleanup warning: `run-as: unkn
 
 ## Candidate-specific runtime evidence
 
-- `heap-api29-20261205/`: five successful exact-candidate synthetic heap cohorts on the physical Mi A2/API 29, with 20 HPROFs analyzed. Positive control rooted in every dump; no strongly rooted target marker at disposal/deletion or terminal checkpoints. Unrooted hits remain. The API 35 attempt is incomplete and explicitly recorded in the manifest.
+- heap-api29-20261205/: five successful exact-candidate synthetic heap cohorts on the physical Mi A2/API 29, with 20 HPROFs analyzed. Positive control rooted in every dump; no strongly rooted target marker at disposal/deletion or terminal checkpoints. Unrooted hits remain.
+- heap-api35-20261205/: four successful synthetic cohorts (vault deletion, passkey, vault detail, password/card) across 15 checkpoints on API 35 ATD. Passkey attempts 1 and 2 crashed during startup; retry 3 passed. Mnemonic disposal remains incomplete.
 - `clipboard-api29-20261205/`: exact-candidate scheduled cleanup, ordinary process termination, and force-stop observations on the physical Mi A2/API 29. Scheduled cleanup was observed absent; process termination left the synthetic marker past 30 seconds; force-stop cleanup remains Unverified. Observer cleanup was verified.
 - `clipboard-api35-attempt-20261205/`: an attempted API 35 ATD cohort that did not produce a valid target publication receipt. The target activity ANR'd and observer instrumentation crashed. One persisted metadata-only observation reported absent, but a subsequent ownership-checked clear retry had no receipt; publication and final cleanup are not established. The audit packages were uninstalled. Treat API 35 clipboard behavior as Unverified.
-- Raw HPROFs, marker dictionaries, capture summaries and controller output remain outside Git in restricted local directories. The included evidence is sanitized. API 35 heap/clipboard, production R8/signing, other OEMs, native/provider/storage erasure and hosted integration remain unverified.
+- Raw HPROFs, marker dictionaries, capture summaries and controller output remain outside Git in restricted local directories. The included evidence is sanitized. API 35 heap coverage is limited to four synthetic cohorts on one emulator; mnemonic disposal remains incomplete and clipboard behavior remains Unverified. Production R8/signing, other OEMs, native/provider/storage erasure and hosted integration remain unverified.
 
 ## Scope and open items
 

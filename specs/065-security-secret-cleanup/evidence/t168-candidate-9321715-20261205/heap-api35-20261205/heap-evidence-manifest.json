@@ -1,0 +1,1379 @@
+{
+  "schema_version": 1,
+  "candidate": {
+    "commit": "93217150a2639b59cfc425922eb9e28996c28bf0",
+    "tree": "ff52d8c8c27220b4bf4e83778bf36a0fea4824b5"
+  },
+  "device": {
+    "serial": "emulator-5554",
+    "model": "Android ATD built for x86_64",
+    "api_level": 35,
+    "android_release": "15",
+    "build_fingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys"
+  },
+  "collector": {
+    "path": "tools/security/run-heap-capture.ps1",
+    "sha256": "4ee0ee9b35c3a63dfbe8c468ac0f8b949b9bc0aaec78259a5bf41d796ac1f462"
+  },
+  "test_source": {
+    "path": "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt",
+    "sha256": "370f79fe621baa207690b4e98166b01ebb49da7bd4bf8e22396b9197c1659c2c"
+  },
+  "target_apk_sha256": "ac7b1c3cf0e1287d828b8c6638c61965b9f0078121ce99e06ef652055bb8c5ce",
+  "test_apk_sha256": "15f90e7276516c941af4eadcf2c532af7bb74b6df79f8b2f0dac338e979857f6",
+  "analysis_tool": {
+    "library": "LeakCanary Shark 2.14",
+    "source": {
+      "path": "tools/security/HeapMarkerInspector.java",
+      "sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22"
+    },
+    "compiled_class_sha256": "403b5b6870d569b4aea93645badc47eafc8f303a183471449ecd9e87963685ff",
+    "behavior": "Exact synthetic marker search in String, char[], and byte[] plus reachability from recorded GC roots. Marker values are not included."
+  },
+  "successful_runs": [
+    {
+      "run_id": "932-api35-vault-delete-retry1-20261205",
+      "cohort": "synthetic vault repository delete",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultRepositoryDeleteClearsSyntheticReturnedStateOwners",
+      "instrumentation_result": "OK (1 test)",
+      "elapsed_seconds": 470.24,
+      "target_pid": "24768",
+      "cleanup_errors": [],
+      "marker_dictionary_sha256": "26c39e4f4d381b6f6b917f0a3fb8a1771d1df2f4f5a1ccb2463c0a43aadbd25e",
+      "capture_summary_sha256": "53b5552089df03124d6daf9446ce91c611fb3ae1816f81f5e6e6736d829e5f09",
+      "instrumentation_log_sha256": "21c19fe76cde84df34ac89b686733600fdf1b4eef2f6110ac1041256060c1d9b",
+      "checkpoints": [
+        {
+          "name": "baseline",
+          "hprof": {
+            "file": "932-api35-vault-delete-retry1-20261205_baseline.hprof",
+            "bytes": 42380534,
+            "sha256": "f036996fbbc817445173241e3c4dba2993d701db1b486a98a2d3f0b5d9734a6c"
+          },
+          "analysis": {
+            "file": "932-api35-vault-delete-retry1-20261205_baseline.hprof.heap-analysis.txt",
+            "sha256": "5f4eac2afe4ae511dbec98f379bfb927e5d06cfdda0f9fcfc635a9571cd87a2e"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 4,
+              "kind": "positive-control",
+              "hits": 3,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 9,
+          "target_marker_rooted_total": 0,
+          "positive_control_hits": 3,
+          "positive_control_rooted": 2
+        },
+        {
+          "name": "active",
+          "hprof": {
+            "file": "932-api35-vault-delete-retry1-20261205_active.hprof",
+            "bytes": 43473086,
+            "sha256": "c786ede928e00af27c63b487f2235c32d1ed0d3169dcf1d4b1d8efa39afee4f0"
+          },
+          "analysis": {
+            "file": "932-api35-vault-delete-retry1-20261205_active.hprof.heap-analysis.txt",
+            "sha256": "3e882d0c2a7e1971d5a421c19b26ee623d47896d8ccc7c68d9f14b1e5527b53e"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 6,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 5,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 4,
+              "kind": "positive-control",
+              "hits": 2,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 18,
+          "target_marker_rooted_total": 3,
+          "positive_control_hits": 2,
+          "positive_control_rooted": 2
+        },
+        {
+          "name": "deleted",
+          "hprof": {
+            "file": "932-api35-vault-delete-retry1-20261205_deleted.hprof",
+            "bytes": 44526242,
+            "sha256": "9246b84f2f1f809b696b7afe2617500d3e1f4a035632d9bf4e9b2d4369688124"
+          },
+          "analysis": {
+            "file": "932-api35-vault-delete-retry1-20261205_deleted.hprof.heap-analysis.txt",
+            "sha256": "1ccd790d2530f305432499b43c6999a6bfe67a4c26a2a851f95174a6428480f4"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 7,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 4,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 4,
+              "kind": "positive-control",
+              "hits": 2,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 17,
+          "target_marker_rooted_total": 0,
+          "positive_control_hits": 2,
+          "positive_control_rooted": 2
+        },
+        {
+          "name": "terminal",
+          "hprof": {
+            "file": "932-api35-vault-delete-retry1-20261205_terminal.hprof",
+            "bytes": 42963565,
+            "sha256": "f60c993f237729601b52776b661d531382a72ffe4c4b6b689536ffc4f5fd6cba"
+          },
+          "analysis": {
+            "file": "932-api35-vault-delete-retry1-20261205_terminal.hprof.heap-analysis.txt",
+            "sha256": "8819166e3b68049f4983ae95ce4c010501af9785fdfbddcc7b6e5d79b420d938"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 4,
+              "kind": "positive-control",
+              "hits": 2,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 0,
+          "target_marker_rooted_total": 0,
+          "positive_control_hits": 2,
+          "positive_control_rooted": 2
+        }
+      ]
+    },
+    {
+      "run_id": "932-api35-passkey-retry3-20261205",
+      "cohort": "synthetic passkey identity disposal",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners",
+      "instrumentation_result": "OK (1 test)",
+      "elapsed_seconds": 279.782,
+      "target_pid": "25622",
+      "cleanup_errors": [],
+      "marker_dictionary_sha256": "b29c2795212f40407b335cfb992b170e2365c3b0e4d8a3c71e42d6681acec46f",
+      "capture_summary_sha256": "3d2c1c0935b14176c7afc22f1f0135d040ea89aa4757b3d95c84bd15deadd897",
+      "instrumentation_log_sha256": "3987ade9c9c5bd9c161f1ccc8fecd30024b2a3cd0e5d97905be56ea044b83d6d",
+      "checkpoints": [
+        {
+          "name": "baseline",
+          "hprof": {
+            "file": "932-api35-passkey-retry3-20261205_baseline.hprof",
+            "bytes": 41561845,
+            "sha256": "b560f2b3c551a7a7471d1d2cb15ba5369d4af6816704952ddb40781839f59e47"
+          },
+          "analysis": {
+            "file": "932-api35-passkey-retry3-20261205_baseline.hprof.heap-analysis.txt",
+            "sha256": "7747dabde8e6d0fec2255c93ec13769aa1bfb4e390861f27fc1df9ef3411c69d"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 4,
+              "kind": "synthetic-text-4",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 5,
+              "kind": "synthetic-text-5",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 6,
+              "kind": "positive-control",
+              "hits": 3,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 0,
+          "target_marker_rooted_total": 0,
+          "positive_control_hits": 3,
+          "positive_control_rooted": 2
+        },
+        {
+          "name": "active",
+          "hprof": {
+            "file": "932-api35-passkey-retry3-20261205_active.hprof",
+            "bytes": 42047352,
+            "sha256": "072f7f089e593f839df123a82d018e623df7edd73a6224caa3ff905782f227c5"
+          },
+          "analysis": {
+            "file": "932-api35-passkey-retry3-20261205_active.hprof.heap-analysis.txt",
+            "sha256": "f1304c63baf2a646931d9c92e75fc640d03b667ec44ede4ba7b664c493b9f7de"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 5,
+              "strongly_rooted": 2
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 4,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 4,
+              "kind": "synthetic-text-4",
+              "hits": 15,
+              "strongly_rooted": 3
+            },
+            {
+              "ordinal": 5,
+              "kind": "synthetic-text-5",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 6,
+              "kind": "positive-control",
+              "hits": 3,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 38,
+          "target_marker_rooted_total": 8,
+          "positive_control_hits": 3,
+          "positive_control_rooted": 2
+        },
+        {
+          "name": "terminal",
+          "hprof": {
+            "file": "932-api35-passkey-retry3-20261205_terminal.hprof",
+            "bytes": 42278856,
+            "sha256": "4e5dd07bc289c0cbb783c553525668a3d4c3bfaad0060252811557a916acdbc2"
+          },
+          "analysis": {
+            "file": "932-api35-passkey-retry3-20261205_terminal.hprof.heap-analysis.txt",
+            "sha256": "9f0313010670faded050fc6c3e208e186377f8034bcf34ef4efb2fe960a21e21"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 4,
+              "kind": "synthetic-text-4",
+              "hits": 14,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 5,
+              "kind": "synthetic-text-5",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 6,
+              "kind": "positive-control",
+              "hits": 3,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 32,
+          "target_marker_rooted_total": 0,
+          "positive_control_hits": 3,
+          "positive_control_rooted": 2
+        }
+      ]
+    },
+    {
+      "run_id": "932-api35-vault-detail-retry1-20261205",
+      "cohort": "synthetic vault detail disposal",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultDetailDisposalClearsSyntheticNoteAndStoredItemOwners",
+      "instrumentation_result": "OK (1 test)",
+      "elapsed_seconds": 301.917,
+      "target_pid": "25868",
+      "cleanup_errors": [],
+      "marker_dictionary_sha256": "442e2b905a2d8cf44df1ce7a363bd669afe7da8f6ee4326ad0351de8665747da",
+      "capture_summary_sha256": "08deacf9d6a84bf5e9094a6fc4db69797fae953fb900055e9e9c28af9544087f",
+      "instrumentation_log_sha256": "578e11e4f47e8f13ff0bd003f1a9d4c6bde3a6b4d8e3b2cb6180da6104022541",
+      "checkpoints": [
+        {
+          "name": "baseline",
+          "hprof": {
+            "file": "932-api35-vault-detail-retry1-20261205_baseline.hprof",
+            "bytes": 41545630,
+            "sha256": "4ba7d4dd3a01d30edaaf6a31f5ddf5fdf9cea8e62cf128f638a46c0a75944109"
+          },
+          "analysis": {
+            "file": "932-api35-vault-detail-retry1-20261205_baseline.hprof.heap-analysis.txt",
+            "sha256": "fdb9c06884597cb1efe03348a70bbb574a0613a27dda8f9a852be948ebe16606"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 4,
+              "kind": "synthetic-text-4",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 5,
+              "kind": "synthetic-text-5",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 6,
+              "kind": "synthetic-text-6",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 7,
+              "kind": "synthetic-text-7",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 8,
+              "kind": "positive-control",
+              "hits": 3,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 0,
+          "target_marker_rooted_total": 0,
+          "positive_control_hits": 3,
+          "positive_control_rooted": 2
+        },
+        {
+          "name": "active",
+          "hprof": {
+            "file": "932-api35-vault-detail-retry1-20261205_active.hprof",
+            "bytes": 41878232,
+            "sha256": "831870aadb35d1f7ab08ca91b121b7f52e6446c23610e064131adbc77f8808e6"
+          },
+          "analysis": {
+            "file": "932-api35-vault-detail-retry1-20261205_active.hprof.heap-analysis.txt",
+            "sha256": "8bb9bb77e7961049559b13f1cca7000704fdad9ed7a534229bb5d6cba62c6cdb"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 4,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 4,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 4,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 4,
+              "kind": "synthetic-text-4",
+              "hits": 4,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 5,
+              "kind": "synthetic-text-5",
+              "hits": 4,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 6,
+              "kind": "synthetic-text-6",
+              "hits": 4,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 7,
+              "kind": "synthetic-text-7",
+              "hits": 4,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 8,
+              "kind": "positive-control",
+              "hits": 3,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 28,
+          "target_marker_rooted_total": 7,
+          "positive_control_hits": 3,
+          "positive_control_rooted": 2
+        },
+        {
+          "name": "disposed",
+          "hprof": {
+            "file": "932-api35-vault-detail-retry1-20261205_disposed.hprof",
+            "bytes": 42091909,
+            "sha256": "34997ac9d3f9e2257e3e53c7ec4401742db63ce0babdb150c32eba99703f6a76"
+          },
+          "analysis": {
+            "file": "932-api35-vault-detail-retry1-20261205_disposed.hprof.heap-analysis.txt",
+            "sha256": "7aea89f0e08df9d5fb6ad305f90f683eeb44bce4a14db4703458eb253c165d60"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 4,
+              "kind": "synthetic-text-4",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 5,
+              "kind": "synthetic-text-5",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 6,
+              "kind": "synthetic-text-6",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 7,
+              "kind": "synthetic-text-7",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 8,
+              "kind": "positive-control",
+              "hits": 3,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 21,
+          "target_marker_rooted_total": 0,
+          "positive_control_hits": 3,
+          "positive_control_rooted": 2
+        },
+        {
+          "name": "terminal",
+          "hprof": {
+            "file": "932-api35-vault-detail-retry1-20261205_terminal.hprof",
+            "bytes": 42228291,
+            "sha256": "68fbbe056ab1f9fb16ec66540ae479a441f5aefbafd4c552988a8c0294efdd9b"
+          },
+          "analysis": {
+            "file": "932-api35-vault-detail-retry1-20261205_terminal.hprof.heap-analysis.txt",
+            "sha256": "9cfe70824d7cc4a5f2b4d731f4a5c2fb470ce99f589bc647bad68086eca8e9b3"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 4,
+              "kind": "synthetic-text-4",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 5,
+              "kind": "synthetic-text-5",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 6,
+              "kind": "synthetic-text-6",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 7,
+              "kind": "synthetic-text-7",
+              "hits": 3,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 8,
+              "kind": "positive-control",
+              "hits": 3,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 21,
+          "target_marker_rooted_total": 0,
+          "positive_control_hits": 3,
+          "positive_control_rooted": 2
+        }
+      ]
+    },
+    {
+      "run_id": "932-api35-vault-payload-retry1-20261205",
+      "cohort": "synthetic password/card payload disposal",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultPasswordAndCardDisposalClearsSyntheticPayloadOwners",
+      "instrumentation_result": "OK (1 test)",
+      "elapsed_seconds": 404.608,
+      "target_pid": "26095",
+      "cleanup_errors": [],
+      "marker_dictionary_sha256": "c50ad1c3b7dfbcc9a8ba618f81b0f6e47239297dacab32ed6b5770f1d9d0137e",
+      "capture_summary_sha256": "f9c18480f235038da22b81ffc07cf096a0fe63a6617ef85ae6a762f9497bb2e4",
+      "instrumentation_log_sha256": "e2bd44e8b74d09e7bcb5ccab5caa12119b16cee3a5b31f93b6c1c52dde464b41",
+      "checkpoints": [
+        {
+          "name": "baseline",
+          "hprof": {
+            "file": "932-api35-vault-payload-retry1-20261205_baseline.hprof",
+            "bytes": 41576641,
+            "sha256": "fa0915b1e5d94fa1dcb44218d2c921118678d11c0c517128b670a546c37fbc60"
+          },
+          "analysis": {
+            "file": "932-api35-vault-payload-retry1-20261205_baseline.hprof.heap-analysis.txt",
+            "sha256": "ff48dd64fdbad6fd68797b28e2d1553f38e77c3f6dcc65adfa026ef4701d1056"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 4,
+              "kind": "synthetic-text-4",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 5,
+              "kind": "synthetic-text-5",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 6,
+              "kind": "synthetic-text-6",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 7,
+              "kind": "synthetic-text-7",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 8,
+              "kind": "synthetic-text-8",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 9,
+              "kind": "synthetic-text-9",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 10,
+              "kind": "synthetic-text-10",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 11,
+              "kind": "synthetic-text-11",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 12,
+              "kind": "synthetic-text-12",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 13,
+              "kind": "synthetic-text-13",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 14,
+              "kind": "synthetic-text-14",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 15,
+              "kind": "synthetic-text-15",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 16,
+              "kind": "synthetic-text-16",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 17,
+              "kind": "synthetic-text-17",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 18,
+              "kind": "synthetic-text-18",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 19,
+              "kind": "synthetic-text-19",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 20,
+              "kind": "synthetic-text-20",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 21,
+              "kind": "synthetic-text-21",
+              "hits": 0,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 22,
+              "kind": "positive-control",
+              "hits": 3,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 0,
+          "target_marker_rooted_total": 0,
+          "positive_control_hits": 3,
+          "positive_control_rooted": 2
+        },
+        {
+          "name": "active",
+          "hprof": {
+            "file": "932-api35-vault-payload-retry1-20261205_active.hprof",
+            "bytes": 41990613,
+            "sha256": "bca764fc0152c9bfdf94e4546f94735a357ecd9735dd24ddc561a6fa8a8a1147"
+          },
+          "analysis": {
+            "file": "932-api35-vault-payload-retry1-20261205_active.hprof.heap-analysis.txt",
+            "sha256": "e20bdea673788df8965b8c451b0190728a4499d365aa3a4223e14add0c699753"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 4,
+              "kind": "synthetic-text-4",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 5,
+              "kind": "synthetic-text-5",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 6,
+              "kind": "synthetic-text-6",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 7,
+              "kind": "synthetic-text-7",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 8,
+              "kind": "synthetic-text-8",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 9,
+              "kind": "synthetic-text-9",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 10,
+              "kind": "synthetic-text-10",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 11,
+              "kind": "synthetic-text-11",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 12,
+              "kind": "synthetic-text-12",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 13,
+              "kind": "synthetic-text-13",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 14,
+              "kind": "synthetic-text-14",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 15,
+              "kind": "synthetic-text-15",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 16,
+              "kind": "synthetic-text-16",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 17,
+              "kind": "synthetic-text-17",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 18,
+              "kind": "synthetic-text-18",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 19,
+              "kind": "synthetic-text-19",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 20,
+              "kind": "synthetic-text-20",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 21,
+              "kind": "synthetic-text-21",
+              "hits": 7,
+              "strongly_rooted": 1
+            },
+            {
+              "ordinal": 22,
+              "kind": "positive-control",
+              "hits": 3,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 147,
+          "target_marker_rooted_total": 21,
+          "positive_control_hits": 3,
+          "positive_control_rooted": 2
+        },
+        {
+          "name": "disposed",
+          "hprof": {
+            "file": "932-api35-vault-payload-retry1-20261205_disposed.hprof",
+            "bytes": 42214782,
+            "sha256": "280a88c31692dffdb4827c9fc12940b9173d36d5d5782e281990c235c784e2e3"
+          },
+          "analysis": {
+            "file": "932-api35-vault-payload-retry1-20261205_disposed.hprof.heap-analysis.txt",
+            "sha256": "2f18a3d1f709f63bbc9836b3d0c86c25e20e547f26890d47e29872b78fb5e08d"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 4,
+              "kind": "synthetic-text-4",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 5,
+              "kind": "synthetic-text-5",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 6,
+              "kind": "synthetic-text-6",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 7,
+              "kind": "synthetic-text-7",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 8,
+              "kind": "synthetic-text-8",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 9,
+              "kind": "synthetic-text-9",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 10,
+              "kind": "synthetic-text-10",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 11,
+              "kind": "synthetic-text-11",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 12,
+              "kind": "synthetic-text-12",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 13,
+              "kind": "synthetic-text-13",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 14,
+              "kind": "synthetic-text-14",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 15,
+              "kind": "synthetic-text-15",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 16,
+              "kind": "synthetic-text-16",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 17,
+              "kind": "synthetic-text-17",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 18,
+              "kind": "synthetic-text-18",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 19,
+              "kind": "synthetic-text-19",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 20,
+              "kind": "synthetic-text-20",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 21,
+              "kind": "synthetic-text-21",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 22,
+              "kind": "positive-control",
+              "hits": 3,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 126,
+          "target_marker_rooted_total": 0,
+          "positive_control_hits": 3,
+          "positive_control_rooted": 2
+        },
+        {
+          "name": "terminal",
+          "hprof": {
+            "file": "932-api35-vault-payload-retry1-20261205_terminal.hprof",
+            "bytes": 42382367,
+            "sha256": "dc5b858f502680a1a9a341dda270eaaafb71048eb23cdf2621190314faa1af43"
+          },
+          "analysis": {
+            "file": "932-api35-vault-payload-retry1-20261205_terminal.hprof.heap-analysis.txt",
+            "sha256": "a58e00b28f71f6b7126f32ac25e2d9b2d869ed6d17e3a51670659feb725d0385"
+          },
+          "marker_results": [
+            {
+              "ordinal": 1,
+              "kind": "synthetic-text-1",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 2,
+              "kind": "synthetic-text-2",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 3,
+              "kind": "synthetic-text-3",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 4,
+              "kind": "synthetic-text-4",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 5,
+              "kind": "synthetic-text-5",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 6,
+              "kind": "synthetic-text-6",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 7,
+              "kind": "synthetic-text-7",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 8,
+              "kind": "synthetic-text-8",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 9,
+              "kind": "synthetic-text-9",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 10,
+              "kind": "synthetic-text-10",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 11,
+              "kind": "synthetic-text-11",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 12,
+              "kind": "synthetic-text-12",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 13,
+              "kind": "synthetic-text-13",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 14,
+              "kind": "synthetic-text-14",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 15,
+              "kind": "synthetic-text-15",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 16,
+              "kind": "synthetic-text-16",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 17,
+              "kind": "synthetic-text-17",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 18,
+              "kind": "synthetic-text-18",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 19,
+              "kind": "synthetic-text-19",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 20,
+              "kind": "synthetic-text-20",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 21,
+              "kind": "synthetic-text-21",
+              "hits": 6,
+              "strongly_rooted": 0
+            },
+            {
+              "ordinal": 22,
+              "kind": "positive-control",
+              "hits": 3,
+              "strongly_rooted": 2
+            }
+          ],
+          "target_marker_hit_total": 126,
+          "target_marker_rooted_total": 0,
+          "positive_control_hits": 3,
+          "positive_control_rooted": 2
+        }
+      ]
+    }
+  ],
+  "incomplete_runs": [
+    {
+      "run_id": "932-api35-mnemonic-20261205",
+      "cohort": "synthetic mnemonic activity disposal",
+      "result": "initial process crash before checkpoints",
+      "checkpoint_count": 0,
+      "partial_checkpoints": [],
+      "capture_summary_sha256": "8431d85aa4f4f5e769cafa990a8670fffc5c4ebe562316bdfbea739eb77b2dc5",
+      "instrumentation_log_sha256": "f3ca40e0a3bf20eaf9ab861db129a85ecafc52160588fc2089c7bb0239bc1d94",
+      "cleanup_errors": []
+    },
+    {
+      "run_id": "932-api35-mnemonic-retry1-20261205",
+      "cohort": "synthetic mnemonic activity disposal",
+      "result": "collector timeout after baseline and derivation; test incomplete",
+      "checkpoint_count": 2,
+      "partial_checkpoints": [
+        {
+          "file": "932-api35-mnemonic-retry1-20261205_baseline.hprof",
+          "bytes": 41650360,
+          "sha256": "939ba002d743dabf71178d6b9dc61a8cf0a945fbbd7022f595b762864556110b"
+        },
+        {
+          "file": "932-api35-mnemonic-retry1-20261205_derivation.hprof",
+          "bytes": 42816317,
+          "sha256": "eb409f517aed24bc790e732cf525487b67055360f374b0f85413eef18280aa09"
+        }
+      ],
+      "capture_summary_sha256": "59a9c6b417c4853916c5c77dec6531feeaf868854d10a8d32e324da0ed418808",
+      "instrumentation_log_sha256": "22773f295e4b28c19d14eb6c3b574f28a56d44051479f2aaa9e6cacd254de9ff",
+      "cleanup_errors": []
+    },
+    {
+      "run_id": "932-api35-mnemonic-retry2-20261205",
+      "cohort": "synthetic mnemonic activity disposal",
+      "result": "TimeoutCancellationException awaiting a 30-second operation after baseline and derivation; test incomplete",
+      "checkpoint_count": 2,
+      "partial_checkpoints": [
+        {
+          "file": "932-api35-mnemonic-retry2-20261205_baseline.hprof",
+          "bytes": 41676644,
+          "sha256": "90f5d40a05bd0aae3d18412ca35379f6f86c189ae6e8592a79eca6adf952934f"
+        },
+        {
+          "file": "932-api35-mnemonic-retry2-20261205_derivation.hprof",
+          "bytes": 43027338,
+          "sha256": "d720e854c56fe0a175496682f3ac770572ab15d9c4a49d765ca147b5e1f9223e"
+        }
+      ],
+      "capture_summary_sha256": "a51962d6c3be67a4de906551a5cbbe597b5fc3a9ff77756a049d6e4feef8a847",
+      "instrumentation_log_sha256": "3898bcabc14dfb5fb49f187e3cbf26eb2b32a8d1148bfccf8adf70ed06daccf7",
+      "cleanup_errors": []
+    },
+    {
+      "run_id": "932-api35-passkey-retry1-20261205",
+      "cohort": "synthetic passkey identity disposal",
+      "result": "target app startup ANR / instrumentation process crash before checkpoints",
+      "checkpoint_count": 0,
+      "partial_checkpoints": [],
+      "capture_summary_sha256": "9194c54c4f5784afad7a8ebfd0a410db499f9d68add1491e10821008d515e73f",
+      "instrumentation_log_sha256": "f3ca40e0a3bf20eaf9ab861db129a85ecafc52160588fc2089c7bb0239bc1d94",
+      "cleanup_errors": []
+    },
+    {
+      "run_id": "932-api35-passkey-retry2-20261205",
+      "cohort": "synthetic passkey identity disposal",
+      "result": "target app startup ANR / instrumentation process crash before checkpoints",
+      "checkpoint_count": 0,
+      "partial_checkpoints": [],
+      "capture_summary_sha256": "f9ef532a90d64131cfb6949e1ab7a625e9abe2c48d4b027f65afe2b015c7dcb0",
+      "instrumentation_log_sha256": "e27594cd4813b0492d4372682dac041ed95893e4124b3173650e8542f75ea8ba",
+      "cleanup_errors": []
+    },
+    {
+      "run_id": "932-api35-mnemonic-retry3-20261205",
+      "cohort": "synthetic mnemonic activity disposal",
+      "result": "Instrumentation process crashed before the initial checkpoint on API 35 ATD after package precompilation.",
+      "checkpoint_count": 0,
+      "partial_checkpoints": [],
+      "capture_summary_sha256": "a2b3bd7bc5290b18e60aeaa82c54f6cac4184d3aea56326ad39dfe93db25ed46",
+      "instrumentation_log_sha256": "f3ca40e0a3bf20eaf9ab861db129a85ecafc52160588fc2089c7bb0239bc1d94",
+      "cleanup_errors": []
+    }
+  ],
+  "raw_evidence": {
+    "restricted_local_directory": "D:\\temp\\SEC065-heap-audit-candidate-9321715-20261205",
+    "raw_hprof_and_marker_values_in_git": false
+  },
+  "limitations": [
+    "Four passing synthetic heap cohorts on one API 35 AOSP ATD; no physical API 35 hardware or other OEM is represented.",
+    "The mnemonic activity-disposal cohort is incomplete on this ATD; no API 35 mnemonic disposal or terminal result is established.",
+    "Unrooted marker hits have unknown origin. A zero strongly rooted count does not prove byte-level zeroization, absence from unrooted heap memory, native/provider/OS/storage cleanup, production R8/signing, or physical-media erasure.",
+    "Results are limited to the test fixtures and heapAudit build; they do not establish release behavior."
+  ]
+}
