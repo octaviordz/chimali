@@ -2838,7 +2838,7 @@
       "source_set": "androidDeviceTest",
       "platform": "androidDevicetest",
       "disposition": "Relevant",
-      "rationale": "Android device-test source covers encrypted wallet recovery persistence/reconstruction, Android Keystore-backed wrapping, encrypted FIDO database create/reopen, synthetic credential signing, session fencing, and fixture cleanup. The exact candidate capture includes seven passing LocalProfileLifecycleTest cases on API 35 ATD; this is not physical-device or production R8 evidence.",
+      "rationale": "LocalProfileLifecycleTest uses isolated synthetic recovery/database files, Android Keystore-backed wrapping, and synthetic credential material. The a06 supplemental device reports pass seven cases on physical Mi A2/API 29 and API 35 ATD; see the exact-source evidence folder. This is Android device-test evidence, not production app R8/signing or proof of heap, native/provider, database page/WAL, or physical-media erasure.",
       "usage_ids": [
         "U-FIDO-LOCAL-PROFILE-DB-TEST-001"
       ]
@@ -22201,7 +22201,7 @@
       "usage_id": "U-FIDO-LOCAL-PROFILE-DB-TEST-001",
       "inventory_file": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
       "symbol": "LocalProfileLifecycleTest encrypted recovery persistence, database reopen, and key/session lifecycle checks",
-      "revision": "Candidate 2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce / tree e31e5db2b5642527429d2e9aa5380389d98a961f; exact candidate capture d7160b74-d02b-4149-8a40-a119394ddae7; API 35 ATD connected report hash-bound in the report-attribution audit",
+      "revision": "Candidate a06cf6400fae57c991cbf2a4be97ded66fce269f / tree aeed8e59a53375f9da513773564584bb4ac2cd26; supplemental connectedAndroidDeviceTest build eb625a7bd3a3e16a32fc7d3d3b64d08b694daeb4; reports on API 29 Mi A2 and API 35 ATD",
       "classification_ids": [
         "CLS-KEY-001",
         "CLS-KEY-003",
@@ -22231,23 +22231,25 @@
         "SQLite3MultipleCiphers native driver",
         "SQLDelight Fido2Database"
       ],
-      "ownership_transfer": "The device test owns synthetic recovery/database files and provider sessions; the Android Keystore and SQLite3MultipleCiphers native driver own their respective key operations. The exact-candidate API 35 ATD report records seven passing tests; provider/native memory and storage erasure are outside this result.",
+      "ownership_transfer": "The device test owns synthetic recovery/database files and provider sessions; Android Keystore and SQLite3MultipleCiphers own their respective key operations. The a06 supplement verifies seven test cases on each device; provider/native memory and persistent-storage erasure remain outside this evidence.",
       "purpose": "Android device-test source for encrypted local profile recovery, Android Keystore-backed key wrapping, encrypted FIDO database creation/reopen, synthetic signing, and session lifecycle behavior.",
       "persistence_restrictions": "Synthetic isolated files only; the test source asserts seed value is ciphertext and database lacks plain SQLite magic",
       "logging_restrictions": "Do not log root, derived key, credential/device identifiers or database contents; factory uses fixed failure labels",
       "acquisition_terminal_events": [
-        "Test fixture cleanup, provider clearSession and driver close; device artifact disposal/report provenance must be confirmed"
+        "Test finally blocks clear provider sessions, close database drivers, and remove test-owned files and aliases; afterward the FIDO2 test packages were absent on both devices. Internal platform/provider copies are not observed."
       ],
       "evidence_ids": [
-        "candidate-run/d7160b74-d02b-4149-8a40-a119394ddae7/reports/tests/feature/fido2/build/outputs/androidTest-results/connected/androidMain/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml",
-        "evidence/t168-candidate-2cf0a99-20261205/test-report-attribution-audit.json"
+        "evidence/t168-candidate-a06cf640-20261206/local-profile-device-api29-api35-20261207/README.md",
+        "evidence/t168-candidate-a06cf640-20261206/local-profile-device-api29-api35-20261207/api29-local-profile-lifecycle.xml",
+        "evidence/t168-candidate-a06cf640-20261206/local-profile-device-api29-api35-20261207/api35-local-profile-lifecycle.xml",
+        "evidence/t168-candidate-a06cf640-20261206/local-profile-device-api29-api35-20261207/local-profile-evidence-manifest.json"
       ],
       "finding_ids": [
         "SEC065-DB-005"
       ],
       "assessor": "Codex implementation review",
-      "date": "2026-12-05",
-      "status": "Exact-candidate API 35 ATD XML reports all seven LocalProfileLifecycleTest cases passing. Limited to synthetic Android test behavior; no production R8, physical device, heap/native/provider, or storage-erasure conclusion follows.",
+      "date": "2026-12-07",
+      "status": "Exact-source supplemental reports pass 7/7 on physical API 29 and API 35 ATD for synthetic recovery/database and selected session/signing lifecycle behavior. Not production R8, app ceremony, heap/native/provider, database page/WAL, or physical-media erasure evidence.",
       "revision_history": [
         {
           "preserved_revision": "78812e4d0a2d4ff422e03cd71611d6eb4ab4c57 + dirty exploratory worktree",
@@ -22257,6 +22259,18 @@
             "SEC065-DB-005 source wiring review"
           ],
           "preserved_on": "93217150a2639b59cfc425922eb9e28996c28bf0"
+        },
+        {
+          "preserved_revision": "Candidate 2cf0a99fd0a6cd834fa78d54af3f46afd49a9fce / exact capture d7160b74-d02b-4149-8a40-a119394ddae7",
+          "revision": "Candidate a06cf6400fae57c991cbf2a4be97ded66fce269f / supplemental device evidence",
+          "status": "API 29 Mi A2 and API 35 ATD reports pass seven cases each; synthetic device-test scope only.",
+          "evidence_ids": [
+            "evidence/t168-candidate-a06cf640-20261206/local-profile-device-api29-api35-20261207/README.md",
+            "evidence/t168-candidate-a06cf640-20261206/local-profile-device-api29-api35-20261207/api29-local-profile-lifecycle.xml",
+            "evidence/t168-candidate-a06cf640-20261206/local-profile-device-api29-api35-20261207/api35-local-profile-lifecycle.xml",
+            "evidence/t168-candidate-a06cf640-20261206/local-profile-device-api29-api35-20261207/local-profile-evidence-manifest.json"
+          ],
+          "preserved_on": "a06 exact-source LocalProfile device follow-up"
         }
       ]
     },

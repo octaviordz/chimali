@@ -1730,4 +1730,9 @@ The reviewer response is stored separately at `t168-independent-review-response-
 
 ### T168 candidate a06cf640 prior-review crosswalk — 2026-12-07
 
-`evidence/t168-candidate-a06cf640-20261206/prior-review-crosswalk-2456-to-a06-20261207/` maps all 348 usage IDs in the completed `2456a225` review to the blank `a06cf640` response template. Verification confirms 347 rows have identical packet-owned fields and the only changed field is the mnemonic heap-test source hash. Earlier dispositions are context only; every a06 row requires independent reassessment. The crosswalk does not alter the blank response template or assign dispositions.
+`evidence/t168-candidate-a06cf640-20261206/prior-review-crosswalk-2456-to-a06-20261207/` maps all 348 usage IDs in the completed `2456a225` review to the blank `a06cf640` response template. After exact-candidate inventory reconciliation, verification confirms 25 rows have audited inventory rationale/status updates and one row has a changed mnemonic test source hash; 322 rows have no packet-owned field differences. Earlier dispositions are context only; every a06 row requires independent reassessment. The crosswalk does not copy reviewer assertions or dispositions.
+
+
+### T168 candidate a06cf640 LocalProfile device evidence and inventory reconciliation — 2026-12-07
+
+`evidence/t168-candidate-a06cf640-20261206/local-profile-device-api29-api35-20261207/` records exact-source `LocalProfileLifecycleTest` results: 7/7 on the physical Mi A2/API 29 and 7/7 on API 35 ATD. It is supplemental to capture `4fb9a9c4`; its Android device-test build is not production app R8/signing or storage-erasure evidence. The same refresh corrects 25 stale candidate-template inventory rationale/status references against the candidate-bound inventory, updates the LocalProfile status with current reports, and leaves all 348 reviewer rows blank. The audit and verifier are `inventory-rationale-corrections.csv` and `verify-candidate-inventory-rationales.py`; the root historical inventory and prior reviewer response were not changed. Reviewer reassessment remains required.

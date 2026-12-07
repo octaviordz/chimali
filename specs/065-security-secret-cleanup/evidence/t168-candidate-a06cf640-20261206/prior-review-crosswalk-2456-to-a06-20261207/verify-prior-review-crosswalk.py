@@ -69,8 +69,13 @@ def main() -> None:
             source_changed.append(usage_id)
         if diffs:
             packet_owned_diff_rows.append(usage_id)
-    if source_changed != ["U-APP-MNEMONIC-LEAK-TEST-001"] or packet_owned_diff_rows != ["U-APP-MNEMONIC-LEAK-TEST-001"]:
-        raise ValueError("unexpected candidate packet delta")
+    if source_changed != ["U-APP-MNEMONIC-LEAK-TEST-001"]:
+        raise ValueError("unexpected source-hash delta between candidates")
+    with (EVIDENCE / "t168-candidate-a06cf640-20261206" / "inventory-rationale-corrections.csv").open(encoding="utf-8-sig", newline="") as stream:
+        rationale_corrections = list(csv.DictReader(stream))
+    rationale_ids = {row["usage_id"] for row in rationale_corrections}
+    if set(packet_owned_diff_rows) != rationale_ids | set(source_changed):
+        raise ValueError("crosswalk does not match the audited a06 inventory corrections and source delta")
     entries = {}
     for line in SUMS.read_text(encoding="ascii").splitlines():
         digest, name = line.split("  ", 1)
@@ -81,7 +86,7 @@ def main() -> None:
     for name, digest in entries.items():
         if sha((HERE / name).read_bytes()) != digest:
             raise ValueError(f"crosswalk checksum mismatch: {name}")
-    print("PASS: historical response hash, both candidate identities, all 348 rows, 29 packet-owned fields, current blank reviewer cells, no-transfer requirement, and crosswalk checksums")
+    print("PASS: historical response hash, both candidate identities, all 348 rows, 29 packet-owned fields, 25 audited inventory corrections, current blank reviewer cells, no-transfer requirement, and crosswalk checksums")
 
 if __name__ == "__main__":
     try:

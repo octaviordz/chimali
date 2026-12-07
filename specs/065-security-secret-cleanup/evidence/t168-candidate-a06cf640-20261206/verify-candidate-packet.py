@@ -134,6 +134,20 @@ def main() -> int:
     )
     if heap.returncode != 0:
         errors.append(f"VaultViewModel heap follow-up verification failed: {heap.stderr.strip() or heap.stdout.strip()}")
+
+    inventory_rationales = subprocess.run(
+        [sys.executable, str(PACKET / "verify-candidate-inventory-rationales.py")],
+        capture_output=True, text=True, check=False,
+    )
+    if inventory_rationales.returncode != 0:
+        errors.append(f"candidate inventory rationale verification failed: {inventory_rationales.stderr.strip() or inventory_rationales.stdout.strip()}")
+
+    local_profile = subprocess.run(
+        [sys.executable, str(PACKET / "local-profile-device-api29-api35-20261207" / "verify-local-profile-evidence.py")],
+        capture_output=True, text=True, check=False,
+    )
+    if local_profile.returncode != 0:
+        errors.append(f"LocalProfile device follow-up verification failed: {local_profile.stderr.strip() or local_profile.stdout.strip()}")
     print(f"candidate={COMMIT} run={RUN_ID} capture_artifacts={len(artifacts)} review_rows={len(rows)} errors={len(errors)}")
     for error in errors:
         print(error, file=sys.stderr)

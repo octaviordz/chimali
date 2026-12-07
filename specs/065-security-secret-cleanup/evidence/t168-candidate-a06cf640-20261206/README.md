@@ -12,6 +12,12 @@ Capture `4fb9a9c4-3022-42bf-a643-c39ee818afc4` ran on API 35 ATD under the pinne
 
 `heap-vaultviewmodel-delete-a06cf640-20261206/` adds a two-device exact-candidate supplement for `vaultViewModelDeleteClearsSyntheticListedItemOwners`. The test passed 1/1 on API 29 Mi A2 and API 35 ATD. Four HPROFs per device were analyzed. Synthetic values were rooted while active, the positive control remained rooted at all checkpoints, and all three target marker types had zero strongly rooted matches after deletion and at terminal. Unrooted matches remain, with unknown origin. Raw HPROFs and marker dictionaries are restricted outside Git at the path recorded in the supplement manifest.
 
+## Local profile lifecycle device follow-up
+
+`local-profile-device-api29-api35-20261207/` records `LocalProfileLifecycleTest` from exact a06 source on the Mi A2/API 29 and API 35 ATD: seven cases passed on each device. It supplements the canonical coverage capture and verifies selected synthetic encrypted-recovery, encrypted-database, credential-signing, and session-lifecycle behaviors. This is device-test instrumentation, not production app R8/signing or proof of native/provider, database-page/WAL, or physical-media erasure. Run `python local-profile-device-api29-api35-20261207/verify-local-profile-evidence.py`.
+
+The candidate source inventory and blank response template were reconciled in `inventory-rationale-correction.md`: 25 stale file-rationale/status references were updated against the candidate-bound file map and exact-source LocalProfile evidence. The root historical inventory and prior review response were left intact. Run `python verify-candidate-inventory-rationales.py` to check the refreshed template mapping and audit.
+
 ## Clipboard force-stop follow-up
 
 `clipboard-force-stop-api29-api35-20261206/` records exact-source `clipboardAudit` force-stop observations on the physical Mi A2/API 29 and API 35 ATD. Both runs waited past the 30-second deadline, verified timing, and observed the sensitive synthetic marker still present. The app emitted no terminal cleanup outcome, so automatic cleanup remains `Unverified`; the test observer then ownership-checked and cleared the synthetic marker. The audit packages were removed and absence was verified on both devices. Run `python clipboard-force-stop-api29-api35-20261206/verify-clipboard-force-stop.py` to verify source/build/collector bindings, records, cleanup receipt, hashes, and raw-output ACL. This is not proof of automatic cleanup after force-stop.
@@ -36,7 +42,9 @@ Capture `4fb9a9c4-3022-42bf-a643-c39ee818afc4` ran on API 35 ATD under the pinne
 
 Compared with reviewed candidate `2456a225`, this candidate changes test code in `LeakCanaryMnemonicOwnerTest.kt` to exercise deletion through the real `VaultViewModel` and types the master-seed provider test fixture through its public interface. The source inventory remains 731 files / 637 usages. `crosswalk-summary.json` records one changed source mapping and two source paths removed from the candidate; the CSV contains 348 rows with all reviewer-owned fields blank. No prior candidate disposition carries forward.
 
-`prior-review-crosswalk-2456-to-a06-20261207/` compares all 348 usage IDs from the completed 2456 response to this blank template. It verifies 347 rows have identical packet-owned fields and one has a changed source hash (`U-APP-MNEMONIC-LEAK-TEST-001`). Prior dispositions are shown only as historical context; all 348 rows still require a06-specific independent reassessment. Run `python prior-review-crosswalk-2456-to-a06-20261207/verify-prior-review-crosswalk.py` to verify the comparison.
+The two historical paths reported absent from their former locations are not equivalent dispositions: `CredentialListScrollBenchmark.kt` moved from `feature/fido2/src/macrobenchmark/` to `macrobenchmark/src/main/`, while `HmacSecretProcessor.kt` was replaced by `CredentialBoundHmacDeriver.kt`. The historical owner paths remain in the response template for traceability; inspect the candidate inventory's `previous_candidate_path` and `candidate_path_relation` fields. The render-boundary benchmark claim and HMAC request/signing/cleanup claims remain unresolved absent applicable exact-candidate evidence.
+
+`prior-review-crosswalk-2456-to-a06-20261207/` compares all 348 usage IDs from the completed 2456 response to this blank template. After inventory reconciliation, it verifies 25 audited inventory-field corrections and one changed source hash (`U-APP-MNEMONIC-LEAK-TEST-001`); the other 322 rows have no packet-owned field differences. Prior dispositions are shown only as historical context; all 348 rows still require a06-specific independent reassessment. Run `python prior-review-crosswalk-2456-to-a06-20261207/verify-prior-review-crosswalk.py` to verify the comparison.
 
 Optional exact-candidate reviewer navigation aids are linked in `../t168-reviewer-report-name-candidates-a06cf640-20261206/` (54 report-name leads) and `../t168-reviewer-source-reference-candidates-a06cf640-20261206/` (48 source-reference leads plus a 170-row unmapped queue). Their separate manifests and verifiers bind the aids to this candidate and capture. They are not coverage findings or reviewer dispositions; the reviewer must inspect every cited test against the specific assertion and keep unsupported rows unresolved.
 
@@ -53,6 +61,8 @@ Run these from this directory:
 7. `python clipboard-di-api29-api35-20261207/verify-clipboard-di-evidence.py`
 8. `python configured-writers-api29-api35-20261207/verify-configured-writers.py`
 9. `python prior-review-crosswalk-2456-to-a06-20261207/verify-prior-review-crosswalk.py`
+10. `python verify-candidate-inventory-rationales.py`
+11. `python local-profile-device-api29-api35-20261207/verify-local-profile-evidence.py`
 
 The heap verifier requires access to the restricted raw path. `SHA256SUMS.txt` covers every packet file except itself. `t168-candidate-source-inventory-a06cf640.json` binds the source paths and hashes to the exact candidate commit.
 
