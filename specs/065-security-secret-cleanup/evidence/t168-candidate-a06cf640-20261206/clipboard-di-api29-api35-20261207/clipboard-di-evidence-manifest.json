@@ -1,0 +1,102 @@
+{
+  "schema": "chimali.t168.clipboard-di-followup.v1",
+  "candidate": {
+    "commit": "a06cf6400fae57c991cbf2a4be97ded66fce269f",
+    "tree": "aeed8e59a53375f9da513773564584bb4ac2cd26"
+  },
+  "build": {
+    "commit": "ec2475853768326212acbe6b9c32fd7722d3a44f",
+    "tree": "9cd3d8fa0615093f6779afef49feff85d1b38537",
+    "candidateProductSourceDelta": "none under app/, core/, feature/ between candidate and build commit",
+    "variant": "diagnosticRelease",
+    "targetApplicationId": "com.chimali.diagnosticrelease",
+    "instrumentationApplicationId": "com.chimali.diagnosticrelease.test",
+    "targetApk": {
+      "path": "app/build/outputs/apk/diagnosticRelease/app-diagnosticRelease.apk",
+      "sha256": "f293359908451017cf7c57eba953e7eb3a917066885a37fa49cf2d10bf8843d6",
+      "bytes": 62925168
+    },
+    "androidTestApk": {
+      "path": "app/build/outputs/apk/androidTest/diagnosticRelease/app-diagnosticRelease-androidTest.apk",
+      "sha256": "25bd3a969e9433c3054da337da4b02d1be129ba1fe5fdd42ae73be3db924624a",
+      "bytes": 3169804
+    }
+  },
+  "sourceBindings": {
+    "core/common/src/commonMain/kotlin/com/chimali/core/clipboard/di/ClipboardModule.kt": "6c73163c1b3a6b74ef5a3206da4f64d0e276e685174a5780cfef2c57f698f647",
+    "core/common/src/androidMain/kotlin/com/chimali/core/clipboard/AndroidClipboardManagerService.kt": "2dd6dbc9085ceb4625a9587779dd329b1f3fa5e01ae389c8532fe8b97eb38f8d",
+    "app/src/androidTest/kotlin/com/chimali/di/VaultPasskeyWiringTest.kt": "796f80f1cb49ecba98a0d4d1a24c5b3861e40892bb910837fa7601b023a8ed02",
+    "app/build.gradle.kts": "fe3060c492969a96ea0f162336a83d0e22a0a3739c755f80c61db62c8c33a31a",
+    "app/proguard-rules-diagnostic-vault.pro": "b427fc93b51cdde16b039298f79296052e81c1eb359b2e604275fec94b629007"
+  },
+  "tests": [
+    {
+      "device": "api29-mia2",
+      "serial": "2ac6876",
+      "apiLevel": 29,
+      "model": "Mi A2",
+      "report": "clipboard-di-api29-mia2.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethod": "productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder",
+      "reportSha256": "9cbe3da803ebaec8fc35b3076e66f62fdfd57dab1f8fdfe229019b8df09725b9"
+    },
+    {
+      "device": "api35-atd",
+      "serial": "emulator-5554",
+      "apiLevel": 35,
+      "model": "Android ATD built for x86_64",
+      "report": "clipboard-di-api35-atd.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethod": "productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder",
+      "reportSha256": "8bcb350374f0f3a7d1eb9f6806984e51efe605ea5f7133dd781d9212600776de"
+    }
+  ],
+  "packageCleanup": [
+    {
+      "serial": "2ac6876",
+      "device": "api29-mia2",
+      "apiLevel": 29,
+      "packages": [
+        {
+          "package": "com.chimali.diagnosticrelease",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        },
+        {
+          "package": "com.chimali.diagnosticrelease.test",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        }
+      ]
+    },
+    {
+      "serial": "emulator-5554",
+      "device": "api35-atd",
+      "apiLevel": 35,
+      "packages": [
+        {
+          "package": "com.chimali.diagnosticrelease",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        },
+        {
+          "package": "com.chimali.diagnosticrelease.test",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        }
+      ]
+    }
+  ],
+  "packageCleanupVerified": true,
+  "limits": [
+    "The named case verifies production Koin DI resolution of ClipboardManagerService to AndroidClipboardManagerService and module-order compatibility only.",
+    "It does not establish clipboard copy/clear behavior, sensitive metadata, ownership checks, timer execution, process death, OS history, or heap erasure.",
+    "diagnosticRelease uses devRelease signing and a diagnostic-only R8 keep seam; this is not production signing or unmodified production R8 evidence."
+  ]
+}

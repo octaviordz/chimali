@@ -24,6 +24,10 @@ Capture `4fb9a9c4-3022-42bf-a643-c39ee818afc4` ran on API 35 ATD under the pinne
 
 `wallet-trim-api29-api35-20261207/` records the exact-candidate `WalletSessionMemoryPressureCallbackTest` on Mi A2/API 29 and API 35 ATD (1/1 each). It directly invokes the production Application callback for three severe trim constants and observes the session generation advance. This verifies callback wiring/fencing only; it is not OS-delivered memory-pressure or heap-zeroization evidence. Run `python wallet-trim-api29-api35-20261207/verify-wallet-trim-evidence.py`.
 
+## Clipboard dependency-injection follow-up
+
+`clipboard-di-api29-api35-20261207/` records the named production Koin wiring case on API 29 and API 35 (1/1 each), resolving `ClipboardManagerService` to `AndroidClipboardManagerService` and checking relative module order. This is DI-only evidence; it does not establish clipboard lifecycle or erasure. The devRelease signing and diagnostic-only R8 keep seam remain limitations. Run `python clipboard-di-api29-api35-20261207/verify-clipboard-di-evidence.py`.
+
 ## Candidate delta and review
 
 Compared with reviewed candidate `2456a225`, this candidate changes test code in `LeakCanaryMnemonicOwnerTest.kt` to exercise deletion through the real `VaultViewModel` and types the master-seed provider test fixture through its public interface. The source inventory remains 731 files / 637 usages. `crosswalk-summary.json` records one changed source mapping and two source paths removed from the candidate; the CSV contains 348 rows with all reviewer-owned fields blank. No prior candidate disposition carries forward.
@@ -40,6 +44,7 @@ Run these from this directory:
 4. `python clipboard-force-stop-api29-api35-20261206/verify-clipboard-force-stop.py`
 5. `python diagnostic-logcat-api29-api35-20261207/verify-diagnostic-evidence.py`
 6. `python wallet-trim-api29-api35-20261207/verify-wallet-trim-evidence.py`
+7. `python clipboard-di-api29-api35-20261207/verify-clipboard-di-evidence.py`
 
 The heap verifier requires access to the restricted raw path. `SHA256SUMS.txt` covers every packet file except itself. `t168-candidate-source-inventory-a06cf640.json` binds the source paths and hashes to the exact candidate commit.
 

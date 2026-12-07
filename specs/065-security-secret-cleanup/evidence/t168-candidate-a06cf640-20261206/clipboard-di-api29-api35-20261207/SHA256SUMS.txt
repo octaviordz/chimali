@@ -1,0 +1,5 @@
+2d2b8588f5b4ae7f541b6a5e4a3f5c05964125cc51a7edcb884ff7d173f9b2e5  README.md
+9cbe3da803ebaec8fc35b3076e66f62fdfd57dab1f8fdfe229019b8df09725b9  clipboard-di-api29-mia2.xml
+8bcb350374f0f3a7d1eb9f6806984e51efe605ea5f7133dd781d9212600776de  clipboard-di-api35-atd.xml
+c059915eb8b52ec18a4ac85c1abe3bae91b87a852a02705cff31df28a2d74664  clipboard-di-evidence-manifest.json
+649c13e8a4cc988d40f724d63739ab91e605e9cf5c0c7698bee14f061a19e4a3  verify-clipboard-di-evidence.py

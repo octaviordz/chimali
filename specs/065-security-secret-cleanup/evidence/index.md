@@ -1716,3 +1716,8 @@ The reviewer response is stored separately at `t168-independent-review-response-
 ### T168 candidate a06cf640 wallet trim callback follow-up — 2026-12-07
 
 `evidence/t168-candidate-a06cf640-20261206/wallet-trim-api29-api35-20261207/` binds two passing `WalletSessionMemoryPressureCallbackTest` reports to exact candidate a06 source/build hashes. The callback was invoked directly for severe trim constants on API 29 and API 35; both tests observed a session-generation fence. This does not represent OS-delivered trim pressure or prove seed/key heap erasure. Reviewer reassessment only; T168 stays open.
+
+
+### T168 candidate a06cf640 clipboard DI follow-up — 2026-12-07
+
+`evidence/t168-candidate-a06cf640-20261206/clipboard-di-api29-api35-20261207/` binds the named clipboard production graph/module-order instrumentation case to exact candidate source and diagnosticRelease APKs. It passed 1/1 on Mi A2/API 29 and API 35 ATD. The finding is limited to DI binding resolution; clipboard lifecycle, cleanup, production signing/R8, and erasure are not established. Independent reviewer disposition remains pending.
