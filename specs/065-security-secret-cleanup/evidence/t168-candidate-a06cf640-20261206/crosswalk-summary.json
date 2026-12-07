@@ -1,0 +1,11 @@
+{
+  "candidate_commit": "a06cf6400fae57c991cbf2a4be97ded66fce269f",
+  "candidate_tree": "aeed8e59a53375f9da513773564584bb4ac2cd26",
+  "rows": 348,
+  "source_changed": 1,
+  "source_unchanged": 345,
+  "source_removed": 2,
+  "reviewer_dispositions": "All blank; independent reassessment required",
+  "hash_method": "SHA-256 over raw git show bytes",
+  "review_status": "Not completed"
+}

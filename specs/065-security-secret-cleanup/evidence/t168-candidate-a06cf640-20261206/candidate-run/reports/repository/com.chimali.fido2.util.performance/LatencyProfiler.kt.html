@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LatencyProfiler.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.util.performance</a> &gt; <span class="el_source">LatencyProfiler.kt</span></div><h1>LatencyProfiler.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.util.performance
+
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+
+/**
+ * Lightweight local-only profiler for measuring FIDO2 HID operation latency.
+ *
+ * Records adjusted app-side latency through local Bluetooth HID API acceptance. This is not the
+ * RP-to-verified-response end-to-end boundary and is not the 200ms internal-processing metric.
+ * Results are emitted only to Timber (local Logcat) and never uploaded.
+ *
+ * Usage:
+ * ```kotlin
+ * LatencyProfiler.start(LatencyOperation.MAKE_CREDENTIAL)
+ * // ... operation ...
+ * LatencyProfiler.end(LatencyOperation.MAKE_CREDENTIAL, responseAccepted)
+ * ```
+ */
+<span class="fc" id="L25">enum class LatencyOperation(</span>
+<span class="fc" id="L26">    val logLabel: String,</span>
+) {
+<span class="fc" id="L28">    MAKE_CREDENTIAL(&quot;MakeCredential&quot;),</span>
+<span class="fc" id="L29">    GET_ASSERTION(&quot;GetAssertion&quot;),</span>
+<span class="fc" id="L30">    GET_INFO(&quot;GetInfo&quot;),</span>
+<span class="fc" id="L31">    OTHER(&quot;Other CTAP operation&quot;),</span>
+}
+
+object LatencyProfiler {
+<span class="fc" id="L35">    private val startTimes = java.util.concurrent.ConcurrentHashMap&lt;LatencyOperation, Long&gt;()</span>
+<span class="fc" id="L36">    private val userInteractionStarts = java.util.concurrent.ConcurrentHashMap&lt;LatencyOperation, Long&gt;()</span>
+<span class="fc" id="L37">    private val userAccumulatedMs = java.util.concurrent.ConcurrentHashMap&lt;LatencyOperation, Long&gt;()</span>
+
+    private const val NS_TO_MS_CONVERSION = 1_000_000L
+
+    /**
+     * Records the start time for a fixed [LatencyOperation].
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun start(operation: LatencyOperation) {
+<span class="fc" id="L46">        BaselineMeasurements.start(operation)</span>
+<span class="fc" id="L47">        startTimes[operation] = System.nanoTime()</span>
+<span class="fc" id="L48">        userAccumulatedMs[operation] = 0L</span>
+<span class="fc" id="L49">    }</span>
+
+    /**
+     * Starts timing a user interaction window (e.g. BiometricPrompt).
+     * This time will be subtracted from the total in [end].
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun startUserInteraction(operation: LatencyOperation) {
+<span class="fc" id="L57">        BaselineMeasurements.startUserInteraction(operation)</span>
+<span class="fc" id="L58">        userInteractionStarts[operation] = System.nanoTime()</span>
+<span class="fc" id="L59">    }</span>
+
+    /**
+     * Ends a user interaction window and accumulates the duration.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun endUserInteraction(operation: LatencyOperation) {
+<span class="fc" id="L66">        BaselineMeasurements.endUserInteraction(operation)</span>
+<span class="pc bpc" id="L67" title="1 of 2 branches missed.">        val startNs = userInteractionStarts.remove(operation) ?: return</span>
+<span class="fc" id="L68">        val durationMs = (System.nanoTime() - startNs) / NS_TO_MS_CONVERSION</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">        val current = userAccumulatedMs[operation] ?: 0L</span>
+<span class="fc" id="L70">        userAccumulatedMs[operation] = current + durationMs</span>
+<span class="fc" id="L71">    }</span>
+
+    /**
+     * Excludes only the time up to the prompt's confirmation/verification signal. The operation
+     * block continues to include derivation, signing, persistence, and response construction.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun &lt;T&gt; untilUserInteractionCompletes(
+        latencyOperation: LatencyOperation,
+        interactionCompleted: CompletableDeferred&lt;Unit&gt;,
+        operation: suspend () -&gt; T,
+<span class="fc" id="L82">    ): T = withUserInteractionWindow(interactionCompleted, { endUserInteraction(latencyOperation) }, operation)</span>
+
+    /**
+     * Computes and logs the elapsed local HID handoff time since [start] was called for [operation],
+     * subtracting any recorded user interaction time. [responseAccepted] means
+     * Android's HID wrapper accepted each final response report; it does not
+     * confirm that the remote host received or processed those reports.
+     *
+     * @return Pure system latency in milliseconds.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun end(
+        operation: LatencyOperation,
+        responseAccepted: Boolean,
+    ): Long {
+<span class="fc" id="L97">        val startNs =</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">            startTimes.remove(operation) ?: run {</span>
+<span class="fc" id="L99">                Logger.w { &quot;LatencyProfiler.end called without matching start&quot; }</span>
+<span class="fc" id="L100">                return -1L</span>
+            }
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">        val userMs = userAccumulatedMs.remove(operation) ?: 0L</span>
+<span class="fc" id="L103">        val totalMs = (System.nanoTime() - startNs) / NS_TO_MS_CONVERSION</span>
+<span class="fc" id="L104">        val pureMs = maxOf(0L, totalMs - userMs)</span>
+
+<span class="fc" id="L106">        Logger.d {</span>
+<span class="fc" id="L107">            &quot;[NFR-PERF-030][local-handoff] ${operation.logLabel} = ${pureMs}ms &quot; +</span>
+<span class="fc" id="L108">                &quot;(Total: ${totalMs}ms, User: ${userMs}ms, HID reports accepted: $responseAccepted)&quot;</span>
+        }
+<span class="fc" id="L110">        return pureMs</span>
+    }
+}
+
+/** Testable signal boundary shared by CTAP response waiting and user-window accounting. */
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+internal suspend fun &lt;T&gt; withUserInteractionWindow(
+    interactionCompleted: CompletableDeferred&lt;Unit&gt;,
+    closeWindow: () -&gt; Unit,
+    operation: suspend () -&gt; T,
+): T =
+<span class="fc" id="L121">    coroutineScope {</span>
+<span class="fc" id="L122">        val closed = AtomicBoolean(false)</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">        val closeOnce = { if (closed.compareAndSet(false, true)) closeWindow() }</span>
+<span class="fc" id="L124">        val signalWatcher =</span>
+<span class="fc" id="L125">            launch {</span>
+<span class="fc" id="L126">                interactionCompleted.await()</span>
+<span class="fc" id="L127">                closeOnce()</span>
+<span class="fc" id="L128">            }</span>
+<span class="fc" id="L129">        try {</span>
+<span class="fc" id="L130">            operation()</span>
+        } finally {
+<span class="fc" id="L132">            interactionCompleted.complete(Unit)</span>
+<span class="fc" id="L133">            closeOnce()</span>
+<span class="fc" id="L134">            signalWatcher.cancelAndJoin()</span>
+<span class="fc" id="L135">        }</span>
+<span class="fc" id="L136">    }</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

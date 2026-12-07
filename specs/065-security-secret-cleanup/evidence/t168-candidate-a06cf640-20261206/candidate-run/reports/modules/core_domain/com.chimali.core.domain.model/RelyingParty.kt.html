@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RelyingParty.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">domain</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.domain.model</a> &gt; <span class="el_source">RelyingParty.kt</span></div><h1>RelyingParty.kt</h1><pre class="source lang-java linenums">package com.chimali.core.domain.model
+
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.domain.valueobject.RpId
+import kotlin.time.Duration.Companion.minutes
+import kotlinx.datetime.Clock
+import kotlinx.datetime.Instant
+
+/**
+ * Domain model representing a FIDO2 Relying Party (RP).
+ * This entity represents the service/website that requests authentication.
+ */
+<span class="pc" id="L13">class RelyingParty private constructor(</span>
+<span class="fc" id="L14">    private val idOwner: SensitiveText,</span>
+<span class="fc" id="L15">    private val nameOwner: SensitiveText,</span>
+<span class="fc" id="L16">    val iconUrl: String?,</span>
+<span class="fc" id="L17">    val credentialCount: Int,</span>
+<span class="pc" id="L18">    val createdAt: Instant,</span>
+<span class="pc" id="L19">    val lastUsedAt: Instant? = null,</span>
+<span class="pc" id="L20">    val isBlocked: Boolean = false,</span>
+<span class="nc" id="L21">) {</span>
+    /** Copies compatibility inputs; production operations use fromOwnedText and borrowed text views. */
+<span class="fc" id="L23">    constructor(</span>
+        id: RpId,
+        name: String,
+        iconUrl: String?,
+        credentialCount: Int,
+        createdAt: Instant,
+<span class="nc" id="L29">        lastUsedAt: Instant? = null,</span>
+<span class="fc" id="L30">        isBlocked: Boolean = false,</span>
+<span class="fc" id="L31">    ) : this(</span>
+<span class="fc" id="L32">        SensitiveText.copyOf(id.value),</span>
+<span class="fc" id="L33">        SensitiveText.copyOf(name),</span>
+<span class="fc" id="L34">        iconUrl,</span>
+<span class="fc" id="L35">        credentialCount,</span>
+<span class="fc" id="L36">        createdAt,</span>
+<span class="fc" id="L37">        lastUsedAt,</span>
+<span class="fc" id="L38">        isBlocked,</span>
+<span class="fc" id="L39">    )</span>
+
+    /** Borrows the live RP owner; callers must neither erase nor retain it beyond this model. */
+<span class="fc" id="L42">    val idText: SensitiveText get() = idOwner</span>
+
+    /** Borrows the live display-name owner with the same lifetime as this model. */
+<span class="fc" id="L45">    val nameText: SensitiveText get() = nameOwner</span>
+
+<span class="fc" id="L47">    init {</span>
+<span class="fc" id="L48">        try {</span>
+<span class="fc" id="L49">            validate()</span>
+<span class="fc" id="L50">        } catch (failure: IllegalArgumentException) {</span>
+<span class="fc" id="L51">            eraseSensitiveText()</span>
+<span class="fc" id="L52">            throw failure</span>
+        }
+<span class="fc" id="L54">    }</span>
+
+    /** Erases metadata owned by this model, leaving separately copied models usable. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun eraseSensitiveText() {
+<span class="fc" id="L59">        idOwner.erase()</span>
+<span class="fc" id="L60">        nameOwner.erase()</span>
+<span class="fc" id="L61">    }</span>
+
+    /** Deep-copies owned metadata; unchanged fields never pass through immutable text. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L65">    fun copy(</span>
+<span class="fc" id="L66">        id: RpId? = null,</span>
+<span class="fc" id="L67">        name: String? = null,</span>
+<span class="fc" id="L68">        iconUrl: String? = this.iconUrl,</span>
+<span class="fc" id="L69">        credentialCount: Int = this.credentialCount,</span>
+<span class="fc" id="L70">        createdAt: Instant = this.createdAt,</span>
+<span class="nc" id="L71">        lastUsedAt: Instant? = this.lastUsedAt,</span>
+<span class="fc" id="L72">        isBlocked: Boolean = this.isBlocked,</span>
+<span class="fc" id="L73">    ): RelyingParty = copyWithOwnerFactory(id, name, iconUrl, credentialCount, createdAt, lastUsedAt, isBlocked)</span>
+
+    /** Stages both copied owners until the new RP model has accepted custody. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L77">    internal fun copyWithOwnerFactory(</span>
+<span class="fc" id="L78">        id: RpId? = null,</span>
+<span class="fc" id="L79">        name: String? = null,</span>
+<span class="fc" id="L80">        iconUrl: String? = this.iconUrl,</span>
+<span class="fc" id="L81">        credentialCount: Int = this.credentialCount,</span>
+<span class="fc" id="L82">        createdAt: Instant = this.createdAt,</span>
+<span class="fc" id="L83">        lastUsedAt: Instant? = this.lastUsedAt,</span>
+<span class="fc" id="L84">        isBlocked: Boolean = this.isBlocked,</span>
+<span class="fc" id="L85">        ownerFactory: (CharSequence) -&gt; SensitiveText = SensitiveText::copyOf,</span>
+    ): RelyingParty {
+<span class="fc" id="L87">        var copiedId: SensitiveText? = null</span>
+<span class="fc" id="L88">        var copiedName: SensitiveText? = null</span>
+<span class="fc" id="L89">        try {</span>
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">            copiedId = ownerFactory(id?.value ?: idOwner)</span>
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">            copiedName = ownerFactory(name ?: nameOwner)</span>
+<span class="fc" id="L92">            return fromOwnedText(</span>
+<span class="pc bpc" id="L93" title="1 of 2 branches missed.">                requireNotNull(copiedId),</span>
+<span class="pc bpc" id="L94" title="1 of 2 branches missed.">                requireNotNull(copiedName),</span>
+<span class="fc" id="L95">                iconUrl,</span>
+<span class="fc" id="L96">                credentialCount,</span>
+<span class="fc" id="L97">                createdAt,</span>
+<span class="fc" id="L98">                lastUsedAt,</span>
+<span class="fc" id="L99">                isBlocked,</span>
+<span class="fc" id="L100">            ).also {</span>
+<span class="fc" id="L101">                copiedId = null</span>
+<span class="fc" id="L102">                copiedName = null</span>
+<span class="fc" id="L103">            }</span>
+        } finally {
+<span class="pc bpc" id="L105" title="1 of 2 branches missed.">            copiedId?.erase()</span>
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">            copiedName?.erase()</span>
+        }
+    }
+
+    /** Compares model metadata by value without creating plaintext Strings. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override fun equals(other: Any?): Boolean =
+<span class="nc bnc" id="L113" title="All 2 branches missed.">        other is RelyingParty &amp;&amp;</span>
+<span class="nc bnc" id="L114" title="All 2 branches missed.">            idOwner == other.idOwner &amp;&amp;</span>
+<span class="nc bnc" id="L115" title="All 2 branches missed.">            nameOwner == other.nameOwner &amp;&amp;</span>
+<span class="nc bnc" id="L116" title="All 2 branches missed.">            iconUrl == other.iconUrl &amp;&amp;</span>
+<span class="nc bnc" id="L117" title="All 2 branches missed.">            credentialCount == other.credentialCount &amp;&amp;</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">            createdAt == other.createdAt &amp;&amp;</span>
+<span class="nc bnc" id="L119" title="All 2 branches missed.">            lastUsedAt == other.lastUsedAt &amp;&amp;</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">            isBlocked == other.isBlocked</span>
+
+    /** Hashes the value fields used by equals. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override fun hashCode(): Int =
+<span class="nc" id="L125">        listOf(</span>
+<span class="nc" id="L126">            idOwner,</span>
+<span class="nc" id="L127">            nameOwner,</span>
+<span class="nc" id="L128">            iconUrl,</span>
+<span class="nc" id="L129">            credentialCount,</span>
+<span class="nc" id="L130">            createdAt,</span>
+<span class="nc" id="L131">            lastUsedAt,</span>
+<span class="nc" id="L132">            isBlocked,</span>
+<span class="nc" id="L133">        ).hashCode()</span>
+
+    /** Redacts RP and display-name data in model diagnostics. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L137">    override fun toString(): String = &quot;RelyingParty([sensitive metadata redacted])&quot;</span>
+
+    /**
+     * Validates the RelyingParty according to FIDO2 specifications.
+     * Throws IllegalArgumentException if validation fails.
+     */
+    private fun validate() {
+        // Validate required fields
+<span class="fc bfc" id="L145" title="All 4 branches covered.">        require(nameOwner.isNotBlank()) { &quot;RP name cannot be blank&quot; }</span>
+
+        // Validate formats
+<span class="fc bfc" id="L148" title="All 2 branches covered.">        require(isValidRpId(idOwner)) {</span>
+<span class="fc" id="L149">            &quot;RP ID must be a valid domain or HTTPS origin&quot;</span>
+        }
+<span class="pc bpc" id="L151" title="2 of 4 branches missed.">        require(nameOwner.length &lt;= MAX_NAME_LENGTH) { &quot;RP name cannot exceed $MAX_NAME_LENGTH characters&quot; }</span>
+<span class="fc bfc" id="L152" title="All 4 branches covered.">        require(credentialCount &gt;= 0) { &quot;Credential count cannot be negative&quot; }</span>
+
+        // Validate icon URL if present
+<span class="fc bfc" id="L155" title="All 2 branches covered.">        iconUrl?.let { url -&gt;</span>
+<span class="fc bfc" id="L156" title="All 4 branches covered.">            require(url.isNotBlank()) { &quot;Icon URL cannot be blank if provided&quot; }</span>
+<span class="fc bfc" id="L157" title="All 4 branches covered.">            require(url.length &lt;= MAX_ICON_URL_LENGTH) { &quot;Icon URL cannot exceed $MAX_ICON_URL_LENGTH characters&quot; }</span>
+<span class="pc bpc" id="L158" title="1 of 6 branches missed.">            require(url.startsWith(&quot;https://&quot;) || url.startsWith(&quot;http://&quot;)) {</span>
+<span class="fc" id="L159">                &quot;Icon URL must use HTTP or HTTPS protocol&quot;</span>
+            }
+<span class="fc" id="L161">        }</span>
+
+        // Validate timestamps
+<span class="fc" id="L164">        val now = Clock.System.now()</span>
+<span class="fc bfc" id="L165" title="All 4 branches covered.">        require(createdAt &lt;= now + FUTURE_GRACE) {</span>
+<span class="fc" id="L166">            &quot;Creation time cannot be more than 60 seconds in the future&quot;</span>
+        }
+<span class="fc bfc" id="L168" title="All 2 branches covered.">        lastUsedAt?.let { lastUsed -&gt;</span>
+<span class="fc bfc" id="L169" title="All 4 branches covered.">            require(lastUsed &lt;= now + FUTURE_GRACE) {</span>
+<span class="fc" id="L170">                &quot;Last used time cannot be more than 60 seconds in the future&quot;</span>
+            }
+<span class="fc bfc" id="L172" title="All 4 branches covered.">            require(lastUsed &gt;= createdAt) {</span>
+<span class="fc" id="L173">                &quot;Last used time cannot be before creation time&quot;</span>
+            }
+<span class="fc" id="L175">        }</span>
+<span class="fc" id="L176">    }</span>
+
+    /**
+     * Checks if this RP has any credentials.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">    fun hasCredentials(): Boolean = credentialCount &gt; 0</span>
+
+    /**
+     * Returns the domain from the RP ID.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun getDomain(): String {
+        // Explicit display boundary; internal matching and persistence borrow idText instead.
+<span class="fc" id="L190">        val domain = domainTextView()</span>
+<span class="fc bfc" id="L191" title="All 2 branches covered.">        return buildString(domain.length) { for (index in 0 until domain.length) append(domain[index]) }</span>
+    }
+
+    /**
+     * Checks if this RP is trusted based on criteria.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun isTrusted(trustedDomains: Set&lt;String&gt;): Boolean {
+<span class="fc" id="L199">        val domain = domainTextView()</span>
+<span class="fc" id="L200">        return trustedDomains.any { candidate -&gt;</span>
+<span class="pc bpc" id="L201" title="2 of 6 branches missed.">            candidate.length == domain.length &amp;&amp; (0 until domain.length).all { candidate[it] == domain[it] }</span>
+        }
+    }
+
+    private fun domainTextView(): CharSequence {
+<span class="fc" id="L206">        var schemeIndex = -1</span>
+<span class="fc bfc" id="L207" title="All 2 branches covered.">        for (index in 0 until (idOwner.length - 2).coerceAtLeast(0)) {</span>
+<span class="pc bpc" id="L208" title="2 of 6 branches missed.">            if (idOwner[index] == ':' &amp;&amp; idOwner[index + 1] == '/' &amp;&amp; idOwner[index + 2] == '/') {</span>
+<span class="fc" id="L209">                schemeIndex = index</span>
+<span class="fc" id="L210">                break</span>
+            }
+        }
+<span class="fc bfc" id="L213" title="All 2 branches covered.">        if (schemeIndex &lt; 0) return idOwner</span>
+
+<span class="fc" id="L215">        val authorityStart = schemeIndex + SCHEME_PREFIX_LENGTH</span>
+<span class="fc" id="L216">        var authorityEnd = authorityStart</span>
+<span class="pc bpc" id="L217" title="1 of 4 branches missed.">        while (authorityEnd &lt; idOwner.length &amp;&amp; idOwner[authorityEnd] != '/') authorityEnd++</span>
+<span class="fc" id="L218">        return idOwner.subSequence(authorityStart, authorityEnd)</span>
+    }
+
+    /**
+     * Returns a safe name for display.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="nc bnc" id="L225" title="All 2 branches missed.">    fun getSafeName(): String = nameOwner.toBoundaryString().ifBlank { getDomain() }</span>
+
+    /**
+     * Creates a copy with updated credential count.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun withCredentialCount(newCount: Int): RelyingParty =
+<span class="fc" id="L232">        copy(credentialCount = newCount, lastUsedAt = Clock.System.now())</span>
+
+    /**
+     * Creates a copy with updated last used time.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L238">    fun withLastUsedAt(newLastUsedAt: Instant): RelyingParty = copy(lastUsedAt = newLastUsedAt)</span>
+
+    /**
+     * Returns the RP age in days.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun getAgeInDays(): Long {
+<span class="fc" id="L245">        val diff = Clock.System.now() - createdAt</span>
+<span class="fc" id="L246">        return diff.inWholeDays</span>
+    }
+
+    /**
+     * Checks if this RP has been used recently.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L253">    fun isRecentlyUsed(days: Int = 30): Boolean {</span>
+<span class="fc" id="L254">        val cutoff = Clock.System.now() - kotlin.time.Duration.parse(&quot;${days}d&quot;)</span>
+<span class="fc bfc" id="L255" title="All 4 branches covered.">        return lastUsedAt?.let { it &gt; cutoff } ?: false</span>
+    }
+
+    companion object {
+        const val MAX_NAME_LENGTH = 64
+        const val MAX_ICON_URL_LENGTH = 256
+        private const val SCHEME_PREFIX_LENGTH = 3
+        private const val HTTP_PREFIX_LENGTH = 7
+        private const val HTTP_SCHEME_LENGTH = 4
+        private const val HTTPS_SCHEME_LENGTH = 5
+<span class="fc" id="L265">        private val FUTURE_GRACE = 1.minutes</span>
+
+        /** Consumes both text owners on entry; callers erase a returned model when its operation ends. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L269">        fun fromOwnedText(</span>
+            id: SensitiveText,
+            name: SensitiveText,
+<span class="fc" id="L272">            iconUrl: String? = null,</span>
+<span class="fc" id="L273">            credentialCount: Int = 0,</span>
+<span class="fc" id="L274">            createdAt: Instant = Clock.System.now(),</span>
+<span class="fc" id="L275">            lastUsedAt: Instant? = null,</span>
+<span class="fc" id="L276">            isBlocked: Boolean = false,</span>
+        ): RelyingParty =
+<span class="fc" id="L278">            fromOwnedTextWithFactory(id, name) { ownedId, ownedName -&gt;</span>
+<span class="fc" id="L279">                RelyingParty(ownedId, ownedName, iconUrl, credentialCount, createdAt, lastUsedAt, isBlocked)</span>
+<span class="fc" id="L280">            }</span>
+
+        /** Consumes both text owners unless construction returns a model that owns them. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        internal fun fromOwnedTextWithFactory(
+            id: SensitiveText,
+            name: SensitiveText,
+            modelFactory: (SensitiveText, SensitiveText) -&gt; RelyingParty,
+        ): RelyingParty {
+<span class="fc" id="L289">            var transferred = false</span>
+<span class="fc" id="L290">            try {</span>
+<span class="fc" id="L291">                return modelFactory(id, name).also { transferred = true }</span>
+            } finally {
+<span class="pc bpc" id="L293" title="1 of 2 branches missed.">                if (!transferred) {</span>
+<span class="fc" id="L294">                    id.erase()</span>
+<span class="fc" id="L295">                    name.erase()</span>
+                }
+            }
+        }
+
+        /**
+         * Creates a new RelyingParty with validation.
+         */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L304">        fun create(</span>
+            id: RpId,
+            name: String,
+<span class="fc" id="L307">            iconUrl: String? = null,</span>
+        ): RelyingParty {
+<span class="fc" id="L309">            val now = Clock.System.now()</span>
+            // Auto-set name to domain extracted from id if blank
+<span class="fc" id="L311">            val resolvedName =</span>
+<span class="pc bpc" id="L312" title="1 of 2 branches missed.">                name.ifBlank {</span>
+<span class="fc" id="L313">                    val value = id.value</span>
+<span class="fc" id="L314">                    val schemeIndex = value.indexOf(&quot;://&quot;)</span>
+<span class="fc bfc" id="L315" title="All 2 branches covered.">                    if (schemeIndex == -1) {</span>
+<span class="fc" id="L316">                        value</span>
+                    } else {
+<span class="fc" id="L318">                        val afterScheme = value.substring(schemeIndex + SCHEME_PREFIX_LENGTH)</span>
+<span class="fc" id="L319">                        val slashIndex = afterScheme.indexOf('/')</span>
+<span class="pc bpc" id="L320" title="1 of 2 branches missed.">                        if (slashIndex == -1) afterScheme else afterScheme.substring(0, slashIndex)</span>
+<span class="fc" id="L321">                    }</span>
+                }
+<span class="fc" id="L323">            return RelyingParty(</span>
+<span class="fc" id="L324">                id = id,</span>
+<span class="fc" id="L325">                name = resolvedName,</span>
+<span class="fc" id="L326">                iconUrl = iconUrl,</span>
+<span class="fc" id="L327">                credentialCount = 0,</span>
+<span class="fc" id="L328">                createdAt = now,</span>
+<span class="fc" id="L329">                lastUsedAt = null,</span>
+            )
+        }
+
+        /** Validates RP ID format without forcing borrowed mutable text into an immutable String. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        fun isValidRpId(rpId: CharSequence): Boolean {
+<span class="fc bfc" id="L336" title="All 2 branches covered.">            if (rpId.isBlank()) return false</span>
+<span class="fc" id="L337">            var schemeSeparator = -1</span>
+<span class="fc bfc" id="L338" title="All 2 branches covered.">            for (index in 0 until (rpId.length - 2).coerceAtLeast(0)) {</span>
+<span class="pc bpc" id="L339" title="1 of 6 branches missed.">                if (rpId[index] == ':' &amp;&amp; rpId[index + 1] == '/' &amp;&amp; rpId[index + 2] == '/') {</span>
+<span class="fc" id="L340">                    schemeSeparator = index</span>
+<span class="fc" id="L341">                    break</span>
+                }
+            }
+<span class="fc bfc" id="L344" title="All 2 branches covered.">            if (schemeSeparator &lt; 0) {</span>
+                // Bare domain: must contain a dot (e.g., example.com) or be localhost.
+<span class="fc bfc" id="L346" title="All 2 branches covered.">                return rpId.contentEquals(&quot;localhost&quot;) ||</span>
+<span class="fc bfc" id="L347" title="All 2 branches covered.">                    rpId.startsWith(&quot;localhost:&quot;) ||</span>
+<span class="pc bpc" id="L348" title="1 of 4 branches missed.">                    (rpId.contains('.') &amp;&amp; !rpId.contains(' '))</span>
+            }
+
+            // Check the supported scheme without copying the RP ID into a String.
+<span class="fc" id="L352">            val isHttp =</span>
+<span class="fc bfc" id="L353" title="All 2 branches covered.">                schemeSeparator == HTTP_SCHEME_LENGTH &amp;&amp;</span>
+<span class="pc bpc" id="L354" title="1 of 2 branches missed.">                    &quot;http&quot;.indices.all { index -&gt;</span>
+<span class="fc" id="L355">                        rpId[index].equals(&quot;http&quot;[index], ignoreCase = true)</span>
+                    }
+<span class="fc" id="L357">            val isHttps =</span>
+<span class="fc bfc" id="L358" title="All 2 branches covered.">                schemeSeparator == HTTPS_SCHEME_LENGTH &amp;&amp;</span>
+<span class="pc bpc" id="L359" title="1 of 2 branches missed.">                    &quot;https&quot;.indices.all { index -&gt;</span>
+<span class="fc" id="L360">                        rpId[index].equals(&quot;https&quot;[index], ignoreCase = true)</span>
+                    }
+<span class="fc bfc" id="L362" title="All 4 branches covered.">            if (!isHttp &amp;&amp; !isHttps) return false</span>
+<span class="fc" id="L363">            val authorityStart = schemeSeparator + SCHEME_PREFIX_LENGTH</span>
+<span class="fc" id="L364">            var authorityEnd = rpId.length</span>
+<span class="fc bfc" id="L365" title="All 2 branches covered.">            for (index in authorityStart until rpId.length) {</span>
+<span class="fc bfc" id="L366" title="All 6 branches covered.">                if (rpId[index] == '/' || rpId[index] == '?' || rpId[index] == '#') {</span>
+<span class="fc" id="L367">                    authorityEnd = index</span>
+<span class="fc" id="L368">                    break</span>
+                }
+            }
+<span class="fc bfc" id="L371" title="All 2 branches covered.">            if (authorityStart &gt;= authorityEnd) return false</span>
+<span class="fc" id="L372">            return (authorityStart until authorityEnd).none { rpId[it].isWhitespace() }</span>
+        }
+
+        /**
+         * Normalizes RP ID to HTTPS format.
+         */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        fun normalizeRpId(rpId: String): String {
+<span class="fc bfc" id="L380" title="All 2 branches covered.">            if (rpId.startsWith(&quot;http://localhost&quot;)) return rpId</span>
+<span class="fc bfc" id="L381" title="All 2 branches covered.">            if (rpId.startsWith(&quot;http://&quot;)) return &quot;https://&quot; + rpId.substring(HTTP_PREFIX_LENGTH)</span>
+<span class="fc bfc" id="L382" title="All 2 branches covered.">            if (rpId.startsWith(&quot;https://&quot;)) return rpId</span>
+<span class="fc" id="L383">            return &quot;https://$rpId&quot;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

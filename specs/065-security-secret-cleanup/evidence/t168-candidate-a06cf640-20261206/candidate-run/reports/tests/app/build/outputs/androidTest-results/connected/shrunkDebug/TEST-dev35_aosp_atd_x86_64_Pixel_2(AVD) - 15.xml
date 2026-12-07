@@ -1,0 +1,278 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="24" failures="0" errors="0" skipped="5" time="0.000" timestamp="2026-12-06T23:37:27" hostname="localhost">
+  <testsuite name="com.chimali.CredentialCryptoProviderTest" tests="3" failures="0" errors="0" skipped="0" time="1.772" timestamp="2026-12-06T23:37:27" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="es256PublicKeyRoundTripAndSignature" classname="com.chimali.CredentialCryptoProviderTest" time="1.523" />
+    <testcase name="ed25519PublicKeyRoundTripAndSignature" classname="com.chimali.CredentialCryptoProviderTest" time="0.070" />
+    <testcase name="mlDsa65PublicKeyRoundTripAndSignature" classname="com.chimali.CredentialCryptoProviderTest" time="0.179" />
+  </testsuite>
+  <testsuite name="com.chimali.LeakCanaryMnemonicOwnerTest" tests="5" failures="0" errors="0" skipped="5" time="0.199" timestamp="2026-12-06T23:37:27" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="vaultPasswordAndCardDisposalClearsSyntheticPayloadOwners" classname="com.chimali.LeakCanaryMnemonicOwnerTest" time="0.033">
+      <skipped>org.junit.AssumptionViolatedException: Heap owner tests require the heapAudit target variant
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.LeakCanaryMnemonicOwnerTestKt.launchHeapAuditOwnerHostActivity(LeakCanaryMnemonicOwnerTest.kt:1073)
+	at com.chimali.LeakCanaryMnemonicOwnerTestKt.access$launchHeapAuditOwnerHostActivity(LeakCanaryMnemonicOwnerTest.kt:1)
+	at com.chimali.LeakCanaryMnemonicOwnerTest.vaultPasswordAndCardDisposalClearsSyntheticPayloadOwners(LeakCanaryMnemonicOwnerTest.kt:420)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+</skipped>
+    </testcase>
+    <testcase name="vaultViewModelDeleteClearsSyntheticListedItemOwners" classname="com.chimali.LeakCanaryMnemonicOwnerTest" time="0.012">
+      <skipped>org.junit.AssumptionViolatedException: Heap owner tests require the heapAudit target variant
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.LeakCanaryMnemonicOwnerTestKt.launchHeapAuditOwnerHostActivity(LeakCanaryMnemonicOwnerTest.kt:1073)
+	at com.chimali.LeakCanaryMnemonicOwnerTestKt.access$launchHeapAuditOwnerHostActivity(LeakCanaryMnemonicOwnerTest.kt:1)
+	at com.chimali.LeakCanaryMnemonicOwnerTest.vaultViewModelDeleteClearsSyntheticListedItemOwners(LeakCanaryMnemonicOwnerTest.kt:737)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+</skipped>
+    </testcase>
+    <testcase name="activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects" classname="com.chimali.LeakCanaryMnemonicOwnerTest" time="0.104">
+      <skipped>org.junit.AssumptionViolatedException: Heap owner tests require the heapAudit target variant
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.LeakCanaryMnemonicOwnerTestKt.launchHeapAuditOwnerHostActivity(LeakCanaryMnemonicOwnerTest.kt:1073)
+	at com.chimali.LeakCanaryMnemonicOwnerTestKt.access$launchHeapAuditOwnerHostActivity(LeakCanaryMnemonicOwnerTest.kt:1)
+	at com.chimali.LeakCanaryMnemonicOwnerTest.exerciseSyntheticMnemonicOwnerDisposal(LeakCanaryMnemonicOwnerTest.kt:626)
+	at com.chimali.LeakCanaryMnemonicOwnerTest.activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects(LeakCanaryMnemonicOwnerTest.kt:109)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+</skipped>
+    </testcase>
+    <testcase name="credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners" classname="com.chimali.LeakCanaryMnemonicOwnerTest" time="0.021">
+      <skipped>org.junit.AssumptionViolatedException: Heap owner tests require the heapAudit target variant
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.LeakCanaryMnemonicOwnerTestKt.launchHeapAuditOwnerHostActivity(LeakCanaryMnemonicOwnerTest.kt:1073)
+	at com.chimali.LeakCanaryMnemonicOwnerTestKt.access$launchHeapAuditOwnerHostActivity(LeakCanaryMnemonicOwnerTest.kt:1)
+	at com.chimali.LeakCanaryMnemonicOwnerTest.credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners(LeakCanaryMnemonicOwnerTest.kt:132)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+</skipped>
+    </testcase>
+    <testcase name="vaultDetailDisposalClearsSyntheticNoteAndStoredItemOwners" classname="com.chimali.LeakCanaryMnemonicOwnerTest" time="0.029">
+      <skipped>org.junit.AssumptionViolatedException: Heap owner tests require the heapAudit target variant
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.LeakCanaryMnemonicOwnerTestKt.launchHeapAuditOwnerHostActivity(LeakCanaryMnemonicOwnerTest.kt:1073)
+	at com.chimali.LeakCanaryMnemonicOwnerTestKt.access$launchHeapAuditOwnerHostActivity(LeakCanaryMnemonicOwnerTest.kt:1)
+	at com.chimali.LeakCanaryMnemonicOwnerTest.vaultDetailDisposalClearsSyntheticNoteAndStoredItemOwners(LeakCanaryMnemonicOwnerTest.kt:249)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+</skipped>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.ProductionAppProcessRestartTest" tests="2" failures="0" errors="0" skipped="0" time="0.028" timestamp="2026-12-06T23:37:27" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="recoverAndSignInFreshProductionAppProcess" classname="com.chimali.ProductionAppProcessRestartTest" time="0.010" />
+    <testcase name="registerSyntheticCredentialInProductionAppProcess" classname="com.chimali.ProductionAppProcessRestartTest" time="0.018" />
+  </testsuite>
+  <testsuite name="com.chimali.StartupTest" tests="1" failures="0" errors="0" skipped="0" time="2.184" timestamp="2026-12-06T23:37:27" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="appCreatesAndAttachesComposeContentOnStartup" classname="com.chimali.StartupTest" time="2.184" />
+  </testsuite>
+  <testsuite name="com.chimali.WalletSessionMemoryPressureCallbackTest" tests="1" failures="0" errors="0" skipped="0" time="0.138" timestamp="2026-12-06T23:37:27" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="severeAndroidTrimCallbacksFenceTheProductionWalletGeneration" classname="com.chimali.WalletSessionMemoryPressureCallbackTest" time="0.138" />
+  </testsuite>
+  <testsuite name="com.chimali.di.VaultPasskeyWiringTest" tests="5" failures="0" errors="0" skipped="0" time="2.503" timestamp="2026-12-06T23:37:27" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="ownedAggregateStatesAreClearedAfterSuccessfulAndExceptionalUse" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.008" />
+    <testcase name="productionVaultRepositoryDeletesOnlySyntheticEntryFromEncryptedProjection" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.756" />
+    <testcase name="productionGraphKeepsVaultAndPasskeyAggregatesQualified" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.264" />
+    <testcase name="productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.023" />
+    <testcase name="productionGraphPersistsVaultTypesAndPasskeyIndependently" classname="com.chimali.di.VaultPasskeyWiringTest" time="1.452" />
+  </testsuite>
+  <testsuite name="com.chimali.navigation.AppShellWithOverlayTest" tests="2" failures="0" errors="0" skipped="0" time="3.621" timestamp="2026-12-06T23:37:27" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="systemBackClosesSettingsAndRestoresPendingCeremonyPrompt" classname="com.chimali.navigation.AppShellWithOverlayTest" time="2.008" />
+    <testcase name="ceremonyRequestDismissesSettingsWithoutDisposingMainShell" classname="com.chimali.navigation.AppShellWithOverlayTest" time="1.613" />
+  </testsuite>
+  <testsuite name="com.chimali.security.ClipboardObserverIsolationTest" tests="1" failures="0" errors="0" skipped="0" time="1.411" timestamp="2026-12-06T23:37:27" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="observerUsesSeparateProcessAndMetadataOnlyControls" classname="com.chimali.security.ClipboardObserverIsolationTest" time="1.411" />
+  </testsuite>
+  <testsuite name="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" tests="2" failures="0" errors="0" skipped="0" time="0.139" timestamp="2026-12-06T23:37:27" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="configuredWritersRedactSyntheticValuesAndOmitThrowableDetails" classname="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" time="0.123" />
+    <testcase name="configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures" classname="com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest" time="0.016" />
+  </testsuite>
+  <testsuite name="com.chimali.security.MainActivityForegroundSessionInstrumentedTest" tests="1" failures="0" errors="0" skipped="0" time="1.802" timestamp="2026-12-06T23:37:27" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="stoppingActivityCancelsForegroundOwnersWithoutFencingSession" classname="com.chimali.security.MainActivityForegroundSessionInstrumentedTest" time="1.802" />
+  </testsuite>
+  <testsuite name="com.chimali.security.MainActivityPermissionDiagnosticInstrumentedTest" tests="1" failures="0" errors="0" skipped="0" time="0.176" timestamp="2026-12-06T23:37:27" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="deniedPermissionWarningOmitsSyntheticKeyFromLogcat" classname="com.chimali.security.MainActivityPermissionDiagnosticInstrumentedTest" time="0.176" />
+  </testsuite>
+</testsuites>

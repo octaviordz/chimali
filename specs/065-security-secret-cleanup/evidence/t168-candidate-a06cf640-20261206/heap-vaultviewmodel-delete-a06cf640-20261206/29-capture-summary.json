@@ -1,0 +1,32 @@
+{
+  "runId": "a06_api29_vaultviewdelete_20261206",
+  "serial": "2ac6876",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners",
+  "destination": "D:\\temp\\SEC065-heap-candidate-a06cf640-20261206",
+  "stages": [
+    {
+      "file": "a06_api29_vaultviewdelete_20261206_baseline.hprof",
+      "sha256": "E6036C3539581F25C4148C31A1B9D01E09C462BDCE66D06C5ED6461898BFB5B3",
+      "pid": "19687"
+    },
+    {
+      "file": "a06_api29_vaultviewdelete_20261206_active.hprof",
+      "sha256": "BDED0D04A3A42BBA0D102220FADFE55A198AF4237151DAD05E5F5BC04D169B9D",
+      "pid": "19687"
+    },
+    {
+      "file": "a06_api29_vaultviewdelete_20261206_deleted.hprof",
+      "sha256": "2FE88C1396F020A1A17B1730C509310037727A6A4819A985FEE1004E2EC9BB94",
+      "pid": "19687"
+    },
+    {
+      "file": "a06_api29_vaultviewdelete_20261206_terminal.hprof",
+      "sha256": "307FD1E982C1F7A060FDA30C41BF39EF9CCDC625ADF312B8E857BCC0137282AF",
+      "pid": "19687"
+    }
+  ],
+  "markersFile": "D:\\temp\\SEC065-heap-candidate-a06cf640-20261206\\a06_api29_vaultviewdelete_20261206_expected-markers.txt",
+  "instrumentation": "\r\ncom.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 17.181\r\n\r\nOK (1 test)\r\n\r\n\r\n\n",
+  "instrumentationExitCode": 0,
+  "cleanupErrors": []
+}

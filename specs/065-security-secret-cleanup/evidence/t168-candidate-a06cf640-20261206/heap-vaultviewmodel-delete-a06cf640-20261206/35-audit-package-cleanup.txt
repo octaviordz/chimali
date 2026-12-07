@@ -1,0 +1,4 @@
+com.chimali.heapaudit.test exit=1 :: Failure [DELETE_FAILED_INTERNAL_ERROR]
+com.chimali.heapaudit exit=1 :: Failure [DELETE_FAILED_INTERNAL_ERROR]
+com.chimali.heapaudit pm-path :: 
+com.chimali.heapaudit.test pm-path :: 

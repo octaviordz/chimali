@@ -1,0 +1,16 @@
+# Independent Review Instructions — Candidate `a06cf640`
+
+Review exact candidate `a06cf6400fae57c991cbf2a4be97ded66fce269f` (tree `aeed8e59a53375f9da513773564584bb4ac2cd26`) using this packet and the candidate Git commit. Verify `SHA256SUMS.txt`, the source inventory, capture manifest/artifact hashes, and the canonical decision before assessing claims.
+
+Complete all five reviewer-owned columns in `t168-independent-review-response-template.csv` for the 348 usage rows. The prior `2456a225` response and all earlier candidate dispositions are historical context only and must not be transferred. Record a scoped assertion/evidence assessment and rationale for every row; leave unsupported or unobserved claims `Unresolved`.
+
+Focus on the candidate delta and new evidence:
+
+- Review `candidate-source-delta.md` and the candidate diff from `2456a225` to `a06cf640`.
+- Inspect `heap-vaultviewmodel-delete-a06cf640-20261206/README.md`, its exact-candidate test XMLs, evidence manifest, and sanitized HPROF analyses. Run its verifier if you have access to the restricted raw directory. Assess whether the ViewModel list owner, real delete intent, and cleared buffers support the precise vault deletion rows. Retain the unknown-origin unrooted matches and audit-build limits.
+- Inspect the full fresh candidate capture reports under `candidate-run/` and the trusted comparison decision under `canonical-comparison/`. The result is comparison-only; it does not establish integration or release readiness.
+- Review the `run-as: unknown package: com.chimali.fido2.test` cleanup warning as unconfirmed filter-file removal.
+
+The new test evidence does not re-establish clipboard lifecycle, force-stop cleanup, production R8/signing, iOS, live HID, hosted integration, native/provider/physical-media erasure, or all unmatched source rows. Preserve those limits and do not infer a T168 closure from the passing coverage comparison.
+
+Return the completed 348-row CSV, independent disposition, findings, and a checksum manifest in a separate sibling directory named `t168-independent-review-response-a06cf640-20261206/`. Do not edit this packet or its blank template. Overall disposition should remain Pending unless every required evidence and review gate is met.

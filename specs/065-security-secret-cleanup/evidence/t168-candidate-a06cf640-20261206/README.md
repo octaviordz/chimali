@@ -1,0 +1,31 @@
+# T168 Candidate Evidence — `a06cf640`
+
+This packet binds candidate `a06cf6400fae57c991cbf2a4be97ded66fce269f` (tree `aeed8e59a53375f9da513773564584bb4ac2cd26`) to fresh coverage and the focused VaultViewModel deletion heap follow-up. T168 remains open; the packet does not approve integration or release.
+
+## Candidate capture and canonical comparison
+
+Capture `4fb9a9c4-3022-42bf-a643-c39ee818afc4` ran on API 35 ATD under the pinned harness `72d7c2a363a380a006cbf4a086602cdb9892bfe6` / tree `324b3a72d6701e425d8b827b458e393de64abfd4`. Collection completed and the test decision passed: 305 suites, 1,947 test cases, four expected skips, no test failures or errors; repository instruction coverage is 68.328% against the 50% floor. The run records the existing `run-as: unknown package: com.chimali.fido2.test` warning, so temporary test-filter removal was not confirmed.
+
+`canonical-comparison/decision.json` was produced by the trusted harness verifier in explicit transformed-target comparison-only mode against accepted target run `5826020c-430c-4dc2-82cd-3bee8014a5ae`. The decision reports `Compatible`, regression `Passed`, comparison result `Passed`, no unmet reasons, `promotion_eligible=false`, and integration `Unverified`. The exact removal proof binds the original protected target, published AGP 9.5.1 tested tree, candidate tree, and target inventory for `:core:bluetooth`.
+
+## VaultViewModel deletion follow-up
+
+`heap-vaultviewmodel-delete-a06cf640-20261206/` adds a two-device exact-candidate supplement for `vaultViewModelDeleteClearsSyntheticListedItemOwners`. The test passed 1/1 on API 29 Mi A2 and API 35 ATD. Four HPROFs per device were analyzed. Synthetic values were rooted while active, the positive control remained rooted at all checkpoints, and all three target marker types had zero strongly rooted matches after deletion and at terminal. Unrooted matches remain, with unknown origin. Raw HPROFs and marker dictionaries are restricted outside Git at the path recorded in the supplement manifest.
+
+## Candidate delta and review
+
+Compared with reviewed candidate `2456a225`, this candidate changes test code in `LeakCanaryMnemonicOwnerTest.kt` to exercise deletion through the real `VaultViewModel` and types the master-seed provider test fixture through its public interface. The source inventory remains 731 files / 637 usages. `crosswalk-summary.json` records one changed source mapping and two source paths removed from the candidate; the CSV contains 348 rows with all reviewer-owned fields blank. No prior candidate disposition carries forward.
+
+## Packet checks
+
+Run these from this directory:
+
+1. `python verify-candidate-packet.py`
+2. `python verify-candidate-source-inventory.py`
+3. `python heap-vaultviewmodel-delete-a06cf640-20261206/verify-heap-followup.py`
+
+The heap verifier requires access to the restricted raw path. `SHA256SUMS.txt` covers every packet file except itself. `t168-candidate-source-inventory-a06cf640.json` binds the source paths and hashes to the exact candidate commit.
+
+## Limits
+
+This remains a transformed-target comparison only. It is not integration or release approval. The API 35 capture does not establish iOS or OEM-wide behavior, production signing/R8, hosted integration, live HID, force-stop clipboard cleanup, or all 348 secret-handling assertions. Heap evidence is synthetic, two-device, and `heapAudit`-only; it does not establish byte-level zeroization, native/provider/OS erasure, or physical-media erasure. The previous `2456a225` reviewer response remains a separate candidate review and its dispositions are not transferred. T168 stays open.

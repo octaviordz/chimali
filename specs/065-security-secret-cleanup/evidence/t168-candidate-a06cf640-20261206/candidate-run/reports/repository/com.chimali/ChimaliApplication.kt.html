@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ChimaliApplication.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali</a> &gt; <span class="el_source">ChimaliApplication.kt</span></div><h1>ChimaliApplication.kt</h1><pre class="source lang-java linenums">package com.chimali
+
+import android.app.Application
+import com.chimali.core.clipboard.di.ClipboardModule
+import com.chimali.core.common.di.DispatchersModule
+import com.chimali.core.common.di.dataStoreModule
+import com.chimali.core.data.di.coreDataModule
+import com.chimali.core.database.di.databaseModule
+import com.chimali.core.domain.di.DomainModule
+import com.chimali.core.security.api.MasterSeedProvider
+import com.chimali.core.security.di.SecurityModule
+import com.chimali.feature.onboarding.di.onboardingModule
+import com.chimali.feature.settings.di.settingsModule
+import com.chimali.feature.vault.internal.vaultModule
+import com.chimali.fido2.Fido2Initializer
+import com.chimali.fido2.data.crypto.WalletSessionMemoryPressure
+import com.chimali.fido2.data.transport.AndroidBluetoothCapabilityChecker
+import com.chimali.fido2.data.transport.AndroidFidoBleGattServerHost
+import com.chimali.fido2.data.transport.BleGattTransport
+import com.chimali.fido2.data.transport.BleSessionOwner
+import com.chimali.fido2.data.transport.BluetoothCapabilityChecker
+import com.chimali.fido2.data.transport.BluetoothHidTransportImpl
+import com.chimali.fido2.data.transport.Fido2Transport
+import com.chimali.fido2.data.transport.NordicBleAdvertiserController
+import com.chimali.fido2.data.transport.ProcessTransportSelection
+import com.chimali.fido2.data.transport.RawCtapOperation
+import com.chimali.fido2.di.Fido2Module
+import com.chimali.fido2.domain.repository.Fido2SettingsRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.GlobalContext
+import org.koin.core.context.startKoin
+import org.koin.dsl.module
+import org.koin.ksp.generated.module
+
+private val transportModule =
+<span class="fc" id="L39">    module {</span>
+<span class="fc" id="L40">        single&lt;BluetoothCapabilityChecker&gt; {</span>
+<span class="fc" id="L41">            AndroidBluetoothCapabilityChecker(androidContext())</span>
+        }
+<span class="fc" id="L43">        single&lt;ProcessTransportSelection&gt; {</span>
+<span class="fc" id="L44">            val context = androidContext()</span>
+<span class="fc" id="L45">            val repository: Fido2SettingsRepository = get()</span>
+<span class="fc" id="L46">            val capabilityChecker: BluetoothCapabilityChecker = get()</span>
+<span class="fc" id="L47">            val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)</span>
+
+<span class="fc" id="L49">            ProcessTransportSelection(</span>
+<span class="fc" id="L50">                settingsRepository = repository,</span>
+<span class="fc" id="L51">                capabilityChecker = capabilityChecker,</span>
+<span class="fc" id="L52">                coroutineScope = scope,</span>
+<span class="fc" id="L53">                bleTransportFactory = {</span>
+<span class="nc" id="L54">                    val rawCtap: RawCtapOperation = get()</span>
+<span class="nc" id="L55">                    val sessionOwner = BleSessionOwner()</span>
+<span class="nc" id="L56">                    val gattHost = AndroidFidoBleGattServerHost(context, sessionOwner)</span>
+<span class="nc" id="L57">                    val advertiser = NordicBleAdvertiserController(context, scope)</span>
+<span class="nc" id="L58">                    BleGattTransport(</span>
+<span class="nc" id="L59">                        rawCtapOperation = rawCtap,</span>
+<span class="nc" id="L60">                        sessionOwner = sessionOwner,</span>
+<span class="nc" id="L61">                        advertiserController = advertiser,</span>
+<span class="nc" id="L62">                        responseSender = gattHost,</span>
+<span class="nc" id="L63">                        coroutineScope = scope,</span>
+<span class="nc" id="L64">                        gattServerHost = gattHost,</span>
+<span class="nc" id="L65">                        statusCharacteristic = gattHost.statusCharacteristic,</span>
+<span class="nc" id="L66">                    )</span>
+                },
+<span class="fc" id="L68">                classicTransportFactory = {</span>
+<span class="nc" id="L69">                    BluetoothHidTransportImpl(</span>
+<span class="nc" id="L70">                        hidWrapper = get(),</span>
+<span class="nc" id="L71">                        hidReportParser = get(),</span>
+<span class="nc" id="L72">                        makeCredentialHandler = get(),</span>
+<span class="nc" id="L73">                        getAssertionHandler = get(),</span>
+<span class="nc" id="L74">                        responseBuilder = get(),</span>
+<span class="nc" id="L75">                        authenticatorInfoProvider = get(),</span>
+<span class="nc" id="L76">                        fido2EventBus = get(),</span>
+<span class="nc" id="L77">                        pairedDeviceEventCoordinator = get(),</span>
+<span class="nc" id="L78">                        userVerificationService = get(),</span>
+<span class="nc" id="L79">                        masterSeedProvider = get(),</span>
+<span class="nc" id="L80">                    )</span>
+                },
+<span class="fc" id="L82">            )</span>
+        }
+<span class="pc" id="L84">        single&lt;Fido2Transport&gt; { get&lt;ProcessTransportSelection&gt;() }</span>
+<span class="fc" id="L85">    }</span>
+
+/** Initializes process-wide crypto, dependency injection, and FIDO2 services. */
+<span class="fc" id="L88">class ChimaliApplication : Application() {</span>
+<span class="fc" id="L89">    private val masterSeedProvider: MasterSeedProvider by lazy {</span>
+<span class="fc" id="L90">        GlobalContext.get().get&lt;MasterSeedProvider&gt;()</span>
+    }
+
+    /** Registers the provider and application modules once for this process. */
+    override fun onCreate() {
+<span class="fc" id="L95">        super.onCreate()</span>
+
+        // Initialize Koin dependency injection using Koin Annotations compile-time modules (T189).
+        // Each XxxModule().module references the KSP-generated wiring for that annotation module.
+<span class="fc" id="L99">        startKoin {</span>
+            // Keep Koin's default EmptyLogger so DI startup cannot bypass scrubbed FIDO diagnostics.
+<span class="fc" id="L101">            androidContext(this@ChimaliApplication)</span>
+<span class="fc" id="L102">            modules(</span>
+                // Core modules (annotation-based — generated by KSP)
+<span class="fc" id="L104">                DomainModule().module,</span>
+<span class="fc" id="L105">                DispatchersModule().module,</span>
+<span class="fc" id="L106">                SecurityModule().module,</span>
+                // Core modules (DSL — migrated in subsequent phases)
+<span class="fc" id="L108">                dataStoreModule,</span>
+<span class="fc" id="L109">                ClipboardModule().module,</span>
+<span class="fc" id="L110">                databaseModule,</span>
+<span class="fc" id="L111">                coreDataModule,</span>
+                // Feature modules (annotation-based — generated by KSP)
+<span class="fc" id="L113">                Fido2Module().module,</span>
+                // Feature modules (DSL — migrated in subsequent phases)
+<span class="fc" id="L115">                onboardingModule,</span>
+<span class="fc" id="L116">                settingsModule,</span>
+<span class="fc" id="L117">                vaultModule,</span>
+                // Process-scoped gated transport selection module (T014, BLE:T028)
+<span class="fc" id="L119">                transportModule,</span>
+            )
+<span class="fc" id="L121">        }</span>
+
+        // Install the FIDO writers before starting asynchronous FIDO work, so an immediate
+        // preference-read result or failure cannot reach Kermit's default writer first.
+<span class="fc" id="L125">        Fido2Initializer.init(this)</span>
+
+        // Start transport preference snapshot asynchronously after DI (T014).
+<span class="fc" id="L128">        val processTransportSelection = GlobalContext.get().get&lt;ProcessTransportSelection&gt;()</span>
+<span class="fc" id="L129">        processTransportSelection.startSnapshot()</span>
+<span class="fc" id="L130">    }</span>
+
+    /**
+     * Applies the severe-trim wallet-session fence while preserving other trim levels.
+     * @param level Android's current memory-trim level.
+     */
+    override fun onTrimMemory(level: Int) {
+<span class="fc" id="L137">        super.onTrimMemory(level)</span>
+<span class="fc" id="L138">        WalletSessionMemoryPressure.handle(</span>
+<span class="fc" id="L139">            level = level,</span>
+<span class="fc" id="L140">            clearSession = masterSeedProvider::clearSession,</span>
+<span class="fc" id="L141">            requestGc = System::gc,</span>
+        )
+<span class="fc" id="L143">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
