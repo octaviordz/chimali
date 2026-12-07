@@ -36,6 +36,8 @@ Capture `4fb9a9c4-3022-42bf-a643-c39ee818afc4` ran on API 35 ATD under the pinne
 
 Compared with reviewed candidate `2456a225`, this candidate changes test code in `LeakCanaryMnemonicOwnerTest.kt` to exercise deletion through the real `VaultViewModel` and types the master-seed provider test fixture through its public interface. The source inventory remains 731 files / 637 usages. `crosswalk-summary.json` records one changed source mapping and two source paths removed from the candidate; the CSV contains 348 rows with all reviewer-owned fields blank. No prior candidate disposition carries forward.
 
+`prior-review-crosswalk-2456-to-a06-20261207/` compares all 348 usage IDs from the completed 2456 response to this blank template. It verifies 347 rows have identical packet-owned fields and one has a changed source hash (`U-APP-MNEMONIC-LEAK-TEST-001`). Prior dispositions are shown only as historical context; all 348 rows still require a06-specific independent reassessment. Run `python prior-review-crosswalk-2456-to-a06-20261207/verify-prior-review-crosswalk.py` to verify the comparison.
+
 Optional exact-candidate reviewer navigation aids are linked in `../t168-reviewer-report-name-candidates-a06cf640-20261206/` (54 report-name leads) and `../t168-reviewer-source-reference-candidates-a06cf640-20261206/` (48 source-reference leads plus a 170-row unmapped queue). Their separate manifests and verifiers bind the aids to this candidate and capture. They are not coverage findings or reviewer dispositions; the reviewer must inspect every cited test against the specific assertion and keep unsupported rows unresolved.
 
 ## Packet checks
@@ -50,6 +52,7 @@ Run these from this directory:
 6. `python wallet-trim-api29-api35-20261207/verify-wallet-trim-evidence.py`
 7. `python clipboard-di-api29-api35-20261207/verify-clipboard-di-evidence.py`
 8. `python configured-writers-api29-api35-20261207/verify-configured-writers.py`
+9. `python prior-review-crosswalk-2456-to-a06-20261207/verify-prior-review-crosswalk.py`
 
 The heap verifier requires access to the restricted raw path. `SHA256SUMS.txt` covers every packet file except itself. `t168-candidate-source-inventory-a06cf640.json` binds the source paths and hashes to the exact candidate commit.
 

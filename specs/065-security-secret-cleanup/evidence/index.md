@@ -1726,3 +1726,8 @@ The reviewer response is stored separately at `t168-independent-review-response-
 ### T168 candidate a06cf640 configured FIDO writer follow-up — 2026-12-07
 
 `evidence/t168-candidate-a06cf640-20261206/configured-writers-api29-api35-20261207/` binds `ConfiguredFidoDiagnosticPrivacyTest` to exact candidate sources and build outputs. Both tests passed in diagnosticDebug and diagnosticRelease on physical Mi A2/API 29 and API 35 ATD (8/8 total), covering configured local-file and Logcat redaction, throwable omission, rotation, and fallback output using synthetic markers. Raw Logcat and APKs are excluded; APK digests, report hashes, source identities, and exact diagnostic-package absence are recorded. A pre-existing `.t122probe` package was preserved. The release-derived variant is devRelease-signed and uses diagnostic-only R8 seams; this is not production signing/R8 evidence. No reviewer dispositions are assigned and T168 remains open.
+
+
+### T168 candidate a06cf640 prior-review crosswalk — 2026-12-07
+
+`evidence/t168-candidate-a06cf640-20261206/prior-review-crosswalk-2456-to-a06-20261207/` maps all 348 usage IDs in the completed `2456a225` review to the blank `a06cf640` response template. Verification confirms 347 rows have identical packet-owned fields and the only changed field is the mnemonic heap-test source hash. Earlier dispositions are context only; every a06 row requires independent reassessment. The crosswalk does not alter the blank response template or assign dispositions.
