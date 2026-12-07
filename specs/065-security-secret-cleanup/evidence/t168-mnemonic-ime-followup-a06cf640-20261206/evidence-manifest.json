@@ -1,0 +1,72 @@
+{
+  "schema": "chimali.t168.mnemonic-ime-followup.v1",
+  "candidate": {
+    "commit": "a06cf6400fae57c991cbf2a4be97ded66fce269f",
+    "tree": "aeed8e59a53375f9da513773564584bb4ac2cd26"
+  },
+  "executedCheckout": {
+    "commit": "2bd4fb95bf8624d26ec77c209c356ba7a66b34c1",
+    "tree": "695553e41b9395ab5d94bebfb57600729fab855b",
+    "productAndTestSourcesMatchCandidate": true
+  },
+  "build": {
+    "task": ":feature:fido2:connectedAndroidDeviceTest",
+    "runnerFilter": "com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest#manualRecoveryDisablesImeLearningAutofillAndExtractedText",
+    "androidTestApk": "feature/fido2/build/outputs/apk/androidTest/fido2-androidTest.apk",
+    "androidTestApkSha256": "509b6bb3952d686b8a6f414e7ed28f0c69ce8de1a654bb6ba11188567c2b58f0",
+    "androidTestApkBytes": 163875678
+  },
+  "sourceBindings": {
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicy.kt": "4fc304c7e34e687b280bfa3e7e58f7b570959f0441b17eeb525c633f74f21676",
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/DevelopmentToolsScreenTest.kt": "e32a5b262c42bea7ec865db0b24367448227d01c838ce2b839273555a99ae919"
+  },
+  "test": {
+    "name": "manualRecoveryDisablesImeLearningAutofillAndExtractedText",
+    "syntheticInput": "synthetic",
+    "assertions": [
+      "IME_FLAG_NO_PERSONALIZED_LEARNING",
+      "IME_FLAG_NO_EXTRACT_UI",
+      "IME_FLAG_NO_FULLSCREEN",
+      "TYPE_TEXT_FLAG_AUTO_CORRECT absent",
+      "TYPE_TEXT_FLAG_AUTO_COMPLETE absent",
+      "TYPE_TEXT_FLAG_NO_SUGGESTIONS present",
+      "initial surrounding text empty",
+      "IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS present"
+    ]
+  },
+  "results": [
+    {
+      "device": "Xiaomi Mi A2",
+      "serial": "2ac6876",
+      "apiLevel": 29,
+      "report": "api29-mi-a2.xml",
+      "sha256": "fde553bf348bce328f610f899834e25b260a4e0d8c3a76b5d2c421bb7cff5fbf",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "device": "Android ATD built for x86_64",
+      "serial": "emulator-5554",
+      "apiLevel": 35,
+      "report": "api35-atd.xml",
+      "sha256": "7307e575b32202d3d35b5f5201533c9d7dd14d321a2e266c8c5aeb5ca01c70d5",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "postRunPackageChecks": {
+    "com.chimali.fido2.test": "absent on API 29 and API 35",
+    "com.chimali": "preserved on both devices",
+    "com.chimali.diagnosticrelease.t122probe": "pre-existing Mi A2 package preserved"
+  },
+  "limits": [
+    "Focused Android device-test build; not production signing or production R8 evidence.",
+    "The assertions inspect Android EditorInfo and view autofill configuration; they do not prove all OEM keyboards honor these signals.",
+    "One physical API 29 device and one API 35 AOSP ATD emulator; no iOS or other OEM coverage.",
+    "No claim of provider, keyboard-process, heap, or physical erasure."
+  ]
+}
