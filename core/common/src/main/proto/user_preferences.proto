@@ -25,4 +25,10 @@ message UserPreferences {
   bool vault_feature_enabled = 6;
   bool passkey_authenticator_feature_enabled = 7;
   string last_visited_main_screen = 8;
+
+  // Selected FIDO transport for future sessions.
+  string bluetooth_transport = 9;
+
+  // Timestamp of the last explicit transport selection, in epoch milliseconds.
+  int64 bluetooth_transport_selected_at_epoch_millis = 10;
 }

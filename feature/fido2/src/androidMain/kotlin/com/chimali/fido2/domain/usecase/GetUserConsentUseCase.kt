@@ -110,11 +110,9 @@ class GetUserConsentUseCase(
                     credentialId = credentialId,
                     isBiometricUsed = verification.isBiometricUsed,
                     isPinUsed = verification.isPinUsed,
-                    // Will be populated by actual implementation
+                    // Optional request context has no defined product purpose or retention policy.
                     ipAddress = null,
-                    // Will be populated by actual implementation
                     userAgent = null,
-                    // Will be populated by actual implementation
                     deviceId = null,
                 )
 
