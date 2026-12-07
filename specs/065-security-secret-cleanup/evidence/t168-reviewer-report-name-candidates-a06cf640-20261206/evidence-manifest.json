@@ -1,0 +1,20 @@
+{
+  "candidate_commit": "a06cf6400fae57c991cbf2a4be97ded66fce269f",
+  "candidate_tree": "aeed8e59a53375f9da513773564584bb4ac2cd26",
+  "capture_run_id": "4fb9a9c4-3022-42bf-a643-c39ee818afc4",
+  "artifact_type": "reviewer report-presence crosswalk; no coverage conclusion",
+  "template_sha256": "955e716dcc36f4326a0d35d069fc00d0d0b30f7d056adfbaa6b948e63e191be6",
+  "review_template_rows": 348,
+  "zero_suite_rows": 272,
+  "rows": 54,
+  "unmatched_zero_suite_rows": 218,
+  "limitations": [
+    "Basename association is only a candidate source-to-suite link.",
+    "Report presence and counters do not prove the full security assertion.",
+    "Reviewer-owned fields remain blank and unchanged."
+  ],
+  "artifacts": {
+    "candidate-junit-report-name-candidates.csv": "80d18492aaef59fa3db59cab596ee2ec221a4d5ed6b255042aaf0fd6924f3e4e",
+    "reviewer-reassessment-request.md": "a587870e8a6563818e2bde71e4d9af05292d6fa4ad706f29a9493ab98aaf81a5"
+  }
+}

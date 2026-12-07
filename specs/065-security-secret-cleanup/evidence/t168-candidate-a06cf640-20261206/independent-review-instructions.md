@@ -7,6 +7,7 @@ Complete all five reviewer-owned columns in `t168-independent-review-response-te
 Focus on the candidate delta and new evidence:
 
 - Review `candidate-source-delta.md` and the candidate diff from `2456a225` to `a06cf640`.
+- Optional navigation aids are in the sibling directories `../t168-reviewer-report-name-candidates-a06cf640-20261206/` and `../t168-reviewer-source-reference-candidates-a06cf640-20261206/`. Their verifiers bind report/source leads to this exact candidate and capture. They do not change the template, establish security coverage, or imply a disposition; inspect each cited test and retain `Unresolved` when it does not support the specific row.
 - Inspect `heap-vaultviewmodel-delete-a06cf640-20261206/README.md`, its exact-candidate test XMLs, evidence manifest, and sanitized HPROF analyses. Run its verifier if you have access to the restricted raw directory. Assess whether the ViewModel list owner, real delete intent, and cleared buffers support the precise vault deletion rows. Retain the unknown-origin unrooted matches and audit-build limits.
 - Inspect the full fresh candidate capture reports under `candidate-run/` and the trusted comparison decision under `canonical-comparison/`. The result is comparison-only; it does not establish integration or release readiness.
 - Review the `run-as: unknown package: com.chimali.fido2.test` cleanup warning as unconfirmed filter-file removal.

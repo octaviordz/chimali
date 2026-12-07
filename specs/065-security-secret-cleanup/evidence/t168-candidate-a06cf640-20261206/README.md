@@ -16,6 +16,8 @@ Capture `4fb9a9c4-3022-42bf-a643-c39ee818afc4` ran on API 35 ATD under the pinne
 
 Compared with reviewed candidate `2456a225`, this candidate changes test code in `LeakCanaryMnemonicOwnerTest.kt` to exercise deletion through the real `VaultViewModel` and types the master-seed provider test fixture through its public interface. The source inventory remains 731 files / 637 usages. `crosswalk-summary.json` records one changed source mapping and two source paths removed from the candidate; the CSV contains 348 rows with all reviewer-owned fields blank. No prior candidate disposition carries forward.
 
+Optional exact-candidate reviewer navigation aids are linked in `../t168-reviewer-report-name-candidates-a06cf640-20261206/` (54 report-name leads) and `../t168-reviewer-source-reference-candidates-a06cf640-20261206/` (48 source-reference leads plus a 170-row unmapped queue). Their separate manifests and verifiers bind the aids to this candidate and capture. They are not coverage findings or reviewer dispositions; the reviewer must inspect every cited test against the specific assertion and keep unsupported rows unresolved.
+
 ## Packet checks
 
 Run these from this directory:
