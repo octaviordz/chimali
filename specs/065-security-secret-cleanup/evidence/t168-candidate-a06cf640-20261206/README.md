@@ -20,6 +20,10 @@ Capture `4fb9a9c4-3022-42bf-a643-c39ee818afc4` ran on API 35 ATD under the pinne
 
 `diagnostic-logcat-api29-api35-20261207/` binds four direct `BaselineMeasurements` sink instrumentation results to this candidate: diagnosticDebug and diagnosticRelease each passed 1/1 on physical Mi A2/API 29 and API 35 ATD. The debug variant verified fixed diagnostic fields while synthetic packet markers were absent; the release-derived variant verified direct Logcat suppression. It uses devRelease signing and diagnostic-only R8 keep rules, so it does not establish production signing or production R8. Raw Logcat was excluded because it contains generated markers. Run `python diagnostic-logcat-api29-api35-20261207/verify-diagnostic-evidence.py` to verify source, build, report, APK and package-cleanup bindings. The results support independent reassessment of direct sink rows and the startup-warning rows; no reviewer disposition is pre-assigned.
 
+## Configured FIDO diagnostic writer follow-up
+
+`configured-writers-api29-api35-20261207/` records `ConfiguredFidoDiagnosticPrivacyTest` in `diagnosticDebug` and `diagnosticRelease`: both tests passed on Mi A2/API 29 and API 35 ATD in each variant (8/8 total). The tests exercise configured local-file and Logcat behavior, synthetic-value redaction, throwable omission, rotation, and filesystem-fallback output. Raw Logcat and APKs are not retained; APK digests are recorded and checked when local files are present. Isolated package removal was checked after the run, preserving the pre-existing `.t122probe` package. `diagnosticRelease` remains devRelease-signed with diagnostic-only R8 seams, not production release evidence. Run `python configured-writers-api29-api35-20261207/verify-configured-writers.py`; the results request reviewer reassessment and assign no row dispositions.
+
 ## Wallet session memory-trim callback follow-up
 
 `wallet-trim-api29-api35-20261207/` records the exact-candidate `WalletSessionMemoryPressureCallbackTest` on Mi A2/API 29 and API 35 ATD (1/1 each). It directly invokes the production Application callback for three severe trim constants and observes the session generation advance. This verifies callback wiring/fencing only; it is not OS-delivered memory-pressure or heap-zeroization evidence. Run `python wallet-trim-api29-api35-20261207/verify-wallet-trim-evidence.py`.
@@ -45,6 +49,7 @@ Run these from this directory:
 5. `python diagnostic-logcat-api29-api35-20261207/verify-diagnostic-evidence.py`
 6. `python wallet-trim-api29-api35-20261207/verify-wallet-trim-evidence.py`
 7. `python clipboard-di-api29-api35-20261207/verify-clipboard-di-evidence.py`
+8. `python configured-writers-api29-api35-20261207/verify-configured-writers.py`
 
 The heap verifier requires access to the restricted raw path. `SHA256SUMS.txt` covers every packet file except itself. `t168-candidate-source-inventory-a06cf640.json` binds the source paths and hashes to the exact candidate commit.
 

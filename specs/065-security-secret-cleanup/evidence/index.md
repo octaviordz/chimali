@@ -1721,3 +1721,8 @@ The reviewer response is stored separately at `t168-independent-review-response-
 ### T168 candidate a06cf640 clipboard DI follow-up — 2026-12-07
 
 `evidence/t168-candidate-a06cf640-20261206/clipboard-di-api29-api35-20261207/` binds the named clipboard production graph/module-order instrumentation case to exact candidate source and diagnosticRelease APKs. It passed 1/1 on Mi A2/API 29 and API 35 ATD. The finding is limited to DI binding resolution; clipboard lifecycle, cleanup, production signing/R8, and erasure are not established. Independent reviewer disposition remains pending.
+
+
+### T168 candidate a06cf640 configured FIDO writer follow-up — 2026-12-07
+
+`evidence/t168-candidate-a06cf640-20261206/configured-writers-api29-api35-20261207/` binds `ConfiguredFidoDiagnosticPrivacyTest` to exact candidate sources and build outputs. Both tests passed in diagnosticDebug and diagnosticRelease on physical Mi A2/API 29 and API 35 ATD (8/8 total), covering configured local-file and Logcat redaction, throwable omission, rotation, and fallback output using synthetic markers. Raw Logcat and APKs are excluded; APK digests, report hashes, source identities, and exact diagnostic-package absence are recorded. A pre-existing `.t122probe` package was preserved. The release-derived variant is devRelease-signed and uses diagnostic-only R8 seams; this is not production signing/R8 evidence. No reviewer dispositions are assigned and T168 remains open.

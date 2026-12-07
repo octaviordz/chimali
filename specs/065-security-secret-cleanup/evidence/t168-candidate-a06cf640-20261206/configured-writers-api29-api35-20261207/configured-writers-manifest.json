@@ -1,0 +1,149 @@
+{
+  "schema": "chimali.t168.configured-fido-diagnostic-writer-followup.v1",
+  "candidate": {
+    "commit": "a06cf6400fae57c991cbf2a4be97ded66fce269f",
+    "tree": "aeed8e59a53375f9da513773564584bb4ac2cd26"
+  },
+  "build": {
+    "commit": "4bf2166255b43235a2ee6585d9882f8a468b23e1",
+    "tree": "38dbbe59a8be4b9f2f6b23e41dc7ad0ceda99adf",
+    "candidateProductSourceDelta": "none under app/, core/, feature/ between candidate and build commit",
+    "commands": [
+      ":app:connectedDiagnosticDebugAndroidTest -PchimaliTestBuildType=diagnosticDebug --project-prop android.testInstrumentationRunnerArguments.class=com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest",
+      ":app:connectedDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease --project-prop android.testInstrumentationRunnerArguments.class=com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest"
+    ],
+    "apkArtifactsNotIncluded": true,
+    "apkSha256": {
+      "diagnosticDebug:target": {
+        "path": "app/build/outputs/apk/diagnosticDebug/app-diagnosticDebug.apk",
+        "sha256": "e7af7eb1775be80dc39ed31ab617ff2f7133b33b35de57174a56f0c832c814d1",
+        "bytes": 124565656
+      },
+      "diagnosticDebug:androidTest": {
+        "path": "app/build/outputs/apk/androidTest/diagnosticDebug/app-diagnosticDebug-androidTest.apk",
+        "sha256": "5f422ed3c2cc2f3d2762fe8e1fd3e73b26d7e3119aa1808a22bcfd63dac42509",
+        "bytes": 4202382
+      },
+      "diagnosticRelease:target": {
+        "path": "app/build/outputs/apk/diagnosticRelease/app-diagnosticRelease.apk",
+        "sha256": "f293359908451017cf7c57eba953e7eb3a917066885a37fa49cf2d10bf8843d6",
+        "bytes": 62925168
+      },
+      "diagnosticRelease:androidTest": {
+        "path": "app/build/outputs/apk/androidTest/diagnosticRelease/app-diagnosticRelease-androidTest.apk",
+        "sha256": "25bd3a969e9433c3054da337da4b02d1be129ba1fe5fdd42ae73be3db924624a",
+        "bytes": 3169804
+      }
+    }
+  },
+  "sourceBindings": {
+    "app/build.gradle.kts": "fe3060c492969a96ea0f162336a83d0e22a0a3739c755f80c61db62c8c33a31a",
+    "app/src/androidTest/kotlin/com/chimali/security/ConfiguredFidoDiagnosticPrivacyTest.kt": "81f4aa4bcdb0545f26087bff89e3f92c1d6b45f91048736ab5a2d54bb2dd1d44",
+    "app/src/main/kotlin/com/chimali/ChimaliApplication.kt": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/Fido2Initializer.kt": "8b352b6aaff0f3682e53336e8513b1b45de9e2810b6771a05335619c94e8c5db",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/logging/LocalCrashReportingLogWriter.kt": "ac8bb158f7ade974f93937006a50b839830be530e11a0ef8b547af3e43c32036",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/logging/PrivacyScrubbingLogWriter.kt": "a85df698762a984a2eaf5d76f25b4312dc7535b79c79e8f3c91d38e6839e8518",
+    "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/util/logging/PrivacyLogScrubber.kt": "b5105885eca0fcde0109fe8cfdc44f118837a25a888ca2f6720a5ef6059f7e48"
+  },
+  "tests": [
+    {
+      "variant": "diagnosticDebug",
+      "device": "api29-mia2",
+      "serial": "2ac6876",
+      "apiLevel": 29,
+      "model": "Mi A2",
+      "report": "diagnosticDebug-api29-mia2.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethods": [
+        "configuredWritersRedactSyntheticValuesAndOmitThrowableDetails",
+        "configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures"
+      ],
+      "reportSha256": "ef165b5548740696cb5833628221d7e1a01531b9a3dbced9bebcbbc10334d1ae"
+    },
+    {
+      "variant": "diagnosticDebug",
+      "device": "api35-atd",
+      "serial": "emulator-5554",
+      "apiLevel": 35,
+      "model": "Android ATD built for x86_64",
+      "report": "diagnosticDebug-api35-atd.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethods": [
+        "configuredWritersRedactSyntheticValuesAndOmitThrowableDetails",
+        "configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures"
+      ],
+      "reportSha256": "91165eb917e31601391293f668a6c9727032b79002facfd33e242cc2eefefa9d"
+    },
+    {
+      "variant": "diagnosticRelease",
+      "device": "api29-mia2",
+      "serial": "2ac6876",
+      "apiLevel": 29,
+      "model": "Mi A2",
+      "report": "diagnosticRelease-api29-mia2.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethods": [
+        "configuredWritersRedactSyntheticValuesAndOmitThrowableDetails",
+        "configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures"
+      ],
+      "reportSha256": "c985a88dbec7e72f08503a613256dc1cf1b9e3972301165b6d939f318d6a3425"
+    },
+    {
+      "variant": "diagnosticRelease",
+      "device": "api35-atd",
+      "serial": "emulator-5554",
+      "apiLevel": 35,
+      "model": "Android ATD built for x86_64",
+      "report": "diagnosticRelease-api35-atd.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethods": [
+        "configuredWritersRedactSyntheticValuesAndOmitThrowableDetails",
+        "configuredFileWriterRotationAndFallbackOmitSyntheticValuesAndFailures"
+      ],
+      "reportSha256": "1465ba0bb355f9b95cb669639c4a0b318fb70025ce906f9e4eb07120fcb6f391"
+    }
+  ],
+  "deviceCleanup": [
+    {
+      "serial": "2ac6876",
+      "packages": [
+        {"package": "com.chimali.diagnosticdebug", "pmPathAbsent": true, "exactPmListAbsent": true},
+        {"package": "com.chimali.diagnosticrelease", "pmPathAbsent": true, "exactPmListAbsent": true}
+      ],
+      "unrelatedPreexistingPackagePreserved": "com.chimali.diagnosticrelease.t122probe"
+    },
+    {
+      "serial": "emulator-5554",
+      "packages": [
+        {"package": "com.chimali.diagnosticdebug", "pmPathAbsent": true, "exactPmListAbsent": true},
+        {"package": "com.chimali.diagnosticrelease", "pmPathAbsent": true, "exactPmListAbsent": true}
+      ]
+    }
+  ],
+  "scope": {
+    "claims": [
+      "Configured local FIDO diagnostic writer redacts synthetic sensitive values and omits throwable details.",
+      "Configured debug Logcat contains redacted fixed fields and omits synthetic values.",
+      "Configured release-derived Logcat omits diagnostic run identifiers and synthetic values.",
+      "Writer rotation and filesystem fallback output omit synthetic values and exception details."
+    ],
+    "limitations": [
+      "All probes use synthetic markers and diagnostic variants only.",
+      "diagnosticRelease is devRelease-signed and includes diagnostic-only R8 keep seams; this is not production signing or unmodified production R8 evidence.",
+      "No claim is made for other diagnostic destinations, iOS, OEM breadth, real credentials, byte erasure, or overall T168 completion.",
+      "This supplement assigns no reviewer row disposition."
+    ]
+  }
+}
