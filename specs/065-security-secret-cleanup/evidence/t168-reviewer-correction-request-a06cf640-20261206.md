@@ -43,6 +43,10 @@ The completed CSV says no candidate-bound JUnit report or runtime supplement map
 
 The completed CSV also says no candidate-bound report or runtime supplement maps to this row. The a06 diagnostic supplements bind `app/build.gradle.kts` at SHA-256 `fe3060c492969a96ea0f162336a83d0e22a0a3739c755f80c61db62c8c33a31a` and identify the executed `diagnosticRelease` target/test package IDs, variant, APK identities, and cleanup results. Please reassess whether those exact-candidate build/runtime artifacts support any narrowly scoped variant-configuration assertion; retain the production signing/R8 and release-behavior limits.
 
+### `U-FIDO-INITIALIZER-WRITER-CONFIG-001`
+
+The completed CSV says no candidate-bound JUnit report or runtime supplement maps to this row. However, `configured-writers-api29-api35-20261207/configured-writers-manifest.json` binds the exact-candidate `Fido2Initializer.kt` source at SHA-256 `8b352b6aaff0f3682e53336e8513b1b45de9e2810b6771a05335619c94e8c5db`, `ChimaliApplication.kt`, and `ConfiguredFidoDiagnosticPrivacyTest.kt`. Its four API 29/API 35 `diagnosticDebug` and `diagnosticRelease` reports (8/8 tests) exercise the configured local and Logcat writers, redaction, rotation, and fixed fallback behavior. Please reassess this exact writer-configuration evidence for a narrow disposition. The row also covers stale authentication-notification cancellation and process-start behavior; these tests do not establish NotificationManager delivery/removal, production signing/R8, or broader startup behavior, which should remain unresolved unless separately supported.
+
 ## Requested reviewer return
 
 Please provide a reviewer-authored addendum or corrected response in a new sibling directory. Preserve the original response artifacts unchanged. For each row above, record the evidence mapping, any revised row disposition and rationale (or confirmation of the existing disposition with corrected factual wording), updated disposition totals if applicable, and the overall T168 status. T168 remains open unless all required review and evidence gates are satisfied.
