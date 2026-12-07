@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build/verify report-presence candidates for exact T168 candidate 2456a225."""
+"""Build/verify report-presence candidates for exact T168 candidate a06cf640."""
 from __future__ import annotations
 import argparse,csv,hashlib,json,pathlib,subprocess,sys,xml.etree.ElementTree as ET
 HERE=pathlib.Path(__file__).resolve().parent

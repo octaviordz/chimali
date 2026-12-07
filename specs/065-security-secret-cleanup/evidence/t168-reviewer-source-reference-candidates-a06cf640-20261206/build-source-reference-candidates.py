@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build/verify conservative source-reference leads for candidate 2456a225."""
+"""Build/verify conservative source-reference leads for candidate a06cf640."""
 from __future__ import annotations
 
 import argparse
@@ -293,7 +293,7 @@ def write_artifacts(rows: list[dict[str, str]], queue: list[dict[str, str]], met
         f"`{reason}`: {count}" for reason, count in meta["unmapped_reason_counts"].items()
     )
 
-    readme = f"""# Candidate source-reference navigation leads — `2456a225`
+    readme = f"""# Candidate source-reference navigation leads — `a06cf640`
 
 This supplemental index identifies **{len(rows)} new candidate links** among the **{meta['zero_suite_rows']}** reviewer rows whose canonical template has `matching_suite_count=0`, after excluding the {meta['prior_filename_crosswalk_rows']} rows already covered by the filename crosswalk. It leaves {meta['still_unmapped_zero_suite_rows']} zero-suite rows without a unique source-reference lead. Those remaining rows appear in `{QUEUE_NAME}` with a generator-derived reason code and a reviewer action. Reason counts: {reason_summary}.
 
@@ -305,7 +305,7 @@ The reason codes explain only why this generator did not emit a unique lead: the
 """
     (HERE / "README.md").write_text(readme, encoding="utf-8", newline="\n")
 
-    request = f"""# Reviewer reassessment request — source-reference leads for `2456a225`
+    request = f"""# Reviewer reassessment request — source-reference leads for `a06cf640`
 
 Please use these rows only as navigation leads while completing the original 348-row review in `{PACKET.name}/t168-independent-review-response-template.csv`. The source-reference index adds {len(rows)} new leads among 272 rows with no canonical suite mapping, after excluding {meta['prior_filename_crosswalk_rows']} filename-crosswalk rows. It does not change any reviewer-owned field or establish security coverage.
 

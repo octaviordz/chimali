@@ -1,4 +1,4 @@
-# Candidate source-reference navigation leads — `2456a225`
+# Candidate source-reference navigation leads — `a06cf640`
 
 This supplemental index identifies **48 new candidate links** among the **272** reviewer rows whose canonical template has `matching_suite_count=0`, after excluding the 54 rows already covered by the filename crosswalk. It leaves 170 zero-suite rows without a unique source-reference lead. Those remaining rows appear in `unmapped-zero-suite-review-queue.csv` with a generator-derived reason code and a reviewer action. Reason counts: `multiple-unique-captured-test-source-matches`: 61; `no-captured-test-source-reference`: 37; `no-declared-identifier-in-inventory-symbol`: 47; `only-unanchored-generic-member-reference`: 24; `source-removed-from-candidate`: 1.
 

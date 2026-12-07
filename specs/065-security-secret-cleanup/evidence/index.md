@@ -1736,3 +1736,8 @@ The reviewer response is stored separately at `t168-independent-review-response-
 ### T168 candidate a06cf640 LocalProfile device evidence and inventory reconciliation — 2026-12-07
 
 `evidence/t168-candidate-a06cf640-20261206/local-profile-device-api29-api35-20261207/` records exact-source `LocalProfileLifecycleTest` results: 7/7 on the physical Mi A2/API 29 and 7/7 on API 35 ATD. It is supplemental to capture `4fb9a9c4`; its Android device-test build is not production app R8/signing or storage-erasure evidence. The same refresh corrects 25 stale candidate-template inventory rationale/status references against the candidate-bound inventory, updates the LocalProfile status with current reports, and leaves all 348 reviewer rows blank. The audit and verifier are `inventory-rationale-corrections.csv` and `verify-candidate-inventory-rationales.py`; the root historical inventory and prior reviewer response were not changed. Reviewer reassessment remains required.
+
+
+### T168 candidate a06cf640 reviewer navigation aid refresh — 2026-12-07
+
+The exact-candidate report-name and source-reference navigation aids are in `t168-reviewer-report-name-candidates-a06cf640-20261206/` and `t168-reviewer-source-reference-candidates-a06cf640-20261206/`. Their initially stale manifests and generated 2456 labels were refreshed from candidate `a06cf640` / capture `4fb9a9c4`; both verifiers now pass. They map 54 unique basename/report leads and 48 additional source-reference leads among 272 zero-suite rows, leaving a 170-row reason-coded queue. The aids do not establish security coverage or reviewer dispositions and leave all 348 reviewer response rows blank. T168 remains open.
