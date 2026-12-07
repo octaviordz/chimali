@@ -1746,3 +1746,8 @@ The exact-candidate report-name and source-reference navigation aids are in `t16
 ### T168 candidate a06cf640 post-capture filter cleanup check — 2026-12-07
 
 `t168-filter-cleanup-postcheck-a06cf640-20261207/` records read-only API 35 ATD checks bound to candidate `a06cf640` / capture `4fb9a9c4`. The exact run-specific `/data/local/tmp` filter path was absent and the test package was not installed at follow-up. `run-as` could not inspect the private filter path; capture-time cleanup remains Unverified. The new note is linked from the a06 reviewer packet; it does not modify or replace the sealed capture.
+
+
+### T168 candidate a06cf640 physical FIDO BLE security follow-up — 2026-12-07
+
+`evidence/t168-candidate-a06cf640-20261206/fido-ble-security-api29-20261207/` adds four passing `FidoBleSecurityDeviceTest` cases on the physical Mi A2/API 29, bound to exact a06 test-source bytes and the local Android device-test APK. The API 35 a06 capture manifest records the same suite at 4/4. This supports reassessment of GATT service configuration/security rows only; no paired peer or live FIDO BLE ceremony was run. Production signing/R8 and iOS remain outside scope. The a06 review README and instructions link the supplement; T168 remains open.

@@ -1,0 +1,4 @@
+20157da6fe5769c67cfd9d1b3d8eaff05c1460f24658cce33d691cdfccab326c  README.md
+3290e29248434a414a38ed41d7c063aa88dcdf10dec701c599d4618181c9770a  fido-ble-security-evidence.json
+54295e05c6585ee40ea356ad46796d57e26d2e61c4588eda3541cf15583fdd62  api29-mi-a2-fido-ble-security.xml
+657563e406dd2ad1f558bffc56c3e0e92035e10b7e9614db6b617bb71f446e84  verify-fido-ble-security.py

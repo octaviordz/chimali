@@ -1,0 +1,67 @@
+{
+  "schema": "chimali.t168.fido-ble-security-device-evidence.v1",
+  "candidate": {
+    "commit": "a06cf6400fae57c991cbf2a4be97ded66fce269f",
+    "tree": "aeed8e59a53375f9da513773564584bb4ac2cd26",
+    "capture_run_id": "4fb9a9c4-3022-42bf-a643-c39ee818afc4",
+    "capture_manifest_sha256": "a62bfc296473572a85e00b215672fcae6b13ef81e310b12b1cfafb7ca7f06694"
+  },
+  "device_run": {
+    "run_id": "a06_api29_fido_ble_security_20261207",
+    "device_serial": "2ac6876",
+    "device_model": "Mi A2",
+    "api_level": 29,
+    "observed_at_utc": "2026-12-07T01:54:24Z",
+    "gradle_task": ":feature:fido2:connectedAndroidDeviceTest",
+    "runner_filter": "com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest",
+    "command": "ANDROID_SERIAL=2ac6876 ./gradlew :feature:fido2:connectedAndroidDeviceTest --project-prop android.testInstrumentationRunnerArguments.class=com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest --no-configuration-cache --console=plain"
+  },
+  "build": {
+    "checkout_commit": "36844fdc490f00c59fcaa34195f374c4c25448a7",
+    "checkout_tree": "d69ea43f14c1f6102a3c06baf6488bafb8481934",
+    "candidate_product_and_test_sources_match": true,
+    "test_source_path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleSecurityDeviceTest.kt",
+    "candidate_test_source_git_blob_sha1": "5c9d9c8be03f3712b6556572e07012a104abd531",
+    "test_source_sha256": "b1f57a1827deb7d5c9232da61310f84bafa8da854daca8bed26f7a44ab4f1652",
+    "test_apk_path_when_local": "feature/fido2/build/outputs/apk/androidTest/fido2-androidTest.apk",
+    "test_apk_sha256": "509b6bb3952d686b8a6f414e7ed28f0c69ce8de1a654bb6ba11188567c2b58f0",
+    "test_apk_bytes": 163875678
+  },
+  "result": {
+    "junit_report": "api29-mi-a2-fido-ble-security.xml",
+    "junit_report_sha256": "54295e05c6585ee40ea356ad46796d57e26d2e61c4588eda3541cf15583fdd62",
+    "suite_name": "com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest",
+    "tests": 4,
+    "executed": 4,
+    "passed": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_exit_code": 0
+  },
+  "api35_candidate_capture_result": {
+    "suite_name": "com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest",
+    "tests": 4,
+    "executed": 4,
+    "passed": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source": "candidate-run/manifest.json"
+  },
+  "post_run_device_state": {
+    "api_level": 29,
+    "package_com_chimali_present_before_and_after": true,
+    "package_com_chimali_path_after": "package:/data/app/com.chimali-IJe7vxOAIXQ-egVKeKYIog==/base.apk",
+    "package_com_chimali_fido2_installed_after": false,
+    "package_com_chimali_fido2_test_installed_after": false,
+    "diagnosticrelease_t122probe_seen_after": true,
+    "device_files_modified_by_runner": "not assessed; only Gradle instrumentation execution and package inventory were observed"
+  },
+  "limitations": [
+    "Synthetic/mock checks; no second FIDO BLE endpoint was connected and no live remote ceremony was executed.",
+    "Android instrumentation evidence only; no production app signing or production R8 validation.",
+    "No iOS, OEM breadth, BLE radio interoperability, or physical authenticator pairing claim.",
+    "The run does not resolve the three excluded ASUS/peer-dependent tests listed in candidate-run/fido2-not-tests.txt."
+  ]
+}

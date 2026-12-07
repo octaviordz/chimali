@@ -16,6 +16,8 @@ Capture `4fb9a9c4-3022-42bf-a643-c39ee818afc4` ran on API 35 ATD under the pinne
 
 `local-profile-device-api29-api35-20261207/` records `LocalProfileLifecycleTest` from exact a06 source on the Mi A2/API 29 and API 35 ATD: seven cases passed on each device. It supplements the canonical coverage capture and verifies selected synthetic encrypted-recovery, encrypted-database, credential-signing, and session-lifecycle behaviors. This is device-test instrumentation, not production app R8/signing or proof of native/provider, database-page/WAL, or physical-media erasure. Run `python local-profile-device-api29-api35-20261207/verify-local-profile-evidence.py`.
 
+`fido-ble-security-api29-20261207/` records all four `FidoBleSecurityDeviceTest` cases passing on the physical Mi A2/API 29. The same class is present in the API 35 candidate capture manifest with four passing cases. The tests inspect the GATT MITM-encryption permissions, generic device-information characteristics, local GATT service registration, and rejection of an unpaired write. This is device-test evidence, not a paired remote authenticator or live FIDO BLE ceremony. Run `python fido-ble-security-api29-20261207/verify-fido-ble-security.py`.
+
 The candidate source inventory and blank response template were reconciled in `inventory-rationale-correction.md`: 25 stale file-rationale/status references were updated against the candidate-bound file map and exact-source LocalProfile evidence. The root historical inventory and prior review response were left intact. Run `python verify-candidate-inventory-rationales.py` to check the refreshed template mapping and audit.
 
 ## Clipboard force-stop follow-up
