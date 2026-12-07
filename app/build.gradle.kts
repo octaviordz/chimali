@@ -4,6 +4,26 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val releaseSigningEnvironmentKeys =
+    listOf(
+        "CHIMALI_RELEASE_STORE_FILE",
+        "CHIMALI_RELEASE_STORE_PASSWORD",
+        "CHIMALI_RELEASE_KEY_ALIAS",
+        "CHIMALI_RELEASE_KEY_PASSWORD",
+    )
+val releaseSigningValues =
+    releaseSigningEnvironmentKeys.associateWith { key ->
+        providers.environmentVariable(key).orNull?.takeIf { it.isNotBlank() }
+    }
+val hasAnyReleaseSigningValue = releaseSigningValues.values.any { it != null }
+val hasCompleteReleaseSigning = releaseSigningValues.values.all { it != null }
+
+if (hasAnyReleaseSigningValue && !hasCompleteReleaseSigning) {
+    throw GradleException(
+        "Production release signing is partially configured. Set all four CHIMALI_RELEASE_* environment variables.",
+    )
+}
+
 android {
     namespace = "com.chimali"
     compileSdk =
@@ -47,11 +67,21 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        if (hasCompleteReleaseSigning) {
+            create("productionRelease") {
+                storeFile = file(requireNotNull(releaseSigningValues["CHIMALI_RELEASE_STORE_FILE"]))
+                storePassword = requireNotNull(releaseSigningValues["CHIMALI_RELEASE_STORE_PASSWORD"])
+                keyAlias = requireNotNull(releaseSigningValues["CHIMALI_RELEASE_KEY_ALIAS"])
+                keyPassword = requireNotNull(releaseSigningValues["CHIMALI_RELEASE_KEY_PASSWORD"])
+            }
+        }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs["devRelease"]
+            // Never fall back to the public Android debug keystore for a product release.
+            // Release packaging is gated below until the production identity is configured.
+            signingConfig = if (hasCompleteReleaseSigning) signingConfigs["productionRelease"] else null
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -148,6 +178,38 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+    }
+}
+
+val validateProductionReleaseSigning =
+    tasks.register("validateProductionReleaseSigning") {
+        group = "verification"
+        description = "Requires an explicit production signing identity before release packaging."
+
+        doLast {
+            if (!hasCompleteReleaseSigning) {
+                throw GradleException(
+                    "Release packaging is blocked. Configure CHIMALI_RELEASE_STORE_FILE, " +
+                        "CHIMALI_RELEASE_STORE_PASSWORD, CHIMALI_RELEASE_KEY_ALIAS, and " +
+                        "CHIMALI_RELEASE_KEY_PASSWORD in the build environment.",
+                )
+            }
+
+            val keystorePath = requireNotNull(releaseSigningValues["CHIMALI_RELEASE_STORE_FILE"])
+            val configuredKeystore = file(keystorePath)
+            if (!configuredKeystore.isFile) {
+                throw GradleException("Release signing keystore file is unavailable at the configured path.")
+            }
+            val publicDebugKeystore = file("${System.getProperty("user.home")}/.android/debug.keystore")
+            if (configuredKeystore.canonicalPath.equals(publicDebugKeystore.canonicalPath, ignoreCase = true)) {
+                throw GradleException("The public Android debug keystore cannot sign a product release.")
+            }
+        }
+    }
+
+tasks.configureEach {
+    if (name in setOf("validateSigningRelease", "packageRelease", "bundleRelease", "signReleaseBundle")) {
+        dependsOn(validateProductionReleaseSigning)
     }
 }
 
