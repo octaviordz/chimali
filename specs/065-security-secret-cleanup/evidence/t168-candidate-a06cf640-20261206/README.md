@@ -12,6 +12,10 @@ Capture `4fb9a9c4-3022-42bf-a643-c39ee818afc4` ran on API 35 ATD under the pinne
 
 `heap-vaultviewmodel-delete-a06cf640-20261206/` adds a two-device exact-candidate supplement for `vaultViewModelDeleteClearsSyntheticListedItemOwners`. The test passed 1/1 on API 29 Mi A2 and API 35 ATD. Four HPROFs per device were analyzed. Synthetic values were rooted while active, the positive control remained rooted at all checkpoints, and all three target marker types had zero strongly rooted matches after deletion and at terminal. Unrooted matches remain, with unknown origin. Raw HPROFs and marker dictionaries are restricted outside Git at the path recorded in the supplement manifest.
 
+## Clipboard force-stop follow-up
+
+`clipboard-force-stop-api29-api35-20261206/` records exact-source `clipboardAudit` force-stop observations on the physical Mi A2/API 29 and API 35 ATD. Both runs waited past the 30-second deadline, verified timing, and observed the sensitive synthetic marker still present. The app emitted no terminal cleanup outcome, so automatic cleanup remains `Unverified`; the test observer then ownership-checked and cleared the synthetic marker. The audit packages were removed and absence was verified on both devices. Run `python clipboard-force-stop-api29-api35-20261206/verify-clipboard-force-stop.py` to verify source/build/collector bindings, records, cleanup receipt, hashes, and raw-output ACL. This is not proof of automatic cleanup after force-stop.
+
 ## Candidate delta and review
 
 Compared with reviewed candidate `2456a225`, this candidate changes test code in `LeakCanaryMnemonicOwnerTest.kt` to exercise deletion through the real `VaultViewModel` and types the master-seed provider test fixture through its public interface. The source inventory remains 731 files / 637 usages. `crosswalk-summary.json` records one changed source mapping and two source paths removed from the candidate; the CSV contains 348 rows with all reviewer-owned fields blank. No prior candidate disposition carries forward.
@@ -25,9 +29,10 @@ Run these from this directory:
 1. `python verify-candidate-packet.py`
 2. `python verify-candidate-source-inventory.py`
 3. `python heap-vaultviewmodel-delete-a06cf640-20261206/verify-heap-followup.py`
+4. `python clipboard-force-stop-api29-api35-20261206/verify-clipboard-force-stop.py`
 
 The heap verifier requires access to the restricted raw path. `SHA256SUMS.txt` covers every packet file except itself. `t168-candidate-source-inventory-a06cf640.json` binds the source paths and hashes to the exact candidate commit.
 
 ## Limits
 
-This remains a transformed-target comparison only. It is not integration or release approval. The API 35 capture does not establish iOS or OEM-wide behavior, production signing/R8, hosted integration, live HID, force-stop clipboard cleanup, or all 348 secret-handling assertions. Heap evidence is synthetic, two-device, and `heapAudit`-only; it does not establish byte-level zeroization, native/provider/OS erasure, or physical-media erasure. The previous `2456a225` reviewer response remains a separate candidate review and its dispositions are not transferred. T168 stays open.
+This remains a transformed-target comparison only. It is not integration or release approval. The API 35 capture does not establish iOS or OEM-wide behavior, production signing/R8, hosted integration, live HID, successful automatic clipboard cleanup after force-stop, or all 348 secret-handling assertions. The exact-candidate force-stop follow-up instead observes the marker still present past 30 seconds on both devices and keeps the app outcome Unverified. Heap evidence is synthetic, two-device, and `heapAudit`-only; it does not establish byte-level zeroization, native/provider/OS erasure, or physical-media erasure. The previous `2456a225` reviewer response remains a separate candidate review and its dispositions are not transferred. T168 stays open.

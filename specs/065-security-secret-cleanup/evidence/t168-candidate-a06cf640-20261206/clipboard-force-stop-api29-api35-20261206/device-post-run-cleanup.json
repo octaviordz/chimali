@@ -1,0 +1,42 @@
+{
+  "schema": "chimali.t168.clipboard-audit-package-cleanup.v1",
+  "checkedAtUtc": "2026-12-07T00:31:21.5240724Z",
+  "method": "adb pm path and pm list packages",
+  "devices": [
+    {
+      "serial": "2ac6876",
+      "device": "Xiaomi Mi A2",
+      "apiLevel": 29,
+      "packages": [
+        {
+          "package": "com.chimali.clipboardaudit",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        },
+        {
+          "package": "com.chimali.clipboardaudit.test",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        }
+      ]
+    },
+    {
+      "serial": "emulator-5554",
+      "device": "Android ATD",
+      "apiLevel": 35,
+      "packages": [
+        {
+          "package": "com.chimali.clipboardaudit",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        },
+        {
+          "package": "com.chimali.clipboardaudit.test",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        }
+      ]
+    }
+  ],
+  "targetAndTestPackagesAbsentOnBothDevices": true
+}

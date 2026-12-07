@@ -1696,3 +1696,13 @@ The candidate packet is `t168-candidate-2456a225-20261206/`; packet verification
 - Focused ViewModel heap follow-up: `t168-candidate-a06cf640-20261206/heap-vaultviewmodel-delete-a06cf640-20261206/`; eight candidate-bound HPROFs are referenced by digest but held outside Git at restricted path `D:\temp\SEC065-heap-candidate-a06cf640-20261206`.
 - Candidate-specific reviewer navigation aids: `t168-reviewer-report-name-candidates-a06cf640-20261206/` verifies 54 unique source-basename/report leads among 272 zero-suite rows; `t168-reviewer-source-reference-candidates-a06cf640-20261206/` adds 48 exact-identifier test-source leads and partitions the remaining 170 zero-suite rows into a reviewer queue. Both bind to the a06 candidate/capture and leave reviewer fields blank; these are navigation aids, not security coverage or dispositions.
 - The independent response for `2456a225` remains historical and does not transfer. T168 remains open.
+
+
+### T168 candidate a06cf640 force-stop clipboard supplement — 2026-12-06
+
+Exact-candidate force-stop observations are in `t168-candidate-a06cf640-20261206/clipboard-force-stop-api29-api35-20261206/`. Physical Mi A2/API 29 and API 35 ATD both observed the synthetic sensitive marker still present after the 30-second deadline; target cleanup has no terminal receipt and remains Unverified. The independent observer subsequently cleared the marker after an ownership check and verified absence. Audit packages were removed and absence verified on both devices. The supplement verifier and candidate packet, source-inventory, and VaultViewModel heap verifiers pass. The packet README and review instructions link the supplement. T168 remains open pending a06-specific review and remaining gates.
+
+
+### T168 candidate 2456a225 independent review response — 2026-12-06
+
+The reviewer response is stored separately at `t168-independent-review-response-2456a225-20261206/`. Local verification confirms all three SHA-256 entries, 348 matching usage IDs, all five reviewer fields populated, and all 29 packet-owned columns unchanged. The disposition is Pending / not approved for integration or release: 142 Accepted with limitations and 206 Unresolved. This review is specific to candidate `2456a225`; it does not transfer to the refreshed `a06cf640` candidate.

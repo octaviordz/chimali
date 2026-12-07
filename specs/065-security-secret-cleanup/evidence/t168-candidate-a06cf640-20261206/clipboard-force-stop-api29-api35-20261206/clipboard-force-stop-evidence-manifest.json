@@ -1,0 +1,127 @@
+{
+  "schema": "chimali.t168.candidate-clipboard-force-stop-followup.v1",
+  "candidate": {
+    "commit": "a06cf6400fae57c991cbf2a4be97ded66fce269f",
+    "tree": "aeed8e59a53375f9da513773564584bb4ac2cd26",
+    "captureRunId": "4fb9a9c4-3022-42bf-a643-c39ee818afc4"
+  },
+  "build": {
+    "commit": "3f01b334be9e4c153ed0c6be7886b139be7a1b11",
+    "variant": "clipboardAudit",
+    "targetPackage": "com.chimali.clipboardaudit",
+    "testPackage": "com.chimali.clipboardaudit.test",
+    "targetApk": {
+      "path": "app/build/outputs/apk/clipboardAudit/app-clipboardAudit.apk",
+      "sha256": "bf851c8c284dc0d3029c4c693647571d679895fbfb5ae82edf903dc8aba1bb4f",
+      "bytes": 124745073
+    },
+    "androidTestApk": {
+      "path": "app/build/outputs/apk/androidTest/clipboardAudit/app-clipboardAudit-androidTest.apk",
+      "sha256": "941aeeb18f73e67872e65607748e47a92dd975275e7fa2a19e0e06f4b9995681",
+      "bytes": 4277863
+    },
+    "candidateSourceBindings": {
+      "core/common/src/androidMain/kotlin/com/chimali/core/clipboard/AndroidClipboardManagerService.kt": "2dd6dbc9085ceb4625a9587779dd329b1f3fa5e01ae389c8532fe8b97eb38f8d",
+      "app/src/clipboardAudit/java/com/chimali/security/ClipboardTargetCopyActivity.kt": "069d80cabe960d3d7c5db795bfd74e4138291169eb0231899c562ddb25d0ee66",
+      "app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java": "acd092ba8fb10c85044f437af9315ee51908e06f0b82c687f27f67b2ac4af699",
+      "app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt": "28ee68d4e452171803b50b4a68357279c2f1a9a13409514bb43e652763a877f2",
+      "app/src/androidTest/AndroidManifest.xml": "37d953d80b67c431bbcde21f2159af7a9c70f8a5c44850b869ab4b7898d30202",
+      "app/build.gradle.kts": "fe3060c492969a96ea0f162336a83d0e22a0a3739c755f80c61db62c8c33a31a",
+      "tools/security/clipboard-observation-classification.ps1": "0a900a0bd1e71dab5cfc9bfdc9f12ce7e3e77baf7b6f8e9ebcec7d032f393c7f"
+    }
+  },
+  "collector": {
+    "commit": "3e53491e5a5bd4e206ff2761d3355768a3673a90",
+    "tree": "5c53b9c06d7eeb7fe838fb9a37195e4292a1f88e",
+    "sourceBindings": {
+      "tools/security/run-clipboard-observation.ps1": "4ecc99055baac26a1bfa4b0d6ae3ec45ac394691a8c3d3603e10e895a6e5dd7f",
+      "tools/security/test-clipboard-controller-synthetic.ps1": "bc2cb0982fdd7022c2e905616fe6a821eddf3655988d10a03690dac155dfc3db"
+    },
+    "change": "Adds a 31-second host wait after force-stop before observer inspection; records deadline observation independently from app cleanup outcome."
+  },
+  "devices": [
+    {
+      "serial": "2ac6876",
+      "manufacturer": "Xiaomi",
+      "model": "Mi A2",
+      "androidRelease": "10",
+      "apiLevel": 29,
+      "kind": "physical handset"
+    },
+    {
+      "serial": "emulator-5554",
+      "manufacturer": "AOSP",
+      "model": "Android ATD built for x86_64",
+      "androidRelease": "15",
+      "apiLevel": 35,
+      "kind": "emulator"
+    }
+  ],
+  "rawOutput": {
+    "directory": "D:\\temp\\SEC065-clipboard-candidate-a06cf640-20261206",
+    "inheritanceDisabled": true,
+    "aclPrincipals": [
+      "NT AUTHORITY\\SYSTEM",
+      "LOQ15IRX10-3\\octav"
+    ],
+    "markerValuesExcludedFromGit": true
+  },
+  "observations": [
+    {
+      "record": "clipboard-observation-api29-force-stop.json",
+      "runId": "a06_api29_force_stop_20261206_retry1",
+      "device": "api29-mi-a2",
+      "status": "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)",
+      "timingVerification": "Verified",
+      "scheduledElapsedMs": 11007732,
+      "observerElapsedMs": 11009548,
+      "postDeadlineMs": 1816,
+      "classification": "marker-match",
+      "sensitiveFlag": true,
+      "targetTerminalOutcome": "NoTerminalOutcomeObserved",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request"
+    },
+    {
+      "record": "clipboard-observation-api35-force-stop.json",
+      "runId": "a06_api35_force_stop_20261206",
+      "device": "api35-atd",
+      "status": "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)",
+      "timingVerification": "Verified",
+      "scheduledElapsedMs": 77796402,
+      "observerElapsedMs": 77798188,
+      "postDeadlineMs": 1786,
+      "classification": "marker-match",
+      "sensitiveFlag": true,
+      "targetTerminalOutcome": "NoTerminalOutcomeObserved",
+      "observerCleanupOutcome": "clear-request-submitted",
+      "observerCleanupClassification": "absent",
+      "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request"
+    }
+  ],
+  "excludedPreflightAttempt": {
+    "record": "clipboard-observation-api29-preflight-failure-excluded.json",
+    "runId": "a06_api29_force_stop_20261206",
+    "failedAt": "device-preflight",
+    "failureCode": "ObserverPreflightFailed",
+    "status": "Unverified (synthetic cleanup failed)",
+    "clipboardCopyAttempted": false,
+    "reason": "The clipboard audit target and test packages were not installed before this attempt; collector stopped during preflight before synthetic publication. Repeated after installing the isolated packages."
+  },
+  "postRunCleanup": {
+    "record": "device-post-run-cleanup.json",
+    "targetAndTestPackagesAbsentOnBothDevices": true
+  },
+  "limitations": [
+    "Both runs force-stopped the target before the 30-second cleanup deadline. At the post-deadline checkpoint the independent observer saw the synthetic sensitive marker still present; the application produced no terminal cleanup receipt, so app cleanup remains Unverified.",
+    "The observer then performed ownership-checked cleanup and verified absence; this is test-harness cleanup, not automatic target cleanup.",
+    "Synthetic data only; one physical API 29 Mi A2 and one API 35 ATD. No OEM breadth, clipboard history erasure, production signing/R8, integration, live HID, native/provider/physical storage erasure, or release approval is established."
+  ],
+  "artifacts": {
+    "clipboard-observation-api29-force-stop.json": "d72b09149e337c58d10a60f0ac51383f96a94f4b6ed8a6e6982b14d6d490f944",
+    "clipboard-observation-api35-force-stop.json": "9c27f1584da06b1e1cc1a569867f4cb0878e7af0bdd3b0b029bacb7334fb2b59",
+    "clipboard-observation-api29-preflight-failure-excluded.json": "b1be29af702e43a07a184b2fb2668578f272db0ba3f4c1f339e1bb4160ecc00b",
+    "device-post-run-cleanup.json": "741184c720fda1f79e8ceebf96b465bf0045e64e6d72872e8027829680c72a71"
+  }
+}
