@@ -1,0 +1,20 @@
+R8 diagnosticRelease retention excerpt
+
+Full local output fingerprints:
+mapping.txt  sha256=7251dbe4f62d17ad3cf78f4644e5e8b175701f1ed8c070f80193b9a08bf4905e  bytes=237352264
+usage.txt    sha256=5134af6abad1188d89fccfd4061da2657f90b5ecfb3ca1805ef20dbdd1daa257  bytes=4764530
+
+app/proguard-rules.pro:
+-keep class com.chimali.MainActivityKt {
+    public static void logDeniedStartupPermissions(java.util.Map, kotlin.jvm.functions.Function2);
+}
+
+mapping.txt excerpt:
+com.chimali.MainActivityKt -> com.chimali.MainActivityKt:
+    7:12:void logDeniedStartupPermissions(java.util.Map,kotlin.jvm.functions.Function2):96:96 -> logDeniedStartupPermissions
+
+usage.txt excerpt:
+com.chimali.MainActivityKt:
+    private static final java.lang.String MAIN_ACTIVITY_TAG
+
+Interpretation: the diagnostic R8 mapping retained the fixed warning method by its original name. The private tag constant is removed from its own owner after optimization; this does not indicate removal of the warning method. This evidence is diagnosticRelease only and does not establish production R8.

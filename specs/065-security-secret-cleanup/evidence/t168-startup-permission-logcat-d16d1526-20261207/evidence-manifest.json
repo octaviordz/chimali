@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "candidate_commit": "d16d1526bbbabce5454528f84f1b8f0891486e53",
+  "candidate_tree": "da06f9a54bc4324f91f1e1b666e79377bb2d4c39",
+  "capture_run_id": "3d40a43e-33b4-43fd-9bf4-a2c959488763",
+  "trusted_harness_commit": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+  "execution_checkout": "6205b6a22285b95c0d10db9459220765e525ba44",
+  "variant": {
+    "name": "diagnosticRelease",
+    "r8_enabled": true,
+    "debuggable": false,
+    "signing": "devRelease",
+    "production_signing_or_r8_claim": false
+  },
+  "command": "gradlew.bat -PchimaliTestBuildType=diagnosticRelease --project-prop android.testInstrumentationRunnerArguments.class=com.chimali.security.MainActivityPermissionDiagnosticInstrumentedTest :app:connectedDiagnosticReleaseAndroidTest --console=plain",
+  "test": {
+    "class": "com.chimali.security.MainActivityPermissionDiagnosticInstrumentedTest",
+    "method": "deniedPermissionWarningOmitsSyntheticKeyFromLogcat",
+    "assertions": [
+      "fixed startup warning appears in bounded test-process Logcat segment",
+      "synthetic denied permission key does not appear in bounded segment"
+    ],
+    "invokes_activity_callback": false
+  },
+  "sources": {
+    "app/src/androidTest/kotlin/com/chimali/security/MainActivityPermissionDiagnosticInstrumentedTest.kt": "624845a7c5933183aeb142d14662864a4928e63792f520f479463b584a3f95f9",
+    "app/src/main/kotlin/com/chimali/MainActivity.kt": "62059b98d1b86964d582004252c348fae220f7e60dca742e5296e8241a05ac9e",
+    "app/build.gradle.kts": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8",
+    "app/proguard-rules.pro": "344c8faa9b8dd40b8b714341434e2e2e3b0c1a313e5873b10be14159057ca766",
+    "app/proguard-rules-diagnostic-probe.pro": "a9c65913a980f263ceb835da89563402c0ddba85675bcbdc5a2c660d171d2721"
+  },
+  "build_outputs": {
+    "target_apk": {"sha256": "f293359908451017cf7c57eba953e7eb3a917066885a37fa49cf2d10bf8843d6", "bytes": 62925168},
+    "instrumentation_apk": {"sha256": "25bd3a969e9433c3054da337da4b02d1be129ba1fe5fdd42ae73be3db924624a", "bytes": 3169804},
+    "r8_mapping": {"sha256": "7251dbe4f62d17ad3cf78f4644e5e8b175701f1ed8c070f80193b9a08bf4905e", "bytes": 237352264},
+    "r8_configuration": {"sha256": "999c6f33083a7b2ee659c16e0ba3310459a37786d23893eb506bc6b3bbae6b4a", "bytes": 104928},
+    "r8_usage": {"sha256": "5134af6abad1188d89fccfd4061da2657f90b5ecfb3ca1805ef20dbdd1daa257", "bytes": 4764530}
+  },
+  "r8_retention_observation": {
+    "excerpt_path": "r8-retention-excerpt.txt",
+    "excerpt_sha256": "b4dbe679aa1651b2e7a5143ee77ec748eed24dc91927b20821fe895642092950",
+    "mapped_class": "com.chimali.MainActivityKt",
+    "mapped_method": "logDeniedStartupPermissions(java.util.Map,kotlin.jvm.functions.Function2)",
+    "method_name_preserved": true,
+    "production_r8_claim": false
+  },
+  "reports": [
+    {
+      "path": "reports/api29.xml",
+      "device_id": "2ac6876",
+      "device_name": "Mi A2 - 10",
+      "api": 29,
+      "sha256": "fa224812930cf122545cb94046bd943cec6d86132fdee003e82031571e53743e",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/api35.xml",
+      "device_id": "emulator-5554",
+      "device_name": "dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15",
+      "api": 35,
+      "sha256": "cc39c654c9c1088fe6ebe7bf9983d3893934b4826fa31c6e3e1fdf7fa99b4988",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "package_cleanup": {
+    "target_package": "com.chimali.diagnosticrelease",
+    "instrumentation_package": "com.chimali.diagnosticrelease.test",
+    "absent_on_both_devices_after_run": true
+  },
+  "review_disposition_changed": false
+}

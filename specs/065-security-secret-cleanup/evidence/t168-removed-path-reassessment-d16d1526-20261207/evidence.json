@@ -1,0 +1,60 @@
+{
+  "candidate_commit": "d16d1526bbbabce5454528f84f1b8f0891486e53",
+  "candidate_tree": "da06f9a54bc4324f91f1e1b666e79377bb2d4c39",
+  "capture_run_id": "3d40a43e-33b4-43fd-9bf4-a2c959488763",
+  "refactor_commit": "d55cabaa1d58fbab7d7009187ddbf7ee824f277e",
+  "rows": [
+    {
+      "usage_id": "U-FIDO-HMAC-PROCESSOR-OWNER-001",
+      "historical_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/HmacSecretProcessor.kt",
+      "historical_parent_commit": "ebbfcd4c97d9f8803ec6a81aed750ec44bd4c47c",
+      "historical_sha256": "c7f2a3eeaa03d57a0d895c20bf0a098a07ad9d5be4eb9e490e5bea81ed966982",
+      "current_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/CredentialBoundHmacDeriver.kt",
+      "current_sha256": "46259c0aa9710bb5315208198e8e6b6bc08edfddc2c87fc21e0ac9d9223489a0",
+      "related_fail_closed_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/AssertionExtensionOutputProvider.kt",
+      "related_fail_closed_sha256": "657107fb3ad0b14099495d1e632d2a735e2900c4fad58840d03255cbb2caa2f0",
+      "reports": [
+        {
+          "suite": "com.chimali.fido2.ctap2.Ctap2Fido21FlagsTest",
+          "tests": 6,
+          "passed": 6,
+          "path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.ctap2.Ctap2Fido21FlagsTest.xml",
+          "sha256": "932c0fcdcbc107be182b1913c4d4c5489ef7479f418b36dd902d4c75f47628fd"
+        },
+        {
+          "suite": "com.chimali.fido2.data.crypto.AssertionExtensionOutputProviderTest",
+          "tests": 2,
+          "passed": 2,
+          "path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.AssertionExtensionOutputProviderTest.xml",
+          "sha256": "fdb483956e3c442e0408e1c2b0068ba50d457f8df7ae23867f165433963a3f50"
+        },
+        {
+          "suite": "com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest",
+          "tests": 3,
+          "passed": 3,
+          "path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest.xml",
+          "sha256": "7a06f9816a48c710dd88de25ba73af97d8a6d24de1be417b853b38f2ed792a02"
+        }
+      ],
+      "limits": [
+        "CredentialBoundHmacDeriver is not asserted to be an equivalent CTAP hmac-secret implementation.",
+        "No live CTAP/HID interoperability or provider/heap erasure claim.",
+        "Reviewer disposition remains Unresolved pending independent reassessment."
+      ]
+    },
+    {
+      "usage_id": "U-FIDO-CREDENTIAL-LIST-MACROBENCHMARK-RENDER-BOUNDARY-001",
+      "historical_path": "feature/fido2/src/macrobenchmark/kotlin/com/chimali/fido2/performance/CredentialListScrollBenchmark.kt",
+      "historical_parent_commit": "ebbfcd4c97d9f8803ec6a81aed750ec44bd4c47c",
+      "historical_sha256": "d5589a46a2abe443bd8582f8059b6f9759dd641601d22e47ad502f8c2eace48c",
+      "current_path": "macrobenchmark/src/main/kotlin/com/chimali/macrobenchmark/CredentialListScrollBenchmark.kt",
+      "current_sha256": "b7be8cb1fc9f1750a17ea08e5ce1a53eab26428ead0957062e9ec7c83c25f36f",
+      "current_candidate_runtime_report": null,
+      "limits": [
+        "The current benchmark source is a substantial rewrite, not byte- or behavior-equivalent evidence.",
+        "No exact-d16 macrobenchmark result is in the canonical capture.",
+        "Earlier-candidate performance evidence does not transfer; reviewer disposition remains Unresolved pending reassessment."
+      ]
+    }
+  ]
+}
