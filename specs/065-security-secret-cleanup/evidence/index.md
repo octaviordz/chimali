@@ -1741,3 +1741,8 @@ The reviewer response is stored separately at `t168-independent-review-response-
 ### T168 candidate a06cf640 reviewer navigation aid refresh — 2026-12-07
 
 The exact-candidate report-name and source-reference navigation aids are in `t168-reviewer-report-name-candidates-a06cf640-20261206/` and `t168-reviewer-source-reference-candidates-a06cf640-20261206/`. Their initially stale manifests and generated 2456 labels were refreshed from candidate `a06cf640` / capture `4fb9a9c4`; both verifiers now pass. They map 54 unique basename/report leads and 48 additional source-reference leads among 272 zero-suite rows, leaving a 170-row reason-coded queue. The aids do not establish security coverage or reviewer dispositions and leave all 348 reviewer response rows blank. T168 remains open.
+
+
+### T168 candidate a06cf640 post-capture filter cleanup check — 2026-12-07
+
+`t168-filter-cleanup-postcheck-a06cf640-20261207/` records read-only API 35 ATD checks bound to candidate `a06cf640` / capture `4fb9a9c4`. The exact run-specific `/data/local/tmp` filter path was absent and the test package was not installed at follow-up. `run-as` could not inspect the private filter path; capture-time cleanup remains Unverified. The new note is linked from the a06 reviewer packet; it does not modify or replace the sealed capture.

@@ -1,0 +1,60 @@
+{
+  "schema": "chimali.t168.capture-filter-cleanup-postcheck.v1",
+  "candidate": {
+    "commit": "a06cf6400fae57c991cbf2a4be97ded66fce269f",
+    "tree": "aeed8e59a53375f9da513773564584bb4ac2cd26"
+  },
+  "capture": {
+    "run_id": "4fb9a9c4-3022-42bf-a643-c39ee818afc4",
+    "trusted_harness_revision": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+    "trusted_harness_tree": "324b3a72d6701e425d8b827b458e393de64abfd4"
+  },
+  "observation": {
+    "window_utc": {
+      "start": "2026-12-07T01:46:59Z",
+      "end": "2026-12-07T01:47:17Z"
+    },
+    "device_serial": "emulator-5554",
+    "api_level": 35,
+    "test_package": "com.chimali.fido2.test",
+    "private_filter_path": "/data/data/com.chimali.fido2.test/files/chimali-coverage-not-tests.txt",
+    "staged_filter_path": "/data/local/tmp/chimali-coverage-not-tests-4fb9a9c4-3022-42bf-a643-c39ee818afc4.txt"
+  },
+  "checks": [
+    {
+      "name": "api_level",
+      "command": "adb -s emulator-5554 shell getprop ro.build.version.sdk",
+      "exit_code": 0,
+      "output": ["35"],
+      "result": "Confirmed API 35"
+    },
+    {
+      "name": "test_package",
+      "command": "adb -s emulator-5554 shell pm path com.chimali.fido2.test",
+      "exit_code": 1,
+      "output": [],
+      "result": "Package not installed at follow-up observation"
+    },
+    {
+      "name": "private_filter",
+      "command": "adb -s emulator-5554 shell run-as com.chimali.fido2.test ls -l /data/data/com.chimali.fido2.test/files/chimali-coverage-not-tests.txt",
+      "exit_code": 1,
+      "output": ["run-as: unknown package: com.chimali.fido2.test"],
+      "result": "Unverified; package absence prevents reading the private path"
+    },
+    {
+      "name": "staged_filter",
+      "command": "adb -s emulator-5554 shell ls -l /data/local/tmp/chimali-coverage-not-tests-4fb9a9c4-3022-42bf-a643-c39ee818afc4.txt",
+      "exit_code": 1,
+      "output": ["ls: /data/local/tmp/chimali-coverage-not-tests-4fb9a9c4-3022-42bf-a643-c39ee818afc4.txt: No such file or directory"],
+      "result": "Exact run-specific staged file confirmed absent at follow-up observation"
+    }
+  ],
+  "disposition": "Post-capture follow-up only. The exact staged file was absent and the test package was not installed when checked. The package-private filter could not be inspected; cleanup at capture end remains Unverified. This does not alter or replace the sealed capture.",
+  "limitations": [
+    "The observation occurred after capture and does not reconstruct filesystem state at capture end.",
+    "The private filter path remains Unverified because the package was not installed.",
+    "No claim is made about physical storage residue or secure erasure.",
+    "All device commands were read-only; no device files were changed."
+  ]
+}
