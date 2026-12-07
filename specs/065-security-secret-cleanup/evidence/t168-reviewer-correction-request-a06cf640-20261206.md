@@ -66,3 +66,8 @@ The reviewer correctly notes that historical `HmacSecretProcessor.kt` is absent 
 ## Requested reviewer return
 
 Please provide a reviewer-authored addendum or corrected response in a new sibling directory. Preserve the original response artifacts unchanged. For each row above, record the evidence mapping, any revised row disposition and rationale (or confirmation of the existing disposition with corrected factual wording), updated disposition totals if applicable, and the overall T168 status. T168 remains open unless all required review and evidence gates are satisfied.
+
+
+## Capture total correction — a06cf640
+
+The independent disposition reports `1,943 passed / 4 skipped` for candidate capture `4fb9a9c4-3022-42bf-a643-c39ee818afc4`. Reconciliation against the sealed `t168-candidate-a06cf640-20261206/candidate-run/manifest.json` shows `1,947` total test cases, `1,942` successful, `5` skipped, `0` failures, and `0` errors across 305 suites. The five skips are in the optional `LeakCanaryMnemonicOwnerTest` suite. Please correct the disposition/findings in a reviewer-authored addendum or corrected response; the 176/172 row tally need not change unless the reviewer concludes otherwise. Preserve the original response artifacts and their hashes.
