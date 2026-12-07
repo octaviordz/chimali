@@ -24,7 +24,7 @@ class FunctionalCatchingPrivacyTest {
             val failure = assertIs<Outcome.Error<DomainError.UnknownError>>(outcome)
             assertEquals("An unexpected error occurred", failure.error.message)
             assertNull(failure.error.cause)
-            assertEquals("UnknownError(message=An unexpected error occurred, cause=null)", failure.error.toString())
+            assertEquals("DomainError.UnknownError", failure.error.toString())
         }
 
     @Test

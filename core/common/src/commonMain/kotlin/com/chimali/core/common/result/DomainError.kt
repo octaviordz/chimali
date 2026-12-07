@@ -8,6 +8,10 @@ package com.chimali.core.common.result
  * retained only when its message, stack and downstream handling are appropriate for
  * every diagnostic destination that can receive it.
  *
+ * Each built-in subtype has a type-only [toString] representation so accidental stringification
+ * does not include the message or retained cause. Reading those properties directly remains
+ * caller-controlled and must be treated as potentially sensitive.
+ *
  * ## Design Contract
  *
  * - Failures are handled at the boundary (Repository / Service layer) where first
@@ -33,7 +37,9 @@ sealed interface DomainError {
     data class NetworkError(
         override val message: String,
         override val cause: Throwable? = null,
-    ) : DomainError
+    ) : DomainError {
+        override fun toString(): String = "DomainError.NetworkError"
+    }
 
     // ── Database / Storage ────────────────────────────────────────────────────
 
@@ -43,7 +49,9 @@ sealed interface DomainError {
     data class DatabaseError(
         override val message: String,
         override val cause: Throwable? = null,
-    ) : DomainError
+    ) : DomainError {
+        override fun toString(): String = "DomainError.DatabaseError"
+    }
 
     /**
      * A general storage/persistence failure (file I/O, key-value store, etc.).
@@ -51,7 +59,9 @@ sealed interface DomainError {
     data class StorageError(
         override val message: String,
         override val cause: Throwable? = null,
-    ) : DomainError
+    ) : DomainError {
+        override fun toString(): String = "DomainError.StorageError"
+    }
 
     // ── Security / Crypto ─────────────────────────────────────────────────────
 
@@ -61,7 +71,9 @@ sealed interface DomainError {
     data class SecurityError(
         override val message: String,
         override val cause: Throwable? = null,
-    ) : DomainError
+    ) : DomainError {
+        override fun toString(): String = "DomainError.SecurityError"
+    }
 
     /**
      * A cryptographic operation failure (key generation, signing, encryption, decryption).
@@ -69,7 +81,9 @@ sealed interface DomainError {
     data class CryptoError(
         override val message: String,
         override val cause: Throwable? = null,
-    ) : DomainError
+    ) : DomainError {
+        override fun toString(): String = "DomainError.CryptoError"
+    }
 
     // ── Validation ────────────────────────────────────────────────────────────
 
@@ -79,7 +93,9 @@ sealed interface DomainError {
     data class ValidationError(
         override val message: String,
         override val cause: Throwable? = null,
-    ) : DomainError
+    ) : DomainError {
+        override fun toString(): String = "DomainError.ValidationError"
+    }
 
     // ── Business Logic ────────────────────────────────────────────────────────
 
@@ -89,7 +105,9 @@ sealed interface DomainError {
     data class OperationDenied(
         override val message: String,
         override val cause: Throwable? = null,
-    ) : DomainError
+    ) : DomainError {
+        override fun toString(): String = "DomainError.OperationDenied"
+    }
 
     /**
      * An operation was canceled by the user.
@@ -97,7 +115,9 @@ sealed interface DomainError {
     data class OperationCanceled(
         override val message: String = "Operation canceled",
         override val cause: Throwable? = null,
-    ) : DomainError
+    ) : DomainError {
+        override fun toString(): String = "DomainError.OperationCanceled"
+    }
 
     /**
      * A required entity was not found.
@@ -105,7 +125,9 @@ sealed interface DomainError {
     data class NotFound(
         override val message: String,
         override val cause: Throwable? = null,
-    ) : DomainError
+    ) : DomainError {
+        override fun toString(): String = "DomainError.NotFound"
+    }
 
     // ── Fallback ──────────────────────────────────────────────────────────────
 
@@ -120,5 +142,7 @@ sealed interface DomainError {
     data class UnknownError(
         override val message: String,
         override val cause: Throwable? = null,
-    ) : DomainError
+    ) : DomainError {
+        override fun toString(): String = "DomainError.UnknownError"
+    }
 }

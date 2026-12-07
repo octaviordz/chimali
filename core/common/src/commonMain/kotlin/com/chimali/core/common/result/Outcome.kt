@@ -54,8 +54,9 @@ sealed interface Outcome<out D, out E : DomainError> {
      *
      * Note: `Outcome<Nothing, E>` — no data type can be instantiated,
      * so callers only need to handle [Error] on this branch.
-     * The error may contain an untrusted message and retained cause; do not log or stringify
-     * the whole value. Map it to a reviewed fixed diagnostic or user-facing category instead.
+     * The error may contain an untrusted message and retained cause; do not log the whole value.
+     * Built-in [DomainError] string forms expose only their type. Map errors to a reviewed fixed
+     * diagnostic or user-facing category rather than reading their message or cause implicitly.
      */
     data class Error<out E : DomainError>(
         val error: E,
@@ -138,8 +139,9 @@ inline fun <D, R, E : DomainError> Outcome<D, E>.flatMap(transform: (D) -> Outco
     }
 
 /**
- * Returns the [Outcome.Success.data] value if this is [Outcome.Success],
- * or throws the [DomainError.cause] (if available) or an [IllegalStateException] with [DomainError.message].
+ * Returns the [Outcome.Success.data] value if this is [Outcome.Success], or throws the
+ * [DomainError.cause] if available. This explicitly exposes a retained throwable and can reveal
+ * its message or stack to downstream handlers; prefer exhaustive handling at trust boundaries.
  */
 fun <D, E : DomainError> Outcome<D, E>.getOrThrow(): D =
     when (this) {
@@ -149,6 +151,8 @@ fun <D, E : DomainError> Outcome<D, E>.getOrThrow(): D =
 
 /**
  * Returns the [DomainError.cause] if this is [Outcome.Error], or `null` if this is [Outcome.Success].
+ * This explicitly exposes a retained throwable; do not log it or pass it to an unreviewed diagnostic
+ * destination.
  */
 fun <D, E : DomainError> Outcome<D, E>.exceptionOrNull(): Throwable? =
     when (this) {
