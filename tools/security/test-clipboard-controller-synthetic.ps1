@@ -4,6 +4,7 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $runner = Join-Path $PSScriptRoot 'run-clipboard-observation.ps1'
 . (Join-Path $PSScriptRoot 'clipboard-observation-classification.ps1')
+Assert-ClipboardPostTerminationWaitCases
 if ((Get-ClipboardExecutionMode -SyntheticInput $true) -ne 'simulated' -or
     (Get-ClipboardExecutionMode -SyntheticInput $false) -ne 'physical-device') { throw 'Clipboard execution mode classification failed.' }
 $baseObserverArgs = @(New-ClipboardObserverLaunchArguments -Component 'com.example.test/com.example.Observer' -RunId 'run-id' -Mode 'control-match' -ExpectedToken $null)
@@ -43,6 +44,7 @@ try {
         ,@{ Name='process-termination-after-deadline-marker-retained'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Observed'; ExpectedStatus='Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)'; ExpectedTiming='Verified'; ObserverElapsedMs=31001; WaitPastScheduledDeadline=$true; ExpectedDeadlineObserved=$true; TargetBackgroundConfirmed=$true; TargetPidAfterKill=$null }
         ,@{ Name='process-termination-before-deadline'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Unverified'; ExpectedStatus='Unverified (scheduled cleanup deadline not reached at observation)'; ExpectedTiming='Unavailable'; ObserverElapsedMs=30000; WaitPastScheduledDeadline=$true; ExpectedDeadlineObserved=$false; TargetBackgroundConfirmed=$true; TargetPidAfterKill=$null }
         ,@{ Name='process-termination-unconfirmed'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Unverified'; TargetBackgroundConfirmed=$true; TargetPidAfterKill=1234 }
+        ,@{ Name='process-death-after-deadline-marker-retained'; Case='process-death'; Outcome=$null; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred=$null; AttemptObserved=$false; Expected='Unverified'; ExpectedStatus='Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)'; ExpectedTiming='Verified'; ObserverElapsedMs=31002; WaitPastScheduledDeadline=$true; ExpectedDeadlineObserved=$true; TargetPidAfterKill=$null }
     )
     foreach ($case in $cases) {
         $gen = if ($case.Case -eq 'repeat-copy') { 11 } else { 10 }
@@ -83,6 +85,7 @@ try {
             'process-termination-after-deadline-marker-retained' { 'Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)' }
             'process-termination-before-deadline' { 'Unverified (scheduled cleanup deadline not reached at observation)' }
             'process-termination-unconfirmed' { 'Unverified (controller or observation failure)' }
+            'process-death-after-deadline-marker-retained' { 'Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)' }
             { $_ -like 'marker-cleanup-*' } { 'Observed (automatic clear rejected; clipboard independently observed as marker-match)'; break }
             default { 'Unverified (controller or observation failure)' }
         }
@@ -103,14 +106,15 @@ try {
             throw "Disposition mismatch for $($case.Name): $($record | ConvertTo-Json -Compress -Depth 8)"
         }
         $terminationCase = $case.Case -eq 'process-termination'
-        if (-not $terminationCase -and $case.Name -ne 'replacement-no-terminal-outcome' -and ($record.targetOutcome | ConvertTo-Json -Compress -Depth 8) -ne ($receipt | ConvertTo-Json -Compress -Depth 8)) { throw "Candidate receipt changed for $($case.Name)" }
+        $noTerminalReceiptCase = $case.Case -eq 'process-death' -or $case.Name -eq 'replacement-no-terminal-outcome'
+        if (-not $terminationCase -and -not $noTerminalReceiptCase -and ($record.targetOutcome | ConvertTo-Json -Compress -Depth 8) -ne ($receipt | ConvertTo-Json -Compress -Depth 8)) { throw "Candidate receipt changed for $($case.Name)" }
         if (($record.supersededOutcome | ConvertTo-Json -Compress -Depth 8) -ne ($predecessor | ConvertTo-Json -Compress -Depth 8)) { throw "Predecessor receipt changed for $($case.Name)" }
         if ($case.Name -notin @('predecessor-mismatch','predecessor-missing','predecessor-unreadable','observer-unavailable','process-termination-unconfirmed') -and
             ($record.observation | ConvertTo-Json -Compress -Depth 8) -ne ($observer | ConvertTo-Json -Compress -Depth 8)) { throw "Observer record changed for $($case.Name)" }
         $early = $case.Name -in @('predecessor-mismatch','predecessor-missing','predecessor-unreadable','observer-unavailable','process-termination-unconfirmed')
-        if ($record.status -notlike "$($case.Expected)*" -or (-not $terminationCase -and ($record.targetOutcome.generation -ne $gen -or $record.targetOutcome.runId -ne $case.Name)) -or ($record.observation.classification -ne $(if ($early) {$null} else {$case.Clip})) -or $record.cleanupSucceeded -ne $case.Cleanup) { throw "Bad emitted JSON for $($case.Name): $($record.status)" }
+        if ($record.status -notlike "$($case.Expected)*" -or (-not $terminationCase -and -not $noTerminalReceiptCase -and ($record.targetOutcome.generation -ne $gen -or $record.targetOutcome.runId -ne $case.Name)) -or ($record.observation.classification -ne $(if ($early) {$null} else {$case.Clip})) -or $record.cleanupSucceeded -ne $case.Cleanup) { throw "Bad emitted JSON for $($case.Name): $($record.status)" }
         if ($record.status -ne $expectedStatus) { throw "Exact disposition mismatch for $($case.Name): $($record.status)" }
-        if ($case.Case -eq 'process-termination' -and
+        if ($case.Case -in @('process-death', 'process-termination') -and $case.WaitPastScheduledDeadline -and
             ($record.waitPastScheduledDeadline -ne [bool]$case.WaitPastScheduledDeadline -or
                 $record.scheduledDeadlineObserved -ne [bool]$case.ExpectedDeadlineObserved)) {
             throw "Scheduled-deadline provenance mismatch for $($case.Name)."
@@ -123,12 +127,17 @@ try {
                 throw "Ordinary process termination provenance mismatch for $($case.Name)."
             }
         }
+        if ($case.Case -eq 'process-death' -and
+            ($record.targetForceStopped -ne $true -or $record.targetTerminationMethod -ne 'ForceStop' -or
+                $record.targetProcessKilled -ne $false -or $record.timingVerification -ne 'Verified')) {
+            throw "Force-stop post-deadline observation provenance mismatch for $($case.Name)."
+        }
         if ($case.Name -eq 'predecessor-mismatch' -and ($record.failureCode -ne 'ScopedClipboardBehaviorFailure' -or $record.behaviorFailure -ne $true -or $record.timingVerification -ne 'unavailable')) { throw 'Predecessor mismatch disposition lost.' }
         if ($case.Name -in @('predecessor-missing','predecessor-unreadable') -and ($record.failureCode -ne 'PredecessorReceiptUnavailable' -or $record.behaviorFailure -ne $false -or $record.timingVerification -ne 'unavailable')) { throw 'Unavailable predecessor disposition lost.' }
         "PASS $($case.Name): $($record.status)"
     }
     $negative = & pwsh -NoProfile -File $runner -Serial synthetic -TargetPackage com.chimali.synthetic -TestPackage com.chimali.syntheticobserver -ObserverActivity com.chimali.security.ClipboardObserverActivity -RunId process-termination-option-rejected -Case scheduled-attempt -OutputDirectory (Join-Path $testRoot 'invalid-wait-option') -SyntheticInputPath $inputPath -WaitPastScheduledDeadline 2>&1
-    if ($LASTEXITCODE -eq 0 -or ($negative -join "`n") -notmatch 'valid only for the process-termination case') {
+    if ($LASTEXITCODE -eq 0 -or ($negative -join "`n") -notmatch 'valid only for process-death or process-termination cases') {
         throw 'Scheduled-deadline wait option was not rejected for a different case.'
     }
     'PASS WaitPastScheduledDeadline rejected for non-termination case'

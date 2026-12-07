@@ -17,8 +17,8 @@ Assert-ClipboardObservationClassificationCases
 Assert-ClipboardObservationTimingCases
 
 $syntheticScenario = if ($SyntheticInputPath) { Get-Content -LiteralPath $SyntheticInputPath -Raw | ConvertFrom-Json -AsHashtable -ErrorAction Stop } else { $null }
-if ($WaitPastScheduledDeadline -and $Case -ne 'process-termination') {
-    throw 'WaitPastScheduledDeadline is valid only for the process-termination case.'
+if ($WaitPastScheduledDeadline -and $Case -notin @('process-death', 'process-termination')) {
+    throw 'WaitPastScheduledDeadline is valid only for process-death or process-termination cases.'
 }
 $executionMode = Get-ClipboardExecutionMode -SyntheticInput ($null -ne $syntheticScenario)
 
@@ -146,7 +146,8 @@ function Get-PackagePid {
     param([string]$Package)
     if ($null -ne $syntheticScenario) {
         if ($Package -like '*clipboardObserver') { if ($syntheticScenario.InjectedFailureCode -eq 'ProcessIsolationFailed') { return 9999 }; return 4231 }
-        if ($Package -eq $TargetPackage -and $Case -eq 'process-termination' -and $targetKillRequested -and
+        if ($Package -eq $TargetPackage -and
+            (($Case -eq 'process-termination' -and $targetKillRequested) -or ($Case -eq 'process-death' -and $targetWasStopped)) -and
             $syntheticScenario.ContainsKey('TargetPidAfterKill')) { return $syntheticScenario.TargetPidAfterKill }
         return 1234
     }
@@ -310,6 +311,10 @@ try {
         if ($stop.ExitCode -ne 0) { throw 'Target process stop failed.' }
         $targetWasStopped = $true
         if (Get-PackagePid -Package $TargetPackage) { throw 'Target process remained alive after force-stop.' }
+        if ($WaitPastScheduledDeadline -and $null -eq $syntheticScenario) {
+            $script:activeStage = 'wait-past-scheduled-deadline'
+            Start-Sleep -Seconds 31
+        }
         $script:activeStage = 'post-stop-observation'
     } elseif ($Case -eq 'process-termination') {
         $script:activeStage = 'target-process-background'
@@ -545,7 +550,7 @@ try {
         $script:activeStage = if ($attemptOutcomeObserved) { 'scheduled-attempt-observation' } else { 'background-interruption-observation' }
     }
     $observation = Start-Observer -Mode 'observe'
-    if ($Case -eq 'process-termination' -and $WaitPastScheduledDeadline) {
+    if ($Case -in @('process-death', 'process-termination') -and $WaitPastScheduledDeadline) {
         $observedElapsedMs = if ($null -ne $observation.elapsedRealtimeMs) { [long]$observation.elapsedRealtimeMs } else { -1L }
         $scheduledDeadlineObserved = $observedElapsedMs -ge [long]$targetReady.scheduledElapsedMs
         $timingVerification = if ($scheduledDeadlineObserved) { 'Verified' } else { 'Unavailable' }
