@@ -1,0 +1,30 @@
+{
+  "candidate_commit": "87c1a6ff05b2e36e96e9e25e8cda811dcb84f245",
+  "candidate_tree": "6cfb826e5141ea7ea48cbf1e1ea64240af5e1ff3",
+  "prior_reviewed_candidate": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "capture_run_id": "97621d98-3a6e-40e0-a628-02910f56f96a",
+  "trusted_harness_commit": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+  "trusted_harness_tree": "324b3a72d6701e425d8b827b458e393de64abfd4",
+  "review_rows": 348,
+  "previous_disposition": {
+    "accepted_with_limitations": 196,
+    "unresolved": 152,
+    "overall": "Pending"
+  },
+  "candidate_delta_paths": [
+    "core/common/src/main/proto/user_preferences.proto",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt"
+  ],
+  "candidate_delta_usage_ids": [
+    "U-PREF-PROTO-SEED-001",
+    "U-CONSENT-USECASE-001"
+  ],
+  "comparison": "Passed \u2014 TransformedTargetComparisonOnly",
+  "publication": "Pending",
+  "integration": "Unverified",
+  "promotion_eligible": false,
+  "t168_status": "Open; independent candidate refresh review pending",
+  "prior_review_packet": "evidence/t168-candidate-237200a-20261207/review-packet/",
+  "effective_prior_response": "prior-review/focused-addendum/t168-independent-review-response-completed-addendum.csv",
+  "initial_prior_response": "prior-review/t168-independent-review-response-initial-237200aa.csv"
+}

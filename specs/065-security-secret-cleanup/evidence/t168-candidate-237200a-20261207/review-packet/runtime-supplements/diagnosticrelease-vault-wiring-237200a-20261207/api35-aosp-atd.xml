@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="5" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-07T08:52:27" hostname="localhost">
+  <testsuite name="com.chimali.di.VaultPasskeyWiringTest" tests="5" failures="0" errors="0" skipped="0" time="2.878" timestamp="2026-12-07T08:52:27" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="ownedAggregateStatesAreClearedAfterSuccessfulAndExceptionalUse" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.002" />
+    <testcase name="productionVaultRepositoryDeletesOnlySyntheticEntryFromEncryptedProjection" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.788" />
+    <testcase name="productionGraphKeepsVaultAndPasskeyAggregatesQualified" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.335" />
+    <testcase name="productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder" classname="com.chimali.di.VaultPasskeyWiringTest" time="0.000" />
+    <testcase name="productionGraphPersistsVaultTypesAndPasskeyIndependently" classname="com.chimali.di.VaultPasskeyWiringTest" time="1.753" />
+  </testsuite>
+</testsuites>

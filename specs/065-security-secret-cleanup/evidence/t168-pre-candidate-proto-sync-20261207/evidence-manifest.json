@@ -1,0 +1,208 @@
+{
+  "schema": "t168-pre-candidate-proto-schema-sync/v1",
+  "baseCandidateCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "baseCandidateTree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "workingTreeChange": "core/common/src/main/proto/user_preferences.proto",
+  "workingTreeProtoSha256": "aaae014384d1ec9104793635963f0e0739ccd3a30b787aa00de8f855961849df",
+  "sourceBindings": {
+    "user_preferences.proto": "aaae014384d1ec9104793635963f0e0739ccd3a30b787aa00de8f855961849df",
+    "UserPreferences.kt": "425a2e508e3e2bedd55c982e6dcef139a4e83ecb75c80fcb4577f01ddcef5c4c",
+    "UserPreferencesSerializerTest.kt": "71dcf64e7b16049a95a00cbbf05d7a39377ddb3769f9ce560eb65d2a90d1f219"
+  },
+  "fieldCount": 10,
+  "protoAndKotlinFieldMappingsMatch": true,
+  "focusedSerializerTest": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "report": "reports/TEST-com.chimali.core.common.datastore.UserPreferencesSerializerTest.xml",
+    "reportSha256": "b9360fd5e44f8f3e5ce3fd5cae60f21431e91958badb3b4b3a8ec72402291f8b"
+  },
+  "moduleHostTests": {
+    "task": ":core:common:testAndroidHostTest",
+    "tests": 57,
+    "reports": [
+      {
+        "file": "TEST-com.chimali.core.clipboard.AndroidClipboardManagerServiceTest.xml",
+        "sha256": "8637cc00ce45141b664e12f1ed2d7d99ee0d2b41496669d52871a30ab210f829",
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.chimali.core.clipboard.ClipboardErrorTest.xml",
+        "sha256": "d230caed2bbf901aca2c2feb4a6e48c06b6337f9262cd08aa52b83b39bc324c8",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.chimali.core.common.BuildVariantPrivacyTest.xml",
+        "sha256": "8163e7ce9fcf2dd7089b1de119c0f8872c80bfeb456d5dba3046a0ac194188fc",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.chimali.core.common.BuildVariantTest.xml",
+        "sha256": "eda2c86040463bb88966a15eb6c0653c3e540dc494312da1220e9cd61053568a",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.chimali.core.common.datastore.CrossPlatformDataStoreTest.xml",
+        "sha256": "61a1ec50c862a20254c2e787b7a619474e899edee1f3e37a94ea920bc30a487f",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.chimali.core.common.datastore.EncryptionWrapperOwnershipTest.xml",
+        "sha256": "23d4416347e91e50e0c8b71799232dcc3e9df953a45bb178b78ae374dbd2ac18",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.chimali.core.common.datastore.UserPreferencesDataStorePerformanceTest.xml",
+        "sha256": "0ff2b60256fe1bbf40cdcddb7c4c9d823b720c394c178aa03aa896c4cf03d452",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.chimali.core.common.datastore.UserPreferencesDataStoreTest.xml",
+        "sha256": "b8912527a41279ef05a0a752f68a199f4e1c5692c4cd83adac55b635c1015c56",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.chimali.core.common.datastore.UserPreferencesSerializerTest.xml",
+        "sha256": "b9360fd5e44f8f3e5ce3fd5cae60f21431e91958badb3b4b3a8ec72402291f8b",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.chimali.core.common.result.FunctionalCatchingPrivacyTest.xml",
+        "sha256": "7ed1c02b9b819ef23d72a333cd6bcb6d1ba42331fac8ed25734fd35118f4bace",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "exitCode": 0
+  },
+  "schemaCompilerAvailable": false,
+  "gradleProtoGenerationWired": false,
+  "limits": [
+    "This is a working-tree validation based on candidate 237200aa plus an uncommitted proto edit; it is not a new candidate capture.",
+    "No protoc or buf compiler is installed and the current Gradle build does not generate from src/main/proto.",
+    "No external consumer inventory is available.",
+    "The change resolves schema/tag drift only; encryptedWalletSeed String lifetime/storage erasure remains unresolved."
+  ],
+  "artifacts": [
+    {
+      "path": "feature064-data-model.md",
+      "sha256": "7f9dd1197cd05b2f8878bc61409cef72e8496f8ecd2aab65ae805e93607b6ab4",
+      "bytes": 5267
+    },
+    {
+      "path": "feature064-tasks.md",
+      "sha256": "0a71d92933fc6a6c8403cba4398949ebd6d9b0a44cd8efcc52119883c3612863",
+      "bytes": 55359
+    },
+    {
+      "path": "README.md",
+      "sha256": "32eda5e4db13e0a9e33320d1fb6b93283ae11e9177ae67ab11f112e12a52140e",
+      "bytes": 1487
+    },
+    {
+      "path": "reports/TEST-com.chimali.core.clipboard.AndroidClipboardManagerServiceTest.xml",
+      "sha256": "8637cc00ce45141b664e12f1ed2d7d99ee0d2b41496669d52871a30ab210f829",
+      "bytes": 7075
+    },
+    {
+      "path": "reports/TEST-com.chimali.core.clipboard.ClipboardErrorTest.xml",
+      "sha256": "d230caed2bbf901aca2c2feb4a6e48c06b6337f9262cd08aa52b83b39bc324c8",
+      "bytes": 481
+    },
+    {
+      "path": "reports/TEST-com.chimali.core.common.BuildVariantPrivacyTest.xml",
+      "sha256": "8163e7ce9fcf2dd7089b1de119c0f8872c80bfeb456d5dba3046a0ac194188fc",
+      "bytes": 644
+    },
+    {
+      "path": "reports/TEST-com.chimali.core.common.BuildVariantTest.xml",
+      "sha256": "eda2c86040463bb88966a15eb6c0653c3e540dc494312da1220e9cd61053568a",
+      "bytes": 537
+    },
+    {
+      "path": "reports/TEST-com.chimali.core.common.datastore.CrossPlatformDataStoreTest.xml",
+      "sha256": "61a1ec50c862a20254c2e787b7a619474e899edee1f3e37a94ea920bc30a487f",
+      "bytes": 493
+    },
+    {
+      "path": "reports/TEST-com.chimali.core.common.datastore.EncryptionWrapperOwnershipTest.xml",
+      "sha256": "23d4416347e91e50e0c8b71799232dcc3e9df953a45bb178b78ae374dbd2ac18",
+      "bytes": 1138
+    },
+    {
+      "path": "reports/TEST-com.chimali.core.common.datastore.UserPreferencesDataStorePerformanceTest.xml",
+      "sha256": "0ff2b60256fe1bbf40cdcddb7c4c9d823b720c394c178aa03aa896c4cf03d452",
+      "bytes": 515
+    },
+    {
+      "path": "reports/TEST-com.chimali.core.common.datastore.UserPreferencesDataStoreTest.xml",
+      "sha256": "b8912527a41279ef05a0a752f68a199f4e1c5692c4cd83adac55b635c1015c56",
+      "bytes": 497
+    },
+    {
+      "path": "reports/TEST-com.chimali.core.common.datastore.UserPreferencesSerializerTest.xml",
+      "sha256": "b9360fd5e44f8f3e5ce3fd5cae60f21431e91958badb3b4b3a8ec72402291f8b",
+      "bytes": 1568
+    },
+    {
+      "path": "reports/TEST-com.chimali.core.common.result.FunctionalCatchingPrivacyTest.xml",
+      "sha256": "7ed1c02b9b819ef23d72a333cd6bcb6d1ba42331fac8ed25734fd35118f4bace",
+      "bytes": 969
+    },
+    {
+      "path": "user_preferences.proto",
+      "sha256": "aaae014384d1ec9104793635963f0e0739ccd3a30b787aa00de8f855961849df",
+      "bytes": 995
+    },
+    {
+      "path": "UserPreferences.kt",
+      "sha256": "425a2e508e3e2bedd55c982e6dcef139a4e83ecb75c80fcb4577f01ddcef5c4c",
+      "bytes": 1080
+    },
+    {
+      "path": "UserPreferencesSerializerTest.kt",
+      "sha256": "71dcf64e7b16049a95a00cbbf05d7a39377ddb3769f9ce560eb65d2a90d1f219",
+      "bytes": 6190
+    },
+    {
+      "path": "verify-evidence.py",
+      "sha256": "018704195c8a30219e7d9489c9e6cba5d191b28733af72a82debc97690035fea",
+      "bytes": 1829
+    }
+  ],
+  "specBindings": {
+    "feature064-data-model.md": "7f9dd1197cd05b2f8878bc61409cef72e8496f8ecd2aab65ae805e93607b6ab4",
+    "feature064-tasks.md": "0a71d92933fc6a6c8403cba4398949ebd6d9b0a44cd8efcc52119883c3612863"
+  }
+}

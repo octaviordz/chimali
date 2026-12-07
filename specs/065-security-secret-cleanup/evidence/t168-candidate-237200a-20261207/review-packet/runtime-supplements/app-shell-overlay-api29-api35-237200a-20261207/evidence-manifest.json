@@ -1,0 +1,100 @@
+{
+  "schema": "t168-app-shell-overlay-evidence/v1",
+  "candidateCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "candidateTree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "canonicalCaptureRunId": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+  "usageIds": [
+    "U-APP-SHELL-OVERLAY-001",
+    "U-APP-SHELL-OVERLAY-TEST-001"
+  ],
+  "productionSource": {
+    "path": "app/src/main/kotlin/com/chimali/navigation/AppShellWithOverlay.kt",
+    "sha256": "a424e32af2bfac9a6e68cce7649a21bd68a5cddd6c866e209144933f4eb1de4d",
+    "candidateInventorySha256": "a424e32af2bfac9a6e68cce7649a21bd68a5cddd6c866e209144933f4eb1de4d"
+  },
+  "testSource": {
+    "path": "app/src/androidTest/kotlin/com/chimali/navigation/AppShellWithOverlayTest.kt",
+    "sha256": "02ff13057c6b689e477d4e7c7cb4512af6d76a965b78905072e8874172e5d3b6",
+    "candidateInventorySha256": "02ff13057c6b689e477d4e7c7cb4512af6d76a965b78905072e8874172e5d3b6"
+  },
+  "runner": {
+    "originPath": "D:/temp/run-t168-app-shell-overlay-test.ps1",
+    "packetCopy": "runner-script.ps1",
+    "sha256": "7c3becb4ee126275b46ade536dbe74aefebb8e917c43097452afc9c55d6154cf"
+  },
+  "buildArtifacts": {
+    "variant": "shrunkDebug",
+    "debuggable": true,
+    "minifyConfigured": true,
+    "r8OptimizationOrObfuscation": "disabled because Android disables R8 optimization for debuggable builds",
+    "targetApkSha256": "c1e01ff38c143d1ad4e98130b85a7850a90c9b4dded16e30ac76266c32947f6d",
+    "testApkSha256": "4f399b33ffdc121cdef3db14d93fb5e5759e7cace22a3b7698844064e2501798"
+  },
+  "runs": [
+    {
+      "evidenceRunId": "app-shell-overlay-237200aa-api29-20261207",
+      "observedAtLocal": "2026-12-07T04:12:10-06:00",
+      "device": {
+        "serial": "2ac6876",
+        "model": "Mi A2",
+        "device": "jasmine_sprout",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+        "expectedApiLevel": 29
+      },
+      "targetPackages": [
+        "com.chimali.shrunk",
+        "com.chimali.shrunk.test"
+      ],
+      "tests": {
+        "suite": "com.chimali.navigation.AppShellWithOverlayTest",
+        "tests": 2,
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "methods": [
+          "ceremonyRequestDismissesSettingsWithoutDisposingMainShell()",
+          "systemBackClosesSettingsAndRestoresPendingCeremonyPrompt()"
+        ]
+      },
+      "transcriptPath": "api29-console.txt",
+      "transcriptSha256": "07aaea8254c8e4010a41ee3a8ada04326f48511c3ec23369e1301458731ca56d",
+      "postCleanupPackagesAbsent": true
+    },
+    {
+      "evidenceRunId": "app-shell-overlay-237200aa-api35-20261207",
+      "observedAtLocal": "2026-12-07T04:12:10-06:00",
+      "device": {
+        "serial": "emulator-5554",
+        "model": "Android ATD built for x86_64",
+        "device": "emu64x",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "buildFingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+        "expectedApiLevel": 35
+      },
+      "targetPackages": [
+        "com.chimali.shrunk",
+        "com.chimali.shrunk.test"
+      ],
+      "tests": {
+        "suite": "com.chimali.navigation.AppShellWithOverlayTest",
+        "tests": 2,
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "methods": [
+          "ceremonyRequestDismissesSettingsWithoutDisposingMainShell()",
+          "systemBackClosesSettingsAndRestoresPendingCeremonyPrompt()"
+        ]
+      },
+      "transcriptPath": "api35-console.txt",
+      "transcriptSha256": "300ee5d2655d1aa988fe615c5ed3963d4bdf3f71f91e86b04161f1de20e7fa1e",
+      "postCleanupPackagesAbsent": true
+    }
+  ],
+  "claimScope": "The two Compose tests confirm that the main content remains composed while the settings overlay is shown and that system-back restores the pending consent prompt without disposing the main shell, on API 29 and API 35. Tests use synthetic text/state and do not establish secret clearing, actual ViewModel/secret heap lifetime, process termination, production R8/signing, or platform/OEM breadth. App package com.chimali was not installed, updated, cleared, or uninstalled by this run."
+}

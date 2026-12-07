@@ -1,0 +1,9 @@
+# Candidate source-reference navigation leads — `d16d1526`
+
+This supplemental index identifies **48 new candidate links** among the **267** reviewer rows whose canonical template has `matching_suite_count=0`, after excluding the 54 rows already covered by the filename crosswalk. It leaves 165 zero-suite rows without a unique source-reference lead. Those remaining rows appear in `unmapped-zero-suite-review-queue.csv` with a generator-derived reason code and a reviewer action. Reason counts: `multiple-unique-captured-test-source-matches`: 57; `no-captured-test-source-reference`: 37; `no-declared-identifier-in-inventory-symbol`: 47; `only-unanchored-generic-member-reference`: 24.
+
+Each row binds a source declaration, one unique captured test class that contains the same exact identifier, that test-source hash, the candidate-run JUnit report digest/counters, and its testcase names. This is an author-generated navigation aid only. Identifier co-occurrence does **not** establish an exercised assertion, security coverage, or a reviewer disposition. Some candidates may be irrelevant or incidental; the reviewer must inspect the actual source and testcase body and retain Unresolved where the test does not support the row.
+
+Candidate: `237200aa3f4e05c346e8cb3f4be27aaff600b07a` / tree `a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6`; exact capture `8910af3d-9b5a-425b-8361-8f276f6748b6`. The original 348-row candidate response template remains unchanged and all reviewer-owned cells remain blank. This supplement does not transfer or modify any previous-candidate review.
+
+The reason codes explain only why this generator did not emit a unique lead: they are not security findings or inapplicability decisions. Run `python build-source-reference-candidates.py` to verify. Use `--refresh` only to regenerate both CSVs, metadata, instructions, and checksums from the exact candidate and sealed reports.

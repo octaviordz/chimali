@@ -1,0 +1,2 @@
+d16d1526bbbabce5454528f84f1b8f0891486e53:core/common/build.gradle.kts:43:                implementation(libs.kotlinx.serialization.protobuf)
+d16d1526bbbabce5454528f84f1b8f0891486e53:gradle/libs.versions.toml:53:protobuf-plugin = "0.9.4"

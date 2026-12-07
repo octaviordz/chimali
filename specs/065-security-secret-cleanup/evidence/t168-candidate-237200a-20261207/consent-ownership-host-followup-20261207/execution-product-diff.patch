@@ -1,0 +1,32 @@
+diff --git a/core/common/src/main/proto/user_preferences.proto b/core/common/src/main/proto/user_preferences.proto
+index eadb8996..7da9300a 100644
+--- a/core/common/src/main/proto/user_preferences.proto
++++ b/core/common/src/main/proto/user_preferences.proto
+@@ -25,4 +25,10 @@ message UserPreferences {
+   bool vault_feature_enabled = 6;
+   bool passkey_authenticator_feature_enabled = 7;
+   string last_visited_main_screen = 8;
++
++  // Selected FIDO transport for future sessions.
++  string bluetooth_transport = 9;
++
++  // Timestamp of the last explicit transport selection, in epoch milliseconds.
++  int64 bluetooth_transport_selected_at_epoch_millis = 10;
+ }
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt
+index 63ed3217..41ed7b52 100644
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt
+@@ -110,11 +110,9 @@ class GetUserConsentUseCase(
+                     credentialId = credentialId,
+                     isBiometricUsed = verification.isBiometricUsed,
+                     isPinUsed = verification.isPinUsed,
+-                    // Will be populated by actual implementation
++                    // Optional request context has no defined product purpose or retention policy.
+                     ipAddress = null,
+-                    // Will be populated by actual implementation
+                     userAgent = null,
+-                    // Will be populated by actual implementation
+                     deviceId = null,
+                 )
+ 

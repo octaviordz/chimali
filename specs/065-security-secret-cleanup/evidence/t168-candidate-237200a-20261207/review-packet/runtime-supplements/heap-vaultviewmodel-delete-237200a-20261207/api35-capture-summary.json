@@ -1,0 +1,8 @@
+{
+  "runId": "237_api35_vaultviewdelete_20261207",
+  "serial": "emulator-5554",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners",
+  "instrumentationExitCode": 0,
+  "cleanupErrors": [],
+  "instrumentation": "\r\ncom.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 20.916\r\n\r\nOK (1 test)\r\n\r\n\r\n\n"
+}

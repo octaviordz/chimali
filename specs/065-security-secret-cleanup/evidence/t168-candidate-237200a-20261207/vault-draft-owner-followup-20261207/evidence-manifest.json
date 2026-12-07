@@ -1,0 +1,140 @@
+{
+  "schema": "t168-vault-draft-owner-host-followup/v1",
+  "candidateCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "candidateTree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "canonicalCaptureRun": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+  "executionCheckout": "Candidate source files byte-identical; only proto/spec documentation files are modified in the working tree.",
+  "executionTask": ":feature:vault:testDebugUnitTest --tests com.chimali.feature.vault.ui.MutableDraftFieldTest --tests com.chimali.feature.vault.ui.DraftOwnershipTest --tests com.chimali.feature.vault.ui.navigation.VaultEditingPayloadCleanupTest --no-daemon",
+  "executionMode": "Local Android host unit test; not an Android device/runtime/heap result.",
+  "reviewerReassessmentRows": [
+    "U-VAULT-PASSWORD-DRAFT-OWNER-001",
+    "U-VAULT-CARD-DRAFT-OWNER-001",
+    "U-VAULT-NOTE-DRAFT-OWNER-001",
+    "U-VAULT-DRAFT-TEXT-HELPERS-001",
+    "U-VAULT-SUBMISSION-HANDOFF-001",
+    "U-VAULT-EDIT-SESSION-CLEANUP-001"
+  ],
+  "sourceBindings": [
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/PasswordDraft.kt",
+      "sha256": "051cde221ee093457c7964554e442023690708255bfa5f708e12d282123265e8",
+      "artifact": "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__PasswordDraft.kt"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/CreditCardDraft.kt",
+      "sha256": "24cdd8e7d975e45601b0600d00643a9cabacc8c023833fb11587c78ec3271e1a",
+      "artifact": "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__CreditCardDraft.kt"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/SecureNoteDraft.kt",
+      "sha256": "5cffb773386126f89ea6541629c4e5fa758ccfdfe92597e5797a05dc3408dfa8",
+      "artifact": "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__SecureNoteDraft.kt"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/MutableDraftField.kt",
+      "sha256": "1aa4f3fdd4001708373001f18fa283218954388e5ec40e34c9fab096fcb7e7ab",
+      "artifact": "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__MutableDraftField.kt"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/DraftText.kt",
+      "sha256": "53e76210d522c0ce43a4a4ed43577b3bacfeb8b586d84d3b79522f3d81f628f2",
+      "artifact": "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__DraftText.kt"
+    },
+    {
+      "path": "feature/vault/src/test/java/com/chimali/feature/vault/ui/MutableDraftFieldTest.kt",
+      "sha256": "aa5e668de46867c03147843d73115f3a4dd6c51bf5d2ef78230af02bdd7dcd44",
+      "artifact": "source-feature__vault__src__test__java__com__chimali__feature__vault__ui__MutableDraftFieldTest.kt"
+    },
+    {
+      "path": "feature/vault/src/test/java/com/chimali/feature/vault/ui/DraftOwnershipTest.kt",
+      "sha256": "e86cd7fff2dc41b894b857cde04ac6d2048f4ba3b30f381014ed0077cc9f0440",
+      "artifact": "source-feature__vault__src__test__java__com__chimali__feature__vault__ui__DraftOwnershipTest.kt"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/SubmissionOwnership.kt",
+      "sha256": "42a992d7ba9a562454e0ca04ecfed7ff55eddde623dc26e3003f08ea70a1339b",
+      "artifact": "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__SubmissionOwnership.kt"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/navigation/VaultNavGraph.kt",
+      "sha256": "3f5a58bb156f543bcf2e9225186c089e7bdab1f434f2abcd661788b1e8343535",
+      "artifact": "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__navigation__VaultNavGraph.kt"
+    },
+    {
+      "path": "feature/vault/src/test/java/com/chimali/feature/vault/ui/navigation/VaultEditingPayloadCleanupTest.kt",
+      "sha256": "708d34126809d8fc69a9dabf57f81de92d36c5fb7ab3da294da7c24a3ace58ca",
+      "artifact": "source-feature__vault__src__test__java__com__chimali__feature__vault__ui__navigation__VaultEditingPayloadCleanupTest.kt"
+    }
+  ],
+  "limits": [
+    "Author-generated supplemental evidence; independent dispositions remain unchanged.",
+    "No Compose widget, Android lifecycle, heap, production signing/R8, device runtime, or integration claim.",
+    "The host tests support only named mutable-draft and conditional ownership-transfer assertions; no Compose or asynchronous view-model submission lifecycle is covered.",
+    "The navigation cleanup host test directly exercises the copy-erasure helper; it does not run Compose navigation, save/cancel routes, Android lifecycle, or asynchronous screen ownership."
+  ],
+  "artifacts": {
+    "draft-ownership-test.xml": "15a7adcd40979d8a65919b13f5ef25d9bb13d03dd522980de86c5026b40e39b1",
+    "mutable-draft-field-test.xml": "75d458ea9d5efdb3c38a7aa087f70cb255ef606d373202e142de93efd1582018",
+    "README.md": "5d49a46d4f1b58cbe83bf0c6fc35ddb2aef746b67a48c034e0f380f542fc21b8",
+    "reviewer-reassessment-request.md": "57c4f97dd5df17c4c1c84496336a94488519405ea90118c27a5176beba370209",
+    "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__CreditCardDraft.kt": "24cdd8e7d975e45601b0600d00643a9cabacc8c023833fb11587c78ec3271e1a",
+    "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__DraftText.kt": "53e76210d522c0ce43a4a4ed43577b3bacfeb8b586d84d3b79522f3d81f628f2",
+    "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__MutableDraftField.kt": "1aa4f3fdd4001708373001f18fa283218954388e5ec40e34c9fab096fcb7e7ab",
+    "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__navigation__VaultNavGraph.kt": "3f5a58bb156f543bcf2e9225186c089e7bdab1f434f2abcd661788b1e8343535",
+    "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__PasswordDraft.kt": "051cde221ee093457c7964554e442023690708255bfa5f708e12d282123265e8",
+    "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__SecureNoteDraft.kt": "5cffb773386126f89ea6541629c4e5fa758ccfdfe92597e5797a05dc3408dfa8",
+    "source-feature__vault__src__main__java__com__chimali__feature__vault__ui__SubmissionOwnership.kt": "42a992d7ba9a562454e0ca04ecfed7ff55eddde623dc26e3003f08ea70a1339b",
+    "source-feature__vault__src__test__java__com__chimali__feature__vault__ui__DraftOwnershipTest.kt": "e86cd7fff2dc41b894b857cde04ac6d2048f4ba3b30f381014ed0077cc9f0440",
+    "source-feature__vault__src__test__java__com__chimali__feature__vault__ui__MutableDraftFieldTest.kt": "aa5e668de46867c03147843d73115f3a4dd6c51bf5d2ef78230af02bdd7dcd44",
+    "source-feature__vault__src__test__java__com__chimali__feature__vault__ui__navigation__VaultEditingPayloadCleanupTest.kt": "708d34126809d8fc69a9dabf57f81de92d36c5fb7ab3da294da7c24a3ace58ca",
+    "vault-editing-payload-cleanup-test.xml": "6f465e51427389363393e65af940a634cbd8ef6e46c752493e3ba78e70bc312c",
+    "verify-evidence.py": "33939fb46ee207c514cb90f49644dbb170d7bc9b62ce10195e48d4a12c113726"
+  },
+  "reports": [
+    {
+      "path": "mutable-draft-field-test.xml",
+      "sha256": "75d458ea9d5efdb3c38a7aa087f70cb255ef606d373202e142de93efd1582018",
+      "suite": "com.chimali.feature.vault.ui.MutableDraftFieldTest",
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "replacementErasesPreviousStorageAndSubmissionRemainsIndependent",
+        "lateInputAfterClosureIsIgnoredWithoutReadingOrCopyingIt",
+        "failedReplacementPreservesRetryValueAndBorrowedSlicesAreWiped",
+        "typedDraftsOwnAllMainFieldsAndRedactDiagnostics"
+      ]
+    },
+    {
+      "path": "draft-ownership-test.xml",
+      "sha256": "15a7adcd40979d8a65919b13f5ef25d9bb13d03dd522980de86c5026b40e39b1",
+      "suite": "com.chimali.feature.vault.ui.DraftOwnershipTest",
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "acceptedHandoffBelongsToReceiverUntilReceiverClearsIt",
+        "detailDisposalAndSubmissionCleanupDoNotEraseEditedCustomFields",
+        "callbackFailureErasesSubmissionButPreservesRetryDraft",
+        "dirtyComparisonHandlesEmptyNullAndChangedContentsWithoutCopies"
+      ]
+    },
+    {
+      "path": "vault-editing-payload-cleanup-test.xml",
+      "sha256": "6f465e51427389363393e65af940a634cbd8ef6e46c752493e3ba78e70bc312c",
+      "suite": "com.chimali.feature.vault.ui.navigation.VaultEditingPayloadCleanupTest",
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "clearsAllRetainedEditPayloadOwnersAndNestedCustomFields"
+      ]
+    }
+  ]
+}

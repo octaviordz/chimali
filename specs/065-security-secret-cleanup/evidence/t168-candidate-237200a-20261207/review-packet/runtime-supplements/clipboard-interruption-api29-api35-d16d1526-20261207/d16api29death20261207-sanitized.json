@@ -1,0 +1,31 @@
+{
+  "candidateCommit": "d16d1526bbbabce5454528f84f1b8f0891486e53",
+  "candidateTree": "da06f9a54bc4324f91f1e1b666e79377bb2d4c39",
+  "canonicalCaptureRunId": "3d40a43e-33b4-43fd-9bf4-a2c959488763",
+  "runId": "d16api29death20261207",
+  "apiLevel": 29,
+  "deviceModel": "Xiaomi Mi A2",
+  "case": "process-death",
+  "terminationMethod": "ForceStop",
+  "timingVerification": "Verified",
+  "scheduledDeadlineObserved": true,
+  "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+  "status": "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)",
+  "behaviorFailure": false,
+  "observation": {
+    "classification": "marker-match",
+    "sensitiveFlag": true,
+    "elapsedRealtimeMs": 25430244
+  },
+  "ownershipCheckedCleanup": {
+    "classification": "absent",
+    "cleanupOutcome": "clear-request-submitted",
+    "elapsedRealtimeMs": 25430528,
+    "verifiedStatus": "verified-absent-after-clear-request"
+  },
+  "controllerSourceSha256": "4ecc99055baac26a1bfa4b0d6ae3ec45ac394691a8c3d3603e10e895a6e5dd7f",
+  "classificationSourceSha256": "0a900a0bd1e71dab5cfc9bfdc9f12ce7e3e77baf7b6f8e9ebcec7d032f393c7f",
+  "rawReceiptSha256": "a5ff2f34b1d87d65a9533272deb4dd70089cacc1651e53c741cf0b835e28c237",
+  "rawReceiptPath": "D:\\temp\\SEC065-clipboard-candidate-d16d1526-20261207\\d16api29death20261207\\clipboard-observation-d16api29death20261207.json",
+  "rawReceiptAcl": "Restricted folder grants only LOQ15IRX10-3\\octav and NT AUTHORITY\\SYSTEM; raw receipt retained for independent inspection"
+}

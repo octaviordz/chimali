@@ -1,0 +1,71 @@
+{
+  "candidateCommit": "d16d1526bbbabce5454528f84f1b8f0891486e53",
+  "candidateTree": "da06f9a54bc4324f91f1e1b666e79377bb2d4c39",
+  "captureRunId": "3d40a43e-33b4-43fd-9bf4-a2c959488763",
+  "usageId": "U-SEC-MASTER-SEED-PROVIDER-API-001",
+  "interfaceSource": {
+    "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt",
+    "sha256": "c3b6ae058f7bc422820c3ac3208b41f95de79cb4a83d2b88c6349544830e96e7"
+  },
+  "concreteImplementation": {
+    "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt",
+    "sha256": "987ee0baa4ff9d2ade6285dd6e4152507bae1835ee55e0e3221fd72d4434f57e"
+  },
+  "interfaceTypedTestSource": {
+    "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt",
+    "sha256": "b8ccf8e09ea824e5032ffb10f7bab36d807681cafdf5a381af65fd1a00945dac",
+    "declaration": "provider is declared as MasterSeedProvider and constructed with WalletMasterSeedProvider"
+  },
+  "junitReport": {
+    "path": "candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml",
+    "sha256": "412e7e495df2cc7116ce8454af77a70d508ab2fd38a36363fbe6880d251f1a12",
+    "suite": "com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest",
+    "tests": 17,
+    "passed": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "apiMethodEvidence": {
+    "withSessionOwner": [
+      "clean bootstrap stores encrypted mnemonic and returns owned root and parent copies",
+      "overlapping owners keep one cache until the last owner releases then reconstruct lazily"
+    ],
+    "cancelSessionOwners": [
+      "foreground loss cancels foreground owner while admitted authenticator owner continues",
+      "clear and foreground cancellation release suspended bootstrap owners without parent cancellation"
+    ],
+    "sessionGeneration": [
+      "session clearing fences an in-flight bootstrap and next request reconstructs lazily",
+      "overlapping owners keep one cache until the last owner releases then reconstruct lazily"
+    ],
+    "isSessionGenerationCurrent": [
+      "session fence cancels its active operation owner",
+      "wallet replacement cancels old owner and next owner derives from imported wallet"
+    ],
+    "clearSession": [
+      "session clearing fences an in-flight bootstrap and next request reconstructs lazily",
+      "session fence cancels its active operation owner"
+    ],
+    "getMasterSeed": [
+      "clean bootstrap stores encrypted mnemonic and returns owned root and parent copies",
+      "persisted encrypted mnemonic reconstructs the same root without generating another phrase"
+    ],
+    "getDeviceKeyPair": [
+      "clean bootstrap stores encrypted mnemonic and returns owned root and parent copies"
+    ],
+    "getMnemonic": [
+      "persisted encrypted mnemonic reconstructs the same root without generating another phrase",
+      "mnemonic recovery rejects malformed ciphertext empty plaintext and invalid UTF8"
+    ],
+    "importMnemonic": [
+      "import consumes mutable phrase and replaces current derivation material",
+      "failed mnemonic encryption erases caller phrase and derived validation seed without persisting"
+    ]
+  },
+  "scopeLimits": [
+    "The suite uses synthetic material, mocked crypto/generator/token dependencies and an in-memory DataStore.",
+    "The suite exercises one Android implementation through the common interface; it does not establish iOS reachability, native/provider copies, physical erasure, or production signing/R8.",
+    "This is author-generated evidence navigation only; the independent reviewer must inspect assertions and decide dispositions."
+  ]
+}

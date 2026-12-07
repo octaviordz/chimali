@@ -1,0 +1,171 @@
+{
+  "schema": "t168-consent-host-followup/v1",
+  "candidateCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "candidateTree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "canonicalCaptureRun": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+  "executionScope": "Dirty remediation worktree host execution; relevant bound sources identical to candidate. Not a canonical candidate capture.",
+  "productDifferencesArtifact": "execution-product-diff.patch",
+  "productDifferencesSha256": "ecf286e3d7d493ccc73ae05379aee23a8ab21d70f1423de0f60499a8fbb799f7",
+  "tests": 37,
+  "reports": [
+    {
+      "artifact": "reports/TEST-com.chimali.fido2.data.dao.RelyingPartyConsentOwnershipTest.xml",
+      "sha256": "ec5971152b1ca722a879d92595c1fa86356a52e0885eebd9c7e270c205e374a4",
+      "suite": "com.chimali.fido2.data.dao.RelyingPartyConsentOwnershipTest",
+      "tests": 5,
+      "cases": [
+        "actual RP and consent BLOB round trips preserve Unicode and erase consumed row buffers()",
+        "RP binding buffers erase after SQL failure while the borrowed model stays live()",
+        "unreferenced statistics API does not expose mutable relying party row buffers()",
+        "consent token and byte bindings erase when its SQL call is cancelled()",
+        "malformed second RP field erases preceding owner and both row buffers with a fixed error()"
+      ]
+    },
+    {
+      "artifact": "reports/TEST-com.chimali.fido2.data.repository.CredentialRepositoryConsentFlowOwnershipTest.xml",
+      "sha256": "54c4a7542af03585069236cbdde92a865f6b2f0cd4023d112179adbebad2f4c9",
+      "suite": "com.chimali.fido2.data.repository.CredentialRepositoryConsentFlowOwnershipTest",
+      "tests": 4,
+      "cases": [
+        "t157 successful consent emission transfers a live owner and erases the row()",
+        "t157 cancelled consent emission erases retained owner and source row()",
+        "t157 failed consent emission erases retained owner and source row()",
+        "t157 active joined borrower keeps emitted consent readable until it finishes()"
+      ]
+    },
+    {
+      "artifact": "reports/TEST-com.chimali.fido2.domain.model.UserConsentRecordTest$BusinessLogicTests.xml",
+      "sha256": "c7e181d2ed9d1fc09cd80e48ce34e7caad4268619b10b8948f88bcd059866f5e",
+      "suite": "com.chimali.fido2.domain.model.UserConsentRecordTest$BusinessLogicTests",
+      "tests": 6,
+      "cases": [
+        "should correctly check if consent is recent()",
+        "should correctly identify registration consent()",
+        "should correctly identify authentication consent()",
+        "should return correct consent method()",
+        "should correctly check if consent is for specific credential()",
+        "should correctly check if consent is for specific rp()"
+      ]
+    },
+    {
+      "artifact": "reports/TEST-com.chimali.fido2.domain.model.UserConsentRecordTest$CompanionObjectTests.xml",
+      "sha256": "d178b0031ab1f04209fe059f4024c56411e69a56881e84f718ba342f6edf20e7",
+      "suite": "com.chimali.fido2.domain.model.UserConsentRecordTest$CompanionObjectTests",
+      "tests": 3,
+      "cases": [
+        "should create consent record using companion object factory method()",
+        "should have correct constant values()",
+        "should create consent record with minimal parameters()"
+      ]
+    },
+    {
+      "artifact": "reports/TEST-com.chimali.fido2.domain.model.UserConsentRecordTest$EdgeCases.xml",
+      "sha256": "44812d955c6179587ce25369bfd2ea7027cb9fbe2fad3dca48fe19a974f641b4",
+      "suite": "com.chimali.fido2.domain.model.UserConsentRecordTest$EdgeCases",
+      "tests": 3,
+      "cases": [
+        "should handle maximum allowed field sizes()",
+        "should handle all operation types()",
+        "should handle combined biometric and pin consent()"
+      ]
+    },
+    {
+      "artifact": "reports/TEST-com.chimali.fido2.domain.model.UserConsentRecordTest$IpAddressValidationTests.xml",
+      "sha256": "390a8b1112ee78c51a6dc7b1bd481289ec30533f19b9c1ab1cf12fd464746faa",
+      "suite": "com.chimali.fido2.domain.model.UserConsentRecordTest$IpAddressValidationTests",
+      "tests": 3,
+      "cases": [
+        "should reject invalid ip addresses()",
+        "should accept valid ipv4 addresses()",
+        "should accept valid ipv6 addresses()"
+      ]
+    },
+    {
+      "artifact": "reports/TEST-com.chimali.fido2.domain.model.UserConsentRecordTest$ValidationTests.xml",
+      "sha256": "76da43c7cae3611cf70727d201a006746566b65c163949acf1caf2551d02e8f5",
+      "suite": "com.chimali.fido2.domain.model.UserConsentRecordTest$ValidationTests",
+      "tests": 12,
+      "cases": [
+        "should throw exception when rp id is invalid()",
+        "should throw exception when credential id exceeds maximum length()",
+        "should throw exception when rp id is blank()",
+        "should throw exception when ip address is invalid()",
+        "should create valid consent record with minimal fields()",
+        "should throw exception when timestamp is in the future()",
+        "should create valid consent record with all fields()",
+        "should throw exception when no consent method is used()",
+        "should throw exception when device id is blank()",
+        "should throw exception when credential id is blank()",
+        "should throw exception when user agent is blank()",
+        "should throw exception when id is blank()"
+      ]
+    },
+    {
+      "artifact": "reports/TEST-com.chimali.fido2.domain.model.UserConsentRecordTest.xml",
+      "sha256": "104e165178b245ae4013e25757717fbc5b9b6e5a0b7d8322cf671cd3741cd766",
+      "suite": "com.chimali.fido2.domain.model.UserConsentRecordTest",
+      "tests": 1,
+      "cases": [
+        "teardown erases owned relying party text()"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "repositoryPath": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/UserConsentRecord.kt",
+      "artifact": "source/core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/UserConsentRecord.kt",
+      "sha256": "373c094b1c13134687bb9fc26d15ec7c05185137f4136b9b4279aa65a40e7f8a"
+    },
+    {
+      "repositoryPath": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/UserConsentRecordDao.kt",
+      "artifact": "source/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/UserConsentRecordDao.kt",
+      "sha256": "6f32fa8ae89f5aa2c6e75cf018975bb5ebb9cc924ede848d12d94597464dd20b"
+    },
+    {
+      "repositoryPath": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/RelyingPartyDao.kt",
+      "artifact": "source/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/RelyingPartyDao.kt",
+      "sha256": "ccea72f52f4ca05fc3e18ee38c8d4afbbc8de0d9bb7d51e80471eebfa0529152"
+    },
+    {
+      "repositoryPath": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImpl.kt",
+      "artifact": "source/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImpl.kt",
+      "sha256": "789b70cb0e5a6573bdf6cf5fdb14d2af9a76b0b7836502f6b3a4a102fe4a627c"
+    },
+    {
+      "repositoryPath": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/mapper/EntityMappers.kt",
+      "artifact": "source/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/mapper/EntityMappers.kt",
+      "sha256": "98452edac95774545a001a768ef9b29da5e7b541483bc24682472f4133b6673c"
+    },
+    {
+      "repositoryPath": "feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/UserConsentRecord.sq",
+      "artifact": "source/feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/UserConsentRecord.sq",
+      "sha256": "9506f96a61b3be05e5dba6457b3f43fd73ca622890928301ea7112188317fe22"
+    },
+    {
+      "repositoryPath": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/dao/RelyingPartyConsentOwnershipTest.kt",
+      "artifact": "source/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/dao/RelyingPartyConsentOwnershipTest.kt",
+      "sha256": "c5f678e94a0b6aa3b770d2cc44a6f06e1dc048fa0570a1cc59a058b37d055616"
+    },
+    {
+      "repositoryPath": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryConsentFlowOwnershipTest.kt",
+      "artifact": "source/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryConsentFlowOwnershipTest.kt",
+      "sha256": "b4008b6042e7837cd43ecaf22ec182c23f9cdb5b95dec780502df7a6d728bc83"
+    },
+    {
+      "repositoryPath": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/UserConsentRecordTest.kt",
+      "artifact": "source/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/UserConsentRecordTest.kt",
+      "sha256": "cd1727e06a3db37514dcd615256fe0af88770c92c6f5bfccef85b4828a97458c"
+    }
+  ],
+  "reviewRows": [
+    "U-CONSENT-DAO-001",
+    "U-FIDO-CREDENTIAL-REPOSITORY-OWNERS-001",
+    "U-FIDO-ENTITY-MAPPER-PARTIAL-OWNER-001"
+  ],
+  "limitations": [
+    "Host JDBC/MockK tests only; no Android/device/heap/production signing or R8 proof.",
+    "Historical migration, SQL driver/WAL/page/backup retention and physical erasure not tested.",
+    "Model allows optional context; DAO omission is verified, not universal input rejection.",
+    "Comment-only usecase change and unwired proto synchronization are recorded in execution diff; no refreshed candidate implied."
+  ]
+}

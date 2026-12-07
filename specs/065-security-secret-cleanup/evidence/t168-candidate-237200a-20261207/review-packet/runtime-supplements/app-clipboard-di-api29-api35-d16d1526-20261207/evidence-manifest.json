@@ -1,0 +1,64 @@
+{
+  "candidateCommit": "d16d1526bbbabce5454528f84f1b8f0891486e53",
+  "candidateTree": "da06f9a54bc4324f91f1e1b666e79377bb2d4c39",
+  "canonicalCaptureRunId": "3d40a43e-33b4-43fd-9bf4-a2c959488763",
+  "executionCheckoutCommit": "6205b6a22285b95c0d10db9459220765e525ba44",
+  "executionCheckoutChangedPathsFromCandidate": [
+    "specs/065-security-secret-cleanup/evidence/t168-reviewer-correction-request-a06cf640-20261206.md",
+    "specs/065-security-secret-cleanup/handoff.md",
+    "specs/065-security-secret-cleanup/tasks.md"
+  ],
+  "usageId": "U-APP-CLIPBOARD-DI-001",
+  "sourceBindings": [
+    {
+      "path": "app/src/main/kotlin/com/chimali/ChimaliApplication.kt",
+      "sha256": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c"
+    },
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/di/VaultPasskeyWiringTest.kt",
+      "sha256": "796f80f1cb49ecba98a0d4d1a24c5b3861e40892bb910837fa7601b023a8ed02"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/clipboard/di/ClipboardModule.kt",
+      "sha256": "6c73163c1b3a6b74ef5a3206da4f64d0e276e685174a5780cfef2c57f698f647"
+    },
+    {
+      "path": "core/common/src/androidMain/kotlin/com/chimali/core/clipboard/AndroidClipboardManagerService.kt",
+      "sha256": "2dd6dbc9085ceb4625a9587779dd329b1f3fa5e01ae389c8532fe8b97eb38f8d"
+    }
+  ],
+  "testMethod": "productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder",
+  "testContract": "Production ChimaliApplication Koin graph resolves ClipboardManagerService to AndroidClipboardManagerService; also checks resolution when ClipboardModule and application modules appear in either relative order.",
+  "deviceRuns": [
+    {
+      "name": "physical Xiaomi Mi A2",
+      "apiLevel": 29,
+      "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+      "file": "api29-mi-a2.xml",
+      "reportSha256": "95dbbba3c81dd4c589602b08f63bf7ccdf1c27b0f201d19a1c37fe6643e2fc75",
+      "gradleTaskExitCode": 0
+    },
+    {
+      "name": "AOSP ATD emulator",
+      "apiLevel": 35,
+      "buildFingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+      "file": "api35-aosp-atd.xml",
+      "reportSha256": "0d66b29ab441d0e76e2a42beda627ac7f8ee213024a43127f1f0051f92dd7262",
+      "gradleTaskExitCode": 0
+    }
+  ],
+  "suiteResult": {
+    "suite": "com.chimali.di.VaultPasskeyWiringTest",
+    "tests": 5,
+    "passed": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scopeLimits": [
+    "This proves DI binding and module-order compatibility only.",
+    "It does not exercise clipboard publication, EXTRA_IS_SENSITIVE, ownership checks, scheduled clearing, interruption, process death, clipboard history/sync, heap retention, or physical erasure.",
+    "One physical API 29 device and one API 35 AOSP ATD emulator; shrunkDebug disables R8 optimization/obfuscation and is not production signing.",
+    "This is author-generated evidence navigation; the independent reviewer must inspect the suite and decide disposition."
+  ]
+}

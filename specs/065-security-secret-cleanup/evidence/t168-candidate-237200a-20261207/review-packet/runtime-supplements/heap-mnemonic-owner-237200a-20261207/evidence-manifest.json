@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "exact-candidate synthetic mnemonic-owner heap evidence; supplemental to canonical coverage capture",
+  "candidateCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "candidateTree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "canonicalCaptureRunId": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+  "captureManifestSha256": "cc7a43bbab4725860eb904b5098b9ff90ec219c0ad3f7dda83577d35089a8e16",
+  "harnessCommit": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+  "harnessTree": "324b3a72d6701e425d8b827b458e393de64abfd4",
+  "usageIds": [
+    "U-APP-MNEMONIC-LEAK-TEST-001"
+  ],
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects",
+  "sourceBindings": [
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt",
+      "sha256": "45d6fa860142f38dcb13dded2f026234867a28352b6296b650fbbb95710deb56"
+    },
+    {
+      "path": "app/src/heapAudit/java/com/chimali/security/HeapAuditOwnerHostActivity.kt",
+      "sha256": "6b88c0daad92a3426422f113d1a2cd8f8ac26f5f2df91b3f1800ad99aff9eb51"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/DevToolsViewModel.kt",
+      "sha256": "5ed3e95f58b399a9e0106037e38319c438c3c9446d46fba0b851fb5d7981dc9a"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt",
+      "sha256": "987ee0baa4ff9d2ade6285dd6e4152507bae1835ee55e0e3221fd72d4434f57e"
+    },
+    {
+      "path": "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGenerator.kt",
+      "sha256": "4aebf8c33c733086ffeb02b981f3ce82b1d66f22872bce9e6dab7a07e092e428"
+    },
+    {
+      "path": "core/common/src/androidMain/kotlin/com/chimali/core/common/datastore/EncryptionWrapper.kt",
+      "sha256": "55ff7209951e476205621bed6757dfc41b9a5ba90cad52b57cdba14903124d40"
+    },
+    {
+      "path": "tools/security/run-heap-capture.ps1",
+      "sha256": "4ee0ee9b35c3a63dfbe8c468ac0f8b949b9bc0aaec78259a5bf41d796ac1f462"
+    },
+    {
+      "path": "tools/security/HeapMarkerInspector.java",
+      "sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22"
+    }
+  ],
+  "build": {
+    "variant": "heapAudit",
+    "debuggable": true,
+    "minifyEnabled": false,
+    "targetPackage": "com.chimali.heapaudit",
+    "testPackage": "com.chimali.heapaudit.test",
+    "targetApk": {
+      "path": "app/build/outputs/apk/heapAudit/app-heapAudit.apk",
+      "bytes": 125660277,
+      "sha256": "32635cd8459630287ca5f8db81336e2f805910b4a7073052c253963535a0cd8a",
+      "included": false
+    },
+    "testApk": {
+      "path": "app/build/outputs/apk/androidTest/heapAudit/app-heapAudit-androidTest.apk",
+      "bytes": 4250527,
+      "sha256": "3186eae01792798e214aad4c64851483b1fc0133e17195d2880afd7ace6b4070",
+      "included": false
+    },
+    "installCommand": ".\\gradlew.bat -PchimaliTestBuildType=heapAudit :app:installHeapAudit :app:installHeapAuditAndroidTest --no-configuration-cache --console=plain",
+    "toolchain": {
+      "gradle": "9.6.0",
+      "android_gradle_plugin": "9.5.1",
+      "kotlin": "2.3.21",
+      "java": "21.0.10+1-b1163.105"
+    }
+  },
+  "analyzer": {
+    "sourcePath": "tools/security/HeapMarkerInspector.java",
+    "sourceSha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22",
+    "compiledClassSha256": "403b5b6870d569b4aea93645badc47eafc8f303a183471449ecd9e87963685ff",
+    "compiledClassProvenance": "reused existing class compiled from the exact bound analyzer source; no source difference",
+    "sharkVersion": "2.14",
+    "dependencyJarsSha256": {
+      "kotlin-stdlib-2.3.20.jar": "0ae12504a5040ebaf37703908483420d1a5624dd1d93f357665f8c77c848a01e",
+      "okio-2.2.2.jar": "e58c97406a6bb1138893750299ac63c6aa04b38b6b49eae1bfcad1a63ef9ba1b",
+      "shark-2.14.jar": "ffadb874b3a4d4d0033afd302e37b26ade2b63d6e23f9bcd568f727304845f01",
+      "shark-graph-2.14.jar": "7596fc9caea47e95f6001f57098b66c64beaa968c1354ab6c0aa98dee901681b",
+      "shark-graph-sources.jar": "13b503439254016be63f1261a0f66d853d0ab3fc10d9c3c7b4a72b67eae58ad2",
+      "shark-hprof-2.14.jar": "8f19f11585b0fb34fb8cac021504208ed1c73dfe8cb1f69b2bdb0437bb1191fa",
+      "shark-sources.jar": "f84fc5f3866bd500112969c7649a076fe90bdbf9a5621e4a5b1c36028180d8cb"
+    }
+  },
+  "rawHeapDirectoryAcl": {
+    "path": "D:\\temp\\SEC065-heap-candidate-237200a-20261207",
+    "owner": "LOQ15IRX10-3\\octav",
+    "protected": true,
+    "allowedPrincipals": [
+      "LOQ15IRX10-3\\octav",
+      "NT AUTHORITY\\SYSTEM"
+    ],
+    "rawFilesIncluded": false,
+    "expectedMarkerDictionariesIncluded": false
+  },
+  "markerRoles": [
+    {
+      "index": 1,
+      "kind": "synthetic-mnemonic-text",
+      "role": "imported and activity-revealed mnemonic"
+    },
+    {
+      "index": 2,
+      "kind": "positive-control",
+      "role": "intentionally rooted positive control"
+    },
+    {
+      "index": 3,
+      "kind": "derived-seed-bytes",
+      "role": "synthetic BIP39 derived seed"
+    },
+    {
+      "index": 4,
+      "kind": "provider-prk-bytes",
+      "role": "provider cached PRK probe"
+    },
+    {
+      "index": 5,
+      "kind": "provider-parent-private-key-bytes",
+      "role": "provider cached parent private key probe"
+    }
+  ],
+  "runs": [
+    {
+      "apiLevel": 29,
+      "deviceSerial": "2ac6876",
+      "deviceModel": "Xiaomi Mi A2",
+      "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+      "runId": "237_api29_mnemonicdispose_20261207",
+      "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects",
+      "instrumentation": "1 passed, 0 failures/errors/skips",
+      "instrumentationExitCode": 0,
+      "captureSummary": "api29-capture-summary.json",
+      "captureSummarySha256": "34796b7487bf29aa1fb52f9b2508c9acef8f7db715459b38ab8110aac2d4fa20",
+      "expectedMarkerDictionarySha256": "d60a03947af7f0424672a6c6f06e11ae0c8a34631ca62511c55badc618cd349a",
+      "expectedMarkerDictionaryIncluded": false,
+      "expectedMarkerCount": 5,
+      "rawHprofFiles": [
+        {
+          "checkpoint": "baseline",
+          "file": "237_api29_mnemonicdispose_20261207_baseline.hprof",
+          "sha256": "d85c7113cab2c006d45a89ae8cee32bd04cf59f4357af23e429a70f3f4fb9e2b",
+          "bytes": 17807309,
+          "pid": "21961"
+        },
+        {
+          "checkpoint": "derivation",
+          "file": "237_api29_mnemonicdispose_20261207_derivation.hprof",
+          "sha256": "2a2a892c4c0155394232f2891d9f7e9652ea083567117be717a7b7ba4f1321e3",
+          "bytes": 21908296,
+          "pid": "21961"
+        },
+        {
+          "checkpoint": "active",
+          "file": "237_api29_mnemonicdispose_20261207_active.hprof",
+          "sha256": "84e315af50e2f72a54a9a6d784a9218c1cf99c60a168e08c1446271d35fa418f",
+          "bytes": 22676005,
+          "pid": "21961"
+        },
+        {
+          "checkpoint": "disposed",
+          "file": "237_api29_mnemonicdispose_20261207_disposed.hprof",
+          "sha256": "cc0effbadeb210453c77b76b507cc00b661f0cd50ccfcb3ed4a905dd76aaa204",
+          "bytes": 22742485,
+          "pid": "21961"
+        },
+        {
+          "checkpoint": "terminal",
+          "file": "237_api29_mnemonicdispose_20261207_terminal.hprof",
+          "sha256": "8976b591212f13072fd1b07253276d39aaac0658f66a2bdf653ee1830f5c868e",
+          "bytes": 22827792,
+          "pid": "21961"
+        }
+      ],
+      "checkpointAnalysis": {
+        "baseline": {
+          "analysisPath": "api29_baseline.heap-analysis.txt",
+          "analysisSha256": "2d8a10e0069d730773bf9cd0ce7f0f1138e49be55aff88de3e89b82afe94c623",
+          "markers": [
+            {
+              "index": 1,
+              "kind": "synthetic-text-1",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 2,
+              "kind": "positive-control",
+              "hits": 3,
+              "rooted": 2
+            },
+            {
+              "index": 3,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 4,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 5,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            }
+          ]
+        },
+        "derivation": {
+          "analysisPath": "api29_derivation.heap-analysis.txt",
+          "analysisSha256": "23d3b877e84b99a5c7477fd98140fdf1379e401b858385ccc4be5cebc6eddad9",
+          "markers": [
+            {
+              "index": 1,
+              "kind": "synthetic-text-1",
+              "hits": 7,
+              "rooted": 0
+            },
+            {
+              "index": 2,
+              "kind": "positive-control",
+              "hits": 3,
+              "rooted": 2
+            },
+            {
+              "index": 3,
+              "kind": "bytes",
+              "hits": 1,
+              "rooted": 0
+            },
+            {
+              "index": 4,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 5,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            }
+          ]
+        },
+        "active": {
+          "analysisPath": "api29_active.heap-analysis.txt",
+          "analysisSha256": "8ee2f24d3cdb9f9f77601bbf9ce049c28d0fd601bd7758c6cbaa9bfc8bdc4392",
+          "markers": [
+            {
+              "index": 1,
+              "kind": "synthetic-text-1",
+              "hits": 9,
+              "rooted": 1
+            },
+            {
+              "index": 2,
+              "kind": "positive-control",
+              "hits": 3,
+              "rooted": 2
+            },
+            {
+              "index": 3,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 4,
+              "kind": "bytes",
+              "hits": 3,
+              "rooted": 1
+            },
+            {
+              "index": 5,
+              "kind": "bytes",
+              "hits": 1,
+              "rooted": 1
+            }
+          ]
+        },
+        "disposed": {
+          "analysisPath": "api29_disposed.heap-analysis.txt",
+          "analysisSha256": "bccca062209dd24edd5d7231f439ce891d8f9ab6cd9f2a214ca234bea3f7d952",
+          "markers": [
+            {
+              "index": 1,
+              "kind": "synthetic-text-1",
+              "hits": 8,
+              "rooted": 0
+            },
+            {
+              "index": 2,
+              "kind": "positive-control",
+              "hits": 3,
+              "rooted": 2
+            },
+            {
+              "index": 3,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 4,
+              "kind": "bytes",
+              "hits": 3,
+              "rooted": 0
+            },
+            {
+              "index": 5,
+              "kind": "bytes",
+              "hits": 1,
+              "rooted": 0
+            }
+          ]
+        },
+        "terminal": {
+          "analysisPath": "api29_terminal.heap-analysis.txt",
+          "analysisSha256": "918c22f1e5f05c3d497f0e0229ce1b95a0497acb3ecd3607c016fe1df12bb0a8",
+          "markers": [
+            {
+              "index": 1,
+              "kind": "synthetic-text-1",
+              "hits": 8,
+              "rooted": 0
+            },
+            {
+              "index": 2,
+              "kind": "positive-control",
+              "hits": 3,
+              "rooted": 2
+            },
+            {
+              "index": 3,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 4,
+              "kind": "bytes",
+              "hits": 2,
+              "rooted": 0
+            },
+            {
+              "index": 5,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            }
+          ]
+        }
+      },
+      "cleanupErrors": [],
+      "auditPackagesPresentBeforeRun": true,
+      "auditPackagesPreservedAfterRun": true,
+      "syntheticRunDirectoryAbsentAfterRun": true
+    },
+    {
+      "apiLevel": 35,
+      "deviceSerial": "emulator-5554",
+      "deviceModel": "AOSP Android Test Device x86_64",
+      "buildFingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+      "runId": "237_api35_mnemonicdispose_20261207",
+      "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects",
+      "instrumentation": "1 passed, 0 failures/errors/skips",
+      "instrumentationExitCode": 0,
+      "captureSummary": "api35-capture-summary.json",
+      "captureSummarySha256": "95212877490b9248865b210d99bedf38691f018d8dbb76810ca79c9c80ac2325",
+      "expectedMarkerDictionarySha256": "671914069c0581fd88b618f7a667d4ac21fa3ac4f8e46244b0c80f88e442dfbb",
+      "expectedMarkerDictionaryIncluded": false,
+      "expectedMarkerCount": 5,
+      "rawHprofFiles": [
+        {
+          "checkpoint": "baseline",
+          "file": "237_api35_mnemonicdispose_20261207_baseline.hprof",
+          "sha256": "48304a04a74bbefb4005286a70a17820de141089b78a664a387fe66580860d39",
+          "bytes": 42370640,
+          "pid": "27257"
+        },
+        {
+          "checkpoint": "derivation",
+          "file": "237_api35_mnemonicdispose_20261207_derivation.hprof",
+          "sha256": "fc8ee2c2514d47f68fc6edbcf1b4c056c63f6f4e0b25f6ba073afd85b6947df0",
+          "bytes": 44724839,
+          "pid": "27257"
+        },
+        {
+          "checkpoint": "active",
+          "file": "237_api35_mnemonicdispose_20261207_active.hprof",
+          "sha256": "7cffd44da13218f165254aa53ecb95c4c25c9e44e8f0de814ddbe4f58360a6b3",
+          "bytes": 45456949,
+          "pid": "27257"
+        },
+        {
+          "checkpoint": "disposed",
+          "file": "237_api35_mnemonicdispose_20261207_disposed.hprof",
+          "sha256": "867b014dbb05ccae87fb0ad8c45f502a3549e1b8b45745f923aa0b3b61133919",
+          "bytes": 45515242,
+          "pid": "27257"
+        },
+        {
+          "checkpoint": "terminal",
+          "file": "237_api35_mnemonicdispose_20261207_terminal.hprof",
+          "sha256": "9c7b343d2dcee0e44fd162e00079af985f58e4b590c631e2ac0de7d3fa4d3ee3",
+          "bytes": 43102401,
+          "pid": "27257"
+        }
+      ],
+      "checkpointAnalysis": {
+        "baseline": {
+          "analysisPath": "api35_baseline.heap-analysis.txt",
+          "analysisSha256": "11d6973e1ebc46304ca6a68a4de1333e7ceb840ed9588eba9351a6f32422c1a5",
+          "markers": [
+            {
+              "index": 1,
+              "kind": "synthetic-text-1",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 2,
+              "kind": "positive-control",
+              "hits": 3,
+              "rooted": 2
+            },
+            {
+              "index": 3,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 4,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 5,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            }
+          ]
+        },
+        "derivation": {
+          "analysisPath": "api35_derivation.heap-analysis.txt",
+          "analysisSha256": "e8ef308afc502862b989a48a4b18637352791d39eef2df77be827d252af5e1b2",
+          "markers": [
+            {
+              "index": 1,
+              "kind": "synthetic-text-1",
+              "hits": 7,
+              "rooted": 0
+            },
+            {
+              "index": 2,
+              "kind": "positive-control",
+              "hits": 3,
+              "rooted": 2
+            },
+            {
+              "index": 3,
+              "kind": "bytes",
+              "hits": 1,
+              "rooted": 0
+            },
+            {
+              "index": 4,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 5,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            }
+          ]
+        },
+        "active": {
+          "analysisPath": "api35_active.heap-analysis.txt",
+          "analysisSha256": "31f91164adb6332dab20fe5eea157c9193766ad8dcc8509e237d8b8cce942921",
+          "markers": [
+            {
+              "index": 1,
+              "kind": "synthetic-text-1",
+              "hits": 9,
+              "rooted": 1
+            },
+            {
+              "index": 2,
+              "kind": "positive-control",
+              "hits": 3,
+              "rooted": 2
+            },
+            {
+              "index": 3,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 4,
+              "kind": "bytes",
+              "hits": 3,
+              "rooted": 1
+            },
+            {
+              "index": 5,
+              "kind": "bytes",
+              "hits": 1,
+              "rooted": 1
+            }
+          ]
+        },
+        "disposed": {
+          "analysisPath": "api35_disposed.heap-analysis.txt",
+          "analysisSha256": "ddc29c9f034428f205f18db3c53e3e51834a68ad8c3ee75f663e8ff65a9110aa",
+          "markers": [
+            {
+              "index": 1,
+              "kind": "synthetic-text-1",
+              "hits": 8,
+              "rooted": 0
+            },
+            {
+              "index": 2,
+              "kind": "positive-control",
+              "hits": 3,
+              "rooted": 2
+            },
+            {
+              "index": 3,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 4,
+              "kind": "bytes",
+              "hits": 3,
+              "rooted": 0
+            },
+            {
+              "index": 5,
+              "kind": "bytes",
+              "hits": 1,
+              "rooted": 0
+            }
+          ]
+        },
+        "terminal": {
+          "analysisPath": "api35_terminal.heap-analysis.txt",
+          "analysisSha256": "e92cdfae5a2cd4d7854344990570bdabc93d842de33c4ba16d82287e7945379e",
+          "markers": [
+            {
+              "index": 1,
+              "kind": "synthetic-text-1",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 2,
+              "kind": "positive-control",
+              "hits": 2,
+              "rooted": 2
+            },
+            {
+              "index": 3,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 4,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            },
+            {
+              "index": 5,
+              "kind": "bytes",
+              "hits": 0,
+              "rooted": 0
+            }
+          ]
+        }
+      },
+      "cleanupErrors": [],
+      "auditPackagesPresentBeforeRun": true,
+      "auditPackagesPreservedAfterRun": true,
+      "syntheticRunDirectoryAbsentAfterRun": true
+    }
+  ],
+  "interpretation": {
+    "positiveControlRootedEveryCheckpoint": 2,
+    "allTargetMarkersStronglyRootedActive": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "allTargetMarkersStronglyRootedAfterDisposalAndTerminal": false,
+    "api29TerminalUnrootedMatches": {
+      "syntheticMnemonicTextHits": 8,
+      "providerPrkByteMarkerHits": 2,
+      "origin": "unknown"
+    },
+    "api35TerminalUnrootedTargetHits": 0,
+    "doesNotEstablish": [
+      "byte-level zeroization",
+      "all copies or all cryptographic/provider buffers",
+      "Android Keystore/native/runtime allocator erasure",
+      "database/WAL/page/cache/physical media erasure",
+      "production R8 or signing",
+      "all Android/OEM/IME configurations"
+    ]
+  },
+  "deviceState": {
+    "auditTargetAndTestPackagesPresentBeforeRun": true,
+    "packagesRemovedAfterRun": false,
+    "reason": "Both isolated heapAudit package IDs existed before the cohort and were retained; synthetic per-run directories were removed by test/capture cleanup."
+  },
+  "scopeLimits": [
+    "One physical Xiaomi Mi A2/API 29 and one AOSP ATD/API 35; one run per device.",
+    "Synthetic BIP39 mnemonic, derived seed and provider-key markers only.",
+    "At disposed/terminal checkpoints no target marker was strongly rooted; API 29 still contained unrooted mnemonic-text and PRK marker matches of unknown origin.",
+    "Raw HPROFs and expected-marker dictionaries remain in the restricted user/SYSTEM-only directory and are excluded from this packet.",
+    "Author-generated evidence requires independent review."
+  ]
+}

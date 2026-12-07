@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "candidate-bound supplemental runtime heap evidence; separate from canonical coverage capture",
+  "candidateCommit": "d16d1526bbbabce5454528f84f1b8f0891486e53",
+  "candidateTree": "da06f9a54bc4324f91f1e1b666e79377bb2d4c39",
+  "canonicalCaptureRunId": "3d40a43e-33b4-43fd-9bf4-a2c959488763",
+  "harnessCommit": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+  "harnessTree": "324b3a72d6701e425d8b827b458e393de64abfd4",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners",
+  "testSourcePath": "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt",
+  "testSourceSha256": "45d6fa860142f38dcb13dded2f026234867a28352b6296b650fbbb95710deb56",
+  "build": {
+    "variant": "heapAudit",
+    "targetPackage": "com.chimali.heapaudit",
+    "testPackage": "com.chimali.heapaudit.test",
+    "targetApkSha256": "c9480b8c66235f7e03aa61145996945b8866f0f37b89ecf2f24e0a11f3d5d2fb",
+    "testApkSha256": "3186eae01792798e214aad4c64851483b1fc0133e17195d2880afd7ace6b4070",
+    "collectorPath": "tools/security/run-heap-capture.ps1",
+    "collectorSha256": "4ee0ee9b35c3a63dfbe8c468ac0f8b949b9bc0aaec78259a5bf41d796ac1f462",
+    "analyzerSourcePath": "tools/security/HeapMarkerInspector.java",
+    "analyzerSourceSha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22",
+    "analyzerClassSha256": "403b5b6870d569b4aea93645badc47eafc8f303a183471449ecd9e87963685ff",
+    "analyzerClassProvenance": "reused class from earlier candidate; its recorded hash is retained and its source bytes are identical to the d16 source hash above"
+  },
+  "rawHeapDirectoryAcl": {
+    "path": "D:\\temp\\SEC065-heap-candidate-d16d1526-20261207",
+    "owner": "LOQ15IRX10-3\\octav",
+    "protected": true,
+    "allowedPrincipals": [
+      "LOQ15IRX10-3\\octav",
+      "NT AUTHORITY\\SYSTEM"
+    ],
+    "rawFilesIncluded": false
+  },
+  "runs": [
+    {
+      "apiLevel": 29,
+      "deviceSerial": "2ac6876",
+      "deviceModel": "Xiaomi Mi A2",
+      "runId": "d16_api29_vaultviewdelete_20261207",
+      "instrumentation": "1 passed, 0 failed/errors/skipped",
+      "junitReport": {
+        "path": "api29-vaultviewmodel-delete.xml",
+        "sha256": "4d61f8b54627e83cf722e756cdf3121228b26a92d63d82ae786edc2f008181e4"
+      },
+      "captureSummarySha256": "0987b9de1a5038e9bf865c4ec0cea0415e62efc19d016f52d9be750b43a5c05d",
+      "expectedMarkerDictionarySha256": "a87c3ea1636d510606a2941b64459e6c3d3dffc3d13070c4600092009f6cf54e",
+      "hprofFiles": [
+        {
+          "file": "d16_api29_vaultviewdelete_20261207_baseline.hprof",
+          "sha256": "21a0256368207bb1250769c2b7c3ea4fe1e601724fd32bd09ab32da023bb0c3e",
+          "bytes": 17826789,
+          "checkpoint": "baseline"
+        },
+        {
+          "file": "d16_api29_vaultviewdelete_20261207_active.hprof",
+          "sha256": "c0e3b290d24f9a4f0aa7e98e1bf7e8878a22a38e5539d34f97fcc3e7c6edc017",
+          "bytes": 21682666,
+          "checkpoint": "active"
+        },
+        {
+          "file": "d16_api29_vaultviewdelete_20261207_deleted.hprof",
+          "sha256": "dc74668613b665a3bf5e3dfc15e0ddd5b4b4d18162ef02adc9a6f61f05c26002",
+          "bytes": 22661509,
+          "checkpoint": "deleted"
+        },
+        {
+          "file": "d16_api29_vaultviewdelete_20261207_terminal.hprof",
+          "sha256": "dbbc0103aa42c35cc3c45bf24dbbc4fb891cd5961504c91244c0399683c95273",
+          "bytes": 22725371,
+          "checkpoint": "terminal"
+        }
+      ],
+      "checkpointAnalysis": {
+        "baseline": {
+          "path": "api29-baseline.heap-analysis.txt",
+          "sha256": "ba31537bc3d944aa6f015eb878ab42f685bf1debcfe30cec15d5102fba403b55",
+          "positiveControlRooted": 2,
+          "targetRooted": 0
+        },
+        "active": {
+          "path": "api29-active.heap-analysis.txt",
+          "sha256": "0a466556f8c46a5928254c67bbc9452c0dd4914872019baefc7fbe1c1d1d249a",
+          "positiveControlRooted": 2,
+          "targetRooted": 1
+        },
+        "deleted": {
+          "path": "api29-deleted.heap-analysis.txt",
+          "sha256": "7bf34ddaea6b56b79243820abdcd7fbd1807a215ad92c40ead9f5a29511cc7d9",
+          "positiveControlRooted": 2,
+          "targetRooted": 0
+        },
+        "terminal": {
+          "path": "api29-terminal.heap-analysis.txt",
+          "sha256": "5e7fb7b9d208f28a6ce6ec736848556b00f9ba06dc1a6696697bd2262285d31f",
+          "positiveControlRooted": 2,
+          "targetRooted": 0
+        }
+      },
+      "rawEvidenceDirectory": "D:\\temp\\SEC065-heap-candidate-d16d1526-20261207",
+      "rawAccessControl": "Restricted parent ACL grants only LOQ15IRX10-3\\octav and NT AUTHORITY\\SYSTEM; raw HPROFs and marker dictionary are excluded from packet"
+    },
+    {
+      "apiLevel": 35,
+      "deviceSerial": "emulator-5554",
+      "deviceModel": "Android AOSP ATD",
+      "runId": "d16_api35_vaultviewdelete_20261207",
+      "instrumentation": "1 passed, 0 failed/errors/skipped",
+      "junitReport": {
+        "path": "api35-vaultviewmodel-delete.xml",
+        "sha256": "2e18e15da2f0acbc5a0a9f3e69fa4947095cb41af118308d000bf2be43ac67c5"
+      },
+      "captureSummarySha256": "506cfd7569db383126e154fecb21dc68396729eec99e10ad3c393e3c5d78eec1",
+      "expectedMarkerDictionarySha256": "6711f0cf55084f3326c56252c6d7200fc09cbb6c56ae6a9797f0b6350cc129ea",
+      "hprofFiles": [
+        {
+          "file": "d16_api35_vaultviewdelete_20261207_baseline.hprof",
+          "sha256": "a0762da62654618a5b20ca00d8c42489cbe4c543b8bf415b241379d79a422da6",
+          "bytes": 42380874,
+          "checkpoint": "baseline"
+        },
+        {
+          "file": "d16_api35_vaultviewdelete_20261207_active.hprof",
+          "sha256": "a8e9329222d5df5714ab36b89ee9d0dd3410b40e98eeaf61a6d1b1080d042f8e",
+          "bytes": 44749469,
+          "checkpoint": "active"
+        },
+        {
+          "file": "d16_api35_vaultviewdelete_20261207_deleted.hprof",
+          "sha256": "ccf2abd753e6c3e83ee6abfabfc0b3f5273fa3f3d12dd32c71ced729ff9e52b1",
+          "bytes": 45688662,
+          "checkpoint": "deleted"
+        },
+        {
+          "file": "d16_api35_vaultviewdelete_20261207_terminal.hprof",
+          "sha256": "cb57eb552ca360fbfb3ee61eb752fb719c091861e956859670664594c3e962a7",
+          "bytes": 45739072,
+          "checkpoint": "terminal"
+        }
+      ],
+      "checkpointAnalysis": {
+        "baseline": {
+          "path": "api35-baseline.heap-analysis.txt",
+          "sha256": "971ab968b6dbfcc127042475cd3e0d615dd472fd1cc1d548e7a2bcdfe68cebce",
+          "positiveControlRooted": 2,
+          "targetRooted": 0
+        },
+        "active": {
+          "path": "api35-active.heap-analysis.txt",
+          "sha256": "0345f352bf3327f1e4b0145485dbd015c847f7d374391f9233bfc1c6b6997896",
+          "positiveControlRooted": 2,
+          "targetRooted": 1
+        },
+        "deleted": {
+          "path": "api35-deleted.heap-analysis.txt",
+          "sha256": "31e06a325ffeb48cf80a0ab1222d8b78d36584d99ed7cdc35a058549c0b7cd06",
+          "positiveControlRooted": 2,
+          "targetRooted": 0
+        },
+        "terminal": {
+          "path": "api35-terminal.heap-analysis.txt",
+          "sha256": "a56d03e8f6cfa6801851af300852c4105975feb8af8ca5efec7a676a9be0d715",
+          "positiveControlRooted": 2,
+          "targetRooted": 0
+        }
+      },
+      "rawEvidenceDirectory": "D:\\temp\\SEC065-heap-candidate-d16d1526-20261207",
+      "rawAccessControl": "Restricted parent ACL grants only LOQ15IRX10-3\\octav and NT AUTHORITY\\SYSTEM; raw HPROFs and marker dictionary are excluded from packet"
+    }
+  ],
+  "interpretation": {
+    "active": "all three synthetic VaultItem title/payload/CRDT markers were strongly rooted through the ViewModel list owner",
+    "afterDeleteAndTerminal": "zero strongly rooted target markers at deleted and terminal checkpoints on both devices",
+    "positiveControl": "two strongly rooted positive-control matches at every checkpoint",
+    "limits": [
+      "unrooted marker matches remain with unknown origin",
+      "does not establish byte-level zeroization or physical, database/WAL, native, or provider erasure",
+      "one Mi A2/API 29 and one AOSP ATD/API 35 only",
+      "synthetic test database/data only"
+    ]
+  }
+}

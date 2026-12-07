@@ -1,0 +1,16 @@
+Serial: 2ac6876
+Model: Mi A2
+API: 29
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+com.chimali.CredentialCryptoProviderTest:...
+
+Time: 0.879
+
+OK (3 tests)
+Success
+Success
+Post-cleanup target package: 
+Post-cleanup test package: 

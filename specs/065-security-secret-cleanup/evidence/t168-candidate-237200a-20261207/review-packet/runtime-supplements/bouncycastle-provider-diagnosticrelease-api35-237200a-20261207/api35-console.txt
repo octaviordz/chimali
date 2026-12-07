@@ -1,0 +1,16 @@
+Serial: emulator-5554
+Model: Android ATD built for x86_64
+API: 35
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+com.chimali.CredentialCryptoProviderTest:...
+
+Time: 0.412
+
+OK (3 tests)
+Success
+Success
+Post-cleanup target package: 
+Post-cleanup test package: 

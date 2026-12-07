@@ -1,0 +1,3 @@
+Post-run exact package checks from `adb shell pm list packages`:
+Mi A2/API 29 (2ac6876): com.chimali.benchmark present=false; com.chimali.macrobenchmark present=false
+AOSP ATD/API 35 (emulator-5554): com.chimali.benchmark present=false; com.chimali.macrobenchmark present=false

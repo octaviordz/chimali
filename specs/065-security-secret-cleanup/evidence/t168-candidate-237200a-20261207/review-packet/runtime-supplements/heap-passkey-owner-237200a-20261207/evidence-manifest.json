@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "exact-candidate synthetic passkey-identity disposal heap evidence; supplemental to canonical coverage capture",
+  "candidateCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "candidateTree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "canonicalCaptureRunId": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+  "captureManifestSha256": "cc7a43bbab4725860eb904b5098b9ff90ec219c0ad3f7dda83577d35089a8e16",
+  "harnessCommit": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+  "harnessTree": "324b3a72d6701e425d8b827b458e393de64abfd4",
+  "usageIds": [
+    "U-APP-MNEMONIC-LEAK-TEST-001"
+  ],
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners",
+  "sourceBindings": [
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt",
+      "sha256": "45d6fa860142f38dcb13dded2f026234867a28352b6296b650fbbb95710deb56"
+    },
+    {
+      "path": "app/src/heapAudit/java/com/chimali/security/HeapAuditOwnerHostActivity.kt",
+      "sha256": "6b88c0daad92a3426422f113d1a2cd8f8ac26f5f2df91b3f1800ad99aff9eb51"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModel.kt",
+      "sha256": "819a8b68650ba10773ddc452fc654b9f693b7208091dd013f36561105a61aa4d"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PasskeyCredential.kt",
+      "sha256": "c8cf4143c5dd1a97a81af05128f6ca791b648759a58eeddde218fe19f1bb94e2"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/SensitiveCredentialText.kt",
+      "sha256": "e9971e192c8e004b6ed67cccda96742043d28e2a045c60cb92442a09323a714d"
+    },
+    {
+      "path": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/valueobject/CredentialId.kt",
+      "sha256": "28104c28cec6419127abc9757afd54af9105b9adb502d1c68ce9ff37b5966108"
+    },
+    {
+      "path": "tools/security/run-heap-capture.ps1",
+      "sha256": "4ee0ee9b35c3a63dfbe8c468ac0f8b949b9bc0aaec78259a5bf41d796ac1f462"
+    },
+    {
+      "path": "tools/security/HeapMarkerInspector.java",
+      "sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22"
+    }
+  ],
+  "build": {
+    "variant": "heapAudit",
+    "debuggable": true,
+    "minifyEnabled": false,
+    "targetPackage": "com.chimali.heapaudit",
+    "testPackage": "com.chimali.heapaudit.test",
+    "targetApk": {
+      "path": "app/build/outputs/apk/heapAudit/app-heapAudit.apk",
+      "bytes": 125660277,
+      "sha256": "32635cd8459630287ca5f8db81336e2f805910b4a7073052c253963535a0cd8a",
+      "included": false
+    },
+    "testApk": {
+      "path": "app/build/outputs/apk/androidTest/heapAudit/app-heapAudit-androidTest.apk",
+      "bytes": 4250527,
+      "sha256": "3186eae01792798e214aad4c64851483b1fc0133e17195d2880afd7ace6b4070",
+      "included": false
+    },
+    "toolchain": {
+      "gradle": "9.6.0",
+      "android_gradle_plugin": "9.5.1",
+      "kotlin": "2.3.21",
+      "java": "21.0.10+1-b1163.105"
+    }
+  },
+  "analyzer": {
+    "sourcePath": "tools/security/HeapMarkerInspector.java",
+    "sourceSha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22",
+    "compiledClassSha256": "4e871d29a7f973bc1286c480378528bdfa7a4e1d824f0b447273f312a2a8e162",
+    "compiledClassProvenance": "Standalone compilation from exact bound source for this supplement",
+    "sharkVersion": "2.14",
+    "dependencyJarsSha256": {
+      "kotlin-stdlib-2.3.20.jar": "0ae12504a5040ebaf37703908483420d1a5624dd1d93f357665f8c77c848a01e",
+      "okio-2.2.2.jar": "e58c97406a6bb1138893750299ac63c6aa04b38b6b49eae1bfcad1a63ef9ba1b",
+      "shark-2.14.jar": "ffadb874b3a4d4d0033afd302e37b26ade2b63d6e23f9bcd568f727304845f01",
+      "shark-graph-2.14.jar": "7596fc9caea47e95f6001f57098b66c64beaa968c1354ab6c0aa98dee901681b",
+      "shark-graph-sources.jar": "13b503439254016be63f1261a0f66d853d0ab3fc10d9c3c7b4a72b67eae58ad2",
+      "shark-hprof-2.14.jar": "8f19f11585b0fb34fb8cac021504208ed1c73dfe8cb1f69b2bdb0437bb1191fa",
+      "shark-sources.jar": "f84fc5f3866bd500112969c7649a076fe90bdbf9a5621e4a5b1c36028180d8cb"
+    }
+  },
+  "rawHeapDirectoryAcl": {
+    "path": "D:\\temp\\SEC065-heap-candidate-237200a-20261207",
+    "owner": "LOQ15IRX10-3\\octav",
+    "protected": true,
+    "allowedPrincipals": [
+      "LOQ15IRX10\\octav",
+      "NT AUTHORITY\\SYSTEM"
+    ],
+    "rawFilesIncluded": false,
+    "expectedMarkerDictionariesIncluded": false
+  },
+  "markerRoles": [
+    {
+      "index": 1,
+      "role": "PasskeyCredential.userName text"
+    },
+    {
+      "index": 2,
+      "role": "PasskeyCredential.rpId text"
+    },
+    {
+      "index": 3,
+      "role": "PasskeyCredential.userId text"
+    },
+    {
+      "index": 4,
+      "role": "PasskeyCredential.id encoded identifier text"
+    },
+    {
+      "index": 5,
+      "role": "PasskeyCredential.credentialId bytes"
+    },
+    {
+      "index": 6,
+      "role": "positive control (intentionally rooted)"
+    }
+  ],
+  "runs": [
+    {
+      "apiLevel": 29,
+      "deviceSerial": "2ac6876",
+      "deviceModel": "Xiaomi Mi A2",
+      "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+      "runId": "237_api29_passkeydispose_20261207",
+      "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners",
+      "instrumentation": "1 passed, 0 failures/errors/skips",
+      "captureSummary": "api29-capture-summary.json",
+      "captureSummarySha256": "a65a22dcebb75c4df52831efac8e1f0b56e288fd67c69c639078eb9dea6911ef",
+      "sanitizedAnalysis": "api29-sanitized-analysis.json",
+      "sanitizedAnalysisSha256": "8813f37f9de69ca9b4f1f8504677de121c96a49af48def52b4067d58480584a3",
+      "rawHprofFiles": [
+        {
+          "checkpoint": "baseline",
+          "file": "237_api29_passkeydispose_20261207_baseline.hprof",
+          "bytes": 19277186,
+          "sha256": "a22817f3d0c14b5ab1131d8b5fd6766d99586fbbcb44ddd6145495852f4921db",
+          "pid": "24093"
+        },
+        {
+          "checkpoint": "active",
+          "file": "237_api29_passkeydispose_20261207_active.hprof",
+          "bytes": 19868772,
+          "sha256": "9a5a4b85fd5537094ecfb5469931e71cdd1821529caed7565345111e28bcb655",
+          "pid": "24093"
+        },
+        {
+          "checkpoint": "terminal",
+          "file": "237_api29_passkeydispose_20261207_terminal.hprof",
+          "bytes": 20037856,
+          "sha256": "e6572a82e03053b9123af06cc67a0a77ffa5ff974085d40623205090b3196f6f",
+          "pid": "24093"
+        }
+      ],
+      "rawAnalysisFiles": [
+        {
+          "checkpoint": "baseline",
+          "file": "237_api29_passkeydispose_20261207_baseline.heap-analysis-raw.txt",
+          "bytes": 991,
+          "sha256": "ae5acef4f3de251036064bd48683cf1b124a15219239daf4547930e287ccd36d"
+        },
+        {
+          "checkpoint": "active",
+          "file": "237_api29_passkeydispose_20261207_active.heap-analysis-raw.txt",
+          "bytes": 6558,
+          "sha256": "c01cc34e889d5e9b45a2c73b02b3247c17a94aac8dfe7ebf259215022c5a9805"
+        },
+        {
+          "checkpoint": "terminal",
+          "file": "237_api29_passkeydispose_20261207_terminal.heap-analysis-raw.txt",
+          "bytes": 992,
+          "sha256": "329cb3bb347f9889e2c18f150d13fe8500598fedd8772716a56baa1f04d4f46f"
+        }
+      ],
+      "expectedMarkerDictionary": {
+        "included": false,
+        "sha256": "ef8558cb581c4fffdd21731eab44e87505ce187918384a1a55a44fde50b6aa70",
+        "bytes": 297,
+        "file": "237_api29_passkeydispose_20261207_expected-markers.txt"
+      }
+    },
+    {
+      "apiLevel": 35,
+      "deviceSerial": "emulator-5554",
+      "deviceModel": "AOSP Android ATD",
+      "buildFingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+      "runId": "237_api35_passkeydispose_20261207",
+      "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners",
+      "instrumentation": "1 passed, 0 failures/errors/skips",
+      "captureSummary": "api35-capture-summary.json",
+      "captureSummarySha256": "8f561815ec0e491436ec8d6e79556a7db961dad3a9cb26e250821d84f345b37e",
+      "sanitizedAnalysis": "api35-sanitized-analysis.json",
+      "sanitizedAnalysisSha256": "198b71f60576cdf6ad23675c14e3db38d410f4ce034669bf33b111601f71aa0d",
+      "rawHprofFiles": [
+        {
+          "checkpoint": "baseline",
+          "file": "237_api35_passkeydispose_20261207_baseline.hprof",
+          "bytes": 42907603,
+          "sha256": "32cabd446bfd60adbe80137ef005b595da021636a86b768f885293ac831060b3",
+          "pid": "28362"
+        },
+        {
+          "checkpoint": "active",
+          "file": "237_api35_passkeydispose_20261207_active.hprof",
+          "bytes": 43476008,
+          "sha256": "71320ecc2472df85312277245f062a947446d6d5bda8478d2341798eb02fa126",
+          "pid": "28362"
+        },
+        {
+          "checkpoint": "terminal",
+          "file": "237_api35_passkeydispose_20261207_terminal.hprof",
+          "bytes": 43588035,
+          "sha256": "550d2e95aac652232d4d24acc1c37cbbedbfdbf41cd1fa7d53bdde62972a38d5",
+          "pid": "28362"
+        }
+      ],
+      "rawAnalysisFiles": [
+        {
+          "checkpoint": "baseline",
+          "file": "237_api35_passkeydispose_20261207_baseline.heap-analysis-raw.txt",
+          "bytes": 993,
+          "sha256": "b4d0502483236a61d503a92d9b6b1b0234739b14d2c8f033f8f09d52399d0508"
+        },
+        {
+          "checkpoint": "active",
+          "file": "237_api35_passkeydispose_20261207_active.heap-analysis-raw.txt",
+          "bytes": 6480,
+          "sha256": "dbdee48023654c3357541bd3e64926ecb6e8e7842e4d20c0ad5cfcbc0716f54f"
+        },
+        {
+          "checkpoint": "terminal",
+          "file": "237_api35_passkeydispose_20261207_terminal.heap-analysis-raw.txt",
+          "bytes": 994,
+          "sha256": "d7ac25ed6ea873026263953302146c0a824a8eab635404e3049829cf20f7d933"
+        }
+      ],
+      "expectedMarkerDictionary": {
+        "included": false,
+        "sha256": "c9f2d4ea8124aa2c71e17d028e4b831c04c4a682b6f7355a21417042787e3f7f",
+        "bytes": 297,
+        "file": "237_api35_passkeydispose_20261207_expected-markers.txt"
+      }
+    }
+  ],
+  "interpretation": {
+    "activePasskeyIdentityOwnersStronglyRooted": true,
+    "allTargetMarkersStronglyRootedAfterViewModelStoreDisposal": false,
+    "terminalUnrootedMatchesRemain": true,
+    "terminalUnrootedMatchOrigin": "unknown",
+    "doesNotEstablish": [
+      "all Java heap copies absent",
+      "byte-level zeroization beyond tested field assertions",
+      "native/provider/allocator/keystore erasure",
+      "database/WAL/physical-media erasure",
+      "production R8/signing",
+      "all Android/OEM configurations"
+    ]
+  },
+  "scopeLimits": [
+    "One physical Xiaomi Mi A2/API 29 and one AOSP ATD/API 35, one run per device.",
+    "Synthetic passkey identity and credential-ID buffers only.",
+    "Test assertions confirm clearing of the test-owned sensitive text and credential-ID bytes after Activity/ViewModelStore disposal.",
+    "Terminal HPROFs contain unrooted target-marker matches of unknown origin; the result is a reachability observation, not proof that all copies were erased.",
+    "Raw HPROFs, expected-marker dictionaries and raw analyzer output remain in the ACL-restricted local directory, outside this packet.",
+    "heapAudit is debuggable and unminified; no production R8/signing conclusion.",
+    "Author-generated evidence requires independent reviewer disposition."
+  ]
+}

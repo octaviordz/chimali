@@ -1,0 +1,94 @@
+{
+  "schema": "chimali.t168.local-profile-device-followup.v1",
+  "candidate": {
+    "commit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+    "tree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6"
+  },
+  "canonicalCaptureRunId": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+  "captureManifestSha256": "cc7a43bbab4725860eb904b5098b9ff90ec219c0ad3f7dda83577d35089a8e16",
+  "executionCheckout": {
+    "commit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+    "tree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+    "productSourceDeltaFromCandidate": "none; device tests ran from exact candidate checkout"
+  },
+  "usageId": "U-FIDO-LOCAL-PROFILE-DB-TEST-001",
+  "sourceBindings": [
+    {
+      "path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
+      "sha256": "ac1f24a30d948f914323f8675dfa7e77ad14f9b249ec7cfcfa6e96f6f0e10e8b"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt",
+      "sha256": "987ee0baa4ff9d2ade6285dd6e4152507bae1835ee55e0e3221fd72d4434f57e"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesDataStore.kt",
+      "sha256": "478cb2114e92b0afbb52e8fbca1e3a007cbf800d1b7297eb2d3a517521df1764"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializer.kt",
+      "sha256": "b9746dec26dfb8033eb3dd9f97fca5d543a39a148af1fcb82b6526372606abb9"
+    },
+    {
+      "path": "core/common/src/androidMain/kotlin/com/chimali/core/common/datastore/EncryptionWrapper.kt",
+      "sha256": "55ff7209951e476205621bed6757dfc41b9a5ba90cad52b57cdba14903124d40"
+    },
+    {
+      "path": "core/database/src/main/java/com/chimali/core/database/EncryptedDriverFactory.kt",
+      "sha256": "9fa562c3a46af21c4a382958024c3147c213d0e4f535e7d9f6448a2c38a7bf93"
+    }
+  ],
+  "suite": "com.chimali.fido2.data.crypto.LocalProfileLifecycleTest",
+  "testCases": [
+    "foregroundOwnerCanEndWhileAuthenticatorOwnerKeepsWalletSessionAlive",
+    "replacingEncryptedWalletFencesAdmittedAndroidProviderOwner",
+    "androidProvidersGenerateAndVerifyAllSupportedCredentialSignatures",
+    "encryptedProjectionReplacementRollsBackEarlierDeletionWhenInsertFails",
+    "severeMemoryTrimLevelsFenceWalletOwnersAndPermitEncryptedReconstruction",
+    "emptyEncryptedRecoveryStoreInitializesAndReconstructsTheSameWalletAndDatabase",
+    "generationFenceDiscardsSynchronousP256DerivationResult"
+  ],
+  "command": "ANDROID_SERIAL=<device-serial> .\\gradlew.bat :feature:fido2:connectedAndroidDeviceTest --project-prop android.testInstrumentationRunnerArguments.class=com.chimali.fido2.data.crypto.LocalProfileLifecycleTest --no-configuration-cache --console=plain",
+  "deviceRuns": [
+    {
+      "device": "Xiaomi Mi A2",
+      "serial": "2ac6876",
+      "apiLevel": 29,
+      "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+      "report": "api29-mi-a2.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "7ecd91ebd59c7ed1144c859e2a859711cd78233d72865cd9a0e865ce4bfecf48",
+      "gradleTaskExitCode": 0
+    },
+    {
+      "device": "AOSP Android Test Device x86_64",
+      "serial": "emulator-5554",
+      "apiLevel": 35,
+      "buildFingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+      "report": "api35-aosp-atd.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "7527a57f7c091c90061bb2c8bd1ca3e66d31d5bbe67ad1ec23c82db823cdc612",
+      "gradleTaskExitCode": 0
+    }
+  ],
+  "cleanup": {
+    "syntheticRunIds": "UUID.randomUUID",
+    "recoveryFiles": "unique hdk-device-tests/<run-id>/user-preferences.pb test-store paths",
+    "databaseFiles": "disposable encrypted SQLite3MC database names",
+    "cleanupInTest": "finally deletes isolated recovery directory and disposable database; test teardown deletes each isolated Android Keystore alias and asserts absence",
+    "fido2TargetAndTestPackagesAbsentAfterRun": true,
+    "preExistingComChimaliPackagePreserved": true
+  },
+  "scopeLimits": [
+    "One physical Xiaomi Mi A2/API 29 and one AOSP ATD/API 35 emulator; one run per device.",
+    "Uses synthetic recovery material, isolated Android Keystore aliases, test-scoped DataStore files, and disposable encrypted SQLite3MC databases.",
+    "Evidence is shrunkDebug/androidDeviceTest and does not establish production R8/signing, iOS/OEM breadth, WAL/native/provider zeroization, or physical storage erasure.",
+    "Author-generated evidence; independent reviewer must assess assertions and disposition."
+  ]
+}

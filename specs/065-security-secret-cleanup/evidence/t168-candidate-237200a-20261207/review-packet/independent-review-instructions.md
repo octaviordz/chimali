@@ -1,0 +1,30 @@
+# Independent review instructions — T168 candidate 237200a
+
+Review exact candidate `237200aa3f4e05c346e8cb3f4be27aaff600b07a`, tree `a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6`, capture `8910af3d-9b5a-425b-8361-8f276f6748b6`, using the candidate-specific packet and 348-row blank template.
+
+1. Verify packet hashes and run `python verify-packet.py`; confirm manifest, comparison decision, transformed-target provenance and `:core:bluetooth` removal proof.
+2. Review every row and fill all five reviewer fields. Do not transfer dispositions from a06, d16, or a86.
+3. Review `candidate-delta/`, the direct synthetic event tests, and the exact 6/6 payload report. The payload tests establish JVM array clearing only at the named owner methods; they do not prove heap-wide, platform/provider, native or physical-media erasure. The event tests do not prove live Bluetooth, and no production signing/R8 or encrypted-database claim is made.
+4. Assess the exact-candidate local-profile lifecycle reports in `runtime-supplements/local-profile-lifecycle-api29-api35-237200a-20261207/` for `U-FIDO-LOCAL-PROFILE-DB-TEST-001`. Assess `runtime-supplements/heap-mnemonic-owner-237200a-20261207/` for `U-APP-MNEMONIC-LEAK-TEST-001`; run its verifier and evaluate the API 29 unrooted terminal matches without inferring zeroization. Raw HPROFs and marker dictionaries remain restricted outside the packet. Also assess `runtime-supplements/diagnosticrelease-vault-wiring-237200a-20261207/` for `U-APP-DIAGNOSTIC-VAULT-R8-001` and the narrow `U-APP-CLIPBOARD-DI-001` DI/module-order scope; this is minified `diagnosticRelease` using `devRelease` signing and does not prove production R8 or clipboard lifecycle cleanup. Assess `runtime-supplements/heap-vaultviewmodel-delete-237200a-20261207/` for the three linked vault owner rows; run its verifier and account for unknown-origin unrooted matches and its narrow synthetic scope. Also assess `runtime-supplements/clipboard-interruption-api29-api35-237200a-20261207/` for its four linked clipboard rows; run its verifier, distinguish scheduled cleanup from ordinary process termination and force-stop, and retain the reported limits. Treat the remaining d16 supplements, navigation aids and responses as historical only; they are not exact-237200a executions. State any source-equivalence basis and limits; otherwise leave the row unresolved.
+Before reassessing the prior concerns, also inspect these exact-candidate supplements linked in the CSV's author-owned supplemental evidence columns:
+
+- `runtime-supplements/app-process-restart-api29-api35-237200a-20261207/` covers synthetic registration and fresh-process recovery/assertion signing on Mi A2/API 29 and AOSP ATD/API 35. Run `verify-evidence.py`. It uses debuggable `shrunkDebug`, which disables R8 optimization/obfuscation; the generated runner test ID was not emitted, though the runner passes one ID to both phases. This is not production signing/R8, live HID, or storage-erasure evidence.
+- `runtime-supplements/app-shell-overlay-api29-api35-237200a-20261207/` covers two Compose shell/overlay tests on the same API levels. Run `verify-evidence.py`. It supports composition retention/restoration only; it does not prove secret/ViewModel heap cleanup.
+- `runtime-supplements/bouncycastle-provider-diagnosticrelease-api35-237200a-20261207/` provides three API 29 and API 35 minified `diagnosticRelease` checks of BouncyCastle classloader/service availability and synthetic key/signature operations. Run `verify-evidence.py`. It does not invoke `BouncyCastleLoader.ensureRegistered`, uses `devRelease` signing plus diagnostic-only keep rules, and does not prove production R8/signing.
+- `reviewer-navigation/hmac-secret-boundary-237200a-20261207/` distinguishes local PRF HMAC derivation from unsupported CTAP `hmac-secret` and maps exact host reports for fail-closed omission, GetInfo non-advertisement, assertion signing without extension output, and buffer cleanup. Run `verify-hmac-secret-boundary.py`. Do not treat these tests as CTAP interoperability, live HID, production R8/signing, or provider-copy erasure.
+
+These supplements do not change canonical `matching_suite_count` or assign reviewer dispositions. Keep each claim within its stated scope.
+
+5. Reassess earlier concerns: clipboard assertions/termination, exceptional cleanup, Bluetooth exception handling, test-report attribution, inventory descriptions, FIDO hmac/signing and vault deletion.
+6. Record reviewer identity/independence, row tally, rationale, limits and overall disposition. Comparison is not release approval: publication Pending, integration Unverified, promotion ineligible.
+7. Return a sibling response folder with completed CSV, disposition, findings and final checksums. Do not modify this packet or blank template.
+
+
+
+For U-APP-MNEMONIC-LEAK-TEST-001, review heap-passkey-owner-237200a-20261207/ separately from mnemonic/provider heap evidence. Confirm the exact candidate/capture/source bindings and narrow passkey owner-disposal assertions. Preserve the unknown-origin terminal matches and the limits on all-copy erasure, native/provider/storage erasure, and production R8/signing.
+
+For `U-CLIP-ERROR-001`, inspect `reviewer-navigation/clipboard-error/evidence-map.json` and the bound source/report. The report supports only fixed-message and cause-discarding behavior in a host test; retain platform/runtime clipboard behavior as unresolved unless separate evidence supports it.
+
+Use only the navigation aids under `reviewer-navigation/*-237200a-20261207/` as candidate-bound leads. The 54 filename and 48 source-reference links are not dispositions or coverage claims. Inspect the testcase body and relevant source for each; review the 165-row no-unique-lead queue manually. Do not carry forward the legacy d16 aids or any prior candidate dispositions.
+
+For the 57 queue rows in `reviewer-navigation/ambiguous-source-reference-candidates-237200a-20261207/`, inspect the listed candidate test sources and reports individually. The aid is ambiguous by design and carries no coverage claim; accept no row based on name/identifier overlap alone.

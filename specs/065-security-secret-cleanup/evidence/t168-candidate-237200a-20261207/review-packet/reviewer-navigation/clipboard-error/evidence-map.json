@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "candidateCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "candidateTree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "captureRunId": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+  "usageId": "U-CLIP-ERROR-001",
+  "productionSourcePath": "core/common/src/commonMain/kotlin/com/chimali/core/clipboard/ClipboardError.kt",
+  "productionSourceSha256": "2ab3f35db9d0c1d9218d42a6415445a42d4947ade4452a9da7ccc7d42fe08433",
+  "testSourcePath": "core/common/src/commonTest/kotlin/com/chimali/core/clipboard/ClipboardErrorTest.kt",
+  "testSourceSha256": "278cfec7127728e88f501bc8d9e20cd8dcce1016f9398c269d531053b7c6feed",
+  "testReportPath": "reports/tests/core/common/build/test-results/testAndroidHostTest/TEST-com.chimali.core.clipboard.ClipboardErrorTest.xml",
+  "testReportSha256": "7806f763e224c13dc22e864c1d097ce5a4f0dad350352cd66a8663a17520588a",
+  "testSuite": "com.chimali.core.clipboard.ClipboardErrorTest",
+  "testCase": "clipboardErrorsDiscardCallerAndPlatformDetails()",
+  "counters": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "assertions": [
+    "all ClipboardError variants expose fixed messages",
+    "caller and platform Throwable causes are discarded",
+    "toString excludes the synthetic marker and platform exception type"
+  ],
+  "limitations": [
+    "Host report only; no runtime Android/iOS evidence.",
+    "This supports the narrow fixed-message/cause-discarding assertion and does not establish all clipboard lifecycle or platform behavior."
+  ],
+  "reviewerDisposition": "not supplied; reviewer fields remain blank"
+}

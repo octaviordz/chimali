@@ -1,0 +1,209 @@
+{
+  "schema": "chimali.t168.diagnosticrelease-vault-wiring.v1",
+  "evidenceKind": "exact-candidate supplementary runtime evidence; not canonical coverage capture",
+  "candidate": {
+    "commit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+    "tree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+    "canonicalCaptureRunId": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+    "captureManifestSha256": "cc7a43bbab4725860eb904b5098b9ff90ec219c0ad3f7dda83577d35089a8e16"
+  },
+  "trustedHarness": {
+    "commit": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+    "tree": "324b3a72d6701e425d8b827b458e393de64abfd4"
+  },
+  "executionCheckout": {
+    "commit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+    "tree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+    "clean": true,
+    "candidateToExecutionSourceDelta": "none"
+  },
+  "scope": {
+    "usageIds": [
+      "U-APP-DIAGNOSTIC-VAULT-R8-001",
+      "U-APP-CLIPBOARD-DI-001"
+    ],
+    "testClass": "com.chimali.di.VaultPasskeyWiringTest",
+    "suiteTests": 5,
+    "testCases": [
+      "ownedAggregateStatesAreClearedAfterSuccessfulAndExceptionalUse",
+      "productionVaultRepositoryDeletesOnlySyntheticEntryFromEncryptedProjection",
+      "productionGraphKeepsVaultAndPasskeyAggregatesQualified",
+      "productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder",
+      "productionGraphPersistsVaultTypesAndPasskeyIndependently"
+    ],
+    "purpose": "Exercise the isolated diagnosticRelease production graph, diagnostic-vault R8 reachability seam, independent Vault/Passkey aggregate wiring, synthetic vault repository deletion, and clipboard DI resolution/order."
+  },
+  "build": {
+    "variant": "diagnosticRelease",
+    "applicationId": "com.chimali.diagnosticrelease",
+    "testApplicationId": "com.chimali.diagnosticrelease.test",
+    "debuggable": false,
+    "minifyEnabled": true,
+    "shrinkResources": true,
+    "signingConfig": "devRelease",
+    "toolchain": {
+      "gradle": "9.6.0",
+      "android_gradle_plugin": "9.5.1",
+      "kotlin": "2.3.21",
+      "java": "21.0.10+1-b1163.105"
+    },
+    "command": ".\\gradlew.bat -PchimaliTestBuildType=diagnosticRelease --project-prop android.testInstrumentationRunnerArguments.class=com.chimali.di.VaultPasskeyWiringTest :app:connectedDiagnosticReleaseAndroidTest --no-configuration-cache --console=plain",
+    "artifacts": {
+      "targetApk": {
+        "path": "app/build/outputs/apk/diagnosticRelease/app-diagnosticRelease.apk",
+        "bytes": 62925168,
+        "sha256": "28ec1636d6479dc4ecc94ccfb5659e8ec21306c993168d8155066d9ba06eb871",
+        "included": false
+      },
+      "testApk": {
+        "path": "app/build/outputs/apk/androidTest/diagnosticRelease/app-diagnosticRelease-androidTest.apk",
+        "bytes": 3169804,
+        "sha256": "25bd3a969e9433c3054da337da4b02d1be129ba1fe5fdd42ae73be3db924624a",
+        "included": false
+      },
+      "r8Mapping": {
+        "path": "app/build/outputs/mapping/diagnosticRelease/mapping.txt",
+        "bytes": 237365082,
+        "sha256": "971e5534be1600d76a39e359d1d28ba6ef6ab4e20eb5c0743f4b17ba0ffd22f6",
+        "included": false
+      },
+      "r8Configuration": {
+        "path": "app/build/outputs/mapping/diagnosticRelease/configuration.txt",
+        "bytes": 104928,
+        "sha256": "999c6f33083a7b2ee659c16e0ba3310459a37786d23893eb506bc6b3bbae6b4a",
+        "included": false
+      },
+      "r8Usage": {
+        "path": "app/build/outputs/mapping/diagnosticRelease/usage.txt",
+        "bytes": 4764637,
+        "sha256": "a5470407a3f160e754bfcac05bb66f1f665ff4690fab2271b7d0d1004878ec57",
+        "included": false
+      }
+    }
+  },
+  "sourceBindings": [
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8",
+      "includedCopy": false
+    },
+    {
+      "path": "app/proguard-rules-diagnostic-vault.pro",
+      "sha256": "b427fc93b51cdde16b039298f79296052e81c1eb359b2e604275fec94b629007",
+      "includedCopy": true,
+      "copyPath": "source/proguard-rules-diagnostic-vault.pro"
+    },
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/di/VaultPasskeyWiringTest.kt",
+      "sha256": "796f80f1cb49ecba98a0d4d1a24c5b3861e40892bb910837fa7601b023a8ed02",
+      "includedCopy": false
+    },
+    {
+      "path": "app/src/main/kotlin/com/chimali/ChimaliApplication.kt",
+      "sha256": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c",
+      "includedCopy": false
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/clipboard/di/ClipboardModule.kt",
+      "sha256": "6c73163c1b3a6b74ef5a3206da4f64d0e276e685174a5780cfef2c57f698f647",
+      "includedCopy": false
+    },
+    {
+      "path": "core/common/src/androidMain/kotlin/com/chimali/core/clipboard/AndroidClipboardManagerService.kt",
+      "sha256": "2dd6dbc9085ceb4625a9587779dd329b1f3fa5e01ae389c8532fe8b97eb38f8d",
+      "includedCopy": false
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/api/VaultService.kt",
+      "sha256": "54cd40e02fd9d16e2813d1580dbe463cd0c3d97c2d365fbf1aa496881a935136",
+      "includedCopy": false
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultModule.kt",
+      "sha256": "d56e1697b48b11ecac3a4ae160c17198e1733daff78dc99a0bbd0ef6828bb644",
+      "includedCopy": false
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultRepositoryImpl.kt",
+      "sha256": "8043fb50609ea22f41a03c9a61c1cd7cfa4dd0acc7050aa12b1b48b737e313f8",
+      "includedCopy": false
+    }
+  ],
+  "deviceRuns": [
+    {
+      "device": "Xiaomi Mi A2",
+      "serial": "2ac6876",
+      "apiLevel": 29,
+      "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+      "testReport": "api29-mi-a2.xml",
+      "testReportSha256": "0b3c3ed2d6bb3708c948df8699e5a2756de11187ef65308e46ee2ab2d54d0ad0",
+      "testCases": [
+        "ownedAggregateStatesAreClearedAfterSuccessfulAndExceptionalUse",
+        "productionVaultRepositoryDeletesOnlySyntheticEntryFromEncryptedProjection",
+        "productionGraphKeepsVaultAndPasskeyAggregatesQualified",
+        "productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder",
+        "productionGraphPersistsVaultTypesAndPasskeyIndependently"
+      ],
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gradleExitCode": 0,
+      "targetAndTestPackagesAbsentAfterRun": true,
+      "preRunTargetAndTestPackagesAbsent": true,
+      "remainingPreexistingPackages": [
+        "com.chimali.diagnosticrelease.t122probe"
+      ],
+      "gradleLog": "api29-gradle.log",
+      "gradleLogSha256": "85002d47f7b1c0b6070e17c6234acce69cd1b6f01fdef71da89b199fb62d3936"
+    },
+    {
+      "device": "AOSP Android Test Device x86_64",
+      "serial": "emulator-5554",
+      "apiLevel": 35,
+      "buildFingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+      "testReport": "api35-aosp-atd.xml",
+      "testReportSha256": "cb694a5aadfd8d2f12174d4b50f98c8ce3d4ef0af4d9f5e6bcafb357e03d39fa",
+      "testCases": [
+        "ownedAggregateStatesAreClearedAfterSuccessfulAndExceptionalUse",
+        "productionVaultRepositoryDeletesOnlySyntheticEntryFromEncryptedProjection",
+        "productionGraphKeepsVaultAndPasskeyAggregatesQualified",
+        "productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder",
+        "productionGraphPersistsVaultTypesAndPasskeyIndependently"
+      ],
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gradleExitCode": 0,
+      "targetAndTestPackagesAbsentAfterRun": true,
+      "preRunTargetAndTestPackagesAbsent": true,
+      "remainingPreexistingPackages": [],
+      "gradleLog": "api35-gradle.log",
+      "gradleLogSha256": "7ab037d9f8183099a12717d93fe77715cb60cf8cd8f8e1e0b0292bf581d8cde1"
+    }
+  ],
+  "interpretation": {
+    "supported": "The specified five instrumentation tests execute successfully in the isolated non-debuggable, R8-minified diagnosticRelease graph on API 29 and API 35. The directly named module-order test resolves ClipboardManagerService to AndroidClipboardManagerService in production ChimaliApplication Koin graph and both relative module orders; diagnostic vault R8 keep seam keeps the named test surface reachable.",
+    "notEstablished": [
+      "ordinary production release R8 retention",
+      "production signing identity or release delivery",
+      "clipboard publication/ownership/scheduled cleanup/process-death behavior",
+      "heap/native/provider/WAL/physical-media erasure",
+      "all OEMs or Android versions",
+      "hosted integration or release approval"
+    ]
+  },
+  "limits": [
+    "diagnosticRelease uses devRelease signing and diagnostic-only keep rules; it is not production release evidence.",
+    "One physical Xiaomi Mi A2/API 29 and one AOSP ATD/API 35; synthetic test data only.",
+    "This supplement is author-generated and needs independent row-level reassessment."
+  ],
+  "devicePackageCleanup": {
+    "targetPackage": "com.chimali.diagnosticrelease",
+    "testPackage": "com.chimali.diagnosticrelease.test",
+    "preRunAbsentOnBothDevices": true,
+    "postRunAbsentOnBothDevices": true,
+    "preexistingMiA2PackagePreserved": "com.chimali.diagnosticrelease.t122probe"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "status": "Pre-candidate working-tree host validation",
+  "baseCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "command": ":feature:fido2:testAndroidHostTest --tests com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest --no-daemon",
+  "tests": 33,
+  "reports": [
+    {
+      "path": "TEST-com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentRetrievalTests.xml",
+      "suite": "com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentRetrievalTests",
+      "tests": 6,
+      "cases": [
+        "should retrieve consent records by rp id()",
+        "should erase accepted consent owner when downstream collector fails()",
+        "should retrieve consent records by time range()",
+        "should retrieve consent records by operation type()",
+        "should retrieve recent consent records()",
+        "should retrieve consent records by credential id()"
+      ]
+    },
+    {
+      "path": "TEST-com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentStatisticsTests.xml",
+      "suite": "com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentStatisticsTests",
+      "tests": 5,
+      "cases": [
+        "should calculate consent statistics correctly()",
+        "should calculate statistics for specific rp()",
+        "should erase the current owner when statistics collection rejects admission()",
+        "should erase already collected owners when statistics flow fails()",
+        "should identify most used consent method()"
+      ]
+    },
+    {
+      "path": "TEST-com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$EdgeCases.xml",
+      "suite": "com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$EdgeCases",
+      "tests": 3,
+      "cases": [
+        "should handle empty consent statistics()",
+        "should handle maximum allowed credential id length()",
+        "should handle http rp id()"
+      ]
+    },
+    {
+      "path": "TEST-com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$OperationTypeTests.xml",
+      "suite": "com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$OperationTypeTests",
+      "tests": 2,
+      "cases": [
+        "should handle all operation types()",
+        "should use appropriate prompts for different operation types()"
+      ]
+    },
+    {
+      "path": "TEST-com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$RecentConsentCheckTests.xml",
+      "suite": "com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$RecentConsentCheckTests",
+      "tests": 5,
+      "cases": [
+        "should erase each consent owner when checking recent consent()",
+        "should erase collected consent owners when recent check flow fails()",
+        "should correctly identify recent consent()",
+        "should correctly identify non recent consent()",
+        "should handle no consent records()"
+      ]
+    },
+    {
+      "path": "TEST-com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$SuccessfulConsentRecordingTests.xml",
+      "suite": "com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$SuccessfulConsentRecordingTests",
+      "tests": 5,
+      "cases": [
+        "should successfully record consent with biometric verification()",
+        "should successfully record consent without verification when not required()",
+        "should successfully record consent without credential id()",
+        "should use custom prompt when provided()",
+        "should successfully record consent with pin verification()"
+      ]
+    },
+    {
+      "path": "TEST-com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$UserVerificationFailureTests.xml",
+      "suite": "com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$UserVerificationFailureTests",
+      "tests": 3,
+      "cases": [
+        "should fail when no verification method is available()",
+        "should fail when consent storage fails()",
+        "should erase consent owner when repository call is cancelled()"
+      ]
+    },
+    {
+      "path": "TEST-com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ValidationFailureTests.xml",
+      "suite": "com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ValidationFailureTests",
+      "tests": 4,
+      "cases": [
+        "should fail when rp id is invalid()",
+        "should fail when credential id exceeds maximum length()",
+        "should fail when rp id is blank()",
+        "should fail when credential id is blank()"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt",
+      "copy": "GetUserConsentUseCase.kt",
+      "sha256": "1686f06acd037fbe3a3eeb29c8832b77aa800c485f6347b5eec73e4a80d1005f"
+    },
+    {
+      "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCaseTest.kt",
+      "copy": "GetUserConsentUseCaseTest.kt",
+      "sha256": "60d47940c75b6587d22c60b381a6896a6a912dc22783d5dfa4c6d4fdf34392a4"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "candidateCommit": "d16d1526bbbabce5454528f84f1b8f0891486e53",
+  "candidateTree": "da06f9a54bc4324f91f1e1b666e79377bb2d4c39",
+  "canonicalCaptureRunId": "3d40a43e-33b4-43fd-9bf4-a2c959488763",
+  "executionCheckoutCommit": "6205b6a22285b95c0d10db9459220765e525ba44",
+  "executionCheckoutChangedPathsFromCandidate": [
+    "specs/065-security-secret-cleanup/evidence/t168-reviewer-correction-request-a06cf640-20261206.md",
+    "specs/065-security-secret-cleanup/handoff.md",
+    "specs/065-security-secret-cleanup/tasks.md"
+  ],
+  "usageId": "U-FIDO-LOCAL-PROFILE-DB-TEST-001",
+  "sourceBindings": [
+    {
+      "path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
+      "sha256": "ac1f24a30d948f914323f8675dfa7e77ad14f9b249ec7cfcfa6e96f6f0e10e8b"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt",
+      "sha256": "987ee0baa4ff9d2ade6285dd6e4152507bae1835ee55e0e3221fd72d4434f57e"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesDataStore.kt",
+      "sha256": "478cb2114e92b0afbb52e8fbca1e3a007cbf800d1b7297eb2d3a517521df1764"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializer.kt",
+      "sha256": "b9746dec26dfb8033eb3dd9f97fca5d543a39a148af1fcb82b6526372606abb9"
+    },
+    {
+      "path": "core/common/src/androidMain/kotlin/com/chimali/core/common/datastore/EncryptionWrapper.kt",
+      "sha256": "55ff7209951e476205621bed6757dfc41b9a5ba90cad52b57cdba14903124d40"
+    },
+    {
+      "path": "core/database/src/main/java/com/chimali/core/database/EncryptedDriverFactory.kt",
+      "sha256": "9fa562c3a46af21c4a382958024c3147c213d0e4f535e7d9f6448a2c38a7bf93"
+    }
+  ],
+  "suite": "com.chimali.fido2.data.crypto.LocalProfileLifecycleTest",
+  "testCases": [
+    "emptyEncryptedRecoveryStoreInitializesAndReconstructsTheSameWalletAndDatabase",
+    "foregroundOwnerCanEndWhileAuthenticatorOwnerKeepsWalletSessionAlive",
+    "replacingEncryptedWalletFencesAdmittedAndroidProviderOwner",
+    "severeMemoryTrimLevelsFenceWalletOwnersAndPermitEncryptedReconstruction",
+    "androidProvidersGenerateAndVerifyAllSupportedCredentialSignatures",
+    "generationFenceDiscardsSynchronousP256DerivationResult",
+    "encryptedProjectionReplacementRollsBackEarlierDeletionWhenInsertFails"
+  ],
+  "deviceRuns": [
+    {
+      "name": "physical Xiaomi Mi A2",
+      "apiLevel": 29,
+      "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+      "file": "api29-mi-a2.xml",
+      "reportSha256": "78a7f7ad4dc85518f2e3379be031060ff275b32690a202142602f974f73afe5c",
+      "gradleTaskExitCode": 0
+    },
+    {
+      "name": "AOSP ATD emulator",
+      "apiLevel": 35,
+      "buildFingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+      "file": "api35-aosp-atd.xml",
+      "reportSha256": "da7b9ee39146ae0c267fb9ce6c96a651299f6e63cbc9c093e31b8a09059ba724",
+      "gradleTaskExitCode": 0
+    }
+  ],
+  "syntheticCleanup": {
+    "uniqueRunId": "UUID.randomUUID",
+    "recoveryFile": "hdk-device-tests/<run-id>/user-preferences.pb",
+    "cleanup": "finally deletes isolated recovery directory and disposable database; @After removes each isolated Android Keystore alias and asserts absence",
+    "rawDatabaseOrPreferenceFilesIncluded": false
+  },
+  "scopeLimits": [
+    "Physical/API 29 and AOSP emulator/API 35 only; one run per device.",
+    "Tests use synthetic recovery material, isolated Android Keystore aliases, test-scoped DataStore files, and disposable encrypted SQLite3MC databases.",
+    "The suite does not inspect the user's existing app data. No database, preference file, seed, key, or raw device data is included in this packet.",
+    "This is shrunkDebug/androidDeviceTest evidence and does not establish production R8/signing, iOS/OEM breadth, WAL/native/provider zeroization, or physical media erasure.",
+    "This is author-generated evidence; the independent reviewer must assess assertions and decide the disposition."
+  ]
+}

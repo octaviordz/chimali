@@ -1180,3 +1180,95 @@ Additional source-reference triage: the captured `BluetoothHidTransportDisconnec
 - Added `PairedDeviceEventCoordinatorTest` in `androidHostTest`. It publishes a synthetic `InteractionSuccessful` event through the real event bus and production `SavePairedDeviceUseCase`, then verifies persisted MAC/name/device-class fields, generated timestamps, and no alias; a second test verifies blank host addresses are rejected without a repository write.
 - Focused suite passed 2/2. The complete `:feature:fido2:testAndroidHost` suite passed 1,386 tests across 180 reports with 0 failures/errors/skips. This is local worktree validation after d16, not candidate-bound evidence.
 - Source changes are after candidate d16d1526. The existing d16 packet/response and all exact-d16 supplements do not cover this change. Next: run the repository's local CI checks, freeze the new source state as an exact candidate, capture and compare against the published transformed target, generate a refreshed 348-row reviewer packet, and obtain candidate-specific independent reassessment. Preserve all prior candidate packets and responses. T168 remains open.
+
+
+## Current T168 state — candidate 237200aa (2026-12-07)
+
+- Active branch/worktree: `codex/sec065-t168-remediation`, `D:\temp\chimali-sec065-remediation-ebbfcd`; candidate source commit `237200aa3f4e05c346e8cb3f4be27aaff600b07a`, tree `a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6`. Candidate source changes are committed; T168 is still unchecked.
+- Capture: `8910af3d-9b5a-425b-8361-8f276f6748b6`, 306 suites / 1,953 cases; 1,948 passed, 5 optional skips, 0 failures/errors; transformed-target comparison passed but `promotion_eligible=false`, publication Pending, integration Unverified.
+- Archived exact review packet and reviewer response: `evidence/t168-candidate-237200a-20261207/`. Root packet verifier passes 3,876 hash-listed files. Reviewer CSV has 348 rows, all reviewer cells completed, 31 packet-owned fields identical to the template; artifact hashes match.
+- Independent disposition: Antigravity, 2026-12-07; **Pending — not approved for integration or release**, 182 Accepted with limitations / 166 Unresolved. Keep T168 open.
+- Material response inconsistency: the reviewer summary says two navigation regeneration scripts exited 1, and reruns confirm errors: report-name crosswalk manifest differs from regenerated identity/counts/digests; source-reference evidence manifest differs from regenerated identities/counts/digests. The disposition document claims all listed navigation verifiers exited 0. Original artifacts were preserved. See `evidence/t168-candidate-237200a-20261207/reviewer-correction-request.md`; obtain a reviewer correction/addendum before relying on those navigation dispositions.
+- Other open limits: `U-PREF-PROTO-SEED-001`, benchmark execution, `iosMain`, 155 zero-suite mappings, six incidental source leads, ordinary process termination leaves clipboard marker past 30 seconds, force-stop cleanup Unverified, live HID, hosted integration, production signing/R8, OEM breadth, and heap/native/provider/database/WAL/physical erasure.
+- Next steps: (1) obtain candidate-specific reviewer correction for the contradictory verifier status and its affected rows; (2) continue triage/remediation of the 166 unresolved rows, prioritizing actionable source gaps; (3) any product-source change requires a new exact candidate capture/comparison and candidate-bound review. Do not amend the 237200aa candidate or reviewer-owned files.
+
+
+### T168 candidate 237200aa macrobenchmark follow-up
+
+- Ran `:macrobenchmark:connectedBenchmarkAndroidTest --no-daemon` against exact candidate `237200aa` / tree `a8bf4d63` / canonical capture `8910af3d` on both connected devices.
+- Mi A2/API 29 passed `CredentialListScrollBenchmark.scrollCredentialList` 1/1. Five iterations: frameCount `[214,188,154,159,155]`, median 159; `frameDurationCpuMs` P50 9.257 ms, P90 21.068 ms, P95 25.857 ms, P99 245.230 ms. Five Perfetto traces and metrics JSON are in `evidence/t168-candidate-237200a-20261207/macrobenchmark-api29-api35/`.
+- API 35 ATD failed 1/1 with `Observed no expect/actual slices in trace`; no metrics were produced. Trace collection also emitted an adb `Not a directory` destination error. Gradle task exit code was 1. Do not infer API 35 or cross-device performance from API 29.
+- Supplement verifier passes; exact benchmark target/runner packages were absent on both devices after the run. Only synthetic benchmark data was used; `com.chimali` was not targeted.
+- Reviewer reassessment request is at `evidence/t168-candidate-237200a-20261207/macrobenchmark-api29-api35/reviewer-reassessment-request.md`. The reviewer’s original response remains unchanged; this supplement has no independent disposition yet. T168 remains unchecked.
+
+### T168 UserPreferences proto synchronization — pre-candidate follow-up
+
+- User authorized adding the Bluetooth preference schema fields at proto tags 9 and 10. `core/common/src/main/proto/user_preferences.proto` now declares `string bluetooth_transport = 9` and `int64 bluetooth_transport_selected_at_epoch_millis = 10`, matching `UserPreferences.kt` and Feature 064.
+- Validation passed: `:core:common:testAndroidHostTest --no-daemon` completed 57 tests across 10 reports with zero failures/errors/skips; `UserPreferencesSerializerTest` passed 8/8. The pre-candidate verifier at `evidence/t168-pre-candidate-proto-sync-20261207/verify-evidence.py` passes and binds the proto/model/spec/test report hashes.
+- Limits: the repository does not generate code from this `.proto`; neither `protoc` nor `buf` is installed, and external consumers have not been inventoried. The change addresses schema drift only; the seed `String` erasure/storage issue remains unresolved.
+- The edit is uncommitted and after reviewed candidate `237200aa` / tree `a8bf4d63`. Preserve that candidate and its reviewer response. Once the owner commits this source change, freeze a refreshed candidate, capture and compare it against the published target, regenerate candidate-bound evidence, then seek reviewer reassessment. T168 is not complete.
+
+### T168 candidate 237200aa navigation-aid correction follow-up
+
+- Preserved the archived candidate packet and reviewer response unchanged. The original report-name and source-reference aid verifiers failed because each manifest held an older template digest (`528daa…`) than the sealed packet's current template (`ff3970…`). The reviewer disposition's claim that those original checks exited 0 is inaccurate.
+- Rebuilt the navigation aids in the separate `evidence/t168-candidate-237200a-20261207/navigation-regeneration-correction-20261207/` bundle. The 54 report-name and 48 source-reference rows regenerated byte-identically; candidate/run/template identities and the 165-row remaining queue are bound. Both aid verifiers and the bundle verifier pass. These are navigation aids only and assign no review disposition or security coverage.
+- A reviewer-authored correction and row-specific reassessment remain requested in `evidence/t168-candidate-237200a-20261207/reviewer-correction-request.md`. The original 182/166 tally remains pending. Preserve candidate 237200aa. T168 is not complete.
+
+### T168 candidate 237200aa typed vault draft host supplement
+
+- The reviewer marked the three typed draft aggregate rows unresolved because the suite was absent from the canonical capture. Ran the exact-candidate source suite `:feature:vault:testDebugUnitTest --tests com.chimali.feature.vault.ui.MutableDraftFieldTest --no-daemon`; 4/4 passed, zero failures/errors/skips.
+- Supplement: `evidence/t168-candidate-237200a-20261207/vault-draft-owner-followup-20261207/`. Its verifier checks seven source/test Git blobs against candidate 237200aa, the canonical run identity, report digest/counters and checksums. It passes.
+- `typedDraftsOwnAllMainFieldsAndRedactDiagnostics` exercises all fields in PasswordDraft, CreditCardDraft and SecureNoteDraft, checks redacted diagnostics, clears each aggregate, and verifies retained backing-array references are zeroed. `dirtyComparisonHandlesEmptyNullAndChangedContentsWithoutCopies` tests the helper behavior.
+- The suite is supplemental and author-generated; it does not cover Compose framework copies, Android lifecycle, heap/device runtime, release/R8 or integration. A narrow reassessment is requested for the three draft-owner rows and `U-VAULT-DRAFT-TEXT-HELPERS-001`. No reviewer disposition changed; preserve the original candidate and response. T168 remains open.
+
+### T168 candidate 237200aa vault owner host supplements
+
+- Ran three candidate-source-identical host suites: `MutableDraftFieldTest` 4/4, `DraftOwnershipTest` 4/4, and `VaultEditingPayloadCleanupTest` 1/1. Total 9/9, no failures/errors/skips.
+- Their exact sources, reports, hashes, limitations, and reviewer request are in `evidence/t168-candidate-237200a-20261207/vault-draft-owner-followup-20261207/`. The evidence verifier passes.
+- Directly demonstrated scopes: typed password/card/note mutable draft clearing; `submitOwned` receiver ownership on successful dispatch and submitted-copy cleanup on rejected dispatch; dirty comparison/custom field copy helper; cleanup-helper zeroing of retained edit payloads and nested custom fields.
+- This is supplemental author evidence, not canonical capture evidence or independent review. It does not prove Compose display copies, real navigation/save/cancel lifecycle, asynchronous ViewModel submission, Android runtime/heap, production R8/signing, or device behavior. Six row-specific reviewer reassessments are requested; no disposition was changed. T168 remains open.
+
+### T168 candidate 237200aa reviewer follow-up index
+
+Created `evidence/t168-independent-review-followups-237200aa-20261207.md` as one reviewer handoff for the navigation manifest correction and six-row vault owner supplements. It requests focused correction/reassessment only; it leaves original reviewer-owned files unchanged. The 348-row disposition remains Pending (182 Accepted with limitations / 166 Unresolved). T168 remains open.
+
+### T168 candidate 237200aa vault crypto host follow-up — 2026-12-07
+
+`VaultCryptoOwnershipTest` (9/9), `VaultCancellationCleanupTest` (1/1), and `VaultCryptoServiceTest` (8/8) pass on host. Added `evidence/t168-candidate-237200a-20261207/vault-crypto-ownership-followup-20261207/` with exact candidate source/test/resource bindings, XML reports, limitations, and a verifier; it passes. The reports were not part of canonical capture `8910af3d`. Focused reviewer reassessment is requested for the crypto-service and three synthetic legacy-fixture rows. This does not prove device/heap behavior, production R8/signing, storage/WAL, native/provider or physical-media erasure; no reviewer disposition changed. T168 remains open.
+
+### T168 consent ownership host follow-up — 2026-12-07
+
+Added `evidence/t168-candidate-237200a-20261207/consent-ownership-host-followup-20261207/`: 37/37 passing host tests across eight reports for DAO context omission/cancellation cleanup, repository consent-flow transfer/error/cancellation cleanup, and consent model validation/teardown. Source/test/SQL bindings match candidate 237200aa; the execution worktree was dirty, and its proto synchronization plus comment-only GetUserConsentUseCase change are retained as an explicit execution diff. The verifier passes. This author supplement is outside canonical capture 8910af3d; no Android/heap/migration/WAL/backup/production R8 or signing claim is made. Reviewer reassessment is requested for the DAO row and only the consent operations of the repository/mapper rows. Original dispositions remain unchanged; T168 stays open.
+
+### T168 source reconciliation before refreshed candidate — 2026-12-07
+
+`evidence/t168-pre-candidate-reconciliation-20261207/verify-reconciliation.py` passes: all 731 sealed inventory files exist, 729 match recorded candidate hashes, and exactly two product files differ (authorized Bluetooth proto tags and comment-only consent context clarification). The recorded delta includes old/current hashes and affected usage IDs; sealed inventories and reviewer responses remain unchanged. This is not configured-root discovery or a refreshed capture, and untracked new sources are outside this check. Freeze the current source before the required capture/comparison and independent reassessment; T168 remains open.
+
+### T168 consent use case validation — 2026-12-07
+
+The focused `GetUserConsentUseCaseTest` host run passes 33/33 tests across eight reports, zero failures/errors/skips. Reports, executed source/test copies, command and checksums are retained in `evidence/t168-pre-candidate-consent-usecase-20261207/`. Execution includes the comment-only source clarification and is explicitly pre-candidate working-tree validation. Existing assertions cover repository cancellation, failed downstream emission, rejected/failing statistics collection, and recent-consent flow cleanup; no additional implementation defect was established by inspection or this run. Refreshed candidate evidence and independent row reassessment remain required; T168 stays open.
+
+### T168 shared error evidence scope — 2026-12-07
+
+Added `evidence/t168-error-privacy-evidence-scope-237200aa-20261207.md` after inspecting DomainError, Outcome and FunctionalCatching. Verified four exact candidate source/test hashes and the retained 4/4 FunctionalCatchingPrivacyTest report against the existing pre-candidate checksum manifest; no rerun was needed. Default-helper fixed-message/cause-discarding and cancellation/fatal propagation assertions are explicit. Arbitrary caller messages, retained causes, generic mappings and all diagnostic destinations remain outside those assertions. Focused reviewer reassessment requested; no additional source defect was established and no disposition changed. T168 remains open.
+
+T168 manifest declaration follow-up 2026-12-07: `evidence/t168-pre-candidate-manifest-check-20261207/` records successful cached Gradle manifest processing, debug-only camera declarations, backup restrictions, and six exact candidate input bindings. Checksums verified. Pre-candidate declaration evidence only; no runtime/OEM/packaged-resource/signing proof. Linked for focused reviewer reassessment; T168 remains open.
+
+### T168 fixed reviewer handoff — 2026-12-07
+
+Sealed `evidence/t168-focused-review-237200aa-20261207/`: review instructions, a manifest binding 4,025 original-packet/response/supplement artifacts, a manifest digest, and `verify-handoff.py`. The verifier passes. Start reviewer reassessment there and retain its evidence-directory-relative layout. Preserve all listed files while review is in progress; subsequent edits require a separately identified revision. The completed 237200aa reviewer response remains Pending (182 Accepted with limitations / 166 Unresolved); no focused response has been recorded in the designated sibling folder. Local checks have supplied supplemental assertions but cannot provide the independent disposition. Post-candidate proto and comment edits also remain uncommitted in this remediation worktree and need a later frozen candidate/capture/review. T168 remains unchecked and release acceptance remains unavailable.
+
+### T168 reviewer focused addendum received — 2026-12-07
+
+Verified `evidence/t168-focused-review-addendum-237200aa-20261207/`. The response CSV contains 348 rows; all non-reviewer-owned columns match the sealed original, and exactly 18 rows are reassessed. Recomputed totals: 196 Accepted with limitations and 152 Unresolved. The reviewer corrected the two navigation verifier failures and supplied narrow dispositions for draft ownership, crypto/fixtures, consent, default helper errors, and merged-manifest declarations. The reviewer reported Gemini API 503 interruptions, but the focused artifact set and checksums are complete. The separate author record `author-verification-record.json` records digests, checks performed and limitations. Original reviewer return and sealed candidate packet remain unchanged. Overall remains Pending/not approved for integration or release. T168 remains open for 152 unresolved rows and remaining runtime, clipboard, production signing/R8, hosted integration, and platform/storage gates.
+
+## T168 exact candidate refresh — 87c1a6f — 2026-12-07
+
+- Active implementation branch/worktree: `codex/sec065-t168-remediation`, `D:\temp\chimali-sec065-remediation-ebbfcd`. Do not merge it with `lab/or/chimali` yet; they are separate histories and this packet is bound to the feature branch candidate.
+- Frozen candidate: `87c1a6ff05b2e36e96e9e25e8cda811dcb84f245`, tree `6cfb826e5141ea7ea48cbf1e1ea64240af5e1ff3`. It adds Bluetooth preference fields 9/10 to the proto and clarifies that optional consent request context has no purpose/retention policy. The delta from reviewed candidate 237200aa is exactly these two paths.
+- Candidate capture: `97621d98-3a6e-40e0-a628-02910f56f96a`, trusted harness `72d7c2a363a380a006cbf4a086602cdb9892bfe6` / tree `324b3a72d6701e425d8b827b458e393de64abfd4`; API 35 AOSP ATD, 306 suites, 1,948 passed / 5 skipped / 0 failures / 0 errors.
+- Trusted canonical decision: `TransformedTargetComparisonOnly`; comparison, floors, compatibility and regression passed. Publication Pending, integration Unverified, `promotion_eligible=false`. Target is protected `main` `f1fd56baf8641cea99edc7fafa8725fdda21044c` / original tree `3a41f6da4b81d7d16e3d90afad6f1b0c9d881487`, compared against the owner-reviewed AGP 9.5.1 transformed target tree `8830363360905650fdf8206b1e5f30a6b8a4d62c`.
+- Removal proof binds `:core:bluetooth` to this candidate and published target inventory/counters; original target counts are retained. A post-workload `run-as: unknown package: com.chimali.fido2.test` cleanup warning remains Unverified.
+- Review packet: `evidence/t168-candidate-87c1a6f-20261207/`. `verify-packet.py` passes: 3,693 packet files, 3,670 capture artifacts, 731 inventory files, 637 usage records and 348 reviewer rows, with all reviewer-owned fields blank. It also verifies candidate and test-report hashes and the published target inventory/counters against the removal proof.
+- The latest 237200aa review is preserved in the packet at `prior-review/`; it remains Pending (196 Accepted with limitations / 152 Unresolved). No dispositions transfer automatically. Reviewer is asked to explicitly carry forward or revise all unchanged rows and reassess the two changed usage rows.
+- Next: provide this exact packet and `independent-review-instructions.md` to the independent reviewer. Record response in a separate candidate-87 sibling folder; never edit the sealed packet/template. T168 remains open pending that response and unresolved release gates.

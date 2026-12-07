@@ -1,0 +1,30 @@
+{
+  "prior_reviewed_candidate": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "prior_reviewed_tree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "candidate_commit": "87c1a6ff05b2e36e96e9e25e8cda811dcb84f245",
+  "candidate_tree": "6cfb826e5141ea7ea48cbf1e1ea64240af5e1ff3",
+  "changed_paths": [
+    {
+      "path": "core/common/src/main/proto/user_preferences.proto",
+      "previous_sha256": "dced03ddba954f60bd2912fbad782ce3c2fa27d452e7d3397fa413376bceaa79",
+      "candidate_sha256": "aaae014384d1ec9104793635963f0e0739ccd3a30b787aa00de8f855961849df",
+      "usage_ids": [
+        "U-PREF-PROTO-SEED-001"
+      ],
+      "change_kind": "schema field addition"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt",
+      "previous_sha256": "6141769e825ed0bcbb5479872bb8edd099d6483f7161be58b1eb92361a19b273",
+      "candidate_sha256": "1686f06acd037fbe3a3eeb29c8832b77aa800c485f6347b5eec73e4a80d1005f",
+      "usage_ids": [
+        "U-CONSENT-USECASE-001"
+      ],
+      "change_kind": "comment-only clarification"
+    }
+  ],
+  "affected_usage_ids": [
+    "U-PREF-PROTO-SEED-001",
+    "U-CONSENT-USECASE-001"
+  ]
+}

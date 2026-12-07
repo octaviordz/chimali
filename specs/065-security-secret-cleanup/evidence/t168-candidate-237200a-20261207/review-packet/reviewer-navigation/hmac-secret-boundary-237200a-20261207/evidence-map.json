@@ -1,0 +1,163 @@
+{
+  "schema": "t168-hmac-secret-boundary-evidence/v1",
+  "candidateCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "candidateTree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "captureRunId": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+  "reviewStatus": "Navigation evidence only; independent reviewer disposition remains blank.",
+  "protocolBoundary": {
+    "ctapHmacSecret": "Not implemented. The CTAP-facing provider returns no extension output and GetInfo does not advertise hmac-secret.",
+    "localDerivation": "CredentialBoundHmacDeriver and PrfKeyDerivation perform local credential-bound PRF derivation; they are not equivalent to the removed HmacSecretProcessor CTAP protocol owner.",
+    "limitations": [
+      "Host test evidence only; no live authenticator or Bluetooth HID ceremony.",
+      "No production-signed artifact or production R8 verification.",
+      "JCA/provider-internal key copies and post-operation heap roots remain unverified.",
+      "No protocol interoperability claim; CTAP key agreement, salt authentication/decryption, and encrypted response generation remain unsupported."
+    ]
+  },
+  "evidence": [
+    {
+      "evidenceId": "CredentialBoundHmacDeriver",
+      "scope": "Internal HMAC/PRF derivation primitive only; not the CTAP hmac-secret protocol.",
+      "productionSourcePath": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/CredentialBoundHmacDeriver.kt",
+      "productionSourceSha256": "46259c0aa9710bb5315208198e8e6b6bc08edfddc2c87fc21e0ac9d9223489a0",
+      "productionSourceInventoryIncluded": true,
+      "testSourcePath": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/CredentialBoundHmacDeriverZeroingTest.kt",
+      "testSourceSha256": "a168c6174daa1f72659c430dce190f47e6411ef36d93775e365ab0aee24f9079",
+      "testSourceInventoryIncluded": true,
+      "reportPath": "candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.CredentialBoundHmacDeriverZeroingTest.xml",
+      "reportSha256": "d07a7ce74fb40cf91ec102e5d61ea198de7362c40039d4105ecd409f01c0d71c",
+      "suite": "com.chimali.fido2.data.crypto.CredentialBoundHmacDeriverZeroingTest",
+      "counters": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "derive erases result when session owner cancels during result handoff()",
+        "derive erases its owned root copy()",
+        "derive rejects multi-salt input before session access()",
+        "derive preserves borrowed salt and returns expected output()"
+      ]
+    },
+    {
+      "evidenceId": "PrfKeyDerivation",
+      "scope": "Local PRF derivation orchestration; distinct from CTAP hmac-secret request/response support.",
+      "productionSourcePath": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/PrfKeyDerivation.kt",
+      "productionSourceSha256": "bfaae268ac72e70fc9b80b6945878c4dabb3bfd987a27a75f01e0d84f07755d6",
+      "productionSourceInventoryIncluded": true,
+      "testSourcePath": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PrfKeyDerivationTest.kt",
+      "testSourceSha256": "66cca4fa8aeb6e4ced8897b0c805c0f3c277a95e7d06e0eda22340d5c16449f9",
+      "testSourceInventoryIncluded": true,
+      "reportPath": "candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.PrfKeyDerivationTest.xml",
+      "reportSha256": "83f5c08b09e58bbac4ae3f43e308bdfca4a1dc40bbc37cbf42f7ec1677260fb9",
+      "suite": "com.chimali.fido2.data.crypto.PrfKeyDerivationTest",
+      "counters": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "derive_returnsNull_whenSeedUnavailable()",
+        "deriveAll_returnsNull_whenSeedUnavailable_T049()",
+        "deriveAll_dualSalt_returnsBothOutputs()",
+        "deriveAll erases output one when deriving output two is cancelled()",
+        "deriveAll_toCborMap_hasIntegerKeys()",
+        "deriveAll_singleSalt_returnsOutput1Only()",
+        "derive and deriveAll diagnostics omit credential identifiers()",
+        "derive_outputIs32Bytes()",
+        "derive_isDeterministic()"
+      ]
+    },
+    {
+      "evidenceId": "AssertionExtensionOutputProvider",
+      "scope": "Fail-closed CTAP-facing extension seam returns no output because protocol support is incomplete.",
+      "productionSourcePath": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/AssertionExtensionOutputProvider.kt",
+      "productionSourceSha256": "657107fb3ad0b14099495d1e632d2a735e2900c4fad58840d03255cbb2caa2f0",
+      "productionSourceInventoryIncluded": false,
+      "testSourcePath": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/AssertionExtensionOutputProviderTest.kt",
+      "testSourceSha256": "7cbe6779b458539c55c8fb8cb6599ac5b75efb9638f0429594bf7a6c7d0974e9",
+      "testSourceInventoryIncluded": false,
+      "reportPath": "candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.AssertionExtensionOutputProviderTest.xml",
+      "reportSha256": "37098515e1bc46025fd36f86a75835cedf2882dd7c2d4603c0d68e62c56271d7",
+      "suite": "com.chimali.fido2.data.crypto.AssertionExtensionOutputProviderTest",
+      "counters": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "extensionKey_is_hmac_secret_literal()",
+        "unsupported hmac-secret request produces no authenticator extension output()"
+      ]
+    },
+    {
+      "evidenceId": "GetAssertionSignedAuthenticatorData",
+      "scope": "Host test: unsupported request yields no extension output while authenticator data is signed; not live CTAP interoperability.",
+      "productionSourcePath": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetAssertionUseCase.kt",
+      "productionSourceSha256": "bb04ce99280bbd80d1b18d65e8762d1fcc0602645dc927278d21781d7d4754c2",
+      "productionSourceInventoryIncluded": true,
+      "testSourcePath": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/GetAssertionSignedAuthenticatorDataTest.kt",
+      "testSourceSha256": "400c730f49e5843c2ecaffdd1901e91a71577869e088a79d96d7f9c8a73476b7",
+      "testSourceInventoryIncluded": false,
+      "reportPath": "candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest.xml",
+      "reportSha256": "a3e8921ebf00ce8cd05ee428f95ed2c1e22d63ac633bd80782bf85afb68c4461",
+      "suite": "com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest",
+      "counters": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "unsupported hmac-secret request signs an assertion without extension output()"
+      ]
+    },
+    {
+      "evidenceId": "Ctap2Fido21Flags",
+      "scope": "Host test: GetInfo omits unsupported hmac-secret from advertised extensions.",
+      "productionSourcePath": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2ResponseBuilder.kt",
+      "productionSourceSha256": "364da6844113f16661373b0ec64db0b406ceec47b07299af8e1e52d6d215632f",
+      "productionSourceInventoryIncluded": true,
+      "testSourcePath": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2Fido21FlagsTest.kt",
+      "testSourceSha256": "983060758ac4179f327f45f7f661bb2e92f4f0da7265c7d9f72a7f666c17c422",
+      "testSourceInventoryIncluded": true,
+      "reportPath": "candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.ctap2.Ctap2Fido21FlagsTest.xml",
+      "reportSha256": "e36f93392b7f5d62b61540da113364510d9a1e1ac4730c7bbd0aa852ebcbc323",
+      "suite": "com.chimali.fido2.ctap2.Ctap2Fido21FlagsTest",
+      "counters": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "t056b getInfoResponse advertises implemented FIDO2_1 extensions only()"
+      ]
+    },
+    {
+      "evidenceId": "Ctap2GetAssertionHandler",
+      "scope": "Host test: response handler does not append unsupported extension data.",
+      "productionSourcePath": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2GetAssertionHandler.kt",
+      "productionSourceSha256": "1b27a2a214b1e49efc3bce7cd54263e4df27a56ccaadb1916b492a00af39d841",
+      "productionSourceInventoryIncluded": true,
+      "testSourcePath": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2GetAssertionHandlerTest.kt",
+      "testSourceSha256": "226fef04993d38f4df3ee231face4fff55402485373022c7bf43788332bab0c6",
+      "testSourceInventoryIncluded": true,
+      "reportPath": "candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.ctap2.Ctap2GetAssertionHandlerTest.xml",
+      "reportSha256": "22ebf3ac11e2531d7537eec2b06e24dc28175ed5e41f6ee5c3cfd66e757c2479",
+      "suite": "com.chimali.fido2.ctap2.Ctap2GetAssertionHandlerTest",
+      "counters": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "handler preserves authenticator data without appending unsupported extension data()"
+      ]
+    }
+  ]
+}

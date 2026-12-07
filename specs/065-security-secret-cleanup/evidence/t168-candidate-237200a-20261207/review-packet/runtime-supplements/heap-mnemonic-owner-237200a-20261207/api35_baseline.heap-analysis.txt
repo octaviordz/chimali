@@ -1,0 +1,6 @@
+objects=417332 classes=28859 instances=204903 arrays=183570 roots=27486
+marker=1 kind=synthetic-text-1 hits=0 rooted=0
+marker=2 kind=positive-control hits=3 rooted=2
+marker=3 kind=bytes hits=0 rooted=0
+marker=4 kind=bytes hits=0 rooted=0
+marker=5 kind=bytes hits=0 rooted=0

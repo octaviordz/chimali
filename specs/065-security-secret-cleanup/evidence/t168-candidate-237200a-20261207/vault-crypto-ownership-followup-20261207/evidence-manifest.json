@@ -1,0 +1,148 @@
+{
+  "schema": "t168-vault-crypto-ownership-host-followup/v1",
+  "candidateCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "candidateTree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "canonicalCaptureRun": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+  "executionTask": ":feature:vault:testDebugUnitTest --tests com.chimali.feature.vault.internal.crypto.VaultCryptoOwnershipTest --tests com.chimali.feature.vault.internal.crypto.VaultCancellationCleanupTest --tests com.chimali.feature.vault.internal.crypto.VaultCryptoServiceTest --no-daemon",
+  "executionMode": "Local Android host unit tests; not Android device/runtime/heap evidence.",
+  "totalTests": 18,
+  "reports": [
+    {
+      "path": "VaultCryptoOwnershipTest.xml",
+      "sha256": "7a6f45f84129805fbd01e784d23b7278fa335ddde65ab0bee00b0e6d8b41db2c",
+      "suite": "com.chimali.feature.vault.internal.crypto.VaultCryptoOwnershipTest",
+      "tests": 9,
+      "passed": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "cancellationAndProviderFailurePreserveOwnershipForEveryType",
+        "rejectedEncryptionErasesAllocatedPlaintextForEveryType",
+        "decryptFailuresReturnSafeErrorsAndEraseTheAcquiredKey",
+        "successAndEncryptionFailureEraseInputsKeysPlaintextAndScratchForEveryType",
+        "encryptedOutputIsErasedWhenOutputConstructionFails",
+        "cancellationDuringReturnDeliveryErasesProducedPayloadForEveryType",
+        "keyFailureAllocatesNoSerializedPlaintextAndErasesEverySubmittedField",
+        "cancelledQueuedDecryptionDoesNotAcquireKeyOrPublishPayload",
+        "cancellationDuringEncryptionReturnDeliveryErasesStagedVaultItemForEveryType"
+      ]
+    },
+    {
+      "path": "VaultCancellationCleanupTest.xml",
+      "sha256": "c02ed63497c05036e79b3d7a6a7ec16fd68c2b4dc90d4b9ed5d4fd59456caa15",
+      "suite": "com.chimali.feature.vault.internal.crypto.VaultCancellationCleanupTest",
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "cancelledCallerStillErasesSubmission"
+      ]
+    },
+    {
+      "path": "VaultCryptoServiceTest.xml",
+      "sha256": "4533eb6f6f4296adaed8e6a52b623f28eeb1fe20c7aac97bb28ce5a7e414feec",
+      "suite": "com.chimali.feature.vault.internal.crypto.VaultCryptoServiceTest",
+      "tests": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "malformed decrypted payload returns safe error",
+        "clearMemory overwrites every mutable secret buffer",
+        "encrypt and decrypt PasswordPayload succeeds",
+        "encrypt and decrypt CreditCardPayload succeeds",
+        "cancellation from key provider is propagated",
+        "encrypt and decrypt SecureNotePayload succeeds",
+        "encryption key is cleared after encryption",
+        "key provider failure returns safe encryption error"
+      ]
+    }
+  ],
+  "reviewerReassessmentRows": [
+    "U-VAULT-CRYPTO-SERVICE-001",
+    "U-VAULT-LEGACY-CARD-FIXTURE-001",
+    "U-VAULT-LEGACY-NOTE-FIXTURE-001",
+    "U-VAULT-LEGACY-PASSWORD-FIXTURE-001"
+  ],
+  "sourceBindings": [
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/crypto/VaultCryptoServiceImpl.kt",
+      "sha256": "82725ca4faf65e113e584b30b7eba6f5daf9296af3f2dfa4f5e055eba1f2782d",
+      "artifact": "source-feature__vault__src__main__java__com__chimali__feature__vault__internal__crypto__VaultCryptoServiceImpl.kt"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/crypto/VaultCryptoService.kt",
+      "sha256": "7338b2d2e079e925552b247cb7401ce3e89a8272b88bf9c1126c12eb07226eb2",
+      "artifact": "source-feature__vault__src__main__java__com__chimali__feature__vault__internal__crypto__VaultCryptoService.kt"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/crypto/VaultPayloadCodec.kt",
+      "sha256": "92a6da39401dca1e4320505bac245287d34569a3a2a9e3b07e5368d2d21df740",
+      "artifact": "source-feature__vault__src__main__java__com__chimali__feature__vault__internal__crypto__VaultPayloadCodec.kt"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/payload/SensitivePayload.kt",
+      "sha256": "af7fa9041d4778d8bcc0edaa07d0e274512f7e720b398f65ade466cb8c465a8a",
+      "artifact": "source-feature__vault__src__main__java__com__chimali__feature__vault__internal__payload__SensitivePayload.kt"
+    },
+    {
+      "path": "feature/vault/src/test/java/com/chimali/feature/vault/internal/crypto/VaultCryptoOwnershipTest.kt",
+      "sha256": "5df6e09fcd7cadaebf924663da4b1ba5b032ce33a0456bd48b5be315e2d354b5",
+      "artifact": "source-feature__vault__src__test__java__com__chimali__feature__vault__internal__crypto__VaultCryptoOwnershipTest.kt"
+    },
+    {
+      "path": "feature/vault/src/test/java/com/chimali/feature/vault/internal/crypto/VaultCancellationCleanupTest.kt",
+      "sha256": "1c5494c05064fca0cb8d2b48431a45d9cf80574e0cf5b035da88c3c280af981c",
+      "artifact": "source-feature__vault__src__test__java__com__chimali__feature__vault__internal__crypto__VaultCancellationCleanupTest.kt"
+    },
+    {
+      "path": "feature/vault/src/test/java/com/chimali/feature/vault/internal/crypto/VaultCryptoServiceTest.kt",
+      "sha256": "25a0cdc69d2544ae4f6ae6caafa15bc6f9b9c7e6e2fc0c268e82232ecd673955",
+      "artifact": "source-feature__vault__src__test__java__com__chimali__feature__vault__internal__crypto__VaultCryptoServiceTest.kt"
+    },
+    {
+      "path": "feature/vault/src/test/resources/vault-legacy-v1/card.json",
+      "sha256": "0fffa5b7eef97a0d6ab17e45021f2af5984d4f2f2644f9edad15298db316054d",
+      "artifact": "source-feature__vault__src__test__resources__vault-legacy-v1__card.json"
+    },
+    {
+      "path": "feature/vault/src/test/resources/vault-legacy-v1/note.json",
+      "sha256": "c72a66d56efdf3b0f6ced8771355a6a2fa96c6689ec887c0256750550016118d",
+      "artifact": "source-feature__vault__src__test__resources__vault-legacy-v1__note.json"
+    },
+    {
+      "path": "feature/vault/src/test/resources/vault-legacy-v1/password.json",
+      "sha256": "3b6be5681780f9ccd23589fc394f2f4404f74b7abd61177e8765e386b6f48dc8",
+      "artifact": "source-feature__vault__src__test__resources__vault-legacy-v1__password.json"
+    }
+  ],
+  "limits": [
+    "Author-generated supplement; independent dispositions unchanged.",
+    "Tests cover named JVM host assertions for payload/key/plaintext/ciphertext cleanup, staged ownership, sanitized error behavior and cancellation.",
+    "Legacy JSON fixture contents are synthetic test data, not production user records; inclusion and test use do not prove persisted-data cleanup or runtime confidentiality.",
+    "No Compose, Android lifecycle/device/heap, production R8/signing, database/WAL, native/provider, or physical-media erasure claim.",
+    "These suites were not part of canonical capture 8910af3d."
+  ],
+  "artifacts": {
+    "README.md": "205fc36d09a4a926f81d36dae349d30ee97980a0fdaa6e4f8c66f8db525cf6d7",
+    "reviewer-reassessment-request.md": "60d0b805c9641efc919f95ff93961815a00676817afee5d342154e4e859edc67",
+    "source-feature__vault__src__main__java__com__chimali__feature__vault__internal__crypto__VaultCryptoService.kt": "7338b2d2e079e925552b247cb7401ce3e89a8272b88bf9c1126c12eb07226eb2",
+    "source-feature__vault__src__main__java__com__chimali__feature__vault__internal__crypto__VaultCryptoServiceImpl.kt": "82725ca4faf65e113e584b30b7eba6f5daf9296af3f2dfa4f5e055eba1f2782d",
+    "source-feature__vault__src__main__java__com__chimali__feature__vault__internal__crypto__VaultPayloadCodec.kt": "92a6da39401dca1e4320505bac245287d34569a3a2a9e3b07e5368d2d21df740",
+    "source-feature__vault__src__main__java__com__chimali__feature__vault__internal__payload__SensitivePayload.kt": "af7fa9041d4778d8bcc0edaa07d0e274512f7e720b398f65ade466cb8c465a8a",
+    "source-feature__vault__src__test__java__com__chimali__feature__vault__internal__crypto__VaultCancellationCleanupTest.kt": "1c5494c05064fca0cb8d2b48431a45d9cf80574e0cf5b035da88c3c280af981c",
+    "source-feature__vault__src__test__java__com__chimali__feature__vault__internal__crypto__VaultCryptoOwnershipTest.kt": "5df6e09fcd7cadaebf924663da4b1ba5b032ce33a0456bd48b5be315e2d354b5",
+    "source-feature__vault__src__test__java__com__chimali__feature__vault__internal__crypto__VaultCryptoServiceTest.kt": "25a0cdc69d2544ae4f6ae6caafa15bc6f9b9c7e6e2fc0c268e82232ecd673955",
+    "source-feature__vault__src__test__resources__vault-legacy-v1__card.json": "0fffa5b7eef97a0d6ab17e45021f2af5984d4f2f2644f9edad15298db316054d",
+    "source-feature__vault__src__test__resources__vault-legacy-v1__note.json": "c72a66d56efdf3b0f6ced8771355a6a2fa96c6689ec887c0256750550016118d",
+    "source-feature__vault__src__test__resources__vault-legacy-v1__password.json": "3b6be5681780f9ccd23589fc394f2f4404f74b7abd61177e8765e386b6f48dc8",
+    "VaultCancellationCleanupTest.xml": "c02ed63497c05036e79b3d7a6a7ec16fd68c2b4dc90d4b9ed5d4fd59456caa15",
+    "VaultCryptoOwnershipTest.xml": "7a6f45f84129805fbd01e784d23b7278fa335ddde65ab0bee00b0e6d8b41db2c",
+    "VaultCryptoServiceTest.xml": "4533eb6f6f4296adaed8e6a52b623f28eeb1fe20c7aac97bb28ce5a7e414feec",
+    "verify-evidence.py": "3b801dc216953f7c9c05d3217f37c223ffd645e8ec1dca900354d80b3fd53be0"
+  }
+}

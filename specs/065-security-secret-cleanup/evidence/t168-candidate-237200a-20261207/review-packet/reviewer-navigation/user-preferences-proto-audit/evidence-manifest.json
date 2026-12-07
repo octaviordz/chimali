@@ -1,0 +1,232 @@
+{
+  "candidate_commit": "d16d1526bbbabce5454528f84f1b8f0891486e53",
+  "candidate_tree": "da06f9a54bc4324f91f1e1b666e79377bb2d4c39",
+  "capture_run_id": "3d40a43e-33b4-43fd-9bf4-a2c959488763",
+  "usage_id": "U-PREF-PROTO-SEED-001",
+  "inventory_source_path": "core/common/src/main/proto/user_preferences.proto",
+  "candidate_sources": {
+    "proto": {
+      "repository_path": "core/common/src/main/proto/user_preferences.proto",
+      "packet_copy": "candidate-sources/proto-user_preferences.proto",
+      "sha256": "dced03ddba954f60bd2912fbad782ce3c2fa27d452e7d3397fa413376bceaa79"
+    },
+    "model": {
+      "repository_path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferences.kt",
+      "packet_copy": "candidate-sources/model-UserPreferences.kt",
+      "sha256": "425a2e508e3e2bedd55c982e6dcef139a4e83ecb75c80fcb4577f01ddcef5c4c"
+    },
+    "serializer": {
+      "repository_path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializer.kt",
+      "packet_copy": "candidate-sources/serializer-UserPreferencesSerializer.kt",
+      "sha256": "b9746dec26dfb8033eb3dd9f97fca5d543a39a148af1fcb82b6526372606abb9"
+    },
+    "datastore": {
+      "repository_path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesDataStore.kt",
+      "packet_copy": "candidate-sources/datastore-UserPreferencesDataStore.kt",
+      "sha256": "478cb2114e92b0afbb52e8fbca1e3a007cbf800d1b7297eb2d3a517521df1764"
+    },
+    "serializer_test": {
+      "repository_path": "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializerTest.kt",
+      "packet_copy": "candidate-sources/serializer_test-UserPreferencesSerializerTest.kt",
+      "sha256": "71dcf64e7b16049a95a00cbbf05d7a39377ddb3769f9ce560eb65d2a90d1f219"
+    },
+    "datastore_test": {
+      "repository_path": "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesDataStoreTest.kt",
+      "packet_copy": "candidate-sources/datastore_test-UserPreferencesDataStoreTest.kt",
+      "sha256": "bd91442017b511350a004cb2956bd7d8d78b307625a7af108b180342a68f6937"
+    },
+    "module_build": {
+      "repository_path": "core/common/build.gradle.kts",
+      "packet_copy": "candidate-sources/module_build-build.gradle.kts",
+      "sha256": "ebfd6c8b4bef75f99ac0f18949b19ac4475778db42317fc8531ca3fe2c76c579"
+    },
+    "version_catalog": {
+      "repository_path": "gradle/libs.versions.toml",
+      "packet_copy": "candidate-sources/version_catalog-libs.versions.toml",
+      "sha256": "2e3a654f37e04fcb54d5b3640ca924436005306b3a504303b9df7eddb5f33d34"
+    },
+    "wallet_provider": {
+      "repository_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt",
+      "packet_copy": "candidate-sources/wallet_provider-WalletMasterSeedProvider.kt",
+      "sha256": "987ee0baa4ff9d2ade6285dd6e4152507bae1835ee55e0e3221fd72d4434f57e"
+    },
+    "wallet_provider_test": {
+      "repository_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt",
+      "packet_copy": "candidate-sources/wallet_provider_test-WalletMasterSeedProviderTest.kt",
+      "sha256": "b8ccf8e09ea824e5032ffb10f7bab36d807681cafdf5a381af65fd1a00945dac"
+    },
+    "local_profile_test": {
+      "repository_path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
+      "packet_copy": "candidate-sources/local_profile_test-LocalProfileLifecycleTest.kt",
+      "sha256": "ac1f24a30d948f914323f8675dfa7e77ad14f9b249ec7cfcfa6e96f6f0e10e8b"
+    },
+    "encryption_wrapper": {
+      "repository_path": "core/common/src/androidMain/kotlin/com/chimali/core/common/datastore/EncryptionWrapper.kt",
+      "packet_copy": "candidate-sources/encryption_wrapper-EncryptionWrapper.kt",
+      "sha256": "55ff7209951e476205621bed6757dfc41b9a5ba90cad52b57cdba14903124d40"
+    }
+  },
+  "build_wiring_search": {
+    "scope": "Tracked Gradle scripts, TOML version catalog and properties at candidate commit",
+    "result": "Only the protobuf plugin version catalog entry and Kotlinx serialization protobuf dependency are found; no Google protobuf Gradle plugin, protoc, or proto source-set configuration found.",
+    "matches_path": "reviewer-navigation/user-preferences-proto-audit/gradle-search.txt",
+    "matches_sha256": "7ee110da88ce2f0234567753c3d6ebcf2a77a65e4a2fc5e27b33630006623ff5"
+  },
+  "field_number_comparison": {
+    "proto_field_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "active_kotlin_proto_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "proto_covers_active_fields_1_through_8": true,
+    "active_fields_absent_from_proto": [
+      9,
+      10
+    ]
+  },
+  "captured_tests": [
+    {
+      "suite_name": "com.chimali.core.common.datastore.UserPreferencesSerializerTest",
+      "test_source": "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializerTest.kt",
+      "test_source_sha256": "71dcf64e7b16049a95a00cbbf05d7a39377ddb3769f9ce560eb65d2a90d1f219",
+      "report_path": "candidate-run/reports/tests/core/common/build/test-results/testAndroidHostTest/TEST-com.chimali.core.common.datastore.UserPreferencesSerializerTest.xml",
+      "report_sha256": "9231dd0bdbe5cbeb51700c1b442bf79632df3e8b0c14504796287e4ee365ab98",
+      "tests": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite_name": "com.chimali.core.common.datastore.UserPreferencesDataStoreTest",
+      "test_source": "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesDataStoreTest.kt",
+      "test_source_sha256": "bd91442017b511350a004cb2956bd7d8d78b307625a7af108b180342a68f6937",
+      "report_path": "candidate-run/reports/tests/core/common/build/test-results/testAndroidHostTest/TEST-com.chimali.core.common.datastore.UserPreferencesDataStoreTest.xml",
+      "report_sha256": "e1df2dde368909f7eeb1b6e06dca643a66a0db2272656d0d4a6f80a9ab6a36d3",
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite_name": "com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest",
+      "test_source": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt",
+      "test_source_sha256": "b8ccf8e09ea824e5032ffb10f7bab36d807681cafdf5a381af65fd1a00945dac",
+      "report_path": "candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml",
+      "report_sha256": "412e7e495df2cc7116ce8454af77a70d508ab2fd38a36363fbe6880d251f1a12",
+      "tests": 17,
+      "passed": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scope_note": "Host suite uses a mocked encryption wrapper; it is lifecycle/contract evidence, not proof of production encryption."
+    },
+    {
+      "suite_name": "com.chimali.fido2.data.crypto.LocalProfileLifecycleTest",
+      "device": "physical Xiaomi Mi A2",
+      "api_level": 29,
+      "test_source": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
+      "test_source_sha256": "ac1f24a30d948f914323f8675dfa7e77ad14f9b249ec7cfcfa6e96f6f0e10e8b",
+      "report_path": "runtime-supplements/local-profile-lifecycle-api29-api35-d16d1526-20261207/api29-mi-a2.xml",
+      "report_sha256": "78a7f7ad4dc85518f2e3379be031060ff275b32690a202142602f974f73afe5c",
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scope_note": "Synthetic test-scoped recovery file and isolated Android Keystore alias; verifies nonempty no-space persisted value and reconstruction; no filesystem secure-delete or broad erasure claim."
+    },
+    {
+      "suite_name": "com.chimali.fido2.data.crypto.LocalProfileLifecycleTest",
+      "device": "AOSP ATD emulator",
+      "api_level": 35,
+      "test_source": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
+      "test_source_sha256": "ac1f24a30d948f914323f8675dfa7e77ad14f9b249ec7cfcfa6e96f6f0e10e8b",
+      "report_path": "runtime-supplements/local-profile-lifecycle-api29-api35-d16d1526-20261207/api35-aosp-atd.xml",
+      "report_sha256": "da7b9ee39146ae0c267fb9ce6c96a651299f6e63cbc9c093e31b8a09059ba724",
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scope_note": "Synthetic test-scoped recovery file and isolated Android Keystore alias; verifies nonempty no-space persisted value and reconstruction; no filesystem secure-delete or broad erasure claim."
+    }
+  ],
+  "review_limits": [
+    "The .proto is not wired into the checked-in Gradle build; this does not exclude external consumers or tooling.",
+    "Kotlinx ProtoBuf is the active in-repository preferences serialization path based on candidate sources.",
+    "Round-trip tests use synthetic strings and do not prove encryption, heap erasure, provider/native copies, or database/WAL/physical-media erasure.",
+    "The serializer explicitly clears temporary encoded ByteArray buffers in finally; this does not prove clearing of the UserPreferences String property or all copies.",
+    "Canonical matching_suite_count remains zero and reviewer-owned fields must remain blank; this is a navigation aid only.",
+    "WalletMasterSeedProviderTest mocks EncryptionWrapper and its mock encryption copies bytes; its synthetic stored value is not a cryptographic check.",
+    "LocalProfileLifecycleTest uses the Android Keystore-backed wrapper and synthetic per-test recovery storage, but only checks that the persisted value is nonempty and contains no spaces; this is not a comprehensive plaintext scan or erasure proof."
+  ],
+  "additional_candidate_bound_evidence": {
+    "local_profile_readme": "runtime-supplements/local-profile-lifecycle-api29-api35-d16d1526-20261207/README.md",
+    "local_profile_readme_sha256": "28a265e0d32f2e5ca72a31a73d288caf03502a63c2a0d15e56fc672b0e960eaa",
+    "local_profile_manifest": "runtime-supplements/local-profile-lifecycle-api29-api35-d16d1526-20261207/evidence-manifest.json",
+    "local_profile_manifest_sha256": "25642a4e0f4fc9ac4e151b9372329737f10653dd72ccabea019d652bd8a6f198",
+    "local_profile_source_bindings": [
+      {
+        "path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
+        "sha256": "ac1f24a30d948f914323f8675dfa7e77ad14f9b249ec7cfcfa6e96f6f0e10e8b"
+      },
+      {
+        "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt",
+        "sha256": "987ee0baa4ff9d2ade6285dd6e4152507bae1835ee55e0e3221fd72d4434f57e"
+      },
+      {
+        "path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesDataStore.kt",
+        "sha256": "478cb2114e92b0afbb52e8fbca1e3a007cbf800d1b7297eb2d3a517521df1764"
+      },
+      {
+        "path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializer.kt",
+        "sha256": "b9746dec26dfb8033eb3dd9f97fca5d543a39a148af1fcb82b6526372606abb9"
+      },
+      {
+        "path": "core/common/src/androidMain/kotlin/com/chimali/core/common/datastore/EncryptionWrapper.kt",
+        "sha256": "55ff7209951e476205621bed6757dfc41b9a5ba90cad52b57cdba14903124d40"
+      },
+      {
+        "path": "core/database/src/main/java/com/chimali/core/database/EncryptedDriverFactory.kt",
+        "sha256": "9fa562c3a46af21c4a382958024c3147c213d0e4f535e7d9f6448a2c38a7bf93"
+      }
+    ],
+    "local_profile_device_runs": [
+      {
+        "name": "physical Xiaomi Mi A2",
+        "apiLevel": 29,
+        "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+        "file": "api29-mi-a2.xml",
+        "reportSha256": "78a7f7ad4dc85518f2e3379be031060ff275b32690a202142602f974f73afe5c",
+        "gradleTaskExitCode": 0
+      },
+      {
+        "name": "AOSP ATD emulator",
+        "apiLevel": 35,
+        "buildFingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+        "file": "api35-aosp-atd.xml",
+        "reportSha256": "da7b9ee39146ae0c267fb9ce6c96a651299f6e63cbc9c093e31b8a09059ba724",
+        "gradleTaskExitCode": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "candidateCommit": "d16d1526bbbabce5454528f84f1b8f0891486e53",
+  "candidateTree": "da06f9a54bc4324f91f1e1b666e79377bb2d4c39",
+  "canonicalCaptureRunId": "3d40a43e-33b4-43fd-9bf4-a2c959488763",
+  "executionCheckoutCommit": "6205b6a22285b95c0d10db9459220765e525ba44",
+  "executionCheckoutDelta": "documentation/evidence changes only; app source and androidTest source match the candidate commit",
+  "usageId": "U-APP-SESSION-TRIM-001",
+  "testCommand": ":app:connectedShrunkDebugAndroidTest with instrumentation class com.chimali.WalletSessionMemoryPressureCallbackTest",
+  "sourceBindings": [
+    {
+      "path": "app/src/main/kotlin/com/chimali/ChimaliApplication.kt",
+      "sha256": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c"
+    },
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/WalletSessionMemoryPressureCallbackTest.kt",
+      "sha256": "082ff9d0ca8c046345a7c97e1a7e643bccf144f9191cf7e52e357691d49fd2f8"
+    }
+  ],
+  "testContract": {
+    "levels": [
+      "TRIM_MEMORY_RUNNING_CRITICAL",
+      "TRIM_MEMORY_BACKGROUND",
+      "TRIM_MEMORY_MODERATE"
+    ],
+    "assertion": "each production ChimaliApplication.onTrimMemory(level) advances MasterSeedProvider.sessionGeneration by exactly one",
+    "cleanup": "provider.clearSession() in finally"
+  },
+  "deviceRuns": [
+    {
+      "name": "API 29 physical Xiaomi Mi A2",
+      "apiLevel": 29,
+      "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+      "file": "api29-mi-a2.xml",
+      "reportSha256": "6f5512a7a0e907d2c34d4cf3cb24609ba6abe6c0a5fc5d109d3c8c8300d760aa",
+      "gradleTaskExitCode": 0
+    },
+    {
+      "name": "API 35 AOSP ATD emulator",
+      "apiLevel": 35,
+      "buildFingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+      "file": "api35-aosp-atd.xml",
+      "reportSha256": "5f883a4de1408481a7c024f6083e2d89b2907944bdf8b8b19a0a452bbe195801",
+      "gradleTaskExitCode": 0
+    }
+  ],
+  "scopeLimits": [
+    "The test proves the production callback fences a wallet generation when invoked for the three listed trim levels; it does not prove Android will deliver those callbacks before process death or under every memory-pressure condition.",
+    "This is one physical API 29 device and one API 35 AOSP ATD emulator, using shrunkDebug. R8 optimization/obfuscation and production signing are not exercised.",
+    "No heap, native/provider, database/WAL, physical-erasure, iOS, OEM breadth, or release-readiness claim is made.",
+    "This is author-generated candidate-bound evidence; the independent reviewer must inspect the assertions and decide disposition."
+  ],
+  "executionCheckoutChangedPathsFromCandidate": [
+    "specs/065-security-secret-cleanup/evidence/t168-reviewer-correction-request-a06cf640-20261206.md",
+    "specs/065-security-secret-cleanup/handoff.md",
+    "specs/065-security-secret-cleanup/tasks.md"
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "schema": "t168-candidate-macrobenchmark-evidence/v1",
+  "candidateCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "candidateTree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "canonicalCaptureRunId": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+  "usageId": "U-FIDO-CREDENTIAL-LIST-MACROBENCHMARK-RENDER-BOUNDARY-001",
+  "command": ".\\gradlew.bat :macrobenchmark:connectedBenchmarkAndroidTest --no-daemon",
+  "gradleTaskExitCode": 1,
+  "candidateSources": [
+    {
+      "path": "macrobenchmark/src/main/kotlin/com/chimali/macrobenchmark/CredentialListScrollBenchmark.kt",
+      "sha256": "b7be8cb1fc9f1750a17ea08e5ce1a53eab26428ead0957062e9ec7c83c25f36f",
+      "candidateInventorySha256": "b7be8cb1fc9f1750a17ea08e5ce1a53eab26428ead0957062e9ec7c83c25f36f"
+    },
+    {
+      "path": "macrobenchmark/build.gradle.kts",
+      "sha256": "a50fb5d3ad04fbe007f43c290262397dd13ac482d323a2548ed78741c97d7fdc",
+      "candidateInventorySha256": "a50fb5d3ad04fbe007f43c290262397dd13ac482d323a2548ed78741c97d7fdc"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8",
+      "candidateInventorySha256": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8"
+    }
+  ],
+  "variant": {
+    "targetApplicationId": "com.chimali.benchmark",
+    "runnerApplicationId": "com.chimali.macrobenchmark",
+    "targetBuildType": "benchmark",
+    "targetReleaseDerived": true,
+    "targetDebuggable": false,
+    "targetSigning": "debug keystore for isolated benchmark variant",
+    "productionSigningOrR8Claim": false,
+    "iterations": 5,
+    "syntheticDatasetSize": 12,
+    "syntheticOnly": true
+  },
+  "apkFingerprints": [
+    {
+      "path": "app/build/outputs/apk/benchmark/app-benchmark.apk",
+      "sha256": "a218b925c4f4644f1bb51f65ccda1de094cc5c0725fb8d4f12e1d5776d010cce",
+      "bytes": 62875980,
+      "included": false
+    },
+    {
+      "path": "macrobenchmark/build/outputs/apk/benchmark/macrobenchmark-benchmark.apk",
+      "sha256": "54c214483e21ea04e61a6fb548c321c0af87d5defd83b13f0da4d6b7d364cbf5",
+      "bytes": 55331899,
+      "included": false
+    }
+  ],
+  "runs": [
+    {
+      "device": {
+        "serial": "2ac6876",
+        "model": "Mi A2",
+        "device": "jasmine_sprout",
+        "apiLevel": 29,
+        "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys"
+      },
+      "report": "api29-mi-a2-result.xml",
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testDurationSeconds": 182.892,
+      "iterations": [
+        214.0,
+        188.0,
+        154.0,
+        159.0,
+        155.0
+      ],
+      "frameCountMedian": 159.0,
+      "frameCountMin": 154.0,
+      "frameCountMax": 214.0,
+      "frameDurationCpuMsPercentiles": {
+        "P50": 9.257188,
+        "P90": 21.067629800000006,
+        "P95": 25.85660129999999,
+        "P99": 245.2304612599997
+      },
+      "metrics": "api29-mi-a2-metrics.json",
+      "benchmarkSummary": "api29-mi-a2-benchmark-summary.txt",
+      "traceDirectory": "traces",
+      "traceCount": 5
+    },
+    {
+      "device": {
+        "serial": "emulator-5554",
+        "model": "Android ATD built for x86_64",
+        "device": "emu64x",
+        "apiLevel": 35
+      },
+      "report": "api35-atd-result.xml",
+      "tests": 1,
+      "passed": 0,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "testDurationSeconds": 84.318,
+      "failure": "IllegalStateException: Observed no expect/actual slices in trace",
+      "metricsProduced": false,
+      "tracePullErrorObserved": "adb could not create the API 35 additional-output destination; reported Not a directory"
+    }
+  ],
+  "postRunPackageChecks": "package-cleanup-check.txt",
+  "limits": [
+    "API 29 only produced usable frame metrics; no agreed performance threshold exists.",
+    "API 35 failed and yielded no benchmark metrics; do not extrapolate API 29 results.",
+    "Synthetic benchmark app only; no user credentials or production data.",
+    "No heap retention, clipboard, provider erasure, production signing/R8, or cross-device performance claim.",
+    "Generated APKs are identified by SHA-256 but not copied into evidence."
+  ],
+  "artifacts": [
+    {
+      "path": "api29-mi-a2-benchmark-summary.txt",
+      "sha256": "c793cf6427cb2e670db0b9f377d485bc859ad720b2cf3395ace456b67b658785",
+      "bytes": 1484
+    },
+    {
+      "path": "api29-mi-a2-metrics.json",
+      "sha256": "4474ab2b773ca825571e0a293c0eda2956652518218dc8ebcac193bbd105b4cd",
+      "bytes": 36869
+    },
+    {
+      "path": "api29-mi-a2-result.xml",
+      "sha256": "7c70227c40a56abd5ab65fa72fd156ffee3a53364a55f0ddae94bad1b06603a5",
+      "bytes": 599
+    },
+    {
+      "path": "api35-atd-result.xml",
+      "sha256": "5ce5cf42a5f070f57f06a0032b055711d46c16ec9b4803a2773d7eb123c6d60a",
+      "bytes": 2237
+    },
+    {
+      "path": "package-cleanup-check.txt",
+      "sha256": "74be66d0c18356d9ded2551a2b62f38455b14bb043bf9478e1167d76e0274d46",
+      "bytes": 281
+    },
+    {
+      "path": "traces/iter000.perfetto-trace",
+      "sha256": "18b9f2d5883b8173f2dea1f180280fe6cdd0f6510d2a85b1c5f4c07a84864329",
+      "bytes": 2633470
+    },
+    {
+      "path": "traces/iter001.perfetto-trace",
+      "sha256": "c41712f6f3ed064a18287cade18db36b45adda0ce60149ad0e73bc34684435ba",
+      "bytes": 2467755
+    },
+    {
+      "path": "traces/iter002.perfetto-trace",
+      "sha256": "dc3aaa99da0416df3076e4879661480e69f86b3e8a54094278a6849a63f1f016",
+      "bytes": 2247110
+    },
+    {
+      "path": "traces/iter003.perfetto-trace",
+      "sha256": "ff634da2ec8a58d321e8236931dee1ce7df9e7f8a1b117be2323cb2a041e8a4a",
+      "bytes": 2311032
+    },
+    {
+      "path": "traces/iter004.perfetto-trace",
+      "sha256": "6c998dc82cb9ba793ce6b08bbe89c4872f327a24a7d8c36f2a0bf36c49b29567",
+      "bytes": 2371905
+    }
+  ]
+}

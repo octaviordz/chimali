@@ -1,0 +1,121 @@
+{
+  "schema": "t168-bouncycastle-diagnosticrelease-evidence/v1",
+  "candidateCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "candidateTree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "canonicalCaptureRunId": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+  "usageIds": [
+    "U-FIDO-BOUNCY-CASTLE-LOADER-DIAGNOSTIC-OWNER-001"
+  ],
+  "productionSource": {
+    "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoader.kt",
+    "sha256": "fc24d454dc6132fbf62900b5c90880826d2005ad0dec736de41730edca8a17f8",
+    "candidateInventorySha256": "fc24d454dc6132fbf62900b5c90880826d2005ad0dec736de41730edca8a17f8"
+  },
+  "testSource": {
+    "path": "app/src/androidTest/kotlin/com/chimali/CredentialCryptoProviderTest.kt",
+    "sha256": "af3e22dc9400b93ddb2ab57d1cc79b951a9b8329e74ce8c90c78efde7b5f10f7",
+    "candidateInventorySha256": "af3e22dc9400b93ddb2ab57d1cc79b951a9b8329e74ce8c90c78efde7b5f10f7",
+    "directlyCallsBouncyCastleLoaderEnsureRegistered": false
+  },
+  "buildConfiguration": {
+    "gradlePath": "app/build.gradle.kts",
+    "gradleSha256": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8",
+    "diagnosticProbeRulesPath": "app/proguard-rules-diagnostic-probe.pro",
+    "diagnosticProbeRulesSha256": "a9c65913a980f263ceb835da89563402c0ddba85675bcbdc5a2c660d171d2721",
+    "diagnosticVaultRulesPath": "app/proguard-rules-diagnostic-vault.pro",
+    "diagnosticVaultRulesSha256": "b427fc93b51cdde16b039298f79296052e81c1eb359b2e604275fec94b629007",
+    "variant": "diagnosticRelease",
+    "applicationId": "com.chimali.diagnosticrelease",
+    "testApplicationId": "com.chimali.diagnosticrelease.test",
+    "debuggable": false,
+    "minifyEnabled": true,
+    "shrinkResources": true,
+    "signing": "devRelease debug keystore",
+    "productionReleaseSigningOrR8Proven": false,
+    "buildLogPath": "build-console.txt",
+    "buildLogSha256": "874274332aa4cd975fcd88430217bd3a226de1561bc0c64a36d31bcb17190b5c",
+    "r8Task": "minifyDiagnosticReleaseWithR8 (UP-TO-DATE); assemble tasks succeeded"
+  },
+  "runner": {
+    "packetCopy": "run-crypto-provider-diagnosticrelease.ps1",
+    "sha256": "1c076be325fbee3126c2f3a115b23bc8f7da14139846f3809c6ed4570040b05b"
+  },
+  "artifacts": {
+    "targetApkPath": "app/build/outputs/apk/diagnosticRelease/app-diagnosticRelease.apk",
+    "targetApkSha256": "28ec1636d6479dc4ecc94ccfb5659e8ec21306c993168d8155066d9ba06eb871",
+    "testApkPath": "app/build/outputs/apk/androidTest/diagnosticRelease/app-diagnosticRelease-androidTest.apk",
+    "testApkSha256": "25bd3a969e9433c3054da337da4b02d1be129ba1fe5fdd42ae73be3db924624a"
+  },
+  "runs": [
+    {
+      "evidenceRunId": "bouncycastle-diagnosticrelease-237200aa-api29-20261207",
+      "observedAtLocal": "2026-12-07T04:21:42-06:00",
+      "device": {
+        "serial": "2ac6876",
+        "model": "Mi A2",
+        "device": "jasmine_sprout",
+        "androidRelease": "10",
+        "apiLevel": 29,
+        "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+        "expectedApiLevel": 29
+      },
+      "tests": {
+        "suite": "com.chimali.CredentialCryptoProviderTest",
+        "tests": 3,
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "methods": [
+          "es256PublicKeyRoundTripAndSignature",
+          "ed25519PublicKeyRoundTripAndSignature",
+          "mlDsa65PublicKeyRoundTripAndSignature"
+        ]
+      },
+      "transcriptPath": "api29-console.txt",
+      "transcriptSha256": "8e39eda8bd3814e9924afd9f64dc8ad9e81afed77d81498be026b9204c183a1c",
+      "postCleanupPackagesAbsent": {
+        "com.chimali.diagnosticrelease": [],
+        "com.chimali.diagnosticrelease.test": []
+      }
+    },
+    {
+      "evidenceRunId": "bouncycastle-diagnosticrelease-237200aa-api35-20261207",
+      "observedAtLocal": "2026-12-07T04:21:42-06:00",
+      "device": {
+        "serial": "emulator-5554",
+        "model": "Android ATD built for x86_64",
+        "device": "emu64x",
+        "androidRelease": "15",
+        "apiLevel": 35,
+        "buildFingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+        "expectedApiLevel": 35
+      },
+      "tests": {
+        "suite": "com.chimali.CredentialCryptoProviderTest",
+        "tests": 3,
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "methods": [
+          "es256PublicKeyRoundTripAndSignature",
+          "ed25519PublicKeyRoundTripAndSignature",
+          "mlDsa65PublicKeyRoundTripAndSignature"
+        ]
+      },
+      "transcriptPath": "api35-console.txt",
+      "transcriptSha256": "6e283271658fbfa9d3f38571eeca91d15fc5a3cfc5636d6d7e2d98b81bda7119",
+      "postCleanupPackagesAbsent": {
+        "com.chimali.diagnosticrelease": [],
+        "com.chimali.diagnosticrelease.test": []
+      }
+    }
+  ],
+  "preservedNeighborPackageOnMiA2": {
+    "package": "com.chimali.diagnosticrelease.t122probe",
+    "present": true,
+    "touched": false
+  },
+  "claimScope": "Across one API 29 physical Mi A2 and one API 35 AOSP ATD emulator, the non-debuggable minified diagnosticRelease test demonstrates that the bundled BouncyCastle provider class and EC, Ed25519, and ML-DSA services were loadable from the target APK classloader, performed synthetic key round-trip/signature checks, and rejected a changed message. It does not call BouncyCastleLoader.ensureRegistered, establish its registration behavior, production signing/R8, or erase test-generated private-key copies."
+}

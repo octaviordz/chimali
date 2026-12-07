@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "apiLevel": 35,
+  "markerRoles": [
+    {
+      "index": 1,
+      "role": "PasskeyCredential.userName text"
+    },
+    {
+      "index": 2,
+      "role": "PasskeyCredential.rpId text"
+    },
+    {
+      "index": 3,
+      "role": "PasskeyCredential.userId text"
+    },
+    {
+      "index": 4,
+      "role": "PasskeyCredential.id encoded identifier text"
+    },
+    {
+      "index": 5,
+      "role": "PasskeyCredential.credentialId bytes"
+    },
+    {
+      "index": 6,
+      "role": "positive control (intentionally rooted)"
+    }
+  ],
+  "checkpoints": {
+    "baseline": [
+      {
+        "index": 1,
+        "kind": "synthetic-text-1",
+        "hits": 0,
+        "rooted": 0
+      },
+      {
+        "index": 2,
+        "kind": "synthetic-text-2",
+        "hits": 0,
+        "rooted": 0
+      },
+      {
+        "index": 3,
+        "kind": "synthetic-text-3",
+        "hits": 0,
+        "rooted": 0
+      },
+      {
+        "index": 4,
+        "kind": "synthetic-text-4",
+        "hits": 0,
+        "rooted": 0
+      },
+      {
+        "index": 5,
+        "kind": "synthetic-text-5",
+        "hits": 0,
+        "rooted": 0
+      },
+      {
+        "index": 6,
+        "kind": "positive-control",
+        "hits": 3,
+        "rooted": 2
+      }
+    ],
+    "active": [
+      {
+        "index": 1,
+        "kind": "synthetic-text-1",
+        "hits": 5,
+        "rooted": 2
+      },
+      {
+        "index": 2,
+        "kind": "synthetic-text-2",
+        "hits": 4,
+        "rooted": 1
+      },
+      {
+        "index": 3,
+        "kind": "synthetic-text-3",
+        "hits": 7,
+        "rooted": 1
+      },
+      {
+        "index": 4,
+        "kind": "synthetic-text-4",
+        "hits": 15,
+        "rooted": 3
+      },
+      {
+        "index": 5,
+        "kind": "synthetic-text-5",
+        "hits": 7,
+        "rooted": 1
+      },
+      {
+        "index": 6,
+        "kind": "positive-control",
+        "hits": 3,
+        "rooted": 2
+      }
+    ],
+    "terminal": [
+      {
+        "index": 1,
+        "kind": "synthetic-text-1",
+        "hits": 3,
+        "rooted": 0
+      },
+      {
+        "index": 2,
+        "kind": "synthetic-text-2",
+        "hits": 3,
+        "rooted": 0
+      },
+      {
+        "index": 3,
+        "kind": "synthetic-text-3",
+        "hits": 6,
+        "rooted": 0
+      },
+      {
+        "index": 4,
+        "kind": "synthetic-text-4",
+        "hits": 14,
+        "rooted": 0
+      },
+      {
+        "index": 5,
+        "kind": "synthetic-text-5",
+        "hits": 6,
+        "rooted": 0
+      },
+      {
+        "index": 6,
+        "kind": "positive-control",
+        "hits": 3,
+        "rooted": 2
+      }
+    ]
+  },
+  "activeRootPathEvidence": [
+    [
+      "StickyClass",
+      "android.view.inputmethod.InputMethodManager.static.sInstance",
+      "android.view.inputmethod.InputMethodManager.mNextServedView",
+      "com.android.internal.policy.DecorView.mContentRoot",
+      "android.widget.LinearLayout.mContext",
+      "com.chimali.security.HeapAuditOwnerHostActivity._viewModelStore",
+      "androidx.lifecycle.ViewModelStore.map",
+      "java.util.LinkedHashMap.tail",
+      "java.util.LinkedHashMap$Entry.value",
+      "com.chimali.fido2.presentation.management.CredentialManagementViewModel.fullCredentialList",
+      "java.util.Collections$SingletonList.element",
+      "com.chimali.fido2.domain.model.PasskeyCredential.userName",
+      "com.chimali.fido2.domain.model.SensitiveCredentialText.characters",
+      "char[]"
+    ],
+    [
+      "StickyClass",
+      "android.view.inputmethod.InputMethodManager.static.sInstance",
+      "android.view.inputmethod.InputMethodManager.mNextServedView",
+      "com.android.internal.policy.DecorView.mContentRoot",
+      "android.widget.LinearLayout.mContext",
+      "com.chimali.security.HeapAuditOwnerHostActivity._viewModelStore",
+      "androidx.lifecycle.ViewModelStore.map",
+      "java.util.LinkedHashMap.tail",
+      "java.util.LinkedHashMap$Entry.value",
+      "com.chimali.fido2.presentation.management.CredentialManagementViewModel.fullCredentialList",
+      "java.util.Collections$SingletonList.element",
+      "com.chimali.fido2.domain.model.PasskeyCredential.userDisplayName",
+      "com.chimali.fido2.domain.model.SensitiveCredentialText.characters",
+      "char[]"
+    ],
+    [
+      "StickyClass",
+      "android.view.inputmethod.InputMethodManager.static.sInstance",
+      "android.view.inputmethod.InputMethodManager.mNextServedView",
+      "com.android.internal.policy.DecorView.mContentRoot",
+      "android.widget.LinearLayout.mContext",
+      "com.chimali.security.HeapAuditOwnerHostActivity._viewModelStore",
+      "androidx.lifecycle.ViewModelStore.map",
+      "java.util.LinkedHashMap.tail",
+      "java.util.LinkedHashMap$Entry.value",
+      "com.chimali.fido2.presentation.management.CredentialManagementViewModel.fullCredentialList",
+      "java.util.Collections$SingletonList.element",
+      "com.chimali.fido2.domain.model.PasskeyCredential.rpId",
+      "com.chimali.fido2.domain.model.SensitiveCredentialText.characters",
+      "char[]"
+    ],
+    [
+      "StickyClass",
+      "android.view.inputmethod.InputMethodManager.static.sInstance",
+      "android.view.inputmethod.InputMethodManager.mNextServedView",
+      "com.android.internal.policy.DecorView.mContentRoot",
+      "android.widget.LinearLayout.mContext",
+      "com.chimali.security.HeapAuditOwnerHostActivity._viewModelStore",
+      "androidx.lifecycle.ViewModelStore.map",
+      "java.util.LinkedHashMap.tail",
+      "java.util.LinkedHashMap$Entry.value",
+      "com.chimali.fido2.presentation.management.CredentialManagementViewModel.fullCredentialList",
+      "java.util.Collections$SingletonList.element",
+      "com.chimali.fido2.domain.model.PasskeyCredential.userId",
+      "com.chimali.fido2.domain.model.SensitiveCredentialText.characters",
+      "char[]"
+    ],
+    [
+      "StickyClass",
+      "android.view.inputmethod.InputMethodManager.static.sInstance",
+      "android.view.inputmethod.InputMethodManager.mNextServedView",
+      "com.android.internal.policy.DecorView.mContentRoot",
+      "android.widget.LinearLayout.mContext",
+      "com.chimali.security.HeapAuditOwnerHostActivity._viewModelStore",
+      "androidx.lifecycle.ViewModelStore.map",
+      "java.util.LinkedHashMap.tail",
+      "java.util.LinkedHashMap$Entry.value",
+      "com.chimali.fido2.presentation.management.CredentialManagementViewModel.fullCredentialList",
+      "java.util.Collections$SingletonList.element",
+      "com.chimali.fido2.domain.model.PasskeyCredential.id",
+      "java.lang.String"
+    ],
+    [
+      "StickyClass",
+      "android.view.inputmethod.InputMethodManager.static.sInstance",
+      "android.view.inputmethod.InputMethodManager.mNextServedView",
+      "com.android.internal.policy.DecorView.mContentRoot",
+      "android.widget.LinearLayout.mContext",
+      "com.chimali.security.HeapAuditOwnerHostActivity._viewModelStore",
+      "androidx.lifecycle.ViewModelStore.map",
+      "java.util.LinkedHashMap.tail",
+      "java.util.LinkedHashMap$Entry.value",
+      "com.chimali.fido2.presentation.management.CredentialManagementViewModel.fullCredentialList",
+      "java.util.Collections$SingletonList.element",
+      "com.chimali.fido2.domain.model.PasskeyCredential.id",
+      "java.lang.String.value",
+      "byte[]"
+    ],
+    [
+      "StickyClass",
+      "android.view.inputmethod.InputMethodManager.static.sInstance",
+      "android.view.inputmethod.InputMethodManager.mNextServedView",
+      "com.android.internal.policy.DecorView.mContentRoot",
+      "android.widget.LinearLayout.mContext",
+      "com.chimali.security.HeapAuditOwnerHostActivity._viewModelStore",
+      "androidx.lifecycle.ViewModelStore.map",
+      "java.util.LinkedHashMap.tail",
+      "java.util.LinkedHashMap$Entry.value",
+      "com.chimali.fido2.presentation.management.CredentialManagementViewModel.fullCredentialList",
+      "java.util.Collections$SingletonList.element",
+      "com.chimali.fido2.domain.model.PasskeyCredential.userId",
+      "com.chimali.fido2.domain.model.SensitiveCredentialText.characters",
+      "char[]"
+    ],
+    [
+      "StickyClass",
+      "android.view.inputmethod.InputMethodManager.static.sInstance",
+      "android.view.inputmethod.InputMethodManager.mNextServedView",
+      "com.android.internal.policy.DecorView.mContentRoot",
+      "android.widget.LinearLayout.mContext",
+      "com.chimali.security.HeapAuditOwnerHostActivity._viewModelStore",
+      "androidx.lifecycle.ViewModelStore.map",
+      "java.util.LinkedHashMap.tail",
+      "java.util.LinkedHashMap$Entry.value",
+      "com.chimali.fido2.presentation.management.CredentialManagementViewModel.fullCredentialList",
+      "java.util.Collections$SingletonList.element",
+      "com.chimali.fido2.domain.model.PasskeyCredential.credentialId",
+      "byte[]"
+    ]
+  ],
+  "interpretation": "Target matches are strongly rooted through the Activity ViewModelStore and CredentialManagementViewModel.fullCredentialList only at the active checkpoint. Terminal target matches are unrooted and of unknown origin."
+}

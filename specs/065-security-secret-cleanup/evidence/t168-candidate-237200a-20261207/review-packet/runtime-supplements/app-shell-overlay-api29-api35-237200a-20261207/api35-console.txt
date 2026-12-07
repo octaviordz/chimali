@@ -1,0 +1,16 @@
+Serial: emulator-5554
+Model: Android ATD built for x86_64
+API: 35
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+com.chimali.navigation.AppShellWithOverlayTest:..
+
+Time: 4.98
+
+OK (2 tests)
+Success
+Success
+Post-cleanup target packages: 
+Post-cleanup test packages: 

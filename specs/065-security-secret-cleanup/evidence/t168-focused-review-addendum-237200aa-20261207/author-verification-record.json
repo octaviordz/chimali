@@ -1,0 +1,39 @@
+{
+  "candidate": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "tree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "run": "8910af3d-9b5a-425b-8361-8f276f6748b6",
+  "handoffManifestSha256": "f2b7b91096ed9cf2c563c3fb4a60e4651e2ccc14a76e857022a1de68e30ba77d",
+  "addendumArtifacts": [
+    {
+      "path": "t168-focused-reassessed-18-rows.csv",
+      "sha256": "28b6b4be174ab0091640b2540854f888ccff2875238d7aeb55fad57ddce28273"
+    },
+    {
+      "path": "t168-focused-review-addendum-disposition.md",
+      "sha256": "883430df7ceb0b81551fcc785c06aa4e70dc8649c8e8986766b2e1463dbec6b8"
+    },
+    {
+      "path": "t168-focused-review-addendum-SHA256SUMS.txt",
+      "sha256": "9c53c58742463be305d19ac6d6dbca318ac6d78ee038aa8cb7bc05d137149264"
+    },
+    {
+      "path": "t168-independent-review-response-completed-addendum.csv",
+      "sha256": "028b8d6c007b3faf096a765072f243c4113c2bd48e6ea7cd837b5ae9f9b3d7cf"
+    }
+  ],
+  "rows": 348,
+  "acceptedWithLimitations": 196,
+  "unresolved": 152,
+  "overall": "Pending \u2014 not approved for integration or release; T168 open",
+  "reviewerErrors": "Reviewer reported two Gemini API 503 errors; remaining review work completed and artifacts verified.",
+  "verification": [
+    "Response CSV: 348 rows, all packet-owned columns identical to original, exactly 18 rows reassessed.",
+    "Disposition totals independently recomputed from addendum CSV.",
+    "Handoff manifest and all evidence checksums verified.",
+    "Navigation regeneration, vault draft, vault crypto, consent ownership, proto reconciliation, and proto sync verifiers passed."
+  ],
+  "limitations": [
+    "The reassessed supplements retain their host-only, dirty-worktree, cached-output, and pre-candidate limits.",
+    "152 rows remain Unresolved; clipboard process termination, force-stop, production signing/R8, hosted integration, OEM/platform/storage erasure remain open."
+  ]
+}

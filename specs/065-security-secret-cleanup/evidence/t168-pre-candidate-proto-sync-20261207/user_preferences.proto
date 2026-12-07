@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package com.chimali.core.common.datastore;
+
+option java_package = "com.chimali.core.common.datastore";
+option java_multiple_files = true;
+
+// User preferences and settings
+message UserPreferences {
+  // Version for schema evolution
+  int32 migration_version = 1;
+  
+  // Flag indicating if the migration from EncryptedSharedPreferences is completed
+  bool migration_completed = 2;
+
+  // The wallet master seed (BIP39 mnemonic).
+  // This is stored as an encrypted string/bytes.
+  string encrypted_wallet_seed = 3;
+
+  // FIDO2 settings
+  int32 max_credential_count = 4;
+
+  // Onboarding state
+  bool onboarding_completed = 5;
+  bool vault_feature_enabled = 6;
+  bool passkey_authenticator_feature_enabled = 7;
+  string last_visited_main_screen = 8;
+
+  // Selected FIDO transport for future sessions.
+  string bluetooth_transport = 9;
+
+  // Timestamp of the last explicit transport selection, in epoch milliseconds.
+  int64 bluetooth_transport_selected_at_epoch_millis = 10;
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "candidate-bound supplemental clipboard lifecycle observation; not a coverage suite",
+  "candidateCommit": "d16d1526bbbabce5454528f84f1b8f0891486e53",
+  "candidateTree": "da06f9a54bc4324f91f1e1b666e79377bb2d4c39",
+  "canonicalCaptureRunId": "3d40a43e-33b4-43fd-9bf4-a2c959488763",
+  "targetPackage": "com.chimali.clipboardaudit",
+  "observerTestPackage": "com.chimali.clipboardaudit.test",
+  "observerActivity": "com.chimali.security.ClipboardObserverActivity",
+  "auditApkSha256": "bf851c8c284dc0d3029c4c693647571d679895fbfb5ae82edf903dc8aba1bb4f",
+  "observerApkSha256": "941aeeb18f73e67872e65607748e47a92dd975275e7fa2a19e0e06f4b9995681",
+  "controllerPath": "tools/security/run-clipboard-observation.ps1",
+  "controllerSha256": "4ecc99055baac26a1bfa4b0d6ae3ec45ac394691a8c3d3603e10e895a6e5dd7f",
+  "classificationPath": "tools/security/clipboard-observation-classification.ps1",
+  "classificationSha256": "0a900a0bd1e71dab5cfc9bfdc9f12ce7e3e77baf7b6f8e9ebcec7d032f393c7f",
+  "rawReceiptDirectory": "D:\\temp\\SEC065-clipboard-candidate-d16d1526-20261207",
+  "rawReceiptDirectoryAcl": {
+    "owner": "LOQ15IRX10-3\\octav",
+    "protected": true,
+    "allowedPrincipals": [
+      "LOQ15IRX10-3\\octav",
+      "NT AUTHORITY\\SYSTEM"
+    ],
+    "rawReceiptsIncluded": false
+  },
+  "runs": [
+    {
+      "runId": "d16api29term20261207",
+      "apiLevel": 29,
+      "case": "process-termination",
+      "status": "Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)",
+      "observation": {
+        "classification": "marker-match",
+        "sensitiveFlag": true,
+        "elapsedRealtimeMs": 25352389
+      },
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "cleanup": {
+        "classification": "absent",
+        "cleanupOutcome": "clear-request-submitted",
+        "elapsedRealtimeMs": 25352678,
+        "verifiedStatus": "verified-absent-after-clear-request"
+      },
+      "rawReceiptSha256": "2614dead927aae05721645debc06441b810d04e7a1674b40c361ef897a7075b3",
+      "sanitizedRecord": {
+        "path": "d16api29term20261207-sanitized.json",
+        "sha256": "451e6e333345e7c223f30b4efe18545858c7189fb6a622bb5561ce152cf42754"
+      }
+    },
+    {
+      "runId": "d16api35term20261207",
+      "apiLevel": 35,
+      "case": "process-termination",
+      "status": "Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)",
+      "observation": {
+        "classification": "marker-match",
+        "sensitiveFlag": true,
+        "elapsedRealtimeMs": 92129426
+      },
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "cleanup": {
+        "classification": "absent",
+        "cleanupOutcome": "clear-request-submitted",
+        "elapsedRealtimeMs": 92129709,
+        "verifiedStatus": "verified-absent-after-clear-request"
+      },
+      "rawReceiptSha256": "ee35f61b0a0322be935fb6b3049bffd97580310dcf9acfb5e604dd5d7e184251",
+      "sanitizedRecord": {
+        "path": "d16api35term20261207-sanitized.json",
+        "sha256": "99721e78ec74bdd316e295f3c48bd5473dd044b0932bc48f900841675d7c630c"
+      }
+    },
+    {
+      "runId": "d16api29death20261207",
+      "apiLevel": 29,
+      "case": "process-death",
+      "status": "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)",
+      "observation": {
+        "classification": "marker-match",
+        "sensitiveFlag": true,
+        "elapsedRealtimeMs": 25430244
+      },
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "cleanup": {
+        "classification": "absent",
+        "cleanupOutcome": "clear-request-submitted",
+        "elapsedRealtimeMs": 25430528,
+        "verifiedStatus": "verified-absent-after-clear-request"
+      },
+      "rawReceiptSha256": "a5ff2f34b1d87d65a9533272deb4dd70089cacc1651e53c741cf0b835e28c237",
+      "sanitizedRecord": {
+        "path": "d16api29death20261207-sanitized.json",
+        "sha256": "f6cdd5671820441510836477df0a4fdacf4c2fec22b33914d837f0e4fce328d9"
+      }
+    },
+    {
+      "runId": "d16api35death20261207",
+      "apiLevel": 35,
+      "case": "process-death",
+      "status": "Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)",
+      "observation": {
+        "classification": "marker-match",
+        "sensitiveFlag": true,
+        "elapsedRealtimeMs": 92204424
+      },
+      "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+      "cleanup": {
+        "classification": "absent",
+        "cleanupOutcome": "clear-request-submitted",
+        "elapsedRealtimeMs": 92204693,
+        "verifiedStatus": "verified-absent-after-clear-request"
+      },
+      "rawReceiptSha256": "45e4d4c2f68cce5956fd81932fb6cecc98167a79b733fb4a3022620337457bab",
+      "sanitizedRecord": {
+        "path": "d16api35death20261207-sanitized.json",
+        "sha256": "0ec0448143ac0eb2ae3ebab17964fe7463fe24b792b2fa569ce18472d72d4a38"
+      }
+    }
+  ],
+  "interpretation": {
+    "ordinaryTermination": "On API 29 and API 35, an independent observer found marker-match after the 30-second scheduled deadline; no app terminal cleanup outcome was observed.",
+    "forceStop": "On both APIs, marker-match remained after the deadline; no app terminal cleanup outcome was observable. Automatic cleanup after force-stop is Unverified.",
+    "observerCleanup": "After each observation, the isolated observer cleared only if ownership matched and verified absence. This was an observer action, not automatic app cleanup.",
+    "limits": [
+      "synthetic marker only",
+      "one physical API 29 device and one API 35 AOSP ATD",
+      "no OEM breadth or clipboard history/sync claim",
+      "no real credential data used"
+    ]
+  }
+}

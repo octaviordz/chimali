@@ -1,0 +1,12 @@
+{
+  "candidate_commit": "d16d1526bbbabce5454528f84f1b8f0891486e53",
+  "candidate_tree": "da06f9a54bc4324f91f1e1b666e79377bb2d4c39",
+  "capture_run_id": "3d40a43e-33b4-43fd-9bf4-a2c959488763",
+  "ambiguous_usage_rows": 61,
+  "candidate_suite_source_pairs": 513,
+  "distinct_captured_suites": 159,
+  "csv_file": "ambiguous-source-reference-candidates.csv",
+  "csv_sha256": "3684d424038911dc16929e87a7fc0825c61d887af80d75ed49632ad5a674c84c",
+  "reviewer_dispositions_added": 0,
+  "coverage_claims_added": 0
+}

@@ -1,0 +1,28 @@
+{
+  "status": "Pre-candidate; refreshed capture and independent review required",
+  "baseCommit": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "baseTree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "inventoryPath": "specs/065-security-secret-cleanup/evidence/t168-candidate-237200a-20261207/review-packet/t168-candidate-source-inventory.json",
+  "inventorySha256": "2e2472c3ca71f98261cc728f9db47ee6d1a561c91a8fe8f89c1c89a9f76beb68",
+  "fileCount": 731,
+  "unchangedCount": 729,
+  "missingCount": 0,
+  "changes": [
+    {
+      "path": "core/common/src/main/proto/user_preferences.proto",
+      "candidateSha256": "dced03ddba954f60bd2912fbad782ce3c2fa27d452e7d3397fa413376bceaa79",
+      "workingSha256": "aaae014384d1ec9104793635963f0e0739ccd3a30b787aa00de8f855961849df",
+      "usageIds": [
+        "U-PREF-PROTO-SEED-001"
+      ]
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt",
+      "candidateSha256": "6141769e825ed0bcbb5479872bb8edd099d6483f7161be58b1eb92361a19b273",
+      "workingSha256": "1686f06acd037fbe3a3eeb29c8832b77aa800c485f6347b5eec73e4a80d1005f",
+      "usageIds": [
+        "U-CONSENT-USECASE-001"
+      ]
+    }
+  ]
+}
