@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="3" failures="3" errors="0" skipped="0" time="0.000" timestamp="2026-12-02T11:36:53" hostname="localhost">
+  <testsuite name="com.chimali.security.HmacSecretProcessorDeviceTest" tests="3" failures="3" errors="0" skipped="0" time="0.097" timestamp="2026-12-02T11:36:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="processUsesAndroidJcaErasesOwnedSeedAndPreservesBorrowedSalt" classname="com.chimali.security.HmacSecretProcessorDeviceTest" time="0.034">
+      <failure>java.lang.NoSuchMethodError: No virtual method process(Ljava/lang/String;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object; in class Lcom/chimali/fido2/data/crypto/HmacSecretProcessor; or its super classes (declaration of 'com.chimali.fido2.data.crypto.HmacSecretProcessor' appears in /data/app/~~uiRBqhNFCDee6XtvJvWXaQ==/com.chimali.shrunk-7B2bf6jtZxPIyh9d02093A==/base.apk!classes3.dex)
+	at com.chimali.security.HmacSecretProcessorDeviceTest$processUsesAndroidJcaErasesOwnedSeedAndPreservesBorrowedSalt$1.invokeSuspend(HmacSecretProcessorDeviceTest.kt:29)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:22)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:20)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.chimali.security.HmacSecretProcessorDeviceTest.processUsesAndroidJcaErasesOwnedSeedAndPreservesBorrowedSalt(HmacSecretProcessorDeviceTest.kt:23)
+</failure>
+    </testcase>
+    <testcase name="unsupportedExtensionIsOmittedWithoutAcquiringSeed" classname="com.chimali.security.HmacSecretProcessorDeviceTest" time="0.035">
+      <failure>java.lang.NoSuchMethodError: No virtual method process(Ljava/lang/String;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object; in class Lcom/chimali/fido2/data/crypto/HmacSecretProcessor; or its super classes (declaration of 'com.chimali.fido2.data.crypto.HmacSecretProcessor' appears in /data/app/~~uiRBqhNFCDee6XtvJvWXaQ==/com.chimali.shrunk-7B2bf6jtZxPIyh9d02093A==/base.apk!classes3.dex)
+	at com.chimali.security.HmacSecretProcessorDeviceTest$unsupportedExtensionIsOmittedWithoutAcquiringSeed$1.invokeSuspend(HmacSecretProcessorDeviceTest.kt:68)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:22)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:20)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.chimali.security.HmacSecretProcessorDeviceTest.unsupportedExtensionIsOmittedWithoutAcquiringSeed(HmacSecretProcessorDeviceTest.kt:65)
+</failure>
+    </testcase>
+    <testcase name="discardedSessionOwnerResultIsErased" classname="com.chimali.security.HmacSecretProcessorDeviceTest" time="0.028">
+      <failure>java.lang.NoSuchMethodError: No virtual method process(Ljava/lang/String;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object; in class Lcom/chimali/fido2/data/crypto/HmacSecretProcessor; or its super classes (declaration of 'com.chimali.fido2.data.crypto.HmacSecretProcessor' appears in /data/app/~~uiRBqhNFCDee6XtvJvWXaQ==/com.chimali.shrunk-7B2bf6jtZxPIyh9d02093A==/base.apk!classes3.dex)
+	at com.chimali.security.HmacSecretProcessorDeviceTest$discardedSessionOwnerResultIsErased$1.invokeSuspend(HmacSecretProcessorDeviceTest.kt:49)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:22)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:20)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at com.chimali.security.HmacSecretProcessorDeviceTest.discardedSessionOwnerResultIsErased(HmacSecretProcessorDeviceTest.kt:44)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

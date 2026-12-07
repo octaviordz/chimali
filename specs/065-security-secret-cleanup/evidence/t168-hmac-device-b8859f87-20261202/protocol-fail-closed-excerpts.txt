@@ -1,0 +1,8 @@
+Ctap2ResponseBuilder.buildGetInfoResponseMap:
+KEY_EXTENSIONS is ["credProtect", "minPinLength"]; hmac-secret is not advertised until the end-to-end CTAP key agreement, salt-authentication, and encrypted-output protocol is implemented.
+
+AssertionExtensionOutputProvider.encode:
+The candidate documents that the CTAP hmac-secret key-agreement/salt-authentication/encrypted-output protocol is unimplemented and returns null for all extension output.
+
+GetAssertionUseCase:
+When the request includes hmac-secret, the use case calls AssertionExtensionOutputProvider.encode; the candidate does not call HmacSecretProcessor from this assertion-output path.

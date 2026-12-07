@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DevToolsViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.presentation.viewmodel</a> &gt; <span class="el_source">DevToolsViewModel.kt</span></div><h1>DevToolsViewModel.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.presentation.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.security.api.ImportMnemonicResult
+import com.chimali.core.security.api.MasterSeedOwnerKind
+import com.chimali.core.security.api.MasterSeedProvider
+import java.security.GeneralSecurityException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import org.koin.android.annotation.KoinViewModel
+
+private const val MNEMONIC_WORD_COUNT = 24
+
+// ---------------------------------------------------------------------------
+// State
+// ---------------------------------------------------------------------------
+
+<span class="fc" id="L31">data class DevToolsUiState(</span>
+<span class="fc" id="L32">    val mnemonicWords: CharArray? = null,</span>
+<span class="fc" id="L33">    val isMnemonicVisible: Boolean = false,</span>
+<span class="fc" id="L34">    val isLoading: Boolean = false,</span>
+<span class="fc" id="L35">    val error: String? = null,</span>
+<span class="fc" id="L36">    val isRecoverSuccessful: Boolean = false,</span>
+<span class="fc" id="L37">)</span>
+
+// ---------------------------------------------------------------------------
+// Intents
+// ---------------------------------------------------------------------------
+
+sealed interface DevToolsIntent {
+    /** Load the mnemonic after biometric authentication succeeds. */
+    data object LoadMnemonic : DevToolsIntent
+
+    /** Clear the mnemonic from state (e.g. on navigate away). */
+    data object ClearMnemonic : DevToolsIntent
+
+    /** Dismiss any error message. */
+    data object DismissError : DevToolsIntent
+
+    /** Reserved legacy action. Mnemonic clipboard export is intentionally unsupported. */
+    data object CopyToClipboard : DevToolsIntent
+
+    /** Attempt to re-ingest a mnemonic (e.g. from QR scan or manual entry). */
+<span class="fc" id="L57">    data class RecoverFromSeed(</span>
+        /** Mutable mnemonic ownership transfers to the ViewModel and is erased on every exit. */
+<span class="fc" id="L59">        val mnemonic: CharArray,</span>
+    ) : DevToolsIntent
+
+    /**
+     * T148c — Notifies the ViewModel that Android BiometricPrompt reported an error.
+     *
+     * Specifically handles [android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT]
+     * and [android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT_PERMANENT].
+     * On lockout the ViewModel must clear any sensitive state from memory immediately.
+     */
+<span class="fc" id="L69">    data class BiometricError(</span>
+<span class="pc" id="L70">        val errorCode: Int,</span>
+<span class="fc" id="L71">        val message: String,</span>
+    ) : DevToolsIntent
+}
+
+// ---------------------------------------------------------------------------
+// One-time Effects
+// ---------------------------------------------------------------------------
+
+sealed interface DevToolsEffect {
+    /** Prompt the caller to show the system biometric dialog before loading. */
+    data object RequestBiometric : DevToolsEffect
+
+<span class="fc" id="L83">    data class ShowSnackbar(</span>
+<span class="pc" id="L84">        val message: String,</span>
+    ) : DevToolsEffect
+}
+
+// ---------------------------------------------------------------------------
+// ViewModel
+// ---------------------------------------------------------------------------
+
+/**
+ * T146a — MVI ViewModel for the Dev Tools mnemonic export/recovery flows.
+ *
+ * **Security note**: the ViewModel owns the revealed mnemonic `CharArray`. The UI clears it
+ * through [DevToolsIntent.ClearMnemonic] when hidden or disposed. Mnemonic clipboard export is
+ * unsupported because it would require retaining an immutable copy of recovery material.
+ */
+<span class="fc" id="L99">@KoinViewModel</span>
+<span class="fc" id="L100">class DevToolsViewModel(</span>
+<span class="fc" id="L101">    private val masterSeedProvider: MasterSeedProvider,</span>
+) : ViewModel() {
+<span class="fc" id="L103">    private val _state = MutableStateFlow(DevToolsUiState())</span>
+<span class="fc" id="L104">    val state: StateFlow&lt;DevToolsUiState&gt; = _state.asStateFlow()</span>
+
+<span class="fc" id="L106">    private val _effects = Channel&lt;DevToolsEffect&gt;(Channel.BUFFERED)</span>
+<span class="fc" id="L107">    val effects: Flow&lt;DevToolsEffect&gt; = _effects.receiveAsFlow()</span>
+
+    private var mnemonicLoadJob: Job? = null
+    private var mnemonicImportJob: Job? = null
+    private var mnemonicImportBuffer: CharArray? = null
+    private var mnemonicImportBorrowerAdmitted = false
+    private var mnemonicLoadGeneration: Long = 0
+    private var mnemonicImportGeneration: Long = 0
+
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun onIntent(intent: DevToolsIntent) {
+<span class="fc" id="L118">        when (intent) {</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">            is DevToolsIntent.LoadMnemonic -&gt; loadMnemonic()</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">            is DevToolsIntent.ClearMnemonic -&gt; clearMnemonic()</span>
+<span class="fc bfc" id="L121" title="All 2 branches covered.">            is DevToolsIntent.DismissError -&gt; _state.update { it.copy(error = null) }</span>
+<span class="fc bfc" id="L122" title="All 2 branches covered.">            is DevToolsIntent.RecoverFromSeed -&gt; recoverFromSeed(intent.mnemonic)</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">            is DevToolsIntent.CopyToClipboard -&gt; {</span>
+<span class="fc" id="L124">                viewModelScope.launch {</span>
+<span class="fc" id="L125">                    _effects.send(DevToolsEffect.ShowSnackbar(&quot;Mnemonic clipboard export is disabled.&quot;))</span>
+<span class="fc" id="L126">                }</span>
+            }
+<span class="fc" id="L128">            is DevToolsIntent.BiometricError -&gt; handleBiometricError(intent.message)</span>
+        }
+<span class="fc" id="L130">    }</span>
+
+    /**
+     * T148c — Handles biometric authentication errors from the OS, including lockout
+     * ([android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT] and
+     * [android.hardware.biometrics.BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT_PERMANENT]).
+     *
+     * Clears mnemonic from state immediately regardless of error code. No retry is attempted.
+     */
+
+    private fun handleBiometricError(message: String) {
+<span class="fc" id="L141">        cancelMnemonicReveal()</span>
+<span class="fc" id="L142">        eraseRevealedMnemonic()</span>
+<span class="fc" id="L143">        Logger.w { &quot;Biometric error received&quot; }</span>
+<span class="fc" id="L144">        _state.update {</span>
+<span class="fc" id="L145">            it.copy(</span>
+<span class="fc" id="L146">                mnemonicWords = null,</span>
+<span class="fc" id="L147">                isMnemonicVisible = false,</span>
+<span class="fc" id="L148">                isLoading = false,</span>
+<span class="fc" id="L149">                error = message,</span>
+<span class="fc" id="L150">            )</span>
+        }
+<span class="fc" id="L152">    }</span>
+
+    /** Called from UI after biometric succeeds to show the mnemonic. */
+
+    private fun loadMnemonic() {
+<span class="fc" id="L157">        val generation = ++mnemonicLoadGeneration</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">        mnemonicLoadJob?.cancel()</span>
+<span class="fc" id="L159">        eraseRevealedMnemonic()</span>
+<span class="fc" id="L160">        _state.update { it.copy(isLoading = true, error = null) }</span>
+<span class="fc" id="L161">        mnemonicLoadJob =</span>
+<span class="fc" id="L162">            viewModelScope.launch {</span>
+<span class="fc" id="L163">                var ownedWords: CharArray? = null</span>
+<span class="fc" id="L164">                var transferred = false</span>
+<span class="fc" id="L165">                try {</span>
+<span class="fc" id="L166">                    masterSeedProvider.withSessionOwner(</span>
+<span class="fc" id="L167">                        initialize = false,</span>
+<span class="fc" id="L168">                        ownerKind = MasterSeedOwnerKind.FOREGROUND,</span>
+<span class="fc" id="L169">                    ) { _ -&gt;</span>
+<span class="fc" id="L170">                        ownedWords = masterSeedProvider.getMnemonic()</span>
+<span class="fc" id="L171">                        currentCoroutineContext().ensureActive()</span>
+<span class="pc bpc" id="L172" title="1 of 2 branches missed.">                        if (generation != mnemonicLoadGeneration) return@withSessionOwner</span>
+<span class="fc" id="L173">                        val words = ownedWords</span>
+<span class="fc bfc" id="L174" title="All 2 branches covered.">                        if (words != null) {</span>
+<span class="fc" id="L175">                            _state.update {</span>
+<span class="fc" id="L176">                                it.copy(mnemonicWords = words, isMnemonicVisible = true, isLoading = false)</span>
+                            }
+<span class="fc" id="L178">                            transferred = true</span>
+                            // Keep the foreground owner for the entire reveal lifetime. Hide,
+                            // replacement, disposal or a provider generation fence cancels this job.
+<span class="pc" id="L181">                            kotlinx.coroutines.awaitCancellation()</span>
+                        } else {
+<span class="fc" id="L183">                            _state.update {</span>
+<span class="fc" id="L184">                                it.copy(</span>
+<span class="fc" id="L185">                                    mnemonicWords = null,</span>
+<span class="fc" id="L186">                                    isMnemonicVisible = false,</span>
+<span class="fc" id="L187">                                    isLoading = false,</span>
+<span class="fc" id="L188">                                    error = &quot;Master seed not initialized. Launch the authenticator first.&quot;,</span>
+<span class="fc" id="L189">                                )</span>
+                            }
+                        }
+<span class="fc" id="L192">                    }</span>
+                } finally {
+<span class="fc bfc" id="L194" title="All 2 branches covered.">                    if (!transferred) {</span>
+<span class="pc bpc" id="L195" title="1 of 2 branches missed.">                        ownedWords?.fill('\u0000')</span>
+<span class="pc bpc" id="L196" title="1 of 2 branches missed.">                    } else if (!currentCoroutineContext().isActive) {</span>
+<span class="pc bpc" id="L197" title="1 of 2 branches missed.">                        ownedWords?.fill('\u0000')</span>
+<span class="fc" id="L198">                        _state.update { it.copy(mnemonicWords = null, isMnemonicVisible = false, isLoading = false) }</span>
+                    }
+<span class="fc bfc" id="L200" title="All 2 branches covered.">                    if (generation == mnemonicLoadGeneration) _state.update { it.copy(isLoading = false) }</span>
+                }
+<span class="fc" id="L202">            }</span>
+<span class="fc" id="L203">    }</span>
+
+    private fun clearMnemonic() {
+<span class="fc" id="L206">        cancelMnemonicReveal()</span>
+<span class="fc" id="L207">        eraseRevealedMnemonic()</span>
+<span class="fc" id="L208">        _state.update {</span>
+<span class="fc" id="L209">            it.copy(</span>
+<span class="fc" id="L210">                mnemonicWords = null,</span>
+<span class="fc" id="L211">                isMnemonicVisible = false,</span>
+<span class="fc" id="L212">                isLoading = false,</span>
+<span class="fc" id="L213">                isRecoverSuccessful = false,</span>
+<span class="fc" id="L214">                error = null,</span>
+<span class="fc" id="L215">            )</span>
+        }
+<span class="fc" id="L217">    }</span>
+
+    /**
+     * Validates the mnemonic word count, then delegates persistence to [MasterSeedProvider].
+     *
+     * Converts platform input words to an owned [CharArray]; the provider consumes and erases it.
+     *
+     * If a seed already existed, the user is warned that previous credentials are orphaned.
+     */
+
+    private fun recoverFromSeed(mnemonic: CharArray) {
+<span class="fc" id="L228">        val wordCount = countMnemonicWords(mnemonic)</span>
+<span class="fc bfc" id="L229" title="All 2 branches covered.">        if (wordCount != MNEMONIC_WORD_COUNT) {</span>
+<span class="fc" id="L230">            mnemonic.fill('\u0000')</span>
+<span class="fc" id="L231">            _state.update {</span>
+<span class="fc" id="L232">                it.copy(error = &quot;Invalid mnemonic: expected $MNEMONIC_WORD_COUNT words, got $wordCount.&quot;)</span>
+            }
+<span class="fc" id="L234">            return</span>
+        }
+<span class="fc" id="L236">        cancelMnemonicReveal()</span>
+<span class="fc" id="L237">        eraseRevealedMnemonic()</span>
+<span class="fc" id="L238">        _state.update { it.copy(mnemonicWords = null, isMnemonicVisible = false) }</span>
+<span class="fc" id="L239">        val generation = ++mnemonicImportGeneration</span>
+<span class="fc" id="L240">        val previousImportJob = mnemonicImportJob</span>
+<span class="fc bfc" id="L241" title="All 2 branches covered.">        previousImportJob?.cancel()</span>
+<span class="pc bpc" id="L242" title="1 of 4 branches missed.">        if (previousImportJob != null &amp;&amp; !mnemonicImportBorrowerAdmitted) {</span>
+<span class="nc bnc" id="L243" title="All 2 branches missed.">            mnemonicImportBuffer?.fill('\u0000')</span>
+<span class="nc" id="L244">            mnemonicImportBuffer = null</span>
+        }
+<span class="fc" id="L246">        mnemonicImportBorrowerAdmitted = false</span>
+<span class="fc" id="L247">        mnemonicImportBuffer = mnemonic</span>
+<span class="fc" id="L248">        val importJob =</span>
+<span class="fc" id="L249">            viewModelScope.launch {</span>
+<span class="fc" id="L250">                _state.update { it.copy(isLoading = true, error = null) }</span>
+<span class="fc" id="L251">                try {</span>
+<span class="fc" id="L252">                    mnemonicImportBorrowerAdmitted = true</span>
+<span class="fc" id="L253">                    val result = masterSeedProvider.importMnemonic(mnemonic)</span>
+
+<span class="fc" id="L255">                    val message =</span>
+<span class="fc" id="L256">                        when (result) {</span>
+<span class="pc bpc" id="L257" title="1 of 2 branches missed.">                            is ImportMnemonicResult.Created -&gt;</span>
+<span class="fc" id="L258">                                &quot;Mnemonic imported and persisted successfully.&quot;</span>
+<span class="nc" id="L259">                            is ImportMnemonicResult.Replaced -&gt;</span>
+<span class="nc" id="L260">                                &quot;⚠️ Existing seed overwritten. Re-registration required for previous credentials.&quot;</span>
+                        }
+<span class="fc" id="L262">                    _state.update { it.copy(isLoading = false, isRecoverSuccessful = true) }</span>
+<span class="fc" id="L263">                    _effects.send(DevToolsEffect.ShowSnackbar(message))</span>
+<span class="nc" id="L264">                } catch (_: IllegalArgumentException) {</span>
+<span class="nc" id="L265">                    Logger.e { &quot;Mnemonic recovery input was rejected&quot; }</span>
+<span class="nc" id="L266">                    _state.update { it.copy(isLoading = false, error = &quot;Recovery phrase is invalid.&quot;) }</span>
+<span class="nc" id="L267">                } catch (_: GeneralSecurityException) {</span>
+<span class="nc" id="L268">                    Logger.e { &quot;Mnemonic recovery security operation failed&quot; }</span>
+<span class="nc" id="L269">                    _state.update {</span>
+<span class="nc" id="L270">                        it.copy(</span>
+<span class="nc" id="L271">                            isLoading = false,</span>
+<span class="nc" id="L272">                            error = &quot;Security operation failed while importing the recovery phrase.&quot;,</span>
+<span class="nc" id="L273">                        )</span>
+                    }
+                } finally {
+<span class="fc" id="L276">                    mnemonic.fill('\u0000')</span>
+<span class="fc bfc" id="L277" title="All 2 branches covered.">                    if (mnemonicImportBuffer === mnemonic) mnemonicImportBuffer = null</span>
+<span class="fc bfc" id="L278" title="All 2 branches covered.">                    if (generation == mnemonicImportGeneration) _state.update { it.copy(isLoading = false) }</span>
+                }
+<span class="fc" id="L280">            }</span>
+        // A job cancelled before its dispatcher starts the body never enters the try/finally.
+        // Completion cleanup covers that queued-but-never-started ownership path as well.
+<span class="fc" id="L283">        importJob.invokeOnCompletion {</span>
+<span class="fc" id="L284">            mnemonic.fill('\u0000')</span>
+<span class="fc bfc" id="L285" title="All 2 branches covered.">            if (mnemonicImportBuffer === mnemonic) mnemonicImportBuffer = null</span>
+<span class="fc" id="L286">        }</span>
+<span class="fc" id="L287">        mnemonicImportJob = importJob</span>
+<span class="fc" id="L288">    }</span>
+
+    private fun eraseRevealedMnemonic() {
+<span class="pc bpc" id="L291" title="1 of 2 branches missed.">        _state.value.mnemonicWords?.fill('\u0000')</span>
+<span class="fc" id="L292">    }</span>
+
+    private fun cancelMnemonicReveal() {
+<span class="fc" id="L295">        mnemonicLoadGeneration += 1</span>
+<span class="fc bfc" id="L296" title="All 2 branches covered.">        mnemonicLoadJob?.cancel()</span>
+<span class="fc" id="L297">        mnemonicLoadJob = null</span>
+<span class="fc" id="L298">    }</span>
+
+    private fun countMnemonicWords(mnemonic: CharArray): Int {
+<span class="fc" id="L301">        var count = 0</span>
+<span class="fc" id="L302">        var inWord = false</span>
+<span class="fc bfc" id="L303" title="All 2 branches covered.">        for (character in mnemonic) {</span>
+<span class="fc bfc" id="L304" title="All 2 branches covered.">            if (character.isWhitespace()) {</span>
+<span class="fc" id="L305">                inWord = false</span>
+<span class="fc bfc" id="L306" title="All 2 branches covered.">            } else if (!inWord) {</span>
+<span class="fc" id="L307">                count += 1</span>
+<span class="fc" id="L308">                inWord = true</span>
+            }
+        }
+<span class="fc" id="L311">        return count</span>
+    }
+
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override fun onCleared() {
+<span class="fc" id="L316">        mnemonicLoadGeneration += 1</span>
+<span class="fc" id="L317">        mnemonicImportGeneration += 1</span>
+<span class="fc bfc" id="L318" title="All 2 branches covered.">        mnemonicLoadJob?.cancel()</span>
+<span class="fc bfc" id="L319" title="All 4 branches covered.">        if (!mnemonicImportBorrowerAdmitted) mnemonicImportBuffer?.fill('\u0000')</span>
+<span class="fc bfc" id="L320" title="All 2 branches covered.">        mnemonicImportJob?.cancel()</span>
+<span class="fc" id="L321">        eraseRevealedMnemonic()</span>
+<span class="fc" id="L322">        _state.update { it.copy(mnemonicWords = null, isMnemonicVisible = false, isLoading = false) }</span>
+<span class="fc" id="L323">        super.onCleared()</span>
+<span class="fc" id="L324">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

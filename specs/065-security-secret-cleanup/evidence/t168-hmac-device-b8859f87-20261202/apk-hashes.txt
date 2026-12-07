@@ -1,0 +1,8 @@
+candidate HmacSecretProcessor SHA-256: c7f2a3eeaa03d57a0d895c20bf0a098a07ad9d5be4eb9e490e5bea81ed966982
+temporary test overlay SHA-256: d9b0808456366dadf5d3d89259c24ca341758bb250b5db7c45de21c63dec0f09
+app/build/outputs/apk/heapAudit/app-heapAudit.apk	ff8c09b75aada2dc49cbef94ad9f27fe4b43bd6dc1067c55710a99511ee3b8c8	124565755 bytes
+app/build/outputs/apk/androidTest/heapAudit/app-heapAudit-androidTest.apk	6ebe887f5875714543f602066006f1133e2420c43006e74796872223f8959585	4171818 bytes
+app/build/outputs/apk/shrunkDebug/app-shrunkDebug.apk	ea409f3d04704fa9f9cfb669aa55b1141a9851d1aa2d3f5f56653fd8db634ed0	98235076 bytes
+app/build/outputs/apk/androidTest/shrunkDebug/app-shrunkDebug-androidTest.apk	96264b4ebd54bc093382677eeee77550071be90a37047b0b36408768568f43ae	2548539 bytes
+
+overlay source hash (evidence copy): d9b0808456366dadf5d3d89259c24ca341758bb250b5db7c45de21c63dec0f09

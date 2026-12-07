@@ -1,0 +1,68 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/D:/packages/gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+
+> Configure project :app
+WARNING: BuildType 'shrunkDebug' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+Add android.sync.suppressAgpWarnings=DEBUGGABLE_AND_MINIFIED_ENABLED to the gradle.properties file to suppress this warning.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :core:common:processAndroidMainManifest UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
+> Task :core:data:preDebugBuild UP-TO-DATE
+> Task :core:data:extractDeepLinksDebug
+> Task :core:database:preBuild UP-TO-DATE
+> Task :core:database:preDebugBuild UP-TO-DATE
+> Task :core:database:extractDeepLinksDebug
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :core:domain:processAndroidMainManifest UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :core:security:processAndroidMainManifest UP-TO-DATE
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :core:ui:preDebugBuild UP-TO-DATE
+> Task :core:ui:extractDeepLinksDebug
+> Task :core:data:processDebugManifest
+> Task :feature:authenticator:preBuild UP-TO-DATE
+> Task :feature:authenticator:preDebugBuild UP-TO-DATE
+> Task :core:database:processDebugManifest
+> Task :feature:authenticator:extractDeepLinksDebug
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :feature:fido2:processAndroidMainManifest UP-TO-DATE
+> Task :feature:onboarding:preBuild UP-TO-DATE
+> Task :feature:onboarding:preDebugBuild UP-TO-DATE
+> Task :feature:onboarding:extractDeepLinksDebug
+> Task :core:ui:processDebugManifest
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :feature:settings:preDebugBuild UP-TO-DATE
+> Task :feature:authenticator:processDebugManifest
+> Task :feature:settings:extractDeepLinksDebug
+> Task :feature:vault:preBuild UP-TO-DATE
+> Task :feature:vault:preDebugBuild UP-TO-DATE
+> Task :feature:onboarding:processDebugManifest
+> Task :feature:vault:extractDeepLinksDebug
+> Task :feature:settings:processDebugManifest
+> Task :feature:vault:processDebugManifest
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+
+[Incubating] Problems report is available at: file:///C:/t168-manifest/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2s
+22 actionable tasks: 18 executed, 4 up-to-date

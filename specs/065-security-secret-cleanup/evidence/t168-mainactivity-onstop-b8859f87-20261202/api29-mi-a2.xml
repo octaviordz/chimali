@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-02T10:10:51" hostname="localhost">
+  <testsuite name="com.chimali.MainActivityForegroundOwnerLifecycleTest" tests="1" failures="0" errors="0" skipped="0" time="46.951" timestamp="2026-12-02T10:10:51" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="stoppingMainActivityCancelsForegroundOwnerAndPreservesAuthenticatorOwner" classname="com.chimali.MainActivityForegroundOwnerLifecycleTest" time="46.951" />
+  </testsuite>
+</testsuites>

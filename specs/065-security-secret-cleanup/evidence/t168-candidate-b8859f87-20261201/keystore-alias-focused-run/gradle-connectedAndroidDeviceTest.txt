@@ -1,0 +1,192 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/D:/packages/gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+
+> Configure project :app
+WARNING: BuildType 'shrunkDebug' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+Add android.sync.suppressAgpWarnings=DEBUGGABLE_AND_MINIFIED_ENABLED to the gradle.properties file to suppress this warning.
+
+> Task :core:common:kmpPartiallyResolvedDependenciesChecker
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:common:kspAndroidMain UP-TO-DATE
+> Task :core:common:compileAndroidMain UP-TO-DATE
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :core:common:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:database:preBuild UP-TO-DATE
+> Task :core:database:preReleaseBuild UP-TO-DATE
+> Task :core:database:generateReleaseResources UP-TO-DATE
+> Task :core:database:packageReleaseResources UP-TO-DATE
+> Task :core:database:processReleaseNavigationResources UP-TO-DATE
+> Task :core:database:parseReleaseLocalResources UP-TO-DATE
+> Task :core:database:generateReleaseRFile UP-TO-DATE
+> Task :core:database:generateReleaseVaultDatabaseInterface UP-TO-DATE
+> Task :core:security:kmpPartiallyResolvedDependenciesChecker
+> Task :core:security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:security:kspAndroidMain UP-TO-DATE
+> Task :core:security:compileAndroidMain UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :core:security:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:database:compileReleaseKotlin UP-TO-DATE
+> Task :core:database:javaPreCompileRelease UP-TO-DATE
+> Task :core:database:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:database:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :core:domain:kmpPartiallyResolvedDependenciesChecker
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:domain:kspAndroidMain UP-TO-DATE
+> Task :core:domain:compileAndroidMain UP-TO-DATE
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :core:domain:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :core:ui:preReleaseBuild UP-TO-DATE
+> Task :core:ui:generateReleaseResources UP-TO-DATE
+> Task :core:ui:packageReleaseResources UP-TO-DATE
+> Task :core:ui:processReleaseNavigationResources UP-TO-DATE
+> Task :core:ui:parseReleaseLocalResources UP-TO-DATE
+> Task :core:ui:generateReleaseRFile UP-TO-DATE
+> Task :core:ui:compileReleaseKotlin UP-TO-DATE
+> Task :core:ui:javaPreCompileRelease UP-TO-DATE
+> Task :core:ui:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:ui:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:fido2:androidJar UP-TO-DATE
+> Task :feature:fido2:kmpPartiallyResolvedDependenciesChecker
+> Task :feature:fido2:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForCommonMain SKIPPED
+> Task :feature:fido2:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :feature:fido2:copyAndroidMainComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :feature:fido2:packageAndroidMainResources UP-TO-DATE
+> Task :feature:fido2:parseAndroidMainLocalResources UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainRFile UP-TO-DATE
+> Task :feature:fido2:generateCommonMainFido2DatabaseInterface UP-TO-DATE
+> Task :feature:fido2:generateComposeResClass SKIPPED
+> Task :feature:fido2:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :feature:fido2:kspAndroidMain UP-TO-DATE
+> Task :feature:fido2:compileAndroidMain UP-TO-DATE
+> Task :feature:fido2:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :feature:fido2:convertXmlValueResourcesForAndroidDeviceTest NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidDeviceTest NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidDeviceTest NO-SOURCE
+> Task :feature:fido2:copyAndroidDeviceTestComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :feature:fido2:preAndroidDeviceTestBuild UP-TO-DATE
+> Task :feature:fido2:generateAndroidDeviceTestResources UP-TO-DATE
+> Task :feature:fido2:packageAndroidDeviceTestResources UP-TO-DATE
+> Task :feature:fido2:processAndroidDeviceTestNavigationResources UP-TO-DATE
+> Task :feature:fido2:parseAndroidDeviceTestLocalResources UP-TO-DATE
+> Task :feature:fido2:generateAndroidDeviceTestRFile UP-TO-DATE
+> Task :feature:fido2:generateResourceAccessorsForAndroidDeviceTest SKIPPED
+> Task :feature:fido2:kspAndroidDeviceTest SKIPPED
+> Task :core:database:generateReleaseAssets UP-TO-DATE
+> Task :core:database:mergeReleaseAssets UP-TO-DATE
+> Task :core:ui:generateReleaseAssets UP-TO-DATE
+> Task :core:ui:mergeReleaseAssets UP-TO-DATE
+> Task :feature:fido2:generateAndroidDeviceTestAssets UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainAssets UP-TO-DATE
+> Task :feature:fido2:mergeAndroidMainAssets UP-TO-DATE
+> Task :feature:fido2:mergeAndroidDeviceTestAssets UP-TO-DATE
+> Task :feature:fido2:compressAndroidDeviceTestAssets UP-TO-DATE
+> Task :core:common:compressAndroidMainJavaRes UP-TO-DATE
+> Task :core:database:compressReleaseJavaRes UP-TO-DATE
+> Task :core:domain:compressAndroidMainJavaRes UP-TO-DATE
+> Task :core:security:compressAndroidMainJavaRes UP-TO-DATE
+> Task :core:ui:compressReleaseJavaRes UP-TO-DATE
+> Task :feature:fido2:generateAndroidDeviceTestJacocoPropertiesFile UP-TO-DATE
+> Task :feature:fido2:compressAndroidDeviceTestJavaRes UP-TO-DATE
+> Task :feature:fido2:compressAndroidMainJavaRes UP-TO-DATE
+> Task :feature:fido2:compileAndroidDeviceTest
+> Task :feature:fido2:mergeAndroidDeviceTestJavaResource UP-TO-DATE
+> Task :feature:fido2:checkAndroidDeviceTestDuplicateClasses UP-TO-DATE
+> Task :feature:fido2:desugarAndroidDeviceTestFileDependencies UP-TO-DATE
+> Task :feature:fido2:mergeExtDexAndroidDeviceTest UP-TO-DATE
+> Task :feature:fido2:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :core:domain:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :core:database:bundleLibRuntimeToDirRelease UP-TO-DATE
+> Task :core:ui:bundleLibRuntimeToDirRelease UP-TO-DATE
+> Task :core:security:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :core:common:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :core:database:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:fido2:mergeLibDexAndroidDeviceTest UP-TO-DATE
+> Task :core:database:compileReleaseLibraryResources UP-TO-DATE
+> Task :core:ui:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :core:ui:compileReleaseLibraryResources UP-TO-DATE
+> Task :core:common:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :core:database:writeReleaseAarMetadata UP-TO-DATE
+> Task :core:domain:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :core:security:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :core:ui:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:fido2:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :feature:fido2:checkAndroidDeviceTestAarMetadata UP-TO-DATE
+> Task :feature:fido2:mapAndroidDeviceTestSourceSetPaths UP-TO-DATE
+> Task :feature:fido2:compileAndroidDeviceTestNavigationResources UP-TO-DATE
+> Task :feature:fido2:mapAndroidMainSourceSetPaths UP-TO-DATE
+> Task :feature:fido2:compileAndroidMainLibraryResources UP-TO-DATE
+> Task :core:common:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :core:domain:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :core:security:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :feature:fido2:mergeAndroidDeviceTestResources UP-TO-DATE
+> Task :core:common:processAndroidMainManifest UP-TO-DATE
+> Task :core:database:extractDeepLinksRelease UP-TO-DATE
+> Task :core:database:processReleaseManifest UP-TO-DATE
+> Task :core:domain:processAndroidMainManifest UP-TO-DATE
+> Task :core:security:processAndroidMainManifest UP-TO-DATE
+> Task :core:ui:extractDeepLinksRelease UP-TO-DATE
+> Task :core:ui:processReleaseManifest UP-TO-DATE
+> Task :feature:fido2:processAndroidMainManifest UP-TO-DATE
+> Task :feature:fido2:mergeAndroidDeviceTestManifest UP-TO-DATE
+> Task :feature:fido2:processAndroidDeviceTestManifest UP-TO-DATE
+> Task :feature:fido2:processAndroidDeviceTestResources UP-TO-DATE
+> Task :feature:fido2:dexBuilderAndroidDeviceTest UP-TO-DATE
+> Task :feature:fido2:mergeProjectDexAndroidDeviceTest UP-TO-DATE
+> Task :core:common:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :core:common:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:common:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :core:database:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :core:database:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:database:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :core:domain:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :core:domain:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:domain:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :core:security:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :core:security:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:security:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :core:ui:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :core:ui:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:ui:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:fido2:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :feature:fido2:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :feature:fido2:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :feature:fido2:mergeAndroidDeviceTestJniLibFolders UP-TO-DATE
+> Task :feature:fido2:mergeAndroidDeviceTestNativeLibs UP-TO-DATE
+> Task :feature:fido2:stripAndroidDeviceTestDebugSymbols UP-TO-DATE
+> Task :feature:fido2:validateSigningAndroidDeviceTest UP-TO-DATE
+> Task :feature:fido2:writeAndroidDeviceTestSigningConfigVersions UP-TO-DATE
+> Task :feature:fido2:packageAndroidDeviceTest UP-TO-DATE
+> Task :feature:fido2:createAndroidDeviceTestApkListingFileRedirect UP-TO-DATE
+
+> Task :feature:fido2:connectedAndroidDeviceTest
+Running tests on devices: dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15, Mi A2 - 10
+
+[Incubating] Problems report is available at: file:///C:/TEMP/chimali-sec065-candidate-b8859f87-20261201/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 43s
+123 actionable tasks: 6 executed, 117 up-to-date

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="9" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-02T01:39:23" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" tests="7" failures="0" errors="0" skipped="0" time="11.083" timestamp="2026-12-02T01:39:23" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="foregroundOwnerCanEndWhileAuthenticatorOwnerKeepsWalletSessionAlive" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="3.144" />
+    <testcase name="replacingEncryptedWalletFencesAdmittedAndroidProviderOwner" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.796" />
+    <testcase name="androidProvidersGenerateAndVerifyAllSupportedCredentialSignatures" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="3.391" />
+    <testcase name="encryptedProjectionReplacementRollsBackEarlierDeletionWhenInsertFails" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="1.181" />
+    <testcase name="severeMemoryTrimLevelsFenceWalletOwnersAndPermitEncryptedReconstruction" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="1.199" />
+    <testcase name="emptyEncryptedRecoveryStoreInitializesAndReconstructsTheSameWalletAndDatabase" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="1.012" />
+    <testcase name="generationFenceDiscardsSynchronousP256DerivationResult" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.360" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.EncryptionWrapperAliasIsolationTest" tests="2" failures="0" errors="0" skipped="0" time="0.121" timestamp="2026-12-02T01:39:23" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="isolatedEncryptionFactoryRejectsProductionAndUnscopedAliases" classname="com.chimali.fido2.data.crypto.EncryptionWrapperAliasIsolationTest" time="0.008" />
+    <testcase name="preExistingDeviceTestAliasIsNotReusedOrDeleted" classname="com.chimali.fido2.data.crypto.EncryptionWrapperAliasIsolationTest" time="0.113" />
+  </testsuite>
+</testsuites>

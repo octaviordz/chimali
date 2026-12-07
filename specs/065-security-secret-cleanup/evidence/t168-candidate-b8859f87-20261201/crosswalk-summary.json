@@ -1,0 +1,11 @@
+{
+  "candidate_commit": "b8859f87c101eb07edc8a6412166fadab1ec0e35",
+  "candidate_tree": "21a4afea277fba8833bb51625c66d135eed7beea",
+  "rows": 347,
+  "source_changed": 0,
+  "source_unchanged": 347,
+  "source_removed": 0,
+  "reviewer_dispositions": "All blank; independent reassessment required",
+  "hash_method": "SHA-256 over raw git show bytes",
+  "local_ci": "Not rerun on refreshed candidate; no candidate-bound CI claim"
+}

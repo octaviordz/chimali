@@ -1,0 +1,155 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/D:/packages/gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Starting a Gradle Daemon, 7 stopped Daemons could not be reused, use --status for details
+
+> Configure project :app
+WARNING: BuildType 'shrunkDebug' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+Add android.sync.suppressAgpWarnings=DEBUGGABLE_AND_MINIFIED_ENABLED to the gradle.properties file to suppress this warning.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
+> Task :core:data:preReleaseBuild UP-TO-DATE
+> Task :core:data:extractDeepLinksRelease
+> Task :core:database:preBuild UP-TO-DATE
+> Task :core:database:preReleaseBuild UP-TO-DATE
+> Task :core:database:extractDeepLinksRelease
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :core:ui:preReleaseBuild UP-TO-DATE
+> Task :core:ui:extractDeepLinksRelease
+> Task :core:domain:processAndroidMainManifest
+> Task :core:database:processReleaseManifest
+> Task :core:data:processReleaseManifest
+> Task :feature:authenticator:preBuild UP-TO-DATE
+> Task :feature:authenticator:preReleaseBuild UP-TO-DATE
+> Task :core:common:processAndroidMainManifest
+> Task :core:security:processAndroidMainManifest
+> Task :feature:authenticator:extractDeepLinksRelease
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :core:ui:processReleaseManifest
+> Task :feature:onboarding:preBuild UP-TO-DATE
+> Task :feature:onboarding:preReleaseBuild UP-TO-DATE
+> Task :feature:authenticator:processReleaseManifest
+> Task :feature:onboarding:extractDeepLinksRelease
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :feature:settings:preReleaseBuild UP-TO-DATE
+> Task :feature:settings:extractDeepLinksRelease
+> Task :feature:fido2:processAndroidMainManifest
+> Task :feature:vault:preBuild UP-TO-DATE
+> Task :feature:vault:preReleaseBuild UP-TO-DATE
+> Task :feature:vault:extractDeepLinksRelease
+> Task :feature:onboarding:processReleaseManifest
+> Task :feature:settings:processReleaseManifest
+> Task :core:common:writeAndroidMainAarMetadata
+> Task :core:data:writeReleaseAarMetadata
+> Task :core:database:writeReleaseAarMetadata
+> Task :core:domain:writeAndroidMainAarMetadata
+> Task :core:security:writeAndroidMainAarMetadata
+> Task :feature:vault:processReleaseManifest
+> Task :core:ui:writeReleaseAarMetadata
+> Task :feature:authenticator:writeReleaseAarMetadata
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :feature:fido2:writeAndroidMainAarMetadata
+> Task :feature:onboarding:writeReleaseAarMetadata
+> Task :feature:settings:writeReleaseAarMetadata
+> Task :feature:vault:writeReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :core:common:generateAndroidMainEmptyResourceFiles
+> Task :core:data:processReleaseNavigationResources
+> Task :core:database:processReleaseNavigationResources
+> Task :app:checkReleaseAarMetadata
+> Task :core:domain:generateAndroidMainEmptyResourceFiles
+> Task :core:security:generateAndroidMainEmptyResourceFiles
+> Task :core:ui:processReleaseNavigationResources
+> Task :feature:authenticator:processReleaseNavigationResources
+> Task :feature:fido2:generateAndroidMainEmptyResourceFiles
+> Task :feature:onboarding:processReleaseNavigationResources
+> Task :feature:settings:processReleaseNavigationResources
+> Task :feature:vault:processReleaseNavigationResources
+> Task :app:processReleaseNavigationResources
+> Task :app:compileReleaseNavigationResources
+> Task :app:generateReleaseResources
+> Task :core:data:generateReleaseResources
+> Task :core:data:packageReleaseResources
+> Task :core:database:generateReleaseResources
+> Task :core:database:packageReleaseResources
+> Task :core:ui:generateReleaseResources
+> Task :core:ui:packageReleaseResources
+> Task :feature:authenticator:generateReleaseResources
+> Task :feature:authenticator:packageReleaseResources
+> Task :feature:fido2:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :feature:fido2:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :feature:fido2:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :feature:fido2:packageAndroidMainResources
+> Task :feature:onboarding:generateReleaseResources
+> Task :feature:onboarding:packageReleaseResources
+> Task :feature:settings:generateReleaseResources
+> Task :feature:settings:packageReleaseResources
+> Task :feature:vault:generateReleaseResources
+> Task :feature:vault:packageReleaseResources
+> Task :app:packageReleaseResources
+> Task :core:data:mapReleaseSourceSetPaths
+> Task :core:data:compileReleaseLibraryResources
+> Task :app:processReleaseManifestForPackage
+> Task :core:database:mapReleaseSourceSetPaths
+> Task :core:data:parseReleaseLocalResources
+> Task :app:parseReleaseLocalResources
+> Task :core:database:compileReleaseLibraryResources
+> Task :core:database:parseReleaseLocalResources
+> Task :core:ui:mapReleaseSourceSetPaths
+> Task :core:database:generateReleaseRFile
+> Task :core:ui:parseReleaseLocalResources
+> Task :feature:authenticator:mapReleaseSourceSetPaths
+> Task :core:data:generateReleaseRFile
+> Task :feature:authenticator:compileReleaseLibraryResources
+> Task :feature:authenticator:parseReleaseLocalResources
+> Task :feature:fido2:mapAndroidMainSourceSetPaths
+> Task :core:ui:generateReleaseRFile
+> Task :feature:fido2:compileAndroidMainLibraryResources
+> Task :core:ui:compileReleaseLibraryResources
+> Task :feature:authenticator:generateReleaseRFile
+> Task :feature:onboarding:mapReleaseSourceSetPaths
+> Task :feature:onboarding:compileReleaseLibraryResources
+> Task :feature:fido2:parseAndroidMainLocalResources
+> Task :feature:onboarding:parseReleaseLocalResources
+> Task :feature:settings:mapReleaseSourceSetPaths
+> Task :feature:settings:compileReleaseLibraryResources
+> Task :feature:fido2:generateAndroidMainRFile
+> Task :feature:onboarding:generateReleaseRFile
+> Task :feature:vault:mapReleaseSourceSetPaths
+> Task :feature:settings:parseReleaseLocalResources
+> Task :feature:vault:compileReleaseLibraryResources
+> Task :feature:vault:parseReleaseLocalResources
+> Task :feature:settings:generateReleaseRFile
+> Task :feature:vault:generateReleaseRFile
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseResources
+
+[Incubating] Problems report is available at: file:///C:/t168-manifest/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 20s
+102 actionable tasks: 102 executed

@@ -1,0 +1,11 @@
+WARNING: Running on Emulator
+    Benchmark is running on an emulator, which is not representative of
+    real user devices. Use a physical device to benchmark. Emulator
+    benchmark improvements might not carry over to a real user's
+    experience (or even regress real device performance).
+
+CredentialListScrollBenchmark_scrollCredentialList
+  frameCount           [min 109.0](file://CredentialListScrollBenchmark_scrollCredentialList_iter004_2026-12-02-10-55-48.perfetto-trace),   [median 119.0](file://CredentialListScrollBenchmark_scrollCredentialList_iter002_2026-12-02-10-54-59.perfetto-trace),   [max 154.0](file://CredentialListScrollBenchmark_scrollCredentialList_iter000_2026-12-02-10-54-11.perfetto-trace)
+  frameDurationCpuMs   P50    5.6,   P90   32.1,   P95   33.8,   P99   72.0
+  frameOverrunMs       P50   -9.5,   P90   19.6,   P95   21.5,   P99  194.6
+    Traces: Iteration [0](file://CredentialListScrollBenchmark_scrollCredentialList_iter000_2026-12-02-10-54-11.perfetto-trace) [1](file://CredentialListScrollBenchmark_scrollCredentialList_iter001_2026-12-02-10-54-35.perfetto-trace) [2](file://CredentialListScrollBenchmark_scrollCredentialList_iter002_2026-12-02-10-54-59.perfetto-trace) [3](file://CredentialListScrollBenchmark_scrollCredentialList_iter003_2026-12-02-10-55-24.perfetto-trace) [4](file://CredentialListScrollBenchmark_scrollCredentialList_iter004_2026-12-02-10-55-48.perfetto-trace)

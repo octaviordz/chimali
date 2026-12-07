@@ -1,0 +1,17 @@
+{
+  "candidate_commit": "b8859f87c101eb07edc8a6412166fadab1ec0e35",
+  "candidate_tree": "21a4afea277fba8833bb51625c66d135eed7beea",
+  "run_id": "8698d9e8-fd18-429c-9966-1e5715a0eae2",
+  "report_artifacts": 268,
+  "unique_test_suites": 302,
+  "review_rows": 347,
+  "rows_with_evidence_id_suite_name_match": 85,
+  "rows_without_name_match": 262,
+  "suite_links": 102,
+  "suite_index_rows": 302,
+  "suite_index_source_mapped_suites": 261,
+  "unique_candidate_test_sources": 64,
+  "rows_with_candidate_test_source_hashes": 84,
+  "mapping_method": "Exact suite simple-name token match within the row's historical evidence_ids; navigation evidence only, not assertion adequacy.",
+  "reviewer_fields_changed": false
+}

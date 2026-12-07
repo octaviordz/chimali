@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MainActivity.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali</a> &gt; <span class="el_source">MainActivity.kt</span></div><h1>MainActivity.kt</h1><pre class="source lang-java linenums">package com.chimali
+
+import android.Manifest
+import android.os.Build
+import android.os.Bundle
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
+import androidx.fragment.app.FragmentActivity
+import com.chimali.core.security.api.MasterSeedOwnerKind
+import com.chimali.core.security.api.MasterSeedProvider
+import com.chimali.navigation.AppNavGraph
+import org.koin.android.ext.android.inject
+
+private const val MAIN_ACTIVITY_TAG = &quot;Chimali:MainActivity&quot;
+
+/** Hosts the wallet UI and owns only foreground reveal/import session access. */
+<span class="fc" id="L21">class MainActivity : FragmentActivity() {</span>
+<span class="fc" id="L22">    private val masterSeedProvider: MasterSeedProvider by inject()</span>
+
+    private val requestPermissionLauncher =
+<span class="fc" id="L25">        registerForActivityResult(</span>
+<span class="fc" id="L26">            ActivityResultContracts.RequestMultiplePermissions(),</span>
+<span class="fc" id="L27">        ) { permissions -&gt;</span>
+<span class="nc" id="L28">            val allGranted = permissions.entries.all { it.value }</span>
+<span class="nc bnc" id="L29" title="All 2 branches missed.">            if (!allGranted) {</span>
+<span class="nc" id="L30">                logDeniedStartupPermissions(permissions)</span>
+            }
+<span class="nc" id="L32">        }</span>
+
+    /**
+     * Requests startup permissions and installs the app navigation content.
+     * @param savedInstanceState Android's restored state, if present.
+     */
+    override fun onCreate(savedInstanceState: Bundle?) {
+<span class="fc" id="L39">        super.onCreate(savedInstanceState)</span>
+
+        // T191a: Request mandatory permissions for Bluetooth HID functionality at startup.
+        // - Android 13+ (TIRAMISU, API 33): Requires 'Nearby Devices' + 'Notifications' for the foreground service.
+        // - Android 12 (S, API 31): Requires 'Nearby Devices' group only.
+<span class="pc bpc" id="L44" title="1 of 2 branches missed.">        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.TIRAMISU) {</span>
+<span class="fc" id="L45">            requestPermissionLauncher.launch(</span>
+                arrayOf(
+<span class="fc" id="L47">                    Manifest.permission.BLUETOOTH_ADVERTISE,</span>
+<span class="fc" id="L48">                    Manifest.permission.BLUETOOTH_CONNECT,</span>
+<span class="fc" id="L49">                    Manifest.permission.BLUETOOTH_SCAN,</span>
+<span class="fc" id="L50">                    Manifest.permission.POST_NOTIFICATIONS,</span>
+                ),
+            )
+<span class="nc bnc" id="L53" title="All 2 branches missed.">        } else if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.S) {</span>
+<span class="nc" id="L54">            requestPermissionLauncher.launch(</span>
+                arrayOf(
+<span class="nc" id="L56">                    Manifest.permission.BLUETOOTH_ADVERTISE,</span>
+<span class="nc" id="L57">                    Manifest.permission.BLUETOOTH_CONNECT,</span>
+<span class="nc" id="L58">                    Manifest.permission.BLUETOOTH_SCAN,</span>
+                ),
+            )
+        } else {
+            // Legacy permissions for Bluetooth and Location on older devices
+<span class="nc" id="L63">            requestPermissionLauncher.launch(</span>
+                arrayOf(
+<span class="nc" id="L65">                    Manifest.permission.BLUETOOTH,</span>
+<span class="nc" id="L66">                    Manifest.permission.ACCESS_FINE_LOCATION,</span>
+                ),
+            )
+        }
+
+<span class="fc" id="L71">        setContent {</span>
+<span class="fc" id="L72">            MaterialTheme {</span>
+<span class="fc" id="L73">                Surface(</span>
+<span class="fc" id="L74">                    modifier = Modifier.fillMaxSize(),</span>
+<span class="fc" id="L75">                    color = MaterialTheme.colorScheme.background,</span>
+<span class="fc" id="L76">                ) {</span>
+<span class="fc" id="L77">                    AppNavGraph(modifier = Modifier.fillMaxSize())</span>
+<span class="fc" id="L78">                }</span>
+<span class="fc" id="L79">            }</span>
+<span class="fc" id="L80">        }</span>
+<span class="fc" id="L81">    }</span>
+
+    /** Cancels foreground seed owners when the UI stops; active HID ceremonies retain their own owner. */
+    override fun onStop() {
+        // Foreground reveal/import owners end when the app is no longer visible. Active HID
+        // authenticator owners remain independently bounded to their admitted ceremony.
+<span class="fc" id="L87">        masterSeedProvider.cancelSessionOwners(MasterSeedOwnerKind.FOREGROUND)</span>
+<span class="fc" id="L88">        super.onStop()</span>
+<span class="fc" id="L89">    }</span>
+}
+
+<span class="nc" id="L92">internal fun logDeniedStartupPermissions(</span>
+    permissions: Map&lt;String, Boolean&gt;,
+<span class="nc" id="L94">    emitWarning: (tag: String, message: String) -&gt; Unit = { tag, message -&gt; android.util.Log.w(tag, message) },</span>
+) {
+<span class="fc bfc" id="L96" title="All 4 branches covered.">    if (permissions.values.any { !it }) {</span>
+<span class="fc" id="L97">        emitWarning(MAIN_ACTIVITY_TAG, &quot;Some startup permissions were denied at startup.&quot;)</span>
+    }
+<span class="fc" id="L99">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

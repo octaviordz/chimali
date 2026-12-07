@@ -15,8 +15,11 @@ function Get-ClipboardObservationCaseStatus {
 
     if ($Case -eq 'clipboard-replaced') {
         if (-not $AttemptObserved) { return 'Unverified (clipboard replacement; no cleanup outcome observed)' }
-        if ($Outcome -ne 'SkippedReplaced' -or $Observation -ne 'replaced') {
+        if ($Outcome -notin @('SkippedReplaced', 'SkippedOwnershipUnavailable') -or $Observation -ne 'replaced') {
             return 'Failed (replacement ownership skip was not independently confirmed)'
+        }
+        if ($Outcome -eq 'SkippedOwnershipUnavailable') {
+            return 'Passed with limitation (ownership unavailable; automatic cleanup skipped and replacement remained)'
         }
         return 'Passed (clipboard replacement detected; automatic cleanup skipped)'
     }
@@ -316,6 +319,8 @@ function Assert-ClipboardObservationClassificationCases {
         @{ Case = 'scheduled-attempt'; Outcome = 'ClearRejected'; Observation = 'marker-match'; AttemptObserved = $true; Expected = 'Observed' },
         @{ Case = 'scheduled-attempt'; Outcome = 'Interrupted'; Observation = 'marker-match'; AttemptObserved = $true; Expected = 'Observed' },
         @{ Case = 'clipboard-replaced'; Outcome = 'SkippedReplaced'; Observation = 'replaced'; AttemptObserved = $true; Expected = 'Passed' },
+        @{ Case = 'clipboard-replaced'; Outcome = 'SkippedOwnershipUnavailable'; Observation = 'replaced'; AttemptObserved = $true; Expected = 'Passed with limitation' },
+        @{ Case = 'clipboard-replaced'; Outcome = 'SkippedOwnershipUnavailable'; Observation = 'marker-match'; AttemptObserved = $true; Expected = 'Failed' },
         @{ Case = 'clipboard-replaced'; Outcome = 'ClearRejected'; Observation = 'replaced'; AttemptObserved = $true; Expected = 'Failed' },
         @{ Case = 'clipboard-replaced'; Outcome = 'SkippedReplaced'; Observation = 'marker-match'; AttemptObserved = $true; Expected = 'Failed' },
         @{ Case = 'app-switch'; Outcome = 'SkippedReplaced'; Observation = 'replaced'; AttemptObserved = $true; Expected = 'Passed' },

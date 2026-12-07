@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EntityMappers.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.data.mapper</a> &gt; <span class="el_source">EntityMappers.kt</span></div><h1>EntityMappers.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.data.mapper
+
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.common.result.DomainError
+import com.chimali.core.common.result.Outcome
+import com.chimali.core.domain.model.ConsentOperationType
+import com.chimali.core.domain.model.CredentialKeyDescriptor
+import com.chimali.core.domain.model.CredentialProtectionPolicy
+import com.chimali.core.domain.model.RelyingParty
+import com.chimali.core.domain.model.SensitiveText
+import com.chimali.core.domain.model.UserConsentRecord
+import com.chimali.core.domain.valueobject.CredentialId
+import com.chimali.fido2.data.crypto.PublicKeyDecoder
+import com.chimali.fido2.data.database.Passkey_credential as PasskeyCredentialEntity
+import com.chimali.fido2.data.database.Relying_party as RelyingPartyEntity
+import com.chimali.fido2.data.database.User_consent_record as UserConsentRecordEntity
+import com.chimali.fido2.data.service.CredentialMetadataProtectionService
+import com.chimali.fido2.domain.model.PasskeyCredential
+import com.chimali.fido2.domain.model.SensitiveCredentialText
+import com.chimali.fido2.domain.model.decodeSensitiveText
+import com.chimali.fido2.domain.util.matchesCredentialId
+import java.util.Base64
+import kotlinx.coroutines.CancellationException
+import kotlinx.datetime.Instant
+
+/** Reconstructs current records, containing malformed storage as a redacted typed error. */
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+fun PasskeyCredentialEntity.toDomainModel(
+    decoder: PublicKeyDecoder,
+    metadataProtectionService: CredentialMetadataProtectionService,
+): Outcome&lt;PasskeyCredential, DomainError.CryptoError&gt; =
+<span class="fc" id="L32">    toDomainModelWithTextDecoder(</span>
+<span class="fc" id="L33">        decoder,</span>
+<span class="fc" id="L34">        metadataProtectionService,</span>
+<span class="fc" id="L35">        textDecoder = SensitiveCredentialText::fromUtf8Bytes,</span>
+<span class="fc" id="L36">    )</span>
+
+/** Runs row hydration with the production text decoder, exposed internally for retained-owner verification. */
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L40">internal fun PasskeyCredentialEntity.toDomainModelWithTextDecoder(</span>
+    decoder: PublicKeyDecoder,
+    metadataProtectionService: CredentialMetadataProtectionService,
+<span class="fc" id="L43">    aaguidDecoder: (String) -&gt; ByteArray = Base64.getDecoder()::decode,</span>
+<span class="fc" id="L44">    credentialIdDecoder: (CredentialId) -&gt; ByteArray = CredentialId::toByteArray,</span>
+    successFactory: (PasskeyCredential) -&gt; Outcome&lt;PasskeyCredential, DomainError.CryptoError&gt; =
+<span class="fc" id="L46">        { credential -&gt; Outcome.Success(credential) },</span>
+    textDecoder: (ByteArray) -&gt; SensitiveCredentialText,
+): Outcome&lt;PasskeyCredential, DomainError.CryptoError&gt; =
+<span class="fc" id="L49">    try {</span>
+<span class="fc" id="L50">        mapCredentialRecord(</span>
+<span class="fc" id="L51">            decoder,</span>
+<span class="fc" id="L52">            metadataProtectionService,</span>
+<span class="fc" id="L53">            textDecoder,</span>
+<span class="fc" id="L54">            aaguidDecoder,</span>
+<span class="fc" id="L55">            credentialIdDecoder,</span>
+<span class="fc" id="L56">            successFactory,</span>
+        )
+<span class="fc" id="L58">    } catch (cancellation: CancellationException) {</span>
+<span class="fc" id="L59">        throw cancellation</span>
+<span class="fc" id="L60">    } catch (_: java.nio.charset.CharacterCodingException) {</span>
+<span class="fc" id="L61">        malformedCredentialRecord()</span>
+<span class="fc" id="L62">    } catch (_: IllegalArgumentException) {</span>
+<span class="fc" id="L63">        malformedCredentialRecord()</span>
+<span class="fc" id="L64">    } catch (_: IllegalStateException) {</span>
+<span class="fc" id="L65">        malformedCredentialRecord()</span>
+    } finally {
+<span class="fc" id="L67">        eraseSensitiveMetadata()</span>
+<span class="fc" id="L68">    }</span>
+
+/** Erases mutable identifying text, lookup-token and encrypted-metadata buffers owned by this row. */
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+fun PasskeyCredentialEntity.eraseSensitiveMetadata() {
+<span class="fc" id="L73">    rp_id.fill(0)</span>
+<span class="fc" id="L74">    rp_name.fill(0)</span>
+<span class="fc" id="L75">    user_display_name.fill(0)</span>
+<span class="fc" id="L76">    user_id.fill(0)</span>
+<span class="fc" id="L77">    user_name.fill(0)</span>
+<span class="fc bfc" id="L78" title="All 2 branches covered.">    rp_id_index?.fill(0)</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">    user_id_index?.fill(0)</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">    encrypted_metadata?.fill(0)</span>
+<span class="fc" id="L81">}</span>
+
+private fun malformedCredentialRecord(): Outcome.Error&lt;DomainError.CryptoError&gt; =
+<span class="fc" id="L84">    Outcome.Error(DomainError.CryptoError(&quot;Malformed credential record&quot;))</span>
+
+private fun requireAuditTimestampOrder(
+    createdAt: Long,
+    updatedAt: Long,
+    priorActivityAt: Long?,
+    recordLabel: String,
+) {
+<span class="fc bfc" id="L92" title="All 6 branches covered.">    if (updatedAt &lt; createdAt || (priorActivityAt != null &amp;&amp; updatedAt &lt; priorActivityAt)) {</span>
+<span class="fc" id="L93">        throw IllegalArgumentException(recordLabel)</span>
+    }
+<span class="fc" id="L95">}</span>
+
+private fun PasskeyCredentialEntity.mapCredentialRecord(
+    decoder: PublicKeyDecoder,
+    metadataProtectionService: CredentialMetadataProtectionService,
+    textDecoder: (ByteArray) -&gt; SensitiveCredentialText,
+    aaguidDecoder: (String) -&gt; ByteArray,
+    credentialIdDecoder: (CredentialId) -&gt; ByteArray,
+    successFactory: (PasskeyCredential) -&gt; Outcome&lt;PasskeyCredential, DomainError.CryptoError&gt;,
+): Outcome&lt;PasskeyCredential, DomainError.CryptoError&gt; {
+<span class="fc" id="L105">    requireAuditTimestampOrder(created_at, updated_at, last_used_at, &quot;Malformed credential record&quot;)</span>
+<span class="fc bfc" id="L106" title="All 4 branches covered.">    require(cose_algorithm == cose_algorithm.toInt().toLong()) { &quot;Invalid persisted algorithm value&quot; }</span>
+<span class="fc" id="L107">    val id = CredentialId.fromEncoded(this.id)</span>
+<span class="fc" id="L108">    val credentialId = CredentialId.fromEncoded(credential_id)</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">    require(id.matchesCredentialId(credentialId)) { &quot;Inconsistent stored credential identity&quot; }</span>
+<span class="fc" id="L110">    val descriptor = CredentialKeyDescriptor(credentialId, cose_algorithm.toInt(), derivation_profile)</span>
+<span class="fc" id="L111">    var rpId: SensitiveCredentialText? = null</span>
+<span class="fc" id="L112">    var userId: SensitiveCredentialText? = null</span>
+<span class="fc" id="L113">    var userName: SensitiveCredentialText? = null</span>
+<span class="fc" id="L114">    var userDisplayName: SensitiveCredentialText? = null</span>
+<span class="fc" id="L115">    var decodedAaguid: ByteArray? = null</span>
+<span class="fc" id="L116">    var decodedCredentialId: ByteArray? = null</span>
+<span class="fc" id="L117">    var constructedCredential: PasskeyCredential? = null</span>
+<span class="fc" id="L118">    var ownershipTransferred = false</span>
+<span class="fc" id="L119">    try {</span>
+<span class="fc" id="L120">        rpId = textDecoder(rp_id)</span>
+<span class="fc" id="L121">        userId = textDecoder(user_id)</span>
+<span class="fc" id="L122">        userName = textDecoder(user_name)</span>
+<span class="fc" id="L123">        userDisplayName = textDecoder(user_display_name)</span>
+<span class="fc" id="L124">        val metadata =</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">            this.encrypted_metadata?.let { encrypted -&gt;</span>
+<span class="fc" id="L126">                try {</span>
+<span class="pc bpc" id="L127" title="1 of 2 branches missed.">                    metadataProtectionService.decryptCredentialMetadata(encrypted, requireNotNull(rpId))</span>
+<span class="fc" id="L128">                } catch (cancellation: CancellationException) {</span>
+<span class="fc" id="L129">                    throw cancellation</span>
+<span class="fc" id="L130">                } catch (_: SecurityException) {</span>
+<span class="fc" id="L131">                    null</span>
+<span class="nc" id="L132">                } catch (_: IllegalArgumentException) {</span>
+<span class="nc" id="L133">                    null</span>
+<span class="fc" id="L134">                } catch (_: IllegalStateException) {</span>
+<span class="fc" id="L135">                    null</span>
+<span class="nc" id="L136">                } catch (_: java.nio.charset.CharacterCodingException) {</span>
+<span class="pc" id="L137">                    null</span>
+<span class="fc" id="L138">                }</span>
+            }
+<span class="fc bfc" id="L140" title="All 2 branches covered.">        metadata?.let {</span>
+<span class="fc" id="L141">            try {</span>
+<span class="pc bpc" id="L142" title="2 of 6 branches missed.">                require(it.matches(requireNotNull(rpId), requireNotNull(userId))) {</span>
+<span class="fc" id="L143">                    &quot;Inconsistent protected credential metadata&quot;</span>
+                }
+            } finally {
+<span class="fc" id="L146">                it.erase()</span>
+            }
+<span class="fc" id="L148">        }</span>
+
+<span class="fc" id="L150">        val decodedKey =</span>
+<span class="fc" id="L151">            when (val result = decoder.decodePublicKey(public_key, descriptor.coseAlgorithm)) {</span>
+<span class="fc bfc" id="L152" title="All 2 branches covered.">                is Outcome.Success -&gt; result.data</span>
+<span class="fc" id="L153">                is Outcome.Error -&gt; return malformedCredentialRecord()</span>
+            }
+<span class="fc" id="L155">        decodedAaguid = aaguidDecoder(aaguid)</span>
+<span class="fc" id="L156">        decodedCredentialId = credentialIdDecoder(credentialId)</span>
+<span class="fc" id="L157">        val credential =</span>
+<span class="fc" id="L158">            PasskeyCredential(</span>
+<span class="fc" id="L159">                id = id,</span>
+<span class="pc bpc" id="L160" title="1 of 2 branches missed.">                rpId = requireNotNull(rpId),</span>
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">                userId = requireNotNull(userId),</span>
+<span class="pc bpc" id="L162" title="1 of 2 branches missed.">                userName = requireNotNull(userName),</span>
+<span class="pc bpc" id="L163" title="1 of 2 branches missed.">                userDisplayName = requireNotNull(userDisplayName),</span>
+<span class="fc" id="L164">                publicKey = decodedKey,</span>
+<span class="fc" id="L165">                signCount = this.sign_count,</span>
+<span class="fc" id="L166">                createdAt = Instant.fromEpochMilliseconds(this.created_at),</span>
+                lastUsedAt =
+<span class="pc bpc" id="L168" title="2 of 4 branches missed.">                    this.last_used_at?.let { Instant.fromEpochMilliseconds(it) }</span>
+<span class="nc" id="L169">                        ?: Instant.fromEpochMilliseconds(this.created_at),</span>
+<span class="pc bpc" id="L170" title="1 of 2 branches missed.">                aaguid = requireNotNull(decodedAaguid),</span>
+<span class="pc bpc" id="L171" title="1 of 2 branches missed.">                credentialId = requireNotNull(decodedCredentialId),</span>
+<span class="fc" id="L172">                coseAlgorithm = descriptor.coseAlgorithm,</span>
+<span class="fc" id="L173">                derivationProfile = descriptor.derivationProfile,</span>
+<span class="fc" id="L174">                credProtectPolicy = CredentialProtectionPolicy.fromPersisted(this.cred_protect_policy),</span>
+<span class="fc" id="L175">                label = this.label,</span>
+            )
+<span class="fc" id="L177">        constructedCredential = credential</span>
+<span class="fc" id="L178">        val result = successFactory(credential)</span>
+<span class="fc" id="L179">        ownershipTransferred = true</span>
+<span class="fc" id="L180">        decodedAaguid = null</span>
+<span class="fc" id="L181">        decodedCredentialId = null</span>
+<span class="fc" id="L182">        rpId = null</span>
+<span class="fc" id="L183">        userId = null</span>
+<span class="fc" id="L184">        userName = null</span>
+<span class="fc" id="L185">        userDisplayName = null</span>
+<span class="fc" id="L186">        return result</span>
+    } finally {
+<span class="pc bpc" id="L188" title="1 of 4 branches missed.">        if (!ownershipTransferred) constructedCredential?.eraseSensitiveText()</span>
+<span class="fc bfc" id="L189" title="All 2 branches covered.">        decodedAaguid?.fill(0)</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">        decodedCredentialId?.fill(0)</span>
+<span class="pc bpc" id="L191" title="1 of 4 branches missed.">        rpId?.erase()</span>
+<span class="pc bpc" id="L192" title="1 of 4 branches missed.">        userId?.erase()</span>
+<span class="pc bpc" id="L193" title="1 of 4 branches missed.">        userName?.erase()</span>
+<span class="pc bpc" id="L194" title="1 of 4 branches missed.">        userDisplayName?.erase()</span>
+    }
+}
+
+/** Consumes the RP projection row's mutable bytes and transfers a validated text owner to its caller. */
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L200">fun RelyingPartyEntity.toDomainModel(): RelyingParty = toDomainModelWithTextDecoder(::decodeSensitiveText)</span>
+
+/** Consumes RP row bytes, exposing only the decoder seam needed to verify partial-construction cleanup. */
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+internal fun RelyingPartyEntity.toDomainModelWithTextDecoder(textDecoder: (ByteArray) -&gt; SensitiveText): RelyingParty {
+<span class="fc" id="L205">    var rpId: SensitiveText? = null</span>
+<span class="fc" id="L206">    var rpName: SensitiveText? = null</span>
+<span class="fc" id="L207">    try {</span>
+<span class="fc" id="L208">        requireAuditTimestampOrder(created_at, updated_at, last_used_at, &quot;Malformed relying-party record&quot;)</span>
+<span class="fc" id="L209">        rpId = textDecoder(id)</span>
+<span class="fc" id="L210">        rpName = textDecoder(name)</span>
+<span class="fc" id="L211">        return RelyingParty</span>
+<span class="fc" id="L212">            .fromOwnedText(</span>
+<span class="pc bpc" id="L213" title="1 of 2 branches missed.">                id = requireNotNull(rpId),</span>
+<span class="pc bpc" id="L214" title="1 of 2 branches missed.">                name = requireNotNull(rpName),</span>
+<span class="fc" id="L215">                iconUrl = icon_url,</span>
+<span class="fc" id="L216">                credentialCount = credential_count.toInt(),</span>
+<span class="fc" id="L217">                createdAt = Instant.fromEpochMilliseconds(created_at),</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">                lastUsedAt = last_used_at?.let { Instant.fromEpochMilliseconds(it) },</span>
+<span class="pc bpc" id="L219" title="1 of 2 branches missed.">                isBlocked = is_blocked &gt; 0L,</span>
+<span class="fc" id="L220">            ).also {</span>
+<span class="fc" id="L221">                rpId = null</span>
+<span class="fc" id="L222">                rpName = null</span>
+<span class="fc" id="L223">            }</span>
+<span class="fc" id="L224">    } catch (_: java.nio.charset.CharacterCodingException) {</span>
+<span class="fc" id="L225">        throw IllegalArgumentException(&quot;Malformed relying-party record&quot;)</span>
+    } finally {
+<span class="fc bfc" id="L227" title="All 2 branches covered.">        rpId?.erase()</span>
+<span class="pc bpc" id="L228" title="1 of 2 branches missed.">        rpName?.erase()</span>
+<span class="fc" id="L229">        eraseSensitiveMetadata()</span>
+    }
+}
+
+/** Erases RP row buffers after hydration, filtering or abandoned batch ownership. */
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+fun RelyingPartyEntity.eraseSensitiveMetadata() {
+<span class="fc" id="L236">    id.fill(0)</span>
+<span class="fc" id="L237">    name.fill(0)</span>
+<span class="fc bfc" id="L238" title="All 2 branches covered.">    encrypted_metadata?.fill(0)</span>
+<span class="fc" id="L239">}</span>
+
+/** Consumes consent row bytes and copies the RP into an independently erasable model. */
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+fun UserConsentRecordEntity.toDomainModel(): UserConsentRecord {
+<span class="fc" id="L244">    var rpId: SensitiveText? = null</span>
+<span class="fc" id="L245">    try {</span>
+<span class="fc" id="L246">        requireAuditTimestampOrder(created_at, updated_at, timestamp, &quot;Malformed consent record&quot;)</span>
+<span class="fc" id="L247">        val owner = decodeSensitiveText(rp_id)</span>
+<span class="fc" id="L248">        rpId = owner</span>
+<span class="fc" id="L249">        return UserConsentRecord.fromText(</span>
+<span class="fc" id="L250">            id = id,</span>
+<span class="fc" id="L251">            rpId = owner,</span>
+<span class="fc" id="L252">            operationType = ConsentOperationType.valueOf(operation_type),</span>
+<span class="pc bpc" id="L253" title="1 of 2 branches missed.">            credentialId = credential_id?.let { CredentialId.fromEncoded(it) },</span>
+<span class="fc" id="L254">            timestamp = Instant.fromEpochMilliseconds(timestamp),</span>
+<span class="pc bpc" id="L255" title="1 of 2 branches missed.">            isBiometricUsed = biometric_used &gt; 0L,</span>
+<span class="pc bpc" id="L256" title="1 of 2 branches missed.">            isPinUsed = pin_used &gt; 0L,</span>
+        )
+<span class="nc" id="L258">    } catch (_: java.nio.charset.CharacterCodingException) {</span>
+<span class="nc" id="L259">        throw IllegalArgumentException(&quot;Malformed consent record&quot;)</span>
+    } finally {
+<span class="fc bfc" id="L261" title="All 2 branches covered.">        rpId?.erase()</span>
+<span class="fc" id="L262">        eraseSensitiveMetadata()</span>
+    }
+}
+
+/** Erases a consent row's mutable RP association and lookup-token buffers after its last use. */
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+fun UserConsentRecordEntity.eraseSensitiveMetadata() {
+<span class="fc" id="L269">    rp_id.fill(0)</span>
+<span class="fc bfc" id="L270" title="All 2 branches covered.">    rp_id_index?.fill(0)</span>
+<span class="fc" id="L271">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

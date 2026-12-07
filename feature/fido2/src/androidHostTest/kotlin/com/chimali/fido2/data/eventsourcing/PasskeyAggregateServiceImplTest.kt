@@ -483,14 +483,16 @@ class PasskeyAggregateServiceImplTest {
                         coseAlgorithm = CredentialKeyDescriptor.COSE_ES256,
                         derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
                     ),
-                ).getOrThrow().eraseSensitiveMetadata()
+                ).getOrThrow()
+                .eraseSensitiveMetadata()
 
             repeat(19) { index ->
                 service
                     .execute(
                         aggregateId,
                         PasskeyCommand.Authenticate(aggregateId, (index + 1).toLong()),
-                    ).getOrThrow().eraseSensitiveMetadata()
+                    ).getOrThrow()
+                    .eraseSensitiveMetadata()
             }
 
             io.mockk.coVerify(exactly = 1) { snapshotRepository.save(EventKind.PASSKEY, any<Snapshot<PasskeyState>>()) }

@@ -1,0 +1,11 @@
+com.chimali.fido2.data.crypto.HmacSecretProcessor:
+    public static final java.lang.String EXTENSION_KEY
+    private static final int SALT_SIZE
+    public static final synthetic byte[] access$getDOMAIN_SEPARATOR$cp()
+    public static final synthetic com.chimali.core.security.api.MasterSeedProvider access$getMasterSeedProvider$p(com.chimali.fido2.data.crypto.HmacSecretProcessor)
+    public static final synthetic byte[] access$hmacSha256(com.chimali.fido2.data.crypto.HmacSecretProcessor,byte[],byte[])
+    public final java.util.Map buildAuthDataExtensions(byte[])
+    private final byte[] hmacSha256(byte[],byte[])
+    public final boolean isPresent(java.util.Map)
+    public final java.lang.Object process(java.lang.String,java.lang.Object,kotlin.coroutines.Continuation)
+com.chimali.fido2.data.crypto.PostQuantumCrypto:

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="3" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-02T11:40:11" hostname="localhost">
+  <testsuite name="com.chimali.security.HmacSecretProcessorDeviceTest" tests="3" failures="0" errors="0" skipped="0" time="0.070" timestamp="2026-12-02T11:40:11" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="processUsesAndroidJcaErasesOwnedSeedAndPreservesBorrowedSalt" classname="com.chimali.security.HmacSecretProcessorDeviceTest" time="0.043" />
+    <testcase name="unsupportedExtensionIsOmittedWithoutAcquiringSeed" classname="com.chimali.security.HmacSecretProcessorDeviceTest" time="0.007" />
+    <testcase name="discardedSessionOwnerResultIsErased" classname="com.chimali.security.HmacSecretProcessorDeviceTest" time="0.020" />
+  </testsuite>
+</testsuites>

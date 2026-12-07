@@ -1,0 +1,4 @@
+65809ad7581fbea91cb68dde5676b5f569f380337ca0282a85f05c63a624e6ab  clipboard-observation-b8859f87-api29-force-stop.json
+798cb83364db4cf421e3c9b071ad77e72f1b85a3781f3ffe603527c030698d24  clipboard-observation-b8859f87-api29-scheduled-attempt.json
+4a44a605042176bcb837ea3d0c991e36ca9b5cf8949579582bfbb9c85e1ee77d  independent-review-handoff.md
+ef35c3584693360a2538c918a8d7a19da7ffec16d623e1e134d61cc19fc8c873  README.md
