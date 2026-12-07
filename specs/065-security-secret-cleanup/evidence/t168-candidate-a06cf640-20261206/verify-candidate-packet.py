@@ -117,6 +117,13 @@ def main() -> int:
     if any(any(row.get(field, "").strip() for field in REVIEW_FIELDS) for row in rows):
         errors.append("reviewer-owned template cells must remain blank")
 
+    report_mappings = subprocess.run(
+        [sys.executable, str(PACKET / "refresh-current-report-mappings.py")],
+        capture_output=True, text=True, check=False,
+    )
+    if report_mappings.returncode != 0:
+        errors.append(f"candidate report mappings are stale or invalid: {report_mappings.stderr.strip() or report_mappings.stdout.strip()}")
+
     suite_name = "com.chimali.fido2.data.database.SensitiveSqlDelightQueriesTest"
     suite_path = PACKET / "candidate-run" / "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.database.SensitiveSqlDelightQueriesTest.xml"
     suite = ET.parse(suite_path).getroot()

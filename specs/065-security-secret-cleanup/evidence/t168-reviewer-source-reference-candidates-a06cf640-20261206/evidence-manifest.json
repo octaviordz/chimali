@@ -3,7 +3,7 @@
   "candidate_tree": "aeed8e59a53375f9da513773564584bb4ac2cd26",
   "capture_run_id": "4fb9a9c4-3022-42bf-a643-c39ee818afc4",
   "artifact_type": "exact-candidate source-reference navigation leads; no coverage conclusion",
-  "template_sha256": "28f0d0ac49690e0d2bc57bea016946cc1962ef42ea9f4157150629c9b329359d",
+  "template_sha256": "276efb4be59638ae248fa9ba8bbc368bdc6703e500164947d7e250c35642da7e",
   "template_rows": 348,
   "zero_suite_rows": 272,
   "prior_filename_crosswalk_rows": 54,

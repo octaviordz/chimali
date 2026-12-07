@@ -1,5 +1,6 @@
 import csv
 import hashlib
+import json
 import pathlib
 import subprocess
 import sys
@@ -74,8 +75,12 @@ def main() -> None:
     with (EVIDENCE / "t168-candidate-a06cf640-20261206" / "inventory-rationale-corrections.csv").open(encoding="utf-8-sig", newline="") as stream:
         rationale_corrections = list(csv.DictReader(stream))
     rationale_ids = {row["usage_id"] for row in rationale_corrections}
-    if set(packet_owned_diff_rows) != rationale_ids | set(source_changed):
-        raise ValueError("crosswalk does not match the audited a06 inventory corrections and source delta")
+    report_mapping_audit = json.loads((EVIDENCE / "t168-candidate-a06cf640-20261206" / "candidate-review-report-mapping-refresh.json").read_text(encoding="utf-8"))
+    report_mapping_ids = set(report_mapping_audit.get("current_mappings", {}))
+    if report_mapping_audit.get("candidate_commit") != "a06cf6400fae57c991cbf2a4be97ded66fce269f" or report_mapping_audit.get("reviewer_fields_changed") != 0:
+        raise ValueError("candidate report-mapping refresh identity or reviewer-field guarantee mismatch")
+    if set(packet_owned_diff_rows) != rationale_ids | set(source_changed) | report_mapping_ids:
+        raise ValueError("crosswalk does not match the audited inventory corrections, source delta, and report-mapping refresh")
     entries = {}
     for line in SUMS.read_text(encoding="ascii").splitlines():
         digest, name = line.split("  ", 1)
@@ -86,7 +91,7 @@ def main() -> None:
     for name, digest in entries.items():
         if sha((HERE / name).read_bytes()) != digest:
             raise ValueError(f"crosswalk checksum mismatch: {name}")
-    print("PASS: historical response hash, both candidate identities, all 348 rows, 29 packet-owned fields, 25 audited inventory corrections, current blank reviewer cells, no-transfer requirement, and crosswalk checksums")
+    print(f"PASS: historical response hash, both candidate identities, all 348 rows, {len(packet_owned_diff_rows)} changed packet rows, 25 inventory corrections, {len(report_mapping_ids)} current report mappings, current blank reviewer cells, no-transfer requirement, and crosswalk checksums")
 
 if __name__ == "__main__":
     try:

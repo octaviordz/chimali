@@ -2,6 +2,8 @@
 
 Review exact candidate `a06cf6400fae57c991cbf2a4be97ded66fce269f` (tree `aeed8e59a53375f9da513773564584bb4ac2cd26`) using this packet and the candidate Git commit. Verify `SHA256SUMS.txt`, the source inventory, capture manifest/artifact hashes, and the canonical decision before assessing claims.
 
+Before using the row mappings, run `python refresh-current-report-mappings.py`. It verifies all 76 populated suite mappings against exact a06 capture reports or the explicitly bound a06 diagnosticRelease reports, and checks candidate test-source hashes. These mappings show that a suite/report exists; they are not an assertion-adequacy decision. The packet verifier runs this check as well.
+
 Complete all five reviewer-owned columns in `t168-independent-review-response-template.csv` for the 348 usage rows. The prior `2456a225` response and all earlier candidate dispositions are historical context only and must not be transferred. Record a scoped assertion/evidence assessment and rationale for every row; leave unsupported or unobserved claims `Unresolved`.
 
 Focus on the candidate delta and new evidence:
