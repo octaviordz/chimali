@@ -16,6 +16,10 @@ Capture `4fb9a9c4-3022-42bf-a643-c39ee818afc4` ran on API 35 ATD under the pinne
 
 `clipboard-force-stop-api29-api35-20261206/` records exact-source `clipboardAudit` force-stop observations on the physical Mi A2/API 29 and API 35 ATD. Both runs waited past the 30-second deadline, verified timing, and observed the sensitive synthetic marker still present. The app emitted no terminal cleanup outcome, so automatic cleanup remains `Unverified`; the test observer then ownership-checked and cleared the synthetic marker. The audit packages were removed and absence was verified on both devices. Run `python clipboard-force-stop-api29-api35-20261206/verify-clipboard-force-stop.py` to verify source/build/collector bindings, records, cleanup receipt, hashes, and raw-output ACL. This is not proof of automatic cleanup after force-stop.
 
+## Direct FIDO diagnostic Logcat follow-up
+
+`diagnostic-logcat-api29-api35-20261207/` binds four direct `BaselineMeasurements` sink instrumentation results to this candidate: diagnosticDebug and diagnosticRelease each passed 1/1 on physical Mi A2/API 29 and API 35 ATD. The debug variant verified fixed diagnostic fields while synthetic packet markers were absent; the release-derived variant verified direct Logcat suppression. It uses devRelease signing and diagnostic-only R8 keep rules, so it does not establish production signing or production R8. Raw Logcat was excluded because it contains generated markers. Run `python diagnostic-logcat-api29-api35-20261207/verify-diagnostic-evidence.py` to verify source, build, report, APK and package-cleanup bindings. The results support independent reassessment of direct sink rows and the startup-warning rows; no reviewer disposition is pre-assigned.
+
 ## Candidate delta and review
 
 Compared with reviewed candidate `2456a225`, this candidate changes test code in `LeakCanaryMnemonicOwnerTest.kt` to exercise deletion through the real `VaultViewModel` and types the master-seed provider test fixture through its public interface. The source inventory remains 731 files / 637 usages. `crosswalk-summary.json` records one changed source mapping and two source paths removed from the candidate; the CSV contains 348 rows with all reviewer-owned fields blank. No prior candidate disposition carries forward.
@@ -30,6 +34,7 @@ Run these from this directory:
 2. `python verify-candidate-source-inventory.py`
 3. `python heap-vaultviewmodel-delete-a06cf640-20261206/verify-heap-followup.py`
 4. `python clipboard-force-stop-api29-api35-20261206/verify-clipboard-force-stop.py`
+5. `python diagnostic-logcat-api29-api35-20261207/verify-diagnostic-evidence.py`
 
 The heap verifier requires access to the restricted raw path. `SHA256SUMS.txt` covers every packet file except itself. `t168-candidate-source-inventory-a06cf640.json` binds the source paths and hashes to the exact candidate commit.
 

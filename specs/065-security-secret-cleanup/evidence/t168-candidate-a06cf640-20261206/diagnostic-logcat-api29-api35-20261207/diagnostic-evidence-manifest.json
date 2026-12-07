@@ -1,0 +1,198 @@
+{
+  "schema": "chimali.t168.diagnostic-direct-sink-followup.v1",
+  "candidate": {
+    "commit": "a06cf6400fae57c991cbf2a4be97ded66fce269f",
+    "tree": "aeed8e59a53375f9da513773564584bb4ac2cd26"
+  },
+  "build": {
+    "commit": "88eeb2ccd80fdecd1dadd510e06dc83fbd7a9175",
+    "tree": "7b5acc429cd13185dd30e3a4a0ec50459343b3e7",
+    "candidateProductSourceDelta": "none under app/, core/, feature/ between candidate and build commit",
+    "variants": [
+      "diagnosticDebug",
+      "diagnosticRelease"
+    ],
+    "apkArtifactsNotIncluded": true,
+    "apkSha256": {
+      "diagnosticDebug:target": {
+        "path": "app/build/outputs/apk/diagnosticDebug/app-diagnosticDebug.apk",
+        "sha256": "e7af7eb1775be80dc39ed31ab617ff2f7133b33b35de57174a56f0c832c814d1",
+        "bytes": 124565656
+      },
+      "diagnosticDebug:androidTest": {
+        "path": "app/build/outputs/apk/androidTest/diagnosticDebug/app-diagnosticDebug-androidTest.apk",
+        "sha256": "5f422ed3c2cc2f3d2762fe8e1fd3e73b26d7e3119aa1808a22bcfd63dac42509",
+        "bytes": 4202382
+      },
+      "diagnosticRelease:target": {
+        "path": "app/build/outputs/apk/diagnosticRelease/app-diagnosticRelease.apk",
+        "sha256": "f293359908451017cf7c57eba953e7eb3a917066885a37fa49cf2d10bf8843d6",
+        "bytes": 62925168
+      },
+      "diagnosticRelease:androidTest": {
+        "path": "app/build/outputs/apk/androidTest/diagnosticRelease/app-diagnosticRelease-androidTest.apk",
+        "sha256": "25bd3a969e9433c3054da337da4b02d1be129ba1fe5fdd42ae73be3db924624a",
+        "bytes": 3169804
+      }
+    }
+  },
+  "sourceBindings": {
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/BaselineMeasurements.kt": "9f56c17a105a83799f559909b90248981d87cc47a625a923343b1dd0f081f840",
+    "app/src/androidTestDiagnosticDebug/kotlin/com/chimali/security/DirectFidoPerformanceLogcatPrivacyTest.kt": "908ed1cf86fef7bc1d25be268d7d55c124626cf60ef0f49112dfb030aa17b31f",
+    "app/src/androidTestDiagnosticRelease/kotlin/com/chimali/security/DirectFidoPerformanceLogcatPrivacyTest.kt": "56a11542acb7513b96f22c8baa65877c135d8fb50b382b3417c3d7d153917d0e",
+    "app/build.gradle.kts": "fe3060c492969a96ea0f162336a83d0e22a0a3739c755f80c61db62c8c33a31a",
+    "app/proguard-rules-diagnostic-probe.pro": "a9c65913a980f263ceb835da89563402c0ddba85675bcbdc5a2c660d171d2721",
+    "app/src/main/kotlin/com/chimali/MainActivity.kt": "62059b98d1b86964d582004252c348fae220f7e60dca742e5296e8241a05ac9e",
+    "app/src/androidTest/kotlin/com/chimali/security/MainActivityPermissionDiagnosticInstrumentedTest.kt": "624845a7c5933183aeb142d14662864a4928e63792f520f479463b584a3f95f9"
+  },
+  "tests": [
+    {
+      "variant": "diagnosticDebug",
+      "device": "api29-mia2",
+      "serial": "2ac6876",
+      "apiLevel": 29,
+      "model": "Mi A2",
+      "report": "diagnosticDebug-api29-mia2.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethod": "directPerformanceLogcatSinkEmitsOnlyFixedOperationAndTimingFields",
+      "reportSha256": "889e4121aafb9b1c0af506470bd7def25c74a8cd6fb6caa7c8e1a401ec61a398"
+    },
+    {
+      "variant": "diagnosticDebug",
+      "device": "api35-atd",
+      "serial": "emulator-5554",
+      "apiLevel": 35,
+      "model": "Android ATD built for x86_64",
+      "report": "diagnosticDebug-api35-atd.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethod": "directPerformanceLogcatSinkEmitsOnlyFixedOperationAndTimingFields",
+      "reportSha256": "cf743406deaf37f2a89c4c7c98fa84f633d8aab0edda51fb62306b1203b7997e"
+    },
+    {
+      "variant": "diagnosticRelease",
+      "device": "api29-mia2",
+      "serial": "2ac6876",
+      "apiLevel": 29,
+      "model": "Mi A2",
+      "report": "diagnosticRelease-api29-mia2.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethod": "diagnosticReleaseSuppressesDirectPerformanceLogcat",
+      "reportSha256": "23a99db3c5505b3d09368bc08aa442f4d67c9f72666f969e8d88054ddc7b84ca"
+    },
+    {
+      "variant": "diagnosticRelease",
+      "device": "api35-atd",
+      "serial": "emulator-5554",
+      "apiLevel": 35,
+      "model": "Android ATD built for x86_64",
+      "report": "diagnosticRelease-api35-atd.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethod": "diagnosticReleaseSuppressesDirectPerformanceLogcat",
+      "reportSha256": "3c3518304c46f0a40dfd4be75ea54e8ffbbfbec4050e29271bac63d339a1569b"
+    },
+    {
+      "variant": "diagnosticDebug",
+      "device": "api29-mia2",
+      "serial": "2ac6876",
+      "apiLevel": 29,
+      "model": "Mi A2",
+      "report": "diagnosticDebug-permission-api29-mia2.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethod": "deniedPermissionWarningOmitsSyntheticKeyFromLogcat",
+      "reportSha256": "f4d692b86cc4865e53cf28abd9d556bb21f0f403bda09bb975339b0dd066b303"
+    },
+    {
+      "variant": "diagnosticDebug",
+      "device": "api35-atd",
+      "serial": "emulator-5554",
+      "apiLevel": 35,
+      "model": "Android ATD built for x86_64",
+      "report": "diagnosticDebug-permission-api35-atd.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethod": "deniedPermissionWarningOmitsSyntheticKeyFromLogcat",
+      "reportSha256": "2f572174fa466335c2415a991079a795f6c0db4a5f825100fcf1845451f1ce03"
+    }
+  ],
+  "deviceCleanup": [
+    {
+      "serial": "2ac6876",
+      "device": "api29-mia2",
+      "apiLevel": 29,
+      "packages": [
+        {
+          "package": "com.chimali.diagnosticdebug",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        },
+        {
+          "package": "com.chimali.diagnosticdebug.test",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        },
+        {
+          "package": "com.chimali.diagnosticrelease",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        },
+        {
+          "package": "com.chimali.diagnosticrelease.test",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        }
+      ]
+    },
+    {
+      "serial": "emulator-5554",
+      "device": "api35-atd",
+      "apiLevel": 35,
+      "packages": [
+        {
+          "package": "com.chimali.diagnosticdebug",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        },
+        {
+          "package": "com.chimali.diagnosticdebug.test",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        },
+        {
+          "package": "com.chimali.diagnosticrelease",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        },
+        {
+          "package": "com.chimali.diagnosticrelease.test",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        }
+      ]
+    }
+  ],
+  "deviceCleanupVerified": true,
+  "limitations": [
+    "Synthetic packet markers only; raw Logcat files are intentionally excluded because they contain generated marker strings.",
+    "diagnosticDebug is debuggable and establishes only the debug sink behavior.",
+    "diagnosticRelease is devRelease-signed and uses the diagnostic-only R8 seam; it is not production signing or an unmodified production R8 result.",
+    "These four direct-sink cases do not establish other diagnostic destinations, startup/fallback paths, iOS, or overall T168 acceptance.",
+    "The startup permission warning test exercises the fixed-message logging helper directly with a synthetic permission name; it does not simulate every Android permission callback or all startup/error paths."
+  ]
+}

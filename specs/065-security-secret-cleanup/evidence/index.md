@@ -1706,3 +1706,8 @@ Exact-candidate force-stop observations are in `t168-candidate-a06cf640-20261206
 ### T168 candidate 2456a225 independent review response — 2026-12-06
 
 The reviewer response is stored separately at `t168-independent-review-response-2456a225-20261206/`. Local verification confirms all three SHA-256 entries, 348 matching usage IDs, all five reviewer fields populated, and all 29 packet-owned columns unchanged. The disposition is Pending / not approved for integration or release: 142 Accepted with limitations and 206 Unresolved. This review is specific to candidate `2456a225`; it does not transfer to the refreshed `a06cf640` candidate.
+
+
+### T168 candidate a06cf640 direct diagnostic Logcat follow-up — 2026-12-07
+
+`evidence/t168-candidate-a06cf640-20261206/diagnostic-logcat-api29-api35-20261207/` records four passing candidate-bound instrumentation runs: diagnosticDebug and diagnosticRelease direct FIDO Logcat tests passed 1/1 on Mi A2/API 29 and API 35 ATD. The supplement verifier binds candidate sources/build outputs, checks JUnit XMLs and confirms audit package absence. It excludes raw Logcat and retains devRelease signing / diagnostic R8 seam limits. Results are evidence for independent row reassessment only; dispositions remain reviewer-owned.
