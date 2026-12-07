@@ -6,6 +6,19 @@ import org.junit.Test
 
 class PayloadCopyOwnershipTest {
     @Test
+    fun customFieldClearMemoryWipesOwnedArrays() {
+        val name = "synthetic field".toCharArray()
+        val value = "synthetic field value".toCharArray()
+        val field = CustomField(name, value, isConcealed = true)
+
+        field.clearMemory()
+        field.clearMemory()
+
+        assertArrayEquals(CharArray(name.size), name)
+        assertArrayEquals(CharArray(value.size), value)
+    }
+
+    @Test
     fun customFieldCopyDoesNotShareUnchangedSecretArray() {
         val original = CustomField("field".toCharArray(), "secret-value".toCharArray(), isConcealed = true)
         val edited = original.copy(name = "renamed".toCharArray())
@@ -83,5 +96,82 @@ class PayloadCopyOwnershipTest {
         assertArrayEquals("c-notes".toCharArray(), cardCopy.notes)
         assertArrayEquals("c-name".toCharArray(), cardCustomField.name)
         assertArrayEquals("c-value".toCharArray(), cardCustomField.value)
+    }
+
+    @Test
+    fun passwordPayloadClearMemoryWipesEveryOwnedArrayAndNestedField() {
+        val title = "synthetic password title".toCharArray()
+        val username = "synthetic username".toCharArray()
+        val password = "synthetic password".toCharArray()
+        val uri = "https://synthetic.invalid".toCharArray()
+        val notes = "synthetic notes".toCharArray()
+        val fieldName = "synthetic custom name".toCharArray()
+        val fieldValue = "synthetic custom value".toCharArray()
+        val payload =
+            PasswordPayload(
+                title = title,
+                username = username,
+                password = password,
+                uri = uri,
+                notes = notes,
+                customFields = listOf(CustomField(fieldName, fieldValue, isConcealed = true)),
+            )
+
+        payload.clearMemory()
+        payload.clearMemory()
+
+        listOf(title, username, password, uri, notes, fieldName, fieldValue).forEach {
+            assertArrayEquals(CharArray(it.size), it)
+        }
+    }
+
+    @Test
+    fun secureNotePayloadClearMemoryWipesEveryOwnedArrayAndNestedField() {
+        val title = "synthetic note title".toCharArray()
+        val content = "synthetic note content".toCharArray()
+        val fieldName = "synthetic custom name".toCharArray()
+        val fieldValue = "synthetic custom value".toCharArray()
+        val payload =
+            SecureNotePayload(
+                title = title,
+                content = content,
+                customFields = listOf(CustomField(fieldName, fieldValue, isConcealed = false)),
+            )
+
+        payload.clearMemory()
+        payload.clearMemory()
+
+        listOf(title, content, fieldName, fieldValue).forEach {
+            assertArrayEquals(CharArray(it.size), it)
+        }
+    }
+
+    @Test
+    fun creditCardPayloadClearMemoryWipesEveryOwnedArrayAndNestedField() {
+        val title = "synthetic card title".toCharArray()
+        val cardholder = "synthetic cardholder".toCharArray()
+        val number = "0000111122223333".toCharArray()
+        val expiration = "01/30".toCharArray()
+        val cvv = "999".toCharArray()
+        val notes = "synthetic card notes".toCharArray()
+        val fieldName = "synthetic custom name".toCharArray()
+        val fieldValue = "synthetic custom value".toCharArray()
+        val payload =
+            CreditCardPayload(
+                title = title,
+                cardholderName = cardholder,
+                cardNumber = number,
+                expirationDate = expiration,
+                cvv = cvv,
+                notes = notes,
+                customFields = listOf(CustomField(fieldName, fieldValue, isConcealed = true)),
+            )
+
+        payload.clearMemory()
+        payload.clearMemory()
+
+        listOf(title, cardholder, number, expiration, cvv, notes, fieldName, fieldValue).forEach {
+            assertArrayEquals(CharArray(it.size), it)
+        }
     }
 }
