@@ -1,0 +1,100 @@
+{
+  "schema": "chimali.t168.wallet-trim-followup.v1",
+  "candidate": {
+    "commit": "a06cf6400fae57c991cbf2a4be97ded66fce269f",
+    "tree": "aeed8e59a53375f9da513773564584bb4ac2cd26"
+  },
+  "build": {
+    "commit": "a3bb6cc0f005cb05b93637826412a197c641629c",
+    "tree": "8f5476a08b8ecac9e0fa93dce23de53eff18ed61",
+    "candidateProductSourceDelta": "none under app/, core/, feature/ between candidate and build commit",
+    "variant": "diagnosticDebug",
+    "targetApk": {
+      "path": "app/build/outputs/apk/diagnosticDebug/app-diagnosticDebug.apk",
+      "sha256": "e7af7eb1775be80dc39ed31ab617ff2f7133b33b35de57174a56f0c832c814d1",
+      "bytes": 124565656
+    },
+    "androidTestApk": {
+      "path": "app/build/outputs/apk/androidTest/diagnosticDebug/app-diagnosticDebug-androidTest.apk",
+      "sha256": "5f422ed3c2cc2f3d2762fe8e1fd3e73b26d7e3119aa1808a22bcfd63dac42509",
+      "bytes": 4202382
+    }
+  },
+  "sourceBindings": {
+    "app/src/main/kotlin/com/chimali/ChimaliApplication.kt": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c",
+    "app/src/androidTest/kotlin/com/chimali/WalletSessionMemoryPressureCallbackTest.kt": "082ff9d0ca8c046345a7c97e1a7e643bccf144f9191cf7e52e357691d49fd2f8",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletSessionMemoryPressure.kt": "6e18edde3c57258d3dd433a813fdc6d7dac5b4ea7712d930abde376f89d04ccb",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt": "987ee0baa4ff9d2ade6285dd6e4152507bae1835ee55e0e3221fd72d4434f57e",
+    "app/build.gradle.kts": "fe3060c492969a96ea0f162336a83d0e22a0a3739c755f80c61db62c8c33a31a"
+  },
+  "tests": [
+    {
+      "device": "api29-mia2",
+      "serial": "2ac6876",
+      "apiLevel": 29,
+      "model": "Mi A2",
+      "report": "wallet-trim-api29-mia2.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethod": "severeAndroidTrimCallbacksFenceTheProductionWalletGeneration",
+      "reportSha256": "06600cbeaec85b35157ceeab197f33aaf4921ee59efa7bc4658190b1049c839b"
+    },
+    {
+      "device": "api35-atd",
+      "serial": "emulator-5554",
+      "apiLevel": 35,
+      "model": "Android ATD built for x86_64",
+      "report": "wallet-trim-api35-atd.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testMethod": "severeAndroidTrimCallbacksFenceTheProductionWalletGeneration",
+      "reportSha256": "d93aff877402bd0f900c5836db005f54ecd5373ec0a20d83144779b61c35f812"
+    }
+  ],
+  "packageCleanup": [
+    {
+      "serial": "2ac6876",
+      "device": "api29-mia2",
+      "apiLevel": 29,
+      "packages": [
+        {
+          "package": "com.chimali.diagnosticdebug",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        },
+        {
+          "package": "com.chimali.diagnosticdebug.test",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        }
+      ]
+    },
+    {
+      "serial": "emulator-5554",
+      "device": "api35-atd",
+      "apiLevel": 35,
+      "packages": [
+        {
+          "package": "com.chimali.diagnosticdebug",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        },
+        {
+          "package": "com.chimali.diagnosticdebug.test",
+          "pmPathAbsent": true,
+          "pmListAbsent": true
+        }
+      ]
+    }
+  ],
+  "packageCleanupVerified": true,
+  "limitations": [
+    "The test invokes ChimaliApplication.onTrimMemory directly with synthetic ComponentCallbacks2 severity constants; it does not establish that Android delivered a trim callback under real memory pressure.",
+    "The asserted session-generation increment verifies callback fencing only; it does not prove seed/key bytes are absent from managed/native/provider heaps or physical memory.",
+    "diagnosticDebug is debuggable and is not production signing or R8 evidence."
+  ]
+}

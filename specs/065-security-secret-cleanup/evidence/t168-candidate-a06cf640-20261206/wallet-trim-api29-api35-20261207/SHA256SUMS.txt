@@ -1,0 +1,5 @@
+36f94573f566c3a279f28eee658729293fb7ce3accabfe7d5df8b2b95e2f40cd  README.md
+45dbe7e8d0501a9d8f2093d8d5d75f22b4a09164cdc6ac0bbbda4fac654e8622  verify-wallet-trim-evidence.py
+06600cbeaec85b35157ceeab197f33aaf4921ee59efa7bc4658190b1049c839b  wallet-trim-api29-mia2.xml
+d93aff877402bd0f900c5836db005f54ecd5373ec0a20d83144779b61c35f812  wallet-trim-api35-atd.xml
+e00d3625e6043acc1c32eb90dda7532f3d5e0afab6e8463cb9ce7b042ce7f92d  wallet-trim-evidence-manifest.json
