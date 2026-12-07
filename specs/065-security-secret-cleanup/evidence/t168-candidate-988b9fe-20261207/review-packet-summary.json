@@ -1,0 +1,38 @@
+{
+  "candidate_commit": "988b9fe032a6768fef5ac8927bd9c252ef607290",
+  "candidate_tree": "c7637c4cf8b6385edd2fce60ede0bab5e2f76ebd",
+  "prior_reviewed_candidate": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "capture_run_id": "0bb58303-324b-4ef6-92af-4e2a52ccf4ee",
+  "trusted_harness_commit": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+  "trusted_harness_tree": "324b3a72d6701e425d8b827b458e393de64abfd4",
+  "review_rows": 348,
+  "previous_disposition": {
+    "accepted_with_limitations": 196,
+    "unresolved": 152,
+    "overall": "Pending"
+  },
+  "candidate_delta_paths": [
+    "core/common/src/main/proto/user_preferences.proto",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt",
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/result/DomainError.kt",
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/result/Outcome.kt",
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/result/DomainErrorPrivacyTest.kt",
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/result/FunctionalCatchingPrivacyTest.kt"
+  ],
+  "candidate_delta_usage_ids": [
+    "U-CONSENT-USECASE-001",
+    "U-CORE-DOMAIN-ERROR-MODEL-001",
+    "U-CORE-FUNCTIONAL-CATCHING-001",
+    "U-CORE-OUTCOME-ERROR-CAUSE-001",
+    "U-PREF-PROTO-SEED-001"
+  ],
+  "comparison": "Passed — TransformedTargetComparisonOnly",
+  "publication": "Pending",
+  "integration": "Unverified",
+  "promotion_eligible": false,
+  "t168_status": "Open; independent candidate refresh review pending",
+  "prior_review_packet": "evidence/t168-candidate-237200a-20261207/review-packet/",
+  "effective_prior_response": "prior-review/focused-addendum/t168-independent-review-response-completed-addendum.csv",
+  "initial_prior_response": "prior-review/t168-independent-review-response-initial-237200aa.csv",
+  "prior_reviewed_tree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6"
+}
