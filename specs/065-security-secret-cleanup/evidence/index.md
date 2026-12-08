@@ -2070,3 +2070,13 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Verification:** `python -B evidence/t168-security-api-contract-supplement-9972d843-20261208/verify.py` validates source hashes, candidate identity, retained JUnit XML, test cases, lock-failure classification and bundle checksums.
 - **Limitations:** The first run passed; a later forced rerun failed before test execution because a Gradle process held `classes.jar`. This is supplementary author-run evidence outside the sealed capture, not independent review. No iOS, provider/native heap erasure, production signing/R8, storage/WAL/media, or release claim is made. Reviewer dispositions remain Unresolved pending reassessment; T168 remains open.
 - **Artifact link:** `evidence/t168-security-api-contract-supplement-9972d843-20261208/`.
+
+### T168 focused API ownership reassessment — candidate 2dff86bd — 2026-12-08
+
+- **Requirement:** T168; `U-CRYPTO-AES-GCM-API-001`, `U-CRYPTO-HMAC-API-001`, and `U-SEC-MASTER-SEED-GENERATOR-API-001`.
+- **Candidate and capture:** `2dff86bde4b08cc1d4bcc955236d8c47daec9b79` / tree `92504c43008ea75a665267ec87784cde0c1657ab`; candidate capture `fbfa3ad8-2a30-4b57-a3ac-8ee0859347be`, complete and passing on API 35 ATD.
+- **Test evidence:** Maintained `SecurityApiOwnershipContractTest` executed through all three public interfaces; 3 tests, 0 failures/errors/skips. Capture report SHA-256 `0532c8a0f3ad0e5eaa3636d9c452b184d666edc0ca349a4ec4b64277b00a3b57`.
+- **Comparison:** Pinned-harness verification against published transformed target `5826020c-430c-4dc2-82cd-3bee8014a5ae` passed coverage floors, compatibility, and regression. `promotion_eligible=false`; publication Pending; integration Unverified.
+- **Verification:** `python -B evidence/t168-security-api-contract-candidate-2dff86bd-20261208/verify.py` confirms exact candidate/source/report hashes, target and removal proof identity, comparison decision, and packet checksums.
+- **Status and limits:** Focused reviewer reassessment requested; 9972 reviewer response remains unchanged at 228 `Accepted with limitations` / 120 `Unresolved`. No disposition transfers automatically; the three API rows remain Unresolved pending the reviewer response. T168 remains open and Pending.
+- **Artifact link:** `evidence/t168-security-api-contract-candidate-2dff86bd-20261208/`.

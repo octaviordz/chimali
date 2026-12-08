@@ -1,0 +1,16 @@
+{
+  "candidate_commit": "2dff86bde4b08cc1d4bcc955236d8c47daec9b79",
+  "candidate_tree": "92504c43008ea75a665267ec87784cde0c1657ab",
+  "prior_reviewed_candidate": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+  "prior_reviewed_tree": "e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b",
+  "capture_run_id": "fbfa3ad8-2a30-4b57-a3ac-8ee0859347be",
+  "capture_manifest_sha256": "43dd81fe6085320018d0c8518956a54341b1cb3c98e8bff54e820db5c7d92d61",
+  "capture_changed_paths_sha256": "39d7dff692d442d2d42c897e9837d66b33f7dea1942c4a574f8c926810b1ef09",
+  "capture_report_sha256": "0532c8a0f3ad0e5eaa3636d9c452b184d666edc0ca349a4ec4b64277b00a3b57",
+  "test_source_sha256": "4af1ce479f37677472f97c2da224db23e8b31a45045304378118f6489c5874c2",
+  "decision_sha256": "0232e2be3813b0bbaf4f07a3bd8cb807de21fa0ec9ef4caf6097cfea93522e9e",
+  "baseline_index_sha256": "cb1ea2e3c9236df045b8146163ec477506bc3639abd9918b68b699460936165b",
+  "target_binding_sha256": "2beeb64636a53975abd96bbba2f176f76aa14afd90e5665a5cad68b03716f7c6",
+  "target_inventory_sha256": "9b83d7169bd1992f42694857037444e949a17339ce10776641daaefbfb8a935c",
+  "target_counters_sha256": "10a2d3fb2fe0b33f997a19d0b22af5af9986c6c81731b9169c3118cafcdc12b7"
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.security.impl.SecurityApiOwnershipContractTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:14:53.191Z" hostname="LOQ15IRX10-3" time="0.017">
+  <properties/>
+  <testcase name="metadata token API borrows mutable text and returns independent caller owned tokens()" classname="com.chimali.core.security.impl.SecurityApiOwnershipContractTest" time="0.001"/>
+  <testcase name="master seed generator API borrows mnemonic and returns distinct caller owned arrays()" classname="com.chimali.core.security.impl.SecurityApiOwnershipContractTest" time="0.013"/>
+  <testcase name="encrypted metadata API borrows inputs and returns independent owned buffers()" classname="com.chimali.core.security.impl.SecurityApiOwnershipContractTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

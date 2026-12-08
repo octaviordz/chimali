@@ -1495,6 +1495,12 @@ Built the diagnosticDebug target/test APKs from candidate `9972d843` and ran `Di
 
 Evidence: `evidence/t168-direct-logcat-diagnosticdebug-9972d843-api29-20261208/`. Reviewer disposition remains Unresolved pending reassessment. This is one synthetic test on a debuggable diagnostic variant; it is not production R8/signing or all-sink evidence.
 
+## T168 API ownership tests in a refreshed candidate (2026-12-08)
+
+The API contract suite is now a maintained Android Host test in candidate `2dff86bde4b08cc1d4bcc955236d8c47daec9b79`. The focused suite passed 3/3 and repository pre-commit Local CI passed. Exact candidate capture `fbfa3ad8-2a30-4b57-a3ac-8ee0859347be` completed with tests passing on API 35 ATD. The pinned trusted harness produced a passing transformed-target comparison against published target run `5826020c-430c-4dc2-82cd-3bee8014a5ae`; floors, compatibility and regression passed, while promotion remains ineligible, publication Pending, and integration Unverified.
+
+The focused reviewer packet is `evidence/t168-security-api-contract-candidate-2dff86bd-20261208/`; run `python -B verify.py` there. It binds the three direct API tests to the refreshed candidate and asks for row-level reassessment plus an explicit carry-forward decision for other rows. The full 9972 response remains preserved and unchanged at 228 `Accepted with limitations` / 120 `Unresolved`. T168 remains open; no new reviewer disposition is recorded.
+
 ## T168 focused security API ownership contracts (2026-12-08)
 
 An author-run Android Host suite exercised three public contracts through interface-typed references: `EncryptedMetadataService`, `MetadataLookupTokenService`, and `MasterSeedGenerator`. All three tests passed with zero failures/errors/skips. The suite source, JUnit XML, exact candidate API/implementation blob bindings, verifier, and checksums are preserved in `evidence/t168-security-api-contract-supplement-9972d843-20261208/`. Its verifier passes.
