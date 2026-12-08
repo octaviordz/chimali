@@ -1992,3 +1992,17 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Date:** 2026-12-08.
 - **Limitations:** Review remains pending; prior d441834 dispositions are not automatic approval of 9972. Comparison remains transformed-target-only, promotion-ineligible, publication Pending and integration Unverified. T168 remains open.
 - **Artifact link:** `evidence/t168-candidate-9972d843-20261208/` and `evidence/t168-reviewer-follow-up-9972d843-20261208.md`.
+
+### T168 candidate 9972 independent-review response — 2026-12-08
+
+- **Requirement:** T168; exact-candidate independent security review and disposition of the 348-row owner inventory plus six removed Passkey usages.
+- **Scope:** Reviewer return verification only; implementation-authored sealed packet/templates remain unchanged.
+- **Revision:** Candidate `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`; capture `e61b16ac-2fe0-45f9-8a40-47d6dd4c3166`.
+- **Named procedure:** Validate reviewer artifact hashes, 348/6 CSV identities and row counts, packet-owned fields, all supplemental file hashes, overlapping removal dispositions, and candidate/supplement verifier results.
+- **Repeatable verifier:** `py evidence/verify-t168-independent-review-response-9972d843.py`.
+- **Environment:** Read-only verification in the T168 remediation checkout on Windows; exact candidate artifacts and reviewer response on local disk.
+- **Expected / observed:** All response hashes match; 348 main rows contain complete reviewer fields (228 `Accepted with limitations`, 120 `Unresolved`); six removals are `Accepted with limitations`; 86 supplemental artifact references/hash values verify; all candidate packet and supplement verifiers pass.
+- **Date:** 2026-12-08.
+- **Limitations:** Overall review remains `Pending`; 120 rows and release gates remain open. Reviewer disposition names only the independent-reviewer role, without a personal name or review date. Transformed-target comparison is not integration or release approval.
+- **Status:** Reviewer artifacts and candidate binding verified; T168 remains open.
+- **Artifact link:** `evidence/t168-independent-review-response-9972d843-20261208/` and `evidence/t168-independent-review-verification-9972d843-20261208.md`.

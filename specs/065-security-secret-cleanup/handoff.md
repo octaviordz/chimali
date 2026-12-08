@@ -8,6 +8,13 @@
 - d441834 reviewer return is verified but is prior-candidate context only (195 Accepted with limitations / 153 Unresolved, overall Pending). It does not disposition candidate 9972. Candidate-specific independent review is now the next required action. T168 remains unchecked/open; comparison is transformed-target-only, promotion-ineligible, publication Pending, integration Unverified.
 - Reviewer navigation: `evidence/t168-reviewer-follow-up-9972d843-20261208.md`. Do not modify the blank templates or sealed evidence. After reviewer return, verify the response against this packet and its exact identities before updating row dispositions.
 
+## Candidate 9972d843 independent review received and verified
+
+- Reviewer return is in `evidence/t168-independent-review-response-9972d843-20261208/`. Exact candidate/tree/run binding is `9972d843a02d1f924519e8c8f5875feb67ea22d6` / `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b` / `e61b16ac-2fe0-45f9-8a40-47d6dd4c3166`.
+- Main response: 348 rows, all five reviewer fields populated, 228 `Accepted with limitations`, 120 `Unresolved`. All packet-owned fields match the sealed template; all 86 supplemental file references and hashes verify. The six-row removal response is `Accepted with limitations` throughout and agrees with the three overlapping main rows.
+- Verification record: `evidence/t168-independent-review-verification-9972d843-20261208.md`; reproducible check: `py evidence/verify-t168-independent-review-response-9972d843.py`. The packet verifier, prior d441834 verifier, and all eight exact-9972 supplement verifiers pass. Reviewer identifies the role as independent; the artifacts omit an individual name and review date.
+- The reviewer leaves overall disposition `Pending`. The 120 unresolved rows and release gates remain open; transformed-target-only comparison, promotion ineligible, publication Pending, integration Unverified. Do not mark T168 complete. Next, prioritize remediation/evidence for the unresolved rows; any product/build changes require a refreshed candidate and renewed affected review.
+
 ## Candidate d441834 refreshed capture and review packet
 
 - Active implementation checkout: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`, HEAD `d44183459dc63d8c4cd18a3cccf344f592f0bcea`, tree `0b677241f27a84057192422cd27ea73495840807`. The source candidate is frozen; the new review packet is currently uncommitted/untracked under `specs/065-security-secret-cleanup/evidence/t168-candidate-d441834-20261208/`.
