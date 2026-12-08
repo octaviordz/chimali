@@ -1,0 +1,323 @@
+{
+  "schema": "ChimaliT168MasterSeedApiContractReviewV1",
+  "candidate_commit": "25dd8ec995cd1c569dc6e771d62d1405546131d9",
+  "candidate_tree": "40c88e201d33aa30dd3e9714662820c4f772a7a6",
+  "target_commit": "f1fd56baf8641cea99edc7fafa8725fdda21044c",
+  "capture_run_id": "ce8f4592-bf66-47fb-83e0-7f353ae7a9f8",
+  "capture_bundle_external_path": "D:\\temp\\t168-candidate-25dd8ec9-20261208-capture\\ce8f4592-bf66-47fb-83e0-7f353ae7a9f8",
+  "capture_manifest_sha256": "6b7879f8b6bd3fec0c57cfcfc67574373a4e4bb081391b3788df67706b607f2a",
+  "trusted_harness_commit": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+  "trusted_harness_tree": "324b3a72d6701e425d8b827b458e393de64abfd4",
+  "device": {
+    "device_serial": "emulator-5554",
+    "model": "Android ATD built for x86_64",
+    "api_level": "35",
+    "abi": "x86_64"
+  },
+  "accepted_target_run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+  "accepted_target_provenance": "TransformedTargetComparison",
+  "accepted_target_index_sha256": "cb1ea2e3c9236df045b8146163ec477506bc3639abd9918b68b699460936165b",
+  "accepted_target_manifest_sha256": "b9c67c83576985850c3f57d1c59dec47693b9261fe2f51d1cd40162cfe321834",
+  "accepted_target_refresh_acceptance_sha256": "e0532ce5de57f69090dce1d425b68d693bdf04bfa9b81591133b7dea4bb07f6a",
+  "comparison_decision_sha256": "b9af706108b9e4cd9f99c477270377099efe518a0fe438ab9f0053f53e28324c",
+  "removed_module_proof_sha256": "ea7948f769d68432a575c661255c323ec764b3d3487404b6e82def43d91c3a74",
+  "prior_9972_response_file": "specs/065-security-secret-cleanup/evidence/t168-independent-review-response-9972d843-20261208/t168-independent-review-response-completed.csv",
+  "prior_9972_response_sha256": "b91e8d909ebcee02a944155e695c60776b7565ee1d8c39c7e2ed9cc06861461d",
+  "prior_row_disposition": "Unresolved",
+  "candidate_source_sha256": {
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt": "c3b6ae058f7bc422820c3ac3208b41f95de79cb4a83d2b88c6349544830e96e7",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/MasterSeedProviderContractTest.kt": "eff80cf5d493d569780ba7cd4a78516892e615bfccc2e873f3d3805225259740",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt": "c202791f5c5cce3e2ed68c9555359cfc0e9ff38ea454d1cef0f6794cdc6d51a8",
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedGenerator.kt": "ff4f83cb66309a5f6f569173a2e053c52b97f781de0517b0f69d89f1c04ed110",
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/MasterSeedGeneratorContractTest.kt": "8dc719bb64c9b91500f97890f089fdddb5a5f2b44ea4a9a656f616a7c0c00699",
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGeneratorTest.kt": "891295692317bc5ddc7b093ba53d3ced762d74eac505200657987a111cad2a11"
+  },
+  "provider_suite": {
+    "suite_identity": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml|0|com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest",
+    "suite_name": "com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest",
+    "tests": 21,
+    "executed": 21,
+    "successful": 21,
+    "failed": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "required": true
+  },
+  "provider_report_path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml",
+  "provider_report_sha256": "e642fea6aac98d0f303b08d61f2d5e098927788f260374a86fb9d8d5a4a56f6e",
+  "contract_cases": [
+    "repeatedGettersReturnIndependentCallerOwnedMutableValues",
+    "clearingSessionFencesAndCancelsAnAdmittedOwner",
+    "cancellingOneOwnerKindLeavesOtherKindsRunning",
+    "mnemonicImportConsumesTheCallerBufferOnSuccess"
+  ],
+  "decision": {
+    "decision_type": "TransformedTargetComparisonOnly",
+    "run_id": "9363d0bf-f473-499f-863a-0114c751d93e",
+    "policy_id": "chimali-coverage-v1",
+    "manifest_digest": "7e00ce43faf8db9a2662160a62e40bb2c310dd1f8d0fb447e84b64ec871bbe72",
+    "evaluated_at": "2026-12-08T22:59:16Z",
+    "decisions": {
+      "collection": "Complete",
+      "tests": "Passed",
+      "floors": "Passed",
+      "comparison_compatibility": "Compatible",
+      "regression": "Passed",
+      "baseline_refresh": "NotApplicable",
+      "publication": "Pending",
+      "integration": "Unverified"
+    },
+    "baseline_refresh_ready": false,
+    "comparison_only": true,
+    "comparison_result": "Passed",
+    "promotion_eligible": false,
+    "overall_passed": false,
+    "unmet_reasons": [],
+    "modules": [
+      {
+        "Module": ":core:security",
+        "Tier": 1,
+        "Disposition": "Applicable",
+        "Instruction": {
+          "Missed": 776,
+          "Percent": "83.622",
+          "Covered": 3962,
+          "Passed": true
+        },
+        "Branch": {
+          "Missed": 134,
+          "Applicable": true,
+          "Percent": "67.157",
+          "Covered": 274,
+          "Passed": true
+        },
+        "Status": "Passed"
+      },
+      {
+        "Module": ":core:domain",
+        "Tier": 1,
+        "Disposition": "Applicable",
+        "Instruction": {
+          "Missed": 1388,
+          "Percent": "80.749",
+          "Covered": 5822,
+          "Passed": true
+        },
+        "Branch": {
+          "Missed": 162,
+          "Applicable": true,
+          "Percent": "73.355",
+          "Covered": 446,
+          "Passed": true
+        },
+        "Status": "Passed"
+      },
+      {
+        "Module": ":core:data",
+        "Tier": 1,
+        "Disposition": "Applicable",
+        "Instruction": {
+          "Missed": 415,
+          "Percent": "89.823",
+          "Covered": 3663,
+          "Passed": true
+        },
+        "Branch": {
+          "Missed": 68,
+          "Applicable": true,
+          "Percent": "80.952",
+          "Covered": 289,
+          "Passed": true
+        },
+        "Status": "Passed"
+      },
+      {
+        "Module": ":feature:fido2",
+        "Tier": 1,
+        "Disposition": "Applicable",
+        "Instruction": {
+          "Missed": 22624,
+          "Percent": "77.714",
+          "Covered": 78893,
+          "Passed": true
+        },
+        "Branch": {
+          "Missed": 2322,
+          "Applicable": true,
+          "Percent": "66.122",
+          "Covered": 4532,
+          "Passed": true
+        },
+        "Status": "Passed"
+      },
+      {
+        "Module": ":feature:authenticator",
+        "Tier": 1,
+        "Disposition": "NotApplicable",
+        "Status": "Passed",
+        "Reason": "Verified no executable production instructions (AnalyzedZeroProofV1)"
+      },
+      {
+        "Module": ":app",
+        "Tier": 2,
+        "Disposition": "Applicable",
+        "Instruction": {
+          "Missed": 1697,
+          "Percent": "37.288",
+          "Covered": 1009,
+          "Passed": true
+        },
+        "Branch": {
+          "Missed": 97,
+          "Percent": "Reported",
+          "Covered": 42
+        },
+        "Status": "Passed"
+      },
+      {
+        "Module": ":core:common",
+        "Tier": 2,
+        "Disposition": "Applicable",
+        "Instruction": {
+          "Missed": 1043,
+          "Percent": "67.709",
+          "Covered": 2187,
+          "Passed": true
+        },
+        "Branch": {
+          "Missed": 62,
+          "Percent": "Reported",
+          "Covered": 74
+        },
+        "Status": "Passed"
+      },
+      {
+        "Module": ":core:database",
+        "Tier": 2,
+        "Disposition": "Applicable",
+        "Instruction": {
+          "Missed": 206,
+          "Percent": "66.285",
+          "Covered": 405,
+          "Passed": true
+        },
+        "Branch": {
+          "Missed": 17,
+          "Percent": "Reported",
+          "Covered": 19
+        },
+        "Status": "Passed"
+      },
+      {
+        "Module": ":core:ui",
+        "Tier": 2,
+        "Disposition": "Applicable",
+        "Instruction": {
+          "Missed": 0,
+          "Percent": "100",
+          "Covered": 46,
+          "Passed": true
+        },
+        "Branch": {
+          "Missed": 0,
+          "Percent": "Reported",
+          "Covered": 0
+        },
+        "Status": "Passed"
+      },
+      {
+        "Module": ":feature:editor",
+        "Tier": 2,
+        "Disposition": "NotApplicable",
+        "Instruction": {
+          "Missed": 0,
+          "Percent": "N/A",
+          "Covered": 0,
+          "Passed": true
+        },
+        "Branch": {
+          "Missed": 0,
+          "Percent": "Reported",
+          "Covered": 0
+        },
+        "Status": "Passed"
+      },
+      {
+        "Module": ":feature:onboarding",
+        "Tier": 2,
+        "Disposition": "Applicable",
+        "Instruction": {
+          "Missed": 1269,
+          "Percent": "20.638",
+          "Covered": 330,
+          "Passed": true
+        },
+        "Branch": {
+          "Missed": 33,
+          "Percent": "Reported",
+          "Covered": 15
+        },
+        "Status": "Passed"
+      },
+      {
+        "Module": ":feature:settings",
+        "Tier": 2,
+        "Disposition": "Applicable",
+        "Instruction": {
+          "Missed": 91,
+          "Percent": "94.492",
+          "Covered": 1561,
+          "Passed": true
+        },
+        "Branch": {
+          "Missed": 16,
+          "Percent": "Reported",
+          "Covered": 52
+        },
+        "Status": "Passed"
+      },
+      {
+        "Module": ":feature:vault",
+        "Tier": 2,
+        "Disposition": "Applicable",
+        "Instruction": {
+          "Missed": 20823,
+          "Percent": "28.035",
+          "Covered": 8112,
+          "Passed": true
+        },
+        "Branch": {
+          "Missed": 827,
+          "Percent": "Reported",
+          "Covered": 484
+        },
+        "Status": "Passed"
+      }
+    ],
+    "repository": {
+      "InstructionPercent": "68.427",
+      "Passed": true,
+      "Reason": "Meets floor 50%"
+    }
+  },
+  "review_scope": "Reassess only U-SEC-MASTER-SEED-PROVIDER-API-001 and U-SEC-MASTER-SEED-GENERATOR-API-001 against exact candidate 25dd8ec995cd1c569dc6e771d62d1405546131d9; no disposition carry-forward or release approval is implied.",
+  "generator_report_path": "reports/tests/core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.Bip39MasterSeedGeneratorTest.xml",
+  "generator_report_sha256": "85bb27df06eaac4efd29fd4d01fce141604eddeb84e44925f2e58709d4237ff6",
+  "generator_suite": {
+    "suite_identity": "reports/tests/core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.Bip39MasterSeedGeneratorTest.xml|0|com.chimali.core.security.impl.Bip39MasterSeedGeneratorTest",
+    "suite_name": "com.chimali.core.security.impl.Bip39MasterSeedGeneratorTest",
+    "tests": 16,
+    "executed": 16,
+    "successful": 16,
+    "failed": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "required": true
+  },
+  "generator_contract_cases": [
+    "generateMnemonicReturnsFreshMutableInterfaceOwners",
+    "deriveSeedBorrowsTheMnemonicAndReturnsFreshMutableInterfaceOwners"
+  ]
+}

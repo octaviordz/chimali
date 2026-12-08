@@ -1,0 +1,19 @@
+{
+  "tested_commit": "7b9636c3d3f95443af0a5bdab6a2aa20089a9ab6",
+  "integrated_commit": "f1fd56baf8641cea99edc7fafa8725fdda21044c",
+  "target_tree": "3a41f6da4b81d7d16e3d90afad6f1b0c9d881487",
+  "tested_tree": "8830363360905650fdf8206b1e5f30a6b8a4d62c",
+  "target_commit": "f1fd56baf8641cea99edc7fafa8725fdda21044c",
+  "run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+  "archive_branch": "swe/coverage-evidence",
+  "bundle_path": "runs/5826020c-430c-4dc2-82cd-3bee8014a5ae",
+  "bundle_digest": "23a671910c4587f303ee542f4e8cfae3458521feaf89d715ba5f0b26f19e253f",
+  "prior_run_id": "584b3eff-c473-4b5b-b138-03c31fe8ccfe",
+  "prior_index_digest": "4599bd5777b2115935b37192392fa3fb31f4eccda8bab85e19f15c29f8d90698",
+  "refresh_record_path": "assessments/5826020c-430c-4dc2-82cd-3bee8014a5ae/target-refresh-acceptance.json",
+  "refresh_record_digest": "e0532ce5de57f69090dce1d425b68d693bdf04bfa9b81591133b7dea4bb07f6a",
+  "refresh_method": "OwnerReviewedAgp951TransformedTargetRefresh",
+  "transform_record_digest": "f8d01a1eae1c28438be596a36d1cfbcd824a10817af286ad5566e8eba01caa6e",
+  "promoted_at": "2026-12-01T04:05:26Z",
+  "provenance": "TransformedTargetComparison"
+}

@@ -2169,3 +2169,13 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Verification/review:** `python -B evidence/t168-master-seed-provider-api-review-candidate-1fac348-20261208/verify.py` passes. Independent reassessment is pending; this does not transfer the prior 9972 disposition or close unrelated rows.
 - **Limits:** The post-workload `run-as: unknown package: com.chimali.fido2.test` warning is unconfirmed. Provider implementations beyond `WalletMasterSeedProvider`, cache/consumer/runtime/heap/native/release behavior, and all other review gaps remain open. T168 remains unchecked.
 - **Artifact link:** `evidence/t168-master-seed-provider-api-review-candidate-1fac348-20261208/`.
+
+
+### T168 master-seed provider and generator API contract review — candidate 25dd8ec9 — 2026-12-08
+
+- **Requirement:** T168; focused reassessment of `U-SEC-MASTER-SEED-PROVIDER-API-001` and `U-SEC-MASTER-SEED-GENERATOR-API-001`.
+- **Candidate/capture:** `25dd8ec995cd1c569dc6e771d62d1405546131d9` / tree `40c88e201d33aa30dd3e9714662820c4f772a7a6`; API 35 ATD capture `ce8f4592-bf66-47fb-83e0-7f353ae7a9f8`.
+- **Evidence:** Interface-typed provider contract suite passed 21/21; generator contract suite passed 16/16. The tests cover caller-owned mutable outputs, provider owner cancellation/fencing and caller mnemonic cleanup, plus fresh generator outputs and borrowed input semantics.
+- **Comparison:** Pinned-harness comparison against accepted transformed target `5826020c-430c-4dc2-82cd-3bee8014a5ae` passed floors, compatibility, and regression only in `TransformedTargetComparisonOnly` mode; promotion is ineligible, publication Pending, integration Unverified.
+- **Verification/review:** `evidence/t168-master-seed-api-contract-review-candidate-25dd8ec9-20261208/verify.py` passes and verifies both exact report/source bindings, candidate and target identities, removal proof, and decision. Independent review is pending; prior 9972d843 outcomes are not transferred.
+- **Limits:** Host/JVM tests cover the current concrete provider/generator implementations and named assertions only. Other implementations, cross-platform behavior, persistent/native/provider copies, end-to-end consumer erasure, heap/runtime erasure, production R8/signing, integration, and release approval remain unverified. The post-capture `run-as: unknown package: com.chimali.fido2.test` cleanup warning remains unconfirmed. T168 remains unchecked/open.

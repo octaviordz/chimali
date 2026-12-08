@@ -1,5 +1,14 @@
 # T168 handoff — latest checkpoint (2026-12-08)
 
+## Latest candidate 25dd8ec9 — provider and generator API contracts
+
+- Verified the supplied independent review for candidate `9972d843`: its overall result remains Pending (228 Accepted with limitations / 120 Unresolved, plus six removed-Passkey rows accepted with limitations). It is prior-candidate context only; no finding transfers automatically.
+- Implemented and committed the generator interface contract suite in `25dd8ec995cd1c569dc6e771d62d1405546131d9` / tree `40c88e201d33aa30dd3e9714662820c4f772a7a6`. Existing provider contract suite and generator suite passed 21/21 and 16/16 respectively in the exact API 35 ATD capture `ce8f4592-bf66-47fb-83e0-7f353ae7a9f8`.
+- Comparison against accepted transformed target run `5826020c-430c-4dc2-82cd-3bee8014a5ae` passed floors, compatibility, and regression only in `TransformedTargetComparisonOnly` mode. Promotion remains ineligible, publication Pending, and integration Unverified.
+- Created focused two-row reviewer packet `evidence/t168-master-seed-api-contract-review-candidate-25dd8ec9-20261208/`. Its `verify.py` passes and binds both API contracts to the exact candidate, source hashes, report cases/counters, target provenance, removed-module proof, and comparison decision. Reviewer fields are blank; independent review is pending.
+- Known post-capture `run-as: unknown package: com.chimali.fido2.test` cleanup warning remains unconfirmed. Tests are host/JVM contract evidence for the current concrete implementations only. T168 remains unchecked and open.
+
+
 ## Latest candidate 1fac3483 master-seed provider contract refresh
 
 - Verified the independent `9972d843` reviewer return: all 348 main-row reviewer fields are populated, with 228 `Accepted with limitations` and 120 `Unresolved`; all six removed Passkey rows are `Accepted with limitations`. The reviewer keeps overall disposition `Pending`; T168 remains open.
