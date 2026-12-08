@@ -1,0 +1,3 @@
+# T168 API ownership review — candidate `96ca29e`
+
+This consolidated packet covers three domain/data repository contracts and three public security APIs (five rows total; the security API suite has three cases). Exact candidate, capture, test reports, sources, transformed-target decision and published baseline are bound in `candidate-binding.json`. Run `python -B verify.py` here to validate the packet. Full capture is retained outside the measured repository at `D:\temp\t168-candidate-96ca29e-capture-20261208\273476c8-9b41-4fe1-bbd2-4c7230c772af`. The earlier two-row packet remains unchanged.
