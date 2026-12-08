@@ -1,0 +1,33 @@
+{
+  "schema": "ChimaliT168CandidateReviewFollowupV1",
+  "prior_candidate_commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+  "candidate_commit": "96ca29ef41305266b89f5d30eca7ce49aba21216",
+  "candidate_tree": "a28534d2786e05182d130a8e4c65bd189265c52a",
+  "capture_run_id": "273476c8-9b41-4fe1-bbd2-4c7230c772af",
+  "capture_manifest_sha256": "a920f731f220cce9c7d151aa6f8b3692c39dec0fd875a67debfc9d2c941138e8",
+  "capture_device": {
+    "device_serial": "emulator-5554",
+    "device_online": true,
+    "model": "Android ATD built for x86_64",
+    "api_level": "35",
+    "abi": "x86_64",
+    "pre_run_app_data_reset": {
+      "package_name": "com.chimali.shrunk",
+      "action": "install_exact_apk_then_pm_clear_before_capture",
+      "outcome": "InstalledAndCleared",
+      "install_output": "Performing Streamed Install\nSuccess",
+      "clear_output": "Success"
+    }
+  },
+  "non_document_delta": [
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImplTest.kt",
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImplTest.kt",
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImplTest.kt",
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/SecurityApiOwnershipContractTest.kt"
+  ],
+  "main_rows_total": 348,
+  "main_rows_reassessed": 7,
+  "main_rows_carry_forward_proposed": 341,
+  "removed_rows_carry_forward_proposed": 6,
+  "all_present_main_sources_match_prior_hash": true
+}

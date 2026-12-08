@@ -5,7 +5,8 @@
 - Candidate `96ca29ef41305266b89f5d30eca7ce49aba21216` / tree `a28534d2786e05182d130a8e4c65bd189265c52a` has a complete API 35 ATD capture `273476c8-9b41-4fe1-bbd2-4c7230c772af` and passing transformed-target comparison; promotion remains ineligible, publication Pending and integration Unverified.
 - The six-interface/API reviewer packet is `evidence/t168-six-interface-api-review-candidate-96ca29e-20261208/`; its verifier passes, and no candidate-96 reviewer response is present yet.
 - Added `evidence/t168-memory-trim-crosswalk-candidate-96ca29e-20261208/` for `U-APP-SESSION-TRIM-001`. It binds the app callback and policy sources to the 3/3 host report and 1/1 API 35 ATD callback suite in the exact capture. Its verifier passes. This is direct callback invocation, not OS-delivered pressure; heap/provider/native and production/release claims remain unverified. The reviewer response for 9972 remains unchanged.
-- Next external review action: review the six-interface packet and the separate one-row memory-trim request. Keep all prior-candidate dispositions unchanged until candidate-96-specific responses are recorded.
+- Consolidated reviewer packet: `evidence/t168-candidate-review-followup-96ca29e-20261208/`. It contains 7 focused rows, 341 proposed main-row carry-forwards, and 6 separate removed-path carry-forwards with blank reviewer fields. Its verifier passes and confirms four test-only non-document source changes, 345 source-hash matches, and three already-reviewed removed paths. It does not assume any carry-forward decision.
+- Next external review action: have the independent reviewer complete the consolidated candidate-96 packet, including explicit carry-forward decisions. Keep all candidate-9972 dispositions unchanged until the candidate-96 review return is verified.
 
 ## Candidate 9972d843 review packet prepared
 

@@ -2140,3 +2140,13 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Verification:** `python -B evidence/t168-memory-trim-crosswalk-candidate-96ca29e-20261208/verify.py` validates the candidate/tree, four exact source blobs, full capture manifest, JUnit artifacts/cases, and published-baseline comparison packet. Eleven supplement files are SHA-256 indexed.
 - **Limits/status:** This is source/report attribution, not OS-delivered memory-pressure observation or heap/provider/native-erasure evidence. The prior 9972 response remains unchanged; `U-APP-SESSION-TRIM-001` awaits candidate-96 review. T168 remains open.
 - **Artifact link:** `evidence/t168-memory-trim-crosswalk-candidate-96ca29e-20261208/`.
+
+### T168 consolidated reviewer follow-up — candidate 96ca29e — 2026-12-08
+
+- **Requirement:** T168 candidate-bound independent review; reassess six interface/API rows and `U-APP-SESSION-TRIM-001`, then explicitly confirm carry-forward for the unchanged findings.
+- **Candidate/capture:** `96ca29ef41305266b89f5d30eca7ce49aba21216` / tree `a28534d2786e05182d130a8e4c65bd189265c52a`; capture `273476c8-9b41-4fe1-bbd2-4c7230c772af`.
+- **Review templates:** Seven focused rows, 341 other main rows for explicit carry-forward review, and six separate removed-Passkey rows. The 9972 reviewer response remains unchanged.
+- **Delta check:** Four non-document changes from 9972 are test sources only. The 345 still-present main-row source hashes match; three removed legacy paths remain absent. This does not presume carry-forward acceptance.
+- **Verification:** `python -B evidence/t168-candidate-review-followup-96ca29e-20261208/verify.py` validates identities, exact source comparison, the three reviewer packets, and checksums.
+- **Status:** Reviewer response is pending. Candidate comparison is still transformed-target-only, promotion-ineligible, publication Pending, integration Unverified; T168 remains open.
+- **Artifact link:** `evidence/t168-candidate-review-followup-96ca29e-20261208/`.
