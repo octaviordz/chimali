@@ -1,0 +1,97 @@
+{
+  "schema": "chimali.t168.performance-metadata-crosswalk.v1",
+  "date": "2026-12-08",
+  "candidate": {
+    "commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+    "tree": "e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b"
+  },
+  "canonicalCapture": {
+    "runId": "e61b16ac-2fe0-45f9-8a40-47d6dd4c3166",
+    "packet": "t168-passkey-removal-review-candidate-9972d843-20261208"
+  },
+  "mappings": [
+    {
+      "usageId": "U-FIDO-MEASUREMENT-REPORT-JSON-OUTPUT-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/MeasurementReportJson.kt",
+        "gitBlob": "8404b525bf41d062a60b7978446e954c3dcf19ea"
+      },
+      "testSources": [
+        {
+          "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/SimulatedLatencyAssessmentTest.kt",
+          "gitBlob": "17935e49008a445e4dc4d1f5b47ef403dcf0f6e0"
+        }
+      ],
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.performance.SimulatedLatencyAssessmentTest.xml",
+          "suite": "com.chimali.fido2.performance.SimulatedLatencyAssessmentTest",
+          "sha256": "e3a71c8392f3fd8e2cc1600d9dd0c5b9c23f9a5a3616ca79897629fa7a4803b5",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "runDeclaredAssessment()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-FIDO-SIMULATED-WORKLOAD-METADATA-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/SimulatedWorkload.kt",
+        "gitBlob": "e0bd89ee430c5643532884eaa574f349ee46f16b"
+      },
+      "testSources": [
+        {
+          "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/MeasurementReportTest.kt",
+          "gitBlob": "bccd50f9e20ba0320d6dae7854655b8763577679"
+        },
+        {
+          "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/SimulatedWorkloadIntegrationTest.kt",
+          "gitBlob": "77e0254a371bd526b2c1e7210a4520dff4a23890"
+        }
+      ],
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.performance.MeasurementReportTest.xml",
+          "suite": "com.chimali.fido2.performance.MeasurementReportTest",
+          "sha256": "c28cf5ac621c55e78872b231ea14d996f3065362303bbb00f40a80a887470ad7",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "evidence records have no fields for secrets or real identity data()"
+          ]
+        },
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.performance.SimulatedWorkloadIntegrationTest.xml",
+          "suite": "com.chimali.fido2.performance.SimulatedWorkloadIntegrationTest",
+          "sha256": "e6abe2bd4bea78cef68355eb853468da28c426171a20f1b0850b842e1b37ae7f",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "synthetic RP verifies registration and authentication through production use cases()"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Attribution only; no disposition assigned or changed.",
+    "Host/JVM synthetic performance evidence only; no real credentials, performance acceptance threshold, device-wide behavior, production signing/R8, heap/native/provider, or persistent-storage claim.",
+    "The report serializer path is exercised by a synthetic test; this does not prove every metadata field or sink is safe."
+  ]
+}

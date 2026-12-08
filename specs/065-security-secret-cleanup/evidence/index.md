@@ -1968,3 +1968,16 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Limitations:** Attribution only; no Android runtime, heap/native/provider/OS, WAL/media, production R8/signing, or real-secret claims. API-to-implementation mappings require reviewer judgment. UserPreferences reports do not prove wallet-seed erasure; VaultRepositoryImpl uses in-memory SQLDelight and synthetic data.
 - **Status:** Crosswalk verifier Passed; independent reviewer applicability/adequacy assessment Pending.
 - **Artifact link:** `evidence/t168-owner-report-crosswalk-followup-9972d843-20261208/`.
+
+### T168 candidate 9972 performance metadata crosswalk — 2026-12-08
+
+- **Requirement:** T168; FR-002/010/011; `U-FIDO-MEASUREMENT-REPORT-JSON-OUTPUT-001` and `U-FIDO-SIMULATED-WORKLOAD-METADATA-001`.
+- **Scope:** Exact-candidate source/test/report attribution only; no new test execution or disposition.
+- **Revision:** Candidate `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`; canonical capture `e61b16ac-2fe0-45f9-8a40-47d6dd4c3166`.
+- **Named procedure:** Verify candidate owner/test source blobs, selected test names, report digests/counters and sealed packet manifest membership.
+- **Environment:** Synthetic host/JVM performance-evidence suites in the sealed canonical capture.
+- **Expected / observed:** `SimulatedLatencyAssessmentTest.runDeclaredAssessment()` maps to `MeasurementReportJson.kt`; `MeasurementReportTest` and `SimulatedWorkloadIntegrationTest` map to `SimulatedWorkload.kt`. All reports have zero failures/errors.
+- **Date:** 2026-12-08.
+- **Limitations:** Attribution only; synthetic model and JSON coverage does not establish all metadata fields/sinks, real credentials, performance thresholds, production R8/signing, heap/provider, or persistent-storage behavior. Prior rows remain Unresolved.
+- **Status:** Crosswalk verifier Passed; independent reviewer assessment Pending.
+- **Artifact link:** `evidence/t168-performance-metadata-crosswalk-9972d843-20261208/`.
