@@ -1,0 +1,45 @@
+{
+  "schema": "chimali.t168.vault-entry-draft-ownership.v1",
+  "date": "2026-12-08",
+  "candidate": {
+    "commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+    "tree": "e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b"
+  },
+  "execution": {
+    "commit": "7238d50b4b9526834fc7a420a57ed6276e3380ac",
+    "relationship": "candidate descendant; no feature/vault source changes between candidate and execution commit",
+    "command": ".\\gradlew.bat :feature:vault:testDebugUnitTest --tests com.chimali.feature.vault.ui.MutableDraftFieldTest --no-daemon",
+    "variant": "debugUnitTest",
+    "exitCode": 0,
+    "report": {
+      "path": "TEST-com.chimali.feature.vault.ui.MutableDraftFieldTest.xml",
+      "sha256": "5f85d27ffdf18621302168abff0018826dd7fa62742b44f3f5011a611e50537e",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-12-08T17:14:44.093Z"
+    }
+  },
+  "sourceBindings": [
+    {"path":"feature/vault/src/main/java/com/chimali/feature/vault/ui/MutableDraftField.kt","gitBlob":"0436312e6dff96b61d6d3e783bc59e0d7a038925"},
+    {"path":"feature/vault/src/main/java/com/chimali/feature/vault/ui/PasswordDraft.kt","gitBlob":"a7f21457de90c793be9b523a2fa27265293b606e"},
+    {"path":"feature/vault/src/main/java/com/chimali/feature/vault/ui/CreditCardDraft.kt","gitBlob":"b50ec41660b9f778ea8bd88c2b5f5f52302dfc64"},
+    {"path":"feature/vault/src/main/java/com/chimali/feature/vault/ui/SecureNoteDraft.kt","gitBlob":"60677ab3f5e68342b63c9b924a79bd9f56e23c6c"},
+    {"path":"feature/vault/src/test/java/com/chimali/feature/vault/ui/MutableDraftFieldTest.kt","gitBlob":"6198cd77f705bd55a8323c115edf745a5a1000fe"},
+    {"path":"feature/vault/src/main/java/com/chimali/feature/vault/ui/PasswordEntryScreen.kt","gitBlob":"6f92d029e1c96a0a6487183ae4f5e57a0db77eb1"},
+    {"path":"feature/vault/src/main/java/com/chimali/feature/vault/ui/CreditCardEntryScreen.kt","gitBlob":"dbf5bb21ca1e0af425dfac4b39a4c9bf5eb9920d"},
+    {"path":"feature/vault/src/main/java/com/chimali/feature/vault/ui/SecureNoteEntryScreen.kt","gitBlob":"7ce2bbba2e37f8c709181cda23ae565317342085"}
+  ],
+  "claims": [
+    {"usageId":"U-VAULT-PASSWORD-ENTRY-UI-001","typedDraft":"PasswordDraft","screen":"PasswordEntryScreen.kt"},
+    {"usageId":"U-VAULT-CARD-ENTRY-UI-001","typedDraft":"CreditCardDraft","screen":"CreditCardEntryScreen.kt"},
+    {"usageId":"U-VAULT-NOTE-ENTRY-UI-001","typedDraft":"SecureNoteDraft","screen":"SecureNoteEntryScreen.kt"}
+  ],
+  "limitations": [
+    "Supplemental JVM host evidence; not part of canonical capture e61b16ac-2fe0-45f9-8a40-47d6dd4c3166.",
+    "The typed draft test directly observes draft buffers, but does not directly observe screen-private draft arrays at Compose disposal.",
+    "The separate physical API 29 UI suite exercises each editor screen but does not directly inspect its private draft buffers.",
+    "No Compose String, renderer, IME/autofill, OS, native/provider, heap, SQLite/WAL/media, release R8/signing, or real-secret erasure claim."
+  ]
+}

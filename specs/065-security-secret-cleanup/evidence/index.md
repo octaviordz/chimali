@@ -1930,3 +1930,15 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Limitations:** No production R8/signing, heap/provider/database/WAL/media erasure, live HID, broad OEM, integration or release claim. Reviewer disposition remains unchanged.
 - **Status:** Runtime/verifier Passed; independent reassessment Pending.
 - **Artifact link:** `evidence/t168-process-restart-api29-9972d843-20261208/`.
+
+### T168 candidate 9972 vault entry draft ownership supplement — 2026-12-08
+
+- **Requirement:** T168; FR-002/010/011; `U-VAULT-PASSWORD-ENTRY-UI-001`, `U-VAULT-CARD-ENTRY-UI-001`, and `U-VAULT-NOTE-ENTRY-UI-001`.
+- **Scope:** Exact-candidate source binding and focused JVM test of the three typed vault editor draft owners; companion physical API 29 UI execution already exists in `evidence/t168-vault-ui-api29-9972d843-20261208/`.
+- **Revision:** Candidate `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`. Test executed at descendant `7238d50b4b9526834fc7a420a57ed6276e3380ac`; no `feature/vault` source differs from candidate.
+- **Named procedure:** `:feature:vault:testDebugUnitTest --tests com.chimali.feature.vault.ui.MutableDraftFieldTest --no-daemon`.
+- **Expected / observed:** `MutableDraftFieldTest` passed 4/4. `typedDraftsOwnAllMainFieldsAndRedactDiagnostics` verifies borrowed buffers from `PasswordDraft`, `CreditCardDraft`, and `SecureNoteDraft` contain only NUL characters after each owner is cleared. JUnit report SHA-256 `5f85d27ffdf18621302168abff0018826dd7fa62742b44f3f5011a611e50537e`.
+- **Date:** 2026-12-08.
+- **Limitations:** Host test does not directly observe screen-private draft arrays at Compose disposal. Companion UI tests exercise each screen but do not inspect those private buffers. No renderer/String/IME/provider/OS, heap, SQLite/WAL/media, release R8/signing, or real-secret erasure claim. No reviewer-owned response was modified.
+- **Status:** Focused host run and `verify-entry-draft-ownership.py` Passed; independent reassessment Pending.
+- **Artifact link:** `evidence/t168-vault-entry-draft-ownership-9972d843-20261208/`.
