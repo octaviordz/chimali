@@ -1,0 +1,105 @@
+{
+  "schema": "chimali.t168.process-restart-supplement.v1",
+  "date": "2026-12-08",
+  "candidate": {
+    "commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+    "tree": "e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b"
+  },
+  "executionCheckout": {
+    "commit": "d0dd83c55c0815bb48a6c5ff29269819b938fcf7",
+    "changedPathCountFromCandidate": 3447,
+    "changedNonSpecPathCountFromCandidate": 0,
+    "scope": "The later checkout commits contain documentation and evidence only; product, test, build, version-catalog and runner sources match candidate 9972."
+  },
+  "canonicalCapture": {
+    "runId": "e61b16ac-2fe0-45f9-8a40-47d6dd4c3166",
+    "relationship": "supplemental, outside canonical capture"
+  },
+  "runner": {
+    "path": "tools/run-hdk-app-process-restart-test.ps1",
+    "command": "tools/run-hdk-app-process-restart-test.ps1 -Serial 2ac6876",
+    "exitCode": 0,
+    "testClass": "com.chimali.ProductionAppProcessRestartTest",
+    "targetPackage": "com.chimali.shrunk",
+    "testPackage": "com.chimali.shrunk.test",
+    "runIdArgument": "appProcessRestartTestId",
+    "syntheticCredential": "P-256"
+  },
+  "device": {
+    "serial": "2ac6876",
+    "model": "Xiaomi Mi A2",
+    "device": "jasmine_sprout",
+    "androidRelease": "10",
+    "api": 29,
+    "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+    "securityPatch": "2021-07-01"
+  },
+  "sourceBindings": [
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/ProductionAppProcessRestartTest.kt",
+      "gitBlob": "c0717613d598a7018fefae9eb79c8dfaadf1a782",
+      "sha256": "9c6e9fe72187e1d16d3388c00713e167200347b67ebbdf4dcbf6ccdcb420aa72"
+    },
+    {
+      "path": "tools/run-hdk-app-process-restart-test.ps1",
+      "gitBlob": "ecfa89263fba0529206bc260ab84f8f1c37f4065",
+      "sha256": "5bcb0cbe6f4537183404a2a0cf6dc0236074560edea7e5709c1869506c0f9a01"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "gitBlob": "38a76c02a1a6a4e79798972c8cdceecf9cb38a74",
+      "sha256": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "gitBlob": "10240d8a1186a85ab936786bbc5149a1d6cabb39",
+      "sha256": "2e3a654f37e04fcb54d5b3640ca924436005306b3a504303b9df7eddb5f33d34"
+    }
+  ],
+  "transcript": {
+    "path": "instrumentation-output.txt",
+    "sha256": "8b3bfcd659943974fa1912e9450c2308d2741f9d0c4e446632634459d1ca6bda",
+    "phases": [
+      {
+        "method": "registerSyntheticCredentialInProductionAppProcess",
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0
+      },
+      {
+        "method": "recoverAndSignInFreshProductionAppProcess",
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0
+      }
+    ]
+  },
+  "cleanup": {
+    "path": "post-run-package-check.json",
+    "targetPackageAbsentAfterRun": true,
+    "testPackageAbsentAfterRun": true,
+    "productionPackageRemainedInstalled": true
+  },
+  "builtApksNotCopied": [
+    {
+      "path": "app/build/outputs/apk/shrunkDebug/app-shrunkDebug.apk",
+      "sizeBytes": 98235076,
+      "sha256": "aa2be8c7bf7d2230fe55be91024a46a9ef627a73c74014fc5e870493ed851ca9"
+    },
+    {
+      "path": "app/build/outputs/apk/androidTest/shrunkDebug/app-shrunkDebug-androidTest.apk",
+      "sizeBytes": 2578475,
+      "sha256": "6fb56ece76b85e39302031ea281b7b90805d9a63ef63531a57b473bf8cfb5500"
+    }
+  ],
+  "limits": {
+    "shrunkDebugIsDebuggable": true,
+    "r8OptimizationAndObfuscationDisabled": true,
+    "productionR8OrSigningProven": false,
+    "heapOrProviderErasureProven": false,
+    "realSecretUsed": false,
+    "integrationOrReleaseAcceptance": false
+  }
+}

@@ -1446,3 +1446,10 @@ Bundle: `evidence/t168-vault-ui-api29-9972d843-20261208/`. It requests reviewer 
 The d441834 correction was rechecked: its three response-artifact SHA-256 values match the final manifest, and the cited candidate report digest matches the retained 11/11 host `VaultRepositoryImplIntegrationTest` XML. The response correctly keeps `U-VAULT-REPOSITORY-READ-OWNER-001` Unresolved because the suite is host-only and the d441 heap selector returned zero tests.
 
 A transferable navigation handoff is at `evidence/t168-reviewer-follow-up-9972d843-20261208.md`. It brings together the sealed removal packet, 9972 vault heap supplement, seven-row canonical report crosswalk and five-row API 29 UI/lifecycle supplement. It directs the independent reviewer to return a completed 348-row response and disposition the six removed usages separately, while explicitly assessing carry-forward and limits. No 9972 response is present yet. T168 remains unchecked and open.
+
+
+### T168 candidate 9972 two-phase process restart on API 29 — 2026-12-08
+
+The canonical candidate capture’s two process-restart test calls returned early without the required `appProcessRestartTestId`; they are not process-restart evidence. Corrected that gap with the dedicated runner on the physical Mi A2/API 29 against candidate-matching test, runner, build and version-catalog source hashes. Synthetic registration passed 1/1; the isolated `.shrunk` package was force-stopped; a new process recovered the credential and signed an assertion (1/1). Runner exit code was 0. Both disposable packages were absent afterward, while the installed `com.chimali` package remained.
+
+Evidence and verifier: `evidence/t168-process-restart-api29-9972d843-20261208/`. It requests reassessment of `U-APP-PROCESS-RESTART-TEST-001`. This is outside canonical capture and uses debuggable `shrunkDebug`; it does not prove release R8/signing, heap/provider/database/WAL/media erasure or integration. Reviewer disposition remains pending; T168 stays open.

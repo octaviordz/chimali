@@ -1,0 +1,13 @@
+{
+  "api": "29",
+  "model": "Mi A2",
+  "device": "jasmine_sprout",
+  "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+  "productionPackageStillInstalled": true,
+  "shrunkTargetPresent": false,
+  "shrunkTestPresent": false,
+  "relevantPackages": [
+    "package:com.chimali.diagnosticrelease.t122probe",
+    "package:com.chimali"
+  ]
+}

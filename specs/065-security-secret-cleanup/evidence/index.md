@@ -1916,4 +1916,17 @@ Verified seven test-owner rows marked Unresolved with `matching_suite_count=0` a
 
 ### T168 consolidated reviewer follow-up — candidate 9972d843 — 2026-12-08
 
-Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation handoff for the sealed candidate removal packet and three candidate-bound supplement groups (vault heap, seven-row test-report crosswalk, and five-row physical API 29 vault UI/lifecycle supplement). It lists exact review scope, artifact locations, prior d441834 status and required candidate-specific output. Verified the d441834 reviewer response's three listed SHA-256 entries and the cited 11/11 `VaultRepositoryImplIntegrationTest` report digest. No candidate 9972 reviewer response is recorded yet; T168 remains Pending/open.
+Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation handoff for the sealed candidate removal packet and four candidate-bound supplement groups (vault heap, seven-row test-report crosswalk, five-row physical API 29 vault UI/lifecycle evidence, and API 29 process-restart execution). It lists exact review scope, artifact locations, prior d441834 status and required candidate-specific output. Verified the d441834 reviewer response's three listed SHA-256 entries and the cited 11/11 `VaultRepositoryImplIntegrationTest` report digest. No candidate 9972 reviewer response is recorded yet; T168 remains Pending/open.
+
+### T168 candidate 9972 process-restart API 29 supplement — 2026-12-08
+
+- **Requirement:** T168; FR-002/003/004/010/014; `U-APP-PROCESS-RESTART-TEST-001`.
+- **Scope:** Two-phase synthetic credential registration, isolated app process force-stop, fresh-process credential recovery and assertion signing.
+- **Revision:** Candidate `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`; supplemental execution outside capture `e61b16ac`.
+- **Named procedure:** `tools/run-hdk-app-process-restart-test.ps1 -Serial 2ac6876`, which supplies the required UUID to each invocation.
+- **Environment:** Physical Xiaomi Mi A2 / Android 10 / API 29; isolated debuggable `shrunkDebug` target/test packages.
+- **Expected / observed:** Both phases passed 1/1; fresh process recovered the synthetic credential and signed; `com.chimali.shrunk` and `.test` packages were absent afterward and installed `com.chimali` remained present. Source/test/runner/build hashes bind to candidate; APK and transcript hashes are recorded.
+- **Date:** 2026-12-08.
+- **Limitations:** No production R8/signing, heap/provider/database/WAL/media erasure, live HID, broad OEM, integration or release claim. Reviewer disposition remains unchanged.
+- **Status:** Runtime/verifier Passed; independent reassessment Pending.
+- **Artifact link:** `evidence/t168-process-restart-api29-9972d843-20261208/`.
