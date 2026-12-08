@@ -2049,3 +2049,15 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Limitations:** Debuggable diagnostic variant, single synthetic test/device; no production R8/signing, other sinks, hosted integration, or real-credential claim.
 - **Status:** Reviewer reassessment Pending; disposition remains unchanged and T168 open.
 - **Artifact link:** `evidence/t168-direct-logcat-diagnosticdebug-9972d843-api29-20261208/`.
+
+### T168 post-review focused supplement handoff — candidate 9972d843 — 2026-12-08
+
+- **Requirement:** T168; focused reassessment of `U-APP-CLIPBOARD-DI-001`, `U-APP-DIAGNOSTIC-VAULT-R8-001`, `U-APP-DIAG-DIRECT-SINK-TEST-001`, and `U-APP-DIAG-DIRECT-SINK-DEBUG-001`.
+- **Scope:** Author-side validation and reviewer handoff for four exact-candidate supplements added after the completed 9972 response; no reviewer-owned CSV or disposition changed.
+- **Revision:** Candidate `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`; full response is bound to capture `e61b16ac-2fe0-45f9-8a40-47d6dd4c3166`.
+- **Named procedure:** Run `python -B evidence/t168-review-addendum-9972d843-20261208/verify.py`; it checks the exact candidate tree, immutable reviewer-response digest, that the four rows remain Unresolved without later supplement paths, and all four supplement verifiers.
+- **Environment:** Read-only verification in the remediation checkout; synthetic test data; physical Mi A2/API 29 for the three diagnostic-variant supplements.
+- **Expected / observed:** All four supplemental verifiers passed. The full reviewer response remains intact at 228 `Accepted with limitations` / 120 `Unresolved`; each focused row is Unresolved and has no later-supplement reference in the response.
+- **Date:** 2026-12-08.
+- **Limitations:** Clipboard evidence is DI-only. Diagnostic evidence is one test per variant on one device and uses diagnostic-only signing/R8 behavior. No production signing/R8, all-sink, OS clipboard, heap/provider/WAL/media erasure, hosted integration, or release approval is claimed. T168 remains open and Pending.
+- **Artifact link:** `evidence/t168-review-addendum-9972d843-20261208/`.
