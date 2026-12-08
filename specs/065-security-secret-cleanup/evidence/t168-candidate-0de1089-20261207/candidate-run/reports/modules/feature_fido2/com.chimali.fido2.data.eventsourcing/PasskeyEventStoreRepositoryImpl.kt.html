@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PasskeyEventStoreRepositoryImpl.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.data.eventsourcing</a> &gt; <span class="el_source">PasskeyEventStoreRepositoryImpl.kt</span></div><h1>PasskeyEventStoreRepositoryImpl.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.data.eventsourcing
+
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.domain.eventsourcing.DomainEvent
+import com.chimali.core.domain.eventsourcing.EventKind
+import com.chimali.core.domain.eventsourcing.passkey.PasskeyEvent
+import com.chimali.core.domain.repository.EventStoreRepository
+import com.chimali.core.security.api.EncryptionManager
+import com.chimali.core.security.api.EventStoreKeyProvider
+import com.chimali.fido2.data.database.Fido2Database
+import java.io.ByteArrayInputStream
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.datetime.Instant
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.PolymorphicSerializer
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromStream
+import kotlinx.serialization.json.encodeToStream
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.polymorphic
+import kotlinx.serialization.modules.subclass
+
+/**
+ * Implementation of EventStoreRepository for the Fido2Database.
+ * Handles serialization and encryption of Passkey aggregate events.
+ */
+<span class="fc" id="L28">@OptIn(ExperimentalSerializationApi::class)</span>
+<span class="fc" id="L29">class PasskeyEventStoreRepositoryImpl(</span>
+<span class="fc" id="L30">    private val database: Fido2Database,</span>
+<span class="fc" id="L31">    private val encryptionManager: EncryptionManager,</span>
+<span class="fc" id="L32">    private val keyProvider: EventStoreKeyProvider,</span>
+) : EventStoreRepository {
+<span class="fc" id="L34">    internal var beforeEventBatchTransferForTest: ((List&lt;DomainEvent&gt;) -&gt; Unit)? = null</span>
+<span class="fc" id="L35">    internal var afterEventRowsReadForTest: ((List&lt;ByteArray&gt;) -&gt; Unit)? = null</span>
+
+    private val json =
+<span class="fc" id="L38">        Json {</span>
+<span class="fc" id="L39">            serializersModule =</span>
+<span class="fc" id="L40">                SerializersModule {</span>
+<span class="fc" id="L41">                    polymorphic(DomainEvent::class) {</span>
+<span class="fc" id="L42">                        subclass(PasskeyEvent.Registered::class)</span>
+<span class="fc" id="L43">                        subclass(PasskeyEvent.Authenticated::class)</span>
+<span class="fc" id="L44">                        subclass(PasskeyEvent.Deleted::class)</span>
+<span class="fc" id="L45">                    }</span>
+<span class="fc" id="L46">                }</span>
+<span class="fc" id="L47">        }</span>
+
+    /** Encrypts and appends events, erasing temporary plaintext and key buffers on all exit paths. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override suspend fun append(
+        kind: EventKind,
+        events: List&lt;DomainEvent&gt;,
+    ): Result&lt;Unit&gt; {
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">        if (kind != EventKind.PASSKEY) return Result.success(Unit)</span>
+
+<span class="fc" id="L57">        val context = currentCoroutineContext()</span>
+<span class="fc" id="L58">        var key: ByteArray? = null</span>
+<span class="fc" id="L59">        return try {</span>
+<span class="fc" id="L60">            captureStorageResult {</span>
+<span class="fc" id="L61">                context.ensureActive()</span>
+<span class="fc" id="L62">                val eventKey = keyProvider.getEventStoreKey(&quot;chimali_fido2_es_v1&quot;)</span>
+<span class="fc" id="L63">                key = eventKey</span>
+<span class="fc" id="L64">                database.transaction {</span>
+<span class="fc" id="L65">                    context.ensureActive()</span>
+<span class="fc" id="L66">                    events.forEach { event -&gt;</span>
+<span class="fc" id="L67">                        context.ensureActive()</span>
+<span class="fc" id="L68">                        var plaintext: ByteArray? = null</span>
+<span class="fc" id="L69">                        var encryptedPayload: ByteArray? = null</span>
+<span class="fc" id="L70">                        try {</span>
+<span class="fc" id="L71">                            plaintext = encodePasskeyEvent(event)</span>
+<span class="fc" id="L72">                            encryptedPayload = encryptionManager.encrypt(plaintext, eventKey)</span>
+<span class="fc" id="L73">                            database.fido2DatabaseQueries.insert_event(</span>
+<span class="fc" id="L74">                                aggregate_id = event.aggregateId,</span>
+<span class="fc" id="L75">                                sequence_number = event.sequenceNumber,</span>
+<span class="fc" id="L76">                                timestamp = event.timestamp.toString(),</span>
+<span class="fc" id="L77">                                payload = encryptedPayload,</span>
+                            )
+                        } finally {
+<span class="pc bpc" id="L80" title="1 of 2 branches missed.">                            plaintext?.fill(0)</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">                            encryptedPayload?.fill(0)</span>
+                        }
+<span class="fc" id="L83">                    }</span>
+<span class="fc" id="L84">                    context.ensureActive()</span>
+<span class="fc" id="L85">                }</span>
+                Unit
+<span class="fc" id="L87">            }</span>
+        } finally {
+<span class="pc bpc" id="L89" title="1 of 2 branches missed.">            key?.fill(0)</span>
+        }
+    }
+
+    /** Reconstructs the event stream and transfers results after erasing temporary plaintext and keys. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override suspend fun getEvents(
+        kind: EventKind,
+        aggregateId: String,
+        upTo: Instant?,
+<span class="fc" id="L99">    ): Result&lt;List&lt;DomainEvent&gt;&gt; = getEventsWithDecoder(kind, aggregateId, upTo, ::decodePasskeyEvent)</span>
+
+    /** Executes replay with a caller-supplied decoder so the owner cleanup path can be retained in tests. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    internal suspend fun getEventsWithDecoder(
+        kind: EventKind,
+        aggregateId: String,
+        upTo: Instant?,
+        decodeEvent: (ByteArray) -&gt; DomainEvent,
+    ): Result&lt;List&lt;DomainEvent&gt;&gt; {
+<span class="pc bpc" id="L109" title="1 of 2 branches missed.">        if (kind != EventKind.PASSKEY) return Result.success(emptyList())</span>
+
+<span class="fc" id="L111">        val context = currentCoroutineContext()</span>
+<span class="fc" id="L112">        var key: ByteArray? = null</span>
+<span class="fc" id="L113">        return try {</span>
+<span class="fc" id="L114">            captureStorageResult {</span>
+<span class="fc" id="L115">                context.ensureActive()</span>
+<span class="pc bpc" id="L116" title="2 of 4 branches missed.">                val timestampLimit = upTo?.toString() ?: &quot;9999-12-31T23:59:59Z&quot;</span>
+<span class="fc" id="L117">                val eventKey = keyProvider.getEventStoreKey(&quot;chimali_fido2_es_v1&quot;)</span>
+<span class="fc" id="L118">                key = eventKey</span>
+<span class="fc" id="L119">                val rows =</span>
+<span class="fc" id="L120">                    database.fido2DatabaseQueries</span>
+<span class="fc" id="L121">                        .get_events(aggregate_id = aggregateId, timestamp = timestampLimit)</span>
+<span class="fc" id="L122">                        .executeAsList()</span>
+<span class="fc" id="L123">                val events = mutableListOf&lt;DomainEvent&gt;()</span>
+<span class="fc" id="L124">                var transferred = false</span>
+<span class="fc" id="L125">                try {</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">                    afterEventRowsReadForTest?.invoke(rows.map { it.payload })</span>
+<span class="fc" id="L127">                    rows.forEach { row -&gt;</span>
+<span class="fc" id="L128">                        context.ensureActive()</span>
+<span class="fc" id="L129">                        var plaintext: ByteArray? = null</span>
+<span class="fc" id="L130">                        try {</span>
+<span class="fc" id="L131">                            plaintext = encryptionManager.decrypt(row.payload, eventKey)</span>
+<span class="fc" id="L132">                            val event = decodeEvent(plaintext)</span>
+<span class="fc" id="L133">                            var appended = false</span>
+<span class="fc" id="L134">                            try {</span>
+<span class="fc" id="L135">                                events.add(event)</span>
+<span class="fc" id="L136">                                appended = true</span>
+                            } finally {
+<span class="pc" id="L138">                                if (!appended) eraseSensitiveEvent(event)</span>
+<span class="fc" id="L139">                            }</span>
+                        } finally {
+<span class="pc bpc" id="L141" title="1 of 2 branches missed.">                            plaintext?.fill(0)</span>
+                        }
+<span class="fc" id="L143">                    }</span>
+<span class="fc" id="L144">                    context.ensureActive()</span>
+<span class="pc bpc" id="L145" title="1 of 2 branches missed.">                    beforeEventBatchTransferForTest?.invoke(events)</span>
+<span class="fc" id="L146">                    val result = events.toList()</span>
+<span class="fc" id="L147">                    transferred = true</span>
+<span class="fc" id="L148">                    result</span>
+                } finally {
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">                    if (!transferred) events.forEach(::eraseSensitiveEvent)</span>
+<span class="fc" id="L151">                    rows.forEach { row -&gt; row.payload.fill(0) }</span>
+<span class="fc" id="L152">                }</span>
+            }
+        } finally {
+<span class="pc bpc" id="L155" title="1 of 2 branches missed.">            key?.fill(0)</span>
+        }
+    }
+
+    /** Reconstructs events from the requested sequence and transfers results after erasing temporary buffers. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    override suspend fun getEventsFrom(
+        kind: EventKind,
+        aggregateId: String,
+        fromSequence: Long,
+    ): Result&lt;List&lt;DomainEvent&gt;&gt; {
+<span class="pc bpc" id="L166" title="1 of 2 branches missed.">        if (kind != EventKind.PASSKEY) return Result.success(emptyList())</span>
+
+<span class="fc" id="L168">        val context = currentCoroutineContext()</span>
+<span class="fc" id="L169">        var key: ByteArray? = null</span>
+<span class="fc" id="L170">        return try {</span>
+<span class="fc" id="L171">            captureStorageResult {</span>
+<span class="fc" id="L172">                context.ensureActive()</span>
+<span class="fc" id="L173">                val eventKey = keyProvider.getEventStoreKey(&quot;chimali_fido2_es_v1&quot;)</span>
+<span class="fc" id="L174">                key = eventKey</span>
+<span class="fc" id="L175">                val rows =</span>
+<span class="fc" id="L176">                    database.fido2DatabaseQueries</span>
+<span class="fc" id="L177">                        .get_events_from(aggregate_id = aggregateId, sequence_number = fromSequence)</span>
+<span class="fc" id="L178">                        .executeAsList()</span>
+<span class="fc" id="L179">                val events = mutableListOf&lt;DomainEvent&gt;()</span>
+<span class="fc" id="L180">                var transferred = false</span>
+<span class="fc" id="L181">                try {</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">                    afterEventRowsReadForTest?.invoke(rows.map { it.payload })</span>
+<span class="fc" id="L183">                    rows.forEach { row -&gt;</span>
+<span class="fc" id="L184">                        context.ensureActive()</span>
+<span class="fc" id="L185">                        var plaintext: ByteArray? = null</span>
+<span class="fc" id="L186">                        try {</span>
+<span class="fc" id="L187">                            plaintext = encryptionManager.decrypt(row.payload, eventKey)</span>
+<span class="fc" id="L188">                            val event = decodePasskeyEvent(plaintext)</span>
+<span class="fc" id="L189">                            var appended = false</span>
+<span class="fc" id="L190">                            try {</span>
+<span class="fc" id="L191">                                events.add(event)</span>
+<span class="fc" id="L192">                                appended = true</span>
+                            } finally {
+<span class="pc" id="L194">                                if (!appended) eraseSensitiveEvent(event)</span>
+<span class="fc" id="L195">                            }</span>
+                        } finally {
+<span class="pc bpc" id="L197" title="1 of 2 branches missed.">                            plaintext?.fill(0)</span>
+                        }
+<span class="fc" id="L199">                    }</span>
+<span class="fc" id="L200">                    context.ensureActive()</span>
+<span class="pc bpc" id="L201" title="1 of 2 branches missed.">                    beforeEventBatchTransferForTest?.invoke(events)</span>
+<span class="fc" id="L202">                    val result = events.toList()</span>
+<span class="fc" id="L203">                    transferred = true</span>
+<span class="fc" id="L204">                    result</span>
+                } finally {
+<span class="pc bpc" id="L206" title="1 of 2 branches missed.">                    if (!transferred) events.forEach(::eraseSensitiveEvent)</span>
+<span class="fc" id="L207">                    rows.forEach { row -&gt; row.payload.fill(0) }</span>
+<span class="fc" id="L208">                }</span>
+            }
+        } finally {
+<span class="pc bpc" id="L211" title="1 of 2 branches missed.">            key?.fill(0)</span>
+        }
+    }
+
+    private fun eraseSensitiveEvent(event: DomainEvent) {
+<span class="pc bpc" id="L216" title="1 of 2 branches missed.">        if (event is PasskeyEvent.Registered) event.eraseSensitiveMetadata()</span>
+<span class="fc" id="L217">    }</span>
+
+    private fun encodePasskeyEvent(event: DomainEvent): ByteArray =
+<span class="fc bfc" id="L220" title="All 2 branches covered.">        if (event is PasskeyEvent.Registered) {</span>
+<span class="fc" id="L221">            val sanitized =</span>
+<span class="fc" id="L222">                event.copy(</span>
+                    rpId = charArrayOf(),
+                    userId = charArrayOf(),
+                    userName = charArrayOf(),
+                    userDisplayName = charArrayOf(),
+                )
+<span class="fc" id="L228">            SensitiveJsonFields.encode(</span>
+<span class="fc" id="L229">                linkedMapOf(</span>
+<span class="fc" id="L230">                    &quot;rpId&quot; to event.rpId,</span>
+<span class="fc" id="L231">                    &quot;userId&quot; to event.userId,</span>
+<span class="fc" id="L232">                    &quot;userName&quot; to event.userName,</span>
+<span class="fc" id="L233">                    &quot;userDisplayName&quot; to event.userDisplayName,</span>
+                ),
+<span class="fc" id="L235">            ) { output -&gt; json.encodeToStream(PolymorphicSerializer(DomainEvent::class), sanitized, output) }</span>
+        } else {
+<span class="fc" id="L237">            encodeToErasableJsonBytes { output -&gt;</span>
+<span class="fc" id="L238">                json.encodeToStream(PolymorphicSerializer(DomainEvent::class), event, output)</span>
+<span class="fc" id="L239">            }</span>
+<span class="fc" id="L240">        }</span>
+
+    private fun decodePasskeyEvent(plaintext: ByteArray): DomainEvent =
+<span class="fc" id="L243">        decodePasskeyEventWithDecoder(plaintext) { sanitized -&gt;</span>
+<span class="fc" id="L244">            json.decodeFromStream&lt;DomainEvent&gt;(ByteArrayInputStream(sanitized))</span>
+<span class="fc" id="L245">        }</span>
+
+    /** Erases a deserialized event owner if mutable-field reconstruction does not transfer it. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    internal fun decodePasskeyEventWithDecoder(
+        plaintext: ByteArray,
+        deserializeSanitized: (ByteArray) -&gt; DomainEvent,
+    ): DomainEvent {
+<span class="fc" id="L253">        var decodedEvent: DomainEvent? = null</span>
+<span class="fc" id="L254">        var transferred = false</span>
+<span class="fc" id="L255">        return try {</span>
+<span class="fc" id="L256">            val result =</span>
+<span class="fc" id="L257">                SensitiveJsonFields.decode(</span>
+<span class="fc" id="L258">                    input = plaintext,</span>
+<span class="fc" id="L259">                    fieldNames = SENSITIVE_FIELDS,</span>
+                    deserializeSanitized = { sanitized -&gt;
+<span class="fc" id="L261">                        deserializeSanitized(sanitized).also { decodedEvent = it }</span>
+                    },
+                    attachFields = { decoded, fields -&gt;
+<span class="pc bpc" id="L264" title="1 of 2 branches missed.">                        if (decoded !is PasskeyEvent.Registered) {</span>
+<span class="nc bnc" id="L265" title="All 2 branches missed.">                            require(fields.isEmpty()) { &quot;Unexpected sensitive fields for passkey event&quot; }</span>
+<span class="nc" id="L266">                            decoded</span>
+                        } else {
+<span class="fc" id="L268">                            decoded.copy(</span>
+<span class="pc bpc" id="L269" title="1 of 2 branches missed.">                                rpId = requireNotNull(fields[&quot;rpId&quot;]),</span>
+<span class="pc bpc" id="L270" title="1 of 2 branches missed.">                                userId = requireNotNull(fields[&quot;userId&quot;]),</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">                                userName = requireNotNull(fields[&quot;userName&quot;]),</span>
+<span class="pc bpc" id="L272" title="1 of 2 branches missed.">                                userDisplayName = requireNotNull(fields[&quot;userDisplayName&quot;]),</span>
+                            )
+<span class="fc" id="L274">                        }</span>
+                    },
+                )
+<span class="fc" id="L277">            transferred = true</span>
+<span class="fc" id="L278">            result</span>
+        } finally {
+<span class="pc bpc" id="L280" title="1 of 6 branches missed.">            if (!transferred) (decodedEvent as? PasskeyEvent.Registered)?.eraseSensitiveMetadata()</span>
+<span class="fc" id="L281">        }</span>
+    }
+
+    private companion object {
+<span class="pc" id="L285">        val SENSITIVE_FIELDS = setOf(&quot;rpId&quot;, &quot;userId&quot;, &quot;userName&quot;, &quot;userDisplayName&quot;)</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

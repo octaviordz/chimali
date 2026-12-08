@@ -1,0 +1,80 @@
+{
+  "prior_reviewed_candidate": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "prior_reviewed_tree": "a8bf4d63ed7a64f507900ec82ffd04d56e6bc2a6",
+  "candidate_commit": "0de10891578078bb1f527f825dcfa5c97d3b78af",
+  "candidate_tree": "1a6f7faf618622be1eddb57a4f1a0a307ff0ef37",
+  "changed_paths": [
+    {
+      "path": "core/common/src/main/proto/user_preferences.proto",
+      "previous_sha256": "dced03ddba954f60bd2912fbad782ce3c2fa27d452e7d3397fa413376bceaa79",
+      "candidate_sha256": "aaae014384d1ec9104793635963f0e0739ccd3a30b787aa00de8f855961849df",
+      "usage_ids": [
+        "U-PREF-PROTO-SEED-001"
+      ],
+      "change_kind": "Bluetooth preference schema fields 9 and 10"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt",
+      "previous_sha256": "6141769e825ed0bcbb5479872bb8edd099d6483f7161be58b1eb92361a19b273",
+      "candidate_sha256": "1686f06acd037fbe3a3eeb29c8832b77aa800c485f6347b5eec73e4a80d1005f",
+      "usage_ids": [
+        "U-CONSENT-USECASE-001"
+      ],
+      "change_kind": "optional-context comment clarification"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/common/result/DomainError.kt",
+      "previous_sha256": "12071edde398743fd4e2e0ab2632315073f3376223b8aeb162cad4c3a12b4b62",
+      "candidate_sha256": "b86537565938ee8cc5aabc60ecfbeb23ac02b88406926f0954a099394ac4db55",
+      "usage_ids": [
+        "U-CORE-DOMAIN-ERROR-MODEL-001"
+      ],
+      "change_kind": "type-only string representation for built-in domain errors"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/common/result/Outcome.kt",
+      "previous_sha256": "ba1b768eb2481e8dad04b85d15b48b9f3d7eb10e1c89082471147207ba7371c4",
+      "candidate_sha256": "2273660aae2960dd8deaabb68c24067d63f2613e190ece2b22966b7b1e83cca9",
+      "usage_ids": [
+        "U-CORE-OUTCOME-ERROR-CAUSE-001"
+      ],
+      "change_kind": "cause exposure documentation; wrapped error stringification is type-only"
+    },
+    {
+      "path": "core/common/src/commonTest/kotlin/com/chimali/core/common/result/DomainErrorPrivacyTest.kt",
+      "previous_sha256": null,
+      "candidate_sha256": "6b954ce47b470577d5768c8661ac262c78acd860121d6579e23b93bdf5f09b62",
+      "usage_ids": [
+        "U-CORE-DOMAIN-ERROR-MODEL-001",
+        "U-CORE-OUTCOME-ERROR-CAUSE-001"
+      ],
+      "change_kind": "candidate-bound redaction regression for ten error types and Outcome.Error"
+    },
+    {
+      "path": "core/common/src/commonTest/kotlin/com/chimali/core/common/result/FunctionalCatchingPrivacyTest.kt",
+      "previous_sha256": "4664a56903c68a7bca3d9ee94d1cf28379da99bd6ed883ecd7380849599f05ff",
+      "candidate_sha256": "4117637c6ed1ba21a1eeabe9de9cb486c5304e4a2150fad053681fbafb69f8ec",
+      "usage_ids": [
+        "U-CORE-FUNCTIONAL-CATCHING-001"
+      ],
+      "change_kind": "updated assertion for redacted UnknownError string form"
+    },
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/MainActivityForegroundOwnerLifecycleTest.kt",
+      "previous_sha256": null,
+      "candidate_sha256": "4a9a28d710826691d0def3ac70ef83c798d5df33643b06f83ef780943ff6c73d",
+      "usage_ids": [
+        "U-APP-FOREGROUND-SESSION-001"
+      ],
+      "change_kind": "candidate-bound Activity onStop cancellation test preserving authenticator owner"
+    }
+  ],
+  "affected_usage_ids": [
+    "U-APP-FOREGROUND-SESSION-001",
+    "U-CONSENT-USECASE-001",
+    "U-CORE-DOMAIN-ERROR-MODEL-001",
+    "U-CORE-FUNCTIONAL-CATCHING-001",
+    "U-CORE-OUTCOME-ERROR-CAUSE-001",
+    "U-PREF-PROTO-SEED-001"
+  ]
+}

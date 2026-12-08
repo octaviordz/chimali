@@ -1,4 +1,25 @@
-# T168 handoff — current checkpoint (2026-12-07)
+# T168 handoff — latest checkpoint (2026-12-07)
+
+## Candidate 0de1089
+
+- Active checkout: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`, HEAD/candidate `0de10891578078bb1f527f825dcfa5c97d3b78af`, tree `1a6f7faf618622be1eddb57a4f1a0a307ff0ef37`.
+- Added `app/src/androidTest/kotlin/com/chimali/MainActivityForegroundOwnerLifecycleTest.kt`. It passed on Mi A2/API 29 and API 35 ATD; it verifies Activity `onStop` cancels a foreground session owner while preserving an admitted authenticator owner. Full local CI and the commit hook passed before candidate freeze.
+- Exact capture `b76b4403-79e7-4523-8cb9-e3eb2fed0d7c` is in `D:\temp\t168-capture-0de10891-20261207\b76b4403-79e7-4523-8cb9-e3eb2fed0d7c`. It completed 308 suite records: 1,950 passed, 5 skipped, zero failures/errors. Trusted harness is `72d7c2a363a380a006cbf4a086602cdb9892bfe6` / tree `324b3a72d6701e425d8b827b458e393de64abfd4`.
+- Canonical comparison against published run `5826020c-430c-4dc2-82cd-3bee8014a5ae` passed floors, compatibility and regression using `-ComparisonOnlyTransformedTarget`. Decision is `TransformedTargetComparisonOnly`; publication Pending, integration Unverified, promotion ineligible. Tested target is the owner-reviewed AGP 9.5.1 transformed tree `8830363360905650fdf8206b1e5f30a6b8a4d62c`, not an unmodified `main` build.
+- New exact-candidate packet: `evidence/t168-candidate-0de1089-20261207/`. It has 3,694 files / 3,671 capture artifacts and a blank 348-row response template. `verify-packet.py` passes; six usage IDs require reassessment and all reviewer-owned fields remain blank. Reviewer response is pending.
+- `tasks.md` records the new run and packet. T168 remains unchecked. Prior 988b9fe and earlier candidate/review evidence remain intact.
+
+## Merge recommendation and next actions
+
+Do not merge `lab/or/chimali` into this candidate branch while review is pending. Current refs: remediation `0de10891578078bb1f527f825dcfa5c97d3b78af`; lab `1fd133adb59e47ebd7d328fc1ad7899a32c6bb6a`. They diverged from `b8859f87c101eb07edc8a6412166fadab1ec0e35` (118 commits unique to remediation, 1 unique to lab). A merge would change the exact source identity and introduce a large evidence history. After review, compare the needed source changes and choose a narrow cherry-pick or planned integration.
+
+1. Send the 0de1089 `README.md` and `independent-review-instructions.md` to the independent reviewer. Ask them to reassess all six changed usage IDs and explicitly state whether the other 342 dispositions carry forward.
+2. Verify the returned CSV, disposition, findings and checksums against this packet. Keep reviewer artifacts in a sibling response directory; do not edit the blank packet template.
+3. Continue evidence for unresolved runtime/heap/platform owners only against the frozen candidate. Source changes require a new candidate and refreshed evidence.
+4. Retain the `run-as: unknown package: com.chimali.fido2.test` cleanup warning, process-death clipboard behavior, production signing/R8, live HID, hosted integration, provider/OEM/storage and physical-erasure limitations as Unverified or Unresolved.
+
+---
+# T168 handoff — historical checkpoint (2026-12-07)
 
 ## Current continuation state
 
