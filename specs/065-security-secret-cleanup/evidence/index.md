@@ -2016,3 +2016,14 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Limitations:** Supports only narrow Koin DI binding/module-order behavior under debuggable `shrunkDebug`; no clipboard payload/metadata/timer/process-death, heap/provider/OS erasure, production signing/R8, integration, or release claim.
 - **Status:** Independent reviewer reassessment requested; no disposition presumed. T168 remains open and overall Pending.
 - **Artifacts:** `README.md`, `crosswalk.json`, `reviewer-reassessment-request.md`, `verify.py`, `SHA256SUMS.txt` in the focused correction directory.
+
+### T168 exact-9972 diagnostic vault R8/API 29 supplement — 2026-12-08
+
+- **Requirement:** T168; `U-APP-DIAGNOSTIC-VAULT-R8-001`.
+- **Candidate:** `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`.
+- **Procedure:** Built `diagnosticRelease` and its instrumentation APK from a clean detached exact-candidate worktree, then ran `productionVaultRepositoryDeletesOnlySyntheticEntryFromEncryptedProjection` on the physical Mi A2/API 29.
+- **Result:** Build passed; instrumentation `OK (1 test)`. Synthetic deletion and cleanup completed. Both isolated packages were uninstalled successfully; unrelated `com.chimali.diagnosticrelease.t122probe` remained untouched.
+- **Verification:** `verify.py` checks candidate/tree/source identities, build transcript, API 29 test output, package cleanup and unchanged reviewer row. All six bundle hashes verify.
+- **Limitations:** Single synthetic case/device; diagnostic-only R8 keep seam and devRelease signing. No production release R8/signing, real-secret deletion, SQLite/WAL/native/media erasure, or release-readiness claim.
+- **Status:** Reviewer reassessment Pending; no disposition changed. T168 remains open.
+- **Artifact link:** `evidence/t168-diagnostic-vault-r8-9972d843-api29-20261208/`.

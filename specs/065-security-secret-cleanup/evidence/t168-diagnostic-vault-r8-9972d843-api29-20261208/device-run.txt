@@ -1,0 +1,20 @@
+Started 2026-12-08T13:12:32.6828298-06:00
+Device API: 29
+Target: com.chimali.diagnosticrelease
+Test: com.chimali.diagnosticrelease.test
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+com.chimali.di.VaultPasskeyWiringTest:.
+
+Time: 2.114
+
+OK (1 test)
+
+
+Success
+Success
+remaining matching packages: package:com.chimali.diagnosticrelease.t122probe
+uninstall exit codes target=0 test=0
