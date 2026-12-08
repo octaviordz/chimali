@@ -1,5 +1,14 @@
 # T168 handoff — latest checkpoint (2026-12-07)
 
+## VaultViewModel deletion heap supplement — 2026-12-07
+
+- Captured exact candidate `0de10891578078bb1f527f825dcfa5c97d3b78af` / tree `1a6f7faf618622be1eddb57a4f1a0a307ff0ef37` on physical Mi A2/API 29 and Android ATD/API 35. Test `vaultViewModelDeleteClearsSyntheticListedItemOwners` passed 1/1 on each, with baseline/active/deleted/terminal HPROFs and no capture cleanup errors.
+- Compiled the candidate’s `HeapMarkerInspector.java` with Shark 2.14 and reanalyzed all eight dumps. Three synthetic markers were rooted while active and had zero strong-root matches after delete and terminal on both devices; positive control remained rooted at each stage. Unrooted matches remain, origin unknown. No byte-level zeroization or heap absence claim.
+- Supplement: `evidence/t168-heap-vaultdelete-0de1089-20261207/`. Its verifier passes; 19 checksum entries cover the reports, manifests, ACL/cleanup receipts, reviewer request, and verifier. Raw HPROFs/marker dictionaries remain outside Git under `D:\temp\t168-heap-0de1089-20261207-raw` with inheritance disabled and only operator/SYSTEM FullControl.
+- The supplement asks independent review of `U-VAULT-ITEM-MUTABLE-OWNER-001`; it records no disposition. The sealed candidate packet and blank 348-row CSV are unchanged. T168 remains open and not approved for integration/release.
+- `:app:connectedHeapAuditAndroidTest` also exited 0 on both connected devices. The build emitted no standalone JUnit XML; the per-device 1/1 capture instrumentation transcripts remain the direct test evidence. Audit APK packages were verified absent on both devices after the run.
+
+
 ## Candidate 0de1089
 
 - Active checkout: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`. Source candidate: `0de10891578078bb1f527f825dcfa5c97d3b78af`, tree `1a6f7faf618622be1eddb57a4f1a0a307ff0ef37`. The review packet and tracking update are committed separately as `7bf42c2f502acf877bd5f1a56d549b78c7dd2fb8`; this evidence commit does not change the candidate identity.

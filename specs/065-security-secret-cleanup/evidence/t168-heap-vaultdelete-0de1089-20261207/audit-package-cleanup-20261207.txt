@@ -1,0 +1,8 @@
+2ac6876 com.chimali.heapaudit.test absent before cleanup
+2ac6876 com.chimali.heapaudit absent before cleanup
+2ac6876 post-check com.chimali.heapaudit.test => absent
+2ac6876 post-check com.chimali.heapaudit => absent
+emulator-5554 com.chimali.heapaudit.test absent before cleanup
+emulator-5554 com.chimali.heapaudit absent before cleanup
+emulator-5554 post-check com.chimali.heapaudit.test => absent
+emulator-5554 post-check com.chimali.heapaudit => absent

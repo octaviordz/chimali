@@ -1,0 +1,4 @@
+D:\temp\t168-heap-0de1089-20261207-raw NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+                                       LOQ15IRX10-3\octav:(OI)(CI)(F)
+
+Se procesaron correctamente 1 archivos; error al procesar 0 archivos

@@ -1,0 +1,32 @@
+{
+  "runId": "0de_api35_vaultviewdelete_20261207",
+  "serial": "emulator-5554",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners",
+  "destination": "D:\\temp\\t168-heap-0de1089-20261207-raw",
+  "stages": [
+    {
+      "file": "0de_api35_vaultviewdelete_20261207_baseline.hprof",
+      "sha256": "803AA7EC7D33FCA19F75B63663E0EA777721D4E2E19EA37D1BE9C39A3C68DE23",
+      "pid": "1628"
+    },
+    {
+      "file": "0de_api35_vaultviewdelete_20261207_active.hprof",
+      "sha256": "E8C18F1F155E238008EDB7AD1CE42F2A8389624ED51FD9BAC654A4E42147662E",
+      "pid": "1628"
+    },
+    {
+      "file": "0de_api35_vaultviewdelete_20261207_deleted.hprof",
+      "sha256": "AB19AF8F82AF50AA4FEAF231999AEB4FB61396B2DA083CB5DA1B5BA838AD0A1A",
+      "pid": "1628"
+    },
+    {
+      "file": "0de_api35_vaultviewdelete_20261207_terminal.hprof",
+      "sha256": "96ED7C563F3D01CB93C1E16E7E717F01806FFD6688F7A5608F666A8CF6129C9D",
+      "pid": "1628"
+    }
+  ],
+  "markersFile": "D:\\temp\\t168-heap-0de1089-20261207-raw\\0de_api35_vaultviewdelete_20261207_expected-markers.txt",
+  "instrumentation": "\r\ncom.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 12.555\r\n\r\nOK (1 test)\r\n\r\n\r\n\n",
+  "instrumentationExitCode": 0,
+  "cleanupErrors": []
+}

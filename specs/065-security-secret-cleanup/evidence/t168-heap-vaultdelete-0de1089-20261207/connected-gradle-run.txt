@@ -1,0 +1,6 @@
+Command: gradlew.bat -PchimaliTestBuildType=heapAudit -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners :app:connectedHeapAuditAndroidTest --no-daemon --no-configuration-cache --console=plain
+Exit code: 0
+> Task :app:connectedHeapAuditAndroidTest
+Running tests on devices: Mi A2 - 10, dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15
+BUILD SUCCESSFUL in 1m 2s
+Note: This Gradle task invocation did not produce standalone JUnit XML files in the candidate worktree; the two per-device 1/1 instrumentation transcripts and capture summaries are included separately.

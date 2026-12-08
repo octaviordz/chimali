@@ -1,0 +1,257 @@
+{
+  "schema": "chimali.t168.candidate-heap-vaultview-delete.v1",
+  "created_date": "2026-12-07",
+  "candidate": {
+    "commit": "0de10891578078bb1f527f825dcfa5c97d3b78af",
+    "tree": "1a6f7faf618622be1eddb57a4f1a0a307ff0ef37",
+    "packet": "../t168-candidate-0de1089-20261207/",
+    "packet_unchanged": true
+  },
+  "cohort": {
+    "usage_id": "U-VAULT-ITEM-MUTABLE-OWNER-001",
+    "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners",
+    "variant": "heapAudit",
+    "source_path": "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt",
+    "source_sha256": "45d6fa860142f38dcb13dded2f026234867a28352b6296b650fbbb95710deb56",
+    "capture_script_path": "tools/security/run-heap-capture.ps1",
+    "capture_script_sha256": "4ee0ee9b35c3a63dfbe8c468ac0f8b949b9bc0aaec78259a5bf41d796ac1f462",
+    "analyzer_source_path": "tools/security/HeapMarkerInspector.java",
+    "analyzer_source_sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22",
+    "analyzer_class_sha256": "403b5b6870d569b4aea93645badc47eafc8f303a183471449ecd9e87963685ff",
+    "analyzer_engine": "Shark 2.14; analyzer class compiled from the exact candidate source using JDK 25.0.5.1",
+    "analyzer_runtime_dependencies": [
+      {
+        "name": "shark-2.14.jar",
+        "sha256": "ffadb874b3a4d4d0033afd302e37b26ade2b63d6e23f9bcd568f727304845f01",
+        "bytes": 355940
+      },
+      {
+        "name": "shark-graph-2.14.jar",
+        "sha256": "7596fc9caea47e95f6001f57098b66c64beaa968c1354ab6c0aa98dee901681b",
+        "bytes": 167922
+      },
+      {
+        "name": "shark-hprof-2.14.jar",
+        "sha256": "8f19f11585b0fb34fb8cac021504208ed1c73dfe8cb1f69b2bdb0437bb1191fa",
+        "bytes": 154586
+      },
+      {
+        "name": "shark-log-2.14.jar",
+        "sha256": "ba1011ae450664f7e8e37c5b6e5e01660b11456ddca8960b5cbe6df0e3f99926",
+        "bytes": 2410
+      },
+      {
+        "name": "kotlin-stdlib-2.3.21.jar",
+        "sha256": "6f64eac736db9434dd6925b4a518b9d1d17177652320c37916cf9ba3ce7d7d7a",
+        "bytes": 1804721
+      },
+      {
+        "name": "okio-jvm-3.9.1.jar",
+        "sha256": "fe6fe91378f9bfa7b08c3864828ce418005cf28acca12e8847eb65c565c37500",
+        "bytes": 372276
+      },
+      {
+        "name": "annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05",
+        "bytes": 29371
+      }
+    ],
+    "analyzer_jdk": "OpenJDK 25.0.5.1 (Microsoft build 25.0.5.1+2-LTS)"
+  },
+  "limits": [
+    "Synthetic-only heapAudit debug builds; not production R8 or production signing.",
+    "Both devices ran the same synthetic test only; API 29 is one physical Mi A2, API 35 is one Android ATD emulator.",
+    "Zero strongly rooted matches after delete/terminal does not prove byte-level zeroization or absence from unrooted heap memory.",
+    "Unrooted marker matches remain and their origin is unknown.",
+    "No claim about native/provider/OS storage, process death, WAL, physical media, or real user secrets."
+  ],
+  "raw_artifacts": {
+    "directory": "D:\\temp\\t168-heap-0de1089-20261207-raw",
+    "git_included": false,
+    "acl_inheritance_disabled": true,
+    "acl_principals": [
+      {
+        "identity": "NT AUTHORITY\\SYSTEM",
+        "rights": "FullControl"
+      },
+      {
+        "identity": "LOQ15IRX10-3\\octav",
+        "rights": "FullControl"
+      }
+    ],
+    "acl_receipt": "raw-acl.txt",
+    "marker_dictionaries_git_included": false,
+    "runs": [
+      {
+        "run_id": "0de_api29_vaultviewdelete_20261207",
+        "device": {
+          "serial": "2ac6876",
+          "api_level": 29,
+          "release": 10,
+          "model": "Xiaomi Mi A2",
+          "device": "jasmine_sprout",
+          "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys"
+        },
+        "test_result": {
+          "status": "Passed",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "instrumentation_log": "api29-instrumentation.txt",
+          "capture_summary": "api29-capture-summary.json",
+          "raw_artifacts": [
+            {
+              "stage": "baseline",
+              "file": "0de_api29_vaultviewdelete_20261207_baseline.hprof",
+              "bytes": 17825228,
+              "sha256": "bd42f4d0442c53481062ef3c5a00721d63dae877022435685b79a869d9150a75"
+            },
+            {
+              "stage": "active",
+              "file": "0de_api29_vaultviewdelete_20261207_active.hprof",
+              "bytes": 21637890,
+              "sha256": "a2c30bf7b9c4573a2345b1ff0e7ff8243780854bbe6eab997c1cc596d3b7dba5"
+            },
+            {
+              "stage": "deleted",
+              "file": "0de_api29_vaultviewdelete_20261207_deleted.hprof",
+              "bytes": 22665735,
+              "sha256": "31aeb3094af1afec8287309a2180127eb3480b04e6cef5a9505bdd26d71ba5f0"
+            },
+            {
+              "stage": "terminal",
+              "file": "0de_api29_vaultviewdelete_20261207_terminal.hprof",
+              "bytes": 22731051,
+              "sha256": "4a7ef18929c532ff1ca732aa58a720549801db2b7c2dcd6c80c7d0a2e60b345b"
+            }
+          ],
+          "sanitized_analyses": [
+            {
+              "stage": "baseline",
+              "path": "api29-baseline.heap-analysis.txt",
+              "bytes": 894,
+              "sha256": "c4cedf78e64b1e6d771db66eaa85ebcdcd5cc4e7d43a5535394ca57fbefb2ca0"
+            },
+            {
+              "stage": "active",
+              "path": "api29-active.heap-analysis.txt",
+              "bytes": 1942,
+              "sha256": "5a3e61c8bf47be3133b165c012b089a8c394cb1d21e251a0b67d71b69f247b37"
+            },
+            {
+              "stage": "deleted",
+              "path": "api29-deleted.heap-analysis.txt",
+              "bytes": 897,
+              "sha256": "a76b6431fb2212e032788b5c1382461747bf8c98f9bfda32b5d048161909e929"
+            },
+            {
+              "stage": "terminal",
+              "path": "api29-terminal.heap-analysis.txt",
+              "bytes": 897,
+              "sha256": "cc5ed7a64aea7ffcfee465245e66e98dea1f6c013c99aad96b7a358f475eb363"
+            }
+          ],
+          "expected_marker_dictionary_sha256": "9f50cca36ab3ce845fb64abb78d2ad30716715028d159823fdab12356197dee5",
+          "instrumentation_exit_code": 0
+        }
+      },
+      {
+        "run_id": "0de_api35_vaultviewdelete_20261207",
+        "device": {
+          "serial": "emulator-5554",
+          "api_level": 35,
+          "release": 15,
+          "model": "Android ATD built for x86_64",
+          "device": "emu64x",
+          "fingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys"
+        },
+        "test_result": {
+          "status": "Passed",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "instrumentation_log": "api35-instrumentation.txt",
+          "capture_summary": "api35-capture-summary.json",
+          "raw_artifacts": [
+            {
+              "stage": "baseline",
+              "file": "0de_api35_vaultviewdelete_20261207_baseline.hprof",
+              "bytes": 42372486,
+              "sha256": "803aa7ec7d33fca19f75b63663e0ea777721d4e2e19ea37d1be9c39a3c68de23"
+            },
+            {
+              "stage": "active",
+              "file": "0de_api35_vaultviewdelete_20261207_active.hprof",
+              "bytes": 44686534,
+              "sha256": "e8c18f1f155e238008edb7ad1ce42f2a8389624ed51fd9bac654a4e42147662e"
+            },
+            {
+              "stage": "deleted",
+              "file": "0de_api35_vaultviewdelete_20261207_deleted.hprof",
+              "bytes": 45661352,
+              "sha256": "ab19af8f82af50aa4feaf231999aeb4fb61396b2da083cb5da1b5ba838ad0a1a"
+            },
+            {
+              "stage": "terminal",
+              "file": "0de_api35_vaultviewdelete_20261207_terminal.hprof",
+              "bytes": 45708737,
+              "sha256": "96ed7c563f3d01cb93c1e16e7e717f01806ffd6688f7a5608f666a8cf6129c9d"
+            }
+          ],
+          "sanitized_analyses": [
+            {
+              "stage": "baseline",
+              "path": "api35-baseline.heap-analysis.txt",
+              "bytes": 897,
+              "sha256": "a63d6392265bbfde7ffc6d09ad73ff870aeefa8f505cedddd8e61055ee7965d5"
+            },
+            {
+              "stage": "active",
+              "path": "api35-active.heap-analysis.txt",
+              "bytes": 1974,
+              "sha256": "ee9df3c6fceec0101dd2e4198c0b206c4cad7ef50e288da50a8d5f218ddd78fc"
+            },
+            {
+              "stage": "deleted",
+              "path": "api35-deleted.heap-analysis.txt",
+              "bytes": 910,
+              "sha256": "1331df59bfaf4a0a86101518885869c76ee09108bdf1c2b25f88e7dc198826a5"
+            },
+            {
+              "stage": "terminal",
+              "path": "api35-terminal.heap-analysis.txt",
+              "bytes": 910,
+              "sha256": "6650deb8e8da648f700669a7e8809300d8aaafbe13ef27c2c85f991fa6875496"
+            }
+          ],
+          "expected_marker_dictionary_sha256": "5d44426acde6eaf8e489bec4be5ead720dd5423593eea3938360a99f4da481bd",
+          "instrumentation_exit_code": 0
+        }
+      }
+    ]
+  },
+  "verification": {
+    "tool": "verify-heap-followup.py",
+    "checksum_manifest": "SHA256SUMS.txt"
+  },
+  "build": {
+    "target_apk": {
+      "path": "app/build/outputs/apk/heapAudit/app-heapAudit.apk",
+      "sha256": "9dbd4c68da3d9582a0a4b8077ec6521f1f5e6440f9ab66219b631456177199f3",
+      "bytes": 124565755
+    },
+    "android_test_apk": {
+      "path": "app/build/outputs/apk/androidTest/heapAudit/app-heapAudit-androidTest.apk",
+      "sha256": "9fc02d9c93e791827dca4a75b2d424acc6e90824fa0c72b38e5e8fa6d76d7b83",
+      "bytes": 4207146
+    },
+    "output_worktree": "D:\\temp\\t168-heap-0de1089-20261207"
+  },
+  "audit_package_cleanup": {
+    "receipt": "audit-package-cleanup-20261207.txt",
+    "sha256": "0456b04011e2b21e0fdc9a20b9b7db40377cc8f75e932f8040be503f364ed0c9",
+    "finding": "Both audit package IDs were absent before and after cleanup on both devices; capture summaries report cleanupErrors=[]"
+  }
+}
