@@ -1,5 +1,15 @@
 # T168 handoff — latest checkpoint (2026-12-08)
 
+## Latest candidate 1fac3483 master-seed provider contract refresh
+
+- Verified the independent `9972d843` reviewer return: all 348 main-row reviewer fields are populated, with 228 `Accepted with limitations` and 120 `Unresolved`; all six removed Passkey rows are `Accepted with limitations`. The reviewer keeps overall disposition `Pending`; T168 remains open.
+- Added three API-typed contract checks to the reusable `MasterSeedProviderContractTest`: session clearing cancels/fences owners, cancellation by owner kind preserves other kinds, and mnemonic import consumes the caller buffer. The focused `WalletMasterSeedProviderTest` suite passed 21/21. Full Local CI and pre-commit checks passed.
+- Commit: `1fac3483712ef667bf4623b439304b2e752cfdd8`; tree `68a83e5a9f6fe29a72d5ec8a5c37ad003eb8e9ff`.
+- Fresh API 35 ATD capture: `9363d0bf-f473-499f-863a-0114c751d93e`; collection complete and tests passed. Pinned-harness comparison against published transformed target `5826020c-430c-4dc2-82cd-3bee8014a5ae` passed floors, compatibility and regression in comparison-only mode. Promotion remains ineligible, publication Pending, integration Unverified.
+- The post-workload `run-as: unknown package: com.chimali.fido2.test` cleanup warning recurred and remains unconfirmed. An initial baseline resolution against an incomplete snapshot failed closed; using the retained archive with the refresh-acceptance record resolved and verified successfully.
+- Candidate-specific reviewer packet: `evidence/t168-master-seed-provider-api-review-candidate-1fac348-20261208/`; `python -B verify.py` passes. Independent reassessment is pending. Preserve the sealed 166fdbfd packet and prior 9972d843 reviewer response.
+- Do not mark T168 complete. The current overall disposition is still Pending with 120 unresolved rows and separate publication/integration/release gates.
+
 ## Latest candidate 166fdbfd master-seed API contract reassessment
 
 - Candidate `166fdbfdebf00a88505736ce061e370811ea8404` / tree `255d1e6307ca9de8cadfe6348608a183e1b755f4` adds a reusable interface-typed `MasterSeedProviderContractTest`; the focused `WalletMasterSeedProviderTest` suite passed 18/18.

@@ -2159,3 +2159,13 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Verification:** `python -B evidence/t168-master-seed-provider-api-review-candidate-166fdbfd-20261208/verify.py` checks the candidate/tree/capture, trusted baseline, removal proof, exact API/JUnit hashes, comparison decision and packet checksums.
 - **Review/status:** Independent reassessment is pending. The test proves only independent mutable caller-owned return buffers for the current implementation; cache erasure/fencing/cancellation, other implementations, runtime/heap/native copies and release behavior remain unresolved. T168 remains open.
 - **Artifact link:** `evidence/t168-master-seed-provider-api-review-candidate-166fdbfd-20261208/`.
+
+### T168 master-seed provider API contract reassessment — candidate 1fac3483 — 2026-12-08
+
+- **Requirement:** T168, `U-SEC-MASTER-SEED-PROVIDER-API-001`; candidate-specific reassessment of the reusable `MasterSeedProvider` interface contract suite.
+- **Candidate/capture:** `1fac3483712ef667bf4623b439304b2e752cfdd8` / tree `68a83e5a9f6fe29a72d5ec8a5c37ad003eb8e9ff`; capture `9363d0bf-f473-499f-863a-0114c751d93e` on API 35 ATD.
+- **Evidence:** `WalletMasterSeedProviderTest` passed 21/21, including caller-owned getter buffers, session-clear cancellation/fencing, owner-kind cancellation isolation, and mnemonic-import buffer consumption.
+- **Comparison:** Pinned-harness comparison against accepted transformed target `5826020c-430c-4dc2-82cd-3bee8014a5ae` passed floors, compatibility and regression only in `TransformedTargetComparisonOnly` mode; promotion is ineligible, publication Pending, integration Unverified.
+- **Verification/review:** `python -B evidence/t168-master-seed-provider-api-review-candidate-1fac348-20261208/verify.py` passes. Independent reassessment is pending; this does not transfer the prior 9972 disposition or close unrelated rows.
+- **Limits:** The post-workload `run-as: unknown package: com.chimali.fido2.test` warning is unconfirmed. Provider implementations beyond `WalletMasterSeedProvider`, cache/consumer/runtime/heap/native/release behavior, and all other review gaps remain open. T168 remains unchecked.
+- **Artifact link:** `evidence/t168-master-seed-provider-api-review-candidate-1fac348-20261208/`.
