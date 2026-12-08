@@ -2027,3 +2027,14 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Limitations:** Single synthetic case/device; diagnostic-only R8 keep seam and devRelease signing. No production release R8/signing, real-secret deletion, SQLite/WAL/native/media erasure, or release-readiness claim.
 - **Status:** Reviewer reassessment Pending; no disposition changed. T168 remains open.
 - **Artifact link:** `evidence/t168-diagnostic-vault-r8-9972d843-api29-20261208/`.
+
+### T168 exact-9972 diagnosticRelease direct Logcat privacy test — 2026-12-08
+
+- **Requirement:** T168; `U-APP-DIAG-DIRECT-SINK-TEST-001`.
+- **Candidate:** `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`.
+- **Procedure:** Built diagnosticRelease target/test APKs from a clean exact-candidate worktree; ran the focused direct-log privacy test on physical Mi A2/API 29.
+- **Result:** `DirectFidoPerformanceLogcatPrivacyTest#diagnosticReleaseSuppressesDirectPerformanceLogcat` passed 1/1. Synthetic raw/Base64/hex packet forms, operation/timing fields, and incomplete-disconnect diagnostic text were absent from the inspected process Logcat segments.
+- **Cleanup and verification:** Both isolated APK packages uninstalled successfully; unrelated `.t122probe` package left untouched. `verify.py` and six bundle checksums pass.
+- **Limitations:** One direct sink test on one physical API 29 device; diagnostic-only devRelease signing/R8 rules; no all-sink, production release, hosted integration, or real-credential claim.
+- **Status:** Reviewer reassessment Pending; disposition unchanged and T168 remains open.
+- **Artifact link:** `evidence/t168-direct-logcat-diagnosticrelease-9972d843-api29-20261208/`.

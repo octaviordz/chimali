@@ -1,0 +1,548 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/D:/packages/gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: :app:assembleDiagnosticRelease :app:assembleDiagnosticReleaseAndroidTest
+
+> Configure project :app
+WARNING: BuildType 'shrunkDebug' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+Add android.sync.suppressAgpWarnings=DEBUGGABLE_AND_MINIFIED_ENABLED to the gradle.properties file to suppress this warning.
+
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :feature:vault:preBuild UP-TO-DATE
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :feature:authenticator:preBuild UP-TO-DATE
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :feature:onboarding:preBuild UP-TO-DATE
+> Task :core:database:preBuild UP-TO-DATE
+> Task :app:preDiagnosticReleaseBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :feature:vault:preReleaseBuild UP-TO-DATE
+> Task :feature:authenticator:preReleaseBuild UP-TO-DATE
+> Task :core:database:preReleaseBuild UP-TO-DATE
+> Task :core:data:preReleaseBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :feature:settings:preReleaseBuild UP-TO-DATE
+> Task :feature:onboarding:preReleaseBuild UP-TO-DATE
+> Task :core:ui:preReleaseBuild UP-TO-DATE
+> Task :core:common:kmpPartiallyResolvedDependenciesChecker
+> Task :core:security:kmpPartiallyResolvedDependenciesChecker
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:data:generateReleaseResources
+> Task :core:data:processReleaseNavigationResources
+> Task :core:database:generateReleaseResources
+> Task :feature:fido2:mergeAndroidMainJniLibFolders
+> Task :core:common:mergeAndroidMainJniLibFolders
+> Task :app:mergeDiagnosticReleaseJniLibFolders
+> Task :core:security:mergeAndroidMainJniLibFolders
+> Task :core:database:mergeReleaseJniLibFolders
+> Task :core:data:mergeReleaseJniLibFolders
+> Task :core:domain:mergeAndroidMainJniLibFolders
+> Task :core:ui:mergeReleaseJniLibFolders
+> Task :feature:vault:mergeReleaseJniLibFolders
+> Task :feature:onboarding:mergeReleaseJniLibFolders
+> Task :feature:authenticator:mergeReleaseJniLibFolders
+> Task :core:common:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :feature:settings:mergeReleaseJniLibFolders
+> Task :core:security:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :feature:fido2:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:domain:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:database:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:ui:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:data:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:onboarding:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:authenticator:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:vault:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:database:processReleaseNavigationResources
+> Task :core:security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:settings:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:fido2:copyAndroidMainJniLibsProjectOnly
+> Task :core:database:copyReleaseJniLibsProjectOnly
+> Task :core:ui:copyReleaseJniLibsProjectOnly
+> Task :core:data:copyReleaseJniLibsProjectOnly
+> Task :core:security:copyAndroidMainJniLibsProjectOnly
+> Task :core:domain:copyAndroidMainJniLibsProjectOnly
+> Task :feature:authenticator:copyReleaseJniLibsProjectOnly
+> Task :feature:vault:copyReleaseJniLibsProjectOnly
+> Task :core:common:copyAndroidMainJniLibsProjectOnly
+> Task :feature:settings:copyReleaseJniLibsProjectOnly
+> Task :feature:onboarding:copyReleaseJniLibsProjectOnly
+> Task :core:domain:kmpPartiallyResolvedDependenciesChecker
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:kmpPartiallyResolvedDependenciesChecker
+> Task :feature:fido2:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:vault:processReleaseNavigationResources
+> Task :core:data:packageReleaseResources
+> Task :feature:fido2:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:ui:generateReleaseResources
+> Task :feature:fido2:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:ui:processReleaseNavigationResources
+> Task :core:ui:javaPreCompileRelease
+> Task :feature:fido2:generateComposeResClass SKIPPED
+> Task :feature:fido2:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:data:javaPreCompileRelease
+> Task :core:database:javaPreCompileRelease
+> Task :core:database:packageReleaseResources
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForCommonMain SKIPPED
+> Task :feature:fido2:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :feature:authenticator:javaPreCompileRelease
+> Task :feature:fido2:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :feature:vault:generateReleaseResources
+> Task :feature:onboarding:processReleaseNavigationResources
+> Task :feature:onboarding:generateReleaseResources
+> Task :feature:vault:javaPreCompileRelease
+> Task :feature:fido2:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :feature:onboarding:javaPreCompileRelease
+> Task :feature:fido2:generateAndroidMainEmptyResourceFiles
+> Task :feature:settings:processReleaseNavigationResources
+> Task :feature:settings:generateReleaseResources
+> Task :feature:settings:javaPreCompileRelease
+> Task :feature:vault:packageReleaseResources
+> Task :feature:onboarding:packageReleaseResources
+> Task :app:generateDiagnosticReleaseBuildConfig
+> Task :app:generateDiagnosticReleaseResources
+> Task :core:common:generateAndroidMainEmptyResourceFiles
+> Task :core:domain:generateAndroidMainEmptyResourceFiles
+> Task :core:security:generateAndroidMainEmptyResourceFiles
+> Task :feature:fido2:packageAndroidMainResources
+> Task :feature:settings:packageReleaseResources
+> Task :app:javaPreCompileDiagnosticRelease
+> Task :core:common:prepareAndroidMainArtProfile
+> Task :core:ui:packageReleaseResources
+> Task :core:data:prepareReleaseArtProfile
+> Task :core:database:prepareReleaseArtProfile
+> Task :core:domain:prepareAndroidMainArtProfile
+> Task :app:packageDiagnosticReleaseResources
+> Task :feature:authenticator:processReleaseNavigationResources
+> Task :core:security:prepareAndroidMainArtProfile
+> Task :core:ui:prepareReleaseArtProfile
+> Task :feature:authenticator:prepareReleaseArtProfile
+> Task :feature:authenticator:generateReleaseResources
+> Task :feature:fido2:prepareAndroidMainArtProfile
+> Task :feature:onboarding:prepareReleaseArtProfile
+> Task :feature:settings:prepareReleaseArtProfile
+> Task :feature:vault:prepareReleaseArtProfile
+> Task :feature:authenticator:packageReleaseResources
+> Task :core:common:writeAndroidMainAarMetadata
+> Task :core:data:writeReleaseAarMetadata
+> Task :core:database:writeReleaseAarMetadata
+> Task :core:domain:writeAndroidMainAarMetadata
+> Task :core:security:writeAndroidMainAarMetadata
+> Task :core:ui:writeReleaseAarMetadata
+> Task :feature:authenticator:writeReleaseAarMetadata
+> Task :feature:fido2:writeAndroidMainAarMetadata
+> Task :feature:onboarding:writeReleaseAarMetadata
+> Task :feature:settings:writeReleaseAarMetadata
+> Task :app:processDiagnosticReleaseNavigationResources
+> Task :feature:vault:writeReleaseAarMetadata
+> Task :app:mergeDiagnosticReleaseArtProfile
+> Task :app:mapDiagnosticReleaseSourceSetPaths
+> Task :app:compileDiagnosticReleaseNavigationResources
+> Task :app:checkDiagnosticReleaseDuplicateClasses
+> Task :app:createDiagnosticReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksDiagnosticRelease
+> Task :app:checkDiagnosticReleaseAarMetadata
+> Task :core:data:extractDeepLinksRelease
+> Task :core:data:processReleaseManifest
+> Task :core:common:processAndroidMainManifest
+> Task :core:database:extractDeepLinksRelease
+> Task :core:database:processReleaseManifest
+> Task :core:domain:processAndroidMainManifest
+> Task :core:ui:extractDeepLinksRelease
+> Task :app:mergeDiagnosticReleaseNativeLibs
+> Task :core:security:processAndroidMainManifest
+> Task :feature:authenticator:extractDeepLinksRelease
+> Task :core:ui:processReleaseManifest
+> Task :feature:authenticator:processReleaseManifest
+> Task :feature:fido2:processAndroidMainManifest
+> Task :feature:onboarding:extractDeepLinksRelease
+> Task :feature:settings:extractDeepLinksRelease
+> Task :feature:onboarding:processReleaseManifest
+> Task :feature:settings:processReleaseManifest
+> Task :feature:vault:extractDeepLinksRelease
+> Task :core:data:mapReleaseSourceSetPaths
+> Task :feature:vault:processReleaseManifest
+> Task :core:data:compileReleaseLibraryResources
+> Task :core:database:mapReleaseSourceSetPaths
+
+> Task :app:stripDiagnosticReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libsqlitejdbc.so, libsurface_util_jni.so. Run with --info option to learn more.
+
+> Task :core:database:compileReleaseLibraryResources
+> Task :core:ui:mapReleaseSourceSetPaths
+> Task :app:extractDiagnosticReleaseNativeSymbolTables
+> Task :app:mergeDiagnosticReleaseNativeDebugMetadata NO-SOURCE
+> Task :feature:authenticator:mapReleaseSourceSetPaths
+> Task :feature:authenticator:compileReleaseLibraryResources
+> Task :feature:fido2:mapAndroidMainSourceSetPaths
+> Task :feature:fido2:compileAndroidMainLibraryResources
+> Task :feature:onboarding:mapReleaseSourceSetPaths
+> Task :feature:onboarding:compileReleaseLibraryResources
+> Task :core:ui:compileReleaseLibraryResources
+> Task :feature:settings:mapReleaseSourceSetPaths
+> Task :feature:vault:mapReleaseSourceSetPaths
+> Task :feature:settings:compileReleaseLibraryResources
+> Task :feature:vault:compileReleaseLibraryResources
+> Task :app:mergeDiagnosticReleaseStartupProfile
+> Task :app:generateDiagnosticReleaseAssets UP-TO-DATE
+> Task :core:data:generateReleaseAssets UP-TO-DATE
+> Task :core:data:mergeReleaseAssets
+> Task :core:database:generateReleaseAssets UP-TO-DATE
+> Task :app:extractProguardFiles
+> Task :core:ui:generateReleaseAssets UP-TO-DATE
+> Task :core:database:mergeReleaseAssets
+> Task :core:ui:mergeReleaseAssets
+> Task :feature:authenticator:generateReleaseAssets UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainAssets UP-TO-DATE
+> Task :feature:fido2:mergeAndroidMainAssets
+> Task :feature:onboarding:generateReleaseAssets UP-TO-DATE
+> Task :feature:authenticator:mergeReleaseAssets
+> Task :feature:settings:generateReleaseAssets UP-TO-DATE
+> Task :feature:settings:mergeReleaseAssets
+> Task :feature:vault:generateReleaseAssets UP-TO-DATE
+> Task :feature:onboarding:mergeReleaseAssets
+> Task :feature:vault:mergeReleaseAssets
+> Task :app:extractDiagnosticReleaseVersionControlInfo
+> Task :core:common:prepareLintJarForPublish
+> Task :core:data:extractProguardFiles
+> Task :core:database:extractProguardFiles
+> Task :core:security:prepareLintJarForPublish
+> Task :core:database:prepareLintJarForPublish
+> Task :core:domain:prepareLintJarForPublish
+> Task :core:data:prepareLintJarForPublish
+> Task :core:ui:extractProguardFiles
+> Task :core:ui:prepareLintJarForPublish
+> Task :feature:authenticator:extractProguardFiles
+> Task :feature:authenticator:prepareLintJarForPublish
+> Task :feature:fido2:prepareLintJarForPublish
+> Task :feature:onboarding:extractProguardFiles
+> Task :feature:onboarding:prepareLintJarForPublish
+> Task :feature:settings:extractProguardFiles
+> Task :feature:settings:prepareLintJarForPublish
+> Task :feature:vault:extractProguardFiles
+> Task :feature:vault:prepareLintJarForPublish
+> Task :feature:vault:checkReleaseAarMetadata
+> Task :feature:vault:extractDeepLinksForAarRelease
+> Task :app:mergeDiagnosticReleaseAssets
+> Task :core:data:checkReleaseAarMetadata
+> Task :core:data:extractDeepLinksForAarRelease
+> Task :app:processDiagnosticReleaseMainManifest
+> Task :app:compressDiagnosticReleaseAssets
+> Task :feature:fido2:checkAndroidMainAarMetadata
+> Task :core:database:extractDeepLinksForAarRelease
+> Task :core:database:checkReleaseAarMetadata
+> Task :feature:authenticator:extractDeepLinksForAarRelease
+> Task :core:security:checkAndroidMainAarMetadata
+> Task :feature:authenticator:checkReleaseAarMetadata
+> Task :core:domain:checkAndroidMainAarMetadata
+> Task :feature:onboarding:extractDeepLinksForAarRelease
+> Task :feature:onboarding:checkReleaseAarMetadata
+> Task :feature:settings:extractDeepLinksForAarRelease
+> Task :feature:settings:checkReleaseAarMetadata
+> Task :core:ui:extractDeepLinksForAarRelease
+> Task :core:ui:checkReleaseAarMetadata
+> Task :core:common:checkAndroidMainAarMetadata
+> Task :core:database:writeReleaseLintModelMetadata
+> Task :core:data:writeReleaseLintModelMetadata
+> Task :core:ui:writeReleaseLintModelMetadata
+> Task :app:processDiagnosticReleaseManifest
+> Task :feature:authenticator:writeReleaseLintModelMetadata
+> Task :feature:onboarding:writeReleaseLintModelMetadata
+> Task :app:processDiagnosticReleaseManifestForPackage
+> Task :feature:settings:writeReleaseLintModelMetadata
+> Task :feature:vault:writeReleaseLintModelMetadata
+> Task :app:validateSigningDiagnosticRelease
+> Task :app:writeDiagnosticReleaseAppMetadata
+> Task :core:database:generateReleaseVaultDatabaseInterface
+> Task :app:preDiagnosticReleaseAndroidTestBuild SKIPPED
+> Task :app:writeDiagnosticReleaseSigningConfigVersions
+> Task :app:generateDiagnosticReleaseAndroidTestResources
+> Task :app:packageDiagnosticReleaseAndroidTestResources
+> Task :app:processDiagnosticReleaseAndroidTestNavigationResources
+> Task :app:mergeDiagnosticReleaseAndroidTestManifest
+> Task :app:processDiagnosticReleaseAndroidTestManifest
+> Task :app:generateDiagnosticReleaseAndroidTestBuildConfig
+> Task :app:javaPreCompileDiagnosticReleaseAndroidTest
+> Task :app:generateDiagnosticReleaseAndroidTestAssets UP-TO-DATE
+> Task :app:mergeDiagnosticReleaseAndroidTestAssets
+> Task :app:compressDiagnosticReleaseAndroidTestAssets
+> Task :feature:onboarding:parseReleaseLocalResources
+> Task :feature:authenticator:parseReleaseLocalResources
+> Task :feature:vault:parseReleaseLocalResources
+> Task :feature:onboarding:generateReleaseRFile
+> Task :feature:authenticator:generateReleaseRFile
+> Task :feature:fido2:parseAndroidMainLocalResources
+> Task :core:data:parseReleaseLocalResources
+> Task :app:mapDiagnosticReleaseAndroidTestSourceSetPaths
+> Task :feature:vault:generateReleaseRFile
+> Task :app:compileDiagnosticReleaseAndroidTestNavigationResources
+> Task :app:mergeDiagnosticReleaseAndroidTestJniLibFolders
+> Task :core:data:generateReleaseRFile
+> Task :app:validateSigningDiagnosticReleaseAndroidTest
+> Task :feature:fido2:generateAndroidMainRFile
+> Task :app:writeDiagnosticReleaseAndroidTestSigningConfigVersions
+> Task :app:checkDiagnosticReleaseAndroidTestAarMetadata
+> Task :app:mergeDiagnosticReleaseAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripDiagnosticReleaseAndroidTestDebugSymbols NO-SOURCE
+> Task :feature:settings:parseReleaseLocalResources
+> Task :core:ui:parseReleaseLocalResources
+> Task :app:checkDiagnosticReleaseAndroidTestDuplicateClasses
+> Task :feature:settings:generateReleaseRFile
+> Task :core:ui:generateReleaseRFile
+> Task :app:parseDiagnosticReleaseLocalResources
+> Task :core:database:parseReleaseLocalResources
+> Task :app:generateDiagnosticReleaseRFile
+> Task :core:database:generateReleaseRFile
+> Task :feature:fido2:generateCommonMainFido2DatabaseInterface
+> Task :app:parseDiagnosticReleaseAndroidTestLocalResources
+> Task :app:generateDiagnosticReleaseAndroidTestRFile
+> Task :app:collectDiagnosticReleaseDependencies
+> Task :core:common:extractAndroidMainAnnotations
+> Task :app:mergeDiagnosticReleaseAndroidTestResources
+> Task :app:sdkDiagnosticReleaseDependencyData
+> Task :app:mergeDiagnosticReleaseResources
+> Task :app:processDiagnosticReleaseAndroidTestResources
+> Task :app:processDiagnosticReleaseResources
+> Task :core:common:kspAndroidMain
+> Task :core:common:compileAndroidMain
+> Task :core:common:mergeAndroidMainGeneratedProguardFiles
+> Task :core:common:exportAndroidMainConsumerProguardFiles
+> Task :core:common:compressAndroidMainJavaRes
+> Task :core:common:bundleAndroidMainClassesToCompileJar
+> Task :core:common:bundleAndroidMainClassesToRuntimeJar
+> Task :core:common:mergeAndroidMainJavaResource
+> Task :core:common:createFullJarAndroidMain
+> Task :core:domain:extractAndroidMainAnnotations
+> Task :core:security:extractAndroidMainAnnotations
+> Task :core:ui:extractReleaseAnnotations
+> Task :core:common:syncAndroidMainLibJars
+> Task :core:common:bundleAndroidMainLocalLintAar
+> Task :core:ui:compileReleaseKotlin
+> Task :core:ui:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:ui:mergeReleaseGeneratedProguardFiles
+> Task :core:ui:compressReleaseJavaRes
+> Task :core:ui:bundleLibRuntimeToJarRelease
+> Task :core:ui:bundleLibCompileToJarRelease
+> Task :core:ui:exportReleaseConsumerProguardFiles
+> Task :core:ui:mergeReleaseConsumerProguardFiles
+> Task :core:ui:mergeReleaseJavaResource
+> Task :core:ui:createFullJarRelease
+> Task :core:ui:syncReleaseLibJars
+> Task :feature:onboarding:extractReleaseAnnotations
+> Task :feature:settings:extractReleaseAnnotations
+> Task :core:ui:bundleReleaseLocalLintAar
+> Task :core:domain:kspAndroidMain
+> Task :core:security:kspAndroidMain
+> Task :core:ui:generateReleaseLintVitalModel
+> Task :core:ui:generateReleaseLintModel
+> Task :feature:settings:compileReleaseKotlin
+> Task :feature:settings:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:settings:compressReleaseJavaRes
+> Task :feature:settings:mergeReleaseGeneratedProguardFiles
+
+> Task :feature:onboarding:compileReleaseKotlin
+w: file:///D:/temp/t168-logcat-9972/feature/onboarding/src/main/kotlin/com/chimali/feature/onboarding/di/OnboardingModule.kt:9:9 'fun <reified T : ViewModel> Module.viewModel(qualifier: Qualifier? = ..., noinline definition: Scope.(ParametersHolder) -> T): KoinDefinition<T>' is deprecated. Moved ViewModel DSL package. Remove old imports and use org.koin.core.module.dsl.*.
+
+> Task :feature:settings:mergeReleaseJavaResource
+> Task :feature:settings:mergeReleaseConsumerProguardFiles
+> Task :feature:settings:bundleLibCompileToJarRelease
+> Task :feature:settings:bundleLibRuntimeToJarRelease
+> Task :feature:settings:exportReleaseConsumerProguardFiles
+> Task :feature:settings:createFullJarRelease
+> Task :feature:settings:syncReleaseLibJars
+> Task :feature:settings:bundleReleaseLocalLintAar
+> Task :feature:settings:generateReleaseLintVitalModel
+> Task :feature:settings:generateReleaseLintModel
+> Task :feature:onboarding:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:onboarding:bundleLibCompileToJarRelease
+> Task :feature:onboarding:compressReleaseJavaRes
+> Task :feature:onboarding:mergeReleaseGeneratedProguardFiles
+> Task :feature:onboarding:mergeReleaseConsumerProguardFiles
+> Task :feature:onboarding:mergeReleaseJavaResource
+> Task :feature:onboarding:exportReleaseConsumerProguardFiles
+> Task :feature:onboarding:bundleLibRuntimeToJarRelease
+> Task :feature:onboarding:createFullJarRelease
+> Task :feature:onboarding:syncReleaseLibJars
+> Task :feature:onboarding:bundleReleaseLocalLintAar
+> Task :feature:onboarding:generateReleaseLintModel
+> Task :feature:onboarding:generateReleaseLintVitalModel
+> Task :core:security:compileAndroidMain
+> Task :core:security:mergeAndroidMainGeneratedProguardFiles
+> Task :core:security:exportAndroidMainConsumerProguardFiles
+> Task :core:security:compressAndroidMainJavaRes
+> Task :core:security:bundleAndroidMainClassesToRuntimeJar
+> Task :core:security:bundleAndroidMainClassesToCompileJar
+> Task :core:security:mergeAndroidMainJavaResource
+> Task :core:security:createFullJarAndroidMain
+> Task :core:database:extractReleaseAnnotations
+> Task :core:security:syncAndroidMainLibJars
+> Task :core:security:bundleAndroidMainLocalLintAar
+
+> Task :core:domain:compileAndroidMain
+w: file:///D:/temp/t168-logcat-9972/core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultState.kt:56:58 Redundant call of conversion method.
+
+> Task :core:domain:mergeAndroidMainGeneratedProguardFiles
+> Task :core:domain:compressAndroidMainJavaRes
+> Task :core:domain:exportAndroidMainConsumerProguardFiles
+> Task :core:domain:mergeAndroidMainJavaResource
+> Task :core:domain:bundleAndroidMainClassesToRuntimeJar
+> Task :core:domain:bundleAndroidMainClassesToCompileJar
+> Task :feature:authenticator:compileReleaseKotlin NO-SOURCE
+> Task :feature:authenticator:compressReleaseJavaRes NO-SOURCE
+> Task :feature:authenticator:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:domain:createFullJarAndroidMain
+> Task :feature:authenticator:mergeReleaseGeneratedProguardFiles
+> Task :feature:authenticator:bundleLibRuntimeToJarRelease
+> Task :feature:authenticator:mergeReleaseJavaResource
+> Task :feature:authenticator:bundleLibCompileToJarRelease
+> Task :feature:authenticator:mergeReleaseConsumerProguardFiles
+> Task :feature:authenticator:exportReleaseConsumerProguardFiles
+> Task :feature:authenticator:createFullJarRelease
+> Task :core:domain:syncAndroidMainLibJars
+> Task :feature:authenticator:extractReleaseAnnotations
+> Task :core:domain:bundleAndroidMainLocalLintAar
+> Task :feature:authenticator:syncReleaseLibJars
+> Task :feature:authenticator:bundleReleaseLocalLintAar
+> Task :feature:authenticator:generateReleaseLintVitalModel
+> Task :feature:authenticator:generateReleaseLintModel
+> Task :core:database:compileReleaseKotlin
+> Task :core:database:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:database:mergeReleaseGeneratedProguardFiles
+> Task :core:database:mergeReleaseConsumerProguardFiles
+> Task :core:database:compressReleaseJavaRes
+> Task :core:database:exportReleaseConsumerProguardFiles
+> Task :core:database:bundleLibCompileToJarRelease
+> Task :core:database:mergeReleaseJavaResource
+> Task :core:database:bundleLibRuntimeToJarRelease
+> Task :core:database:createFullJarRelease
+> Task :core:database:generateReleaseLintVitalModel
+> Task :core:data:extractReleaseAnnotations
+> Task :core:database:syncReleaseLibJars
+> Task :core:database:bundleReleaseLocalLintAar
+> Task :feature:fido2:extractAndroidMainAnnotations
+> Task :core:database:generateReleaseLintModel
+> Task :feature:authenticator:lintVitalAnalyzeRelease
+> Task :core:ui:lintVitalAnalyzeRelease
+> Task :feature:settings:lintVitalAnalyzeRelease
+> Task :feature:onboarding:lintVitalAnalyzeRelease
+> Task :core:database:lintVitalAnalyzeRelease
+> Task :core:data:compileReleaseKotlin
+> Task :core:data:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:data:mergeReleaseGeneratedProguardFiles
+> Task :core:data:exportReleaseConsumerProguardFiles
+> Task :core:data:bundleLibRuntimeToJarRelease
+> Task :core:data:bundleLibCompileToJarRelease
+> Task :core:data:mergeReleaseConsumerProguardFiles
+> Task :core:data:compressReleaseJavaRes
+> Task :core:data:mergeReleaseJavaResource
+> Task :core:data:createFullJarRelease
+> Task :core:data:syncReleaseLibJars
+> Task :core:data:generateReleaseLintModel
+> Task :core:data:generateReleaseLintVitalModel
+> Task :core:data:bundleReleaseLocalLintAar
+> Task :feature:vault:kspReleaseKotlin
+> Task :feature:vault:extractReleaseAnnotations
+> Task :feature:fido2:kspAndroidMain
+> Task :core:data:lintVitalAnalyzeRelease
+
+> Task :feature:vault:compileReleaseKotlin
+w: file:///D:/temp/t168-logcat-9972/feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultModule.kt:17:9 'fun <reified T : ViewModel> Module.viewModel(qualifier: Qualifier? = ..., noinline definition: Scope.(ParametersHolder) -> T): KoinDefinition<T>' is deprecated. Moved ViewModel DSL package. Remove old imports and use org.koin.core.module.dsl.*.
+w: file:///D:/temp/t168-logcat-9972/feature/vault/src/main/java/com/chimali/feature/vault/ui/VaultListScreen.kt:61:44 'val Icons.Filled.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Label.
+w: file:///D:/temp/t168-logcat-9972/feature/vault/src/main/java/com/chimali/feature/vault/ui/VaultListScreen.kt:82:13 'fun ScrollableTabRow(selectedTabIndex: Int, modifier: Modifier = ..., containerColor: Color = ..., contentColor: Color = ..., edgePadding: Dp = ..., indicator: ComposableFunction1<List<TabPosition>, Unit> = ..., divider: ComposableFunction0<Unit> = ..., tabs: ComposableFunction0<Unit>): Unit' is deprecated. Replaced with PrimaryScrollableTabRow and SecondaryScrollableTabRow tab variants.
+
+> Task :feature:vault:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:vault:mergeReleaseGeneratedProguardFiles
+> Task :feature:vault:mergeReleaseConsumerProguardFiles
+> Task :feature:vault:exportReleaseConsumerProguardFiles
+> Task :feature:vault:compressReleaseJavaRes
+> Task :feature:vault:mergeReleaseJavaResource
+> Task :feature:vault:bundleLibCompileToJarRelease
+> Task :feature:vault:bundleLibRuntimeToJarRelease
+> Task :feature:vault:createFullJarRelease
+> Task :feature:vault:generateReleaseLintModel
+> Task :feature:vault:generateReleaseLintVitalModel
+> Task :feature:vault:syncReleaseLibJars
+> Task :feature:vault:bundleReleaseLocalLintAar
+> Task :feature:vault:lintVitalAnalyzeRelease
+
+> Task :feature:fido2:compileAndroidMain
+w: file:///D:/temp/t168-logcat-9972/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletSessionMemoryPressure.kt:22:42 'static field TRIM_MEMORY_RUNNING_CRITICAL: Int' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t168-logcat-9972/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletSessionMemoryPressure.kt:24:42 'static field TRIM_MEMORY_MODERATE: Int' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t168-logcat-9972/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/BleGattTransport.kt:59:18 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t168-logcat-9972/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/FidoBleGattServer.kt:168:29 'fun setValue(p0: ByteArray!): Boolean' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t168-logcat-9972/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/ProcessTransportSelection.kt:66:40 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t168-logcat-9972/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialListScreen.kt:311:9 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+w: file:///D:/temp/t168-logcat-9972/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/PairedDevicesSection.kt:166:9 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+w: file:///D:/temp/t168-logcat-9972/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/PairedDevicesSection.kt:269:83 'val Icons.Filled.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Label.
+w: file:///D:/temp/t168-logcat-9972/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/UserVerificationPromptInfo.kt:17:13 'fun setDeviceCredentialAllowed(p0: Boolean): BiometricPrompt.PromptInfo.Builder' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t168-logcat-9972/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/components/StandardButtons.kt:56:44 'val outlinedButtonBorder: BorderStroke' is deprecated. Please use the version that takes an `enabled` param to get the `BorderStroke` with the correct opacity.
+
+> Task :feature:fido2:mergeAndroidMainGeneratedProguardFiles
+> Task :feature:fido2:exportAndroidMainConsumerProguardFiles
+> Task :feature:fido2:compressAndroidMainJavaRes
+> Task :feature:fido2:mergeAndroidMainJavaResource
+> Task :feature:fido2:bundleAndroidMainClassesToRuntimeJar
+> Task :feature:fido2:bundleAndroidMainClassesToCompileJar
+> Task :feature:fido2:createFullJarAndroidMain
+> Task :feature:fido2:syncAndroidMainLibJars
+> Task :feature:fido2:bundleAndroidMainLocalLintAar
+> Task :app:compileDiagnosticReleaseKotlin
+> Task :app:compressDiagnosticReleaseJavaRes
+> Task :app:mergeDiagnosticReleaseJavaResource
+> Task :app:compileDiagnosticReleaseJavaWithJavac
+> Task :app:mergeDiagnosticReleaseGeneratedProguardFiles
+> Task :app:bundleDiagnosticReleaseClassesToCompileJar
+> Task :app:generateDiagnosticReleaseLintVitalReportModel
+> Task :app:expandDiagnosticReleaseArtProfileWildcards
+> Task :app:produceDiagnosticReleaseComposeMapping
+> Task :app:reportDiagnosticReleaseComposeMappingErrors
+
+> Task :app:compileDiagnosticReleaseAndroidTestKotlin
+w: file:///D:/temp/t168-logcat-9972/app/src/androidTest/kotlin/com/chimali/StartupTest.kt:16:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t168-logcat-9972/app/src/androidTest/kotlin/com/chimali/navigation/AppShellWithOverlayTest.kt:26:23 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+
+> Task :app:compressDiagnosticReleaseAndroidTestJavaRes
+> Task :app:mergeDiagnosticReleaseAndroidTestJavaResource
+> Task :app:compileDiagnosticReleaseAndroidTestJavaWithJavac
+> Task :app:lintVitalAnalyzeDiagnosticRelease
+> Task :app:lintVitalReportDiagnosticRelease
+> Task :app:lintVitalDiagnosticRelease
+> Task :app:minifyDiagnosticReleaseWithR8
+> Task :app:convertShrunkResourcesToBinaryDiagnosticRelease
+> Task :app:optimizeDiagnosticReleaseResources
+> Task :app:mergeDiagnosticReleaseComposeMapping
+> Task :app:compileDiagnosticReleaseArtProfile
+> Task :app:packageDiagnosticRelease
+> Task :app:assembleDiagnosticRelease
+> Task :app:createDiagnosticReleaseApkListingFileRedirect
+> Task :app:minifyDiagnosticReleaseAndroidTestWithR8
+> Task :app:packageDiagnosticReleaseAndroidTest
+> Task :app:assembleDiagnosticReleaseAndroidTest
+> Task :app:createDiagnosticReleaseAndroidTestApkListingFileRedirect
+
+[Incubating] Problems report is available at: file:///D:/temp/t168-logcat-9972/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 6s
+417 actionable tasks: 417 executed
+Configuration cache entry stored.

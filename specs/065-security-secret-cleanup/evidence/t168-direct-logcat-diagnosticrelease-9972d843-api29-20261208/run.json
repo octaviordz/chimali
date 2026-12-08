@@ -1,0 +1,54 @@
+{
+  "schema": "t168-diagnostic-direct-logcat-v1",
+  "run_id": "7f2d0c03-63be-422d-8992-9d4b3f8b7cea",
+  "candidate_commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+  "candidate_tree": "e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b",
+  "date": "2026-12-08",
+  "variant": "diagnosticRelease",
+  "signing": "devRelease",
+  "device": {
+    "manufacturer": "Xiaomi",
+    "model": "Mi A2",
+    "device": "jasmine_sprout",
+    "android_release": "10",
+    "api": 29,
+    "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+    "adb_serial": "2ac6876"
+  },
+  "build_command": ":app:assembleDiagnosticRelease :app:assembleDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease --no-daemon",
+  "build_result": "BUILD SUCCESSFUL",
+  "apks": {
+    "target_package": "com.chimali.diagnosticrelease",
+    "test_package": "com.chimali.diagnosticrelease.test",
+    "target_sha256": "8138d5fcd80588f49944112a8296fd9bd9854d0d54fec471c07fe5b2ee4c9bb6",
+    "test_sha256": "eb6226cf93a02c39b0056fcdfed1ae62ca437d82adb18c37e2ff7fb203361798"
+  },
+  "test": "com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest#diagnosticReleaseSuppressesDirectPerformanceLogcat",
+  "result": {
+    "tests": 1,
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "instrumentation_result": "OK (1 test)"
+  },
+  "cleanup": {
+    "target_uninstall_exit_code": 0,
+    "test_uninstall_exit_code": 0,
+    "remaining_diagnostic_packages": [
+      "com.chimali.diagnosticrelease.t122probe"
+    ],
+    "unrelated_package_left_untouched": true
+  },
+  "source_sha256": {
+    "app/src/androidTestDiagnosticRelease/kotlin/com/chimali/security/DirectFidoPerformanceLogcatPrivacyTest.kt": "56a11542acb7513b96f22c8baa65877c135d8fb50b382b3417c3d7d153917d0e",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/BaselineMeasurements.kt": "9f56c17a105a83799f559909b90248981d87cc47a625a923343b1dd0f081f840",
+    "app/build.gradle.kts": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8",
+    "app/proguard-rules-diagnostic-probe.pro": "a9c65913a980f263ceb835da89563402c0ddba85675bcbdc5a2c660d171d2721"
+  },
+  "limits": [
+    "One test on one physical API 29 device",
+    "Diagnostic-only devRelease signing and diagnostic R8 rules",
+    "Does not establish production release R8, all log sinks/operations, hosted integration, or real-credential privacy"
+  ]
+}

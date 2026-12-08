@@ -1480,3 +1480,9 @@ A separate reassessment request asks the independent reviewer to correct the fac
 Built `diagnosticRelease` and its instrumentation APK from a detached clean worktree at candidate `9972d843` / tree `e09ee40b`, then ran the synthetic `productionVaultRepositoryDeletesOnlySyntheticEntryFromEncryptedProjection` case on the physical Mi A2/API 29. The build succeeded and the test passed 1/1. The isolated target/test packages were uninstalled with exit code 0. An unrelated existing `com.chimali.diagnosticrelease.t122probe` package remained untouched.
 
 Evidence: `evidence/t168-diagnostic-vault-r8-9972d843-api29-20261208/`. Its verifier checks source/tree identities, build/run transcripts, cleanup and unchanged reviewer row. This supports only a narrow diagnosticRelease R8 test-reachability/deletion path. The diagnostic variant is devRelease-signed and uses test-only keep rules; no production R8/signing or storage erasure is established. Reviewer reassessment is pending; T168 remains open.
+
+## T168 exact-candidate direct Logcat privacy test (2026-12-08)
+
+A clean detached worktree at candidate `9972d843` built the diagnosticRelease target/test APKs. On physical Mi A2/API 29, `DirectFidoPerformanceLogcatPrivacyTest#diagnosticReleaseSuppressesDirectPerformanceLogcat` passed 1/1. The test verifies the diagnostic target is non-debuggable and suppresses direct `BaselineMeasurements` Logcat fields and raw/Base64/hex forms of a synthetic packet on the MakeCredential and disconnect paths. Both isolated packages were uninstalled; `.t122probe` was left untouched.
+
+Evidence: `evidence/t168-direct-logcat-diagnosticrelease-9972d843-api29-20261208/`. The row remains Unresolved pending independent reassessment. Evidence is limited to one direct sink test, one API 29 device, diagnostic-only keep rules and devRelease signing; it does not establish other sinks or production release behavior.
