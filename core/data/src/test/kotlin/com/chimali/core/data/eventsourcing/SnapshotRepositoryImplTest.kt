@@ -5,6 +5,7 @@ import com.chimali.core.database.VaultDatabase
 import com.chimali.core.domain.eventsourcing.EventKind
 import com.chimali.core.domain.eventsourcing.Snapshot
 import com.chimali.core.domain.eventsourcing.vault.VaultState
+import com.chimali.core.domain.repository.SnapshotRepository
 import com.chimali.core.security.api.EncryptionManager
 import com.chimali.core.security.api.EventStoreKeyProvider
 import io.mockk.coEvery
@@ -17,6 +18,7 @@ import kotlinx.datetime.Clock.System
 import kotlinx.serialization.SerializationException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -128,6 +130,54 @@ class SnapshotRepositoryImplTest {
             assertEquals(aggregateId, result?.aggregateId)
             assertTrue(result?.state?.title?.contentEquals("test".toCharArray()) == true)
             assertEquals(1L, result?.sequenceNumber)
+        }
+
+    @Test
+    fun `interface borrows saved state and transfers independent read owners`() =
+        runTest {
+            val title = "snapshot-owner-title".toCharArray()
+            val payload = byteArrayOf(3, 5, 8, 13)
+            val state = VaultState(aggregateId, "NOTE", title, payload, "synthetic-identity")
+            val snapshot = Snapshot(aggregateId, 1, state, System.now())
+            val api: SnapshotRepository = repository
+            var firstRead: Snapshot<VaultState>? = null
+            var secondRead: Snapshot<VaultState>? = null
+
+            coEvery { keyProvider.getEventStoreKey(any()) } answers { ByteArray(32) { 1 } }
+            every { encryptionManager.encrypt(any(), any()) } answers { firstArg<ByteArray>().copyOf() }
+            every { encryptionManager.decrypt(any(), any()) } answers { firstArg<ByteArray>().copyOf() }
+
+            try {
+                api.save(EventKind.VAULT_ENTRY, snapshot).getOrThrow()
+
+                // Save borrows the snapshot and its nested buffers without mutating caller owners.
+                assertTrue(title.contentEquals(state.title))
+                assertTrue(payload.contentEquals(state.payload))
+
+                firstRead = api.getLatest<VaultState>(EventKind.VAULT_ENTRY, aggregateId).getOrThrow()
+                secondRead = api.getLatest<VaultState>(EventKind.VAULT_ENTRY, aggregateId).getOrThrow()
+                val firstState = requireNotNull(firstRead).state
+                val secondState = requireNotNull(secondRead).state
+
+                assertNotSame(state.title, firstState.title)
+                assertNotSame(state.payload, firstState.payload)
+                assertNotSame(firstState.title, secondState.title)
+                assertNotSame(firstState.payload, secondState.payload)
+
+                firstState.clearSensitiveMemory()
+
+                // Clearing one transferred read owner leaves the other read and input intact.
+                assertTrue(title.contentEquals(state.title))
+                assertTrue(payload.contentEquals(state.payload))
+                assertTrue("snapshot-owner-title".toCharArray().contentEquals(secondState.title))
+                assertTrue(byteArrayOf(3, 5, 8, 13).contentEquals(secondState.payload))
+            } finally {
+                state.clearSensitiveMemory()
+                firstRead?.state?.clearSensitiveMemory()
+                secondRead?.state?.clearSensitiveMemory()
+                title.fill('\u0000')
+                payload.fill(0)
+            }
         }
 
     @Test
