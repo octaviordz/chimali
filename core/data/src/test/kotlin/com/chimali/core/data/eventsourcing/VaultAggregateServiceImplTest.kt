@@ -1,6 +1,7 @@
 package com.chimali.core.data.eventsourcing
 
 import com.chimali.core.common.annotation.Req
+import com.chimali.core.domain.eventsourcing.AggregateService
 import com.chimali.core.domain.eventsourcing.DomainEvent
 import com.chimali.core.domain.eventsourcing.EventKind
 import com.chimali.core.domain.eventsourcing.Snapshot
@@ -37,7 +38,8 @@ class VaultAggregateServiceImplTest {
             coEvery { getLatest<com.chimali.core.domain.eventsourcing.vault.VaultState>(any(), any()) } returns
                 Result.success(null)
         }
-    private val service = VaultAggregateServiceImpl(eventStoreRepository, snapshotRepository)
+    private val service: AggregateService<VaultCommand, VaultState> =
+        VaultAggregateServiceImpl(eventStoreRepository, snapshotRepository)
     private val aggregateId = UUID.randomUUID().toString()
 
     // Requirement: NFR-ARCH-050 (State reconstruction from event stream)
