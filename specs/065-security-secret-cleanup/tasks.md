@@ -2742,3 +2742,6 @@ Progress update 2026-12-07 (T168 vault list lifecycle): exact candidate `0de1089
 
 
 Progress update 2026-12-07 (T168 vault navigation owner coverage): expanded the exact-candidate Mi A2/API 29 supplement to include `U-VAULT-NAV-OWNER-TEST-001`. The retained TestRunner transcript and verifier now require every one of seven lifecycle/editor ownership methods to start and finish for PASSWORD, CREDIT_CARD, and NOTE (21 tests, 0 failures, 0 ignored). This is synthetic in-memory instrumentation with a fake clipboard service, and it adds candidate-bound evidence only; reviewer disposition and broader platform/heap/production limitations remain open.
+
+
+Progress update 2026-12-07 (T168 reviewer supplement index): created `evidence/t168-review-followups-0de1089-20261207.md` to present the exact-candidate heap and navigation/lifecycle supplements together, identify the four affected vault usage IDs, record their scoped claims and current artifact digests, and direct the reviewer to preserve the sealed 348-row template and return a separate candidate-bound response. Re-ran the candidate packet verifier and both supplement verifiers successfully. No independent response for `0de1089` is present; reviewer dispositions remain unchanged and T168 remains open.
