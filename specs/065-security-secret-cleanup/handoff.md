@@ -1494,3 +1494,9 @@ Evidence: `evidence/t168-direct-logcat-diagnosticrelease-9972d843-api29-20261208
 Built the diagnosticDebug target/test APKs from candidate `9972d843` and ran `DirectFidoPerformanceLogcatPrivacyTest#directPerformanceLogcatSinkEmitsOnlyFixedOperationAndTimingFields` on physical Mi A2/API 29. It passed 1/1. The test observed the fixed operation label/disconnect reason and no raw/Base64/hex synthetic packet forms in the scanned process Logcat segments. The isolated packages were uninstalled, and an explicit query confirmed the unrelated `.t122probe` remained installed.
 
 Evidence: `evidence/t168-direct-logcat-diagnosticdebug-9972d843-api29-20261208/`. Reviewer disposition remains Unresolved pending reassessment. This is one synthetic test on a debuggable diagnostic variant; it is not production R8/signing or all-sink evidence.
+
+## T168 focused security API ownership contracts (2026-12-08)
+
+An author-run Android Host suite exercised three public contracts through interface-typed references: `EncryptedMetadataService`, `MetadataLookupTokenService`, and `MasterSeedGenerator`. All three tests passed with zero failures/errors/skips. The suite source, JUnit XML, exact candidate API/implementation blob bindings, verifier, and checksums are preserved in `evidence/t168-security-api-contract-supplement-9972d843-20261208/`. Its verifier passes.
+
+The production sources match candidate `9972d843` exactly. The temporary test was removed from the product source tree after preserving the standalone harness. A forced rerun later failed before reaching tests because a Gradle process held `core/common/.../classes.jar`; the initial passing report is intact and the lock failure is separately recorded. This does not change reviewer-owned dispositions: the three rows remain Unresolved pending independent reassessment. T168 remains open with 120 unresolved main rows, comparison promotion-ineligible, publication Pending and integration Unverified.

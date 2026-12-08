@@ -1,0 +1,56 @@
+{
+  "candidate_commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+  "candidate_tree": "e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b",
+  "working_checkout_commit": "a7cf2ecc6c072cd4fa868407a7a97818010903aa",
+  "working_checkout_tree": "45ba0b3e85263bdf604787fb53d4f114e320a2b0",
+  "production_source_files": [
+    {
+      "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/EncryptedMetadataService.kt",
+      "blob": "622996138745af234bf47945784325fe8a58e7c9",
+      "candidate_sha256": "43120c3e8c8ecfaeae2d1118c56b7dbfabccfe198dfe3cd61fe1b9044bd8f537",
+      "working_tree_sha256": "43120c3e8c8ecfaeae2d1118c56b7dbfabccfe198dfe3cd61fe1b9044bd8f537"
+    },
+    {
+      "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MetadataLookupTokenService.kt",
+      "blob": "4dd1627d13eb7ad07521265ba220710fe0af3237",
+      "candidate_sha256": "89406187bdd9b6bc3e31ae0ee2e0053888bb3226a7f1446bd4cdce1f95630f94",
+      "working_tree_sha256": "89406187bdd9b6bc3e31ae0ee2e0053888bb3226a7f1446bd4cdce1f95630f94"
+    },
+    {
+      "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedGenerator.kt",
+      "blob": "acc3165aa7e799461ad99e11f2a4a10f1511f082",
+      "candidate_sha256": "ff4f83cb66309a5f6f569173a2e053c52b97f781de0517b0f69d89f1c04ed110",
+      "working_tree_sha256": "ff4f83cb66309a5f6f569173a2e053c52b97f781de0517b0f69d89f1c04ed110"
+    },
+    {
+      "path": "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/AesGcmEncryptedMetadataService.kt",
+      "blob": "444b94045023642364e5a477533218582920217f",
+      "candidate_sha256": "93e5cc81c9575f8f31ada6e7558520389b8b4d35f0d293da7e73c53b687f2cec",
+      "working_tree_sha256": "93e5cc81c9575f8f31ada6e7558520389b8b4d35f0d293da7e73c53b687f2cec"
+    },
+    {
+      "path": "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/HmacMetadataLookupTokenService.kt",
+      "blob": "004499330fd343206a5b1eba92bc5897e1f41232",
+      "candidate_sha256": "9cc4b61855b8a0c891bd71aadaf98eb307f57cb3fc266ceb1a23be90ec56beae",
+      "working_tree_sha256": "9cc4b61855b8a0c891bd71aadaf98eb307f57cb3fc266ceb1a23be90ec56beae"
+    },
+    {
+      "path": "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGenerator.kt",
+      "blob": "1d0f0ae65b19d87b2349b433117d1a354303f6d7",
+      "candidate_sha256": "4aebf8c33c733086ffeb02b981f3ce82b1d66f22872bce9e6dab7a07e092e428",
+      "working_tree_sha256": "4aebf8c33c733086ffeb02b981f3ce82b1d66f22872bce9e6dab7a07e092e428"
+    }
+  ],
+  "supplement_test": {
+    "path": "SecurityApiOwnershipContractTest.kt",
+    "sha256": "4af1ce479f37677472f97c2da224db23e8b31a45045304378118f6489c5874c2"
+  },
+  "junit_report": {
+    "path": "TEST-SecurityApiOwnershipContractTest.xml",
+    "sha256": "f9fee1d8864521a590f49dd45f5eff35bd4f71de1bb625e34f393888546cdfa3",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

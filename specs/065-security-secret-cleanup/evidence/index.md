@@ -2061,3 +2061,12 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Date:** 2026-12-08.
 - **Limitations:** Clipboard evidence is DI-only. Diagnostic evidence is one test per variant on one device and uses diagnostic-only signing/R8 behavior. No production signing/R8, all-sink, OS clipboard, heap/provider/WAL/media erasure, hosted integration, or release approval is claimed. T168 remains open and Pending.
 - **Artifact link:** `evidence/t168-review-addendum-9972d843-20261208/`.
+
+### T168 security API ownership contract supplement — candidate 9972d843 — 2026-12-08
+
+- **Requirement:** T168; bounded reassessment of `U-CRYPTO-AES-GCM-API-001`, `U-CRYPTO-HMAC-API-001`, and `U-SEC-MASTER-SEED-GENERATOR-API-001`.
+- **Scope:** Supplemental author-run Android Host tests through the public interfaces, bound to candidate `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b` production API and implementation source blobs.
+- **Result:** Three contract cases passed (0 failures, 0 errors, 0 skipped). The tests cover borrowed-input preservation and independent caller-owned outputs for AES-GCM and HMAC, plus mnemonic/seed ownership and unsupported-profile rejection for the master-seed generator.
+- **Verification:** `python -B evidence/t168-security-api-contract-supplement-9972d843-20261208/verify.py` validates source hashes, candidate identity, retained JUnit XML, test cases, lock-failure classification and bundle checksums.
+- **Limitations:** The first run passed; a later forced rerun failed before test execution because a Gradle process held `classes.jar`. This is supplementary author-run evidence outside the sealed capture, not independent review. No iOS, provider/native heap erasure, production signing/R8, storage/WAL/media, or release claim is made. Reviewer dispositions remain Unresolved pending reassessment; T168 remains open.
+- **Artifact link:** `evidence/t168-security-api-contract-supplement-9972d843-20261208/`.
