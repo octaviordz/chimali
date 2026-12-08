@@ -5,6 +5,7 @@ import com.chimali.core.database.VaultDatabase
 import com.chimali.core.domain.eventsourcing.EventKind
 import com.chimali.core.domain.eventsourcing.vault.VaultEvent
 import com.chimali.core.domain.eventsourcing.vault.clearSensitiveMemory
+import com.chimali.core.domain.repository.EventStoreRepository
 import com.chimali.core.security.api.EncryptionManager
 import com.chimali.core.security.api.EventStoreKeyProvider
 import io.mockk.coEvery
@@ -21,7 +22,7 @@ import org.junit.Before
 import org.junit.Test
 
 class EventStoreRepositoryImplTest {
-    private lateinit var repository: EventStoreRepositoryImpl
+    private lateinit var repository: EventStoreRepository
     private lateinit var database: VaultDatabase
     private val encryptionManager = mockk<EncryptionManager>()
     private val keyProvider = mockk<EventStoreKeyProvider>()
@@ -74,6 +75,62 @@ class EventStoreRepositoryImplTest {
             assertEquals(2, fromSequence.size)
             assertEquals(4L, fromSequence.first().sequenceNumber)
             assertEquals(5L, fromSequence.last().sequenceNumber)
+        }
+
+    @Test
+    fun `event store API borrows append buffers and transfers independent read owners`() =
+        runTest {
+            val title = charArrayOf('s', 'y', 'n', 't', 'h', 'e', 't', 'i', 'c')
+            val payload = byteArrayOf(11, 22, 33, 44)
+            val originalTitle = title.copyOf()
+            val originalPayload = payload.copyOf()
+            val event = VaultEvent.Created("api-contract", 1, timestamp, "PASSWORD", title, payload, "synthetic")
+
+            try {
+                repository.append(EventKind.VAULT_ENTRY, listOf(event)).getOrThrow()
+
+                assertTrue("append must borrow the caller's title", title.contentEquals(originalTitle))
+                assertTrue("append must borrow the caller's payload", payload.contentEquals(originalPayload))
+
+                val first =
+                    repository
+                        .getEvents(
+                            EventKind.VAULT_ENTRY,
+                            "api-contract",
+                        ).getOrThrow()
+                        .single() as VaultEvent.Created
+                val second =
+                    repository
+                        .getEvents(
+                            EventKind.VAULT_ENTRY,
+                            "api-contract",
+                        ).getOrThrow()
+                        .single() as VaultEvent.Created
+                try {
+                    assertFalse("each read must transfer a separate title", first.title === second.title)
+                    assertFalse("each read must transfer a separate payload", first.payload === second.payload)
+                    assertTrue(first.title.contentEquals(originalTitle))
+                    assertTrue(first.payload.contentEquals(originalPayload))
+
+                    first.clearSensitiveMemory()
+                    assertTrue(
+                        "clearing one read owner must not clear another",
+                        second.title.contentEquals(originalTitle),
+                    )
+                    assertTrue(
+                        "read results must own independent payloads",
+                        second.payload.contentEquals(originalPayload),
+                    )
+                } finally {
+                    first.clearSensitiveMemory()
+                    second.clearSensitiveMemory()
+                }
+            } finally {
+                title.fill('\u0000')
+                payload.fill(0)
+                originalTitle.fill('\u0000')
+                originalPayload.fill(0)
+            }
         }
 
     @Test
