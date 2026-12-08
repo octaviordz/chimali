@@ -1942,3 +1942,16 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Limitations:** Host test does not directly observe screen-private draft arrays at Compose disposal. Companion UI tests exercise each screen but do not inspect those private buffers. No renderer/String/IME/provider/OS, heap, SQLite/WAL/media, release R8/signing, or real-secret erasure claim. No reviewer-owned response was modified.
 - **Status:** Focused host run and `verify-entry-draft-ownership.py` Passed; independent reassessment Pending.
 - **Artifact link:** `evidence/t168-vault-entry-draft-ownership-9972d843-20261208/`.
+
+### T168 candidate 9972 source/report crosswalk follow-up — 2026-12-08
+
+- **Requirement:** T168; FR-002/010/011; ten previously unmapped rows enumerated in `crosswalk.json`.
+- **Scope:** Report and source attribution only; no new test execution, security disposition, or claim of closure.
+- **Revision:** Candidate `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`; canonical capture `e61b16ac-2fe0-45f9-8a40-47d6dd4c3166`.
+- **Named procedure:** Bind candidate owner source and exact test-source Git blobs to selected passing JUnit reports/cases, validate report SHA-256 and counters against the sealed packet manifest, and retain prior row status as `Unresolved`.
+- **Environment:** Existing sealed reports include Android Host/JVM and `shrunkDebug` unit tests; no new runtime execution.
+- **Expected / observed:** Ten rows with prior `matching_suite_count=0` map to exact source/test/report artifacts, including six consent-owner erasure cases, seven RP repository ownership cases, twelve local log writer redaction cases, and focused diagnostic/schema cases. All mapped reports have zero failures and errors; skipped cases are recorded per report.
+- **Date:** 2026-12-08.
+- **Limitations:** Attribution only; tests may support only a narrow claim. No Android runtime, heap/native/provider/OS, WAL/media, production R8/signing, or real-secret claim. Reviewer dispositions are unchanged.
+- **Status:** Crosswalk verifier Passed; independent applicability and assertion review Pending.
+- **Artifact link:** `evidence/t168-source-report-crosswalk-followup-9972d843-20261208/`.

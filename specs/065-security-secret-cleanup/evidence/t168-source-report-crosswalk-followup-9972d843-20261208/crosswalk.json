@@ -1,0 +1,378 @@
+{
+  "schema": "chimali.t168.source-report-crosswalk.v1",
+  "date": "2026-12-08",
+  "candidate": {
+    "commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+    "tree": "e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b"
+  },
+  "canonicalCapture": {
+    "runId": "e61b16ac-2fe0-45f9-8a40-47d6dd4c3166",
+    "packet": "t168-passkey-removal-review-candidate-9972d843-20261208",
+    "relationship": "all reports below are retained in the exact-candidate canonical capture"
+  },
+  "reviewContext": {
+    "candidate": "d44183459dc63d8c4cd18a3cccf344f592f0bcea",
+    "response": "t168-passkey-removal-review-candidate-9972d843-20261208/prior-review/t168-independent-review-response-completed.csv",
+    "effect": "candidate-specific reviewer response for 9972 is pending; this artifact only corrects report attribution"
+  },
+  "mappings": [
+    {
+      "usageId": "U-APP-STARTUP-PERMISSION-LOG-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "app/src/main/kotlin/com/chimali/MainActivity.kt",
+        "gitBlob": "fb68266adcefcd18b7210537f3ee8611807d9fc8"
+      },
+      "testSource": {
+        "path": "app/src/test/kotlin/com/chimali/MainActivityPermissionDiagnosticTest.kt",
+        "gitBlob": "48fef77f95350dc7301759eb7a88a2024516b16d"
+      },
+      "reports": [
+        {
+          "path": "app/build/test-results/testShrunkDebugUnitTest/TEST-com.chimali.MainActivityPermissionDiagnosticTest.xml",
+          "sha256": "8479981db7ef5dedde10a4f48876b323f2600bda79ad14436285620af99fcd36",
+          "suite": "com.chimali.MainActivityPermissionDiagnosticTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "deniedPermissionNamesAndStatusesAreNotIncludedInDiagnostic()",
+            "grantedPermissionStatesDoNotEmitADiagnostic()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-CONSENT-USECASE-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt",
+        "gitBlob": "41ed7b52bd81e041e6f97dcd9ba58c6c14da359c"
+      },
+      "testSource": {
+        "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCaseTest.kt",
+        "gitBlob": "44dbe9a95cd0716546402f60687a8d51da5320c1"
+      },
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentRetrievalTests.xml",
+          "sha256": "3f9d5def71a4454f97f29dc5a062de8e63dca58b81067c56df180829a6aad7dd",
+          "suite": "com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentRetrievalTests",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "should erase accepted consent owner when downstream collector fails()"
+          ]
+        },
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentStatisticsTests.xml",
+          "sha256": "51804d9803040b70ad9323571e3ce7af31765e2c521847ce3d766693fee197bd",
+          "suite": "com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$ConsentStatisticsTests",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "should erase the current owner when statistics collection rejects admission()",
+            "should erase already collected owners when statistics flow fails()"
+          ]
+        },
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$RecentConsentCheckTests.xml",
+          "sha256": "0b59e329b6900e63b397d3f8145f2d58726ceb04c6237c0abdc12ae0e2c2d409",
+          "suite": "com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$RecentConsentCheckTests",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "should erase each consent owner when checking recent consent()",
+            "should erase collected consent owners when recent check flow fails()"
+          ]
+        },
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$UserVerificationFailureTests.xml",
+          "sha256": "e495da668030f35939b4ae7ee2bf81eb843ef4d4e1f7f5735f15944dccd98405",
+          "suite": "com.chimali.fido2.domain.usecase.GetUserConsentUseCaseTest$UserVerificationFailureTests",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "should erase consent owner when repository call is cancelled()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-FIDO-DB-SCHEMA-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/Fido2Database.sq",
+        "gitBlob": "2911766db7c316f42e24f729f1937988a5f95ed0"
+      },
+      "testSource": {
+        "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/database/Fido2DatabaseCredentialMigrationTest.kt",
+        "gitBlob": "98f24de149edbe6ad9b5449a231f0c31b223486f"
+      },
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.database.Fido2DatabaseCredentialMigrationTest.xml",
+          "sha256": "b56450f7dc7bd2db2044ab888e576d38d6a85adbd28bf5c9158e49e52f69cf92",
+          "suite": "com.chimali.fido2.data.database.Fido2DatabaseCredentialMigrationTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "migration clears historical optional consent context()",
+            "migration preserves credentials and allows multiple credentials for an account()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-FIDO-LOG-WRITER-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/logging/LocalCrashReportingLogWriter.kt",
+        "gitBlob": "8d25043ffa3a0a3ab982193317819ea8a558dbef"
+      },
+      "testSource": {
+        "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/logging/LocalCrashReportingLogWriterTest.kt",
+        "gitBlob": "bb5b18170c0da93f01ead8724164926e1b0e04f2"
+      },
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.util.logging.LocalCrashReportingLogWriterTest$T012WriteContract.xml",
+          "sha256": "767d03293ef1680702f3022f208e76bd7782f4c28f77d0291f8c3ba26d532ea3",
+          "suite": "com.chimali.fido2.util.logging.LocalCrashReportingLogWriterTest$T012WriteContract",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "log entry content is written in expected format()",
+            "log directory and file are created on first write()",
+            "debug log forwarding redacts messages and removes throwable causes()",
+            "Info Warn Error and Assert severities are all written()",
+            "privacy scrubber is applied — mnemonic is redacted in written content()",
+            "throwable details are omitted after the message line()",
+            "filesystem failure fallback does not print paths or exception messages()",
+            "throwable message and cause are not written to the local log()",
+            "severity below Info is filtered out and nothing is written()",
+            "final local output omits throwable messages causes stack frames and tags()",
+            "final local output scrubs tags and transformed secret markers()",
+            "each write appends to the file — size grows monotonically()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-FIDO-PAIRED-ALIAS-REPOSITORY-CONTRACT-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/repository/PairedDeviceRepository.kt",
+        "gitBlob": "2c0316d343bbcbbc00625bed905c2dd527fc1203"
+      },
+      "testSource": {
+        "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/PairedDeviceRepositoryPrivacyTest.kt",
+        "gitBlob": "62151ed1c94a028c86c00fe9b2b6d8ff7d65c9d7"
+      },
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.repository.PairedDeviceRepositoryPrivacyTest.xml",
+          "sha256": "3d128edc666d4cb58d8b98ad6ab92d4a5ececa4410c3179d9e711f7c6665065c",
+          "suite": "com.chimali.fido2.data.repository.PairedDeviceRepositoryPrivacyTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "paired device update and delete diagnostics omit address and database exception()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-FIDO-PERF-DIRECT-LOG-OWNER-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/BaselineMeasurements.kt",
+        "gitBlob": "987f0cdcc0863c0f9cfdd3a028886d8131b6311b"
+      },
+      "testSource": {
+        "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/performance/BaselineMeasurementsPrivacyTest.kt",
+        "gitBlob": "37601cc9eefc0a2c348126610b89be7ea2484dda"
+      },
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.util.performance.BaselineMeasurementsPrivacyTest.xml",
+          "sha256": "aa77dd53b4e6c84c762242a5437f0ba44359cfbcea417ec19cfb8b3383a6e1ea",
+          "suite": "com.chimali.fido2.util.performance.BaselineMeasurementsPrivacyTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "direct Android timing output uses the fixed operation label()",
+            "disconnect diagnostic is suppressed outside debug builds()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-FIDO-PERF-DIRECT-LOG-PROFILER-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/LatencyProfiler.kt",
+        "gitBlob": "466eb19728613685c27de3cd912135f949e208e3"
+      },
+      "testSource": {
+        "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/performance/LatencyProfilerUserWindowTest.kt",
+        "gitBlob": "bd8d1a3379fb10efc5d0b0c195d534ac299d0446"
+      },
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.util.performance.LatencyProfilerUserWindowTest.xml",
+          "sha256": "588a22e8747743a69a8b30b2fe109d2d0e490ca29df8de89d758fd43676700a2",
+          "suite": "com.chimali.fido2.util.performance.LatencyProfilerUserWindowTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "window ends at confirmation and includes subsequent processing latency()",
+            "window closes exactly once when response processing fails()",
+            "window closes exactly once when response processing is cancelled()",
+            "timing diagnostics use only the fixed operation label()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-FIDO-RP-REPOSITORY-INTERFACE-OWNER-CONTRACT-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/repository/RelyingPartyRepository.kt",
+        "gitBlob": "9c26860087eaa0bf5d8193044140ebf625ee54f7"
+      },
+      "testSource": {
+        "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/RelyingPartyRepositoryFlowOwnershipTest.kt",
+        "gitBlob": "756d2bbd889a53e974ceec8ccf15da1b17e84128"
+      },
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.repository.RelyingPartyRepositoryFlowOwnershipTest.xml",
+          "sha256": "f5f4355c9217405fd70c40d3d22447c30280e73d0b6dea77692b10c0ca7719a1",
+          "suite": "com.chimali.fido2.data.repository.RelyingPartyRepositoryFlowOwnershipTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "t157 successful batch emission transfers live RP owners and erases rows()",
+            "t157 partial RP mapping failure erases earlier owners and all source rows()",
+            "t157 cancelled downstream emission erases retained RP owners and source rows()",
+            "failed RP batch admission erases the not-yet-admitted model()",
+            "result operations do not retain DAO failure details()",
+            "t157 failed downstream emission erases retained RP owners and source rows()",
+            "t158 DAO cancellation propagates from result-returning operations()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-FIDO-WARMUP-LOG-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/WarmUpHelper.kt",
+        "gitBlob": "2d3319030552e8397225d651df084e8eda971581"
+      },
+      "testSource": {
+        "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/performance/WarmUpHelperPrivacyTest.kt",
+        "gitBlob": "f643fd370c0d331e0775339fb8b024790297e807"
+      },
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.util.performance.WarmUpHelperPrivacyTest.xml",
+          "sha256": "0f4c66fdd84afeae6d2ca67c92703c34e6af300739d829535b02b32545fd667d",
+          "suite": "com.chimali.fido2.util.performance.WarmUpHelperPrivacyTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "warmup failure does not attach provider throwable to raw diagnostic writers()",
+            "warmup failure logs a fixed message without the provider exception text()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-SEC065-VAULT-009-CUSTOM-FIELD",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/model/CustomField.kt",
+        "gitBlob": "fbffee5a1471842ce6dff7de9a9efffdd51185db"
+      },
+      "testSource": {
+        "path": "feature/vault/src/test/java/com/chimali/feature/vault/model/CustomFieldPrivacyTest.kt",
+        "gitBlob": "bc6f2b8fa1ce7261f0ac92a3c786ef4f337ae67d"
+      },
+      "reports": [
+        {
+          "path": "feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.model.CustomFieldPrivacyTest.xml",
+          "sha256": "6cb81c3bbebe6fef10464dcd7755efa71c799971b2cf72829cb9ea42a490ecdb",
+          "suite": "com.chimali.feature.vault.model.CustomFieldPrivacyTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "genericRepresentationDoesNotExposeCustomFieldName"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Report/source attribution only; no reviewer disposition is assigned or changed.",
+    "Host JVM reports do not establish Android runtime, heap reachability, native/provider, OS, WAL/media, release R8/signing, or real-secret behavior.",
+    "A test mapped to an owner source is not automatically sufficient for the full security claim; reviewer must assess assertion scope and applicability.",
+    "U-APP-STARTUP-PERMISSION-LOG-001 is covered by a ShrunkDebug JVM test only; it does not establish production R8 behavior."
+  ]
+}
