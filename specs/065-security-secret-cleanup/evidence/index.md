@@ -1913,3 +1913,7 @@ Verified seven test-owner rows marked Unresolved with `matching_suite_count=0` a
 - **Limitations:** Supplemental author-run evidence, one device and debug variant. No production clipboard, heap/native/provider, IME vendor, SQLite/WAL/media, release R8/signing or integration/release claim. Reviewer dispositions remain unchanged.
 - **Status:** Device run and verifier Passed; independent reassessment Pending.
 - **Artifact link:** `evidence/t168-vault-ui-api29-9972d843-20261208/`.
+
+### T168 consolidated reviewer follow-up — candidate 9972d843 — 2026-12-08
+
+Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation handoff for the sealed candidate removal packet and three candidate-bound supplement groups (vault heap, seven-row test-report crosswalk, and five-row physical API 29 vault UI/lifecycle supplement). It lists exact review scope, artifact locations, prior d441834 status and required candidate-specific output. Verified the d441834 reviewer response's three listed SHA-256 entries and the cited 11/11 `VaultRepositoryImplIntegrationTest` report digest. No candidate 9972 reviewer response is recorded yet; T168 remains Pending/open.
