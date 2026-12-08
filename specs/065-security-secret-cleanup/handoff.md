@@ -1,5 +1,14 @@
 # T168 handoff — latest checkpoint (2026-12-08)
 
+
+## Current review packet — candidate 25dd8ec9 interface/API ownership
+
+- Candidate `25dd8ec995cd1c569dc6e771d62d1405546131d9` / tree `40c88e201d33aa30dd3e9714662820c4f772a7a6`; API 35 ATD capture `ce8f4592-bf66-47fb-83e0-7f353ae7a9f8`.
+- Consolidated seven-row packet: `evidence/t168-api-ownership-review-candidate-25dd8ec9-20261208/`. It supersedes the separate two-row seed API packet for reviewer convenience; both are preserved. Its verifier passes source, suite, target provenance, removal-proof, decision, template, and checksum checks.
+- Rows: AggregateService, EventStoreRepository, SnapshotRepository, encrypted metadata, metadata token, MasterSeedGenerator, and MasterSeedProvider. Six exact-candidate reports pass (16, 9, 7, 3, 16, and 21 cases, respectively). The AggregateService test change only types the production service through the interface; reviewer may retain Unresolved if that does not establish the contract.
+- The earlier 9972d843 reviewer response is prior-candidate context; no disposition carries forward automatically. T168 remains unchecked/open; comparison is transformed-target-only, promotion-ineligible, publication Pending, integration Unverified.
+
+
 ## Latest candidate 25dd8ec9 — provider and generator API contracts
 
 - Verified the supplied independent review for candidate `9972d843`: its overall result remains Pending (228 Accepted with limitations / 120 Unresolved, plus six removed-Passkey rows accepted with limitations). It is prior-candidate context only; no finding transfers automatically.

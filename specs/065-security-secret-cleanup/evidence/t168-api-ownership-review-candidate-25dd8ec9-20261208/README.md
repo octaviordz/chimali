@@ -1,0 +1,9 @@
+# T168 interface/API ownership review — candidate `25dd8ec9`
+
+This consolidated focused packet supersedes the separate two-row seed API packet for reviewer convenience; both packets remain preserved. It requests a new independent assessment of seven API ownership rows against exact candidate `25dd8ec995cd1c569dc6e771d62d1405546131d9` / tree `40c88e201d33aa30dd3e9714662820c4f772a7a6`, capture `ce8f4592-bf66-47fb-83e0-7f353ae7a9f8`.
+
+The candidate adds or extends interface-typed ownership assertions for `AggregateService`, `EventStoreRepository`, `SnapshotRepository`, `EncryptedMetadataService`, `MetadataLookupTokenService`, `MasterSeedGenerator`, and `MasterSeedProvider`. Exact candidate test reports are included: aggregate 16/16, event-store 9/9, snapshot 7/7, security ownership 3/3, generator 16/16, provider 21/21.
+
+Run `python -B verify.py` to verify candidate/tree/run, trusted transformed-target baseline, module-removal proof, all report and source hashes, required cases, comparison-only decision, seven blank reviewer rows and packet checksums. The 9972d843 review is historical context only: no disposition is automatically carried forward to this candidate.
+
+Please record a candidate-specific disposition for each row in `review-response-template.csv`. These JVM/host tests exercise the named assertions against current concrete implementations; they do not prove every implementation, platform, runtime or heap erasure, persistent/native/provider copies, production signing/R8, integration or release readiness. The comparison passes floors, compatibility and regression only as `TransformedTargetComparisonOnly`; promotion is ineligible, publication Pending, integration Unverified, and T168 remains open. The post-capture `run-as: unknown package: com.chimali.fido2.test` cleanup warning remains unconfirmed.
