@@ -2,12 +2,19 @@ package com.chimali.fido2.data.crypto
 
 import com.chimali.core.common.annotation.Req
 import com.chimali.core.security.api.HdkKeyPair
+import com.chimali.core.security.api.ImportMnemonicResult
+import com.chimali.core.security.api.MasterSeedOwnerKind
 import com.chimali.core.security.api.MasterSeedProvider
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotSame
 import kotlin.test.assertTrue
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 
 /**
  * Reusable conformance checks for implementations of the public [MasterSeedProvider] contract.
@@ -85,6 +92,88 @@ abstract class MasterSeedProviderContractTest {
                 keyPairTwo?.erasePrivateKey()
                 keyPairOne?.publicKey?.fill(0)
                 keyPairTwo?.publicKey?.fill(0)
+                provider.clearSession()
+            }
+        }
+
+    @Test
+    @Req("NFR-SEC-041", "TR-AUTH-031")
+    fun clearingSessionFencesAndCancelsAnAdmittedOwner() =
+        runTest {
+            val ownerEntered = CompletableDeferred<Long>()
+            val owner =
+                backgroundScope.async {
+                    provider.withSessionOwner { generation ->
+                        ownerEntered.complete(generation)
+                        awaitCancellation()
+                    }
+                }
+            val oldGeneration = ownerEntered.await()
+
+            assertTrue(provider.isSessionGenerationCurrent(oldGeneration))
+            provider.clearSession()
+            withTimeout(1_000) { owner.join() }
+
+            assertTrue(owner.isCancelled, "clearing a session must cancel its admitted owner")
+            assertFalse(provider.isSessionGenerationCurrent(oldGeneration))
+            provider.withSessionOwner(initialize = false) { newGeneration ->
+                assertTrue(newGeneration > oldGeneration)
+                assertTrue(provider.isSessionGenerationCurrent(newGeneration))
+            }
+        }
+
+    @Test
+    @Req("NFR-SEC-041", "TR-AUTH-031")
+    fun cancellingOneOwnerKindLeavesOtherKindsRunning() =
+        runTest {
+            val foregroundEntered = CompletableDeferred<Long>()
+            val authenticatorEntered = CompletableDeferred<Long>()
+            val foreground =
+                backgroundScope.async {
+                    provider.withSessionOwner(ownerKind = MasterSeedOwnerKind.FOREGROUND) { generation ->
+                        foregroundEntered.complete(generation)
+                        awaitCancellation()
+                    }
+                }
+            val authenticator =
+                backgroundScope.async {
+                    provider.withSessionOwner(ownerKind = MasterSeedOwnerKind.AUTHENTICATOR) { generation ->
+                        authenticatorEntered.complete(generation)
+                        awaitCancellation()
+                    }
+                }
+
+            val foregroundGeneration = foregroundEntered.await()
+            val authenticatorGeneration = authenticatorEntered.await()
+            assertTrue(provider.isSessionGenerationCurrent(foregroundGeneration))
+            assertTrue(provider.isSessionGenerationCurrent(authenticatorGeneration))
+
+            provider.cancelSessionOwners(MasterSeedOwnerKind.FOREGROUND)
+            withTimeout(1_000) { foreground.join() }
+
+            assertTrue(foreground.isCancelled)
+            assertFalse(authenticator.isCompleted, "foreground cancellation must preserve authenticator work")
+            assertTrue(provider.isSessionGenerationCurrent(authenticatorGeneration))
+
+            provider.cancelSessionOwners(MasterSeedOwnerKind.AUTHENTICATOR)
+            withTimeout(1_000) { authenticator.join() }
+            assertTrue(authenticator.isCancelled)
+        }
+
+    @Test
+    @Req("NFR-SEC-041", "TR-AUTH-031")
+    fun mnemonicImportConsumesTheCallerBufferOnSuccess() =
+        runTest {
+            val mnemonic = ("abandon ".repeat(23) + "art").toCharArray()
+            try {
+                val result = provider.importMnemonic(mnemonic)
+                assertTrue(result == ImportMnemonicResult.Created || result == ImportMnemonicResult.Replaced)
+                assertTrue(
+                    mnemonic.all { it == '\u0000' },
+                    "successful import must erase the consumed caller buffer",
+                )
+            } finally {
+                mnemonic.fill('\u0000')
                 provider.clearSession()
             }
         }
