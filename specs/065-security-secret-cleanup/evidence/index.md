@@ -2101,3 +2101,13 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Verification:** `python -B evidence/t168-snapshot-api-review-candidate-84b4441-20261208/verify.py` passes exact candidate, report/source hashes, comparison, baseline binding and packet checksums.
 - **Review/status:** Packet requests a focused independent disposition for the snapshot repository contract. The prior `9972d843` disposition remains unchanged until the response is recorded. Host/JVM synthetic evidence does not establish all implementations, failure/cancellation cleanup, heap/provider/native/WAL/media erasure or release behavior. T168 remains unchecked and open.
 - **Artifact link:** `evidence/t168-snapshot-api-review-candidate-84b4441-20261208/`.
+
+### T168 repository ownership contract review packet — candidate 96ca29e — 2026-12-08
+
+- **Requirement:** T168; `U-CORE-DOMAIN-AGGREGATE-SERVICE-CONTRACT-001` and `U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001`.
+- **Candidate/capture:** `96ca29ef41305266b89f5d30eca7ce49aba21216` / tree `a28534d2786e05182d130a8e4c65bd189265c52a`; capture `273476c8-9b41-4fe1-bbd2-4c7230c772af`, complete and passing on API 35 ATD.
+- **Test results:** `VaultAggregateServiceImplTest` 16/16 through an `AggregateService` reference; `SnapshotRepositoryImplTest` 7/7 including borrowed-input and independent read-owner checks.
+- **Comparison:** Published transformed-target comparison passed floors, compatibility and regression; promotion remains ineligible, publication Pending and integration Unverified.
+- **Verification:** `python -B evidence/t168-repository-ownership-review-candidate-96ca29e-20261208/verify.py` passes exact candidate, sources, report hashes, comparison, baseline binding, removal proof and packet hashes.
+- **Review/status:** The packet requests candidate-specific review of both rows and preserves one-implementation/host-test limitations. Earlier 9972 dispositions remain unchanged; T168 remains unchecked and open.
+- **Artifact link:** `evidence/t168-repository-ownership-review-candidate-96ca29e-20261208/`.

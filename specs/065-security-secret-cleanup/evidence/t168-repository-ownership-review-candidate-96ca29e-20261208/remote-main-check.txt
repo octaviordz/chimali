@@ -1,0 +1,4 @@
+git ls-remote --symref origin HEAD refs/heads/main
+ref: refs/heads/main	HEAD
+f1fd56baf8641cea99edc7fafa8725fdda21044c	HEAD
+f1fd56baf8641cea99edc7fafa8725fdda21044c	refs/heads/main
