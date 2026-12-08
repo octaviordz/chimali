@@ -1955,3 +1955,16 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Limitations:** Attribution only; tests may support only a narrow claim. No Android runtime, heap/native/provider/OS, WAL/media, production R8/signing, or real-secret claim. Reviewer dispositions are unchanged.
 - **Status:** Crosswalk verifier Passed; independent applicability and assertion review Pending.
 - **Artifact link:** `evidence/t168-source-report-crosswalk-followup-9972d843-20261208/`.
+
+### T168 candidate 9972 owner/repository report crosswalk follow-up — 2026-12-08
+
+- **Requirement:** T168; FR-002/010/011; eleven owner rows listed in `crosswalk.json`.
+- **Scope:** Exact-candidate source/test/report attribution only; no new execution or security disposition.
+- **Revision:** Candidate `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`; capture `e61b16ac-2fe0-45f9-8a40-47d6dd4c3166`.
+- **Named procedure:** Bind candidate owner and test-source Git blobs to selected exact-candidate JUnit reports/cases, validate counters/digests against the sealed packet manifest, and preserve each prior row as `Unresolved`.
+- **Environment:** Existing Android Host/JVM and `debugUnitTest` reports in the sealed canonical capture.
+- **Expected / observed:** Eleven rows map to passing source-identical suites: aggregate/event-store, Bluetooth configuration privacy, paired-device view-model ownership, preferences serialization, AES-GCM/HMAC metadata ownership, master-seed generator/provider, vault repository read, and vault-state buffer clearing. No mapped report has test failures or errors.
+- **Date:** 2026-12-08.
+- **Limitations:** Attribution only; no Android runtime, heap/native/provider/OS, WAL/media, production R8/signing, or real-secret claims. API-to-implementation mappings require reviewer judgment. UserPreferences reports do not prove wallet-seed erasure; VaultRepositoryImpl uses in-memory SQLDelight and synthetic data.
+- **Status:** Crosswalk verifier Passed; independent reviewer applicability/adequacy assessment Pending.
+- **Artifact link:** `evidence/t168-owner-report-crosswalk-followup-9972d843-20261208/`.

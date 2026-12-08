@@ -1,0 +1,475 @@
+{
+  "schema": "chimali.t168.owner-report-crosswalk.v1",
+  "date": "2026-12-08",
+  "candidate": {
+    "commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+    "tree": "e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b"
+  },
+  "canonicalCapture": {
+    "runId": "e61b16ac-2fe0-45f9-8a40-47d6dd4c3166",
+    "packet": "t168-passkey-removal-review-candidate-9972d843-20261208"
+  },
+  "priorReviewContext": {
+    "candidate": "d44183459dc63d8c4cd18a3cccf344f592f0bcea",
+    "response": "t168-passkey-removal-review-candidate-9972d843-20261208/prior-review/t168-independent-review-response-completed.csv",
+    "effect": "historical status only; this crosswalk changes no reviewer-owned fields"
+  },
+  "mappings": [
+    {
+      "usageId": "U-CORE-DOMAIN-AGGREGATE-SERVICE-CONTRACT-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/AggregateService.kt",
+        "gitBlob": "a12cc41ca0c87de6d8a4b93eeba76b40bde94119"
+      },
+      "testSources": [
+        {
+          "path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImplTest.kt",
+          "gitBlob": "59b8e234c167e056bec48bf0c43b7cbfb0d72bf5"
+        }
+      ],
+      "reports": [
+        {
+          "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.VaultAggregateServiceImplTest.xml",
+          "suite": "com.chimali.core.data.eventsourcing.VaultAggregateServiceImplTest",
+          "sha256": "a9a59961fb847e448ae320c84b5df687c6d2f1efbd0ac30bb8c7b2304d902ddb",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "execute clears owned state and events when append throws",
+            "execute clears command and event payloads when append is cancelled",
+            "clearing vault state erases title and payload buffers",
+            "getState with asOf should reconstruct state at specific point in time",
+            "getState snapshot replay failure discards repository cause and clears snapshot state",
+            "execute returns early failure when getState fails",
+            "execute should retry on optimistic concurrency failure",
+            "execute clears owned state when decider throws before append",
+            "getState should hydrate state from events",
+            "execute returns failure when all retries are exhausted",
+            "execute saves snapshot when sequence number reaches snapshot threshold",
+            "execute returns current state without append when decider yields no events",
+            "getState propagates cancellation represented as repository failure result",
+            "getState falls back to event history when snapshot lookup fails",
+            "execute preserves state when decider returns the same owned instance",
+            "execute clears evolved state when snapshot persistence throws"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-CORE-DOMAIN-EVENT-STORE-CONTRACT-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/EventStoreRepository.kt",
+        "gitBlob": "8ce74f29f2ce8dbebf9097d84f7220511abb3ac9"
+      },
+      "testSources": [
+        {
+          "path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImplTest.kt",
+          "gitBlob": "74317189babee7dde00cf55a4bb162e9f83af23d"
+        }
+      ],
+      "reports": [
+        {
+          "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.EventStoreRepositoryImplTest.xml",
+          "suite": "com.chimali.core.data.eventsourcing.EventStoreRepositoryImplTest",
+          "sha256": "0355777954d898f5fb24b0886574027c5792de8fa4dadc4481466e237d1e4be8",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "append clears the event store key after completion",
+            "malformed stored event returns serialization failure",
+            "append rolls back all events when one encryption fails",
+            "read discards parser exception details",
+            "append and read preserves created updated and deleted events",
+            "read clears the decrypted event buffer",
+            "read discards unexpected provider exception details",
+            "append discards unexpected provider exception details"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-FIDO-BT-CONFIG-DEVICE-LOG-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidConfigProvider.kt",
+        "gitBlob": "5ee451001398429e9e38319d3a9f78321de3d2ff"
+      },
+      "testSources": [
+        {
+          "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/bluetooth/BluetoothHidConfigProviderPrivacyTest.kt",
+          "gitBlob": "9abd13e9c72fcd3eac1b6ded0486bac7d2c41151"
+        }
+      ],
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.bluetooth.BluetoothHidConfigProviderPrivacyTest.xml",
+          "suite": "com.chimali.fido2.bluetooth.BluetoothHidConfigProviderPrivacyTest",
+          "sha256": "5f25973e8f823a9a159c26aeee32e8c6daa3610c970742ab7caceca12e34215f",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "configuration resolution does not emit local manufacturer or model()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-FIDO-PAIRED-HOST-MODEL-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PairedDevice.kt",
+        "gitBlob": "32706a14f607933987d213565ec9135146014d46"
+      },
+      "testSources": [
+        {
+          "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/viewmodel/PairedDevicesViewModelOwnershipTest.kt",
+          "gitBlob": "2c9301309b6c7813d1671cb6d7bbcc9f9f8f6321"
+        }
+      ],
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.presentation.viewmodel.PairedDevicesViewModelOwnershipTest.xml",
+          "suite": "com.chimali.fido2.presentation.viewmodel.PairedDevicesViewModelOwnershipTest",
+          "sha256": "aceed854a844af2a73990016ecc2d0b98bd0b5a374da6cfd6ec3ab893d182fd0",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "viewModelClearDiscardsBufferedRemovalAddress()",
+            "selectedEditorAddressClearsOnExitAndViewModelDisposal()",
+            "removalEventCarriesOnlyAddressNeededByUndoFlow()",
+            "clearingEditorSelectionPreservesAddressForAdmittedAliasSaveBorrower()",
+            "pairedDeviceReplayCacheExpiresAfterUiUnsubscribes()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-PREF-MODEL-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferences.kt",
+        "gitBlob": "84ba1a1aaba77c5811e999d3d869ede00acc1c85"
+      },
+      "testSources": [
+        {
+          "path": "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializerTest.kt",
+          "gitBlob": "af59666c4d0cdc9dd76055a939714fab4e7c4f7b"
+        },
+        {
+          "path": "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesDataStoreTest.kt",
+          "gitBlob": "668d53fa719fa2d1732f828c9e8fe1b2dbcc6aef"
+        }
+      ],
+      "reports": [
+        {
+          "path": "core/common/build/test-results/testAndroidHostTest/TEST-com.chimali.core.common.datastore.UserPreferencesSerializerTest.xml",
+          "suite": "com.chimali.core.common.datastore.UserPreferencesSerializerTest",
+          "sha256": "7290d8496359e72ccec774828b55234f09516c9d2fda3592f1b939cfd18666ba",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "testTransportRoundTripSerialization()",
+            "testUnrelatedFieldPreservation()",
+            "malformedInputReturnsSanitizedCorruptionError()",
+            "testSerializationAndDeserialization()",
+            "temporarySerializedBytesAreClearedWhenUseThrows()",
+            "testDefaultValue()",
+            "testLosslessUnknownTransportSerialization()",
+            "temporarySerializedBytesAreClearedAfterSuccessfulUse()"
+          ]
+        },
+        {
+          "path": "core/common/build/test-results/testAndroidHostTest/TEST-com.chimali.core.common.datastore.UserPreferencesDataStoreTest.xml",
+          "suite": "com.chimali.core.common.datastore.UserPreferencesDataStoreTest",
+          "sha256": "e811d5f172a9229f3fe74d2d836586b512f9b9b60fc49802cb8152c97ca0d094",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "testDataStoreCreateAndUpdate()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-CRYPTO-AES-GCM-API-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/EncryptedMetadataService.kt",
+        "gitBlob": "622996138745af234bf47945784325fe8a58e7c9"
+      },
+      "testSources": [
+        {
+          "path": "core/security/src/test/kotlin/com/chimali/core/security/impl/AesGcmEncryptedMetadataServiceTest.kt",
+          "gitBlob": "cea4b89edacc61fa757853402f612cee8940e933"
+        }
+      ],
+      "reports": [
+        {
+          "path": "core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest.xml",
+          "suite": "com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest",
+          "sha256": "5a118d1a46220557cf8b36b594263410acfdb3d5e36d3febed8c9da0cda05f15",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "encrypted metadata borrows inputs and returns independently owned arrays()",
+            "encrypt uses unique nonces()",
+            "tampering with ciphertext fails decryption()",
+            "encrypt and decrypt with associated data succeeds()",
+            "clearKey drops key and prevents subsequent encryption and decryption()",
+            "decrypt without provisioned key fails with illegal state()",
+            "ciphertext shorter than version and nonce fails with illegal argument()",
+            "decrypt erases nonce and ciphertext slice after authentication failure()",
+            "tampering with nonce fails decryption()",
+            "decrypt fails with different associated data()",
+            "unsupported version fails decryption()",
+            "encrypt erases nonce and intermediate ciphertext after assembling caller output()",
+            "encrypt without provisioned key fails with illegal state()",
+            "decrypt erases nonce and ciphertext slice after successful decryption()",
+            "encrypt erases nonce when provider rejects the provisioned key()",
+            "encrypt and decrypt without associated data succeeds()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-CRYPTO-HMAC-API-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MetadataLookupTokenService.kt",
+        "gitBlob": "4dd1627d13eb7ad07521265ba220710fe0af3237"
+      },
+      "testSources": [
+        {
+          "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/HmacMetadataLookupTokenServiceTest.kt",
+          "gitBlob": "5ecac5e26b0578591de4b4dd36652d97c238a9af"
+        }
+      ],
+      "reports": [
+        {
+          "path": "core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.HmacMetadataLookupTokenServiceTest.xml",
+          "suite": "com.chimali.core.security.impl.HmacMetadataLookupTokenServiceTest",
+          "sha256": "61780567a787710c7203ca587c48db551165904ad4690ce207595250cb9d19a0",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "operation snapshot and owned buffers are erased after success and admitted encoding failure()",
+            "generateToken is deterministic and domain separated()",
+            "replacement erases prior service-owned key and uses replacement()",
+            "unprovisioned and cleared generation fail until key is provisioned again()",
+            "generation snapshots key before provider setup and survives concurrent clear()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-SEC-MASTER-SEED-GENERATOR-API-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedGenerator.kt",
+        "gitBlob": "acc3165aa7e799461ad99e11f2a4a10f1511f082"
+      },
+      "testSources": [
+        {
+          "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGeneratorTest.kt",
+          "gitBlob": "c26b0b7d600b2fdbf3ca53bac94eb62467622313"
+        }
+      ],
+      "reports": [
+        {
+          "path": "core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.Bip39MasterSeedGeneratorTest.xml",
+          "suite": "com.chimali.core.security.impl.Bip39MasterSeedGeneratorTest",
+          "sha256": "3507660c65852f801cc4124aeaccdb91a803126beab12c3fd2f201a42cd2c813",
+          "tests": 14,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "rejects a 24 word phrase with invalid checksum()",
+            "entropy conversion erases partially constructed phrase when word lookup fails()",
+            "derives full 64 byte BIP39 seed for the empty production passphrase()",
+            "rejects non 24 word mnemonic()",
+            "derivation is deterministic and returned seeds have independent ownership()",
+            "derivation borrows and preserves the caller mnemonic()",
+            "entropy conversion includes the BIP39 checksum for 256 bit entropy()",
+            "generated mnemonic is an owned mutable 24 word phrase()",
+            "NFKD normalizes compatibility characters before UTF-8 seed derivation()",
+            "generation rejects every word count except the selected 24 word profile()",
+            "expanding normalization erases replaced and final arrays on failure()",
+            "rejects non canonical spacing without modifying borrowed mnemonic()",
+            "normalization working phrase is cleared when normalization fails()",
+            "rejects unknown English words()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-SEC-MASTER-SEED-PROVIDER-API-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt",
+        "gitBlob": "9c66e5c3903527b866ee35c30af600928a7a505e"
+      },
+      "testSources": [
+        {
+          "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt",
+          "gitBlob": "06211d33ebbdb5b4a595bb945af6222473586fb0"
+        }
+      ],
+      "reports": [
+        {
+          "path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml",
+          "suite": "com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest",
+          "sha256": "50b4d29ed32a083a34fa8b3846066f06aa70c01c5554ac34fdbe620a998ba1db",
+          "tests": 17,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "overlapping owners keep one cache until the last owner releases then reconstruct lazily()",
+            "failed mnemonic encryption erases caller phrase and derived validation seed without persisting()",
+            "parent cancellation during synchronous bootstrap leaves no unowned cache and reconstructs lazily()",
+            "mnemonic recovery erases decrypted plaintext and ciphertext copies after successful decoding()",
+            "foreground loss cancels foreground owner while admitted authenticator owner continues()",
+            "import consumes mutable phrase and replaces current derivation material()",
+            "persisted encrypted mnemonic reconstructs the same root without generating another phrase()",
+            "failed root derivation does not publish a partial cache()",
+            "cancelled owner release waits for wallet replacement then erases without orphaning()",
+            "session clearing fences an in-flight bootstrap and next request reconstructs lazily()",
+            "wallet replacement cancels old owner and next owner derives from imported wallet()",
+            "clean bootstrap stores encrypted mnemonic and returns owned root and parent copies()",
+            "foreground cancellation discards completed synchronous bootstrap before cache publication()",
+            "clear and foreground cancellation release suspended bootstrap owners without parent cancellation()",
+            "mnemonic recovery rejects malformed ciphertext empty plaintext and invalid UTF8()",
+            "provider owns only one root and parent cache and no credential PQ cache()",
+            "session fence cancels its active operation owner()"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-VAULT-REPOSITORY-READ-OWNER-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultRepositoryImpl.kt",
+        "gitBlob": "30589e08fca4478740dddf38e5c907a49b2e29cf"
+      },
+      "testSources": [
+        {
+          "path": "feature/vault/src/test/java/com/chimali/feature/vault/internal/VaultRepositoryImplIntegrationTest.kt",
+          "gitBlob": "6551136f3f208de9bd3ca01382298218cf0e1715"
+        }
+      ],
+      "reports": [
+        {
+          "path": "feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultRepositoryImplIntegrationTest.xml",
+          "suite": "com.chimali.feature.vault.internal.VaultRepositoryImplIntegrationTest",
+          "sha256": "474e56f25049698034f8aa128235cd1da6a0a047c7e84b81ebbbdd510060f743",
+          "tests": 11,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "deleteItemClearsReturnedAggregateStateWhenProjectionDeleteThrowsSqlException",
+            "deleteItemMapsJdbcSqlExceptionAndClearsReturnedAggregateState",
+            "saveItemClearsAllInputOwnersWhenCancelledBeforeCommandConstruction",
+            "createUpdateReadAndDeleteProjectsAllVaultTypes",
+            "getItemsMapsJdbcSqlExceptionToDatabaseOutcome",
+            "deleteItemClearsReturnedAggregateStateAndPropagatesCancellation",
+            "saveItemClearsAllSensitiveOwnersWhenProjectionWriteFailsAfterAggregateExecution",
+            "saveItemPropagatesAggregateCancellationAfterClearingCommandBuffers",
+            "clearingReturnedItemOwnersDoesNotMutatePersistedVaultData",
+            "deleteItemClearsReturnedAggregateStateWhenProjectionDeleteFails",
+            "saveItemClearsAllInputOwnersWhenStorageFailsBeforeCommandConstruction"
+          ]
+        }
+      ]
+    },
+    {
+      "usageId": "U-VAULT-STATE-OWNER-001",
+      "previousReviewRow": {
+        "disposition": "Unresolved",
+        "matchingSuiteCount": 0
+      },
+      "candidateOwnerSource": {
+        "path": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultState.kt",
+        "gitBlob": "d5b0abee89323df57fb6c14627cf8960e7fe4188"
+      },
+      "testSources": [
+        {
+          "path": "core/domain/src/commonTest/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultStateOwnershipTest.kt",
+          "gitBlob": "d2b8eddd0e6af4f64eab9e504140f8e9e023b070"
+        }
+      ],
+      "reports": [
+        {
+          "path": "core/domain/build/test-results/testAndroidHostTest/TEST-com.chimali.core.domain.eventsourcing.vault.VaultStateOwnershipTest.xml",
+          "suite": "com.chimali.core.domain.eventsourcing.vault.VaultStateOwnershipTest",
+          "sha256": "804793e014009b3591fba450ce6ed305ad487918b03d5fba40f695b582b18783",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "mappedCases": [
+            "clear sensitive memory erases title and payload buffers()",
+            "state equality compares mutable content and hash code follows equality()"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Source/report attribution only; no reviewer disposition is assigned or changed.",
+    "Reports are host JVM tests; they do not establish Android runtime, heap reachability, native/provider/OS retention, WAL/media erasure, production R8/signing, or real-secret behavior.",
+    "API rows map to implementation tests; reviewer must assess applicability and whether tests support interface-wide claims.",
+    "UserPreferences serialization/data-store tests do not prove encrypted wallet seed erasure.",
+    "VaultRepositoryImplIntegrationTest uses an in-memory SQLDelight driver and synthetic data; the separate heap supplement has its own bounded findings."
+  ]
+}
