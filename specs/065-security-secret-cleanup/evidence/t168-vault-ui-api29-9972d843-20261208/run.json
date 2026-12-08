@@ -1,0 +1,186 @@
+{
+  "schema": "chimali.t168.vault-ui-device-supplement.v1",
+  "date": "2026-12-08",
+  "candidate": {
+    "commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+    "tree": "e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b"
+  },
+  "canonicalCapture": {
+    "runId": "e61b16ac-2fe0-45f9-8a40-47d6dd4c3166",
+    "relationship": "supplemental; this run is not part of the canonical capture"
+  },
+  "command": ".\\gradlew.bat :feature:vault:connectedDebugAndroidTest \"-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest,com.chimali.feature.vault.ui.VaultListScreenTest,com.chimali.feature.vault.ui.LabelManagerLifecycleCleanupTest,com.chimali.feature.vault.ui.VaultInputPolicyInstrumentationTest\" --no-daemon",
+  "gradleExitCode": 0,
+  "variant": "debug",
+  "device": {
+    "model": "Xiaomi Mi A2",
+    "device": "jasmine_sprout",
+    "androidRelease": "10",
+    "api": 29,
+    "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+    "securityPatch": "2021-07-01"
+  },
+  "report": {
+    "path": "TEST-Mi A2 - 10.xml",
+    "sha256": "caf73cbee7ad81adfe051e9c25982bdb524fd05517b1c83615371edfd0a358f5",
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "timestamp": "2026-12-08T16:54:47"
+  },
+  "androidTestApk": {
+    "sha256": "d1d0eae9f05e5487bcefdab5df249e958acf9317033163fca3d955b0b2bb3e62",
+    "retained": false
+  },
+  "sourceBindings": [
+    {
+      "path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/navigation/VaultOwnershipNavigationTest.kt",
+      "gitBlob": "55f64e0e7ff60ef4daebfc2cfe798a839522ea27"
+    },
+    {
+      "path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/VaultListScreenTest.kt",
+      "gitBlob": "142d5827d0468f1620b51825712face38ccbfb0a"
+    },
+    {
+      "path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/LabelManagerLifecycleCleanupTest.kt",
+      "gitBlob": "405060ad762be7a73a24ffc891397940a24e5f3e"
+    },
+    {
+      "path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/VaultInputPolicyInstrumentationTest.kt",
+      "gitBlob": "f30a3c56f7fa86a248c500e1a72c40a7d0f05c64"
+    }
+  ],
+  "suites": [
+    {
+      "name": "com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testCases": [
+        "systemBackDiscardReloadsOriginalDetails[PASSWORD]",
+        "disposingGraphWhileSavingSuppressesLateCompletion[PASSWORD]",
+        "backgroundingErasesListBuffersAndForegroundReloadsActiveItems[PASSWORD]",
+        "backgroundingDiscardsEditorDraftAndReturnsToReloadedList[PASSWORD]",
+        "failedSaveRetainsDraftAndRetryReopensUpdatedDetails[PASSWORD]",
+        "discardReloadsOriginalDetailsAndCustomFields[PASSWORD]",
+        "restoredEditorReturnsToListWithoutRestoringPlaintextDraft[PASSWORD]",
+        "systemBackDiscardReloadsOriginalDetails[CREDIT_CARD]",
+        "disposingGraphWhileSavingSuppressesLateCompletion[CREDIT_CARD]",
+        "backgroundingErasesListBuffersAndForegroundReloadsActiveItems[CREDIT_CARD]",
+        "backgroundingDiscardsEditorDraftAndReturnsToReloadedList[CREDIT_CARD]",
+        "failedSaveRetainsDraftAndRetryReopensUpdatedDetails[CREDIT_CARD]",
+        "discardReloadsOriginalDetailsAndCustomFields[CREDIT_CARD]",
+        "restoredEditorReturnsToListWithoutRestoringPlaintextDraft[CREDIT_CARD]",
+        "systemBackDiscardReloadsOriginalDetails[NOTE]",
+        "disposingGraphWhileSavingSuppressesLateCompletion[NOTE]",
+        "backgroundingErasesListBuffersAndForegroundReloadsActiveItems[NOTE]",
+        "backgroundingDiscardsEditorDraftAndReturnsToReloadedList[NOTE]",
+        "failedSaveRetainsDraftAndRetryReopensUpdatedDetails[NOTE]",
+        "discardReloadsOriginalDetailsAndCustomFields[NOTE]",
+        "restoredEditorReturnsToListWithoutRestoringPlaintextDraft[NOTE]"
+      ]
+    },
+    {
+      "name": "com.chimali.feature.vault.ui.VaultListScreenTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testCases": [
+        "passwordDetailMarksAndAttemptsForegroundCleanupAfterThirtySeconds",
+        "vaultList_titleIsHeading",
+        "passwordDetailSmokeTest",
+        "simpleSmokeTest",
+        "vaultItemRow_mergedDescendants"
+      ]
+    },
+    {
+      "name": "com.chimali.feature.vault.ui.LabelManagerLifecycleCleanupTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testCases": [
+        "backgroundingClearsTheUnsubmittedLabelName"
+      ]
+    },
+    {
+      "name": "com.chimali.feature.vault.ui.VaultInputPolicyInstrumentationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testCases": [
+        "entryEditorRequestsRestrictedKeyboardRetention[PASSWORD]",
+        "entryEditorRequestsRestrictedKeyboardRetention[CREDIT_CARD]",
+        "entryEditorRequestsRestrictedKeyboardRetention[NOTE]"
+      ]
+    }
+  ],
+  "rowMappings": [
+    {
+      "usageId": "U-VAULT-LIST-LIFECYCLE-ANDROID-TEST-001",
+      "suite": "com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest",
+      "cases": [
+        "backgroundingErasesListBuffersAndForegroundReloadsActiveItems[PASSWORD]",
+        "backgroundingErasesListBuffersAndForegroundReloadsActiveItems[CREDIT_CARD]",
+        "backgroundingErasesListBuffersAndForegroundReloadsActiveItems[NOTE]"
+      ]
+    },
+    {
+      "usageId": "U-VAULT-NAV-OWNER-TEST-001",
+      "suite": "com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest",
+      "cases": [
+        "systemBackDiscardReloadsOriginalDetails[PASSWORD]",
+        "disposingGraphWhileSavingSuppressesLateCompletion[PASSWORD]",
+        "backgroundingDiscardsEditorDraftAndReturnsToReloadedList[PASSWORD]",
+        "failedSaveRetainsDraftAndRetryReopensUpdatedDetails[PASSWORD]",
+        "discardReloadsOriginalDetailsAndCustomFields[PASSWORD]",
+        "restoredEditorReturnsToListWithoutRestoringPlaintextDraft[PASSWORD]",
+        "systemBackDiscardReloadsOriginalDetails[CREDIT_CARD]",
+        "disposingGraphWhileSavingSuppressesLateCompletion[CREDIT_CARD]",
+        "backgroundingDiscardsEditorDraftAndReturnsToReloadedList[CREDIT_CARD]",
+        "failedSaveRetainsDraftAndRetryReopensUpdatedDetails[CREDIT_CARD]",
+        "discardReloadsOriginalDetailsAndCustomFields[CREDIT_CARD]",
+        "restoredEditorReturnsToListWithoutRestoringPlaintextDraft[CREDIT_CARD]",
+        "systemBackDiscardReloadsOriginalDetails[NOTE]",
+        "disposingGraphWhileSavingSuppressesLateCompletion[NOTE]",
+        "backgroundingDiscardsEditorDraftAndReturnsToReloadedList[NOTE]",
+        "failedSaveRetainsDraftAndRetryReopensUpdatedDetails[NOTE]",
+        "discardReloadsOriginalDetailsAndCustomFields[NOTE]",
+        "restoredEditorReturnsToListWithoutRestoringPlaintextDraft[NOTE]"
+      ]
+    },
+    {
+      "usageId": "U-VAULT-LIST-RENDERING-TEST-001",
+      "suite": "com.chimali.feature.vault.ui.VaultListScreenTest",
+      "cases": [
+        "vaultList_titleIsHeading",
+        "vaultItemRow_mergedDescendants"
+      ]
+    },
+    {
+      "usageId": "U-SEC065-VAULT-010-LABEL-DRAFT-TEST",
+      "suite": "com.chimali.feature.vault.ui.LabelManagerLifecycleCleanupTest",
+      "cases": ["backgroundingClearsTheUnsubmittedLabelName"]
+    },
+    {
+      "usageId": "U-VAULT-INPUT-POLICY-TEST-SYNTHETIC-TEXT-001",
+      "suite": "com.chimali.feature.vault.ui.VaultInputPolicyInstrumentationTest",
+      "cases": [
+        "entryEditorRequestsRestrictedKeyboardRetention[PASSWORD]",
+        "entryEditorRequestsRestrictedKeyboardRetention[CREDIT_CARD]",
+        "entryEditorRequestsRestrictedKeyboardRetention[NOTE]"
+      ]
+    }
+  ],
+  "limits": [
+    "Author-run supplemental evidence, not part of canonical capture e61b16ac.",
+    "One physical Xiaomi Mi A2/API 29 device and debug instrumentation variant.",
+    "Synthetic values and test-controlled in-memory vault storage; no real account, production database, or real secret.",
+    "The clipboard cleanup test uses its test service and does not establish production clipboard clearing or process-death behavior.",
+    "No heap, release R8/signing, third-party IME, OS clipboard history, native/provider, SQLite/WAL, physical-media, or integration/release claim."
+  ]
+}

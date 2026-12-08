@@ -1900,3 +1900,16 @@ Verified seven test-owner rows marked Unresolved with `matching_suite_count=0` a
 - **Limitations:** Report attribution only; no claim of heap/native/provider/IME/accessibility/storage/media erasure, production R8/signing, or hosted integration. No reviewer disposition assigned; the physical API 29 local-profile supplement remains bound to d441834.
 - **Status:** Crosswalk verifier Passed; reviewer reassessment Pending.
 - **Artifact link:** `evidence/t168-test-source-report-crosswalk-9972d843-20261208/`.
+
+### T168 candidate 9972d843 vault UI/lifecycle API 29 supplement — 2026-12-08
+
+- **Requirement:** T168; FR-002/010/011; five UI/lifecycle test-owner rows listed in `run.json`.
+- **Scope:** Exact-candidate API 29 debug instrumentation for synthetic vault navigation, list semantics, label draft cleanup, and Android editor input policy.
+- **Revision:** Candidate `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`; supplemental run outside canonical capture `e61b16ac-2fe0-45f9-8a40-47d6dd4c3166`.
+- **Named procedure:** `:feature:vault:connectedDebugAndroidTest` with four explicit instrumentation classes; JUnit report retained and checked against candidate test-source Git blobs.
+- **Environment:** Physical Xiaomi Mi A2 / Android 10 / API 29, `debug` variant, synthetic test data.
+- **Expected / observed:** 30 tests across four suites; 0 failures, errors or skips. `verify-vault-ui.py` validates candidate/tree/test-source identities, exact suite/case sets, counters, report digest and bundle checksums.
+- **Date:** 2026-12-08.
+- **Limitations:** Supplemental author-run evidence, one device and debug variant. No production clipboard, heap/native/provider, IME vendor, SQLite/WAL/media, release R8/signing or integration/release claim. Reviewer dispositions remain unchanged.
+- **Status:** Device run and verifier Passed; independent reassessment Pending.
+- **Artifact link:** `evidence/t168-vault-ui-api29-9972d843-20261208/`.
