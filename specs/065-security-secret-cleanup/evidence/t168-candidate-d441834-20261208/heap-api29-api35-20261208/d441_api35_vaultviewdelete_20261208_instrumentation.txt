@@ -1,0 +1,8 @@
+
+com.chimali.LeakCanaryMnemonicOwnerTest:.
+
+Time: 10.233
+
+OK (1 test)
+
+

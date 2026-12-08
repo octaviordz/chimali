@@ -1,0 +1,32 @@
+{
+  "runId": "d441_api35_vaultviewdelete_20261208",
+  "serial": "emulator-5556",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners",
+  "destination": "D:\\temp\\SEC065-heap-candidate-d441834-20261208-raw",
+  "stages": [
+    {
+      "file": "d441_api35_vaultviewdelete_20261208_baseline.hprof",
+      "sha256": "48277401A56719B80B6D0A27F124FF1DE458289AECC964AD232C539EFE3AAB8B",
+      "pid": "4101"
+    },
+    {
+      "file": "d441_api35_vaultviewdelete_20261208_active.hprof",
+      "sha256": "C8B1C610AE7E3D36EF626F0B50D550A35972E4A99B05B1C06B92C8A301811B1E",
+      "pid": "4101"
+    },
+    {
+      "file": "d441_api35_vaultviewdelete_20261208_deleted.hprof",
+      "sha256": "F6E6AC528EBACBDEF0E99D023AEAC2E4710366EA6F3DE3DA30FF87F5D1814669",
+      "pid": "4101"
+    },
+    {
+      "file": "d441_api35_vaultviewdelete_20261208_terminal.hprof",
+      "sha256": "30F824A943E4E4B8FBAB62163B92A29890D8488588CC32052502B91F84973E95",
+      "pid": "4101"
+    }
+  ],
+  "markersFile": "D:\\temp\\SEC065-heap-candidate-d441834-20261208-raw\\d441_api35_vaultviewdelete_20261208_expected-markers.txt",
+  "instrumentation": "\r\ncom.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 10.233\r\n\r\nOK (1 test)\r\n\r\n\r\n\n",
+  "instrumentationExitCode": 0,
+  "cleanupErrors": []
+}

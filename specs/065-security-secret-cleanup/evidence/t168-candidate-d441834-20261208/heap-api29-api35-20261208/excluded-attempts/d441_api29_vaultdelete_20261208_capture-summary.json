@@ -1,0 +1,11 @@
+{
+  "runId": "d441_api29_vaultdelete_20261208",
+  "serial": "2ac6876",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultRepositoryDeleteClearsSyntheticReturnedStateOwners",
+  "destination": "D:\\temp\\SEC065-heap-candidate-d441834-20261208-raw",
+  "stages": [],
+  "markersFile": null,
+  "instrumentation": "\r\n\r\nTime: 0.001\r\n\r\nOK (0 tests)\r\n\r\n\r\n\n",
+  "instrumentationExitCode": 0,
+  "cleanupErrors": []
+}

@@ -1,0 +1,37 @@
+{
+  "runId": "d441_api29_mnemonic_20261208",
+  "serial": "2ac6876",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects",
+  "destination": "D:\\temp\\SEC065-heap-candidate-d441834-20261208-raw",
+  "stages": [
+    {
+      "file": "d441_api29_mnemonic_20261208_baseline.hprof",
+      "sha256": "AA161CDADB857CA65E1A9AA0A4836EC63DB1E66236B55C593B06004BECF259DE",
+      "pid": "19684"
+    },
+    {
+      "file": "d441_api29_mnemonic_20261208_derivation.hprof",
+      "sha256": "DD2A5F7272626D62DDB235D1B5CBC0846655C6E2D3E8E69BE9462E29B2B1EA7B",
+      "pid": "19684"
+    },
+    {
+      "file": "d441_api29_mnemonic_20261208_active.hprof",
+      "sha256": "761BD1E9E4F094BD5905FD3441FE3892D8ADCD3DD8336E1B797E4AA43E2830C9",
+      "pid": "19684"
+    },
+    {
+      "file": "d441_api29_mnemonic_20261208_disposed.hprof",
+      "sha256": "AFB6212818A175B4758D63BCE780D3DF413255BE5CC9387F7835C1C32E484DF6",
+      "pid": "19684"
+    },
+    {
+      "file": "d441_api29_mnemonic_20261208_terminal.hprof",
+      "sha256": "B5EE578E1CF2E147852E636B91A692CF62D744B4D10CA7A1BA6DB44F1BA39F3F",
+      "pid": "19684"
+    }
+  ],
+  "markersFile": "D:\\temp\\SEC065-heap-candidate-d441834-20261208-raw\\d441_api29_mnemonic_20261208_expected-markers.txt",
+  "instrumentation": "\r\ncom.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 18.501\r\n\r\nOK (1 test)\r\n\r\n\r\n\n",
+  "instrumentationExitCode": 0,
+  "cleanupErrors": []
+}

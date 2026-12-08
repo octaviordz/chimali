@@ -1,0 +1,12 @@
+[
+  {
+    "serial": "2ac6876",
+    "targetPackageAbsent": true,
+    "observerPackageAbsent": true
+  },
+  {
+    "serial": "emulator-5556",
+    "targetPackageAbsent": true,
+    "observerPackageAbsent": true
+  }
+]

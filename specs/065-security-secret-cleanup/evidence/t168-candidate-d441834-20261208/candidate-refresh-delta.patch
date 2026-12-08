@@ -1,0 +1,4 @@
+diff --git a/app/src/clipboardAuditAndroidTest/AndroidManifest.xml b/app/src/androidTestClipboardAudit/AndroidManifest.xml
+similarity index 100%
+rename from app/src/clipboardAuditAndroidTest/AndroidManifest.xml
+rename to app/src/androidTestClipboardAudit/AndroidManifest.xml

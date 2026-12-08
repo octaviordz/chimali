@@ -1,0 +1,10 @@
+Restricted raw artifact directory: D:\temp\SEC065-heap-candidate-d441834-20261208-raw
+Root ACL inheritance disabled: True
+Root ACL grants Full Control only to:
+- LOQ15IRX10-3\octav
+- NT AUTHORITY\SYSTEM
+Validated raw files: 138
+All raw files have effective ACL entries only for the operator and SYSTEM: True
+Restricted HPROFs: 40
+All HPROF file ACLs explicitly disable inheritance: True
+No raw HPROF, expected-marker dictionary, or compiled analyzer class is included in the Git evidence packet.

@@ -1,0 +1,19 @@
+{
+  "schema": "ChimaliT168CandidateRefreshDeltaV1",
+  "previous_candidate": "0de10891578078bb1f527f825dcfa5c97d3b78af",
+  "previous_tree": "1a6f7faf618622be1eddb57a4f1a0a307ff0ef37",
+  "candidate_commit": "d44183459dc63d8c4cd18a3cccf344f592f0bcea",
+  "candidate_tree": "0b677241f27a84057192422cd27ea73495840807",
+  "changed_paths": [
+    {
+      "previous_path": "app/src/clipboardAuditAndroidTest/AndroidManifest.xml",
+      "candidate_path": "app/src/androidTestClipboardAudit/AndroidManifest.xml",
+      "previous_sha256": "d1b2b16bbfe977230f4a86f3e7546a6a2c07a5b17fe52cc5742ced6f15235a50",
+      "candidate_sha256": "d1b2b16bbfe977230f4a86f3e7546a6a2c07a5b17fe52cc5742ced6f15235a50",
+      "change_kind": "Relocated the audit manifest to the active Android test source set so the clipboard-audit variant merges it",
+      "usage_ids": [
+        "U-CLIP-OBSERVER-TEST-MANIFEST-001"
+      ]
+    }
+  ]
+}

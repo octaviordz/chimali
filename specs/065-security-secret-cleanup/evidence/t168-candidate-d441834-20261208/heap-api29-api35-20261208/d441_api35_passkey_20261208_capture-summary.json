@@ -1,0 +1,27 @@
+{
+  "runId": "d441_api35_passkey_20261208",
+  "serial": "emulator-5556",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners",
+  "destination": "D:\\temp\\SEC065-heap-candidate-d441834-20261208-raw",
+  "stages": [
+    {
+      "file": "d441_api35_passkey_20261208_baseline.hprof",
+      "sha256": "E1018DB60D78CEBB601FEA2D2953092C365CC866B78761F9201CEE87568E51D8",
+      "pid": "3938"
+    },
+    {
+      "file": "d441_api35_passkey_20261208_active.hprof",
+      "sha256": "DAE5782CDF22B9766CA6B87329F1E26CAAE3A2C2D573312295B18AA8BD92D5E5",
+      "pid": "3938"
+    },
+    {
+      "file": "d441_api35_passkey_20261208_terminal.hprof",
+      "sha256": "5EF03B0C186A8556145C098F21FF5593334AC6522066C088C488DE344A38FC6E",
+      "pid": "3938"
+    }
+  ],
+  "markersFile": "D:\\temp\\SEC065-heap-candidate-d441834-20261208-raw\\d441_api35_passkey_20261208_expected-markers.txt",
+  "instrumentation": "\r\ncom.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 7.661\r\n\r\nOK (1 test)\r\n\r\n\r\n\n",
+  "instrumentationExitCode": 0,
+  "cleanupErrors": []
+}

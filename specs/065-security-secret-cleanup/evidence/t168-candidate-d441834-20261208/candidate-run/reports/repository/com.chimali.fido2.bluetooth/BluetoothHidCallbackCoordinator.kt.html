@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BluetoothHidCallbackCoordinator.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.bluetooth</a> &gt; <span class="el_source">BluetoothHidCallbackCoordinator.kt</span></div><h1>BluetoothHidCallbackCoordinator.kt</h1><pre class="source lang-java linenums">@file:Suppress(&quot;SwallowedException&quot;, &quot;MissingPermission&quot;)
+
+package com.chimali.fido2.bluetooth
+
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothClass
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothHidDevice
+import android.bluetooth.BluetoothProfile
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import com.chimali.core.common.result.getOrDefault
+import com.chimali.fido2.domain.exception.Fido2Exception
+import java.lang.reflect.InvocationTargetException
+import kotlin.coroutines.resume
+import kotlin.time.Duration
+import kotlinx.coroutines.CancellableContinuation
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+
+/** Closed diagnostic labels for delayed HID reconnect scheduling. */
+internal enum class ProactiveConnectReason {
+<span class="fc" id="L29">    ALREADY_CONNECTED_ON_ADVERTISING,</span>
+<span class="fc" id="L30">    BOND_BONDED,</span>
+<span class="fc" id="L31">    ACL_CONNECTED,</span>
+}
+
+/** Narrow bridge from Android HID callbacks to the wrapper's session and report ownership. */
+@Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+internal interface BluetoothHidCallbackOwner {
+    /** Current Android HID profile proxy; null when the system has released it. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    var hidDevice: BluetoothHidDevice?
+
+    /** Current bonded host accepted by the wrapper's session gate. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    var connectedDevice: BluetoothDevice?
+
+    /** Host whose connection is deferred until Android completes pairing. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    var pendingBondDevice: BluetoothDevice?
+
+    /** Scheduled bonded-host connection job, canceled when a direct connection arrives. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    var proactiveConnectJob: Job?
+
+    /** Adapter used for bond and Bluetooth readiness queries. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    val bluetoothAdapter: BluetoothAdapter?
+
+    /** Scope owning delayed proactive host connections. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    val scope: CoroutineScope
+
+    /** Lock shared by session state and incoming-report admission. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    val sessionLock: Any
+
+    /** Mutable lifecycle state published by the wrapper. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    val connectionState: MutableStateFlow&lt;HidConnectionState&gt;
+
+    /** Advances the host generation before admitting successor session traffic. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun advanceSessionGeneration()
+
+    /** Erases queue-owned reports abandoned by a session transition. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun discardQueuedIncomingReports()
+
+    /** Publishes state and synchronously notifies the active transport owner. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun publishSessionState(state: HidConnectionState)
+
+    /** Accepts a bonded host and updates the active session. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun acceptConnectedDevice(device: BluetoothDevice)
+
+    /** Attempts an HID connection to a bonded host. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun connect(device: BluetoothDevice): Boolean
+
+    /** Copies callback bytes only for the active host and transfers admitted ownership. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun enqueueIncomingReportFromDevice(
+        device: BluetoothDevice,
+        data: ByteArray,
+    )
+}
+
+/** Owns Android HID lifecycle callbacks while delegating state changes to their session owner. */
+<span class="fc" id="L98">@Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)</span>
+<span class="fc" id="L99">internal class BluetoothHidCallbackCoordinator(</span>
+<span class="fc" id="L100">    private val owner: BluetoothHidCallbackOwner,</span>
+) {
+    private var hidDevice: BluetoothHidDevice?
+<span class="fc" id="L103">        get() = owner.hidDevice</span>
+        set(value) {
+<span class="fc" id="L105">            owner.hidDevice = value</span>
+<span class="fc" id="L106">        }</span>
+
+    private val connectedDevice: BluetoothDevice?
+<span class="fc" id="L109">        get() = owner.connectedDevice</span>
+
+    private val pendingBondDevice: BluetoothDevice?
+<span class="fc" id="L112">        get() = owner.pendingBondDevice</span>
+
+    private var proactiveConnectJob: Job?
+<span class="fc" id="L115">        get() = owner.proactiveConnectJob</span>
+        set(value) {
+<span class="fc" id="L117">            owner.proactiveConnectJob = value</span>
+<span class="fc" id="L118">        }</span>
+
+    private val bluetoothAdapter: BluetoothAdapter?
+<span class="fc" id="L121">        get() = owner.bluetoothAdapter</span>
+
+    private val scope: CoroutineScope
+<span class="fc" id="L124">        get() = owner.scope</span>
+
+    private val sessionLock: Any
+<span class="fc" id="L127">        get() = owner.sessionLock</span>
+
+    private val currentConnectionState: MutableStateFlow&lt;HidConnectionState&gt;
+<span class="fc" id="L130">        get() = owner.connectionState</span>
+
+<span class="fc" id="L132">    private fun advanceSessionGeneration() = owner.advanceSessionGeneration()</span>
+
+<span class="fc" id="L134">    private fun discardQueuedIncomingReports() = owner.discardQueuedIncomingReports()</span>
+
+<span class="fc" id="L136">    private fun publishSessionState(state: HidConnectionState) = owner.publishSessionState(state)</span>
+
+    /** Records a fixed marker that the HID diagnostic snapshot boundary was reached. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun logDiagnosticSnapshot() {
+<span class="fc" id="L141">        val hid = hidDevice</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">        if (hid == null) {</span>
+<span class="fc" id="L143">            Logger.d { &quot;[DIAG] HID diagnostic snapshot unavailable&quot; }</span>
+<span class="fc" id="L144">            return</span>
+        }
+<span class="fc" id="L146">        Logger.i { &quot;[DIAG] HID diagnostic snapshot captured&quot; }</span>
+<span class="fc" id="L147">    }</span>
+
+<span class="fc" id="L149">    private fun acceptConnectedDevice(device: BluetoothDevice) = owner.acceptConnectedDevice(device)</span>
+
+    /** Connects an already-bonded host after its configured Bluetooth settling delay. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    @Suppress(&quot;UnusedParameter&quot;) // Retained to preserve caller context in the proactive connection API.
+    fun scheduleProactiveConnect(
+        device: BluetoothDevice,
+        delayDuration: Duration,
+        reason: ProactiveConnectReason,
+    ) {
+<span class="fc bfc" id="L159" title="All 2 branches covered.">        proactiveConnectJob?.cancel()</span>
+<span class="fc" id="L160">        proactiveConnectJob =</span>
+<span class="fc" id="L161">            scope.launch {</span>
+<span class="fc" id="L162">                Logger.i { &quot;Scheduling proactive HID connection to paired device&quot; }</span>
+<span class="fc" id="L163">                delay(delayDuration)</span>
+<span class="fc bfc" id="L164" title="All 2 branches covered.">                if (currentConnectionState.value is HidConnectionState.Advertising &amp;&amp;</span>
+<span class="fc bfc" id="L165" title="All 2 branches covered.">                    device.bondState == BluetoothDevice.BOND_BONDED</span>
+                ) {
+<span class="fc" id="L167">                    Logger.i { &quot;Executing proactive HID connection to paired device&quot; }</span>
+<span class="fc" id="L168">                    owner.connect(device)</span>
+                }
+<span class="fc" id="L170">            }</span>
+<span class="fc" id="L171">    }</span>
+
+    private fun isAclConnected(device: BluetoothDevice): Boolean =
+<span class="fc" id="L174">        try {</span>
+<span class="nc" id="L175">            val method = device.javaClass.getMethod(&quot;isConnected&quot;)</span>
+<span class="nc bnc" id="L176" title="All 4 branches missed.">            (method.invoke(device) as? Boolean) ?: false</span>
+<span class="nc" id="L177">        } catch (e: SecurityException) {</span>
+<span class="nc" id="L178">            Logger.w { &quot;isAclConnected: SecurityException querying connection state for paired device&quot; }</span>
+<span class="nc" id="L179">            false</span>
+<span class="fc" id="L180">        } catch (e: NoSuchMethodException) {</span>
+<span class="fc" id="L181">            Logger.w { &quot;isAclConnected: isConnected method not found on paired device&quot; }</span>
+<span class="fc" id="L182">            false</span>
+<span class="nc" id="L183">        } catch (e: IllegalAccessException) {</span>
+<span class="nc" id="L184">            Logger.w { &quot;isAclConnected: IllegalAccessException invoking isConnected on paired device&quot; }</span>
+<span class="nc" id="L185">            false</span>
+<span class="nc" id="L186">        } catch (e: InvocationTargetException) {</span>
+<span class="nc" id="L187">            Logger.w { &quot;isAclConnected: InvocationTargetException on paired device&quot; }</span>
+<span class="pc" id="L188">            false</span>
+<span class="fc" id="L189">        }</span>
+
+    /** Finds a previously bonded active host when HID advertising starts. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun checkExistingConnectionsWhileAdvertising() {
+<span class="fc bfc" id="L194" title="All 2 branches covered.">        if (currentConnectionState.value !is HidConnectionState.Advertising) return</span>
+<span class="fc" id="L195">        val bondedDevices =</span>
+<span class="fc" id="L196">            try {</span>
+<span class="fc bfc" id="L197" title="All 6 branches covered.">                bluetoothAdapter?.bondedDevices?.toList() ?: emptyList()</span>
+<span class="nc" id="L198">            } catch (e: SecurityException) {</span>
+<span class="nc" id="L199">                Logger.w { &quot;checkExistingConnections: SecurityException reading bonded devices&quot; }</span>
+<span class="nc" id="L200">                emptyList()</span>
+            }
+<span class="fc" id="L202">        val targetDevice =</span>
+<span class="fc" id="L203">            bondedDevices</span>
+<span class="fc" id="L204">                .filter { device -&gt;</span>
+<span class="fc" id="L205">                    val majorDeviceClass =</span>
+<span class="fc" id="L206">                        try {</span>
+<span class="pc bpc" id="L207" title="1 of 2 branches missed.">                            device.bluetoothClass?.majorDeviceClass</span>
+<span class="nc" id="L208">                        } catch (e: SecurityException) {</span>
+<span class="nc" id="L209">                            Logger.w { &quot;Failed to query bluetoothClass for paired device&quot; }</span>
+<span class="nc" id="L210">                            null</span>
+                        }
+<span class="fc" id="L212">                    val isHost =</span>
+<span class="pc bpc" id="L213" title="1 of 4 branches missed.">                        majorDeviceClass != BluetoothClass.Device.Major.AUDIO_VIDEO &amp;&amp;</span>
+<span class="pc bpc" id="L214" title="1 of 4 branches missed.">                            majorDeviceClass != BluetoothClass.Device.Major.WEARABLE</span>
+<span class="fc bfc" id="L215" title="All 2 branches covered.">                    if (!isHost) {</span>
+<span class="fc" id="L216">                        Logger.d { &quot;Skipping non-host paired device&quot; }</span>
+                    }
+<span class="fc" id="L218">                    isHost</span>
+<span class="fc" id="L219">                }.firstOrNull { isAclConnected(it) }</span>
+<span class="pc bpc" id="L220" title="1 of 2 branches missed.">        if (targetDevice != null) {</span>
+<span class="nc" id="L221">            Logger.i {</span>
+<span class="nc" id="L222">                &quot;Found a bonded device already connected via ACL. &quot; +</span>
+<span class="nc" id="L223">                    &quot;Initiating proactive HID connection...&quot;</span>
+            }
+<span class="nc" id="L225">            scheduleProactiveConnect(</span>
+<span class="nc" id="L226">                device = targetDevice,</span>
+<span class="nc" id="L227">                delayDuration = BluetoothHidConfigProvider.config.aclConnectDelay,</span>
+<span class="nc" id="L228">                reason = ProactiveConnectReason.ALREADY_CONNECTED_ON_ADVERTISING,</span>
+            )
+        }
+<span class="fc" id="L231">    }</span>
+
+    private fun enqueueIncomingReportFromDevice(
+        device: BluetoothDevice,
+        data: ByteArray,
+<span class="fc" id="L236">    ) = owner.enqueueIncomingReportFromDevice(device, data)</span>
+
+    /** Handles Bluetooth state, pairing completion, and ACL lifecycle broadcasts. */
+<span class="fc" id="L239">    val bluetoothStateReceiver =</span>
+<span class="fc" id="L240">        object : BroadcastReceiver() {</span>
+            override fun onReceive(
+                context: Context,
+                intent: Intent,
+            ) {
+<span class="fc bfc" id="L245" title="All 4 branches covered.">                when (intent.action) {</span>
+                    BluetoothAdapter.ACTION_STATE_CHANGED -&gt; {
+<span class="fc" id="L247">                        val state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR)</span>
+<span class="fc" id="L248">                        Logger.d { &quot;Bluetooth adapter state event received&quot; }</span>
+<span class="pc bpc" id="L249" title="1 of 2 branches missed.">                        if (state == BluetoothAdapter.STATE_OFF) {</span>
+<span class="fc" id="L250">                            Logger.w { &quot;Bluetooth turned OFF — resetting HID proxy and connection state&quot; }</span>
+<span class="fc" id="L251">                            synchronized(sessionLock) {</span>
+<span class="fc" id="L252">                                advanceSessionGeneration()</span>
+<span class="fc" id="L253">                                discardQueuedIncomingReports()</span>
+<span class="fc" id="L254">                                owner.pendingBondDevice = null</span>
+<span class="fc" id="L255">                                hidDevice = null</span>
+<span class="fc" id="L256">                                owner.connectedDevice = null</span>
+<span class="fc" id="L257">                                publishSessionState(HidConnectionState.Idle)</span>
+<span class="fc" id="L258">                            }</span>
+                        }
+                    }
+<span class="fc" id="L261">                    BluetoothDevice.ACTION_BOND_STATE_CHANGED -&gt; handleBondStateChanged(intent)</span>
+<span class="fc" id="L262">                    BluetoothDevice.ACTION_ACL_CONNECTED -&gt; handleAclConnected(intent)</span>
+                }
+<span class="fc" id="L264">            }</span>
+        }
+
+    /** Completes profile-proxy acquisition and handles its disconnect lifecycle. */
+<span class="fc" id="L268">    val serviceListener =</span>
+<span class="fc" id="L269">        object : BluetoothProfile.ServiceListener {</span>
+            override fun onServiceConnected(
+                profile: Int,
+                proxy: BluetoothProfile,
+            ) {
+<span class="fc bfc" id="L274" title="All 2 branches covered.">                if (profile == BluetoothProfile.HID_DEVICE) {</span>
+<span class="fc" id="L275">                    owner.hidDevice = proxy as BluetoothHidDevice</span>
+<span class="fc" id="L276">                    Logger.d { &quot;HID_DEVICE profile proxy acquired successfully&quot; }</span>
+<span class="fc" id="L277">                    logDiagnosticSnapshot()</span>
+<span class="fc bfc" id="L278" title="All 6 branches covered.">                    initContinuation?.takeIf { it.isActive }?.resume(Result.success(Unit))</span>
+<span class="fc" id="L279">                    initContinuation = null</span>
+                } else {
+<span class="fc" id="L281">                    Logger.w { &quot;Unexpected Bluetooth profile connected; expected HID_DEVICE&quot; }</span>
+                }
+<span class="fc" id="L283">            }</span>
+
+            override fun onServiceDisconnected(profile: Int) {
+<span class="fc bfc" id="L286" title="All 2 branches covered.">                if (profile == BluetoothProfile.HID_DEVICE) {</span>
+<span class="fc" id="L287">                    synchronized(sessionLock) {</span>
+<span class="fc" id="L288">                        advanceSessionGeneration()</span>
+<span class="fc" id="L289">                        owner.hidDevice = null</span>
+<span class="fc" id="L290">                        owner.connectedDevice = null</span>
+<span class="fc" id="L291">                        owner.pendingBondDevice = null</span>
+<span class="fc" id="L292">                        discardQueuedIncomingReports()</span>
+<span class="fc" id="L293">                        publishSessionState(HidConnectionState.Idle)</span>
+<span class="fc" id="L294">                    }</span>
+<span class="fc" id="L295">                    Logger.d { &quot;HID_DEVICE profile proxy released (service disconnected)&quot; }</span>
+                }
+<span class="fc" id="L297">            }</span>
+        }
+
+    /**
+     * Continuation owned by the wrapper's active profile-proxy initialization attempt.
+     * A retry may replace it. Proxy acquisition completes and clears it; immediate request failures
+     * clear it in the wrapper. Timeout or cancellation cancels the continuation, so the service
+     * callback will not resume it and clears the slot if it later arrives.
+     */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+<span class="fc" id="L307">    var initContinuation: CancellableContinuation&lt;Result&lt;Unit&gt;&gt;? = null</span>
+
+    /** Builds the registration callback while sharing the lifecycle callback implementation. */
+    @Req(&quot;FR-HID-010&quot;, &quot;FR-HID-020&quot;)
+    fun createRegistrationCallback(cont: CancellableContinuation&lt;Result&lt;Unit&gt;&gt;): BluetoothHidDevice.Callback =
+<span class="fc" id="L312">        object : BluetoothHidDevice.Callback() {</span>
+            override fun onAppStatusChanged(
+                pluggedDevice: BluetoothDevice?,
+                registered: Boolean,
+            ) {
+<span class="fc" id="L317">                hidCallback.onAppStatusChanged(pluggedDevice, registered)</span>
+<span class="fc bfc" id="L318" title="All 2 branches covered.">                if (registered) {</span>
+<span class="fc" id="L319">                    Logger.i { &quot;registerApp: onAppStatusChanged registered=true — registration confirmed&quot; }</span>
+<span class="fc bfc" id="L320" title="All 2 branches covered.">                    if (cont.isActive) cont.resume(Result.success(Unit))</span>
+                } else {
+<span class="fc" id="L322">                    Logger.w { &quot;registerApp: onAppStatusChanged registered=false — registration lost&quot; }</span>
+<span class="fc bfc" id="L323" title="All 2 branches covered.">                    if (cont.isActive) {</span>
+<span class="fc" id="L324">                        cont.resume(</span>
+<span class="fc" id="L325">                            Result.failure(</span>
+<span class="fc" id="L326">                                Fido2Exception.BluetoothException(&quot;HID app registration failed (registered=false)&quot;),</span>
+                            ),
+                        )
+                    }
+                }
+<span class="fc" id="L331">            }</span>
+
+            override fun onConnectionStateChanged(
+                device: BluetoothDevice,
+                state: Int,
+            ) {
+<span class="fc" id="L337">                hidCallback.onConnectionStateChanged(device, state)</span>
+<span class="fc" id="L338">            }</span>
+
+            override fun onSetReport(
+                device: BluetoothDevice,
+                type: Byte,
+                id: Byte,
+                data: ByteArray,
+            ) {
+<span class="fc" id="L346">                hidCallback.onSetReport(device, type, id, data)</span>
+<span class="fc" id="L347">            }</span>
+
+            override fun onInterruptData(
+                device: BluetoothDevice,
+                reportId: Byte,
+                data: ByteArray,
+            ) {
+<span class="fc" id="L354">                hidCallback.onInterruptData(device, reportId, data)</span>
+<span class="fc" id="L355">            }</span>
+
+            override fun onGetReport(
+                device: BluetoothDevice,
+                type: Byte,
+                id: Byte,
+                bufferSize: Int,
+            ) {
+<span class="fc" id="L363">                hidCallback.onGetReport(device, type, id, bufferSize)</span>
+<span class="fc" id="L364">            }</span>
+
+            override fun onVirtualCableUnplug(device: BluetoothDevice) {
+<span class="fc" id="L367">                hidCallback.onVirtualCableUnplug(device)</span>
+<span class="fc" id="L368">            }</span>
+<span class="fc" id="L369">        }</span>
+
+    /** Callback dispatched on the executor supplied to [BluetoothHidDevice.registerApp]. */
+<span class="fc" id="L372">    val hidCallback =</span>
+<span class="fc" id="L373">        object : BluetoothHidDevice.Callback() {</span>
+            override fun onAppStatusChanged(
+                pluggedDevice: BluetoothDevice?,
+                registered: Boolean,
+            ) {
+<span class="fc" id="L378">                Logger.i {</span>
+<span class="fc bfc" id="L379" title="All 2 branches covered.">                    &quot;onAppStatusChanged registered=$registered pluggedDevicePresent=${pluggedDevice != null}&quot;</span>
+                }
+<span class="fc" id="L381">                logDiagnosticSnapshot()</span>
+
+<span class="fc bfc" id="L383" title="All 2 branches covered.">                if (registered) {</span>
+<span class="fc" id="L384">                    synchronized(sessionLock) {</span>
+<span class="fc bfc" id="L385" title="All 2 branches covered.">                        if (connectedDevice != null) {</span>
+<span class="fc" id="L386">                            advanceSessionGeneration()</span>
+<span class="fc" id="L387">                            owner.connectedDevice = null</span>
+<span class="fc" id="L388">                            discardQueuedIncomingReports()</span>
+                        }
+<span class="fc" id="L390">                        publishSessionState(HidConnectionState.Advertising)</span>
+<span class="fc" id="L391">                    }</span>
+<span class="pc bpc" id="L392" title="1 of 4 branches missed.">                    if (pluggedDevice != null &amp;&amp; BluetoothHidConfigProvider.config.isPhantomDisconnectRequired) {</span>
+<span class="fc" id="L393">                        Logger.w {</span>
+<span class="fc" id="L394">                            &quot;Stale plugged device reported at registration. &quot; +</span>
+<span class="fc" id="L395">                                &quot;Disconnecting to free L2CAP socket.&quot;</span>
+                        }
+<span class="fc" id="L397">                        try {</span>
+<span class="fc bfc" id="L398" title="All 2 branches covered.">                            val isDisconnected = hidDevice?.disconnect(pluggedDevice)</span>
+<span class="fc" id="L399">                            Logger.d {</span>
+<span class="fc" id="L400">                                &quot;disconnect(paired device) result=$isDisconnected — &quot; +</span>
+<span class="fc" id="L401">                                    &quot;socket should be freed for new connections.&quot;</span>
+                            }
+<span class="fc" id="L403">                        } catch (e: SecurityException) {</span>
+<span class="fc" id="L404">                            Logger.e { &quot;Security error disconnecting stale device paired device&quot; }</span>
+                        }
+                    }
+<span class="fc" id="L407">                    checkExistingConnectionsWhileAdvertising()</span>
+                } else {
+<span class="fc" id="L409">                    synchronized(sessionLock) {</span>
+<span class="fc" id="L410">                        advanceSessionGeneration()</span>
+<span class="fc" id="L411">                        owner.connectedDevice = null</span>
+<span class="fc" id="L412">                        owner.pendingBondDevice = null</span>
+<span class="fc" id="L413">                        discardQueuedIncomingReports()</span>
+<span class="fc" id="L414">                        publishSessionState(HidConnectionState.Idle)</span>
+<span class="fc" id="L415">                    }</span>
+                }
+<span class="fc" id="L417">            }</span>
+
+            override fun onConnectionStateChanged(
+                device: BluetoothDevice,
+                state: Int,
+            ) {
+<span class="fc" id="L423">                Logger.i { &quot;Paired device connection state event received&quot; }</span>
+<span class="fc" id="L424">                logDiagnosticSnapshot()</span>
+
+<span class="fc bfc" id="L426" title="All 5 branches covered.">                when (state) {</span>
+<span class="fc" id="L427">                    BluetoothProfile.STATE_CONNECTED -&gt; handleConnected(device)</span>
+<span class="fc" id="L428">                    BluetoothProfile.STATE_DISCONNECTED -&gt; handleDisconnected(device)</span>
+                    BluetoothProfile.STATE_CONNECTING -&gt; {
+<span class="fc" id="L430">                        Logger.i { &quot;Paired device connecting...&quot; }</span>
+<span class="fc" id="L431">                        currentConnectionState.value = HidConnectionState.Connecting(device)</span>
+                    }
+<span class="fc" id="L433">                    BluetoothProfile.STATE_DISCONNECTING -&gt; Logger.i { &quot;Device paired device disconnecting...&quot; }</span>
+                }
+<span class="fc" id="L435">            }</span>
+
+            /** Copies borrowed platform bytes when the host sends a SET_REPORT command. */
+            override fun onSetReport(
+                device: BluetoothDevice,
+                type: Byte,
+                id: Byte,
+                data: ByteArray,
+            ) {
+<span class="fc" id="L444">                Logger.d { &quot;onSetReport received payloadLen=${data.size}&quot; }</span>
+<span class="fc" id="L445">                enqueueIncomingReportFromDevice(device, data)</span>
+<span class="fc" id="L446">            }</span>
+
+            /** Copies borrowed platform bytes when the host sends an interrupt report. */
+            override fun onInterruptData(
+                device: BluetoothDevice,
+                reportId: Byte,
+                data: ByteArray,
+            ) {
+<span class="fc" id="L454">                Logger.d { &quot;onInterruptData received payloadLen=${data.size}&quot; }</span>
+<span class="fc" id="L455">                enqueueIncomingReportFromDevice(device, data)</span>
+<span class="fc" id="L456">            }</span>
+
+            override fun onGetReport(
+                device: BluetoothDevice,
+                type: Byte,
+                id: Byte,
+                bufferSize: Int,
+            ) {
+<span class="fc" id="L464">                try {</span>
+<span class="fc bfc" id="L465" title="All 2 branches covered.">                    hidDevice?.replyReport(device, type, id, ByteArray(FIDO_HID_REPORT_SIZE))</span>
+<span class="fc" id="L466">                } catch (e: SecurityException) {</span>
+<span class="fc" id="L467">                    Logger.e { &quot;onGetReport: BLUETOOTH_CONNECT permission denied&quot; }</span>
+                }
+<span class="fc" id="L469">            }</span>
+
+            override fun onVirtualCableUnplug(device: BluetoothDevice) {
+<span class="fc" id="L472">                Logger.d { &quot;onVirtualCableUnplug device=paired device&quot; }</span>
+<span class="fc" id="L473">                synchronized(sessionLock) {</span>
+<span class="fc bfc" id="L474" title="All 4 branches covered.">                    if (connectedDevice?.address == device.address) {</span>
+<span class="fc" id="L475">                        advanceSessionGeneration()</span>
+<span class="fc" id="L476">                        owner.connectedDevice = null</span>
+<span class="fc" id="L477">                        discardQueuedIncomingReports()</span>
+<span class="fc" id="L478">                        publishSessionState(HidConnectionState.Advertising)</span>
+                    }
+<span class="fc" id="L480">                }</span>
+<span class="fc" id="L481">            }</span>
+        }
+
+    private fun handleBondStateChanged(intent: Intent) {
+        @Suppress(&quot;DEPRECATION&quot;)
+<span class="fc bfc" id="L486" title="All 2 branches covered.">        val device = intent.getParcelableExtra&lt;BluetoothDevice&gt;(BluetoothDevice.EXTRA_DEVICE) ?: return</span>
+<span class="fc" id="L487">        val bondState = intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, BluetoothDevice.BOND_NONE)</span>
+<span class="fc" id="L488">        Logger.i { &quot;Paired device bond state event received&quot; }</span>
+
+<span class="fc" id="L490">        val hid = hidDevice</span>
+<span class="pc bpc" id="L491" title="1 of 2 branches missed.">        if (hid != null) {</span>
+<span class="nc" id="L492">            try {</span>
+<span class="nc" id="L493">                hid.getConnectionState(device)</span>
+<span class="nc" id="L494">                Logger.i { &quot;HID state queried for paired device&quot; }</span>
+<span class="nc" id="L495">            } catch (e: IllegalStateException) {</span>
+<span class="nc" id="L496">                Logger.w { &quot;  Could not query HID connection state for paired device&quot; }</span>
+            }
+        }
+<span class="fc" id="L499">        logDiagnosticSnapshot()</span>
+
+<span class="fc" id="L501">        val pending = pendingBondDevice</span>
+<span class="fc bfc" id="L502" title="All 6 branches covered.">        if (bondState == BluetoothDevice.BOND_BONDED &amp;&amp; pending != null &amp;&amp; pending.address == device.address) {</span>
+<span class="fc" id="L503">            Logger.i { &quot;Deferred paired-device connection is ready&quot; }</span>
+<span class="fc" id="L504">            owner.pendingBondDevice = null</span>
+<span class="fc" id="L505">            acceptConnectedDevice(device)</span>
+        } else if (
+<span class="fc bfc" id="L507" title="All 2 branches covered.">            bondState == BluetoothDevice.BOND_BONDED &amp;&amp;</span>
+<span class="fc bfc" id="L508" title="All 2 branches covered.">            pending == null &amp;&amp;</span>
+<span class="fc bfc" id="L509" title="All 2 branches covered.">            currentConnectionState.value is HidConnectionState.Advertising</span>
+        ) {
+<span class="fc" id="L511">            scheduleProactiveConnect(</span>
+<span class="fc" id="L512">                device = device,</span>
+<span class="fc" id="L513">                delayDuration = BluetoothHidConfigProvider.config.bondConnectDelay,</span>
+<span class="fc" id="L514">                reason = ProactiveConnectReason.BOND_BONDED,</span>
+            )
+        }
+<span class="fc" id="L517">    }</span>
+
+    private fun handleAclConnected(intent: Intent) {
+        @Suppress(&quot;DEPRECATION&quot;)
+<span class="fc bfc" id="L521" title="All 2 branches covered.">        val device = intent.getParcelableExtra&lt;BluetoothDevice&gt;(BluetoothDevice.EXTRA_DEVICE) ?: return</span>
+<span class="fc" id="L522">        Logger.d { &quot;Paired device ACL connection event received&quot; }</span>
+<span class="fc" id="L523">        val majorDeviceClass =</span>
+<span class="fc" id="L524">            try {</span>
+<span class="fc bfc" id="L525" title="All 2 branches covered.">                device.bluetoothClass?.majorDeviceClass</span>
+<span class="nc" id="L526">            } catch (e: SecurityException) {</span>
+<span class="nc" id="L527">                Logger.w { &quot;Failed to query bluetoothClass for paired device&quot; }</span>
+<span class="nc" id="L528">                null</span>
+            }
+<span class="fc bfc" id="L530" title="All 4 branches covered.">        if (majorDeviceClass == BluetoothClass.Device.Major.AUDIO_VIDEO ||</span>
+<span class="fc bfc" id="L531" title="All 4 branches covered.">            majorDeviceClass == BluetoothClass.Device.Major.WEARABLE</span>
+        ) {
+<span class="fc" id="L533">            Logger.d { &quot;Ignoring ACL connection for non-host paired device&quot; }</span>
+<span class="fc" id="L534">            return</span>
+        }
+<span class="fc bfc" id="L536" title="All 2 branches covered.">        if (device.bondState == BluetoothDevice.BOND_BONDED &amp;&amp;</span>
+<span class="fc bfc" id="L537" title="All 2 branches covered.">            currentConnectionState.value is HidConnectionState.Advertising</span>
+        ) {
+<span class="fc" id="L539">            scheduleProactiveConnect(</span>
+<span class="fc" id="L540">                device = device,</span>
+<span class="fc" id="L541">                delayDuration = BluetoothHidConfigProvider.config.aclConnectDelay,</span>
+<span class="fc" id="L542">                reason = ProactiveConnectReason.ACL_CONNECTED,</span>
+            )
+        }
+<span class="fc" id="L545">    }</span>
+
+    private fun handleConnected(device: BluetoothDevice) {
+<span class="fc bfc" id="L548" title="All 2 branches covered.">        owner.proactiveConnectJob?.cancel()</span>
+<span class="fc" id="L549">        owner.proactiveConnectJob = null</span>
+<span class="fc bfc" id="L550" title="All 2 branches covered.">        val bondState = runCatching { device.bondState }.getOrDefault(BluetoothDevice.BOND_NONE)</span>
+<span class="fc" id="L551">        Logger.i { &quot;Paired device connection received&quot; }</span>
+<span class="fc bfc" id="L552" title="All 3 branches covered.">        when (bondState) {</span>
+            BluetoothDevice.BOND_NONE -&gt; {
+<span class="fc" id="L554">                Logger.w {</span>
+<span class="fc" id="L555">                    &quot;Rejecting connection from completely unbonded device. &quot; +</span>
+<span class="fc" id="L556">                        &quot;No link key present — device has never paired.&quot;</span>
+                }
+<span class="fc" id="L558">                try {</span>
+<span class="pc bpc" id="L559" title="1 of 2 branches missed.">                    hidDevice?.disconnect(device)</span>
+<span class="fc" id="L560">                } catch (e: SecurityException) {</span>
+<span class="fc" id="L561">                    Logger.e { &quot;Failed to disconnect unbonded device&quot; }</span>
+                }
+            }
+            BluetoothDevice.BOND_BONDING -&gt; {
+<span class="fc" id="L565">                Logger.d {</span>
+<span class="fc" id="L566">                    &quot;Paired device is still bonding — &quot; +</span>
+<span class="fc" id="L567">                        &quot;deferring connection acceptance until BOND_BONDED.&quot;</span>
+                }
+<span class="fc" id="L569">                owner.pendingBondDevice = device</span>
+            }
+<span class="fc" id="L571">            else -&gt; acceptConnectedDevice(device)</span>
+        }
+<span class="fc" id="L573">    }</span>
+
+    private fun handleDisconnected(device: BluetoothDevice) {
+<span class="fc" id="L576">        Logger.d { &quot;Device disconnected: paired device&quot; }</span>
+<span class="fc bfc" id="L577" title="All 4 branches covered.">        if (pendingBondDevice?.address == device.address) {</span>
+<span class="fc" id="L578">            Logger.d { &quot;Pending paired device disconnected — clearing deferred state.&quot; }</span>
+<span class="fc" id="L579">            owner.pendingBondDevice = null</span>
+        }
+<span class="fc" id="L581">        synchronized(sessionLock) {</span>
+<span class="fc bfc" id="L582" title="All 4 branches covered.">            if (connectedDevice?.address == device.address) {</span>
+<span class="fc" id="L583">                advanceSessionGeneration()</span>
+<span class="fc" id="L584">                owner.connectedDevice = null</span>
+<span class="fc" id="L585">                discardQueuedIncomingReports()</span>
+<span class="fc" id="L586">                publishSessionState(HidConnectionState.Advertising)</span>
+            }
+<span class="fc" id="L588">        }</span>
+<span class="fc" id="L589">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

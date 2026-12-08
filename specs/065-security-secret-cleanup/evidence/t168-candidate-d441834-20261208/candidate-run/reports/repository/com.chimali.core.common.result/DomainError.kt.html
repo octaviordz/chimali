@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DomainError.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.common.result</a> &gt; <span class="el_source">DomainError.kt</span></div><h1>DomainError.kt</h1><pre class="source lang-java linenums">package com.chimali.core.common.result
+
+/**
+ * Sealed hierarchy of domain-level errors used throughout the application.
+ *
+ * [DomainError] values preserve typed failure categories without requiring the raw
+ * platform exception to cross the repository boundary. The optional [cause] may be
+ * retained only when its message, stack and downstream handling are appropriate for
+ * every diagnostic destination that can receive it.
+ *
+ * Each built-in subtype has a type-only [toString] representation so accidental stringification
+ * does not include the message or retained cause. Reading those properties directly remains
+ * caller-controlled and must be treated as potentially sensitive.
+ *
+ * ## Design Contract
+ *
+ * - Failures are handled at the boundary (Repository / Service layer) where first
+ *   caught. Log only fixed or reviewed-safe diagnostics; presentation code must NOT log
+ *   raw errors again.
+ * - The [cause] field is optional. Do not attach a sensitive platform exception merely
+ *   to preserve its details for logging.
+ * - New sub-types should be added here rather than using [UnknownError], which is
+ *   reserved exclusively for APIs that throw undocumented runtime exceptions.
+ */
+sealed interface DomainError {
+    /** Optional original exception; retain only when all downstream diagnostic paths are safe. */
+    val cause: Throwable?
+
+    /** A human-readable, developer-facing message describing the error. */
+    val message: String
+
+    // ── Network ───────────────────────────────────────────────────────────────
+
+    /**
+     * A network I/O failure (e.g. [java.io.IOException], [java.net.SocketTimeoutException]).
+     */
+<span class="fc" id="L37">    data class NetworkError(</span>
+<span class="pc" id="L38">        override val message: String,</span>
+<span class="pc" id="L39">        override val cause: Throwable? = null,</span>
+<span class="fc" id="L40">    ) : DomainError {</span>
+<span class="fc" id="L41">        override fun toString(): String = &quot;DomainError.NetworkError&quot;</span>
+    }
+
+    // ── Database / Storage ────────────────────────────────────────────────────
+
+    /**
+     * A database operation failure (e.g. [android.database.sqlite.SQLiteException]).
+     */
+<span class="fc" id="L49">    data class DatabaseError(</span>
+<span class="fc" id="L50">        override val message: String,</span>
+<span class="fc" id="L51">        override val cause: Throwable? = null,</span>
+<span class="fc" id="L52">    ) : DomainError {</span>
+<span class="fc" id="L53">        override fun toString(): String = &quot;DomainError.DatabaseError&quot;</span>
+    }
+
+    /**
+     * A general storage/persistence failure (file I/O, key-value store, etc.).
+     */
+<span class="fc" id="L59">    data class StorageError(</span>
+<span class="fc" id="L60">        override val message: String,</span>
+<span class="fc" id="L61">        override val cause: Throwable? = null,</span>
+<span class="fc" id="L62">    ) : DomainError {</span>
+<span class="fc" id="L63">        override fun toString(): String = &quot;DomainError.StorageError&quot;</span>
+    }
+
+    // ── Security / Crypto ─────────────────────────────────────────────────────
+
+    /**
+     * A [java.lang.SecurityException] or permission denial at the OS level.
+     */
+<span class="pc" id="L71">    data class SecurityError(</span>
+<span class="pc" id="L72">        override val message: String,</span>
+<span class="pc" id="L73">        override val cause: Throwable? = null,</span>
+<span class="nc" id="L74">    ) : DomainError {</span>
+<span class="fc" id="L75">        override fun toString(): String = &quot;DomainError.SecurityError&quot;</span>
+    }
+
+    /**
+     * A cryptographic operation failure (key generation, signing, encryption, decryption).
+     */
+<span class="fc" id="L81">    data class CryptoError(</span>
+<span class="fc" id="L82">        override val message: String,</span>
+<span class="fc" id="L83">        override val cause: Throwable? = null,</span>
+<span class="fc" id="L84">    ) : DomainError {</span>
+<span class="fc" id="L85">        override fun toString(): String = &quot;DomainError.CryptoError&quot;</span>
+    }
+
+    // ── Validation ────────────────────────────────────────────────────────────
+
+    /**
+     * An invalid or malformed input that cannot be processed.
+     */
+<span class="fc" id="L93">    data class ValidationError(</span>
+<span class="fc" id="L94">        override val message: String,</span>
+<span class="fc" id="L95">        override val cause: Throwable? = null,</span>
+<span class="fc" id="L96">    ) : DomainError {</span>
+<span class="fc" id="L97">        override fun toString(): String = &quot;DomainError.ValidationError&quot;</span>
+    }
+
+    // ── Business Logic ────────────────────────────────────────────────────────
+
+    /**
+     * An operation was denied by business rules (e.g. consent denied, limit exceeded).
+     */
+<span class="fc" id="L105">    data class OperationDenied(</span>
+<span class="fc" id="L106">        override val message: String,</span>
+<span class="fc" id="L107">        override val cause: Throwable? = null,</span>
+<span class="fc" id="L108">    ) : DomainError {</span>
+<span class="fc" id="L109">        override fun toString(): String = &quot;DomainError.OperationDenied&quot;</span>
+    }
+
+    /**
+     * An operation was canceled by the user.
+     */
+<span class="fc" id="L115">    data class OperationCanceled(</span>
+<span class="pc" id="L116">        override val message: String = &quot;Operation canceled&quot;,</span>
+<span class="pc" id="L117">        override val cause: Throwable? = null,</span>
+<span class="fc" id="L118">    ) : DomainError {</span>
+<span class="fc" id="L119">        override fun toString(): String = &quot;DomainError.OperationCanceled&quot;</span>
+    }
+
+    /**
+     * A required entity was not found.
+     */
+<span class="fc" id="L125">    data class NotFound(</span>
+<span class="fc" id="L126">        override val message: String,</span>
+<span class="fc" id="L127">        override val cause: Throwable? = null,</span>
+<span class="fc" id="L128">    ) : DomainError {</span>
+<span class="fc" id="L129">        override fun toString(): String = &quot;DomainError.NotFound&quot;</span>
+    }
+
+    // ── Fallback ──────────────────────────────────────────────────────────────
+
+    /**
+     * A catch-all for APIs that throw undocumented runtime exceptions.
+     *
+     * **Use sparingly.** Prefer a specific sub-type when the exception source is known.
+     * Retain the original [cause] only when its message, stack, and downstream handling are
+     * safe for every diagnostic destination that can receive it. Otherwise omit the cause;
+     * do not preserve it solely for logging.
+     */
+<span class="fc" id="L142">    data class UnknownError(</span>
+<span class="fc" id="L143">        override val message: String,</span>
+<span class="fc" id="L144">        override val cause: Throwable? = null,</span>
+<span class="fc" id="L145">    ) : DomainError {</span>
+<span class="fc" id="L146">        override fun toString(): String = &quot;DomainError.UnknownError&quot;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

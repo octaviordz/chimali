@@ -1,0 +1,48 @@
+{
+  "candidate_commit": "d44183459dc63d8c4cd18a3cccf344f592f0bcea",
+  "candidate_tree": "0b677241f27a84057192422cd27ea73495840807",
+  "capture_run_id": "d2175280-e3fd-4a37-af7d-72d67084169b",
+  "trusted_harness_commit": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+  "trusted_harness_tree": "324b3a72d6701e425d8b827b458e393de64abfd4",
+  "review_rows": 348,
+  "prior_reviewed_candidate": "237200aa3f4e05c346e8cb3f4be27aaff600b07a",
+  "prior_disposition": {
+    "accepted_with_limitations": 196,
+    "unresolved": 152,
+    "overall": "Pending"
+  },
+  "candidate_delta_from_prior": [
+    "core/common/src/main/proto/user_preferences.proto",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt",
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/result/DomainError.kt",
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/result/Outcome.kt",
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/result/DomainErrorPrivacyTest.kt",
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/result/FunctionalCatchingPrivacyTest.kt",
+    "app/src/androidTest/kotlin/com/chimali/MainActivityForegroundOwnerLifecycleTest.kt"
+  ],
+  "candidate_refresh_delta": [
+    "app/src/clipboardAuditAndroidTest/AndroidManifest.xml",
+    "app/src/androidTestClipboardAudit/AndroidManifest.xml"
+  ],
+  "candidate_refresh_usage_ids": [
+    "U-CLIP-OBSERVER-TEST-MANIFEST-001"
+  ],
+  "comparison": "Passed — TransformedTargetComparisonOnly",
+  "repository_instruction_coverage_percent": "68.395",
+  "collection": "Complete",
+  "tests": {
+    "skipped": 5,
+    "suite_records": 308,
+    "total": 1955,
+    "errors": 0,
+    "failed": 0,
+    "passed": 1950
+  },
+  "canonical_decision_sha256": "24c7ed97c8dcc642e57ec0c09aceb9038e28f7258bdf6321c9221166abf780da",
+  "publication": "Pending",
+  "integration": "Unverified",
+  "promotion_eligible": false,
+  "overall_candidate_security_disposition": "Pending",
+  "t168_status": "Open; candidate-specific independent security review pending",
+  "current_main_commit_at_verification": "99b2dd619625be9ac84f52e2fc976e83ea6dc6d8"
+}

@@ -1,0 +1,354 @@
+diff --git a/app/src/androidTest/kotlin/com/chimali/MainActivityForegroundOwnerLifecycleTest.kt b/app/src/androidTest/kotlin/com/chimali/MainActivityForegroundOwnerLifecycleTest.kt
+new file mode 100644
+index 00000000..05497375
+--- /dev/null
++++ b/app/src/androidTest/kotlin/com/chimali/MainActivityForegroundOwnerLifecycleTest.kt
+@@ -0,0 +1,98 @@
++package com.chimali
++
++import androidx.lifecycle.Lifecycle
++import androidx.test.core.app.ActivityScenario
++import androidx.test.core.app.ApplicationProvider
++import androidx.test.ext.junit.runners.AndroidJUnit4
++import com.chimali.core.security.api.MasterSeedOwnerKind
++import com.chimali.core.security.api.MasterSeedProvider
++import kotlinx.coroutines.CancellationException
++import kotlinx.coroutines.CompletableDeferred
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.Job
++import kotlinx.coroutines.SupervisorJob
++import kotlinx.coroutines.awaitCancellation
++import kotlinx.coroutines.cancel
++import kotlinx.coroutines.cancelAndJoin
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.runBlocking
++import kotlinx.coroutines.withTimeout
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Test
++import org.junit.runner.RunWith
++import org.koin.android.ext.android.getKoin
++
++/** Verifies the production Activity lifecycle cancels only foreground wallet-session owners. */
++@RunWith(AndroidJUnit4::class)
++class MainActivityForegroundOwnerLifecycleTest {
++    @Test
++    fun stoppingMainActivityCancelsForegroundOwnerAndPreservesAuthenticatorOwner() =
++        runBlocking {
++            val application =
++                ApplicationProvider.getApplicationContext<ChimaliApplication>()
++            val provider = application.getKoin().get<MasterSeedProvider>()
++            val ownerScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
++            val foregroundStarted = CompletableDeferred<Unit>()
++            val foregroundCancelled = CompletableDeferred<Unit>()
++            val authenticatorStarted = CompletableDeferred<Unit>()
++            val foregroundOwner =
++                launchSuspendedOwner(
++                    scope = ownerScope,
++                    provider = provider,
++                    ownerKind = MasterSeedOwnerKind.FOREGROUND,
++                    started = foregroundStarted,
++                    cancelled = foregroundCancelled,
++                )
++            val authenticatorOwner =
++                launchSuspendedOwner(
++                    scope = ownerScope,
++                    provider = provider,
++                    ownerKind = MasterSeedOwnerKind.AUTHENTICATOR,
++                    started = authenticatorStarted,
++                )
++            var activityScenario: ActivityScenario<MainActivity>? = null
++
++            try {
++                withTimeout(5_000) {
++                    foregroundStarted.await()
++                    authenticatorStarted.await()
++                }
++                activityScenario = ActivityScenario.launch(MainActivity::class.java)
++                activityScenario.moveToState(Lifecycle.State.CREATED)
++
++                withTimeout(5_000) {
++                    foregroundCancelled.await()
++                    foregroundOwner.join()
++                }
++
++                assertFalse("onStop must cancel the foreground owner", foregroundOwner.isActive)
++                assertTrue("onStop must preserve the admitted authenticator owner", authenticatorOwner.isActive)
++            } finally {
++                activityScenario?.close()
++                foregroundOwner.cancelAndJoin()
++                authenticatorOwner.cancelAndJoin()
++                ownerScope.cancel()
++            }
++        }
++
++    private fun launchSuspendedOwner(
++        scope: CoroutineScope,
++        provider: MasterSeedProvider,
++        ownerKind: MasterSeedOwnerKind,
++        started: CompletableDeferred<Unit>,
++        cancelled: CompletableDeferred<Unit>? = null,
++    ): Job =
++        scope.launch {
++            try {
++                provider.withSessionOwner(initialize = false, ownerKind = ownerKind) {
++                    started.complete(Unit)
++                    awaitCancellation()
++                }
++            } catch (cancellation: CancellationException) {
++                cancelled?.complete(Unit)
++                throw cancellation
++            }
++        }
++}
+diff --git a/core/common/src/commonMain/kotlin/com/chimali/core/common/result/DomainError.kt b/core/common/src/commonMain/kotlin/com/chimali/core/common/result/DomainError.kt
+index bc7c5f39..3d33fd39 100644
+--- a/core/common/src/commonMain/kotlin/com/chimali/core/common/result/DomainError.kt
++++ b/core/common/src/commonMain/kotlin/com/chimali/core/common/result/DomainError.kt
+@@ -8,6 +8,10 @@ package com.chimali.core.common.result
+  * retained only when its message, stack and downstream handling are appropriate for
+  * every diagnostic destination that can receive it.
+  *
++ * Each built-in subtype has a type-only [toString] representation so accidental stringification
++ * does not include the message or retained cause. Reading those properties directly remains
++ * caller-controlled and must be treated as potentially sensitive.
++ *
+  * ## Design Contract
+  *
+  * - Failures are handled at the boundary (Repository / Service layer) where first
+@@ -33,7 +37,9 @@ sealed interface DomainError {
+     data class NetworkError(
+         override val message: String,
+         override val cause: Throwable? = null,
+-    ) : DomainError
++    ) : DomainError {
++        override fun toString(): String = "DomainError.NetworkError"
++    }
+ 
+     // ── Database / Storage ────────────────────────────────────────────────────
+ 
+@@ -43,7 +49,9 @@ sealed interface DomainError {
+     data class DatabaseError(
+         override val message: String,
+         override val cause: Throwable? = null,
+-    ) : DomainError
++    ) : DomainError {
++        override fun toString(): String = "DomainError.DatabaseError"
++    }
+ 
+     /**
+      * A general storage/persistence failure (file I/O, key-value store, etc.).
+@@ -51,7 +59,9 @@ sealed interface DomainError {
+     data class StorageError(
+         override val message: String,
+         override val cause: Throwable? = null,
+-    ) : DomainError
++    ) : DomainError {
++        override fun toString(): String = "DomainError.StorageError"
++    }
+ 
+     // ── Security / Crypto ─────────────────────────────────────────────────────
+ 
+@@ -61,7 +71,9 @@ sealed interface DomainError {
+     data class SecurityError(
+         override val message: String,
+         override val cause: Throwable? = null,
+-    ) : DomainError
++    ) : DomainError {
++        override fun toString(): String = "DomainError.SecurityError"
++    }
+ 
+     /**
+      * A cryptographic operation failure (key generation, signing, encryption, decryption).
+@@ -69,7 +81,9 @@ sealed interface DomainError {
+     data class CryptoError(
+         override val message: String,
+         override val cause: Throwable? = null,
+-    ) : DomainError
++    ) : DomainError {
++        override fun toString(): String = "DomainError.CryptoError"
++    }
+ 
+     // ── Validation ────────────────────────────────────────────────────────────
+ 
+@@ -79,7 +93,9 @@ sealed interface DomainError {
+     data class ValidationError(
+         override val message: String,
+         override val cause: Throwable? = null,
+-    ) : DomainError
++    ) : DomainError {
++        override fun toString(): String = "DomainError.ValidationError"
++    }
+ 
+     // ── Business Logic ────────────────────────────────────────────────────────
+ 
+@@ -89,7 +105,9 @@ sealed interface DomainError {
+     data class OperationDenied(
+         override val message: String,
+         override val cause: Throwable? = null,
+-    ) : DomainError
++    ) : DomainError {
++        override fun toString(): String = "DomainError.OperationDenied"
++    }
+ 
+     /**
+      * An operation was canceled by the user.
+@@ -97,7 +115,9 @@ sealed interface DomainError {
+     data class OperationCanceled(
+         override val message: String = "Operation canceled",
+         override val cause: Throwable? = null,
+-    ) : DomainError
++    ) : DomainError {
++        override fun toString(): String = "DomainError.OperationCanceled"
++    }
+ 
+     /**
+      * A required entity was not found.
+@@ -105,7 +125,9 @@ sealed interface DomainError {
+     data class NotFound(
+         override val message: String,
+         override val cause: Throwable? = null,
+-    ) : DomainError
++    ) : DomainError {
++        override fun toString(): String = "DomainError.NotFound"
++    }
+ 
+     // ── Fallback ──────────────────────────────────────────────────────────────
+ 
+@@ -120,5 +142,7 @@ sealed interface DomainError {
+     data class UnknownError(
+         override val message: String,
+         override val cause: Throwable? = null,
+-    ) : DomainError
++    ) : DomainError {
++        override fun toString(): String = "DomainError.UnknownError"
++    }
+ }
+diff --git a/core/common/src/commonMain/kotlin/com/chimali/core/common/result/Outcome.kt b/core/common/src/commonMain/kotlin/com/chimali/core/common/result/Outcome.kt
+index e9604313..9d4f1475 100644
+--- a/core/common/src/commonMain/kotlin/com/chimali/core/common/result/Outcome.kt
++++ b/core/common/src/commonMain/kotlin/com/chimali/core/common/result/Outcome.kt
+@@ -54,8 +54,9 @@ sealed interface Outcome<out D, out E : DomainError> {
+      *
+      * Note: `Outcome<Nothing, E>` — no data type can be instantiated,
+      * so callers only need to handle [Error] on this branch.
+-     * The error may contain an untrusted message and retained cause; do not log or stringify
+-     * the whole value. Map it to a reviewed fixed diagnostic or user-facing category instead.
++     * The error may contain an untrusted message and retained cause; do not log the whole value.
++     * Built-in [DomainError] string forms expose only their type. Map errors to a reviewed fixed
++     * diagnostic or user-facing category rather than reading their message or cause implicitly.
+      */
+     data class Error<out E : DomainError>(
+         val error: E,
+@@ -138,8 +139,9 @@ inline fun <D, R, E : DomainError> Outcome<D, E>.flatMap(transform: (D) -> Outco
+     }
+ 
+ /**
+- * Returns the [Outcome.Success.data] value if this is [Outcome.Success],
+- * or throws the [DomainError.cause] (if available) or an [IllegalStateException] with [DomainError.message].
++ * Returns the [Outcome.Success.data] value if this is [Outcome.Success], or throws the
++ * [DomainError.cause] if available. This explicitly exposes a retained throwable and can reveal
++ * its message or stack to downstream handlers; prefer exhaustive handling at trust boundaries.
+  */
+ fun <D, E : DomainError> Outcome<D, E>.getOrThrow(): D =
+     when (this) {
+@@ -149,6 +151,8 @@ fun <D, E : DomainError> Outcome<D, E>.getOrThrow(): D =
+ 
+ /**
+  * Returns the [DomainError.cause] if this is [Outcome.Error], or `null` if this is [Outcome.Success].
++ * This explicitly exposes a retained throwable; do not log it or pass it to an unreviewed diagnostic
++ * destination.
+  */
+ fun <D, E : DomainError> Outcome<D, E>.exceptionOrNull(): Throwable? =
+     when (this) {
+diff --git a/core/common/src/commonTest/kotlin/com/chimali/core/common/result/DomainErrorPrivacyTest.kt b/core/common/src/commonTest/kotlin/com/chimali/core/common/result/DomainErrorPrivacyTest.kt
+new file mode 100644
+index 00000000..a4cec7a6
+--- /dev/null
++++ b/core/common/src/commonTest/kotlin/com/chimali/core/common/result/DomainErrorPrivacyTest.kt
+@@ -0,0 +1,39 @@
++package com.chimali.core.common.result
++
++import com.chimali.core.common.annotation.Req
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertFalse
++
++class DomainErrorPrivacyTest {
++    @Test
++    @Req("NFR-SEC-030", "FR-008", "FR-009")
++    fun `domain error and outcome string forms omit untrusted messages and causes`() {
++        val secretMarker = "synthetic-sensitive-error-marker"
++        val cause = IllegalStateException("synthetic-sensitive-cause-marker")
++        val errors =
++            listOf(
++                DomainError.NetworkError(secretMarker, cause),
++                DomainError.DatabaseError(secretMarker, cause),
++                DomainError.StorageError(secretMarker, cause),
++                DomainError.SecurityError(secretMarker, cause),
++                DomainError.CryptoError(secretMarker, cause),
++                DomainError.ValidationError(secretMarker, cause),
++                DomainError.OperationDenied(secretMarker, cause),
++                DomainError.OperationCanceled(secretMarker, cause),
++                DomainError.NotFound(secretMarker, cause),
++                DomainError.UnknownError(secretMarker, cause),
++            )
++
++        errors.forEach { error ->
++            val errorString = error.toString()
++            val outcomeString = Outcome.Error(error).toString()
++
++            assertFalse(errorString.contains(secretMarker))
++            assertFalse(errorString.contains(cause.message.orEmpty()))
++            assertFalse(outcomeString.contains(secretMarker))
++            assertFalse(outcomeString.contains(cause.message.orEmpty()))
++            assertEquals("DomainError.${error::class.simpleName}", errorString)
++        }
++    }
++}
+diff --git a/core/common/src/commonTest/kotlin/com/chimali/core/common/result/FunctionalCatchingPrivacyTest.kt b/core/common/src/commonTest/kotlin/com/chimali/core/common/result/FunctionalCatchingPrivacyTest.kt
+index 0faee873..94504da5 100644
+--- a/core/common/src/commonTest/kotlin/com/chimali/core/common/result/FunctionalCatchingPrivacyTest.kt
++++ b/core/common/src/commonTest/kotlin/com/chimali/core/common/result/FunctionalCatchingPrivacyTest.kt
+@@ -24,7 +24,7 @@ class FunctionalCatchingPrivacyTest {
+             val failure = assertIs<Outcome.Error<DomainError.UnknownError>>(outcome)
+             assertEquals("An unexpected error occurred", failure.error.message)
+             assertNull(failure.error.cause)
+-            assertEquals("UnknownError(message=An unexpected error occurred, cause=null)", failure.error.toString())
++            assertEquals("DomainError.UnknownError", failure.error.toString())
+         }
+ 
+     @Test
+diff --git a/core/common/src/main/proto/user_preferences.proto b/core/common/src/main/proto/user_preferences.proto
+index eadb8996..7da9300a 100644
+--- a/core/common/src/main/proto/user_preferences.proto
++++ b/core/common/src/main/proto/user_preferences.proto
+@@ -25,4 +25,10 @@ message UserPreferences {
+   bool vault_feature_enabled = 6;
+   bool passkey_authenticator_feature_enabled = 7;
+   string last_visited_main_screen = 8;
++
++  // Selected FIDO transport for future sessions.
++  string bluetooth_transport = 9;
++
++  // Timestamp of the last explicit transport selection, in epoch milliseconds.
++  int64 bluetooth_transport_selected_at_epoch_millis = 10;
+ }
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt
+index 63ed3217..41ed7b52 100644
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt
+@@ -110,11 +110,9 @@ class GetUserConsentUseCase(
+                     credentialId = credentialId,
+                     isBiometricUsed = verification.isBiometricUsed,
+                     isPinUsed = verification.isPinUsed,
+-                    // Will be populated by actual implementation
++                    // Optional request context has no defined product purpose or retention policy.
+                     ipAddress = null,
+-                    // Will be populated by actual implementation
+                     userAgent = null,
+-                    // Will be populated by actual implementation
+                     deviceId = null,
+                 )
+ 

@@ -1,0 +1,32 @@
+{
+  "runId": "d441_api29_vaultpayload_20261208",
+  "serial": "2ac6876",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultPasswordAndCardDisposalClearsSyntheticPayloadOwners",
+  "destination": "D:\\temp\\SEC065-heap-candidate-d441834-20261208-raw",
+  "stages": [
+    {
+      "file": "d441_api29_vaultpayload_20261208_baseline.hprof",
+      "sha256": "D2D90E7397C88AF62C3AAD78AF9FE87631147FAD0AF7EE1D8156702A6F0C97BF",
+      "pid": "21119"
+    },
+    {
+      "file": "d441_api29_vaultpayload_20261208_active.hprof",
+      "sha256": "763E7BEE72C49358F564F411320E6BE1ABFE030D69EB0224840E85145AA47DF0",
+      "pid": "21119"
+    },
+    {
+      "file": "d441_api29_vaultpayload_20261208_disposed.hprof",
+      "sha256": "5303C8EB1590024A2E3A434F4C75FC860AA9DAC2A5D435032A73E2981D9241B3",
+      "pid": "21119"
+    },
+    {
+      "file": "d441_api29_vaultpayload_20261208_terminal.hprof",
+      "sha256": "EFF7583CA98642AA184D005374EC37AC3DC69EBC6F1CB4775EC4FD8CFF05412B",
+      "pid": "21119"
+    }
+  ],
+  "markersFile": "D:\\temp\\SEC065-heap-candidate-d441834-20261208-raw\\d441_api29_vaultpayload_20261208_expected-markers.txt",
+  "instrumentation": "\r\ncom.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 14.756\r\n\r\nOK (1 test)\r\n\r\n\r\n\n",
+  "instrumentationExitCode": 0,
+  "cleanupErrors": []
+}

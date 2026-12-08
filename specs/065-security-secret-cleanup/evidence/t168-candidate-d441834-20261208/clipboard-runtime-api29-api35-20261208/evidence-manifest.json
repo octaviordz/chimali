@@ -1,0 +1,116 @@
+{
+  "schema": "chimali.t168.candidate-clipboard-runtime.v1",
+  "candidate": {
+    "commit": "d44183459dc63d8c4cd18a3cccf344f592f0bcea",
+    "tree": "0b677241f27a84057192422cd27ea73495840807"
+  },
+  "build": {
+    "command": "gradlew.bat -PchimaliClipboardAudit=true :app:assembleClipboardAudit :app:assembleClipboardAuditAndroidTest --no-configuration-cache",
+    "gradle": "9.6.0",
+    "androidGradlePlugin": "9.5.1",
+    "targetApkSha256": "bc5b867470ce80f6e86431aa47124a5300b2cb72fdb1108b7547c7c1a0c4a13f",
+    "targetApkBytes": 124598627,
+    "observerTestApkSha256": "c1a35295fcf9dd3bd0e48067ec65768ca67c368c542dedd70dac02e4c8b30d6a",
+    "observerTestApkBytes": 4207154,
+    "mergedObserverManifest": "merged-observer-manifest.xml",
+    "mergedObserverManifestSha256": "c013392bfbbcb87960f2f73d07ed31fa115e5f87cc637d6c8f6c6635b43b68d2",
+    "apkBinariesRetained": false
+  },
+  "sourceBindings": [
+    {
+      "path": "app/src/clipboardAudit/java/com/chimali/security/ClipboardTargetCopyActivity.kt",
+      "sha256": "069d80cabe960d3d7c5db795bfd74e4138291169eb0231899c562ddb25d0ee66"
+    },
+    {
+      "path": "app/src/androidTestClipboardAudit/AndroidManifest.xml",
+      "sha256": "d1b2b16bbfe977230f4a86f3e7546a6a2c07a5b17fe52cc5742ced6f15235a50"
+    },
+    {
+      "path": "app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java",
+      "sha256": "acd092ba8fb10c85044f437af9315ee51908e06f0b82c687f27f67b2ac4af699"
+    },
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt",
+      "sha256": "28ee68d4e452171803b50b4a68357279c2f1a9a13409514bb43e652763a877f2"
+    },
+    {
+      "path": "tools/security/run-clipboard-observation.ps1",
+      "sha256": "4ecc99055baac26a1bfa4b0d6ae3ec45ac394691a8c3d3603e10e895a6e5dd7f"
+    }
+  ],
+  "devices": [
+    {
+      "model": "Xiaomi Mi A2",
+      "androidRelease": "10",
+      "apiLevel": 29,
+      "adbSerial": "2ac6876",
+      "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys"
+    },
+    {
+      "model": "Android ATD built for x86_64",
+      "androidRelease": "15",
+      "apiLevel": 35,
+      "adbSerial": "emulator-5556",
+      "buildFingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys"
+    }
+  ],
+  "runs": [
+    {
+      "receipt": "clipboard-observation-d441-api29-scheduled-1208.json",
+      "receiptSha256": "bfe788df90d0f70ebf535b7674a3a59ce54263a3c300763f150cddfdb4ba95c9",
+      "runId": "d441-api29-scheduled-1208",
+      "deviceApi": 29,
+      "case": "scheduled-attempt",
+      "status": "Passed (scheduled cleanup request observed; clipboard independently observed as absent)",
+      "outcome": "ClearRequestSubmitted",
+      "classification": "absent",
+      "cleanupStatus": "marker-not-present-at-observation",
+      "scheduledDeadlineObserved": false
+    },
+    {
+      "receipt": "clipboard-observation-d441-api29-amkill-1208.json",
+      "receiptSha256": "40cc39bca85b660b2ea6f1eac85c2fef9e04cb3385ced353b8b993a95e7f6587",
+      "runId": "d441-api29-amkill-1208",
+      "deviceApi": 29,
+      "case": "process-termination",
+      "status": "Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)",
+      "outcome": null,
+      "classification": "marker-match",
+      "cleanupStatus": "verified-absent-after-clear-request",
+      "scheduledDeadlineObserved": true
+    },
+    {
+      "receipt": "clipboard-observation-d441-api35-scheduled-1208.json",
+      "receiptSha256": "f9b7d71fde6bb19b528f7e6d7a98848d7d3b120d9539a234f30570ab49371051",
+      "runId": "d441-api35-scheduled-1208",
+      "deviceApi": 35,
+      "case": "scheduled-attempt",
+      "status": "Passed (scheduled cleanup request observed; clipboard independently observed as absent)",
+      "outcome": "ClearRequestSubmitted",
+      "classification": "absent",
+      "cleanupStatus": "marker-not-present-at-observation",
+      "scheduledDeadlineObserved": false
+    },
+    {
+      "receipt": "clipboard-observation-d441-api35-amkill-1208.json",
+      "receiptSha256": "3c6a9af48ebacb15dc741925161880c7e5af424aba950a7f9a2ea07b8bb7cfbc",
+      "runId": "d441-api35-amkill-1208",
+      "deviceApi": 35,
+      "case": "process-termination",
+      "status": "Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)",
+      "outcome": null,
+      "classification": "marker-match",
+      "cleanupStatus": "verified-absent-after-clear-request",
+      "scheduledDeadlineObserved": true
+    }
+  ],
+  "cleanup": {
+    "targetPackage": "com.chimali.clipboardaudit",
+    "observerPackage": "com.chimali.clipboardaudit.test",
+    "bothPackagesUninstalledOnApi29": true,
+    "bothPackagesUninstalledOnApi35": true,
+    "packageAbsenceVerifiedOnBothDevices": true
+  },
+  "syntheticOnly": true,
+  "clipboardTextIncluded": false
+}
