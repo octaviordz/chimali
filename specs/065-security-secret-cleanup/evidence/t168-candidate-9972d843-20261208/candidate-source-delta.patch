@@ -1,0 +1,298 @@
+diff --git a/core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/Passkey.kt b/core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/Passkey.kt
+deleted file mode 100644
+index 42106e0e..00000000
+--- a/core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/Passkey.kt
++++ /dev/null
+@@ -1,49 +0,0 @@
+-package com.chimali.core.domain.model
+-
+-import com.chimali.core.domain.valueobject.PasskeyId
+-import kotlinx.datetime.Instant
+-import kotlinx.serialization.Serializable
+-
+-@Serializable
+-data class Passkey(
+-    val id: PasskeyId,
+-    val relyingParty: String,
+-    val username: String,
+-    val credentialId: ByteArray,
+-    val publicKey: ByteArray,
+-    val signatureCounter: Long,
+-    val createdAt: Instant,
+-    val lastUsed: Instant?,
+-) : DomainModel {
+-    override fun toString(): String = "Passkey([redacted])"
+-
+-    override fun equals(other: Any?): Boolean {
+-        if (this === other) return true
+-        if (other == null || this::class != other::class) return false
+-
+-        other as Passkey
+-
+-        if (id != other.id) return false
+-        if (relyingParty != other.relyingParty) return false
+-        if (username != other.username) return false
+-        if (!credentialId.contentEquals(other.credentialId)) return false
+-        if (!publicKey.contentEquals(other.publicKey)) return false
+-        if (signatureCounter != other.signatureCounter) return false
+-        if (createdAt != other.createdAt) return false
+-        if (lastUsed != other.lastUsed) return false
+-
+-        return true
+-    }
+-
+-    override fun hashCode(): Int {
+-        var result = id.hashCode()
+-        result = 31 * result + relyingParty.hashCode()
+-        result = 31 * result + username.hashCode()
+-        result = 31 * result + credentialId.contentHashCode()
+-        result = 31 * result + publicKey.contentHashCode()
+-        result = 31 * result + signatureCounter.hashCode()
+-        result = 31 * result + createdAt.hashCode()
+-        result = 31 * result + (lastUsed?.hashCode() ?: 0)
+-        return result
+-    }
+-}
+diff --git a/core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/PasskeyRepository.kt b/core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/PasskeyRepository.kt
+deleted file mode 100644
+index eb5b304e..00000000
+--- a/core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/PasskeyRepository.kt
++++ /dev/null
+@@ -1,23 +0,0 @@
+-package com.chimali.core.domain.repository
+-
+-import com.chimali.core.domain.model.Passkey
+-import com.chimali.core.domain.valueobject.PasskeyId
+-
+-interface PasskeyRepository {
+-    suspend fun getAllPasskeys(): Result<List<Passkey>>
+-
+-    suspend fun getPasskeyById(id: PasskeyId): Result<Passkey>
+-
+-    suspend fun getPasskeysByRelyingParty(rp: String): Result<List<Passkey>>
+-
+-    suspend fun createPasskey(passkey: Passkey): Result<PasskeyId>
+-
+-    suspend fun updatePasskey(passkey: Passkey): Result<Unit>
+-
+-    suspend fun deletePasskey(id: PasskeyId): Result<Unit>
+-
+-    suspend fun updateSignatureCounter(
+-        id: PasskeyId,
+-        counter: Long,
+-    ): Result<Unit>
+-}
+diff --git a/core/domain/src/commonMain/kotlin/com/chimali/core/domain/service/Fido2Service.kt b/core/domain/src/commonMain/kotlin/com/chimali/core/domain/service/Fido2Service.kt
+deleted file mode 100644
+index 0607a552..00000000
+--- a/core/domain/src/commonMain/kotlin/com/chimali/core/domain/service/Fido2Service.kt
++++ /dev/null
+@@ -1,12 +0,0 @@
+-package com.chimali.core.domain.service
+-
+-import com.chimali.core.domain.model.Passkey
+-
+-data class CreatePasskeyRequest(
+-    val relyingParty: String,
+-    val username: String,
+-)
+-
+-interface Fido2Service {
+-    suspend fun makeCredential(request: CreatePasskeyRequest): Result<Passkey>
+-}
+diff --git a/core/domain/src/commonMain/kotlin/com/chimali/core/domain/usecase/passkey/PasskeyUseCases.kt b/core/domain/src/commonMain/kotlin/com/chimali/core/domain/usecase/passkey/PasskeyUseCases.kt
+deleted file mode 100644
+index 3c9b570a..00000000
+--- a/core/domain/src/commonMain/kotlin/com/chimali/core/domain/usecase/passkey/PasskeyUseCases.kt
++++ /dev/null
+@@ -1,28 +0,0 @@
+-package com.chimali.core.domain.usecase.passkey
+-
+-import com.chimali.core.domain.model.Passkey
+-import com.chimali.core.domain.repository.PasskeyRepository
+-import com.chimali.core.domain.service.CreatePasskeyRequest
+-import com.chimali.core.domain.service.Fido2Service
+-import com.chimali.core.domain.usecase.BaseUseCase
+-import com.chimali.core.domain.usecase.BaseUseCaseNoParams
+-import com.chimali.core.domain.valueobject.PasskeyId
+-import org.koin.core.annotation.Factory
+-
+-@Factory
+-class GetPasskeysUseCase(
+-    private val repository: PasskeyRepository,
+-) : BaseUseCaseNoParams<List<Passkey>>() {
+-    override suspend fun invoke(): Result<List<Passkey>> = repository.getAllPasskeys()
+-}
+-
+-@Factory
+-class CreatePasskeyUseCase(
+-    private val repository: PasskeyRepository,
+-    private val fido2Service: Fido2Service,
+-) : BaseUseCase<CreatePasskeyRequest, PasskeyId>() {
+-    override suspend fun invoke(parameters: CreatePasskeyRequest): Result<PasskeyId> =
+-        fido2Service
+-            .makeCredential(parameters)
+-            .mapCatching { passkey -> repository.createPasskey(passkey).getOrThrow() }
+-}
+diff --git a/core/domain/src/commonMain/kotlin/com/chimali/core/domain/valueobject/PasskeyId.kt b/core/domain/src/commonMain/kotlin/com/chimali/core/domain/valueobject/PasskeyId.kt
+deleted file mode 100644
+index 74674f8e..00000000
+--- a/core/domain/src/commonMain/kotlin/com/chimali/core/domain/valueobject/PasskeyId.kt
++++ /dev/null
+@@ -1,19 +0,0 @@
+-package com.chimali.core.domain.valueobject
+-
+-import kotlin.jvm.JvmInline
+-import kotlinx.serialization.Serializable
+-
+-/**
+- * Represents a Passkey ID, typically a Base64-URL encoded string.
+- */
+-@Serializable
+-@JvmInline
+-value class PasskeyId(
+-    val value: String,
+-) {
+-    override fun toString(): String = "PasskeyId([redacted])"
+-
+-    init {
+-        require(value.isNotBlank()) { "PasskeyId cannot be blank" }
+-    }
+-}
+diff --git a/core/domain/src/commonTest/kotlin/com/chimali/core/domain/model/PasskeyTest.kt b/core/domain/src/commonTest/kotlin/com/chimali/core/domain/model/PasskeyTest.kt
+deleted file mode 100644
+index c84a5a68..00000000
+--- a/core/domain/src/commonTest/kotlin/com/chimali/core/domain/model/PasskeyTest.kt
++++ /dev/null
+@@ -1,106 +0,0 @@
+-package com.chimali.core.domain.model
+-
+-import com.chimali.core.common.annotation.Req
+-import com.chimali.core.domain.valueobject.PasskeyId
+-import kotlin.test.Test
+-import kotlin.test.assertEquals
+-import kotlin.test.assertFalse
+-import kotlin.test.assertNotEquals
+-import kotlin.test.assertTrue
+-import kotlinx.datetime.Instant
+-
+-/**
+- * Unit tests for Passkey domain model equals, hashCode, and property boundaries.
+- * Traceable to NFR-SEC-041 and TR-AUTH-031.
+- */
+-@Req("NFR-SEC-041", "TR-AUTH-031")
+-class PasskeyTest {
+-    private val defaultInstant = Instant.parse("2026-10-25T00:00:00Z")
+-    private val passkey =
+-        Passkey(
+-            id = PasskeyId("passkey-id-1"),
+-            relyingParty = "example.com",
+-            username = "alice",
+-            credentialId = byteArrayOf(1, 2, 3),
+-            publicKey = byteArrayOf(4, 5, 6),
+-            signatureCounter = 42L,
+-            createdAt = defaultInstant,
+-            lastUsed = defaultInstant,
+-        )
+-
+-    @Test
+-    @Req("NFR-SEC-041", "TR-AUTH-031")
+-    fun `diagnostic representation omits passkey identity and credential data`() {
+-        val diagnostic = passkey.toString()
+-
+-        assertEquals("Passkey([redacted])", diagnostic)
+-        assertEquals("PasskeyId([redacted])", passkey.id.toString())
+-        assertFalse(diagnostic.contains("passkey-id-1"))
+-        assertFalse(passkey.id.toString().contains("passkey-id-1"))
+-        assertFalse(diagnostic.contains("example.com"))
+-        assertFalse(diagnostic.contains("alice"))
+-        assertFalse(diagnostic.contains("1, 2, 3"))
+-        assertTrue(diagnostic.isNotBlank())
+-    }
+-
+-    @Test
+-    @Req("NFR-SEC-041", "TR-AUTH-031")
+-    fun `equals reflexivity and null or different class handling`() {
+-        assertEquals(passkey, passkey)
+-        val nullObj: Any? = null
+-        assertFalse(passkey == nullObj)
+-        assertFalse(passkey.equals("not a passkey"))
+-    }
+-
+-    @Test
+-    @Req("NFR-SEC-041", "TR-AUTH-031")
+-    fun `equals and hashCode compare all value properties`() {
+-        val same =
+-            Passkey(
+-                id = PasskeyId("passkey-id-1"),
+-                relyingParty = "example.com",
+-                username = "alice",
+-                credentialId = byteArrayOf(1, 2, 3),
+-                publicKey = byteArrayOf(4, 5, 6),
+-                signatureCounter = 42L,
+-                createdAt = defaultInstant,
+-                lastUsed = defaultInstant,
+-            )
+-        assertEquals(passkey, same)
+-        assertEquals(passkey.hashCode(), same.hashCode())
+-
+-        // Different ID
+-        assertNotEquals(passkey, passkey.copy(id = PasskeyId("passkey-id-2")))
+-
+-        // Different Relying Party
+-        assertNotEquals(passkey, passkey.copy(relyingParty = "other.com"))
+-
+-        // Different Username
+-        assertNotEquals(passkey, passkey.copy(username = "bob"))
+-
+-        // Different Credential ID bytes
+-        assertNotEquals(passkey, passkey.copy(credentialId = byteArrayOf(1, 2, 9)))
+-
+-        // Different Public Key bytes
+-        assertNotEquals(passkey, passkey.copy(publicKey = byteArrayOf(4, 5, 9)))
+-
+-        // Different Signature Counter
+-        assertNotEquals(passkey, passkey.copy(signatureCounter = 43L))
+-
+-        // Different CreatedAt
+-        assertNotEquals(passkey, passkey.copy(createdAt = Instant.parse("2026-10-24T00:00:00Z")))
+-
+-        // Different LastUsed: null vs non-null
+-        val passkeyNullLastUsed = passkey.copy(lastUsed = null)
+-        assertNotEquals(passkey, passkeyNullLastUsed)
+-        assertNotEquals(passkeyNullLastUsed, passkey)
+-
+-        // Different LastUsed: different instant
+-        assertNotEquals(passkey, passkey.copy(lastUsed = Instant.parse("2026-10-25T01:00:00Z")))
+-
+-        // HashCode with null lastUsed
+-        val otherNullLastUsed = passkey.copy(lastUsed = null)
+-        assertEquals(passkeyNullLastUsed.hashCode(), otherNullLastUsed.hashCode())
+-        assertNotEquals(passkey.hashCode(), passkeyNullLastUsed.hashCode())
+-    }
+-}
+diff --git a/docs/security/data-classification.md b/docs/security/data-classification.md
+index c640220e..f54a6a31 100644
+--- a/docs/security/data-classification.md
++++ b/docs/security/data-classification.md
+@@ -40,10 +40,10 @@
+ | **CLS-KEY-003** | Cached PRK & Parent Key Material | Module `:core:security` | `Secret` | `Fido2CryptoService`, wallet session cache, `HkdfSha256`, `HdkP256`, `P256Group`, AesGcmEncryptedMetadataService, HmacMetadataLookupTokenService, `EventStoreKeyProviderImpl`, `AesEncryptionManager`, EventStoreKeyProviderImpl ; `MultiAlgorithmIntegrationTest`, `RegistrationAuthenticationDataIntegrationTest`, `Fido2CryptoServiceTest`, `ProductionAppProcessRestartTest`, `LeakCanaryMnemonicOwnerTest`| Mutable `ByteArray`; operation-local immutable Java `BigInteger` and Bouncy Castle `ECPoint` intermediates | Secret inputs/outputs and derived scalar/factor arrays are volatile only; NEVER persisted | Strictly prohibited in all logging | Bounded derivation/signing lifetime; cached PRK/parent owners clear on lock, timeout, replacement, or memory trim | Application-owned HKDF/HDK temporary arrays are cleared at terminal exits; returned scalar/factor arrays and event-store key buffers transfer to callers for erasure after use; immutable BigInteger/ECPoint and JCA/provider copies cannot be explicitly erased and require bounded scope/heap review | Const. Principle I & II, BRD `NFR-SEC-041`, `NFR-PERF-060` | Feature-055 Security Review (2026-10-14), T065 (2026-10-15), Feature-065 SEC065-CRYPTO-005; Feature-065 SEC065-CRYPTO-006 (2026-11-15); PostQuantumCrypto owner review (2026-11-15) | `Unresolved`: provider/BigInteger/ECPoint copies and post-operation heap roots remain outside current host evidence (FUP-SEC-001; T005/T006/T015) |
+ | **CLS-KEY-004** | P-256 Derived Private Scalar & Child Factors | Module `:core:security`, `:feature:fido2` | `Secret` | P-256 parent sampler, child derivation, signing operation, CredentialCryptoProviderTest; ProductionAppProcessRestartTest ; `MultiAlgorithmIntegrationTest`, `RegistrationAuthenticationDataIntegrationTest`, `Fido2CryptoServiceTest`, `LeakCanaryMnemonicOwnerTest`; `HdkP256`, `P256Group`| 32-byte `ByteArray` | NEVER persisted; software-derived per ceremony | Prohibited in all logging; crypto errors log static tags only | Duration of single signing or keygen operation | Zeroed in enclosing `finally` on success, rejection, error, and cancellation | Const. Principle I & II, BRD `NFR-SEC-041` | Feature-055 Security Review (2026-10-14), T065 (2026-10-15) | `Unresolved`: immutable Java `BigInteger` copies inside JCA `KeyFactory` (FUP-SEC-001) |
+ | **CLS-KEY-005** | Ed25519 & ML-DSA Private Seeds & Key Material | Module `:core:security`, `:feature:fido2` | `Secret` | `PostQuantumCrypto`, `Fido2CryptoService`, CredentialCryptoProviderTest, `PqcSigningTest` (synthetic key/buffer fixture owner); `MultiAlgorithmIntegrationTest`, `Fido2CryptoServiceTest; `PostQuantumCryptoTest` (synthetic ML-DSA key fixtures)| `ByteArray`, BouncyCastle parameter objects | NEVER persisted; derived per ceremony | Prohibited in all logging; static labels only | Duration of single signing or verification ceremony | Zeroed in `finally`; provider objects confined to shortest invocation | Const. Principle I & II, BRD `NFR-SEC-041` | Feature-055 Security Review (2026-10-14); SEC065-FIDO-026 (2026-11-17)| `Unresolved`: BouncyCastle 1.80 `BCMLDSAPrivateKey` lacks destroy method (FUP-SEC-001) |
+-| **CLS-FIDO-001** | Canonical Credential ID | Module `:core:domain`, `:feature:fido2`, `:core:database` | `Public Metadata` (Binding) | `CredentialId`, `generateSecureRandomBytes` (Android/iOS actuals), `AuthenticatorSelectionCriteria`, legacy common-domain `Passkey` / `PasskeyId`, `PasskeyCredential`, `Ctap2ResponseBuilder, `Ctap2MakeCredentialHandler``, `Ctap2ResetAuthenticatorHandler`, `ResetAuthenticatorUseCase`, `CredentialRepositoryImpl`, `DeleteCredentialUseCase` and its synthetic `DeleteCredentialUseCaseTest` (SEC065-FIDO-022), `EntityMappers`, `PublicKeyDecoder`, `PublicKeyDecoderTest` (synthetic keypairs), `PasskeyCommand.Register`, `PasskeyEvent.Registered`, `PasskeyState`, `PasskeyDecider`, generic `PasskeyEvent` representations, `PasskeyAggregateServiceImpl`, `PasskeyEventStoreRepositoryImpl`, `PasskeySnapshotRepositoryImpl`, `SensitiveJsonFields`, `ErasableJsonBuffer`, CTAP2 request parser, `Ctap2GetAssertionHandler`, `Ctap2GetAssertionHandlerTest` (synthetic assertion response owners), `Fido2Repository`, `Fido2ServiceImpl`, `HmacSecretProcessor`, `PrfKeyDerivationTest` (synthetic credential ID), `LeakCanaryMnemonicOwnerTest` (synthetic passkey fixture), `UserConsentRecord`, `UserConsentRecordBehaviorTest`, `UserConsentRecordDao`, `UserConsentRecord.sq`, `GetUserConsentUseCase`, `CredentialSummaryApiPrivacyTest`, `CborCodec and `CborEncodingEngine`, `RegisterCredentialUseCase`, `AuthenticatorData`, `AttestationObject`, `MakeCredentialResult`, `CredentialManagementViewModel`, `CredentialListScreen`, `CredentialComponents.CredentialDetailsScreen` (UI borrower), `testCredentialIdFromLabel` (synthetic host-test fixture), `FidoBlePhysicalCorpusClientDeviceTest` (synthetic protocol corpus), ProductionAppProcessRestartTest (synthetic credential), `CryptoUtilsTest` synthetic CBOR array owner, `AttestationStatementTest` synthetic byte-fixture owner, `AttestationObjectTest` synthetic model-fixture owner (SEC065-FIDO-028), `Ctap2AttestationStatementTest` synthetic statement-map fixture owner (SEC065-FIDO-029), `GetAssertionCandidateOwnershipTest` synthetic RP/candidate fixture owner (SEC065-FIDO-030), `Ctap2Fido21FlagsTest` synthetic CTAP2 request/AAGUID fixture owner (SEC065-FIDO-031)| Base64URL string, canonical byte array | Persisted in SQLite `PasskeyCredential` table | Prohibited in general and unscrubbed logs; diagnostic logs emit fixed operation labels only (`PrivacyScrubbingLogWriter`); raw ID logging prohibited | Stored credential lifecycle | Generated/decoded temporary byte arrays clear after conversion, validation, comparison, response encoding, failed partial row hydration, failed event/snapshot field reconstruction, model terminal release, and command/event/state lifecycle termination (SEC065-CORE-010/011/014/015/016/017/018); credential removal notifications carry only CredentialId and fixed UI text (SEC065-CORE-012); generic CredentialId, Passkey and PasskeyId diagnostics use fixed redacted representations (SEC065-CORE-019/022). Legacy common-domain Passkey RP/user strings and credential-ID arrays remain caller-managed; immutable Base64URL values in projections/models and CTAP allow-lists remain GC-managed | Const. Principle II, TRD §7.2, BRD `FR-PASS-010` | Feature-055 Security Review (2026-10-14); Feature-065 SEC065-CORE-010/011/012/014/015/016/017/018/019/022 (2026-11-15); SEC065-CRYPTO-002 test-fixture follow-up (2026-11-17); SEC065-FIDO-027 (2026-11-17); SEC065-FIDO-028/029 (2026-11-17); SEC065-FIDO-030 (2026-11-17); SEC065-FIDO-031 (2026-11-17)| `Unresolved`: DB projection and CTAP request models retain immutable String/Base64 representations collected by GC (FUP-SEC-001) |
+-| **CLS-FIDO-002** | Relying Party Metadata (`rpId`, `rpIdHash`) & User Identity (`userName`, `userHandle`) | Module `:feature:fido2`, `:core:database` | `Private / Sensitive` (Identifying Association) | legacy common-domain `Passkey`, `PasskeyCredential`, `PublicKeyCredentialRpEntity`, `Ctap2ResponseBuilder`, `Ctap2ResetAuthenticatorHandler`, `ResetAuthenticatorUseCase`, `CredentialRepositoryImpl`, `PasskeyCredentialDao`, `RelyingPartyDao`, `RpId`, `UserConsentRecord`, `UserConsentRecordDao`, `UserConsentRecord.sq`, `GetUserConsentUseCase`, `EntityMappers`, `SearchableMetadataMigrationState`, `CredentialMetadataProtectionService`, `EncryptedMetadataService`, `SensitiveJsonFields`, `ErasableJsonBuffer`, `AesGcmEncryptedMetadataService`, `GetAssertionOptions`, `Fido2TransportService` (private/public authentication notification; SEC065-FIDO-NOTIF-001), `CborCodec` and `CborEncodingEngine`, `SensitiveTextEncodings`, `GetAssertionUseCase`, `Ctap2GetAssertionHandler`, `Ctap2GetAssertionHandlerTest` (synthetic descriptor and account projection owner), `Ctap2MakeCredentialHandler`, `PublicKeyCredentialUserEntity`, `MakeCredentialOptions`, `RegisterCredentialUseCase`, `AuthenticatorData`, `AttestationObject`, `MakeCredentialResult`, `RegistrationPromptViewModel`, `RegistrationPromptScreen` / `RegistrationPromptScreenTest` (registration consent UI boundary BND-UI-014), `AuthenticationPromptViewModel` / `AuthenticationPromptScreen` / `CredentialSelectionDialog` / `AuthenticationPromptScreenTest` (passkey chooser boundary BND-UI-006), `AuthenticationConsentStateOwnershipTest` (synthetic chooser-state owner), `CredentialMetadata`, `CredentialComponents.CredentialItem` / `CredentialDetailsScreen` (UI borrowers), `BiometricPromptComponent` (system/Compose prompt text), `RelyingPartyRepository`, `UserConsentRecordBehaviorTest`, `CredentialSummary (`fromText`/`fromRpId`/`copy`; staged owner transfer SEC065-CORE-055), CredentialSummaryApiPrivacyTest`, `GetUserConsentUseCaseTest`, `LeakCanaryMnemonicOwnerTest` (synthetic passkey/account fixture), HmacMetadataLookupTokenService, `CryptoUtilsTest` synthetic CBOR array owner, `AttestationStatementTest` synthetic byte-fixture owner, `AttestationObjectTest` synthetic model-fixture owner (SEC065-FIDO-028), `Ctap2AttestationStatementTest` synthetic statement-map fixture owner (SEC065-FIDO-029), `GetAssertionCandidateOwnershipTest` synthetic RP/candidate fixture owner (SEC065-FIDO-030), `Ctap2Fido21FlagsTest` synthetic CTAP2 request/AAGUID fixture owner (SEC065-FIDO-031); `CredentialManagementViewModelTest` (synthetic RP/user lifecycle owner); `DeleteAllCredentialsUseCase` and `DeleteAllCredentialsUseCaseTest` (optional RpId deletion selector; SEC065-FIDO-022)| `CharArray`, `ErasableCharBuffer` (in-flight parse/transfer), UTF-8 String (UI prompt display), 32-byte `rpIdHash` | Encrypted in event store; `rpId` and `rpIdHash` in SQLite projection; `userHandle` encrypted/protected | Strictly prohibited in Logcat, telemetry, and unscrubbed logs; operational logs record fixed event tags and non-identifying transport state only; RP/user text and locally derived credential-candidate and migration row counts are prohibited (SEC065-LOG-042/045) | Registration / authentication ceremony and stored credential lifecycle; the private authentication notification may contain rpId until dismissed/replaced, while its public version is fixed and redacted | JSON parsing and model transfer use erasable character owners (`CredentialMetadata`, `ErasableCharBuffer`); partially parsed fields erase on failure (T097), and searchable-metadata migration propagates cancellation while erasing borrowed row buffers and rolling back (SEC065-CTAP-014); UI ViewModel releases display references on dialog dismiss | Const. Principle I & VIII, TRD §7.2 | Feature-055 Security Review (2026-10-14), SEC065-DB-011 (2026-11-15), T065/T097 (2026-10-15..16); Feature-065 SEC065-CTAP-014 and SEC065-CORE-022/024 (2026-11-15); Feature-065 SEC065-CRYPTO-006 and SEC065-FIDO-BIOMETRIC-001 (2026-11-17); SEC065-CRYPTO-002 test-fixture follow-up (2026-11-17); SEC065-FIDO-027 (2026-11-17); SEC065-FIDO-028/029 (2026-11-17); SEC065-FIDO-030 (2026-11-17); SEC065-FIDO-031 (2026-11-17)| `Unresolved`: immutable Strings in UI composition tree and DB projection rely on GC; `PublicKeyCredentialUserEntity` exposes immutable projections while owning mutable ID/text and needs caller/alias lifecycle reconciliation; legacy `Passkey` retains immutable RP/user strings with caller-managed lifetime; full audit of identifying RP/user account strings in memory open (FUP-SEC-001; SEC065-CTAP-001/002) |
++| **CLS-FIDO-001** | Canonical Credential ID | Module `:core:domain`, `:feature:fido2`, `:core:database` | `Public Metadata` (Binding) | `CredentialId`, `generateSecureRandomBytes` (Android/iOS actuals), `AuthenticatorSelectionCriteria`, `PasskeyCredential`, `Ctap2ResponseBuilder, `Ctap2MakeCredentialHandler``, `Ctap2ResetAuthenticatorHandler`, `ResetAuthenticatorUseCase`, `CredentialRepositoryImpl`, `DeleteCredentialUseCase` and its synthetic `DeleteCredentialUseCaseTest` (SEC065-FIDO-022), `EntityMappers`, `PublicKeyDecoder`, `PublicKeyDecoderTest` (synthetic keypairs), `PasskeyCommand.Register`, `PasskeyEvent.Registered`, `PasskeyState`, `PasskeyDecider`, generic `PasskeyEvent` representations, `PasskeyAggregateServiceImpl`, `PasskeyEventStoreRepositoryImpl`, `PasskeySnapshotRepositoryImpl`, `SensitiveJsonFields`, `ErasableJsonBuffer`, CTAP2 request parser, `Ctap2GetAssertionHandler`, `Ctap2GetAssertionHandlerTest` (synthetic assertion response owners), `Fido2Repository`, `Fido2ServiceImpl`, `HmacSecretProcessor`, `PrfKeyDerivationTest` (synthetic credential ID), `LeakCanaryMnemonicOwnerTest` (synthetic passkey fixture), `UserConsentRecord`, `UserConsentRecordBehaviorTest`, `UserConsentRecordDao`, `UserConsentRecord.sq`, `GetUserConsentUseCase`, `CredentialSummaryApiPrivacyTest`, `CborCodec and `CborEncodingEngine`, `RegisterCredentialUseCase`, `AuthenticatorData`, `AttestationObject`, `MakeCredentialResult`, `CredentialManagementViewModel`, `CredentialListScreen`, `CredentialComponents.CredentialDetailsScreen` (UI borrower), `testCredentialIdFromLabel` (synthetic host-test fixture), `FidoBlePhysicalCorpusClientDeviceTest` (synthetic protocol corpus), ProductionAppProcessRestartTest (synthetic credential), `CryptoUtilsTest` synthetic CBOR array owner, `AttestationStatementTest` synthetic byte-fixture owner, `AttestationObjectTest` synthetic model-fixture owner (SEC065-FIDO-028), `Ctap2AttestationStatementTest` synthetic statement-map fixture owner (SEC065-FIDO-029), `GetAssertionCandidateOwnershipTest` synthetic RP/candidate fixture owner (SEC065-FIDO-030), `Ctap2Fido21FlagsTest` synthetic CTAP2 request/AAGUID fixture owner (SEC065-FIDO-031)| Base64URL string, canonical byte array | Persisted in SQLite `PasskeyCredential` table | Prohibited in general and unscrubbed logs; diagnostic logs emit fixed operation labels only (`PrivacyScrubbingLogWriter`); raw ID logging prohibited | Stored credential lifecycle | Generated/decoded temporary byte arrays clear after conversion, validation, comparison, response encoding, failed partial row hydration, failed event/snapshot field reconstruction, model terminal release, and command/event/state lifecycle termination (SEC065-CORE-010/011/014/015/016/017/018); credential removal notifications carry only CredentialId and fixed UI text (SEC065-CORE-012); generic CredentialId diagnostics use fixed redacted representations (SEC065-CORE-019). The legacy common-domain Passkey/PasskeyId model and caller-managed RP/user strings and credential-ID arrays were removed after production reachability review; immutable Base64URL values in projections/models and CTAP allow-lists remain GC-managed | Const. Principle II, TRD §7.2, BRD `FR-PASS-010` | Feature-055 Security Review (2026-10-14); Feature-065 SEC065-CORE-010/011/012/014/015/016/017/018/019/022 (2026-11-15); SEC065-CRYPTO-002 test-fixture follow-up (2026-11-17); SEC065-FIDO-027 (2026-11-17); SEC065-FIDO-028/029 (2026-11-17); SEC065-FIDO-030 (2026-11-17); SEC065-FIDO-031 (2026-11-17)| `Unresolved`: DB projection and CTAP request models retain immutable String/Base64 representations collected by GC (FUP-SEC-001) |
++| **CLS-FIDO-002** | Relying Party Metadata (`rpId`, `rpIdHash`) & User Identity (`userName`, `userHandle`) | Module `:feature:fido2`, `:core:database` | `Private / Sensitive` (Identifying Association) | `PasskeyCredential`, `PublicKeyCredentialRpEntity`, `Ctap2ResponseBuilder`, `Ctap2ResetAuthenticatorHandler`, `ResetAuthenticatorUseCase`, `CredentialRepositoryImpl`, `PasskeyCredentialDao`, `RelyingPartyDao`, `RpId`, `UserConsentRecord`, `UserConsentRecordDao`, `UserConsentRecord.sq`, `GetUserConsentUseCase`, `EntityMappers`, `SearchableMetadataMigrationState`, `CredentialMetadataProtectionService`, `EncryptedMetadataService`, `SensitiveJsonFields`, `ErasableJsonBuffer`, `AesGcmEncryptedMetadataService`, `GetAssertionOptions`, `Fido2TransportService` (private/public authentication notification; SEC065-FIDO-NOTIF-001), `CborCodec` and `CborEncodingEngine`, `SensitiveTextEncodings`, `GetAssertionUseCase`, `Ctap2GetAssertionHandler`, `Ctap2GetAssertionHandlerTest` (synthetic descriptor and account projection owner), `Ctap2MakeCredentialHandler`, `PublicKeyCredentialUserEntity`, `MakeCredentialOptions`, `RegisterCredentialUseCase`, `AuthenticatorData`, `AttestationObject`, `MakeCredentialResult`, `RegistrationPromptViewModel`, `RegistrationPromptScreen` / `RegistrationPromptScreenTest` (registration consent UI boundary BND-UI-014), `AuthenticationPromptViewModel` / `AuthenticationPromptScreen` / `CredentialSelectionDialog` / `AuthenticationPromptScreenTest` (passkey chooser boundary BND-UI-006), `AuthenticationConsentStateOwnershipTest` (synthetic chooser-state owner), `CredentialMetadata`, `CredentialComponents.CredentialItem` / `CredentialDetailsScreen` (UI borrowers), `BiometricPromptComponent` (system/Compose prompt text), `RelyingPartyRepository`, `UserConsentRecordBehaviorTest`, `CredentialSummary (`fromText`/`fromRpId`/`copy`; staged owner transfer SEC065-CORE-055), CredentialSummaryApiPrivacyTest`, `GetUserConsentUseCaseTest`, `LeakCanaryMnemonicOwnerTest` (synthetic passkey/account fixture), HmacMetadataLookupTokenService, `CryptoUtilsTest` synthetic CBOR array owner, `AttestationStatementTest` synthetic byte-fixture owner, `AttestationObjectTest` synthetic model-fixture owner (SEC065-FIDO-028), `Ctap2AttestationStatementTest` synthetic statement-map fixture owner (SEC065-FIDO-029), `GetAssertionCandidateOwnershipTest` synthetic RP/candidate fixture owner (SEC065-FIDO-030), `Ctap2Fido21FlagsTest` synthetic CTAP2 request/AAGUID fixture owner (SEC065-FIDO-031); `CredentialManagementViewModelTest` (synthetic RP/user lifecycle owner); `DeleteAllCredentialsUseCase` and `DeleteAllCredentialsUseCaseTest` (optional RpId deletion selector; SEC065-FIDO-022)| `CharArray`, `ErasableCharBuffer` (in-flight parse/transfer), UTF-8 String (UI prompt display), 32-byte `rpIdHash` | Encrypted in event store; `rpId` and `rpIdHash` in SQLite projection; `userHandle` encrypted/protected | Strictly prohibited in Logcat, telemetry, and unscrubbed logs; operational logs record fixed event tags and non-identifying transport state only; RP/user text and locally derived credential-candidate and migration row counts are prohibited (SEC065-LOG-042/045) | Registration / authentication ceremony and stored credential lifecycle; the private authentication notification may contain rpId until dismissed/replaced, while its public version is fixed and redacted | JSON parsing and model transfer use erasable character owners (`CredentialMetadata`, `ErasableCharBuffer`); partially parsed fields erase on failure (T097), and searchable-metadata migration propagates cancellation while erasing borrowed row buffers and rolling back (SEC065-CTAP-014); UI ViewModel releases display references on dialog dismiss | Const. Principle I & VIII, TRD §7.2 | Feature-055 Security Review (2026-10-14), SEC065-DB-011 (2026-11-15), T065/T097 (2026-10-15..16); Feature-065 SEC065-CTAP-014 and SEC065-CORE-022/024 (2026-11-15); Feature-065 SEC065-CRYPTO-006 and SEC065-FIDO-BIOMETRIC-001 (2026-11-17); SEC065-CRYPTO-002 test-fixture follow-up (2026-11-17); SEC065-FIDO-027 (2026-11-17); SEC065-FIDO-028/029 (2026-11-17); SEC065-FIDO-030 (2026-11-17); SEC065-FIDO-031 (2026-11-17)| `Unresolved`: immutable Strings in UI composition tree and DB projection rely on GC; `PublicKeyCredentialUserEntity` exposes immutable projections while owning mutable ID/text and needs caller/alias lifecycle reconciliation; legacy `Passkey` retains immutable RP/user strings with caller-managed lifetime; full audit of identifying RP/user account strings in memory open (FUP-SEC-001; SEC065-CTAP-001/002) |
+ | **CLS-FIDO-003** | Assertion Signature Counter | Module `:feature:fido2`, `:core:database` | `Internal Operational` | `CredentialRepository`, `GetAssertionUseCase`, `GetAssertionUseCaseTest`, event log | 32-bit unsigned integer | Persisted in event stream and projection table | Permitted in operational and diagnostic logs | Credential lifecycle | N/A (Non-secret counter) | Const. Principle IV, TRD §4.2 | Feature-055 Security Review (2026-10-14), T077 | None |
+-| **CLS-FIDO-004** | Paired Bluetooth Host Identity and Association Metadata (address, friendly name, device class, pairing/connection state) | Module `:feature:fido2` | `Private / Sensitive` (Device-identifying association) | `BluetoothHidTransportImpl`, `ProcessTransportSelection`, `Fido2Event.InteractionSuccessful`, `Fido2EventBus`, `PairedDeviceEventCoordinator`, `SavePairedDeviceUseCase`, `PairedDevice`, `PairedDeviceRepository`, `UpdateDeviceAliasUseCase`, `PairedDeviceRepositoryImpl`, `BluetoothHidCallbackCoordinator`, `BluetoothHidDeviceWrapper`, `FidoBleGattServer`, `AndroidFidoBleGattServerHost`, `NordicBleAdvertiserController`, `PairedDevicesViewModel`, `Fido2RegistrationNavGraph` (fixed edit-host route; selected address handed through screen-scoped ViewModel; SEC065-FIDO-NAV-ADDRESS-001), `FidoBlePhysicalCorpusClientDeviceTest` (bonded peer identity test) | Android address/name Strings, nullable device-class integer, and transient paired-device state/counts; SQLDelight `paired_device.mac_address`, `name`, `device_class` and `alias` | Successful interaction event flows through the app-scoped event bus to persistent paired-device row; production `Fido2Module` wires FIDO database through `EncryptedDriverFactory`/SQLite3MultipleCiphers | Prohibited in Logcat, telemetry, and crash diagnostics; emit fixed event labels and only reviewed non-identifying state; do not enumerate/log paired-device inventory counts | Active FIDO interaction and paired row until deletion; ViewModel replay expires after the five-second no-subscriber stop timeout; buffered removal events and pending-delete identifiers are released at ViewModel clear; selected editor address is retained in PairedDevicesViewModel only until explicit exit, screen disposal, or ViewModel clear; process recreation and heap behavior require review; immutable Strings, repository/database/native copies, backup and deleted-page lifetimes require review | No diagnostic copies; immutable event/model/row Strings are GC-managed; UI replay and buffered event references are bounded in `PairedDevicesViewModel`; editor selection StateFlow/Compose projection clear in app source; process recreation/heap, deletion, backup/OEM and residual DB/WAL behavior require runtime review | Const. Principle I & VIII, TRD §7.2 | Feature-065 source/schema trace (2026-11-15), SEC065-DB-005/LOG-048, SEC065-FIDO-005/019, SEC065-FIDO-NAV-ADDRESS-001, U-FIDO-PAIRED-HOST-EVENT-001, U-FIDO-PAIRED-NAVIGATION-ADDRESS-001, U-FIDO-PROCESS-TRANSPORT-SELECTION-001, U-FIDO-PROCESS-TRANSPORT-SELECTION-TEST-001, U-FIDO-BLE-GATT-LOG-048, U-FIDO-BLE-GATT-LOG-TEST-048, U-FIDO-BLE-GATT-HOST-LOG-025, U-FIDO-BLE-GATT-HOST-LOG-TEST-025 | `Unresolved`: source config uses the encrypted driver, but actual file format, key-provider copies, backup behavior, repository/native retention and deleted-row residue require device/runtime verification (SEC065-DB-005); UI replay bound is host-tested only, not heap-verified (SEC065-FIDO-005); navigation route no longer carries the address; selected editor StateFlow has host-tested terminal clearing, while Android lifecycle/process recreation/heap behavior remains unverified (SEC065-FIDO-NAV-ADDRESS-001) |
++| **CLS-FIDO-004** | Paired Bluetooth Host Identity and Association Metadata (address, friendly name, device class, pairing/connection state) | Module `:feature:fido2` | `Private / Sensitive` (Device-identifying association) | `BluetoothHidTransportImpl`, `ProcessTransportSelection`, `Fido2Event.InteractionSuccessful`, `Fido2EventBus`, `PairedDeviceEventCoordinator`, `SavePairedDeviceUseCase`, `PairedDevice`, `PairedDeviceRepository`, `UpdateDeviceAliasUseCase`, `PairedDeviceRepositoryImpl`, `BluetoothHidCallbackCoordinator`, `BluetoothHidDeviceWrapper`, `FidoBleGattServer`, `AndroidFidoBleGattServerHost`, `NordicBleAdvertiserController`, `PairedDevicesViewModel`, `Fido2RegistrationNavGraph` (fixed edit-host route; selected address handed through screen-scoped ViewModel; SEC065-FIDO-NAV-ADDRESS-001), `FidoBlePhysicalCorpusClientDeviceTest` (bonded peer identity test) | Android address/name Strings, nullable device-class integer, and transient paired-device state/counts; SQLDelight `paired_device.mac_address`, `name`, `device_class` and `alias` | Successful interaction event flows through the app-scoped event bus to persistent paired-device row; production `Fido2Module` wires FIDO database through `EncryptedDriverFactory`/SQLite3MultipleCiphers | Prohibited in Logcat, telemetry, and crash diagnostics; emit fixed event labels and only reviewed non-identifying state; do not enumerate/log paired-device inventory counts | Active FIDO interaction and paired row until deletion; ViewModel replay expires after the five-second no-subscriber stop timeout; buffered removal events and pending-delete identifiers are released at ViewModel clear; selected editor address is retained in PairedDevicesViewModel only until explicit exit, screen disposal, or ViewModel clear; process recreation and heap behavior require review; immutable Strings, repository/database/native copies, backup and deleted-page lifetimes require review | No diagnostic copies; immutable event/model/row Strings are GC-managed; UI replay and buffered event references are bounded in `PairedDevicesViewModel`; editor selection StateFlow/Compose projection clear in app source; process recreation/heap, deletion, backup/OEM and residual DB/WAL behavior require runtime review | Const. Principle I & VIII, TRD §7.2 | Feature-065 source/schema trace (2026-11-15), SEC065-DB-005/LOG-048, SEC065-FIDO-005/019, SEC065-FIDO-NAV-ADDRESS-001, U-FIDO-PAIRED-HOST-EVENT-001, U-FIDO-PAIRED-NAVIGATION-ADDRESS-001, U-FIDO-PROCESS-TRANSPORT-SELECTION-001, U-FIDO-PROCESS-TRANSPORT-SELECTION-TEST-001, U-FIDO-BLE-GATT-LOG-048, U-FIDO-BLE-GATT-LOG-TEST-048, U-FIDO-BLE-GATT-HOST-LOG-025, U-FIDO-BLE-GATT-HOST-LOG-TEST-025 | `Unresolved`: source config uses the encrypted driver, but actual file format, key-provider copies, backup behavior, repository/native retention and deleted-row residue require device/runtime verification (SEC065-DB-005); UI replay bound is host-tested only, not heap-verified (SEC065-FIDO-005); navigation route no longer carries the address; selected editor StateFlow has host-tested terminal clearing, while Android lifecycle/process recreation/heap behavior remains unverified (SEC065-FIDO-NAV-ADDRESS-001) |
+ | **CLS-FIDO-005** | CTAPHID Channel Identifier | Module `:feature:fido2` | `Private / Sensitive` (Session-correlation identifier) | `HidReportParser`, `HidChannelRegistry`, `CtapHidRequestOwner`, `BluetoothHidTransportImpl`, `CtapHidCommandDispatcher`, `U2fApduCommandHandler` | Four-byte, transport-assigned CTAPHID channel ID represented as a mutable byte array; internal session keys use a packed 32-bit integer instead of hex text | Runtime transport session only; do not persist in diagnostic output | Prohibited in Logcat, crash diagnostics and telemetry; retain only non-identifying command/length metadata | Active HID transport session and channel registration lifetime | Parser/request/registry keys no longer materialize channel hex Strings; parsed `CtapHidMessage.clearMemory()` clears its channel and payload arrays at owner termination | Const. Principle I & VIII, TRD §7.2 | Feature-065 current-source audit (2026-11-14), SEC065-LOG-034, SEC065-CTAP-015 | `Unresolved`: packed-key and terminal array cleanup pass host tests; immutable external copies, configured Android destination/retention and heap-root review remain open (T005/T006/T015/T029/T034/T035) |
+ | **CLS-FIDO-006** | Diagnostic Operation and Trace Correlation Identifiers | Module `:feature:fido2` | `Private / Sensitive` (Bounded diagnostic content) | `LatencyProfiler`, `BaselineMeasurements`, `Fido2OperationTraceContext`, `PerformanceTrace`, `CoroutineTraceLifecycle`, `AndroidLookupTraceEventSink`, `U2fApduCommandHandler` fixed diagnostic operations and its callers; test-only `AndroidSimulatedLatencyAssessmentTest`, `EmpiricalCalibrationDeviceTest`, `LowerOverheadControlExplorationDeviceTest`, `PerformanceTraceDeviceTest`, `FilteredMeasurementPilotDeviceTest`, and `TraceOverheadExplorationDeviceTest` | Direct timing output accepts a closed `LatencyOperation` enum and emits its fixed label. The settings-lookup trace separately carries a generated random process-session UUID, monotonic integer operation/lookup/segment cookies, thread IDs, booleans and fixed event/outcome labels; no user, RP, credential or request values are read. | Trace correlation values exist for one application process and its in-flight lookup; Kermit INFO events are routed to the configured diagnostic writers and can be retained in the bounded app-private rotating FIDO log. They are not credential identifiers and must not be reused as user/session identity. | Direct Android `Log.println` emits the enum's fixed label and bounded timing values. Lookup trace events emit only fixed labels and generated correlation metadata; Kermit configured destinations, file retention and release/device output remain to be verified. | Process-local operation/lookup lifetime; suspend-segment cookie ends after paired restore; process-session value ends with process | Close response timing entries on handoff/failure/cancellation/rejection/disposal; close coroutine correlation after terminal event and final segment restore. Avoid adding caller-controlled text or credential values to this trace path. | Const. Principle I & VIII, TRD §7.2 | Feature-065 current-source audit (2026-11-14/15), SEC065-LOG-035, SEC065-CORE-021, SEC065-LOG-046 | `Unresolved`: source inputs are bounded and mapped; configured destinations, diagnostic-file retention, device output and complete source inventory remain under T005/T029/T034/T035 |
+ | **CLS-FIDO-007** | CTAP `hmac-secret` salt input | Module `:feature:fido2` | `Private / Sensitive` (Cryptographic extension input) | `CborCodec.decodeSensitiveRequest`, `Ctap2GetAssertionHandler`, `GetAssertionOptions`, `PrfExtensionInput`, `HmacSecretProcessor`; test-only `PrfKeyDerivationTest` fixture owner| Nested CBOR byte string retained as mutable `ByteArray` | Request memory only; do not persist the input or derived output | Prohibited in Logcat, crash diagnostics, telemetry and user-visible errors | One GetAssertion request, including joined extension processing | Decoder transfers the byte owner into the request map; HMAC processor borrows it and clears per-block working copies; handler clears the decoded request map at terminal completion | Const. Principle I, TR-AUTH-031 | Feature-065 current-source audit (2026-11-14), SEC065-CTAP-007; SEC065-FIDO-007 follow-up (2026-11-17)| `Unresolved`: focused raw-CBOR regression confirms input survives active use and is zeroed at request cleanup; full request lifecycle, provider copies and heap-root review remain open (T009/T012/T015) |
+@@ -301,5 +301,5 @@ inally, including when collection fails partway through. Other consent-row consu
+ **2026-11-18 CLS-FIDO-002 deletion-selector reconciliation:** DeleteAllCredentialsUseCase and its synthetic test borrow only the optional RpId filter; their source-inventory categories no longer imply credential-ID ownership. Added both to the CLS-FIDO-002 owner register and linked the existing SEC065-FIDO-022 selector-owner evidence.
+ 
+ **2026-11-18 T039 UI owner synchronization:** The CLS-FIDO-002 owner list now names the registration consent screen/test under BND-UI-014 and the authentication chooser ViewModel, screen, dialog and synthetic test under BND-UI-006. These boundary usages are source-mapped; the chooser has no confirmed production state constructor, and Compose/system renderer release remains unverified. T039 remains open for broader field-to-owner review.
+-
++
+ **Bidirectional register-inventory check (2026-11-20, partial):** Reconciled all classification and boundary IDs referenced by the current source-inventory.json (640 usages, candidate revision) against this register and platform-text-boundaries.md. Every inventory-referenced CLS-*/BND-* ID resolves to a register entry; no inventory usage references an unregistered ID. One register-defined row, **CLS-VAULT-004 Exact-Match Search Tokens**, has no inventory usage rows: source inspection found no vault search-token producer (core/database/Vault.sq declares no token/index columns and eature/vault contains no token/index code). For candidate 3b, the row is explicitly retained as a dormant policy classification for a future exact-match index; source review found no active producer, consumer, persisted representation, or owner outcome to assess. Any future producer must add candidate inventory usages and owner/terminal evidence before implementation. This dormant policy row is not an active data flow. BND-* coverage is fully bidirectional.

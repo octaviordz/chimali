@@ -1981,3 +1981,14 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Limitations:** Attribution only; synthetic model and JSON coverage does not establish all metadata fields/sinks, real credentials, performance thresholds, production R8/signing, heap/provider, or persistent-storage behavior. Prior rows remain Unresolved.
 - **Status:** Crosswalk verifier Passed; independent reviewer assessment Pending.
 - **Artifact link:** `evidence/t168-performance-metadata-crosswalk-9972d843-20261208/`.
+
+### T168 candidate 9972 full independent-review packet — 2026-12-08
+
+- **Requirement:** T168; candidate-specific independent security review of the 348-row owner inventory and six removed legacy Passkey usages.
+- **Scope:** Full review wrapper with refreshed candidate inventory and blank response template; links the exact capture/comparison and removal proof in the sealed focused sibling packet and validates eight candidate-bound evidence supplements.
+- **Revision:** Candidate `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`; capture `e61b16ac-2fe0-45f9-8a40-47d6dd4c3166`.
+- **Named procedure:** Run `verify-packet.py`; reviewer returns completed 348-row CSV, separate six-row removal response, findings/disposition and checksums in a sibling directory.
+- **Expected / observed:** Exact source inventory contains 725 retained files / 631 usages; 348 reviewer rows are blank and candidate hash-bound; all six deleted usage IDs are mapped separately. Capture/comparison, prior packet and all eight supplement verifiers passed.
+- **Date:** 2026-12-08.
+- **Limitations:** Review remains pending; prior d441834 dispositions are not automatic approval of 9972. Comparison remains transformed-target-only, promotion-ineligible, publication Pending and integration Unverified. T168 remains open.
+- **Artifact link:** `evidence/t168-candidate-9972d843-20261208/` and `evidence/t168-reviewer-follow-up-9972d843-20261208.md`.

@@ -1,5 +1,13 @@
 # T168 handoff — latest checkpoint (2026-12-08)
 
+## Candidate 9972d843 review packet prepared
+
+- Current T168 source candidate: `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`; trusted capture `e61b16ac-2fe0-45f9-8a40-47d6dd4c3166`; trusted harness `72d7c2a363a380a006cbf4a086602cdb9892bfe6` / tree `324b3a72d6701e425d8b827b458e393de64abfd4`.
+- Prepared the full 348-row independent review wrapper at `evidence/t168-candidate-9972d843-20261208/`. It contains a refreshed source inventory, candidate-hash-bound blank response CSV, reviewer instructions, summary, verifier, and checksums. The exact capture/comparison and six-row legacy Passkey removal addendum remain sealed in the sibling `evidence/t168-passkey-removal-review-candidate-9972d843-20261208/`; the wrapper references them without duplicating evidence.
+- The new verifier passed: candidate/source hashes, 348 blank review rows, 725 retained source files / 631 active usages, six removal rows, prior d441834 packet, the capture/comparison packet, all eight 9972-bound supplements, and packet hashes. The candidate deletion leaves three affected rows in the 348-row response; all six removed inventory usages must also be completed in the separate removal template.
+- d441834 reviewer return is verified but is prior-candidate context only (195 Accepted with limitations / 153 Unresolved, overall Pending). It does not disposition candidate 9972. Candidate-specific independent review is now the next required action. T168 remains unchecked/open; comparison is transformed-target-only, promotion-ineligible, publication Pending, integration Unverified.
+- Reviewer navigation: `evidence/t168-reviewer-follow-up-9972d843-20261208.md`. Do not modify the blank templates or sealed evidence. After reviewer return, verify the response against this packet and its exact identities before updating row dispositions.
+
 ## Candidate d441834 refreshed capture and review packet
 
 - Active implementation checkout: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`, HEAD `d44183459dc63d8c4cd18a3cccf344f592f0bcea`, tree `0b677241f27a84057192422cd27ea73495840807`. The source candidate is frozen; the new review packet is currently uncommitted/untracked under `specs/065-security-secret-cleanup/evidence/t168-candidate-d441834-20261208/`.
