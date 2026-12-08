@@ -10,7 +10,8 @@
   "cohort": {
     "usage_ids": [
       "U-VAULT-LIST-LIFECYCLE-001",
-      "U-VAULT-LIST-LIFECYCLE-ANDROID-TEST-001"
+      "U-VAULT-LIST-LIFECYCLE-ANDROID-TEST-001",
+      "U-VAULT-NAV-OWNER-TEST-001"
     ],
     "source_path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/navigation/VaultOwnershipNavigationTest.kt",
     "source_sha256": "e7db1c2180a8168e0f2271b50f72db3e12edcdb0df99e38d24cf70be19308bb4",
@@ -26,7 +27,16 @@
       "CREDIT_CARD",
       "NOTE"
     ],
-    "target_case_count": 3
+    "target_case_count": 3,
+    "covered_methods": [
+      "backgroundingErasesListBuffersAndForegroundReloadsActiveItems",
+      "backgroundingDiscardsEditorDraftAndReturnsToReloadedList",
+      "discardReloadsOriginalDetailsAndCustomFields",
+      "failedSaveRetainsDraftAndRetryReopensUpdatedDetails",
+      "systemBackDiscardReloadsOriginalDetails",
+      "disposingGraphWhileSavingSuppressesLateCompletion",
+      "restoredEditorReturnsToListWithoutRestoringPlaintextDraft"
+    ]
   },
   "device": {
     "serial": "2ac6876",

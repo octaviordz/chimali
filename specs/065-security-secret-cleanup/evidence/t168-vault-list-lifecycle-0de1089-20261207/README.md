@@ -10,7 +10,7 @@ The target test retains references to the loaded item's title `CharArray`, paylo
 
 ## Scope and review request
 
-This is candidate-bound Android lifecycle evidence for `U-VAULT-LIST-LIFECYCLE-ANDROID-TEST-001` and can inform review of the `VaultNavGraph` lifecycle owner row `U-VAULT-LIST-LIFECYCLE-001`. Please reassess those rows with the limitations below. This supplement records no reviewer disposition.
+This is candidate-bound Android evidence for `U-VAULT-LIST-LIFECYCLE-ANDROID-TEST-001`, `U-VAULT-LIST-LIFECYCLE-001`, and the broader `U-VAULT-NAV-OWNER-TEST-001`. The full 21-case class covers background list cleanup/reload, editor draft discard, discard/reload details, failed-save retry, system-back discard, graph disposal during save, and saved-state restoration for each synthetic entry type. Please reassess these rows with the limitations below. This supplement records no reviewer disposition.
 
 The result covers one physical API 29 device. It does not establish production database persistence, API 35/OEM behavior, process-death or force-stop cleanup, heap retention, production R8/signing, clipboard behavior, native/provider/OS storage erasure, or WAL/physical-media erasure.
 

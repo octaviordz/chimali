@@ -13,7 +13,7 @@
 
 - Ran the exact-candidate `VaultOwnershipNavigationTest` class on physical Mi A2/API 29. The parameterized suite completed 21 tests / 0 failures / 0 ignored. `backgroundingErasesListBuffersAndForegroundReloadsActiveItems` started and finished for PASSWORD, CREDIT_CARD, and NOTE.
 - Source is bound to candidate `0de10891578078bb1f527f825dcfa5c97d3b78af` / tree `1a6f7faf618622be1eddb57a4f1a0a307ff0ef37`. Test uses in-memory synthetic storage, deterministic test key material and a fake clipboard service. No physical clipboard operation occurred.
-- Supplement: `evidence/t168-vault-list-lifecycle-0de1089-20261207/`; verifier passes. It requests reassessment of `U-VAULT-LIST-LIFECYCLE-ANDROID-TEST-001` and `U-VAULT-LIST-LIFECYCLE-001`. The reviewer owns disposition; no sealed packet fields were edited. API 29 only; process-death, production persistence, heap, and release erasure claims remain open.
+- Supplement: `evidence/t168-vault-list-lifecycle-0de1089-20261207/`; verifier passes. It requests reassessment of `U-VAULT-LIST-LIFECYCLE-ANDROID-TEST-001`, `U-VAULT-LIST-LIFECYCLE-001`, and `U-VAULT-NAV-OWNER-TEST-001`; the verifier confirms all seven test methods ran for PASSWORD, CREDIT_CARD, and NOTE. The reviewer owns disposition; no sealed packet fields were edited. API 29 only; process-death, production persistence, heap, and release erasure claims remain open.
 - The first method-filtered Gradle attempt ran zero tests and was not counted as evidence. The retained final run used a class filter; focused `TestRunner` events are recorded in the supplement.
 
 ## Candidate 0de1089
