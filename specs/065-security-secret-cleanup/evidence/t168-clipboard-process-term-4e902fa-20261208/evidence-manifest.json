@@ -1,0 +1,52 @@
+{
+  "schema": "chimali.t168.clipboard-process-termination.v1",
+  "candidate": {
+    "commit": "4e902fa7e168c87d4f01d97676a8c1945df53cc4",
+    "tree": "a25fff5b1122a3a607828ce9516a097e4ea65c10"
+  },
+  "build": {
+    "command": "gradlew.bat -PchimaliClipboardAudit=true :app:assembleClipboardAudit :app:assembleClipboardAuditAndroidTest --no-configuration-cache",
+    "gradle": "9.6.0",
+    "androidGradlePlugin": "9.5.1",
+    "targetApkSha256": "bc5b867470ce80f6e86431aa47124a5300b2cb72fdb1108b7547c7c1a0c4a13f",
+    "observerTestApkSha256": "c1a35295fcf9dd3bd0e48067ec65768ca67c368c542dedd70dac02e4c8b30d6a",
+    "mergedObserverManifest": "merged-observer-manifest.xml",
+    "mergedObserverManifestSha256": "c013392bfbbcb87960f2f73d07ed31fa115e5f87cc637d6c8f6c6635b43b68d2"
+  },
+  "sourceBindings": [
+    { "path": "app/src/clipboardAudit/java/com/chimali/security/ClipboardTargetCopyActivity.kt", "sha256": "069d80cabe960d3d7c5db795bfd74e4138291169eb0231899c562ddb25d0ee66" },
+    { "path": "app/src/androidTestClipboardAudit/AndroidManifest.xml", "sha256": "d1b2b16bbfe977230f4a86f3e7546a6a2c07a5b17fe52cc5742ced6f15235a50" },
+    { "path": "app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java", "sha256": "acd092ba8fb10c85044f437af9315ee51908e06f0b82c687f27f67b2ac4af699" },
+    { "path": "app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt", "sha256": "28ee68d4e452171803b50b4a68357279c2f1a9a13409514bb43e652763a877f2" },
+    { "path": "tools/security/run-clipboard-observation.ps1", "sha256": "4ecc99055baac26a1bfa4b0d6ae3ec45ac394691a8c3d3603e10e895a6e5dd7f" }
+  ],
+  "device": {
+    "model": "Xiaomi Mi A2",
+    "androidRelease": "10",
+    "apiLevel": 29,
+    "adbSerial": "2ac6876",
+    "buildFingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys"
+  },
+  "run": {
+    "runId": "t168-4e902fa-api29-process-term-20261208",
+    "receipt": "api29-mi-a2/clipboard-observation.json",
+    "receiptSha256": "f5286c4b448d6683e541d699177057125c507a9e0cb83282dcc27ea450a07e2e",
+    "case": "process-termination",
+    "scheduledDeadlineObserved": true,
+    "timingVerification": "Verified",
+    "classification": "marker-match",
+    "sensitiveFlag": true,
+    "terminalOutcomeStatus": "NoTerminalOutcomeObserved",
+    "syntheticMarkerCleanupStatus": "verified-absent-after-clear-request",
+    "targetProcessKilled": true,
+    "targetBackgroundConfirmed": true,
+    "syntheticOnly": true,
+    "clipboardTextIncluded": false
+  },
+  "cleanup": {
+    "targetPackage": "com.chimali.clipboardaudit",
+    "observerPackage": "com.chimali.clipboardaudit.test",
+    "bothPackagesUninstalled": true,
+    "packageAbsenceVerified": true
+  }
+}
