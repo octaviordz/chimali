@@ -1,0 +1,1 @@
+Verified 4 supplemental mappings for candidate d4418345 / capture d2175280-e3fd-4a37-af7d-72d67084169b; both sealed JUnit reports retain their expected counters.
