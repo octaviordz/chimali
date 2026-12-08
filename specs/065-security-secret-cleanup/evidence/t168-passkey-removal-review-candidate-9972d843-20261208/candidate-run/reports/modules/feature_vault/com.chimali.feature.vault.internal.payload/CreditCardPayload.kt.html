@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CreditCardPayload.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">vault</a> &gt; <a href="index.source.html" class="el_package">com.chimali.feature.vault.internal.payload</a> &gt; <span class="el_source">CreditCardPayload.kt</span></div><h1>CreditCardPayload.kt</h1><pre class="source lang-java linenums">package com.chimali.feature.vault.internal.payload
+
+/** FR-VAULT-026: owns its arrays; copies transfer independent ownership. */
+<span class="pc" id="L4">class CreditCardPayload(</span>
+<span class="fc" id="L5">    val title: CharArray,</span>
+<span class="fc" id="L6">    val cardholderName: CharArray,</span>
+<span class="fc" id="L7">    val cardNumber: CharArray,</span>
+<span class="fc" id="L8">    val expirationDate: CharArray,</span>
+<span class="fc" id="L9">    val cvv: CharArray,</span>
+<span class="pc" id="L10">    val notes: CharArray? = null,</span>
+<span class="pc" id="L11">    val customFields: List&lt;CustomField&gt;? = null,</span>
+<span class="nc" id="L12">) : SensitivePayload {</span>
+    // Legacy UI boundary; callers must not treat String adapters as erasure guarantees.
+<span class="fc" id="L14">    constructor(</span>
+        title: String,
+        cardholderName: CharArray,
+        cardNumber: CharArray,
+        expirationDate: String,
+        cvv: CharArray,
+<span class="fc" id="L20">        notes: CharArray? = null,</span>
+<span class="fc" id="L21">        customFields: List&lt;CustomField&gt;? = null,</span>
+<span class="fc" id="L22">    ) : this(title.toCharArray(), cardholderName, cardNumber, expirationDate.toCharArray(), cvv, notes, customFields)</span>
+
+    override fun clearMemory() {
+<span class="fc" id="L25">        title.fill('\u0000')</span>
+<span class="fc" id="L26">        cardholderName.fill('\u0000')</span>
+<span class="fc" id="L27">        cardNumber.fill('\u0000')</span>
+<span class="fc" id="L28">        expirationDate.fill('\u0000')</span>
+<span class="fc" id="L29">        cvv.fill('\u0000')</span>
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        notes?.fill('\u0000')</span>
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        customFields?.forEach { it.clearMemory() }</span>
+<span class="fc" id="L32">    }</span>
+
+    fun copyForEditing(): CreditCardPayload =
+<span class="fc" id="L35">        copy(</span>
+<span class="fc" id="L36">            title = title.copyOf(),</span>
+<span class="fc" id="L37">            cardholderName = cardholderName.copyOf(),</span>
+<span class="fc" id="L38">            cardNumber = cardNumber.copyOf(),</span>
+<span class="fc" id="L39">            expirationDate = expirationDate.copyOf(),</span>
+<span class="fc" id="L40">            cvv = cvv.copyOf(),</span>
+<span class="pc bpc" id="L41" title="1 of 2 branches missed.">            notes = notes?.copyOf(),</span>
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">            customFields = customFields?.map { it.copyForEditing() },</span>
+<span class="fc" id="L43">        )</span>
+
+    /** Default arrays and nested fields are copied; explicitly supplied owners transfer to the result. */
+<span class="fc" id="L46">    fun copy(</span>
+<span class="fc" id="L47">        title: CharArray = this.title.copyOf(),</span>
+<span class="fc" id="L48">        cardholderName: CharArray = this.cardholderName.copyOf(),</span>
+<span class="fc" id="L49">        cardNumber: CharArray = this.cardNumber.copyOf(),</span>
+<span class="fc" id="L50">        expirationDate: CharArray = this.expirationDate.copyOf(),</span>
+<span class="fc" id="L51">        cvv: CharArray = this.cvv.copyOf(),</span>
+<span class="pc bpc" id="L52" title="1 of 2 branches missed.">        notes: CharArray? = this.notes?.copyOf(),</span>
+<span class="pc bpc" id="L53" title="1 of 2 branches missed.">        customFields: List&lt;CustomField&gt;? = this.customFields?.map { it.copyForEditing() },</span>
+    ): CreditCardPayload =
+<span class="fc" id="L55">        CreditCardPayload(title, cardholderName, cardNumber, expirationDate, cvv, notes, customFields)</span>
+
+<span class="fc" id="L57">    override fun toString(): String = &quot;CreditCardPayload([redacted])&quot;</span>
+
+    override fun equals(other: Any?): Boolean {
+<span class="fc bfc" id="L60" title="All 2 branches covered.">        if (this === other) return true</span>
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">        if (other !is CreditCardPayload) return false</span>
+<span class="nc bnc" id="L62" title="All 2 branches missed.">        if (!title.contentEquals(other.title)) return false</span>
+<span class="nc bnc" id="L63" title="All 2 branches missed.">        if (!cardholderName.contentEquals(other.cardholderName)) return false</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">        if (!cardNumber.contentEquals(other.cardNumber)) return false</span>
+<span class="nc bnc" id="L65" title="All 2 branches missed.">        if (!expirationDate.contentEquals(other.expirationDate)) return false</span>
+<span class="nc bnc" id="L66" title="All 2 branches missed.">        if (!cvv.contentEquals(other.cvv)) return false</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">        if (!notes.contentEquals(other.notes)) return false</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        if (customFields != other.customFields) return false</span>
+<span class="nc" id="L69">        return true</span>
+    }
+
+    override fun hashCode(): Int {
+<span class="nc" id="L73">        var result = 1</span>
+<span class="nc" id="L74">        result = 31 * result + title.contentHashCode()</span>
+<span class="nc" id="L75">        result = 31 * result + cardholderName.contentHashCode()</span>
+<span class="nc" id="L76">        result = 31 * result + cardNumber.contentHashCode()</span>
+<span class="nc" id="L77">        result = 31 * result + expirationDate.contentHashCode()</span>
+<span class="nc" id="L78">        result = 31 * result + cvv.contentHashCode()</span>
+<span class="nc" id="L79">        result = 31 * result + notes.contentHashCode()</span>
+<span class="nc bnc" id="L80" title="All 2 branches missed.">        result = 31 * result + (customFields?.hashCode() ?: 0)</span>
+<span class="nc" id="L81">        return result</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

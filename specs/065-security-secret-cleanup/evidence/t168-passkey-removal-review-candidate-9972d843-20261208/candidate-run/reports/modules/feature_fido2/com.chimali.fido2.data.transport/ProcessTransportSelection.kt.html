@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProcessTransportSelection.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.data.transport</a> &gt; <span class="el_source">ProcessTransportSelection.kt</span></div><h1>ProcessTransportSelection.kt</h1><pre class="source lang-java linenums">@file:Suppress(&quot;SwallowedException&quot;)
+
+package com.chimali.fido2.data.transport
+
+import android.bluetooth.BluetoothAdapter
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.content.ContextCompat
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import com.chimali.fido2.domain.repository.BluetoothTransportMode
+import com.chimali.fido2.domain.repository.Fido2SettingsRepository
+import com.chimali.fido2.domain.repository.ProcessTransportState
+import com.chimali.fido2.domain.repository.TransportAvailability
+import com.chimali.fido2.domain.repository.TransportPreferenceResult
+import com.chimali.fido2.domain.repository.TransportUnavailableReason
+import java.io.IOException
+import java.util.concurrent.TimeoutException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+
+/**
+ * Result of the non-initializing platform capability check.
+ */
+@Req(&quot;FR-BT-SEL-050&quot;, &quot;TR-BT-SEL-020&quot;)
+sealed interface CapabilityCheckResult {
+    data object Supported : CapabilityCheckResult
+
+    data object Unknown : CapabilityCheckResult
+
+    data object Unsupported : CapabilityCheckResult
+
+    data object PermissionRequired : CapabilityCheckResult
+
+    data object BluetoothOff : CapabilityCheckResult
+}
+
+/**
+ * Checks platform capability signals without initializing Bluetooth or transports.
+ */
+@Req(&quot;FR-BT-SEL-050&quot;, &quot;TR-BT-SEL-020&quot;)
+interface BluetoothCapabilityChecker {
+    fun checkCapability(mode: BluetoothTransportMode): CapabilityCheckResult
+}
+
+/**
+ * Default Android implementation using system signals without initializing transports.
+ */
+<span class="nc" id="L61">@Req(&quot;FR-BT-SEL-050&quot;, &quot;TR-BT-SEL-020&quot;)</span>
+<span class="nc" id="L62">class AndroidBluetoothCapabilityChecker(</span>
+<span class="nc" id="L63">    private val context: Context,</span>
+) : BluetoothCapabilityChecker {
+    override fun checkCapability(mode: BluetoothTransportMode): CapabilityCheckResult {
+<span class="nc bnc" id="L66" title="All 2 branches missed.">        val adapter = BluetoothAdapter.getDefaultAdapter() ?: return CapabilityCheckResult.Unsupported</span>
+
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.S) {</span>
+<span class="nc" id="L69">            val hasConnect =</span>
+<span class="nc bnc" id="L70" title="All 2 branches missed.">                ContextCompat.checkSelfPermission(</span>
+<span class="nc" id="L71">                    context,</span>
+<span class="nc" id="L72">                    android.Manifest.permission.BLUETOOTH_CONNECT,</span>
+                ) == PackageManager.PERMISSION_GRANTED
+<span class="nc" id="L74">            val hasAdvertise =</span>
+<span class="nc bnc" id="L75" title="All 2 branches missed.">                ContextCompat.checkSelfPermission(</span>
+<span class="nc" id="L76">                    context,</span>
+<span class="nc" id="L77">                    android.Manifest.permission.BLUETOOTH_ADVERTISE,</span>
+                ) == PackageManager.PERMISSION_GRANTED
+<span class="nc bnc" id="L79" title="All 4 branches missed.">            if (!hasConnect || !hasAdvertise) {</span>
+<span class="nc" id="L80">                return CapabilityCheckResult.PermissionRequired</span>
+            }
+        }
+
+<span class="nc bnc" id="L84" title="All 2 branches missed.">        if (!adapter.isEnabled) {</span>
+<span class="nc" id="L85">            return CapabilityCheckResult.BluetoothOff</span>
+        }
+
+<span class="nc bnc" id="L88" title="All 2 branches missed.">        if (mode == BluetoothTransportMode.FIDO_BLE) {</span>
+<span class="nc" id="L89">            val hasLe = context.packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">            if (!hasLe) {</span>
+<span class="nc" id="L91">                return CapabilityCheckResult.Unsupported</span>
+            }
+<span class="nc bnc" id="L93" title="All 2 branches missed.">            if (!adapter.isMultipleAdvertisementSupported) {</span>
+<span class="nc" id="L94">                return CapabilityCheckResult.Unknown</span>
+            }
+<span class="nc" id="L96">            return CapabilityCheckResult.Supported</span>
+        }
+
+        // Android exposes no public, non-initializing signal for whether an OEM
+        // Bluetooth stack provides the HID_DEVICE profile service. Generic Bluetooth
+        // hardware is insufficient evidence (for example, Mi/API29 can fail to bind
+        // the profile). Defer that determination to the selected transport's activation.
+<span class="nc" id="L103">        return classicHidCapabilityForApi(Build.VERSION.SDK_INT)</span>
+    }
+}
+
+internal fun classicHidCapabilityForApi(apiLevel: Int): CapabilityCheckResult =
+<span class="fc bfc" id="L108" title="All 2 branches covered.">    if (apiLevel &lt; Build.VERSION_CODES.P) CapabilityCheckResult.Unsupported else CapabilityCheckResult.Unknown</span>
+
+/**
+ * Process-scoped controller and single gated handle for FIDO2 transport selection.
+ */
+<span class="fc" id="L113">@Req(&quot;FR-BT-SEL-030&quot;, &quot;FR-BT-SEL-040&quot;, &quot;FR-BT-SEL-050&quot;, &quot;TR-BT-SEL-020&quot;, &quot;TR-BT-SEL-030&quot;)</span>
+<span class="fc" id="L114">class ProcessTransportSelection(</span>
+<span class="fc" id="L115">    private val settingsRepository: Fido2SettingsRepository,</span>
+<span class="fc" id="L116">    private val capabilityChecker: BluetoothCapabilityChecker,</span>
+<span class="fc" id="L117">    private val bleTransportFactory: () -&gt; Fido2Transport,</span>
+<span class="fc" id="L118">    private val classicTransportFactory: () -&gt; Fido2Transport,</span>
+<span class="fc" id="L119">    private val coroutineScope: CoroutineScope,</span>
+<span class="fc" id="L120">    private val snapshotTimeoutMs: Long = 5000L,</span>
+<span class="fc" id="L121">    private val activationTimeoutMs: Long = 5000L,</span>
+<span class="fc" id="L122">) : Fido2Transport {</span>
+    private val _state =
+<span class="fc" id="L124">        MutableStateFlow(</span>
+<span class="fc" id="L125">            ProcessTransportState(</span>
+<span class="fc" id="L126">                processChoice = null,</span>
+<span class="fc" id="L127">                availability = TransportAvailability.Loading,</span>
+            ),
+        )
+<span class="fc" id="L130">    val state: StateFlow&lt;ProcessTransportState&gt; = _state.asStateFlow()</span>
+
+<span class="fc" id="L132">    private val _connectionState = MutableStateFlow&lt;Fido2ConnectionState&gt;(Fido2ConnectionState.Idle)</span>
+<span class="fc" id="L133">    override val connectionState: StateFlow&lt;Fido2ConnectionState&gt; = _connectionState.asStateFlow()</span>
+
+<span class="fc" id="L135">    private val snapshotMutex = Mutex()</span>
+    private var snapshotDeferred: CompletableDeferred&lt;BluetoothTransportMode?&gt;? = null
+
+<span class="fc" id="L138">    private val activationMutex = Mutex()</span>
+    private var activeTransport: Fido2Transport? = null
+    private var activationDeferred: CompletableDeferred&lt;Result&lt;Unit&gt;&gt;? = null
+    private var connectionStateJob: kotlinx.coroutines.Job? = null
+
+    /** Starts the snapshot asynchronously with a 5s deadline. */
+    fun startSnapshot() {
+<span class="fc" id="L145">        coroutineScope.launch {</span>
+<span class="fc" id="L146">            resolveSnapshot()</span>
+<span class="fc" id="L147">        }</span>
+<span class="fc" id="L148">    }</span>
+
+    private suspend fun resolveSnapshot(): BluetoothTransportMode? {
+<span class="fc" id="L151">        var isSnapshotOwner = false</span>
+<span class="fc" id="L152">        val existingDeferred =</span>
+<span class="fc" id="L153">            snapshotMutex.withLock {</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">                if (_state.value.processChoice != null) {</span>
+<span class="fc" id="L155">                    return _state.value.processChoice</span>
+                }
+<span class="fc" id="L157">                val existing = snapshotDeferred</span>
+<span class="pc bpc" id="L158" title="1 of 2 branches missed.">                if (existing != null) {</span>
+<span class="nc" id="L159">                    existing</span>
+                } else {
+<span class="fc" id="L161">                    isSnapshotOwner = true</span>
+<span class="fc" id="L162">                    val deferred = CompletableDeferred&lt;BluetoothTransportMode?&gt;()</span>
+<span class="fc" id="L163">                    snapshotDeferred = deferred</span>
+<span class="fc" id="L164">                    deferred</span>
+<span class="fc" id="L165">                }</span>
+            }
+
+<span class="pc bpc" id="L168" title="1 of 2 branches missed.">        if (!isSnapshotOwner) {</span>
+<span class="nc" id="L169">            return existingDeferred.await()</span>
+        }
+
+<span class="fc" id="L172">        val snapshotCompleted =</span>
+<span class="pc" id="L173">            try {</span>
+<span class="fc" id="L174">                withTimeoutOrNull(snapshotTimeoutMs) {</span>
+<span class="fc" id="L175">                    try {</span>
+<span class="fc" id="L176">                        when (val result = settingsRepository.getTransportPreference()) {</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">                            is TransportPreferenceResult.Success -&gt; {</span>
+<span class="fc" id="L178">                                val mode = result.preference.mode</span>
+<span class="fc" id="L179">                                _state.value = _state.value.copy(processChoice = mode)</span>
+
+<span class="fc" id="L181">                                when (capabilityChecker.checkCapability(mode)) {</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">                                    CapabilityCheckResult.Supported,</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">                                    CapabilityCheckResult.Unknown,</span>
+                                    -&gt; {
+<span class="fc" id="L185">                                        _state.value =</span>
+<span class="fc" id="L186">                                            _state.value.copy(availability = TransportAvailability.SelectedNotStarted)</span>
+                                    }
+<span class="fc bfc" id="L188" title="All 2 branches covered.">                                    CapabilityCheckResult.Unsupported -&gt; {</span>
+<span class="fc" id="L189">                                        _state.value =</span>
+<span class="fc" id="L190">                                            _state.value.copy(</span>
+                                                availability =
+<span class="fc" id="L192">                                                    TransportAvailability.Unavailable(</span>
+<span class="fc" id="L193">                                                        TransportUnavailableReason.Unsupported,</span>
+                                                    ),
+                                            )
+                                    }
+<span class="fc bfc" id="L197" title="All 2 branches covered.">                                    CapabilityCheckResult.PermissionRequired -&gt; {</span>
+<span class="fc" id="L198">                                        _state.value =</span>
+<span class="fc" id="L199">                                            _state.value.copy(</span>
+                                                availability =
+<span class="fc" id="L201">                                                    TransportAvailability.Unavailable(</span>
+<span class="fc" id="L202">                                                        TransportUnavailableReason.PermissionRequired,</span>
+                                                    ),
+                                            )
+                                    }
+<span class="fc" id="L206">                                    CapabilityCheckResult.BluetoothOff -&gt; {</span>
+<span class="fc" id="L207">                                        _state.value =</span>
+<span class="fc" id="L208">                                            _state.value.copy(</span>
+                                                availability =
+<span class="fc" id="L210">                                                    TransportAvailability.Unavailable(</span>
+<span class="fc" id="L211">                                                        TransportUnavailableReason.BluetoothOff,</span>
+                                                    ),
+                                            )
+                                    }
+                                }
+<span class="fc" id="L216">                                existingDeferred.complete(mode)</span>
+                            }
+<span class="fc bfc" id="L218" title="All 2 branches covered.">                            is TransportPreferenceResult.InvalidPreference -&gt; {</span>
+<span class="fc" id="L219">                                _state.value =</span>
+<span class="fc" id="L220">                                    _state.value.copy(</span>
+                                        availability =
+<span class="fc" id="L222">                                            TransportAvailability.Unavailable(</span>
+<span class="fc" id="L223">                                                TransportUnavailableReason.InvalidPreference,</span>
+                                            ),
+                                    )
+<span class="fc" id="L226">                                existingDeferred.complete(null)</span>
+                            }
+<span class="fc" id="L228">                            is TransportPreferenceResult.ReadError -&gt; {</span>
+<span class="fc" id="L229">                                _state.value =</span>
+<span class="fc" id="L230">                                    _state.value.copy(</span>
+                                        availability =
+<span class="fc" id="L232">                                            TransportAvailability.Unavailable(</span>
+<span class="fc" id="L233">                                                TransportUnavailableReason.PreferenceReadFailed,</span>
+                                            ),
+                                    )
+<span class="fc" id="L236">                                existingDeferred.complete(null)</span>
+                            }
+                        }
+<span class="fc" id="L239">                    } catch (e: IOException) {</span>
+<span class="fc" id="L240">                        Logger.e { &quot;ProcessTransportSelection: Unable to read saved transport preference&quot; }</span>
+<span class="fc" id="L241">                        _state.value =</span>
+<span class="fc" id="L242">                            _state.value.copy(</span>
+                                availability =
+<span class="fc" id="L244">                                    TransportAvailability.Unavailable(</span>
+<span class="fc" id="L245">                                        TransportUnavailableReason.PreferenceReadFailed,</span>
+                                    ),
+                            )
+<span class="pc bpc" id="L248" title="1 of 2 branches missed.">                        existingDeferred.complete(null)</span>
+<span class="fc" id="L249">                    }</span>
+                }
+<span class="nc" id="L251">            } catch (cancellation: CancellationException) {</span>
+<span class="nc" id="L252">                existingDeferred.complete(null)</span>
+<span class="nc" id="L253">                throw cancellation</span>
+            }
+<span class="pc bpc" id="L255" title="1 of 4 branches missed.">        if (snapshotCompleted == null &amp;&amp; !existingDeferred.isCompleted) {</span>
+<span class="fc" id="L256">            Logger.w { &quot;ProcessTransportSelection: Initial preference snapshot timed out&quot; }</span>
+<span class="fc" id="L257">            _state.value =</span>
+<span class="fc" id="L258">                _state.value.copy(</span>
+                    availability =
+<span class="fc" id="L260">                        TransportAvailability.Unavailable(</span>
+<span class="fc" id="L261">                            TransportUnavailableReason.InitializationTimeout,</span>
+                        ),
+                )
+<span class="fc" id="L264">            existingDeferred.complete(null)</span>
+        }
+
+<span class="fc" id="L267">        return existingDeferred.await()</span>
+    }
+
+    /** Retries snapshot only if processChoice is not yet frozen. */
+    fun retrySnapshot() {
+<span class="fc bfc" id="L272" title="All 2 branches covered.">        if (_state.value.processChoice != null) return</span>
+<span class="fc" id="L273">        snapshotDeferred = null</span>
+<span class="fc" id="L274">        _state.value =</span>
+<span class="fc" id="L275">            ProcessTransportState(</span>
+<span class="fc" id="L276">                processChoice = null,</span>
+<span class="fc" id="L277">                availability = TransportAvailability.Loading,</span>
+            )
+<span class="fc" id="L279">        startSnapshot()</span>
+<span class="fc" id="L280">    }</span>
+
+    /** Retries activation for the same frozen choice. */
+    fun retryActivation() {
+<span class="fc bfc" id="L284" title="All 2 branches covered.">        val choice = _state.value.processChoice ?: return</span>
+<span class="fc" id="L285">        when (capabilityChecker.checkCapability(choice)) {</span>
+<span class="fc bfc" id="L286" title="All 2 branches covered.">            CapabilityCheckResult.Supported,</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">            CapabilityCheckResult.Unknown,</span>
+            -&gt; {
+<span class="fc" id="L289">                _state.value = _state.value.copy(availability = TransportAvailability.SelectedNotStarted)</span>
+            }
+<span class="fc bfc" id="L291" title="All 2 branches covered.">            CapabilityCheckResult.Unsupported -&gt; {</span>
+<span class="fc" id="L292">                _state.value =</span>
+<span class="fc" id="L293">                    _state.value.copy(</span>
+<span class="fc" id="L294">                        availability = TransportAvailability.Unavailable(TransportUnavailableReason.Unsupported),</span>
+                    )
+            }
+<span class="pc bpc" id="L297" title="1 of 2 branches missed.">            CapabilityCheckResult.PermissionRequired -&gt; {</span>
+<span class="fc" id="L298">                _state.value =</span>
+<span class="fc" id="L299">                    _state.value.copy(</span>
+                        availability =
+<span class="fc" id="L301">                            TransportAvailability.Unavailable(TransportUnavailableReason.PermissionRequired),</span>
+                    )
+            }
+<span class="nc" id="L304">            CapabilityCheckResult.BluetoothOff -&gt; {</span>
+<span class="nc" id="L305">                _state.value =</span>
+<span class="nc" id="L306">                    _state.value.copy(</span>
+<span class="nc" id="L307">                        availability = TransportAvailability.Unavailable(TransportUnavailableReason.BluetoothOff),</span>
+                    )
+            }
+        }
+<span class="fc" id="L311">    }</span>
+
+    // This boundary normalizes exceptions from platform transport factories into a stable startup result.
+    @Suppress(&quot;TooGenericExceptionCaught&quot;)
+<span class="fc" id="L315">    override suspend fun connect(): Result&lt;Unit&gt; {</span>
+<span class="fc bfc" id="L316" title="All 4 branches covered.">        if (_state.value.processChoice == null &amp;&amp; _state.value.availability is TransportAvailability.Loading) {</span>
+<span class="fc" id="L317">            resolveSnapshot()</span>
+        }
+
+<span class="fc" id="L320">        val choice = _state.value.processChoice</span>
+<span class="fc bfc" id="L321" title="All 2 branches covered.">        if (choice == null) {</span>
+<span class="fc" id="L322">            val reason =</span>
+<span class="fc" id="L323">                when (val avail = _state.value.availability) {</span>
+<span class="pc bpc" id="L324" title="1 of 2 branches missed.">                    is TransportAvailability.Unavailable -&gt; avail.reason</span>
+<span class="nc" id="L325">                    else -&gt; TransportUnavailableReason.StartupFailed</span>
+                }
+<span class="fc" id="L327">            return Result.failure(IllegalStateException(&quot;No transport selected or available: $reason&quot;))</span>
+        }
+
+<span class="fc" id="L330">        when (val avail = _state.value.availability) {</span>
+<span class="pc bpc" id="L331" title="1 of 2 branches missed.">            is TransportAvailability.Ready -&gt; return Result.success(Unit)</span>
+<span class="fc bfc" id="L332" title="All 2 branches covered.">            is TransportAvailability.Unavailable -&gt; {</span>
+<span class="fc" id="L333">                return Result.failure(IllegalStateException(&quot;Selected transport is unavailable: ${avail.reason}&quot;))</span>
+            }
+<span class="pc bpc" id="L335" title="1 of 2 branches missed.">            is TransportAvailability.Loading,</span>
+<span class="fc bfc" id="L336" title="All 2 branches covered.">            is TransportAvailability.SelectedNotStarted,</span>
+<span class="fc" id="L337">            is TransportAvailability.Starting,</span>
+            -&gt; {
+                // Proceed to activation
+            }
+        }
+
+<span class="fc" id="L343">        var isAttemptOwner = false</span>
+<span class="fc" id="L344">        val currentAttempt =</span>
+<span class="fc" id="L345">            activationMutex.withLock {</span>
+<span class="pc bpc" id="L346" title="1 of 2 branches missed.">                if (_state.value.availability is TransportAvailability.Ready) {</span>
+<span class="nc" id="L347">                    return Result.success(Unit)</span>
+                }
+<span class="fc" id="L349">                val existing = activationDeferred</span>
+<span class="fc bfc" id="L350" title="All 2 branches covered.">                if (existing != null) {</span>
+<span class="fc" id="L351">                    existing</span>
+                } else {
+<span class="fc" id="L353">                    isAttemptOwner = true</span>
+<span class="fc" id="L354">                    val deferred = CompletableDeferred&lt;Result&lt;Unit&gt;&gt;()</span>
+<span class="fc" id="L355">                    activationDeferred = deferred</span>
+<span class="fc" id="L356">                    _state.value = _state.value.copy(availability = TransportAvailability.Starting)</span>
+<span class="fc" id="L357">                    deferred</span>
+<span class="fc" id="L358">                }</span>
+            }
+
+<span class="fc bfc" id="L361" title="All 2 branches covered.">        if (!isAttemptOwner) {</span>
+<span class="fc" id="L362">            return currentAttempt.await()</span>
+        }
+
+<span class="fc" id="L365">        var transportInstance: Fido2Transport? = null</span>
+<span class="fc" id="L366">        try {</span>
+<span class="fc" id="L367">            val result =</span>
+<span class="fc" id="L368">                withTimeoutOrNull(activationTimeoutMs) {</span>
+<span class="fc" id="L369">                    val transport =</span>
+<span class="fc bfc" id="L370" title="All 2 branches covered.">                        when (choice) {</span>
+<span class="fc" id="L371">                            BluetoothTransportMode.FIDO_BLE -&gt; bleTransportFactory()</span>
+<span class="fc" id="L372">                            BluetoothTransportMode.CLASSIC_HID -&gt; classicTransportFactory()</span>
+                        }
+<span class="fc" id="L374">                    transportInstance = transport</span>
+<span class="fc" id="L375">                    activeTransport = transport</span>
+
+<span class="fc" id="L377">                    val connResult = transport.connect()</span>
+<span class="fc bfc" id="L378" title="All 2 branches covered.">                    if (connResult.isSuccess) {</span>
+<span class="fc" id="L379">                        _state.value = _state.value.copy(availability = TransportAvailability.Ready)</span>
+<span class="fc" id="L380">                        _connectionState.value = transport.connectionState.value</span>
+<span class="pc bpc" id="L381" title="1 of 2 branches missed.">                        connectionStateJob?.cancel()</span>
+<span class="fc" id="L382">                        connectionStateJob =</span>
+<span class="fc" id="L383">                            coroutineScope.launch {</span>
+<span class="fc" id="L384">                                transport.connectionState.collectLatest { state -&gt;</span>
+<span class="fc" id="L385">                                    _connectionState.value = state</span>
+<span class="fc" id="L386">                                }</span>
+                            }
+<span class="fc" id="L388">                        Result.success(Unit)</span>
+                    } else {
+<span class="fc" id="L390">                        activeTransport = null</span>
+<span class="fc" id="L391">                        _state.value =</span>
+<span class="fc" id="L392">                            _state.value.copy(</span>
+                                availability =
+<span class="fc" id="L394">                                    TransportAvailability.Unavailable(</span>
+<span class="fc" id="L395">                                        TransportUnavailableReason.StartupFailed,</span>
+                                    ),
+                            )
+<span class="fc" id="L398">                        connResult</span>
+<span class="fc" id="L399">                    }</span>
+                }
+<span class="fc bfc" id="L401" title="All 2 branches covered.">            if (result != null) {</span>
+<span class="fc bfc" id="L402" title="All 2 branches covered.">                if (result.isFailure) {</span>
+<span class="pc bpc" id="L403" title="1 of 2 branches missed.">                    transportInstance?.let { transport -&gt; disconnectAfterFailedActivation(transport) }</span>
+<span class="fc" id="L404">                    activeTransport = null</span>
+                }
+<span class="fc" id="L406">                currentAttempt.complete(result)</span>
+<span class="fc" id="L407">                return result</span>
+            }
+<span class="fc" id="L409">            val timeout = TimeoutException(&quot;Selected transport startup exceeded $activationTimeoutMs ms&quot;)</span>
+<span class="fc" id="L410">            Logger.w { &quot;ProcessTransportSelection: Selected transport startup timed out&quot; }</span>
+<span class="fc" id="L411">            _state.value =</span>
+<span class="fc" id="L412">                _state.value.copy(</span>
+                    availability =
+<span class="fc" id="L414">                        TransportAvailability.Unavailable(</span>
+<span class="fc" id="L415">                            TransportUnavailableReason.InitializationTimeout,</span>
+                        ),
+                )
+<span class="pc bpc" id="L418" title="1 of 2 branches missed.">            transportInstance?.let { transport -&gt; disconnectAfterFailedActivation(transport) }</span>
+<span class="fc" id="L419">            activeTransport = null</span>
+<span class="fc" id="L420">            val failure = Result.failure&lt;Unit&gt;(timeout)</span>
+<span class="fc" id="L421">            currentAttempt.complete(failure)</span>
+<span class="fc" id="L422">            return failure</span>
+<span class="fc" id="L423">        } catch (e: CancellationException) {</span>
+<span class="pc bpc" id="L424" title="1 of 2 branches missed.">            transportInstance?.let { transport -&gt; disconnectAfterFailedActivation(transport) }</span>
+<span class="fc" id="L425">            activeTransport = null</span>
+<span class="fc" id="L426">            _state.value = _state.value.copy(availability = TransportAvailability.SelectedNotStarted)</span>
+<span class="fc" id="L427">            _connectionState.value = Fido2ConnectionState.Idle</span>
+<span class="fc" id="L428">            currentAttempt.complete(Result.failure(e))</span>
+<span class="fc" id="L429">            throw e</span>
+<span class="fc" id="L430">        } catch (e: Exception) {</span>
+<span class="fc" id="L431">            Logger.e { &quot;ProcessTransportSelection: Selected transport failed to start&quot; }</span>
+<span class="fc" id="L432">            _state.value =</span>
+<span class="fc" id="L433">                _state.value.copy(</span>
+                    availability =
+<span class="fc" id="L435">                        TransportAvailability.Unavailable(</span>
+<span class="fc" id="L436">                            TransportUnavailableReason.StartupFailed,</span>
+                        ),
+                )
+<span class="pc bpc" id="L439" title="1 of 2 branches missed.">            transportInstance?.let { transport -&gt; disconnectAfterFailedActivation(transport) }</span>
+<span class="fc" id="L440">            activeTransport = null</span>
+<span class="fc" id="L441">            val failure = Result.failure&lt;Unit&gt;(e)</span>
+<span class="fc" id="L442">            currentAttempt.complete(failure)</span>
+<span class="fc" id="L443">            return failure</span>
+        } finally {
+<span class="fc" id="L445">            withContext(NonCancellable) {</span>
+<span class="fc" id="L446">                activationMutex.withLock {</span>
+<span class="pc bpc" id="L447" title="1 of 2 branches missed.">                    if (activationDeferred === currentAttempt) {</span>
+<span class="fc" id="L448">                        activationDeferred = null</span>
+                    }
+<span class="fc" id="L450">                }</span>
+<span class="fc" id="L451">            }</span>
+        }
+    }
+
+    /** Cleanup is best-effort and non-cancellable so it cannot strand shared activation waiters. */
+    @Suppress(&quot;TooGenericExceptionCaught&quot;)
+    private suspend fun disconnectAfterFailedActivation(transport: Fido2Transport) {
+<span class="fc" id="L458">        withContext(NonCancellable) {</span>
+<span class="fc" id="L459">            try {</span>
+<span class="pc bpc" id="L460" title="1 of 2 branches missed.">                transport.disconnect().onFailure { failure -&gt;</span>
+<span class="nc" id="L461">                    Logger.e { &quot;ProcessTransportSelection: Transport cleanup reported failure&quot; }</span>
+<span class="nc" id="L462">                }</span>
+<span class="fc" id="L463">            } catch (failure: Exception) {</span>
+<span class="fc" id="L464">                Logger.e { &quot;ProcessTransportSelection: Transport cleanup threw during activation failure&quot; }</span>
+<span class="fc" id="L465">            }</span>
+        }
+<span class="fc" id="L467">    }</span>
+
+    override suspend fun connectDevice(macAddress: String): Result&lt;Unit&gt; {
+<span class="fc bfc" id="L470" title="All 4 branches covered.">        if (_state.value.processChoice == null &amp;&amp; _state.value.availability is TransportAvailability.Loading) {</span>
+<span class="fc" id="L471">            resolveSnapshot()</span>
+        }
+
+<span class="fc" id="L474">        val choice = _state.value.processChoice</span>
+<span class="fc bfc" id="L475" title="All 2 branches covered.">        if (choice == BluetoothTransportMode.FIDO_BLE) {</span>
+<span class="fc" id="L476">            return Result.failure(UnsupportedOutboundConnectionException())</span>
+        }
+
+<span class="fc" id="L479">        val conn = connect()</span>
+<span class="fc bfc" id="L480" title="All 2 branches covered.">        if (conn.isFailure) return conn</span>
+
+<span class="fc" id="L482">        val transport =</span>
+<span class="pc bpc" id="L483" title="1 of 2 branches missed.">            activeTransport</span>
+<span class="nc" id="L484">                ?: return Result.failure(IllegalStateException(&quot;Classic transport not active&quot;))</span>
+<span class="fc" id="L485">        return transport.connectDevice(macAddress)</span>
+    }
+
+    override suspend fun disconnect(): Result&lt;Unit&gt; {
+<span class="fc bfc" id="L489" title="All 2 branches covered.">        connectionStateJob?.cancel()</span>
+<span class="fc" id="L490">        connectionStateJob = null</span>
+<span class="fc bfc" id="L491" title="All 2 branches covered.">        val transport = activeTransport ?: return Result.success(Unit)</span>
+<span class="fc" id="L492">        val result = transport.disconnect()</span>
+<span class="fc" id="L493">        activeTransport = null</span>
+<span class="pc bpc" id="L494" title="1 of 2 branches missed.">        if (_state.value.availability is TransportAvailability.Ready) {</span>
+<span class="fc" id="L495">            _state.value = _state.value.copy(availability = TransportAvailability.SelectedNotStarted)</span>
+        }
+<span class="fc" id="L497">        _connectionState.value = Fido2ConnectionState.Idle</span>
+<span class="fc" id="L498">        return result</span>
+    }
+
+    /** Releases internal listeners and resources. */
+    fun close() {
+<span class="fc bfc" id="L503" title="All 2 branches covered.">        connectionStateJob?.cancel()</span>
+<span class="fc" id="L504">        connectionStateJob = null</span>
+<span class="fc" id="L505">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

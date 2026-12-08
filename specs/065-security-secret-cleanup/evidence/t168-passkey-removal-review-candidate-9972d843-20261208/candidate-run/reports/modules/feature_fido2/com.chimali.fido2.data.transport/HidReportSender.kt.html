@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HidReportSender.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.data.transport</a> &gt; <span class="el_source">HidReportSender.kt</span></div><h1>HidReportSender.kt</h1><pre class="source lang-java linenums">@file:Suppress(&quot;SwallowedException&quot;)
+
+package com.chimali.fido2.data.transport
+
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+
+/** Owns bounded outgoing HID packet queues and serializes driver access across session replacement. */
+<span class="fc" id="L20">@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)</span>
+<span class="fc" id="L21">internal class HidReportSender(</span>
+<span class="fc" id="L22">    private val scope: CoroutineScope,</span>
+<span class="fc" id="L23">    private val dispatcher: () -&gt; CoroutineDispatcher,</span>
+<span class="fc" id="L24">    private val sessionGeneration: () -&gt; Long,</span>
+<span class="fc" id="L25">    private val sendReport: suspend (ByteArray, Long) -&gt; Boolean,</span>
+<span class="fc" id="L26">    private val reportAccepted: (ByteArray, Boolean) -&gt; Unit,</span>
+<span class="fc" id="L27">    private val reportPaceDelayMillis: Long,</span>
+) {
+<span class="fc" id="L29">    private data class QueuedPacket(</span>
+<span class="fc" id="L30">        val payload: ByteArray,</span>
+<span class="fc" id="L31">        val reportOwner: ByteArray? = null,</span>
+<span class="fc" id="L32">        val sent: CompletableDeferred&lt;Boolean&gt;? = null,</span>
+<span class="fc" id="L33">        val generation: Long,</span>
+<span class="fc" id="L34">        val ownerJob: Job? = null,</span>
+<span class="fc" id="L35">    )</span>
+
+<span class="fc" id="L37">    private data class Session(</span>
+<span class="fc" id="L38">        val generation: Long,</span>
+<span class="fc" id="L39">        val channel: Channel&lt;QueuedPacket&gt;,</span>
+    )
+
+<span class="fc" id="L42">    private val lock = Any()</span>
+<span class="fc" id="L43">    private val driverLock = Mutex()</span>
+    private var session: Session? = null
+    private var senderJob: Job? = null
+
+    /** Replaces the queue with a new host-session owner; previous cleanup remains queue-local. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L49">    fun start(generation: Long = sessionGeneration()) {</span>
+<span class="fc" id="L50">        val (next, previous, previousJob) =</span>
+<span class="pc" id="L51">            synchronized(lock) {</span>
+<span class="pc bpc" id="L52" title="2 of 6 branches missed.">                if (session?.generation == generation) return</span>
+<span class="fc" id="L53">                val next =</span>
+<span class="fc" id="L54">                    Session(</span>
+<span class="fc" id="L55">                        generation = generation,</span>
+<span class="fc" id="L56">                        channel = Channel(capacity = QUEUE_CAPACITY, onUndeliveredElement = ::dispose),</span>
+                    )
+<span class="fc" id="L58">                val oldSession = session</span>
+<span class="fc" id="L59">                val oldJob = senderJob</span>
+<span class="fc" id="L60">                session = next</span>
+<span class="fc" id="L61">                senderJob = null</span>
+<span class="fc" id="L62">                Triple(next, oldSession, oldJob)</span>
+            }
+<span class="fc bfc" id="L64" title="All 2 branches covered.">        previousJob?.cancel()</span>
+<span class="fc bfc" id="L65" title="All 4 branches covered.">        previous?.channel?.cancel()</span>
+
+<span class="fc" id="L67">        val job =</span>
+<span class="fc" id="L68">            scope.launch(dispatcher()) {</span>
+<span class="fc" id="L69">                driverLock.withLock {</span>
+<span class="fc" id="L70">                    try {</span>
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">                        for (packet in next.channel) sendOne(packet)</span>
+                    } finally {
+<span class="fc" id="L73">                        discardQueued(next)</span>
+                    }
+<span class="nc" id="L75">                }</span>
+<span class="nc" id="L76">            }</span>
+<span class="fc" id="L77">        synchronized(lock) {</span>
+<span class="pc bpc" id="L78" title="1 of 2 branches missed.">            if (session === next) {</span>
+<span class="fc" id="L79">                senderJob = job</span>
+            } else {
+<span class="nc" id="L81">                job.cancel()</span>
+            }
+<span class="fc" id="L83">        }</span>
+<span class="fc" id="L84">    }</span>
+
+    /** Detaches the current queue before cancellation, so future sessions cannot inherit it. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L88">    fun stop(expectedGeneration: Long? = null) {</span>
+<span class="fc" id="L89">        val (oldSession, oldJob) =</span>
+<span class="fc" id="L90">            synchronized(lock) {</span>
+<span class="pc bpc" id="L91" title="1 of 8 branches missed.">                if (expectedGeneration != null &amp;&amp; session?.generation != expectedGeneration) return</span>
+<span class="fc" id="L92">                val oldSession = session</span>
+<span class="fc" id="L93">                val oldJob = senderJob</span>
+<span class="fc" id="L94">                session = null</span>
+<span class="fc" id="L95">                senderJob = null</span>
+<span class="fc" id="L96">                oldSession to oldJob</span>
+            }
+<span class="fc bfc" id="L98" title="All 2 branches covered.">        oldJob?.cancel()</span>
+<span class="fc bfc" id="L99" title="All 4 branches covered.">        oldSession?.channel?.cancel()</span>
+<span class="fc" id="L100">    }</span>
+
+    /** Copies and consumes each caller packet, admitting only into the current bounded queue. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L104">    fun enqueue(</span>
+        packets: List&lt;ByteArray&gt;,
+<span class="fc" id="L106">        expectedGeneration: Long = sessionGeneration(),</span>
+    ) {
+<span class="fc bfc" id="L108" title="All 2 branches covered.">        for (packet in packets) {</span>
+<span class="fc" id="L109">            val owned = packet.copyOf()</span>
+<span class="fc" id="L110">            val current = synchronized(lock) { session }</span>
+<span class="fc" id="L111">            val result =</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">                if (current == null ||</span>
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">                    current.generation != expectedGeneration ||</span>
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">                    sessionGeneration() != expectedGeneration</span>
+                ) {
+<span class="fc" id="L116">                    null</span>
+                } else {
+<span class="fc" id="L118">                    current.channel.trySend(QueuedPacket(owned, generation = expectedGeneration))</span>
+                }
+<span class="fc" id="L120">            packet.fill(0)</span>
+<span class="pc bpc" id="L121" title="1 of 4 branches missed.">            if (result == null || result.isFailure) {</span>
+<span class="fc" id="L122">                reportAccepted(owned, false)</span>
+<span class="fc" id="L123">                Logger.w { &quot;No active HID sender or its bounded queue is full; dropping packet&quot; }</span>
+<span class="fc" id="L124">                owned.fill(0)</span>
+            }
+        }
+<span class="fc" id="L127">    }</span>
+
+    /** Transfers an isolated packet copy and waits for driver handoff within the request session. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    suspend fun enqueueAndAwait(
+        packets: List&lt;ByteArray&gt;,
+        expectedGeneration: Long,
+    ): Boolean {
+<span class="fc" id="L135">        var allReportsAccepted = true</span>
+<span class="fc" id="L136">        val current =</span>
+<span class="fc" id="L137">            synchronized(lock) {</span>
+<span class="pc bpc" id="L138" title="4 of 8 branches missed.">                session?.takeIf { it.generation == expectedGeneration &amp;&amp; sessionGeneration() == expectedGeneration }</span>
+            }
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">        if (current == null) {</span>
+<span class="nc" id="L141">            packets.forEach { reportAccepted(it, false) }</span>
+<span class="nc" id="L142">            return false</span>
+        }
+<span class="fc" id="L144">        var transferredCount = 0</span>
+<span class="fc" id="L145">        try {</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">            for (packet in packets) {</span>
+<span class="fc" id="L147">                currentCoroutineContext().ensureActive()</span>
+<span class="fc" id="L148">                val sent = CompletableDeferred&lt;Boolean&gt;()</span>
+<span class="fc" id="L149">                val owned = packet.copyOf()</span>
+<span class="fc" id="L150">                var transferred = false</span>
+<span class="fc" id="L151">                try {</span>
+<span class="fc" id="L152">                    current.channel.send(</span>
+<span class="fc" id="L153">                        QueuedPacket(</span>
+<span class="fc" id="L154">                            payload = owned,</span>
+<span class="fc" id="L155">                            reportOwner = packet,</span>
+<span class="fc" id="L156">                            sent = sent,</span>
+<span class="fc" id="L157">                            generation = expectedGeneration,</span>
+<span class="fc" id="L158">                            ownerJob = currentCoroutineContext()[Job],</span>
+                        ),
+                    )
+<span class="fc" id="L161">                    transferred = true</span>
+<span class="fc" id="L162">                    transferredCount++</span>
+<span class="fc bfc" id="L163" title="All 2 branches covered.">                    if (!sent.await()) allReportsAccepted = false</span>
+                } finally {
+<span class="pc bpc" id="L165" title="1 of 2 branches missed.">                    if (!transferred) {</span>
+<span class="nc" id="L166">                        owned.fill(0)</span>
+<span class="nc" id="L167">                        reportAccepted(packet, false)</span>
+                    }
+                }
+            }
+<span class="fc bfc" id="L171" title="All 2 branches covered.">            return allReportsAccepted</span>
+        } finally {
+            // A caller can be cancelled between reports. Remove any not-yet-transferred
+            // response owners from correlation tables instead of retaining response bytes.
+<span class="pc" id="L175">            packets.drop(transferredCount).forEach { reportAccepted(it, false) }</span>
+        }
+    }
+
+    @Suppress(&quot;TooGenericExceptionCaught&quot;)
+    private suspend fun sendOne(packet: QueuedPacket) {
+<span class="fc" id="L181">        try {</span>
+<span class="pc bpc" id="L182" title="1 of 8 branches missed.">            if (packet.generation != sessionGeneration() || packet.ownerJob?.isActive == false) {</span>
+<span class="pc bpc" id="L183" title="1 of 2 branches missed.">                packet.reportOwner?.let { reportAccepted(it, false) }</span>
+<span class="pc bpc" id="L184" title="1 of 2 branches missed.">                packet.sent?.complete(false)</span>
+<span class="fc" id="L185">                return</span>
+            }
+<span class="fc" id="L187">            val accepted = sendReport(packet.payload, packet.generation)</span>
+<span class="fc bfc" id="L188" title="All 4 branches covered.">            reportAccepted(packet.reportOwner ?: packet.payload, accepted)</span>
+<span class="fc bfc" id="L189" title="All 2 branches covered.">            if (!accepted) Logger.w { &quot;sendReport returned false — host may have disconnected&quot; }</span>
+<span class="fc bfc" id="L190" title="All 4 branches covered.">            packet.sent?.complete(accepted)</span>
+<span class="fc" id="L191">        } catch (cancellation: kotlinx.coroutines.CancellationException) {</span>
+<span class="pc bpc" id="L192" title="1 of 2 branches missed.">            packet.reportOwner?.let { reportAccepted(it, false) }</span>
+<span class="pc bpc" id="L193" title="1 of 2 branches missed.">            packet.sent?.complete(false)</span>
+<span class="fc" id="L194">            throw cancellation</span>
+<span class="fc" id="L195">        } catch (failure: Exception) {</span>
+<span class="pc bpc" id="L196" title="1 of 2 branches missed.">            reportAccepted(packet.reportOwner ?: packet.payload, false)</span>
+<span class="pc bpc" id="L197" title="1 of 2 branches missed.">            packet.sent?.complete(false)</span>
+<span class="fc" id="L198">            Logger.e { &quot;Failed to send HID report&quot; }</span>
+        } finally {
+<span class="fc" id="L200">            packet.payload.fill(0)</span>
+        }
+<span class="fc" id="L202">        delay(reportPaceDelayMillis)</span>
+<span class="fc" id="L203">    }</span>
+
+    private fun discardQueued(owner: Session) {
+<span class="fc" id="L206">        while (true) {</span>
+<span class="pc bpc" id="L207" title="1 of 2 branches missed.">            val packet = owner.channel.tryReceive().getOrNull() ?: break</span>
+<span class="nc" id="L208">            dispose(packet)</span>
+        }
+<span class="fc" id="L210">    }</span>
+
+    private fun dispose(packet: QueuedPacket) {
+<span class="pc bpc" id="L213" title="1 of 2 branches missed.">        packet.reportOwner?.let { reportAccepted(it, false) }</span>
+<span class="fc" id="L214">        packet.payload.fill(0)</span>
+<span class="pc bpc" id="L215" title="1 of 2 branches missed.">        packet.sent?.complete(false)</span>
+<span class="fc" id="L216">    }</span>
+
+    private companion object {
+        const val QUEUE_CAPACITY = 256
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

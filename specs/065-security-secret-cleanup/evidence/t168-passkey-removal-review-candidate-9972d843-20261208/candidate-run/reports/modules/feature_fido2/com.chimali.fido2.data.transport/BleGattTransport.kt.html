@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BleGattTransport.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.data.transport</a> &gt; <span class="el_source">BleGattTransport.kt</span></div><h1>BleGattTransport.kt</h1><pre class="source lang-java linenums">@file:Suppress(&quot;SwallowedException&quot;, &quot;UnusedParameter&quot;)
+
+package com.chimali.fido2.data.transport
+
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothGatt
+import android.bluetooth.BluetoothGattCharacteristic
+import android.bluetooth.BluetoothProfile
+import co.touchlab.kermit.Logger
+import com.chimali.core.common.annotation.Req
+import java.util.UUID
+import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+
+/**
+ * Controller abstraction for starting and stopping BLE advertising.
+ */
+@Req(&quot;FR-BLE-010&quot;, &quot;TR-BLE-010&quot;)
+interface BleAdvertiserController {
+<span class="pc" id="L34">    suspend fun startAdvertising(</span>
+        serviceUuid: UUID,
+<span class="pc" id="L36">        onUnexpectedFailure: (Throwable) -&gt; Unit = {},</span>
+<span class="nc" id="L37">    ): Result&lt;Unit&gt;</span>
+
+    fun stopAdvertising()
+
+    /** Stops Bluetooth state observation after the transport is disconnected. */
+<span class="fc" id="L42">    fun stopObservingAdapterState() = Unit</span>
+}
+
+/**
+ * Concrete FIDO BLE GATT Transport implementing [Fido2Transport].
+ */
+<span class="fc" id="L48">@Req(&quot;FR-BLE-010&quot;, &quot;FR-BLE-050&quot;, &quot;FR-BLE-060&quot;, &quot;FR-BLE-080&quot;, &quot;TR-BLE-010&quot;, &quot;TR-BLE-020&quot;, &quot;TR-BLE-030&quot;)</span>
+<span class="fc" id="L49">class BleGattTransport(</span>
+<span class="fc" id="L50">    private val rawCtapOperation: RawCtapOperation,</span>
+<span class="pc" id="L51">    val sessionOwner: BleSessionOwner = BleSessionOwner(),</span>
+<span class="fc" id="L52">    private val advertiserController: BleAdvertiserController,</span>
+<span class="fc" id="L53">    private val responseSender: GattResponseSender,</span>
+<span class="fc" id="L54">    private val coroutineScope: CoroutineScope,</span>
+<span class="fc" id="L55">    private val gattServerHost: BleGattServerHost? = null,</span>
+<span class="fc" id="L56">    private val deviceLookup: (String) -&gt; BluetoothDevice? = { address -&gt;</span>
+<span class="nc" id="L57">        try {</span>
+<span class="nc" id="L58">            android.bluetooth.BluetoothAdapter</span>
+<span class="nc" id="L59">                .getDefaultAdapter()</span>
+<span class="nc bnc" id="L60" title="All 2 branches missed.">                ?.getRemoteDevice(address)</span>
+<span class="nc" id="L61">        } catch (_: Throwable) {</span>
+<span class="nc" id="L62">            null</span>
+<span class="nc" id="L63">        }</span>
+    },
+<span class="fc" id="L65">    private val statusCharacteristic: BluetoothGattCharacteristic =</span>
+<span class="fc" id="L66">        BluetoothGattCharacteristic(</span>
+<span class="fc" id="L67">            FidoBleGattServer.UUID_FIDO_STATUS,</span>
+<span class="fc" id="L68">            BluetoothGattCharacteristic.PROPERTY_NOTIFY,</span>
+<span class="fc" id="L69">            0,</span>
+        ),
+<span class="fc" id="L71">) : Fido2Transport {</span>
+    companion object {
+        const val CMD_PING: Byte = 0x81.toByte()
+        const val CMD_KEEPALIVE: Byte = 0x82.toByte()
+        const val CMD_MSG: Byte = 0x83.toByte()
+        const val CMD_CANCEL: Byte = 0xBE.toByte()
+        const val CMD_ERROR: Byte = 0xBF.toByte()
+
+        const val ERR_INVALID_CMD: Byte = 0x01
+
+        private const val CTAP2_CMD_MAKE_CREDENTIAL = 0x01
+        private const val CTAP2_CMD_GET_ASSERTION = 0x02
+        private const val CTAP2_CMD_GET_INFO = 0x04
+        private const val CTAP2_CMD_RESET = 0x07
+        private const val BYTE_MASK = 0xFF
+        private const val NANOS_PER_MILLISECOND = 1_000_000L
+        private const val RECEIVE_TIMEOUT_MILLIS = BleSessionOwner.RECEIVE_TIMEOUT_NANOS / NANOS_PER_MILLISECOND
+        private const val KEEPALIVE_INITIAL_DELAY_MILLIS = 100L
+        private const val KEEPALIVE_PERIOD_MILLIS = 250L
+        private const val KEEPALIVE_STATUS_PROCESSING = 0x01
+    }
+
+<span class="fc" id="L93">    private val _connectionState = MutableStateFlow&lt;Fido2ConnectionState&gt;(Fido2ConnectionState.Idle)</span>
+<span class="fc" id="L94">    override val connectionState: StateFlow&lt;Fido2ConnectionState&gt; = _connectionState.asStateFlow()</span>
+
+<span class="fc" id="L96">    private val lifecycleMutex = Mutex()</span>
+    private var isStarted = false
+    private var currentMsgJob: Job? = null
+    private var receiveTimeoutJob: Job? = null
+    private var activeHostAddress: String? = null
+
+    private val notificationWriter: BleNotificationWriter =
+<span class="fc" id="L103">        BleNotificationWriter(</span>
+<span class="fc" id="L104">            scope = coroutineScope,</span>
+<span class="fc" id="L105">            sendGattNotification = { generation, packet -&gt;</span>
+<span class="fc" id="L106">                var initiated = false</span>
+<span class="fc" id="L107">                sessionOwner.runForCurrentSession(generation) { deviceAddress -&gt;</span>
+<span class="fc" id="L108">                    val device = deviceLookup(deviceAddress)</span>
+<span class="pc bpc" id="L109" title="1 of 2 branches missed.">                    if (device != null) {</span>
+<span class="fc" id="L110">                        initiated =</span>
+<span class="fc" id="L111">                            responseSender.notifyCharacteristicChanged(</span>
+<span class="fc" id="L112">                                device,</span>
+<span class="fc" id="L113">                                statusCharacteristic,</span>
+<span class="fc" id="L114">                                false,</span>
+<span class="fc" id="L115">                                packet,</span>
+                            )
+                    }
+<span class="fc" id="L118">                }</span>
+<span class="fc" id="L119">                initiated</span>
+            },
+<span class="fc" id="L121">            isSessionCurrent = sessionOwner::isSessionCurrent,</span>
+<span class="fc" id="L122">            onSessionStalled = { generation -&gt;</span>
+<span class="nc" id="L123">                Logger.w { &quot;BleGattTransport: Notification stalled for 5 seconds; aborting session&quot; }</span>
+<span class="nc" id="L124">                sessionOwner.runForCurrentSession(generation) { activeDevice -&gt;</span>
+<span class="nc" id="L125">                    isStarted = false</span>
+<span class="nc" id="L126">                    advertiserController.stopAdvertising()</span>
+<span class="nc bnc" id="L127" title="All 2 branches missed.">                    gattServerHost?.stop()</span>
+<span class="nc" id="L128">                    sessionOwner.disconnectHost(activeDevice)</span>
+<span class="nc bnc" id="L129" title="All 2 branches missed.">                    if (activeHostAddress == activeDevice) activeHostAddress = null</span>
+<span class="nc" id="L130">                    _connectionState.value = Fido2ConnectionState.Error(&quot;Notification stall timeout&quot;)</span>
+<span class="nc" id="L131">                }</span>
+<span class="nc" id="L132">            },</span>
+        )
+
+    @Req(&quot;FR-BLE-010&quot;, &quot;TR-BLE-010&quot;)
+    override suspend fun connect(): Result&lt;Unit&gt; =
+<span class="fc" id="L137">        lifecycleMutex.withLock {</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">            if (isStarted) return Result.success(Unit)</span>
+
+<span class="fc" id="L140">            val gattResult =</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">                gattServerHost?.start(</span>
+<span class="fc" id="L142">                    onPacketReceived = ::onPacketReceived,</span>
+<span class="fc" id="L143">                    onNotificationSent = ::onHostNotificationSent,</span>
+<span class="fc" id="L144">                    onConnectionStateChanged = ::onHostConnectionStateChanged,</span>
+<span class="fc" id="L145">                    onAuthenticationFailure = { onHostAuthenticationFailure() },</span>
+<span class="fc" id="L146">                ) ?: Result.success(Unit)</span>
+<span class="pc bpc" id="L147" title="1 of 2 branches missed.">            if (gattResult.isFailure) {</span>
+<span class="nc" id="L148">                _connectionState.value = Fido2ConnectionState.Error(&quot;Failed to register FIDO GATT service&quot;)</span>
+<span class="nc" id="L149">                return gattResult</span>
+            }
+
+<span class="fc" id="L152">            val result =</span>
+<span class="fc" id="L153">                advertiserController.startAdvertising(FidoBleGattServer.UUID_FIDO_SERVICE) { failure -&gt;</span>
+<span class="pc bpc" id="L154" title="1 of 2 branches missed.">                    if (isStarted) {</span>
+<span class="fc" id="L155">                        onBluetoothUnavailable(failure)</span>
+                    }
+<span class="fc" id="L157">                }</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">            if (result.isSuccess) {</span>
+<span class="fc" id="L159">                isStarted = true</span>
+<span class="fc" id="L160">                _connectionState.value = Fido2ConnectionState.Advertising</span>
+            } else {
+<span class="pc bpc" id="L162" title="1 of 2 branches missed.">                gattServerHost?.stop()</span>
+<span class="fc" id="L163">                _connectionState.value = Fido2ConnectionState.Error(&quot;Failed to start advertising&quot;)</span>
+            }
+<span class="fc" id="L165">            result</span>
+<span class="fc" id="L166">        }</span>
+
+    @Req(&quot;FR-BLE-080&quot;, &quot;FR-BT-SEL-040&quot;)
+    override suspend fun connectDevice(macAddress: String): Result&lt;Unit&gt; =
+<span class="fc" id="L170">        Result.failure(UnsupportedOutboundConnectionException())</span>
+
+    @Req(&quot;FR-BLE-010&quot;, &quot;TR-BLE-010&quot;)
+    override suspend fun disconnect(): Result&lt;Unit&gt; =
+<span class="fc" id="L174">        lifecycleMutex.withLock {</span>
+<span class="fc" id="L175">            isStarted = false</span>
+<span class="fc" id="L176">            cancelReceiveTimeout()</span>
+<span class="fc" id="L177">            advertiserController.stopAdvertising()</span>
+<span class="fc" id="L178">            advertiserController.stopObservingAdapterState()</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">            gattServerHost?.stop()</span>
+<span class="fc" id="L180">            cancelCurrentMessage()</span>
+<span class="fc" id="L181">            notificationWriter.clear()</span>
+<span class="fc" id="L182">            val activeDevice = sessionOwner.activeDeviceAddress</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">            if (activeDevice != null) {</span>
+<span class="fc" id="L184">                sessionOwner.disconnectHost(activeDevice)</span>
+            }
+<span class="fc" id="L186">            activeHostAddress = null</span>
+<span class="fc" id="L187">            isStarted = false</span>
+<span class="fc" id="L188">            _connectionState.value = Fido2ConnectionState.Idle</span>
+<span class="fc" id="L189">            Result.success(Unit)</span>
+<span class="fc" id="L190">        }</span>
+
+    /**
+     * Called when a GATT Control Point packet is written by the connected host.
+     */
+    @Req(&quot;FR-BLE-050&quot;, &quot;TR-BLE-020&quot;, &quot;TR-BLE-030&quot;)
+    fun onPacketReceived(packet: ByteArray) {
+<span class="fc" id="L197">        when (val result = sessionOwner.processIncomingWrite(packet)) {</span>
+<span class="fc bfc" id="L198" title="All 2 branches covered.">            is BleIncomingWriteResult.Complete -&gt; {</span>
+<span class="fc" id="L199">                cancelReceiveTimeout()</span>
+<span class="fc" id="L200">                val message = result.message</span>
+<span class="pc bpc" id="L201" title="1 of 2 branches missed.">                if (sessionOwner.isSessionCurrent(message.sessionGeneration)) dispatchMessage(message)</span>
+            }
+<span class="fc bfc" id="L203" title="All 2 branches covered.">            is BleIncomingWriteResult.Error -&gt; {</span>
+<span class="fc" id="L204">                cancelReceiveTimeout()</span>
+<span class="pc bpc" id="L205" title="1 of 2 branches missed.">                if (sessionOwner.isSessionCurrent(result.sessionGeneration)) {</span>
+<span class="fc" id="L206">                    enqueueErrorResponse(result.sessionGeneration, result.errorCode)</span>
+                }
+            }
+<span class="pc bpc" id="L209" title="1 of 2 branches missed.">            is BleIncomingWriteResult.InProgress -&gt; scheduleReceiveTimeout(result)</span>
+<span class="nc" id="L210">            BleIncomingWriteResult.NotReady -&gt; cancelReceiveTimeout()</span>
+        }
+<span class="fc" id="L212">    }</span>
+
+    private fun scheduleReceiveTimeout(result: BleIncomingWriteResult.InProgress) {
+<span class="fc" id="L215">        cancelReceiveTimeout()</span>
+<span class="fc" id="L216">        receiveTimeoutJob =</span>
+<span class="fc" id="L217">            coroutineScope.launch {</span>
+<span class="fc" id="L218">                delay(RECEIVE_TIMEOUT_MILLIS)</span>
+<span class="fc" id="L219">                val timeout = sessionOwner.expireIncompleteRequest(result.sessionGeneration, result.timeoutToken)</span>
+<span class="pc bpc" id="L220" title="2 of 4 branches missed.">                if (timeout != null &amp;&amp; sessionOwner.isSessionCurrent(timeout.sessionGeneration)) {</span>
+<span class="fc" id="L221">                    enqueueErrorResponse(timeout.sessionGeneration, timeout.errorCode)</span>
+                }
+<span class="fc" id="L223">                receiveTimeoutJob = null</span>
+<span class="fc" id="L224">            }</span>
+<span class="fc" id="L225">    }</span>
+
+    private fun cancelReceiveTimeout() {
+<span class="fc bfc" id="L228" title="All 2 branches covered.">        receiveTimeoutJob?.cancel()</span>
+<span class="fc" id="L229">        receiveTimeoutJob = null</span>
+<span class="fc" id="L230">    }</span>
+
+    private fun dispatchMessage(message: FidoBleMessage) {
+<span class="fc" id="L233">        when (message.command) {</span>
+<span class="fc bfc" id="L234" title="All 2 branches covered.">            CMD_PING -&gt; {</span>
+<span class="fc" id="L235">                val fragments = FidoBleFraming.fragmentResponse(CMD_PING, message.data, sessionOwner.notifyCapacity)</span>
+<span class="fc bfc" id="L236" title="All 2 branches covered.">                for (frag in fragments) {</span>
+<span class="fc" id="L237">                    notificationWriter.enqueue(frag, isKeepalive = false, sessionGeneration = message.sessionGeneration)</span>
+                }
+            }
+<span class="fc bfc" id="L240" title="All 2 branches covered.">            CMD_CANCEL -&gt; {</span>
+<span class="fc bfc" id="L241" title="All 6 branches covered.">                if (message.data.isNotEmpty()) {</span>
+<span class="fc" id="L242">                    Logger.w { &quot;BleGattTransport: Malformed CMD_CANCEL with non-empty payload&quot; }</span>
+<span class="fc" id="L243">                    val errFragments =</span>
+<span class="fc" id="L244">                        FidoBleFraming.fragmentResponse(</span>
+<span class="fc" id="L245">                            CMD_ERROR,</span>
+<span class="fc" id="L246">                            byteArrayOf(FidoBleFraming.ERR_INVALID_LEN),</span>
+<span class="fc" id="L247">                            sessionOwner.notifyCapacity,</span>
+                        )
+<span class="fc bfc" id="L249" title="All 2 branches covered.">                    for (frag in errFragments) {</span>
+<span class="fc" id="L250">                        notificationWriter.enqueue(</span>
+<span class="fc" id="L251">                            frag,</span>
+<span class="fc" id="L252">                            isKeepalive = false,</span>
+<span class="fc" id="L253">                            sessionGeneration = message.sessionGeneration,</span>
+                        )
+                    }
+<span class="fc" id="L256">                    return</span>
+                }
+<span class="fc" id="L258">                Logger.i { &quot;BleGattTransport: CMD_CANCEL received; cancelling current operation&quot; }</span>
+<span class="fc" id="L259">                cancelCurrentMessage()</span>
+                // CANCEL itself receives no response per CTAP 2.2 spec
+            }
+<span class="pc bpc" id="L262" title="1 of 2 branches missed.">            CMD_MSG -&gt; dispatchCtapMessage(message)</span>
+            else -&gt; {
+<span class="nc" id="L264">                val errFragments =</span>
+<span class="nc" id="L265">                    FidoBleFraming.fragmentResponse(</span>
+<span class="nc" id="L266">                        CMD_ERROR,</span>
+<span class="nc" id="L267">                        byteArrayOf(ERR_INVALID_CMD),</span>
+<span class="nc" id="L268">                        sessionOwner.notifyCapacity,</span>
+                    )
+<span class="nc bnc" id="L270" title="All 2 branches missed.">                for (frag in errFragments) {</span>
+<span class="nc" id="L271">                    notificationWriter.enqueue(frag, isKeepalive = false, sessionGeneration = message.sessionGeneration)</span>
+                }
+            }
+        }
+<span class="fc" id="L275">    }</span>
+
+    private fun dispatchCtapMessage(message: FidoBleMessage) {
+<span class="pc bpc" id="L278" title="1 of 6 branches missed.">        if (currentMsgJob?.isActive == true) {</span>
+<span class="fc" id="L279">            Logger.w { &quot;BleGattTransport: Busy; rejecting overlapping CMD_MSG&quot; }</span>
+<span class="fc" id="L280">            enqueueErrorResponse(message.sessionGeneration, FidoBleFraming.ERR_BUSY)</span>
+<span class="fc" id="L281">            return</span>
+        }
+
+<span class="fc" id="L284">        val messageJob =</span>
+<span class="fc" id="L285">            coroutineScope.launch(start = CoroutineStart.LAZY) {</span>
+<span class="fc" id="L286">                try {</span>
+<span class="fc" id="L287">                    processCtapMessage(message)</span>
+                } finally {
+<span class="fc bfc" id="L289" title="All 2 branches covered.">                    if (currentMsgJob === coroutineContext[Job]) currentMsgJob = null</span>
+                }
+<span class="fc" id="L291">            }</span>
+<span class="fc" id="L292">        currentMsgJob = messageJob</span>
+<span class="fc" id="L293">        messageJob.start()</span>
+<span class="fc" id="L294">    }</span>
+
+    @Req(&quot;FR-BLE-060&quot;, &quot;TR-BLE-020&quot;)
+<span class="fc" id="L297">    private suspend fun processCtapMessage(message: FidoBleMessage) {</span>
+<span class="fc" id="L298">        val startedAtNanos = System.nanoTime()</span>
+<span class="fc" id="L299">        val operation = diagnosticOperationName(message.data)</span>
+<span class="fc" id="L300">        Logger.d { &quot;FIDO BLE diagnostic started operation=$operation&quot; }</span>
+<span class="fc" id="L301">        val keepaliveStatus = AtomicInteger(KEEPALIVE_STATUS_PROCESSING)</span>
+        // Begin after a short grace period for fast CTAP commands, then keep the host informed at &lt;500ms intervals.
+<span class="fc" id="L303">        val keepaliveJob =</span>
+<span class="fc" id="L304">            coroutineScope.launch {</span>
+<span class="fc" id="L305">                delay(KEEPALIVE_INITIAL_DELAY_MILLIS)</span>
+<span class="pc bpc" id="L306" title="2 of 4 branches missed.">                while (isActive &amp;&amp; sessionOwner.isSessionCurrent(message.sessionGeneration)) {</span>
+<span class="fc" id="L307">                    enqueueKeepalive(message, keepaliveStatus.get().toByte())</span>
+<span class="fc" id="L308">                    delay(KEEPALIVE_PERIOD_MILLIS)</span>
+                }
+<span class="nc" id="L310">            }</span>
+
+<span class="fc" id="L312">        val result =</span>
+<span class="fc" id="L313">            try {</span>
+<span class="fc" id="L314">                executeCtapOperation(message.data) { status -&gt;</span>
+<span class="fc" id="L315">                    keepaliveStatus.set(status.toInt() and BYTE_MASK)</span>
+<span class="fc" id="L316">                    enqueueKeepalive(message, status)</span>
+<span class="fc" id="L317">                }</span>
+            } finally {
+<span class="fc" id="L319">                withContext(NonCancellable) {</span>
+<span class="fc" id="L320">                    keepaliveJob.cancelAndJoin()</span>
+<span class="fc" id="L321">                }</span>
+<span class="fc" id="L322">            }</span>
+
+<span class="fc" id="L324">        queueCtapResponse(message, result, startedAtNanos, operation)</span>
+<span class="fc" id="L325">    }</span>
+
+    @Req(&quot;FR-BLE-060&quot;, &quot;TR-BLE-020&quot;)
+    private fun enqueueKeepalive(
+        message: FidoBleMessage,
+        status: Byte,
+    ) {
+<span class="pc bpc" id="L332" title="1 of 2 branches missed.">        if (!sessionOwner.isSessionCurrent(message.sessionGeneration)) return</span>
+<span class="fc" id="L333">        val keepaliveFragments =</span>
+<span class="fc" id="L334">            FidoBleFraming.fragmentResponse(</span>
+<span class="fc" id="L335">                CMD_KEEPALIVE,</span>
+<span class="fc" id="L336">                byteArrayOf(status),</span>
+<span class="fc" id="L337">                sessionOwner.notifyCapacity,</span>
+            )
+<span class="fc" id="L339">        notificationWriter.enqueue(</span>
+<span class="fc" id="L340">            keepaliveFragments[0],</span>
+<span class="fc" id="L341">            isKeepalive = true,</span>
+<span class="fc" id="L342">            sessionGeneration = message.sessionGeneration,</span>
+        )
+<span class="fc" id="L344">    }</span>
+
+    private fun queueCtapResponse(
+        message: FidoBleMessage,
+        result: RawCtapResult,
+        startedAtNanos: Long,
+        operation: String,
+    ) {
+<span class="fc" id="L352">        var fragments: List&lt;ByteArray&gt;? = null</span>
+<span class="fc" id="L353">        try {</span>
+<span class="fc" id="L354">            notificationWriter.markResponseTransmissionStarted(message.sessionGeneration)</span>
+<span class="fc" id="L355">            val responseFragments =</span>
+<span class="fc" id="L356">                FidoBleFraming.fragmentResponse(</span>
+<span class="fc" id="L357">                    CMD_MSG,</span>
+<span class="fc" id="L358">                    result.responseBytes,</span>
+<span class="fc" id="L359">                    sessionOwner.notifyCapacity,</span>
+                )
+<span class="fc" id="L361">            fragments = responseFragments</span>
+<span class="fc" id="L362">            var index = 0</span>
+<span class="fc" id="L363">            var accepted = true</span>
+<span class="fc" id="L364">            var sessionCurrent = true</span>
+<span class="fc" id="L365">            var terminalNotificationQueued = false</span>
+<span class="pc bpc" id="L366" title="2 of 6 branches missed.">            while (index &lt; responseFragments.size &amp;&amp; accepted &amp;&amp; sessionCurrent) {</span>
+<span class="fc bfc" id="L367" title="All 2 branches covered.">                val isTerminalFragment = index == responseFragments.lastIndex</span>
+<span class="fc" id="L368">                accepted =</span>
+<span class="fc" id="L369">                    notificationWriter.enqueue(</span>
+<span class="fc" id="L370">                        responseFragments[index],</span>
+<span class="fc" id="L371">                        isKeepalive = false,</span>
+<span class="fc" id="L372">                        sessionGeneration = message.sessionGeneration,</span>
+                        onDeliveryResult =
+<span class="fc bfc" id="L374" title="All 2 branches covered.">                            if (isTerminalFragment) {</span>
+                                { delivered -&gt;
+<span class="fc" id="L376">                                    try {</span>
+<span class="fc" id="L377">                                        logDiagnosticCompletion(operation, startedAtNanos, delivered)</span>
+                                    } finally {
+<span class="fc" id="L379">                                        notificationWriter.resetResponseTransmission(message.sessionGeneration)</span>
+                                    }
+<span class="fc" id="L381">                                }</span>
+                            } else {
+<span class="fc" id="L383">                                null</span>
+                            },
+                    )
+<span class="pc bpc" id="L386" title="1 of 4 branches missed.">                if (isTerminalFragment &amp;&amp; accepted) terminalNotificationQueued = true</span>
+<span class="fc" id="L387">                index++</span>
+<span class="fc" id="L388">                sessionCurrent = sessionOwner.isSessionCurrent(message.sessionGeneration)</span>
+            }
+<span class="pc bpc" id="L390" title="1 of 2 branches missed.">            if (!terminalNotificationQueued) logDiagnosticNotQueued(operation, startedAtNanos)</span>
+        } finally {
+<span class="pc bpc" id="L392" title="1 of 2 branches missed.">            fragments?.forEach { it.fill(0) }</span>
+<span class="fc" id="L393">            result.responseBytes.fill(0)</span>
+        }
+<span class="fc" id="L395">    }</span>
+
+    private fun logDiagnosticCompletion(
+        operation: String,
+        startedAtNanos: Long,
+        delivered: Boolean,
+    ) {
+<span class="fc" id="L402">        val elapsedMs = (System.nanoTime() - startedAtNanos) / NANOS_PER_MILLISECOND</span>
+<span class="fc" id="L403">        Logger.i {</span>
+<span class="fc" id="L404">            &quot;FIDO BLE diagnostic completed operation=$operation elapsedMs=$elapsedMs &quot; +</span>
+<span class="fc" id="L405">                &quot;terminalNotificationAcknowledged=$delivered&quot;</span>
+        }
+<span class="fc" id="L407">    }</span>
+
+    private fun logDiagnosticNotQueued(
+        operation: String,
+        startedAtNanos: Long,
+    ) {
+<span class="nc" id="L413">        val elapsedMs = (System.nanoTime() - startedAtNanos) / NANOS_PER_MILLISECOND</span>
+<span class="nc" id="L414">        Logger.w {</span>
+<span class="nc" id="L415">            &quot;FIDO BLE diagnostic ended operation=$operation elapsedMs=$elapsedMs &quot; +</span>
+<span class="nc" id="L416">                &quot;terminalNotificationAcknowledged=false reason=terminal_response_not_queued&quot;</span>
+        }
+<span class="nc" id="L418">    }</span>
+
+    private fun enqueueErrorResponse(
+        sessionGeneration: Long,
+        errorCode: Byte,
+    ) {
+<span class="fc" id="L424">        val fragments =</span>
+<span class="fc" id="L425">            FidoBleFraming.fragmentResponse(</span>
+<span class="fc" id="L426">                CMD_ERROR,</span>
+<span class="fc" id="L427">                byteArrayOf(errorCode),</span>
+<span class="fc" id="L428">                sessionOwner.notifyCapacity,</span>
+            )
+<span class="fc bfc" id="L430" title="All 2 branches covered.">        for (fragment in fragments) {</span>
+<span class="fc" id="L431">            notificationWriter.enqueue(</span>
+<span class="fc" id="L432">                fragment,</span>
+<span class="fc" id="L433">                isKeepalive = false,</span>
+<span class="fc" id="L434">                sessionGeneration = sessionGeneration,</span>
+            )
+        }
+<span class="fc" id="L437">    }</span>
+
+    private fun diagnosticOperationName(request: ByteArray): String =
+<span class="pc bpc" id="L440" title="1 of 2 branches missed.">        when (request.firstOrNull()?.toInt()?.and(BYTE_MASK)) {</span>
+<span class="pc bpc" id="L441" title="1 of 4 branches missed.">            CTAP2_CMD_MAKE_CREDENTIAL -&gt; &quot;MakeCredential&quot;</span>
+<span class="pc bpc" id="L442" title="1 of 4 branches missed.">            CTAP2_CMD_GET_ASSERTION -&gt; &quot;GetAssertion&quot;</span>
+<span class="pc bpc" id="L443" title="2 of 4 branches missed.">            CTAP2_CMD_GET_INFO -&gt; &quot;GetInfo&quot;</span>
+<span class="nc bnc" id="L444" title="All 4 branches missed.">            CTAP2_CMD_RESET -&gt; &quot;ResetAuthenticator&quot;</span>
+<span class="nc" id="L445">            else -&gt; &quot;Other&quot;</span>
+<span class="fc" id="L446">        }</span>
+
+    /** Converts unexpected handler failures into a CTAP error so the BLE host is not left waiting. */
+    @Suppress(&quot;TooGenericExceptionCaught&quot;)
+    private suspend fun executeCtapOperation(
+        request: ByteArray,
+        onKeepalive: (Byte) -&gt; Unit,
+    ): RawCtapResult =
+<span class="fc" id="L454">        try {</span>
+<span class="fc" id="L455">            rawCtapOperation.handle(request, onKeepalive)</span>
+<span class="fc" id="L456">        } catch (failure: CancellationException) {</span>
+<span class="fc" id="L457">            Logger.i { &quot;BleGattTransport: In-flight CTAP command was cancelled&quot; }</span>
+<span class="fc" id="L458">            throw failure</span>
+<span class="fc" id="L459">        } catch (_: Exception) {</span>
+<span class="fc" id="L460">            Logger.e { &quot;BleGattTransport: CTAP operation failed; returning CTAP2_ERR_OTHER&quot; }</span>
+<span class="fc" id="L461">            RawCtapResult(byteArrayOf(RawCtapOperationImpl.CTAP2_ERR_OTHER))</span>
+<span class="fc" id="L462">        }</span>
+
+    /**
+     * Called when Android GATT callback acknowledges notification delivery.
+     */
+<span class="nc" id="L467">    fun onNotificationSent(status: Int = android.bluetooth.BluetoothGatt.GATT_SUCCESS) {</span>
+<span class="nc bnc" id="L468" title="All 2 branches missed.">        notificationWriter.onNotificationSent(status == android.bluetooth.BluetoothGatt.GATT_SUCCESS)</span>
+<span class="nc" id="L469">    }</span>
+
+    /**
+     * Convenience overload accepting a delivery success boolean.
+     */
+    fun onNotificationSent(success: Boolean) {
+<span class="fc" id="L475">        notificationWriter.onNotificationSent(success)</span>
+<span class="fc" id="L476">    }</span>
+
+    private fun onHostNotificationSent(
+        device: BluetoothDevice,
+        status: Int,
+    ) {
+<span class="fc bfc" id="L482" title="All 2 branches covered.">        if (activeHostAddress != device.address) {</span>
+<span class="fc" id="L483">            Logger.d { &quot;BleGattTransport: Ignoring notification callback from inactive peer&quot; }</span>
+<span class="fc" id="L484">            return</span>
+        }
+<span class="pc bpc" id="L486" title="1 of 2 branches missed.">        notificationWriter.onNotificationSent(status == BluetoothGatt.GATT_SUCCESS)</span>
+<span class="fc" id="L487">    }</span>
+
+    @Req(&quot;FR-BLE-070&quot;, &quot;TR-BLE-040&quot;)
+    private fun onHostConnectionStateChanged(
+        device: BluetoothDevice,
+        status: Int,
+        newState: Int,
+    ) {
+<span class="pc bpc" id="L495" title="2 of 4 branches missed.">        when (newState) {</span>
+            BluetoothProfile.STATE_CONNECTING -&gt; {
+<span class="nc" id="L497">                advertiserController.stopAdvertising()</span>
+<span class="nc" id="L498">                _connectionState.value = Fido2ConnectionState.Connecting(device)</span>
+            }
+            BluetoothProfile.STATE_CONNECTED -&gt; {
+<span class="fc" id="L501">                advertiserController.stopAdvertising()</span>
+<span class="fc" id="L502">                activeHostAddress = device.address</span>
+<span class="fc" id="L503">                _connectionState.value = Fido2ConnectionState.Connected(device)</span>
+            }
+            BluetoothProfile.STATE_DISCONNECTED -&gt; {
+<span class="pc bpc" id="L506" title="1 of 4 branches missed.">                if (activeHostAddress != null &amp;&amp; activeHostAddress != device.address) {</span>
+<span class="fc" id="L507">                    Logger.d { &quot;BleGattTransport: Ignoring stale disconnect callback&quot; }</span>
+<span class="fc" id="L508">                    return</span>
+                }
+<span class="pc bpc" id="L510" title="1 of 2 branches missed.">                if (activeHostAddress == device.address) {</span>
+<span class="fc" id="L511">                    activeHostAddress = null</span>
+<span class="fc" id="L512">                    cancelReceiveTimeout()</span>
+<span class="fc" id="L513">                    cancelCurrentMessage()</span>
+                    // A keepalive or response notification can still be in flight when the peer drops.
+                    // Release its queue before advertising a successor session so old packets and callbacks
+                    // cannot hold the writer's single-flight slot across reconnects.
+<span class="fc" id="L517">                    notificationWriter.clear()</span>
+                }
+<span class="fc bfc" id="L519" title="All 2 branches covered.">                if (status != BluetoothGatt.GATT_SUCCESS) {</span>
+<span class="fc" id="L520">                    _connectionState.value = Fido2ConnectionState.Error(&quot;Bluetooth connection or pairing failed&quot;)</span>
+<span class="pc bpc" id="L521" title="1 of 2 branches missed.">                } else if (_connectionState.value is Fido2ConnectionState.Error) {</span>
+                    // Keep pairing guidance visible until the user explicitly retries after recovery.
+<span class="pc bpc" id="L523" title="1 of 2 branches missed.">                } else if (isStarted) {</span>
+<span class="fc" id="L524">                    coroutineScope.launch {</span>
+<span class="fc" id="L525">                        val result =</span>
+<span class="fc" id="L526">                            advertiserController.startAdvertising(FidoBleGattServer.UUID_FIDO_SERVICE) { failure -&gt;</span>
+<span class="nc bnc" id="L527" title="All 2 branches missed.">                                if (isStarted) {</span>
+<span class="nc" id="L528">                                    onBluetoothUnavailable(failure)</span>
+                                }
+<span class="nc" id="L530">                            }</span>
+<span class="pc bpc" id="L531" title="1 of 2 branches missed.">                        if (isStarted) {</span>
+<span class="pc bpc" id="L532" title="1 of 2 branches missed.">                            if (result.isSuccess) {</span>
+<span class="fc" id="L533">                                _connectionState.value = Fido2ConnectionState.Advertising</span>
+                            } else {
+<span class="nc" id="L535">                                onBluetoothUnavailable(</span>
+<span class="nc bnc" id="L536" title="All 2 branches missed.">                                    result.exceptionOrNull()</span>
+<span class="nc" id="L537">                                        ?: IllegalStateException(&quot;Failed to resume BLE advertising&quot;),</span>
+                                )
+                            }
+                        }
+<span class="fc" id="L541">                    }</span>
+                } else {
+<span class="nc" id="L543">                    _connectionState.value = Fido2ConnectionState.Idle</span>
+                }
+            }
+        }
+<span class="fc" id="L547">    }</span>
+
+    @Req(&quot;FR-BLE-070&quot;, &quot;TR-BLE-040&quot;)
+    private fun onHostAuthenticationFailure() {
+<span class="fc" id="L551">        activeHostAddress = null</span>
+<span class="fc" id="L552">        cancelReceiveTimeout()</span>
+<span class="fc" id="L553">        cancelCurrentMessage()</span>
+<span class="fc" id="L554">        notificationWriter.clear()</span>
+<span class="fc" id="L555">        advertiserController.stopAdvertising()</span>
+<span class="fc" id="L556">        _connectionState.value = Fido2ConnectionState.Error(&quot;Bluetooth pairing authentication failed&quot;)</span>
+<span class="fc" id="L557">    }</span>
+
+    internal fun onBluetoothUnavailable(failure: Throwable) {
+<span class="fc" id="L560">        Logger.e { &quot;BleGattTransport: Bluetooth became unavailable during an active BLE session&quot; }</span>
+<span class="fc" id="L561">        isStarted = false</span>
+<span class="fc" id="L562">        cancelReceiveTimeout()</span>
+<span class="fc" id="L563">        cancelCurrentMessage()</span>
+<span class="pc bpc" id="L564" title="1 of 2 branches missed.">        val activeDevice = activeHostAddress ?: sessionOwner.activeDeviceAddress</span>
+<span class="fc" id="L565">        activeHostAddress = null</span>
+<span class="fc" id="L566">        notificationWriter.clear()</span>
+<span class="pc bpc" id="L567" title="1 of 2 branches missed.">        if (activeDevice != null) sessionOwner.disconnectHost(activeDevice)</span>
+<span class="fc" id="L568">        advertiserController.stopAdvertising()</span>
+<span class="fc" id="L569">        advertiserController.stopObservingAdapterState()</span>
+<span class="fc" id="L570">        _connectionState.value = Fido2ConnectionState.Error(&quot;Bluetooth is off; restore Bluetooth and retry&quot;)</span>
+<span class="pc bpc" id="L571" title="1 of 2 branches missed.">        gattServerHost?.stop()</span>
+<span class="fc" id="L572">    }</span>
+
+    private fun cancelCurrentMessage() {
+<span class="fc" id="L575">        val messageJob = currentMsgJob</span>
+<span class="fc" id="L576">        currentMsgJob = null</span>
+<span class="fc bfc" id="L577" title="All 2 branches covered.">        messageJob?.cancel()</span>
+<span class="fc" id="L578">        notificationWriter.clear()</span>
+<span class="fc" id="L579">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
