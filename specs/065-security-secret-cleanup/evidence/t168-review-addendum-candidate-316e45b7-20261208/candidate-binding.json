@@ -1,0 +1,49 @@
+{
+  "schema": "ChimaliT168FocusedReviewAddendumV1",
+  "candidate_commit": "316e45b7a901a5366b7b454ec98127bc1aa824b8",
+  "candidate_tree": "8d8ef803871a943fcb27bc3a8e7d9c1eb0ebf9ed",
+  "prior_reviewed_candidate": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+  "capture_run_id": "71efe8f3-00f8-4dad-bd3e-af865134a4a6",
+  "capture_manifest_sha256": "f05f63a73cdffe619a8cfc5d150c09c35dcb7b1f4e60ffd881cd8845e7c8cbe9",
+  "comparison_decision_sha256": "c5774f9873271b8e130b72d176b50eb79e713490e69daa6e8539bd9f83a34757",
+  "published_target_baseline_run": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+  "source_test_files": [
+    {
+      "path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImplTest.kt",
+      "packet_path": "sources/EventStoreRepositoryImplTest.kt",
+      "sha256": "285d70ba09d13cca9ed127d72edad02add972c247bf59d7277fd0ea865ff92c9"
+    },
+    {
+      "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/SecurityApiOwnershipContractTest.kt",
+      "packet_path": "sources/SecurityApiOwnershipContractTest.kt",
+      "sha256": "4af1ce479f37677472f97c2da224db23e8b31a45045304378118f6489c5874c2"
+    }
+  ],
+  "reports": [
+    {
+      "path": "capture/event-store-api-contract.xml",
+      "suite": "com.chimali.core.data.eventsourcing.EventStoreRepositoryImplTest",
+      "sha256": "99e65e76e7d7011f095443cc18f959c54957b9bd33c885afe163241d6a47dadf",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "capture/security-api-ownership-contract.xml",
+      "suite": "com.chimali.core.security.impl.SecurityApiOwnershipContractTest",
+      "sha256": "df6608467248d09c101920f69b8b4328b0093d3fa4681b1a296ddd870a53cd79",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "prior_main_response_sha256": "b91e8d909ebcee02a944155e695c60776b7565ee1d8c39c7e2ed9cc06861461d",
+  "supplement_directories": [
+    "t168-clipboard-di-correction-9972d843-20261208",
+    "t168-diagnostic-vault-r8-9972d843-api29-20261208",
+    "t168-direct-logcat-diagnosticrelease-9972d843-api29-20261208",
+    "t168-direct-logcat-diagnosticdebug-9972d843-20261208"
+  ]
+}

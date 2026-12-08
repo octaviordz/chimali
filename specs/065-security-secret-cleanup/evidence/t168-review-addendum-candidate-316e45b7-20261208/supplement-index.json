@@ -1,0 +1,32 @@
+{
+  "schema": "ChimaliT168SupplementCarryForwardIndexV1",
+  "evidence_candidate": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+  "candidate_source_equivalence_to": "316e45b7a901a5366b7b454ec98127bc1aa824b8",
+  "rows": [
+    {
+      "usage_id": "U-APP-CLIPBOARD-DI-001",
+      "evidence": "t168-clipboard-di-correction-9972d843-20261208",
+      "sha256_sums_digest": "42a0c8b06cc5eaf7f640cacf586b0434e0d15ac0d024ce49ec0714aa4ac689c9",
+      "scope": "Koin binding and relative module-order resolution only"
+    },
+    {
+      "usage_id": "U-APP-DIAGNOSTIC-VAULT-R8-001",
+      "evidence": "t168-diagnostic-vault-r8-9972d843-api29-20261208",
+      "sha256_sums_digest": "9588f39af9764a19054ee16d6e5d798b6ddbef2bbd775b071023932dd9647770",
+      "scope": "diagnosticRelease test reachability and synthetic deletion on one API 29 device; not production signing/R8"
+    },
+    {
+      "usage_id": "U-APP-DIAG-DIRECT-SINK-TEST-001",
+      "evidence": "t168-direct-logcat-diagnosticrelease-9972d843-api29-20261208",
+      "sha256_sums_digest": "c009fc5e61f5110edd9abbedd1145f650f5f01d9eb774815b5ba8fdee8c2af04",
+      "scope": "direct-sink diagnosticRelease Logcat privacy on one API 29 device"
+    },
+    {
+      "usage_id": "U-APP-DIAG-DIRECT-SINK-DEBUG-001",
+      "evidence": "t168-direct-logcat-diagnosticdebug-9972d843-api29-20261208",
+      "sha256_sums_digest": "3a1ea18fcf17039de03906b4f84f8a133f435ffc8dfffc91b3f00311a2fcaa94",
+      "scope": "direct-sink diagnosticDebug Logcat privacy on one API 29 device"
+    }
+  ],
+  "carry_forward_rule": "Supplement test and production source paths must remain byte-identical between evidence_candidate and candidate_source_equivalence_to. The independent reviewer decides whether the prior runtime evidence remains applicable; this index makes no disposition."
+}
