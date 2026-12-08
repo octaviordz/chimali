@@ -2131,3 +2131,12 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Verification:** `python -B evidence/t168-six-interface-api-review-candidate-96ca29e-20261208/verify.py` verifies candidate identity, all six rows, four reports, baseline binding, removal proof and packet checksums.
 - **Review/status:** This consolidated packet supersedes earlier two-row and five-row handoffs for reviewer convenience; prior packets remain unchanged. Candidate-specific reviewer dispositions are pending; T168 remains open.
 - **Artifact link:** `evidence/t168-six-interface-api-review-candidate-96ca29e-20261208/`.
+
+### T168 memory-trim evidence crosswalk — candidate 96ca29e — 2026-12-08
+
+- **Requirement:** T168, `U-APP-SESSION-TRIM-001`; exact-candidate source/report mapping for the severe memory-trim callback.
+- **Candidate/capture:** `96ca29ef41305266b89f5d30eca7ce49aba21216` / tree `a28534d2786e05182d130a8e4c65bd189265c52a`; capture `273476c8-9b41-4fe1-bbd2-4c7230c772af` on Android ATD API 35 (`shrunkDebug`).
+- **Results:** `WalletSessionMemoryPressureTest` 3/3 passed; `WalletSessionMemoryPressureCallbackTest` 1/1 passed in the aggregate instrumentation report. The latter directly invokes `ChimaliApplication.onTrimMemory` for each severe level and observes provider-generation fencing.
+- **Verification:** `python -B evidence/t168-memory-trim-crosswalk-candidate-96ca29e-20261208/verify.py` validates the candidate/tree, four exact source blobs, full capture manifest, JUnit artifacts/cases, and published-baseline comparison packet. Eleven supplement files are SHA-256 indexed.
+- **Limits/status:** This is source/report attribution, not OS-delivered memory-pressure observation or heap/provider/native-erasure evidence. The prior 9972 response remains unchanged; `U-APP-SESSION-TRIM-001` awaits candidate-96 review. T168 remains open.
+- **Artifact link:** `evidence/t168-memory-trim-crosswalk-candidate-96ca29e-20261208/`.

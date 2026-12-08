@@ -1,8 +1,15 @@
 # T168 handoff — latest checkpoint (2026-12-08)
 
+## Latest candidate-96 evidence follow-up
+
+- Candidate `96ca29ef41305266b89f5d30eca7ce49aba21216` / tree `a28534d2786e05182d130a8e4c65bd189265c52a` has a complete API 35 ATD capture `273476c8-9b41-4fe1-bbd2-4c7230c772af` and passing transformed-target comparison; promotion remains ineligible, publication Pending and integration Unverified.
+- The six-interface/API reviewer packet is `evidence/t168-six-interface-api-review-candidate-96ca29e-20261208/`; its verifier passes, and no candidate-96 reviewer response is present yet.
+- Added `evidence/t168-memory-trim-crosswalk-candidate-96ca29e-20261208/` for `U-APP-SESSION-TRIM-001`. It binds the app callback and policy sources to the 3/3 host report and 1/1 API 35 ATD callback suite in the exact capture. Its verifier passes. This is direct callback invocation, not OS-delivered pressure; heap/provider/native and production/release claims remain unverified. The reviewer response for 9972 remains unchanged.
+- Next external review action: review the six-interface packet and the separate one-row memory-trim request. Keep all prior-candidate dispositions unchanged until candidate-96-specific responses are recorded.
+
 ## Candidate 9972d843 review packet prepared
 
-- Current T168 source candidate: `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`; trusted capture `e61b16ac-2fe0-45f9-8a40-47d6dd4c3166`; trusted harness `72d7c2a363a380a006cbf4a086602cdb9892bfe6` / tree `324b3a72d6701e425d8b827b458e393de64abfd4`.
+- Candidate 9972 source snapshot: `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`; trusted capture `e61b16ac-2fe0-45f9-8a40-47d6dd4c3166`; trusted harness `72d7c2a363a380a006cbf4a086602cdb9892bfe6` / tree `324b3a72d6701e425d8b827b458e393de64abfd4`.
 - Prepared the full 348-row independent review wrapper at `evidence/t168-candidate-9972d843-20261208/`. It contains a refreshed source inventory, candidate-hash-bound blank response CSV, reviewer instructions, summary, verifier, and checksums. The exact capture/comparison and six-row legacy Passkey removal addendum remain sealed in the sibling `evidence/t168-passkey-removal-review-candidate-9972d843-20261208/`; the wrapper references them without duplicating evidence.
 - The new verifier passed: candidate/source hashes, 348 blank review rows, 725 retained source files / 631 active usages, six removal rows, prior d441834 packet, the capture/comparison packet, all eight 9972-bound supplements, and packet hashes. The candidate deletion leaves three affected rows in the 348-row response; all six removed inventory usages must also be completed in the separate removal template.
 - d441834 reviewer return is verified but is prior-candidate context only (195 Accepted with limitations / 153 Unresolved, overall Pending). It does not disposition candidate 9972. Candidate-specific independent review is now the next required action. T168 remains unchecked/open; comparison is transformed-target-only, promotion-ineligible, publication Pending, integration Unverified.
