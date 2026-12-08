@@ -1486,3 +1486,9 @@ Evidence: `evidence/t168-diagnostic-vault-r8-9972d843-api29-20261208/`. Its veri
 A clean detached worktree at candidate `9972d843` built the diagnosticRelease target/test APKs. On physical Mi A2/API 29, `DirectFidoPerformanceLogcatPrivacyTest#diagnosticReleaseSuppressesDirectPerformanceLogcat` passed 1/1. The test verifies the diagnostic target is non-debuggable and suppresses direct `BaselineMeasurements` Logcat fields and raw/Base64/hex forms of a synthetic packet on the MakeCredential and disconnect paths. Both isolated packages were uninstalled; `.t122probe` was left untouched.
 
 Evidence: `evidence/t168-direct-logcat-diagnosticrelease-9972d843-api29-20261208/`. The row remains Unresolved pending independent reassessment. Evidence is limited to one direct sink test, one API 29 device, diagnostic-only keep rules and devRelease signing; it does not establish other sinks or production release behavior.
+
+## T168 exact-candidate diagnosticDebug Logcat test (2026-12-08)
+
+Built the diagnosticDebug target/test APKs from candidate `9972d843` and ran `DirectFidoPerformanceLogcatPrivacyTest#directPerformanceLogcatSinkEmitsOnlyFixedOperationAndTimingFields` on physical Mi A2/API 29. It passed 1/1. The test observed the fixed operation label/disconnect reason and no raw/Base64/hex synthetic packet forms in the scanned process Logcat segments. The isolated packages were uninstalled, and an explicit query confirmed the unrelated `.t122probe` remained installed.
+
+Evidence: `evidence/t168-direct-logcat-diagnosticdebug-9972d843-api29-20261208/`. Reviewer disposition remains Unresolved pending reassessment. This is one synthetic test on a debuggable diagnostic variant; it is not production R8/signing or all-sink evidence.
