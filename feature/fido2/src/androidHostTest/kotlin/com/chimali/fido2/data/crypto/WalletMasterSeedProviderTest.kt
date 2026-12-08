@@ -39,7 +39,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 
 /** Production-provider boundary tests with only the encrypted store and crypto services faked. */
-class WalletMasterSeedProviderTest {
+class WalletMasterSeedProviderTest : MasterSeedProviderContractTest() {
     private val phrase =
         "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon " +
             "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art"
@@ -49,7 +49,7 @@ class WalletMasterSeedProviderTest {
     private val encryption = mockk<EncryptionWrapper>()
     private val lookupTokens = mockk<MetadataLookupTokenService>()
     private val encryptedMetadata = mockk<EncryptedMetadataService>()
-    private val provider: MasterSeedProvider =
+    override val provider: MasterSeedProvider =
         WalletMasterSeedProvider(generator, dataStore, encryption, lookupTokens, encryptedMetadata)
 
     init {
