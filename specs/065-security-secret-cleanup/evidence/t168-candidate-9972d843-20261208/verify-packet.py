@@ -66,6 +66,18 @@ def main() -> None:
         fail("candidate commit/tree identity mismatch")
 
     focus = EVIDENCE / "t168-passkey-removal-review-candidate-9972d843-20261208"
+    copied_from_focus = (
+        "candidate-source-delta.patch",
+        "removed-passkey-usage-review-template.csv",
+        "target-baseline-binding.json",
+        "target-baseline-current.json",
+        "target-baseline-manifest.json",
+        "target-counters.json",
+        "target-inventory.json",
+    )
+    for name in copied_from_focus:
+        if (HERE / name).read_bytes() != (focus / name).read_bytes():
+            fail(f"wrapper copy differs from sealed focused packet: {name}")
     manifest = read_json(focus / "candidate-run" / "manifest.json")
     decision = read_json(focus / "comparison" / "decision.json")
     if manifest.get("run_id") != RUN or manifest.get("git", {}).get("source_commit") != COMMIT or manifest.get("git", {}).get("source_tree") != TREE:
@@ -119,6 +131,28 @@ def main() -> None:
     run_verifier(focus / "verify-packet.py")
     prior = EVIDENCE / "t168-candidate-d441834-20261208" / "verify-packet.py"
     run_verifier(prior)
+    prior_response = EVIDENCE / "t168-independent-review-response-d441834-20261208"
+    prior_sums = prior_response / "t168-independent-review-final-SHA256SUMS.txt"
+    for line in prior_sums.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        digest, name = line.split(" *", 1)
+        path = prior_response / name
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            fail(f"prior d441 reviewer-response checksum mismatch: {name}")
+    prior_rows = list(csv.DictReader((prior_response / "t168-independent-review-response-completed.csv").open(newline="", encoding="utf-8-sig")))
+    if len(prior_rows) != 348:
+        fail("prior d441 response does not contain 348 rows")
+    if any(any(not row.get(column, "").strip() for column in REVIEWER) for row in prior_rows):
+        fail("prior d441 reviewer response contains blank reviewer fields")
+    prior_tally = {}
+    for row in prior_rows:
+        prior_tally[row["reviewer_disposition"]] = prior_tally.get(row["reviewer_disposition"], 0) + 1
+    if prior_tally != {"Accepted with limitations": 195, "Unresolved": 153}:
+        fail(f"unexpected prior d441 reviewer tally: {prior_tally}")
+    repository_row = next((row for row in prior_rows if row["usage_id"] == "U-VAULT-REPOSITORY-READ-OWNER-001"), None)
+    if repository_row is None or repository_row["reviewer_disposition"] != "Unresolved" or "11/11 passed" not in repository_row["reviewer_assertion_adequacy"]:
+        fail("prior d441 VaultRepository correction is absent or inaccurate")
     for folder, verifier in SUPPLEMENTS.items():
         run_verifier(EVIDENCE / folder / verifier)
 
