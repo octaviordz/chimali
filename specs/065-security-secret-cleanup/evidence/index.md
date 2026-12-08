@@ -2091,3 +2091,13 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Verification:** `python -B evidence/t168-review-addendum-candidate-316e45b7-20261208/verify.py` validates the exact candidate/tree, two changed test files, capture/manifest/report/decision hashes, 9972 response and removal response, published baseline binding, supplement source equivalence, four supplement verifiers and packet checksums.
 - **Review and limits:** The 8-row addendum requests reviewer dispositions and explicit carry-forward of the other 340 main rows and six removal rows. It does not change reviewer-owned findings. The capture retains the `run-as: unknown package: com.chimali.fido2.test` cleanup warning. Clipboard process death, production signing/R8, hosted integration, live HID, native/provider/storage erasure and other unresolved owner outcomes remain open. T168 remains unchecked and Pending.
 - **Artifact link:** `evidence/t168-review-addendum-candidate-316e45b7-20261208/`.
+
+### T168 SnapshotRepository interface ownership review packet — candidate 84b4441 — 2026-12-08
+
+- **Requirement:** T168; focused reassessment of `U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001`.
+- **Candidate/capture:** `84b44415116109b19fd1766df8af87e32f943f16` / tree `bfbd7297d00b3391d5318ee7f246222bc5fc3bae`; capture `c38f54b4-e0ab-4f44-a649-13d5caf280c2`, collection complete and tests passed on API 35 ATD.
+- **Result:** `SnapshotRepositoryImplTest` passed 7/7; the interface-typed case verifies borrowed save inputs remain unchanged and separate reads transfer independent mutable state owners.
+- **Comparison:** Trusted pinned-harness comparison against published transformed target `5826020c-430c-4dc2-82cd-3bee8014a5ae` passed floors, compatibility and regression. Comparison remains transformed-target-only, promotion-ineligible, publication Pending and integration Unverified.
+- **Verification:** `python -B evidence/t168-snapshot-api-review-candidate-84b4441-20261208/verify.py` passes exact candidate, report/source hashes, comparison, baseline binding and packet checksums.
+- **Review/status:** Packet requests a focused independent disposition for the snapshot repository contract. The prior `9972d843` disposition remains unchanged until the response is recorded. Host/JVM synthetic evidence does not establish all implementations, failure/cancellation cleanup, heap/provider/native/WAL/media erasure or release behavior. T168 remains unchecked and open.
+- **Artifact link:** `evidence/t168-snapshot-api-review-candidate-84b4441-20261208/`.

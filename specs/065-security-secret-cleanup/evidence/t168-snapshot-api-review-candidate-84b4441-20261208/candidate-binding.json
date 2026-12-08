@@ -1,0 +1,18 @@
+{
+  "schema": "ChimaliT168SnapshotOwnershipReviewV1",
+  "candidate_commit": "84b44415116109b19fd1766df8af87e32f943f16",
+  "candidate_tree": "bfbd7297d00b3391d5318ee7f246222bc5fc3bae",
+  "prior_reviewed_candidate": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+  "immediate_parent_candidate": "316e45b7a901a5366b7b454ec98127bc1aa824b8",
+  "capture_run_id": "c38f54b4-e0ab-4f44-a649-13d5caf280c2",
+  "capture_manifest_sha256": "4df7c4d42f8cda6aa9bf6d9f20632ef2bfbb22f24183255dc842cf1dd6fe4e42",
+  "capture_report_path": "reports/tests/core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest.xml",
+  "capture_report_sha256": "e8d89504ca8fc3ed0e6910a10d2a1c2966f386547494724f1e577a15d5cbc897",
+  "capture_report_manifest_sha256": "e8d89504ca8fc3ed0e6910a10d2a1c2966f386547494724f1e577a15d5cbc897",
+  "test_source_path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImplTest.kt",
+  "test_source_sha256": "496cc0f5970eff69cdc284b9188f149e6db87c7aa7be813903400686aa225f97",
+  "interface_source_path": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/SnapshotRepository.kt",
+  "interface_source_sha256": "4ba326f0b8f9683a047c63616667995c09d03bb11be11921d25abf6ff7edf225",
+  "comparison_decision_sha256": "cde73a5a8466978d6d0425a0ef673f5774f591c3a3a2320b1e9fde06e1b50353",
+  "published_target_baseline_run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae"
+}
