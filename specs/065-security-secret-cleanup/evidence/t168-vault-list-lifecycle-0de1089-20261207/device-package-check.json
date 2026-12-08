@@ -1,0 +1,13 @@
+{
+  "device": "2ac6876",
+  "before_chimali_packages": [
+    "com.chimali",
+    "com.chimali.diagnosticrelease.t122probe"
+  ],
+  "after_chimali_packages": [
+    "com.chimali.diagnosticrelease.t122probe",
+    "com.chimali"
+  ],
+  "test_target_present_after_run": false,
+  "test_runner_package_present_after_run": false
+}

@@ -9,6 +9,13 @@
 - `:app:connectedHeapAuditAndroidTest` also exited 0 on both connected devices. The build emitted no standalone JUnit XML; the per-device 1/1 capture instrumentation transcripts remain the direct test evidence. Audit APK packages were verified absent on both devices after the run.
 
 
+## Vault list lifecycle instrumentation supplement — 2026-12-07
+
+- Ran the exact-candidate `VaultOwnershipNavigationTest` class on physical Mi A2/API 29. The parameterized suite completed 21 tests / 0 failures / 0 ignored. `backgroundingErasesListBuffersAndForegroundReloadsActiveItems` started and finished for PASSWORD, CREDIT_CARD, and NOTE.
+- Source is bound to candidate `0de10891578078bb1f527f825dcfa5c97d3b78af` / tree `1a6f7faf618622be1eddb57a4f1a0a307ff0ef37`. Test uses in-memory synthetic storage, deterministic test key material and a fake clipboard service. No physical clipboard operation occurred.
+- Supplement: `evidence/t168-vault-list-lifecycle-0de1089-20261207/`; verifier passes. It requests reassessment of `U-VAULT-LIST-LIFECYCLE-ANDROID-TEST-001` and `U-VAULT-LIST-LIFECYCLE-001`. The reviewer owns disposition; no sealed packet fields were edited. API 29 only; process-death, production persistence, heap, and release erasure claims remain open.
+- The first method-filtered Gradle attempt ran zero tests and was not counted as evidence. The retained final run used a class filter; focused `TestRunner` events are recorded in the supplement.
+
 ## Candidate 0de1089
 
 - Active checkout: `D:\temp\chimali-sec065-remediation-ebbfcd`, branch `codex/sec065-t168-remediation`. Source candidate: `0de10891578078bb1f527f825dcfa5c97d3b78af`, tree `1a6f7faf618622be1eddb57a4f1a0a307ff0ef37`. The review packet and tracking update are committed separately as `7bf42c2f502acf877bd5f1a56d549b78c7dd2fb8`; this evidence commit does not change the candidate identity.

@@ -1,0 +1,60 @@
+{
+  "schema": "chimali.t168.candidate-vault-list-lifecycle.v1",
+  "created_date": "2026-12-07",
+  "candidate": {
+    "commit": "0de10891578078bb1f527f825dcfa5c97d3b78af",
+    "tree": "1a6f7faf618622be1eddb57a4f1a0a307ff0ef37",
+    "sealed_packet": "../t168-candidate-0de1089-20261207/",
+    "sealed_packet_modified": false
+  },
+  "cohort": {
+    "usage_ids": [
+      "U-VAULT-LIST-LIFECYCLE-001",
+      "U-VAULT-LIST-LIFECYCLE-ANDROID-TEST-001"
+    ],
+    "source_path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/navigation/VaultOwnershipNavigationTest.kt",
+    "source_sha256": "e7db1c2180a8168e0f2271b50f72db3e12edcdb0df99e38d24cf70be19308bb4",
+    "suite": "com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest",
+    "parameterized_method": "backgroundingErasesListBuffersAndForegroundReloadsActiveItems",
+    "class_filter": "com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest",
+    "gradle_task": ":feature:vault:connectedDebugAndroidTest",
+    "test_count": 21,
+    "failure_count": 0,
+    "ignored_count": 0,
+    "target_parameters": [
+      "PASSWORD",
+      "CREDIT_CARD",
+      "NOTE"
+    ],
+    "target_case_count": 3
+  },
+  "device": {
+    "serial": "2ac6876",
+    "model": "Xiaomi Mi A2",
+    "device": "jasmine_sprout",
+    "api_level": 29,
+    "android_release": "10",
+    "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys"
+  },
+  "evidence": {
+    "runner_event_file": "api29-runner-events.txt",
+    "runner_event_sha256": "0de93aa2ddfba0dc2deaaa77c77e83a237b29edc7bb79d0f578f24713c2fd385",
+    "runner_event_count": 44,
+    "gradle_run_file": "gradle-run.txt",
+    "gradle_run_sha256": "23a2e3f98846dba2388ec46c6c739c923947d501fc6060d0f531deaeb149d6d3",
+    "device_package_check": "device-package-check.json",
+    "source_blob_sha256": "e7db1c2180a8168e0f2271b50f72db3e12edcdb0df99e38d24cf70be19308bb4",
+    "raw_hprof_in_packet": false,
+    "clipboard_read_or_written": false
+  },
+  "limits": [
+    "One physical Android 10 device only; no refreshed API 35 execution in this supplement.",
+    "Test uses synthetic in-memory Storage and deterministic synthetic key material; it does not exercise production database persistence or real user secrets.",
+    "ClipboardManagerService is a fake; no physical clipboard access or mutation occurred.",
+    "This lifecycle test does not establish process-death/force-stop behavior, heap retention, production R8/signing, OS/native/provider storage erasure, or physical-media/WAL erasure."
+  ],
+  "verification": {
+    "tool": "verify-vault-list-lifecycle.py",
+    "checksums": "SHA256SUMS.txt"
+  }
+}

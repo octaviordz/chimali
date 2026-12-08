@@ -1,0 +1,7 @@
+Candidate worktree: D:\temp\t168-heap-0de1089-20261207
+Command: gradlew.bat -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest :feature:vault:connectedDebugAndroidTest --no-daemon --no-configuration-cache --console=plain
+Gradle exit code: 0
+> Task :feature:vault:connectedDebugAndroidTest
+Running tests on devices: Mi A2 - 10
+BUILD SUCCESSFUL in 1m 41s
+AGP did not emit a standalone JUnit XML report for this connected library-test task; api29-runner-events.txt is the filtered TestRunner event capture for the same invocation.
