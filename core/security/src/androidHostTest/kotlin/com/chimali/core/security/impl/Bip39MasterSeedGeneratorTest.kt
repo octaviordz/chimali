@@ -15,8 +15,10 @@ import kotlin.test.assertTrue
  * Test-first contract for the mutable, English BIP39 boundary used by the local HDK profile.
  * Test vector material is public and intentionally does not contain a production wallet secret.
  */
-class Bip39MasterSeedGeneratorTest {
+class Bip39MasterSeedGeneratorTest : MasterSeedGeneratorContractTest() {
     private lateinit var generator: Bip39MasterSeedGenerator
+    override val masterSeedGenerator: com.chimali.core.security.api.MasterSeedGenerator
+        get() = generator
 
     @BeforeTest
     fun setUp() {
