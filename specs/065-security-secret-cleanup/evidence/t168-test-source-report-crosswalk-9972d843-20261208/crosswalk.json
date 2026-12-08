@@ -1,0 +1,234 @@
+{
+  "schema": "chimali.t168.candidate-test-source-report-crosswalk.v1",
+  "date": "2026-12-08",
+  "candidate": {
+    "commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+    "tree": "e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b"
+  },
+  "capture": {
+    "runId": "e61b16ac-2fe0-45f9-8a40-47d6dd4c3166",
+    "device": "Android 15 API 35 ATD",
+    "candidatePacket": "t168-passkey-removal-review-candidate-9972d843-20261208/"
+  },
+  "priorReviewContext": {
+    "candidate": "d44183459dc63d8c4cd18a3cccf344f592f0bcea",
+    "reviewResponse": "t168-independent-review-response-d441834-20261208/t168-independent-review-response-completed.csv",
+    "purpose": "Source/report attribution aid only. These prior rows remain reviewer-owned and are not candidate-9972 dispositions."
+  },
+  "mappedRows": [
+    {
+      "usageId": "U-APP-SHELL-OVERLAY-TEST-001",
+      "sourcePath": "app/src/androidTest/kotlin/com/chimali/navigation/AppShellWithOverlayTest.kt",
+      "candidateSourceSha256": "02ff13057c6b689e477d4e7c7cb4512af6d76a965b78905072e8874172e5d3b6",
+      "d441ReviewerSourceSha256": "02ff13057c6b689e477d4e7c7cb4512af6d76a965b78905072e8874172e5d3b6",
+      "sourceUnchangedFromD441": true,
+      "priorDisposition": "Unresolved",
+      "priorMatchingSuiteCount": 0,
+      "suiteName": "com.chimali.navigation.AppShellWithOverlayTest",
+      "reportPath": "reports/tests/app/build/outputs/androidTest-results/connected/shrunkDebug/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml",
+      "reportSha256": "fcd221a4434cfb3085fc62ef0d64dfc0b766c2a2a5f735d97b12212455e188a5",
+      "suiteCounters": {
+        "tests": 2,
+        "executed": 2,
+        "successful": 2,
+        "failed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "ceremonyRequestDismissesSettingsWithoutDisposingMainShell",
+        "systemBackClosesSettingsAndRestoresPendingCeremonyPrompt"
+      ]
+    },
+    {
+      "usageId": "U-FIDO-AUTH-PROMPT-TEST-OWNER-001",
+      "sourcePath": "feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/ui/AuthenticationPromptScreenTest.kt",
+      "candidateSourceSha256": "a76e8e3d2789e7f388a851a9f9ac34f2ba6b63c9971e93c62e333beb1bc17d9f",
+      "d441ReviewerSourceSha256": "a76e8e3d2789e7f388a851a9f9ac34f2ba6b63c9971e93c62e333beb1bc17d9f",
+      "sourceUnchangedFromD441": true,
+      "priorDisposition": "Unresolved",
+      "priorMatchingSuiteCount": 0,
+      "suiteName": "com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest",
+      "reportPath": "reports/tests/feature/fido2/build/outputs/androidTest-results/connected/androidMain/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml",
+      "reportSha256": "e6ac66eeea020dc6e196e04f112cdf3346c42c635f7195e5ba9ec3a9f8877da1",
+      "suiteCounters": {
+        "tests": 7,
+        "executed": 7,
+        "successful": 7,
+        "failed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "awaitingBiometric_showsVerifyingIdentity",
+        "awaitingUserConsent_displaysRpIdAndConfirmButton",
+        "awaitingUserConsent_showsMultiplePasskeysHint",
+        "errorState_showsErrorMessageAndRetryButton",
+        "nonRetryableError_hidesRetryButton",
+        "processingState_showsProgressIndicator",
+        "successState_showsSignedInMessage"
+      ]
+    },
+    {
+      "usageId": "U-FIDO-LOCAL-PROFILE-DB-TEST-001",
+      "sourcePath": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt",
+      "candidateSourceSha256": "ac1f24a30d948f914323f8675dfa7e77ad14f9b249ec7cfcfa6e96f6f0e10e8b",
+      "d441ReviewerSourceSha256": "ac1f24a30d948f914323f8675dfa7e77ad14f9b249ec7cfcfa6e96f6f0e10e8b",
+      "sourceUnchangedFromD441": true,
+      "priorDisposition": "Unresolved",
+      "priorMatchingSuiteCount": 0,
+      "suiteName": "com.chimali.fido2.data.crypto.LocalProfileLifecycleTest",
+      "reportPath": "reports/tests/feature/fido2/build/outputs/androidTest-results/connected/androidMain/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml",
+      "reportSha256": "e6ac66eeea020dc6e196e04f112cdf3346c42c635f7195e5ba9ec3a9f8877da1",
+      "suiteCounters": {
+        "tests": 7,
+        "executed": 7,
+        "successful": 7,
+        "failed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "androidProvidersGenerateAndVerifyAllSupportedCredentialSignatures",
+        "emptyEncryptedRecoveryStoreInitializesAndReconstructsTheSameWalletAndDatabase",
+        "encryptedProjectionReplacementRollsBackEarlierDeletionWhenInsertFails",
+        "foregroundOwnerCanEndWhileAuthenticatorOwnerKeepsWalletSessionAlive",
+        "generationFenceDiscardsSynchronousP256DerivationResult",
+        "replacingEncryptedWalletFencesAdmittedAndroidProviderOwner",
+        "severeMemoryTrimLevelsFenceWalletOwnersAndPermitEncryptedReconstruction"
+      ]
+    },
+    {
+      "usageId": "U-SEC065-FIDO-013-PAIRED-LIFECYCLE-TEST",
+      "sourcePath": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/PairedDevicesSectionLifecycleTest.kt",
+      "candidateSourceSha256": "5f8d480577bddd17a40d3910d36288b0de3d33d0f96e5abae31f833fdacf5bca",
+      "d441ReviewerSourceSha256": "5f8d480577bddd17a40d3910d36288b0de3d33d0f96e5abae31f833fdacf5bca",
+      "sourceUnchangedFromD441": true,
+      "priorDisposition": "Unresolved",
+      "priorMatchingSuiteCount": 0,
+      "suiteName": "com.chimali.fido2.presentation.ui.PairedDevicesSectionLifecycleTest",
+      "reportPath": "reports/tests/feature/fido2/build/outputs/androidTest-results/connected/androidMain/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml",
+      "reportSha256": "e6ac66eeea020dc6e196e04f112cdf3346c42c635f7195e5ba9ec3a9f8877da1",
+      "suiteCounters": {
+        "tests": 1,
+        "executed": 1,
+        "successful": 1,
+        "failed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "stoppingScreenCancelsRemovalSnackbarAndRestoresDevice"
+      ]
+    },
+    {
+      "usageId": "U-SEC065-FIDO-013-STATE-LIFECYCLE-TEST",
+      "sourcePath": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/LifecycleClearedStateTest.kt",
+      "candidateSourceSha256": "d00e8540be3f54e4ce3320cfe87f18d6a1b54a826473d493d5c11cf58e32633e",
+      "d441ReviewerSourceSha256": "d00e8540be3f54e4ce3320cfe87f18d6a1b54a826473d493d5c11cf58e32633e",
+      "sourceUnchangedFromD441": true,
+      "priorDisposition": "Unresolved",
+      "priorMatchingSuiteCount": 0,
+      "suiteName": "com.chimali.fido2.presentation.ui.LifecycleClearedStateTest",
+      "reportPath": "reports/tests/feature/fido2/build/outputs/androidTest-results/connected/androidMain/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml",
+      "reportSha256": "e6ac66eeea020dc6e196e04f112cdf3346c42c635f7195e5ba9ec3a9f8877da1",
+      "suiteCounters": {
+        "tests": 1,
+        "executed": 1,
+        "successful": 1,
+        "failed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "stopsDisplayingAndReleasesLastStateValueWhenLifecycleStops"
+      ]
+    },
+    {
+      "usageId": "U-SEC065-FIDO-015-LIFECYCLE-STATE-TEST",
+      "sourcePath": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/LifecycleClearedStateTest.kt",
+      "candidateSourceSha256": "d00e8540be3f54e4ce3320cfe87f18d6a1b54a826473d493d5c11cf58e32633e",
+      "d441ReviewerSourceSha256": "d00e8540be3f54e4ce3320cfe87f18d6a1b54a826473d493d5c11cf58e32633e",
+      "sourceUnchangedFromD441": true,
+      "priorDisposition": "Unresolved",
+      "priorMatchingSuiteCount": 0,
+      "suiteName": "com.chimali.fido2.presentation.ui.LifecycleClearedStateTest",
+      "reportPath": "reports/tests/feature/fido2/build/outputs/androidTest-results/connected/androidMain/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml",
+      "reportSha256": "e6ac66eeea020dc6e196e04f112cdf3346c42c635f7195e5ba9ec3a9f8877da1",
+      "suiteCounters": {
+        "tests": 1,
+        "executed": 1,
+        "successful": 1,
+        "failed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "stopsDisplayingAndReleasesLastStateValueWhenLifecycleStops"
+      ]
+    },
+    {
+      "usageId": "U-SEC065-FIDO-024-EDIT-SCREEN-TEST",
+      "sourcePath": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/EditPairedDeviceScreenLifecycleTest.kt",
+      "candidateSourceSha256": "dfadb0f56fd5f0f5b4e80c59f92326ec6a036fc467492c17bc70d872df5c203d",
+      "d441ReviewerSourceSha256": "dfadb0f56fd5f0f5b4e80c59f92326ec6a036fc467492c17bc70d872df5c203d",
+      "sourceUnchangedFromD441": true,
+      "priorDisposition": "Unresolved",
+      "priorMatchingSuiteCount": 0,
+      "suiteName": "com.chimali.fido2.presentation.ui.EditPairedDeviceScreenLifecycleTest",
+      "reportPath": "reports/tests/feature/fido2/build/outputs/androidTest-results/connected/androidMain/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml",
+      "reportSha256": "e6ac66eeea020dc6e196e04f112cdf3346c42c635f7195e5ba9ec3a9f8877da1",
+      "suiteCounters": {
+        "tests": 1,
+        "executed": 1,
+        "successful": 1,
+        "failed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "clearsUnsubmittedAliasDraftWhenStoppedAndRestoresPersistedAliasOnResume"
+      ]
+    }
+  ],
+  "excludedAttribution": [
+    {
+      "usageId": "U-APP-PROCESS-RESTART-TEST-001",
+      "sourcePath": "app/src/androidTest/kotlin/com/chimali/ProductionAppProcessRestartTest.kt",
+      "candidateSourceSha256": "9c6e9fe72187e1d16d3388c00713e167200347b67ebbdf4dcbf6ccdcb420aa72",
+      "suiteName": "com.chimali.ProductionAppProcessRestartTest",
+      "reportPath": "reports/tests/app/build/outputs/androidTest-results/connected/shrunkDebug/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml",
+      "reportSha256": "fcd221a4434cfb3085fc62ef0d64dfc0b766c2a2a5f735d97b12212455e188a5",
+      "suiteCounters": {
+        "tests": 2,
+        "executed": 2,
+        "successful": 2,
+        "failed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testCases": [
+        "recoverAndSignInFreshProductionAppProcess",
+        "registerSyntheticCredentialInProductionAppProcess"
+      ],
+      "excludedReason": "Both methods return immediately when instrumentation argument appProcessRestartTestId is absent; canonical capture did not provide the ID. Do not count these 2 invocations as process-restart behavior evidence."
+    }
+  ],
+  "limits": [
+    "Exact candidate source files and JUnit report digests are bound to the sealed 9972d843 capture.",
+    "The crosswalk corrects report-presence attribution only; it does not assign reviewer dispositions or establish broad security adequacy.",
+    "It does not prove heap/native/provider/IME/accessibility/storage/physical erasure, production R8/signing, or hosted integration.",
+    "LocalProfileLifecycleTest is API 35 ATD evidence here; the physical API 29 supplement is separately bound to d441834, not this candidate.",
+    "ProductionAppProcessRestartTest is excluded because ordinary capture lacked its required two-phase run ID."
+  ],
+  "uniqueTestCaseCount": 19,
+  "rowToTestCaseMappingCount": 20
+}
