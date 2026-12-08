@@ -2121,3 +2121,13 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Verification:** `python -B evidence/t168-api-ownership-review-candidate-96ca29e-20261208/verify.py` passes all candidate/source/report, baseline, removal-proof and checksum checks.
 - **Review/status:** Reviewer response is pending for all five rows. Evidence is limited to host/JVM tests of one implementation per API; T168 remains open.
 - **Artifact link:** `evidence/t168-api-ownership-review-candidate-96ca29e-20261208/`.
+
+### T168 six-row interface/API ownership review packet — candidate 96ca29e — 2026-12-08
+
+- **Requirement:** T168; AggregateService, SnapshotRepository, EventStoreRepository, AES-GCM, HMAC metadata-token and master-seed-generator ownership contracts.
+- **Candidate/capture:** `96ca29ef41305266b89f5d30eca7ce49aba21216` / tree `a28534d2786e05182d130a8e4c65bd189265c52a`; capture `273476c8-9b41-4fe1-bbd2-4c7230c772af`, complete and passing on API 35 ATD.
+- **Test results:** AggregateService 16/16; SnapshotRepository 7/7; EventStoreRepository 9/9; Security API ownership 3/3. Candidate source and report hashes are manifest-bound.
+- **Comparison:** Published transformed-target comparison passed floors, compatibility and regression; promotion remains ineligible, publication Pending and integration Unverified.
+- **Verification:** `python -B evidence/t168-six-interface-api-review-candidate-96ca29e-20261208/verify.py` verifies candidate identity, all six rows, four reports, baseline binding, removal proof and packet checksums.
+- **Review/status:** This consolidated packet supersedes earlier two-row and five-row handoffs for reviewer convenience; prior packets remain unchanged. Candidate-specific reviewer dispositions are pending; T168 remains open.
+- **Artifact link:** `evidence/t168-six-interface-api-review-candidate-96ca29e-20261208/`.

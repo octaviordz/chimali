@@ -1,0 +1,44 @@
+{
+  "schema": "ChimaliT168SixInterfaceApiReviewV1",
+  "candidate_commit": "96ca29ef41305266b89f5d30eca7ce49aba21216",
+  "candidate_tree": "a28534d2786e05182d130a8e4c65bd189265c52a",
+  "prior_reviewed_candidate": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+  "capture_run_id": "273476c8-9b41-4fe1-bbd2-4c7230c772af",
+  "capture_manifest_sha256": "a920f731f220cce9c7d151aa6f8b3692c39dec0fd875a67debfc9d2c941138e8",
+  "source_paths": {
+    "aggregate": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImplTest.kt",
+    "snapshot": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImplTest.kt",
+    "event_store": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImplTest.kt",
+    "security": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/SecurityApiOwnershipContractTest.kt"
+  },
+  "source_sha256": {
+    "aggregate": "f328311c98bf041b7d2670cdf2ae089d73860ca1cf7c4de6cb538e3ab751392f",
+    "snapshot": "496cc0f5970eff69cdc284b9188f149e6db87c7aa7be813903400686aa225f97",
+    "event_store": "285d70ba09d13cca9ed127d72edad02add972c247bf59d7277fd0ea865ff92c9",
+    "security": "4af1ce479f37677472f97c2da224db23e8b31a45045304378118f6489c5874c2"
+  },
+  "report_paths": {
+    "aggregate": "reports/tests/core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.VaultAggregateServiceImplTest.xml",
+    "snapshot": "reports/tests/core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest.xml",
+    "event_store": "reports/tests/core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.EventStoreRepositoryImplTest.xml",
+    "security": "reports/tests/core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.SecurityApiOwnershipContractTest.xml"
+  },
+  "report_files": {
+    "aggregate": "VaultAggregateServiceImplTest.xml",
+    "snapshot": "SnapshotRepositoryImplTest.xml",
+    "event_store": "EventStoreRepositoryImplTest.xml",
+    "security": "SecurityApiOwnershipContractTest.xml"
+  },
+  "report_sha256": {
+    "aggregate": "e51d5f8ab81ce7039b17527f4f40a5ee71ccf39a71ab59c16ff4caa5266eb785",
+    "snapshot": "caf8eda7bd9c5ae93ad1b9e2c5fcc9b885d19fdecd1c983149e8980d59280ca0",
+    "event_store": "0a34db9eb1cb0d34b7c51955ff4846215d7d38a1a48267262126eb38c6c4122d",
+    "security": "eab53a17d1d575bd6bed8168c21657b360ef072aa84e0d91c4d39ccdfd62b065"
+  },
+  "comparison_decision_sha256": "c8ef969b933016a52a9b76045c8a7678db688699501999b2bf35e03162a26a69",
+  "published_target_baseline_run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+  "consolidates_packets": [
+    "evidence/t168-repository-ownership-review-candidate-96ca29e-20261208",
+    "evidence/t168-api-ownership-review-candidate-96ca29e-20261208"
+  ]
+}
