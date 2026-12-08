@@ -2150,3 +2150,12 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Verification:** `python -B evidence/t168-candidate-review-followup-96ca29e-20261208/verify.py` validates identities, exact source comparison, the three reviewer packets, and checksums.
 - **Status:** Reviewer response is pending. Candidate comparison is still transformed-target-only, promotion-ineligible, publication Pending, integration Unverified; T168 remains open.
 - **Artifact link:** `evidence/t168-candidate-review-followup-96ca29e-20261208/`.
+
+### T168 master-seed provider API contract reassessment — candidate 166fdbfd — 2026-12-08
+
+- **Requirement:** T168, `U-SEC-MASTER-SEED-PROVIDER-API-001`; focused reassessment of caller-owned outputs from the public `MasterSeedProvider` interface.
+- **Candidate/capture:** `166fdbfdebf00a88505736ce061e370811ea8404` / tree `255d1e6307ca9de8cadfe6348608a183e1b755f4`; capture `59593eff-b11a-4b68-9f03-9d31891a0085` on API 35 ATD.
+- **Evidence:** The reusable abstract contract suite passed as part of `WalletMasterSeedProviderTest` (18/18). Candidate comparison against accepted transformed target run `5826020c-430c-4dc2-82cd-3bee8014a5ae` passed floors, compatibility and regression in explicit comparison-only mode; promotion is ineligible and integration remains Unverified.
+- **Verification:** `python -B evidence/t168-master-seed-provider-api-review-candidate-166fdbfd-20261208/verify.py` checks the candidate/tree/capture, trusted baseline, removal proof, exact API/JUnit hashes, comparison decision and packet checksums.
+- **Review/status:** Independent reassessment is pending. The test proves only independent mutable caller-owned return buffers for the current implementation; cache erasure/fencing/cancellation, other implementations, runtime/heap/native copies and release behavior remain unresolved. T168 remains open.
+- **Artifact link:** `evidence/t168-master-seed-provider-api-review-candidate-166fdbfd-20261208/`.

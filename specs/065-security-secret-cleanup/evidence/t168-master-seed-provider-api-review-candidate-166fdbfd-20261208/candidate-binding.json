@@ -1,0 +1,80 @@
+{
+  "schema": "ChimaliT168MasterSeedProviderApiReviewV1",
+  "candidate_commit": "166fdbfdebf00a88505736ce061e370811ea8404",
+  "candidate_tree": "255d1e6307ca9de8cadfe6348608a183e1b755f4",
+  "target_commit": "f1fd56baf8641cea99edc7fafa8725fdda21044c",
+  "capture_run_id": "59593eff-b11a-4b68-9f03-9d31891a0085",
+  "capture_bundle_external_path": "D:\\temp\\t168-candidate-166fdbfd-capture-20261208\\59593eff-b11a-4b68-9f03-9d31891a0085",
+  "capture_manifest_sha256": "58efe8ebb85a37b74301b2b4faa83f9d232f3032110b7d75361922182f1ed676",
+  "capture_decisions": {
+    "collection": "Complete",
+    "tests": "Passed",
+    "floors": "Unverified",
+    "comparison_compatibility": "Compatible",
+    "regression": "Unverified",
+    "publication": "Pending",
+    "integration": "Unverified"
+  },
+  "device": {
+    "device_serial": "emulator-5554",
+    "device_online": true,
+    "model": "Android ATD built for x86_64",
+    "api_level": "35",
+    "abi": "x86_64",
+    "pre_run_app_data_reset": {
+      "package_name": "com.chimali.shrunk",
+      "action": "install_exact_apk_then_pm_clear_before_capture",
+      "outcome": "InstalledAndCleared",
+      "install_output": "Performing Streamed Install\nSuccess",
+      "clear_output": "Success"
+    }
+  },
+  "trusted_harness_commit": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+  "trusted_harness_tree": "324b3a72d6701e425d8b827b458e393de64abfd4",
+  "accepted_target_run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+  "accepted_target_provenance": "TransformedTargetComparison",
+  "accepted_target_index_sha256": "cb1ea2e3c9236df045b8146163ec477506bc3639abd9918b68b699460936165b",
+  "accepted_target_manifest_sha256": "b9c67c83576985850c3f57d1c59dec47693b9261fe2f51d1cd40162cfe321834",
+  "accepted_target_refresh_acceptance_sha256": "e0532ce5de57f69090dce1d425b68d693bdf04bfa9b81591133b7dea4bb07f6a",
+  "comparison_decision_sha256": "cabc83a447687c80c890320880e5c4a17fea70fd06740295d9569b1fb25d71f8",
+  "removed_module_proof_sha256": "09daf859cea729da7b2e8dcf284024cf0b02c178e3c3345da35eadf4b070c861",
+  "prior_9972_response_file": "specs/065-security-secret-cleanup/evidence/t168-independent-review-response-9972d843-20261208/t168-independent-review-response-completed.csv",
+  "prior_9972_response_sha256": "b91e8d909ebcee02a944155e695c60776b7565ee1d8c39c7e2ed9cc06861461d",
+  "prior_row_disposition": "Unresolved",
+  "candidate_source_sha256": {
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt": "c3b6ae058f7bc422820c3ac3208b41f95de79cb4a83d2b88c6349544830e96e7",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/MasterSeedProviderContractTest.kt": "ddaa420a7d99c192b250b94fd20746f500c220f26c4c7f494ec5a8f5966bfc3e",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt": "c202791f5c5cce3e2ed68c9555359cfc0e9ff38ea454d1cef0f6794cdc6d51a8"
+  },
+  "provider_suite": {
+    "suite_identity": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml|0|com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest",
+    "suite_name": "com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest",
+    "tests": 18,
+    "executed": 18,
+    "successful": 18,
+    "failed": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "required": true
+  },
+  "provider_report_path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml",
+  "provider_report_sha256": "70a5a104115a8f306cf097b48b96fbe7c46a1263be425ea38fd139e146071ba2",
+  "decision": {
+    "decisions": {
+      "collection": "Complete",
+      "tests": "Passed",
+      "floors": "Passed",
+      "comparison_compatibility": "Compatible",
+      "regression": "Passed",
+      "baseline_refresh": "NotApplicable",
+      "publication": "Pending",
+      "integration": "Unverified"
+    },
+    "comparison_only": true,
+    "comparison_result": "Passed",
+    "promotion_eligible": false,
+    "overall_passed": false
+  },
+  "review_scope": "Reassess only U-SEC-MASTER-SEED-PROVIDER-API-001 against exact candidate 166fdbfd; no carry-forward or release approval is implied."
+}

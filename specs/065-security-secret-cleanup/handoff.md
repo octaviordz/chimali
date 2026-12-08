@@ -1,5 +1,15 @@
 # T168 handoff — latest checkpoint (2026-12-08)
 
+## Latest candidate 166fdbfd master-seed API contract reassessment
+
+- Candidate `166fdbfdebf00a88505736ce061e370811ea8404` / tree `255d1e6307ca9de8cadfe6348608a183e1b755f4` adds a reusable interface-typed `MasterSeedProviderContractTest`; the focused `WalletMasterSeedProviderTest` suite passed 18/18.
+- Local CI passed. Exact API 35 ATD capture `59593eff-b11a-4b68-9f03-9d31891a0085` is `Collection: Complete`, `Tests: Passed`; the post-run `run-as: unknown package: com.chimali.fido2.test` cleanup warning remains recorded and unconfirmed.
+- Pinned-harness comparison against accepted transformed target run `5826020c-430c-4dc2-82cd-3bee8014a5ae` passed floors, compatibility and regression in explicit comparison-only mode. Promotion is ineligible and integration remains Unverified.
+- Focused reviewer packet: `evidence/t168-master-seed-provider-api-review-candidate-166fdbfd-20261208/`. Its verifier passes and asks for reassessment only of `U-SEC-MASTER-SEED-PROVIDER-API-001`; reviewer fields remain blank. The test covers independent caller-owned mutable getter arrays on `WalletMasterSeedProvider`; provider cache/fencing, cancellation, runtime/heap/native and release behavior remain outside scope.
+- The integration wrapper did not forward proof-bound `:core:bluetooth` removal evidence. The validated direct collector path was used with target inventory/counters/manifest and an exact candidate removal proof. The standard-mode verifier correctly failed closed; the comparison-only assessment is the operative decision.
+- Separately verified the reviewer’s older `d441834` correction: response hashes match, the 348-row return is fully populated, the repository-read row remains Unresolved with its host-only limitation, and `verify-packet.py` passes. This remains prior-candidate context and does not disposition 166fdbfd.
+- Next: obtain independent review for the focused 166fdbfd row; keep prior response artifacts unchanged. T168 remains open, overall Pending.
+
 ## Latest candidate-96 evidence follow-up
 
 - Candidate `96ca29ef41305266b89f5d30eca7ce49aba21216` / tree `a28534d2786e05182d130a8e4c65bd189265c52a` has a complete API 35 ATD capture `273476c8-9b41-4fe1-bbd2-4c7230c772af` and passing transformed-target comparison; promotion remains ineligible, publication Pending and integration Unverified.
