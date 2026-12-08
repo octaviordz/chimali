@@ -1,0 +1,10 @@
+Date: 2026-12-08
+Restricted directory: D:\temp\SEC065-heap-candidate-9972d843-20261208-raw
+Current operator: LOQ15IRX10-3\octav
+Directory inheritance disabled: True
+Raw files checked: 28
+All raw files have effective ACL entries only for the operator and SYSTEM: True
+All HPROF file ACLs explicitly disable inheritance: True
+HPROF count: 8
+Allowed principals: LOQ15IRX10-3\octav; NT AUTHORITY\SYSTEM
+Inspection: Get-Acl read-back; every access rule was verified as Allow FullControl for an allowed principal.

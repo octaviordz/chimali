@@ -1874,3 +1874,16 @@ The reviewer response's rationale for `U-APP-DIAGNOSTIC-VAULT-R8-001` says `matc
 ### T168 d441834 exact test-source/report crosswalk — 2026-12-08
 
 Verified seven test-owner rows marked Unresolved with `matching_suite_count=0` against exact d441834 API 35 connected-device JUnit reports. Candidate source hashes match the seven response rows; all mapped suites/methods pass. The feature:fido2 report has 89 tests, 0 failures/errors/skips; the app report has 25 tests, 0 failures/errors and five unrelated heap-audit skips. The verifier confirms both report digests are in the sealed packet manifest and all seven response rows remain unchanged. See `evidence/t168-test-source-report-crosswalk-d441834-20261208/`; this is report-attribution evidence, not new runtime execution or blanket security acceptance. Reviewer reassessment requested; T168 remains Pending/open.
+
+### T168 candidate 9972d843 vault read/delete heap supplement — 2026-12-08
+
+- **Requirement:** T168; FR-010/011; `U-VAULT-REPOSITORY-READ-OWNER-001`; `U-VAULT-ITEM-MUTABLE-OWNER-001`.
+- **Scope:** Synthetic successful VaultViewModel list-read followed by delete; sampled Java-heap strong-root reachability only.
+- **Revision:** Candidate `9972d843a02d1f924519e8c8f5875feb67ea22d6` / tree `e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b`.
+- **Named procedure:** `LeakCanaryMnemonicOwnerTest.vaultViewModelDeleteClearsSyntheticListedItemOwners`, captured with `tools/security/run-heap-capture.ps1` and analyzed with `tools/security/HeapMarkerInspector.java`.
+- **Environment:** Physical Xiaomi Mi A2 / Android 10 / API 29 and Android 15 API 35 ATD emulator; isolated debuggable `heapAudit` APKs; synthetic markers only.
+- **Expected / observed:** Both 1/1 runs passed. Active checkpoint: 25 target-marker matches / 3 strongly rooted. Deleted and terminal: 24 matches / 0 strongly rooted; unrooted marker origins are unknown. Positive controls remained rooted.
+- **Date:** 2026-12-08.
+- **Limitations:** Does not establish byte zeroization, unrooted-memory absence, SQLite/native/provider/OS/WAL/media erasure, failure/cancellation paths, production R8/signing, or real-secret behavior. Reviewer-owned dispositions remain unchanged.
+- **Status:** Capture and verifier Passed; independent reassessment Pending.
+- **Artifact link:** `evidence/t168-vault-read-heap-9972d843-20261208/` (8 restricted HPROFs remain outside Git; manifest, ACL receipt, cleanup receipt, verifier and SHA-256 sums are retained).

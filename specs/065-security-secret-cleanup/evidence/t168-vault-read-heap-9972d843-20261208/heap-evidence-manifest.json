@@ -1,0 +1,552 @@
+{
+  "schema": "chimali.t168.vault-read-delete-heap.v1",
+  "date": "2026-12-08",
+  "candidate": {
+    "commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+    "tree": "e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b"
+  },
+  "candidateReviewPacket": "t168-passkey-removal-review-candidate-9972d843-20261208/",
+  "sourceBindings": [
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt",
+      "sha256": "45d6fa860142f38dcb13dded2f026234867a28352b6296b650fbbb95710deb56"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultModule.kt",
+      "sha256": "d56e1697b48b11ecac3a4ae160c17198e1733daff78dc99a0bbd0ef6828bb644"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultViewModel.kt",
+      "sha256": "347207cebc3c83fee5e763b214ada9c5c9186db9abbc3acebd21d1275c675a8f"
+    },
+    {
+      "path": "tools/security/run-heap-capture.ps1",
+      "sha256": "4ee0ee9b35c3a63dfbe8c468ac0f8b949b9bc0aaec78259a5bf41d796ac1f462"
+    },
+    {
+      "path": "tools/security/HeapMarkerInspector.java",
+      "sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "sha256": "2e3a654f37e04fcb54d5b3640ca924436005306b3a504303b9df7eddb5f33d34"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "10af740d6d50f4c4294ae3e3c2e593dbf9b5a03bf25ed0a955155ade7a1bc387"
+    }
+  ],
+  "build": {
+    "command": ".\\gradlew.bat -PchimaliTestBuildType=heapAudit :app:assembleHeapAudit :app:assembleHeapAuditAndroidTest --no-configuration-cache --console=plain",
+    "variant": "heapAudit",
+    "androidGradlePlugin": "9.5.1",
+    "buildLog": {
+      "path": "heap-audit-build.log",
+      "sha256": "ad693bfbcef9eea2f61c77bc0a536978baee22898153f80cc7985067a4add58f"
+    },
+    "outputWorktree": "D:\\temp\\chimali-sec065-remediation-ebbfcd",
+    "targetApk": {
+      "path": "app/build/outputs/apk/heapAudit/app-heapAudit.apk",
+      "bytes": 124565755,
+      "sha256": "b7db0ba5fbb66abe265ae7b3c01917fa785b30f94a208aea42cd3c716f72d0c6"
+    },
+    "androidTestApk": {
+      "path": "app/build/outputs/apk/androidTest/heapAudit/app-heapAudit-androidTest.apk",
+      "bytes": 4207146,
+      "sha256": "9fc02d9c93e791827dca4a75b2d424acc6e90824fa0c72b38e5e8fa6d76d7b83"
+    }
+  },
+  "analysisTool": {
+    "source": "tools/security/HeapMarkerInspector.java",
+    "engine": "LeakCanary Shark 2.14; breadth-first reachability over instance fields, object arrays and static fields; java.lang.ref.Reference.referent excluded",
+    "javaVersion": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+    "restrictedClasses": [
+      {
+        "file": "HeapMarkerInspector$Hit.class",
+        "bytes": 1329,
+        "sha256": "778fd901899b390da3bdf256e49a73cc5f6aa4c7696cb21ab5d359ca032dd1bc"
+      },
+      {
+        "file": "HeapMarkerInspector$Marker.class",
+        "bytes": 1473,
+        "sha256": "79a6f8b125b527cb5e2e5be9541ed35868849b5e1cecf31a02d5ff554d33293c"
+      },
+      {
+        "file": "HeapMarkerInspector$Parent.class",
+        "bytes": 1485,
+        "sha256": "164caff232702df3565749c220663873c603bc92f2dfd83d2bad818d634ef054"
+      },
+      {
+        "file": "HeapMarkerInspector.class",
+        "bytes": 11475,
+        "sha256": "403b5b6870d569b4aea93645badc47eafc8f303a183471449ecd9e87963685ff"
+      }
+    ],
+    "dependencies": [
+      {
+        "file": "shark-2.14.jar",
+        "bytes": 355940,
+        "sha256": "ffadb874b3a4d4d0033afd302e37b26ade2b63d6e23f9bcd568f727304845f01"
+      },
+      {
+        "file": "shark-graph-2.14.jar",
+        "bytes": 167922,
+        "sha256": "7596fc9caea47e95f6001f57098b66c64beaa968c1354ab6c0aa98dee901681b"
+      },
+      {
+        "file": "shark-hprof-2.14.jar",
+        "bytes": 154586,
+        "sha256": "8f19f11585b0fb34fb8cac021504208ed1c73dfe8cb1f69b2bdb0437bb1191fa"
+      },
+      {
+        "file": "shark-log-2.14.jar",
+        "bytes": 2410,
+        "sha256": "ba1011ae450664f7e8e37c5b6e5e01660b11456ddca8960b5cbe6df0e3f99926"
+      },
+      {
+        "file": "kotlin-stdlib-2.3.21.jar",
+        "bytes": 1804721,
+        "sha256": "6f64eac736db9434dd6925b4a518b9d1d17177652320c37916cf9ba3ce7d7d7a"
+      },
+      {
+        "file": "okio-jvm-3.9.1.jar",
+        "bytes": 372276,
+        "sha256": "fe6fe91378f9bfa7b08c3864828ce418005cf28acca12e8847eb65c565c37500"
+      },
+      {
+        "file": "annotations-23.0.0.jar",
+        "bytes": 29371,
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      }
+    ]
+  },
+  "capture": {
+    "rawArtifactDirectory": "D:\\temp\\SEC065-heap-candidate-9972d843-20261208-raw",
+    "rawGitIncluded": false,
+    "rawArtifactFileCount": 28,
+    "rawHprofCount": 8,
+    "rawHprofBytes": 263136526,
+    "restrictedAclReceipt": "raw-acl-verification.txt",
+    "allRawFilesRestrictedToOperatorAndSystem": true,
+    "allHprofAclInheritanceDisabled": true,
+    "markerDictionariesGitIncluded": false,
+    "runs": [
+      {
+        "runId": "t168vml9972api29_20261208",
+        "device": {
+          "alias": "Mi A2",
+          "apiLevel": 29,
+          "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+          "kind": "physical handset"
+        },
+        "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners",
+        "instrumentation": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "exitCode": 0,
+          "cleanupErrors": 0,
+          "transcript": {
+            "restrictedFile": "t168vml9972api29_20261208_instrumentation.txt",
+            "sha256": "ab9a101d63bc72570c621a2d8114debc2ee3cdbd7835e00443baba84262558b2"
+          }
+        },
+        "captureSummary": {
+          "restrictedFile": "t168vml9972api29_20261208_capture-summary.json",
+          "bytes": 1302,
+          "sha256": "da80cf335ab4c0b0cd2fc288fe8ce5810c9cfb2020b467f50301ea8f2cef4cbe"
+        },
+        "checkpoints": [
+          {
+            "checkpoint": "baseline",
+            "rawHprof": {
+              "restrictedFile": "t168vml9972api29_20261208_baseline.hprof",
+              "bytes": 17856166,
+              "sha256": "015fc45bb4813d764d975b0e29302be7762aed57cb0a207815a7df1bc6a462b9"
+            },
+            "restrictedAnalysis": {
+              "restrictedFile": "t168vml9972api29_20261208_baseline_heap-analysis.txt",
+              "bytes": 894,
+              "sha256": "9b1f57782c61a980ea12326a8a6602c542aa8466038a6be145e6d47403a94e70"
+            },
+            "expectedMarkerDictionary": {
+              "restrictedFile": "t168vml9972api29_20261208_expected-markers.txt",
+              "bytes": 214,
+              "sha256": "2aa7187b5e10cb8e7b7881860c3f9804e5171b95b0935701596e016378aff00d"
+            },
+            "targetMarkerKinds": 3,
+            "targetMatches": 9,
+            "targetStronglyRootedTypes": 0,
+            "targetStronglyRootedMatches": 0,
+            "positiveControlMatches": 3,
+            "positiveControlStronglyRootedMatches": 2
+          },
+          {
+            "checkpoint": "active",
+            "rawHprof": {
+              "restrictedFile": "t168vml9972api29_20261208_active.hprof",
+              "bytes": 21648448,
+              "sha256": "0c4958e57390db8ea99b2fd43ce39147cd29e23fefe4774a038c523b7995d2d2"
+            },
+            "restrictedAnalysis": {
+              "restrictedFile": "t168vml9972api29_20261208_active_heap-analysis.txt",
+              "bytes": 1942,
+              "sha256": "a907511523a7deae66825c682cd014e0f75553e6ddde8f0a3e00048a2601735d"
+            },
+            "expectedMarkerDictionary": {
+              "restrictedFile": "t168vml9972api29_20261208_expected-markers.txt",
+              "bytes": 214,
+              "sha256": "2aa7187b5e10cb8e7b7881860c3f9804e5171b95b0935701596e016378aff00d"
+            },
+            "targetMarkerKinds": 3,
+            "targetMatches": 25,
+            "targetStronglyRootedTypes": 3,
+            "targetStronglyRootedMatches": 3,
+            "positiveControlMatches": 3,
+            "positiveControlStronglyRootedMatches": 2
+          },
+          {
+            "checkpoint": "deleted",
+            "rawHprof": {
+              "restrictedFile": "t168vml9972api29_20261208_deleted.hprof",
+              "bytes": 22670606,
+              "sha256": "3abe7f755c2731e697b7bf27a3bd7bc671abe212b0f80552b5189ed4f0ec3306"
+            },
+            "restrictedAnalysis": {
+              "restrictedFile": "t168vml9972api29_20261208_deleted_heap-analysis.txt",
+              "bytes": 897,
+              "sha256": "87ab3df667bd751a8ed513d6545b1436ddb2e74cd265db7ab1133a9e0e35c75f"
+            },
+            "expectedMarkerDictionary": {
+              "restrictedFile": "t168vml9972api29_20261208_expected-markers.txt",
+              "bytes": 214,
+              "sha256": "2aa7187b5e10cb8e7b7881860c3f9804e5171b95b0935701596e016378aff00d"
+            },
+            "targetMarkerKinds": 3,
+            "targetMatches": 24,
+            "targetStronglyRootedTypes": 0,
+            "targetStronglyRootedMatches": 0,
+            "positiveControlMatches": 3,
+            "positiveControlStronglyRootedMatches": 2
+          },
+          {
+            "checkpoint": "terminal",
+            "rawHprof": {
+              "restrictedFile": "t168vml9972api29_20261208_terminal.hprof",
+              "bytes": 22735512,
+              "sha256": "08125ab94306d45cfbfba233d6abe1c0fbb44aa0f8d3baedbe04ff7ed171ca5a"
+            },
+            "restrictedAnalysis": {
+              "restrictedFile": "t168vml9972api29_20261208_terminal_heap-analysis.txt",
+              "bytes": 897,
+              "sha256": "1d44ece09b32cd4aa20bb3f14fb2bf3b4cada478b245dbbc8595da86335ecdb8"
+            },
+            "expectedMarkerDictionary": {
+              "restrictedFile": "t168vml9972api29_20261208_expected-markers.txt",
+              "bytes": 214,
+              "sha256": "2aa7187b5e10cb8e7b7881860c3f9804e5171b95b0935701596e016378aff00d"
+            },
+            "targetMarkerKinds": 3,
+            "targetMatches": 24,
+            "targetStronglyRootedTypes": 0,
+            "targetStronglyRootedMatches": 0,
+            "positiveControlMatches": 3,
+            "positiveControlStronglyRootedMatches": 2
+          }
+        ]
+      },
+      {
+        "runId": "t168vml9972api35_20261208",
+        "device": {
+          "alias": "Android 15 ATD",
+          "apiLevel": 35,
+          "fingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+          "kind": "Android Test ATD emulator"
+        },
+        "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners",
+        "instrumentation": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "exitCode": 0,
+          "cleanupErrors": 0,
+          "transcript": {
+            "restrictedFile": "t168vml9972api35_20261208_instrumentation.txt",
+            "sha256": "1fdba1de632936c308d5e5a227a65dc79ddee3b0796f0deb5e6113f0b4a551ea"
+          }
+        },
+        "captureSummary": {
+          "restrictedFile": "t168vml9972api35_20261208_capture-summary.json",
+          "bytes": 1302,
+          "sha256": "331c078b490862be7d0dffdc9c3e5561ae94b205962ff7bcf725a52f4c30f824"
+        },
+        "checkpoints": [
+          {
+            "checkpoint": "baseline",
+            "rawHprof": {
+              "restrictedFile": "t168vml9972api35_20261208_baseline.hprof",
+              "bytes": 42352325,
+              "sha256": "c24ea6365c0502f18e2e673d041850e886ca411a23eee0a4d83073c1b132413e"
+            },
+            "restrictedAnalysis": {
+              "restrictedFile": "t168vml9972api35_20261208_baseline_heap-analysis.txt",
+              "bytes": 897,
+              "sha256": "e6bfdf117e7b5a2eb61567a0c93d86e38434d0b8263b3911d971acd1058bf065"
+            },
+            "expectedMarkerDictionary": {
+              "restrictedFile": "t168vml9972api35_20261208_expected-markers.txt",
+              "bytes": 214,
+              "sha256": "9025203da398cacba07906fecbd4eb58fd8668299397b6804fe985dad398d11f"
+            },
+            "targetMarkerKinds": 3,
+            "targetMatches": 9,
+            "targetStronglyRootedTypes": 0,
+            "targetStronglyRootedMatches": 0,
+            "positiveControlMatches": 3,
+            "positiveControlStronglyRootedMatches": 2
+          },
+          {
+            "checkpoint": "active",
+            "rawHprof": {
+              "restrictedFile": "t168vml9972api35_20261208_active.hprof",
+              "bytes": 44640657,
+              "sha256": "fe8fe0d90b1e71498109d64117384e862c6a8ae62fd577289c1b31a3d404616e"
+            },
+            "restrictedAnalysis": {
+              "restrictedFile": "t168vml9972api35_20261208_active_heap-analysis.txt",
+              "bytes": 1974,
+              "sha256": "218fbef0cf29921f6c8a296885b7fdaadc053b2f14100912d19c39633447ed84"
+            },
+            "expectedMarkerDictionary": {
+              "restrictedFile": "t168vml9972api35_20261208_expected-markers.txt",
+              "bytes": 214,
+              "sha256": "9025203da398cacba07906fecbd4eb58fd8668299397b6804fe985dad398d11f"
+            },
+            "targetMarkerKinds": 3,
+            "targetMatches": 25,
+            "targetStronglyRootedTypes": 3,
+            "targetStronglyRootedMatches": 3,
+            "positiveControlMatches": 3,
+            "positiveControlStronglyRootedMatches": 2
+          },
+          {
+            "checkpoint": "deleted",
+            "rawHprof": {
+              "restrictedFile": "t168vml9972api35_20261208_deleted.hprof",
+              "bytes": 45570614,
+              "sha256": "09af4e884906e121aa2c2d6ed8b0fb2a7775bc08d7478d4f6afa815e8f79fa40"
+            },
+            "restrictedAnalysis": {
+              "restrictedFile": "t168vml9972api35_20261208_deleted_heap-analysis.txt",
+              "bytes": 910,
+              "sha256": "7fa5a5bac181d68a99ef674dc123e00c2d938f547679348f269b7790fd57ce15"
+            },
+            "expectedMarkerDictionary": {
+              "restrictedFile": "t168vml9972api35_20261208_expected-markers.txt",
+              "bytes": 214,
+              "sha256": "9025203da398cacba07906fecbd4eb58fd8668299397b6804fe985dad398d11f"
+            },
+            "targetMarkerKinds": 3,
+            "targetMatches": 24,
+            "targetStronglyRootedTypes": 0,
+            "targetStronglyRootedMatches": 0,
+            "positiveControlMatches": 3,
+            "positiveControlStronglyRootedMatches": 2
+          },
+          {
+            "checkpoint": "terminal",
+            "rawHprof": {
+              "restrictedFile": "t168vml9972api35_20261208_terminal.hprof",
+              "bytes": 45662198,
+              "sha256": "9b709673d636a44a3be08a3f1e41babbdb8b3501e69b29710b14d31fc962d078"
+            },
+            "restrictedAnalysis": {
+              "restrictedFile": "t168vml9972api35_20261208_terminal_heap-analysis.txt",
+              "bytes": 910,
+              "sha256": "363768a6f57b31fad8332d7b7ad1684def7ddaa79115098aa1d1e2336936668e"
+            },
+            "expectedMarkerDictionary": {
+              "restrictedFile": "t168vml9972api35_20261208_expected-markers.txt",
+              "bytes": 214,
+              "sha256": "9025203da398cacba07906fecbd4eb58fd8668299397b6804fe985dad398d11f"
+            },
+            "targetMarkerKinds": 3,
+            "targetMatches": 24,
+            "targetStronglyRootedTypes": 0,
+            "targetStronglyRootedMatches": 0,
+            "positiveControlMatches": 3,
+            "positiveControlStronglyRootedMatches": 2
+          }
+        ]
+      }
+    ]
+  },
+  "auditPackageCleanup": {
+    "receipt": "audit-package-cleanup.json",
+    "packages": [
+      "com.chimali.heapaudit",
+      "com.chimali.heapaudit.test"
+    ],
+    "absentAfterRunOnBothDevices": true
+  },
+  "interpretation": {
+    "active": "Each device: 3 target marker kinds, 25 target matches, 3 strongly rooted target matches.",
+    "deletedAndTerminal": "Each device: 3 target marker kinds, 24 target matches, 0 strongly rooted target matches. Unrooted marker origin is unknown.",
+    "positiveControl": "Each checkpoint: 3 positive-control matches and 2 strongly rooted positive-control objects.",
+    "baseline": "Each device: 9 target marker matches, none strongly rooted; baseline origins are not inferred."
+  },
+  "limits": [
+    "Synthetic-only values in isolated, debuggable heapAudit variant.",
+    "One physical Xiaomi Mi A2/API 29 and one Android Test ATD/API 35 emulator.",
+    "No byte-level zeroization, absence from unrooted memory, ART/native/provider/OS erasure, WAL or physical-media erasure, production R8/signing, or real-secret behavior is established.",
+    "The successful read/list and delete path is covered; direct repository failure/cancellation paths remain unverified."
+  ],
+  "restrictedFileInventory": [
+    {
+      "name": "HeapMarkerInspector$Hit.class",
+      "bytes": 1329,
+      "sha256": "778fd901899b390da3bdf256e49a73cc5f6aa4c7696cb21ab5d359ca032dd1bc"
+    },
+    {
+      "name": "HeapMarkerInspector$Marker.class",
+      "bytes": 1473,
+      "sha256": "79a6f8b125b527cb5e2e5be9541ed35868849b5e1cecf31a02d5ff554d33293c"
+    },
+    {
+      "name": "HeapMarkerInspector$Parent.class",
+      "bytes": 1485,
+      "sha256": "164caff232702df3565749c220663873c603bc92f2dfd83d2bad818d634ef054"
+    },
+    {
+      "name": "HeapMarkerInspector.class",
+      "bytes": 11475,
+      "sha256": "403b5b6870d569b4aea93645badc47eafc8f303a183471449ecd9e87963685ff"
+    },
+    {
+      "name": "t168vml9972api29_20261208_active.hprof",
+      "bytes": 21648448,
+      "sha256": "0c4958e57390db8ea99b2fd43ce39147cd29e23fefe4774a038c523b7995d2d2"
+    },
+    {
+      "name": "t168vml9972api29_20261208_active_heap-analysis.txt",
+      "bytes": 1942,
+      "sha256": "a907511523a7deae66825c682cd014e0f75553e6ddde8f0a3e00048a2601735d"
+    },
+    {
+      "name": "t168vml9972api29_20261208_baseline.hprof",
+      "bytes": 17856166,
+      "sha256": "015fc45bb4813d764d975b0e29302be7762aed57cb0a207815a7df1bc6a462b9"
+    },
+    {
+      "name": "t168vml9972api29_20261208_baseline_heap-analysis.txt",
+      "bytes": 894,
+      "sha256": "9b1f57782c61a980ea12326a8a6602c542aa8466038a6be145e6d47403a94e70"
+    },
+    {
+      "name": "t168vml9972api29_20261208_capture-summary.json",
+      "bytes": 1302,
+      "sha256": "da80cf335ab4c0b0cd2fc288fe8ce5810c9cfb2020b467f50301ea8f2cef4cbe"
+    },
+    {
+      "name": "t168vml9972api29_20261208_deleted.hprof",
+      "bytes": 22670606,
+      "sha256": "3abe7f755c2731e697b7bf27a3bd7bc671abe212b0f80552b5189ed4f0ec3306"
+    },
+    {
+      "name": "t168vml9972api29_20261208_deleted_heap-analysis.txt",
+      "bytes": 897,
+      "sha256": "87ab3df667bd751a8ed513d6545b1436ddb2e74cd265db7ab1133a9e0e35c75f"
+    },
+    {
+      "name": "t168vml9972api29_20261208_expected-markers.txt",
+      "bytes": 214,
+      "sha256": "2aa7187b5e10cb8e7b7881860c3f9804e5171b95b0935701596e016378aff00d"
+    },
+    {
+      "name": "t168vml9972api29_20261208_instrumentation.txt",
+      "bytes": 80,
+      "sha256": "ab9a101d63bc72570c621a2d8114debc2ee3cdbd7835e00443baba84262558b2"
+    },
+    {
+      "name": "t168vml9972api29_20261208_instrumentation.txt.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "t168vml9972api29_20261208_terminal.hprof",
+      "bytes": 22735512,
+      "sha256": "08125ab94306d45cfbfba233d6abe1c0fbb44aa0f8d3baedbe04ff7ed171ca5a"
+    },
+    {
+      "name": "t168vml9972api29_20261208_terminal_heap-analysis.txt",
+      "bytes": 897,
+      "sha256": "1d44ece09b32cd4aa20bb3f14fb2bf3b4cada478b245dbbc8595da86335ecdb8"
+    },
+    {
+      "name": "t168vml9972api35_20261208_active.hprof",
+      "bytes": 44640657,
+      "sha256": "fe8fe0d90b1e71498109d64117384e862c6a8ae62fd577289c1b31a3d404616e"
+    },
+    {
+      "name": "t168vml9972api35_20261208_active_heap-analysis.txt",
+      "bytes": 1974,
+      "sha256": "218fbef0cf29921f6c8a296885b7fdaadc053b2f14100912d19c39633447ed84"
+    },
+    {
+      "name": "t168vml9972api35_20261208_baseline.hprof",
+      "bytes": 42352325,
+      "sha256": "c24ea6365c0502f18e2e673d041850e886ca411a23eee0a4d83073c1b132413e"
+    },
+    {
+      "name": "t168vml9972api35_20261208_baseline_heap-analysis.txt",
+      "bytes": 897,
+      "sha256": "e6bfdf117e7b5a2eb61567a0c93d86e38434d0b8263b3911d971acd1058bf065"
+    },
+    {
+      "name": "t168vml9972api35_20261208_capture-summary.json",
+      "bytes": 1302,
+      "sha256": "331c078b490862be7d0dffdc9c3e5561ae94b205962ff7bcf725a52f4c30f824"
+    },
+    {
+      "name": "t168vml9972api35_20261208_deleted.hprof",
+      "bytes": 45570614,
+      "sha256": "09af4e884906e121aa2c2d6ed8b0fb2a7775bc08d7478d4f6afa815e8f79fa40"
+    },
+    {
+      "name": "t168vml9972api35_20261208_deleted_heap-analysis.txt",
+      "bytes": 910,
+      "sha256": "7fa5a5bac181d68a99ef674dc123e00c2d938f547679348f269b7790fd57ce15"
+    },
+    {
+      "name": "t168vml9972api35_20261208_expected-markers.txt",
+      "bytes": 214,
+      "sha256": "9025203da398cacba07906fecbd4eb58fd8668299397b6804fe985dad398d11f"
+    },
+    {
+      "name": "t168vml9972api35_20261208_instrumentation.txt",
+      "bytes": 78,
+      "sha256": "1fdba1de632936c308d5e5a227a65dc79ddee3b0796f0deb5e6113f0b4a551ea"
+    },
+    {
+      "name": "t168vml9972api35_20261208_instrumentation.txt.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "t168vml9972api35_20261208_terminal.hprof",
+      "bytes": 45662198,
+      "sha256": "9b709673d636a44a3be08a3f1e41babbdb8b3501e69b29710b14d31fc962d078"
+    },
+    {
+      "name": "t168vml9972api35_20261208_terminal_heap-analysis.txt",
+      "bytes": 910,
+      "sha256": "363768a6f57b31fad8332d7b7ad1684def7ddaa79115098aa1d1e2336936668e"
+    }
+  ]
+}

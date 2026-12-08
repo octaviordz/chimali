@@ -1,0 +1,22 @@
+[
+  {
+    "deviceAlias": "Mi A2",
+    "apiLevel": 29,
+    "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys",
+    "targetPackageBefore": "present after our install; absent before install",
+    "observerPackageBefore": "present after our install; absent before install",
+    "uninstallResults": "Success",
+    "targetPackageAbsent": true,
+    "observerPackageAbsent": true
+  },
+  {
+    "deviceAlias": "Android 15 ATD",
+    "apiLevel": 35,
+    "fingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+    "targetPackageBefore": "present after our install; absent before install",
+    "observerPackageBefore": "present after our install; absent before install",
+    "uninstallResults": "Success",
+    "targetPackageAbsent": true,
+    "observerPackageAbsent": true
+  }
+]
