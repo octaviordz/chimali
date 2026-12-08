@@ -2006,3 +2006,13 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - **Limitations:** Overall review remains `Pending`; 120 rows and release gates remain open. Reviewer disposition names only the independent-reviewer role, without a personal name or review date. Transformed-target comparison is not integration or release approval.
 - **Status:** Reviewer artifacts and candidate binding verified; T168 remains open.
 - **Artifact link:** `evidence/t168-independent-review-response-9972d843-20261208/` and `evidence/t168-independent-review-verification-9972d843-20261208.md`.
+
+### T168 focused clipboard DI evidence correction — 2026-12-08
+
+- **Requirement:** T168; reassess `U-APP-CLIPBOARD-DI-001` only.
+- **Scope:** Correct a stale reviewer explanation with exact-candidate records; no completed reviewer CSV, sealed candidate packet, or capture was edited.
+- **Candidate records:** `d441834` / run `d2175280` and `9972d843` / run `e61b16ac` each contain `com.chimali.di.VaultPasskeyWiringTest` 5/5, including `productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder`.
+- **Verification:** `python evidence/t168-clipboard-di-correction-9972d843-20261208/verify.py` passes candidate commit/tree and source-blob identities, manifest counters, report hashes/XML result, direct case, and confirms both completed reviewer rows remain `Unresolved` with the stale rationale.
+- **Limitations:** Supports only narrow Koin DI binding/module-order behavior under debuggable `shrunkDebug`; no clipboard payload/metadata/timer/process-death, heap/provider/OS erasure, production signing/R8, integration, or release claim.
+- **Status:** Independent reviewer reassessment requested; no disposition presumed. T168 remains open and overall Pending.
+- **Artifacts:** `README.md`, `crosswalk.json`, `reviewer-reassessment-request.md`, `verify.py`, `SHA256SUMS.txt` in the focused correction directory.

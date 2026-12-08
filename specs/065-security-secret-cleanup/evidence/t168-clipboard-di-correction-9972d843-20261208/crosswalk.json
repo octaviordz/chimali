@@ -1,0 +1,48 @@
+{
+  "schema": "t168-clipboard-di-correction-v1",
+  "review_scope": "Focused evidence correction request; does not edit either completed reviewer response or any sealed capture.",
+  "usage_id": "U-APP-CLIPBOARD-DI-001",
+  "source_path": "app/src/main/kotlin/com/chimali/ChimaliApplication.kt",
+  "source_sha256": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c",
+  "test_source_path": "app/src/androidTest/kotlin/com/chimali/di/VaultPasskeyWiringTest.kt",
+  "test_source_blob": "62dfa8d6546c798a74a8885ad2197d58b0122ad4",
+  "source_blob": "a0984ecb6369a8b122ff1b686813927459269aef",
+  "reviewer_disposition_currently_recorded": "Unresolved",
+  "candidates": [
+    {
+      "commit": "d44183459dc63d8c4cd18a3cccf344f592f0bcea",
+      "tree": "0b677241f27a84057192422cd27ea73495840807",
+      "run_id": "d2175280-e3fd-4a37-af7d-72d67084169b",
+      "packet": "t168-candidate-d441834-20261208",
+      "report": "candidate-run/reports/tests/app/build/outputs/androidTest-results/connected/shrunkDebug/TEST-t168_api35_4e902fa(AVD) - 15.xml",
+      "report_sha256": "1b0d05c38c5f43bb5201c23777564befd04d758818c09fa1f73242408cae142f",
+      "suite": "com.chimali.di.VaultPasskeyWiringTest",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+      "tree": "e09ee40b58d2c915ae00444aeb3ba4b0a79c0b1b",
+      "run_id": "e61b16ac-2fe0-45f9-8a40-47d6dd4c3166",
+      "packet": "t168-passkey-removal-review-candidate-9972d843-20261208",
+      "report": "candidate-run/reports/tests/app/build/outputs/androidTest-results/connected/shrunkDebug/TEST-dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15.xml",
+      "report_sha256": "fcd221a4434cfb3085fc62ef0d64dfc0b766c2a2a5f735d97b12212455e188a5",
+      "suite": "com.chimali.di.VaultPasskeyWiringTest",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "direct_case": "productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder",
+  "claim_scope": "The test asserts the production ChimaliApplication Koin graph resolves ClipboardManagerService to AndroidClipboardManagerService, then resolves the same platform binding with two relative module orders in isolated synthetic graphs.",
+  "limits": [
+    "DI binding and module-order resolution only",
+    "shrunkDebug is debuggable and disables R8 optimization/obfuscation",
+    "does not exercise clipboard publication, EXTRA_IS_SENSITIVE, scheduled clearing, process death, heap/OS history/provider erasure, production signing/R8, or hosted integration"
+  ]
+}
