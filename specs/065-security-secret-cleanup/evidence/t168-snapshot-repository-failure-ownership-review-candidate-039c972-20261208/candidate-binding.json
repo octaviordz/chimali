@@ -1,0 +1,81 @@
+{
+  "schema": "T168FocusedCandidateReviewV1",
+  "review_scope": "U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001",
+  "candidate_commit": "039c9725f3fbe2e1847d03db19c2bc48c2d62d55",
+  "candidate_tree": "ca8d05cea8e1b5e8318cbea29328ae12f5def816",
+  "capture_run_id": "22a32c01-f12b-4b6b-8e6c-c412448dc68c",
+  "capture_manifest_sha256": "5c59f4d5d90df8f981d447bd483c28cef790a02a286c434b0bdccc780417b4fe",
+  "capture_decisions": {
+    "collection": "Complete",
+    "tests": "Passed",
+    "floors": "Unverified",
+    "comparison_compatibility": "Compatible",
+    "regression": "Unverified",
+    "publication": "Pending",
+    "integration": "Unverified"
+  },
+  "candidate_source_sha256": {
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/SnapshotRepository.kt": "4ba326f0b8f9683a047c63616667995c09d03bb11be11921d25abf6ff7edf225",
+    "core/data/src/main/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImpl.kt": "3d6e6088b01dacc9a14d87c908605a32e118ea618e2a4ad01b2f762c305c00a8",
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImplTest.kt": "0fb5a548380df097c9243d7f231fa18b3dfb92252e19b20009977f025ebc6e6d"
+  },
+  "candidate_report_path": "reports/tests/core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest.xml",
+  "candidate_report_sha256": "b57832ced3192b9d1bd8c83b6fbeb11c90066043b00a1e2b49c241c7e2eaef60",
+  "suite_name": "com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest",
+  "suite_tests": 9,
+  "suite_failures": 0,
+  "suite_errors": 0,
+  "suite_skipped": 0,
+  "required_cases": [
+    "interface save failure preserves caller owned state buffers",
+    "interface read failure erases decrypted bytes and acquired key"
+  ],
+  "target_baseline": {
+    "run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+    "target_commit": "f1fd56baf8641cea99edc7fafa8725fdda21044c",
+    "target_tree": "3a41f6da4b81d7d16e3d90afad6f1b0c9d881487",
+    "tested_commit": "7b9636c3d3f95443af0a5bdab6a2aa20089a9ab6",
+    "tested_tree": "8830363360905650fdf8206b1e5f30a6b8a4d62c",
+    "provenance": "TransformedTargetComparison",
+    "bundle_digest": "23a671910c4587f303ee542f4e8cfae3458521feaf89d715ba5f0b26f19e253f",
+    "index_sha256": "cb1ea2e3c9236df045b8146163ec477506bc3639abd9918b68b699460936165b",
+    "manifest_sha256": "b9c67c83576985850c3f57d1c59dec47693b9261fe2f51d1cd40162cfe321834",
+    "refresh_record_digest": "e0532ce5de57f69090dce1d425b68d693bdf04bfa9b81591133b7dea4bb07f6a",
+    "transform_record_digest": "f8d01a1eae1c28438be596a36d1cfbcd824a10817af286ad5566e8eba01caa6e",
+    "inventory_sha256": "9b83d7169bd1992f42694857037444e949a17339ce10776641daaefbfb8a935c",
+    "counters_sha256": "10a2d3fb2fe0b33f997a19d0b22af5af9986c6c81731b9169c3118cafcdc12b7"
+  },
+  "removed_module_proof_sha256": "028b5e6950525a29c9a892e77d752b5e6f8b78a391321b3c8eea5583c688f31b",
+  "candidate_inventory_sha256": "6cac24491c8e664cdf27acb0ccd0c0aa60dc789759eaa08cb4c87d1b30118f4f",
+  "candidate_counters_sha256": "0496228d7842791c2301098fbcf8e7a35d00c333ff7781862b0ecd89281ec9b1",
+  "comparison_decision_sha256": "2a7edc5728f64e5272be647fa6f8fa8eb36f00904851945c93bfea452e9a406a",
+  "comparison_decisions": {
+    "collection": "Complete",
+    "tests": "Passed",
+    "floors": "Passed",
+    "comparison_compatibility": "Compatible",
+    "regression": "Passed",
+    "baseline_refresh": "NotApplicable",
+    "publication": "Pending",
+    "integration": "Unverified"
+  },
+  "comparison_result": "Passed",
+  "promotion_eligible": false,
+  "prior_review_candidate": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+  "prior_disposition": "Unresolved",
+  "device": {
+    "device_serial": "emulator-5554",
+    "device_online": true,
+    "model": "Android ATD built for x86_64",
+    "api_level": "35",
+    "abi": "x86_64",
+    "pre_run_app_data_reset": {
+      "package_name": "com.chimali.shrunk",
+      "action": "install_exact_apk_then_pm_clear_before_capture",
+      "outcome": "InstalledAndCleared",
+      "install_output": "Performing Streamed Install\nSuccess",
+      "clear_output": "Success"
+    }
+  },
+  "known_warning": "Post-run run-as cleanup reported unknown package com.chimali.fido2.test; cleanup remains unconfirmed."
+}
