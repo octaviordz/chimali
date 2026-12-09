@@ -554,6 +554,7 @@ class Ctap2GetAssertionHandlerTest {
                     every { signature } returns byteArrayOf(2)
                     every { user } returns null
                     every { numberOfCredentials } returns 1
+                    every { clearMemory() } returns Unit
                 }
 
             every { cborCodec.decodeFromFido2Format(any()) } returns mapOf("1" to "example.com", "2" to ByteArray(32))
@@ -593,7 +594,10 @@ class Ctap2GetAssertionHandlerTest {
             val summary1 = mockk<CredentialSummary> { every { eraseSensitiveText() } returns Unit }
             val summary2 = mockk<CredentialSummary> { every { eraseSensitiveText() } returns Unit }
 
-            val assertion = mockk<AssertionObject>(relaxed = true)
+            val assertion =
+                mockk<AssertionObject>(relaxed = true) {
+                    every { clearMemory() } returns Unit
+                }
             every { cborCodec.decodeFromFido2Format(any()) } returns mapOf("1" to "example.com", "2" to ByteArray(32))
             coEvery { getAssertionUseCase.findCandidateSummaries(any()) } returns listOf(summary1, summary2)
 
@@ -622,7 +626,10 @@ class Ctap2GetAssertionHandlerTest {
                     every { eraseSensitiveText() } returns Unit
                     every { credProtectPolicy } returns 3
                 }
-            val assertion = mockk<AssertionObject>(relaxed = true)
+            val assertion =
+                mockk<AssertionObject>(relaxed = true) {
+                    every { clearMemory() } returns Unit
+                }
             every { cborCodec.decodeFromFido2Format(any()) } returns
                 mapOf("1" to "example.com", "2" to ByteArray(32))
             coEvery { getAssertionUseCase.findCandidateSummaries(any()) } returns listOf(protectedSummary)
@@ -787,6 +794,7 @@ class Ctap2GetAssertionHandlerTest {
                 every { signature } returns assertionSignature
                 every { user } returns userEntity
                 every { numberOfCredentials } returns 1
+                every { clearMemory() } returns Unit
             }
 
         every { cborCodec.decodeFromFido2Format(any()) } returns

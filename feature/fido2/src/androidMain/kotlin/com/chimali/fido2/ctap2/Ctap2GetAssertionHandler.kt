@@ -299,6 +299,10 @@ class Ctap2GetAssertionHandler(
                             assertion.signature.fill(0)
 
                             assertion.user?.eraseSensitiveText()
+
+                            // Also drop the model's descriptor and user references. Keep the
+                            // direct wipes above for mocked assertions used by handler tests.
+                            assertion.clearMemory()
                         }
                     }
 

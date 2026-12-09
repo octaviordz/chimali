@@ -420,4 +420,36 @@ class Fido2DomainModelsTest {
             )
         }
     }
+
+    @Test
+    fun `assertionObject cleanup erases buffers and releases descriptor and user owners`() {
+        val credentialId = CredentialId.fromByteArray("synthetic-credential".encodeToByteArray())
+        val authData = ByteArray(37) { 0x31 }
+        val signature = ByteArray(64) { 0x42 }
+        val user =
+            PublicKeyCredentialUserEntity(
+                id = UserId.fromByteArray("synthetic-user-id".encodeToByteArray()),
+                name = "synthetic-user-name",
+                displayName = "synthetic-display-name",
+                icon = null,
+            )
+        val assertion =
+            AssertionObject(
+                credential = PublicKeyCredentialDescriptor.create(id = credentialId),
+                authData = authData,
+                signature = signature,
+                user = user,
+            )
+
+        assertion.clearMemory()
+        assertion.clearMemory()
+
+        assertTrue(authData.all { it == 0.toByte() })
+        assertTrue(signature.all { it == 0.toByte() })
+        assertEquals(null, assertion.credential)
+        assertEquals(null, assertion.user)
+        assertEquals("", assertion.credentialId)
+        assertTrue(user.name.all { it == '\u0000' })
+        assertTrue(user.displayName.all { it == '\u0000' })
+    }
 }

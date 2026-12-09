@@ -13,25 +13,25 @@ import kotlinx.datetime.Instant
  * Returned from [GetAssertionUseCase] and serialised by the CTAP2 response builder
  * before being sent over the BLE HID transport to the host.
  */
-data class AssertionObject(
+class AssertionObject(
     /**
      * CTAP2 response 0x01 — credential descriptor identifying which credential was used.
      * May be omitted if only one credential was in the allowCredentials list.
      */
-    val credential: PublicKeyCredentialDescriptor?,
+    credential: PublicKeyCredentialDescriptor?,
     /**
      * CTAP2 response 0x02 — serialised authenticatorData.
      * Contains: rpIdHash (32) | flags (1) | signCount (4) | [extensions-CBOR].
      */
-    val authData: ByteArray,
+    authData: ByteArray,
     /**
      * CTAP2 response 0x03 — DER-encoded ECDSA P-256 signature over (authData || clientDataHash).
      */
-    val signature: ByteArray,
+    signature: ByteArray,
     /**
      * CTAP2 response 0x04 — user entity (optional; present for discoverable credentials).
      */
-    val user: PublicKeyCredentialUserEntity?,
+    user: PublicKeyCredentialUserEntity?,
     /**
      * CTAP2 response 0x05 — number of credentials in the allowCredentials list
      * that matched this RP. Present only when > 1 match found.
@@ -40,8 +40,60 @@ data class AssertionObject(
     /** Timestamp of when this assertion was produced. */
     val timestamp: Instant = TimeProvider().now(),
 ) {
+    private var credentialOwner: PublicKeyCredentialDescriptor? = credential
+    private var authDataOwner: ByteArray = authData
+    private var signatureOwner: ByteArray = signature
+    private var userOwner: PublicKeyCredentialUserEntity? = user
+
+    /** Credential descriptor for the active ceremony, or null after [clearMemory]. */
+    val credential: PublicKeyCredentialDescriptor? get() = credentialOwner
+
+    /** Mutable authenticator-data bytes owned by this assertion. */
+    val authData: ByteArray get() = authDataOwner
+
+    /** Mutable signature bytes owned by this assertion. */
+    val signature: ByteArray get() = signatureOwner
+
+    /** User entity for the active ceremony, or null after [clearMemory]. */
+    val user: PublicKeyCredentialUserEntity? get() = userOwner
+
     /** Compatibility projection for UI/navigation callers; the immutable encoding is not retained here. */
     val credentialId: String get() = credential?.getIdBase64Url() ?: ""
+
+    /**
+     * Erases mutable response owners and releases this model's descriptor and user references.
+     * The credential ID is represented internally by an immutable String; dropping this
+     * reference cannot erase copies already made by callers or the runtime.
+     */
+    fun clearMemory() {
+        authDataOwner.fill(0)
+        signatureOwner.fill(0)
+        userOwner?.eraseSensitiveText()
+        userOwner = null
+        credentialOwner = null
+    }
+
+    // Preserve the data-class destructuring/copy surface used by callers.
+    operator fun component1(): PublicKeyCredentialDescriptor? = credential
+
+    operator fun component2(): ByteArray = authData
+
+    operator fun component3(): ByteArray = signature
+
+    operator fun component4(): PublicKeyCredentialUserEntity? = user
+
+    operator fun component5(): Int? = numberOfCredentials
+
+    operator fun component6(): Instant = timestamp
+
+    fun copy(
+        credential: PublicKeyCredentialDescriptor? = this.credential,
+        authData: ByteArray = this.authData,
+        signature: ByteArray = this.signature,
+        user: PublicKeyCredentialUserEntity? = this.user,
+        numberOfCredentials: Int? = this.numberOfCredentials,
+        timestamp: Instant = this.timestamp,
+    ): AssertionObject = AssertionObject(credential, authData, signature, user, numberOfCredentials, timestamp)
 
     companion object {
         private const val MIN_AUTH_DATA_SIZE = 37
