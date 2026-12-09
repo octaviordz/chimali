@@ -250,9 +250,14 @@ class AuthenticationIntegrationTest {
                         return false
                     }
                 }
+            val successfulAssertion =
+                AssertionObject.createTest(
+                    credentialId = testCredentialIdFromLabel("synthetic-rejected-assertion-transfer"),
+                    rpId = RpId("https://example.com"),
+                )
             val outcome: Outcome<AssertionObject, DomainError> =
                 if (mode == "success") {
-                    Outcome.Success(mockk(relaxed = true))
+                    Outcome.Success(successfulAssertion)
                 } else {
                     Outcome.Error(DomainError.OperationDenied("synthetic presenter decision"))
                 }
@@ -272,6 +277,11 @@ class AuthenticationIntegrationTest {
             assertEquals(AuthenticationState.Cancelled, viewModel.state.value)
             coVerify(exactly = if (mode == "verification-failed") 0 else 1) { getAssertionUseCase(any(), true) }
             assertTrue(ownerReleased)
+            if (mode == "success") {
+                assertTrue(successfulAssertion.authData.all { it == 0.toByte() })
+                assertTrue(successfulAssertion.signature.all { it == 0.toByte() })
+                assertEquals(null, successfulAssertion.credential)
+            }
         }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
@@ -488,6 +498,9 @@ class AuthenticationIntegrationTest {
                 effects.filterIsInstance<AuthenticationEffect.NavigateToSuccess>(),
             )
             assertSame(testAssertion, assertIs<Outcome.Success<AssertionObject>>(response.await()).data)
+            assertTrue(testAssertion.authData.any { it != 0.toByte() })
+            assertTrue(testAssertion.signature.any { it != 0.toByte() })
+            assertTrue(testAssertion.credential != null)
             assertEquals(MasterSeedOwnerKind.AUTHENTICATOR, observedOwnerKind)
             assertTrue(ownerReleased)
         }
