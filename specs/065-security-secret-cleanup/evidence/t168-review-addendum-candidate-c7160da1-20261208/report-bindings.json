@@ -1,0 +1,47 @@
+[
+  {
+    "path": "reports/AndroidManifestPermissionPolicyTest.xml",
+    "sha256": "9af35a26e116ce552fbab88d915639dbb1df1fc2df766fd6e23e081bd9856e71",
+    "source_path": "app/build/test-results/testShrunkDebugUnitTest/TEST-com.chimali.security.AndroidManifestPermissionPolicyTest.xml"
+  },
+  {
+    "path": "reports/VaultAggregateServiceImplTest.xml",
+    "sha256": "354a4733147c44f6274e055ee76a85780ef96ba15298b8650692d56522e3413c",
+    "source_path": "core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.VaultAggregateServiceImplTest.xml"
+  },
+  {
+    "path": "reports/EventStoreRepositoryImplTest.xml",
+    "sha256": "8ba4d1f3f1b490632293c37d285a16e37bcbd92f47eca190c31321d38d4fa1cf",
+    "source_path": "core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.EventStoreRepositoryImplTest.xml"
+  },
+  {
+    "path": "reports/SnapshotRepositoryImplTest.xml",
+    "sha256": "e38fffdd710a9c7932fd955a57ebb15d9385eb4898a05461bd19cae67757d4cd",
+    "source_path": "core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest.xml"
+  },
+  {
+    "path": "reports/AesGcmEncryptedMetadataServiceTest.xml",
+    "sha256": "ea49f9e380e14417ea3678ef62ae5d4ab21fa8380f71d5f2d339c049caad2a38",
+    "source_path": "core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.AesGcmEncryptedMetadataServiceTest.xml"
+  },
+  {
+    "path": "reports/HmacMetadataLookupTokenServiceTest.xml",
+    "sha256": "ae55a7480326cde5fcf88d2c278f77c36f567fe2a81bc72ced483b2fbc432447",
+    "source_path": "core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.HmacMetadataLookupTokenServiceTest.xml"
+  },
+  {
+    "path": "reports/Bip39MasterSeedGeneratorTest.xml",
+    "sha256": "adb8bff3aa937134dc8dcc84fabe690cffb78f4746663161c304460f785139d4",
+    "source_path": "core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.Bip39MasterSeedGeneratorTest.xml"
+  },
+  {
+    "path": "reports/SecurityApiOwnershipContractTest.xml",
+    "sha256": "fb03af25786dd755c0361129964e7242cae414e9d17ca7d439b564d06a3a4beb",
+    "source_path": "core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.SecurityApiOwnershipContractTest.xml"
+  },
+  {
+    "path": "reports/WalletMasterSeedProviderTest.xml",
+    "sha256": "ce59288c49652693b3423d23483d45b29a0fdcda9e1bdd1eeb6f149275f53405",
+    "source_path": "feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml"
+  }
+]

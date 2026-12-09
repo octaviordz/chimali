@@ -1,0 +1,122 @@
+[
+  {
+    "path": "app/src/main/AndroidManifest.xml",
+    "git_blob": "95890830b4aad04aa8890d0656b825648b19ea95",
+    "sha256": "7ab5e3c75d55c6b6081a053f531e7f2e0391892575120285cbf26694d2921f28",
+    "packet_path": "verbatim-source-evidence.zip#sources/app/src/main/AndroidManifest.xml"
+  },
+  {
+    "path": "app/src/test/kotlin/com/chimali/security/AndroidManifestPermissionPolicyTest.kt",
+    "git_blob": "b5c10f6bf223395125180dc39c357cffa889f0ba",
+    "sha256": "2be48297a36541de1bd7f91308d7d5ca357e20de1ef064017304d5a24e780c3f",
+    "packet_path": "sources/app/src/test/kotlin/com/chimali/security/AndroidManifestPermissionPolicyTest.kt"
+  },
+  {
+    "path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImplTest.kt",
+    "git_blob": "847daaecab39ab8345c25652d4d91aa609e0d150",
+    "sha256": "285d70ba09d13cca9ed127d72edad02add972c247bf59d7277fd0ea865ff92c9",
+    "packet_path": "sources/core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImplTest.kt"
+  },
+  {
+    "path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImplTest.kt",
+    "git_blob": "bb7978aef04a259367b38697c0884d1350e35820",
+    "sha256": "496cc0f5970eff69cdc284b9188f149e6db87c7aa7be813903400686aa225f97",
+    "packet_path": "sources/core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImplTest.kt"
+  },
+  {
+    "path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImplTest.kt",
+    "git_blob": "b2a677974cc7945a23a3c17be4ee19c97f2c4456",
+    "sha256": "f328311c98bf041b7d2670cdf2ae089d73860ca1cf7c4de6cb538e3ab751392f",
+    "packet_path": "sources/core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImplTest.kt"
+  },
+  {
+    "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGeneratorTest.kt",
+    "git_blob": "20dd55a2cdab8d73f924531bbf3bf23df54c0102",
+    "sha256": "891295692317bc5ddc7b093ba53d3ced762d74eac505200657987a111cad2a11",
+    "packet_path": "sources/core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGeneratorTest.kt"
+  },
+  {
+    "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/MasterSeedGeneratorContractTest.kt",
+    "git_blob": "838f598c7a1b2ab34a0af57a7cfed22f57a99026",
+    "sha256": "8dc719bb64c9b91500f97890f089fdddb5a5f2b44ea4a9a656f616a7c0c00699",
+    "packet_path": "sources/core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/MasterSeedGeneratorContractTest.kt"
+  },
+  {
+    "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/SecurityApiOwnershipContractTest.kt",
+    "git_blob": "bb288ea4d120ca7bdd15b9ed1f6fc226b8c2b26b",
+    "sha256": "4af1ce479f37677472f97c2da224db23e8b31a45045304378118f6489c5874c2",
+    "packet_path": "sources/core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/SecurityApiOwnershipContractTest.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/MasterSeedProviderContractTest.kt",
+    "git_blob": "3206344145cde2b1e3af4d088553ace604eecfb3",
+    "sha256": "eff80cf5d493d569780ba7cd4a78516892e615bfccc2e873f3d3805225259740",
+    "packet_path": "sources/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/MasterSeedProviderContractTest.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt",
+    "git_blob": "560da153a8ea886430f19e394c0b391cce1c4336",
+    "sha256": "c202791f5c5cce3e2ed68c9555359cfc0e9ff38ea454d1cef0f6794cdc6d51a8",
+    "packet_path": "sources/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt",
+    "git_blob": "7b55ed8d19fcf73f9b465a80e235785f36d16efe",
+    "sha256": "987ee0baa4ff9d2ade6285dd6e4152507bae1835ee55e0e3221fd72d4434f57e",
+    "packet_path": "sources/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidMain/AndroidManifest.xml",
+    "git_blob": "a249f401e6a3dc6c45e5a1d17ce68c596a0eac47",
+    "sha256": "22d70e8fcef939a42447aa02ae5d711beebcc3286e4c17f398de100c243ab474",
+    "packet_path": "verbatim-source-evidence.zip#sources/feature/fido2/src/androidMain/AndroidManifest.xml"
+  },
+  {
+    "path": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/AggregateService.kt",
+    "git_blob": "a12cc41ca0c87de6d8a4b93eeba76b40bde94119",
+    "sha256": "e52c8df7a79aca5ada50652de3d492aa80bda9e7dd3a84a12da74f216564bfba",
+    "packet_path": "sources/core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/AggregateService.kt"
+  },
+  {
+    "path": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/EventStoreRepository.kt",
+    "git_blob": "8ce74f29f2ce8dbebf9097d84f7220511abb3ac9",
+    "sha256": "7404ac53611d9427595674d8ba2c03bad1889208fd870c05d41f7501a372b96d",
+    "packet_path": "sources/core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/EventStoreRepository.kt"
+  },
+  {
+    "path": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/SnapshotRepository.kt",
+    "git_blob": "ae730a0fa471766ca8413c0fc45b13fb165c04df",
+    "sha256": "4ba326f0b8f9683a047c63616667995c09d03bb11be11921d25abf6ff7edf225",
+    "packet_path": "sources/core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/SnapshotRepository.kt"
+  },
+  {
+    "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/EncryptedMetadataService.kt",
+    "git_blob": "622996138745af234bf47945784325fe8a58e7c9",
+    "sha256": "43120c3e8c8ecfaeae2d1118c56b7dbfabccfe198dfe3cd61fe1b9044bd8f537",
+    "packet_path": "sources/core/security/src/commonMain/kotlin/com/chimali/core/security/api/EncryptedMetadataService.kt"
+  },
+  {
+    "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MetadataLookupTokenService.kt",
+    "git_blob": "4dd1627d13eb7ad07521265ba220710fe0af3237",
+    "sha256": "89406187bdd9b6bc3e31ae0ee2e0053888bb3226a7f1446bd4cdce1f95630f94",
+    "packet_path": "sources/core/security/src/commonMain/kotlin/com/chimali/core/security/api/MetadataLookupTokenService.kt"
+  },
+  {
+    "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedGenerator.kt",
+    "git_blob": "acc3165aa7e799461ad99e11f2a4a10f1511f082",
+    "sha256": "ff4f83cb66309a5f6f569173a2e053c52b97f781de0517b0f69d89f1c04ed110",
+    "packet_path": "sources/core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedGenerator.kt"
+  },
+  {
+    "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt",
+    "git_blob": "9c66e5c3903527b866ee35c30af600928a7a505e",
+    "sha256": "c3b6ae058f7bc422820c3ac3208b41f95de79cb4a83d2b88c6349544830e96e7",
+    "packet_path": "sources/core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt"
+  },
+  {
+    "path": "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGenerator.kt",
+    "git_blob": "1d0f0ae65b19d87b2349b433117d1a354303f6d7",
+    "sha256": "4aebf8c33c733086ffeb02b981f3ce82b1d66f22872bce9e6dab7a07e092e428",
+    "packet_path": "sources/core/security/src/androidMain/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGenerator.kt"
+  }
+]

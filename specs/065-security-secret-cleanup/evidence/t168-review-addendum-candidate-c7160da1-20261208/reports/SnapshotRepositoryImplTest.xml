@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-08T23:47:29.209Z" hostname="LOQ15IRX10-3" time="0.178">
+  <properties/>
+  <testcase name="save should encrypt and insert snapshot" classname="com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest" time="0.053"/>
+  <testcase name="getLatest should decrypt and deserialize snapshot" classname="com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest" time="0.083"/>
+  <testcase name="getLatest discards serialization exception details" classname="com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest" time="0.008"/>
+  <testcase name="interface borrows saved state and transfers independent read owners" classname="com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest" time="0.011"/>
+  <testcase name="getLatest should return null if no snapshot exists" classname="com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest" time="0.005"/>
+  <testcase name="save discards serialization exception details" classname="com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest" time="0.006"/>
+  <testcase name="save should retain only last 2 snapshots" classname="com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
