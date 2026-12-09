@@ -19,6 +19,8 @@ This packet is ready for candidate-specific independent security reassessment. I
 
 The 12-row `review-response-template.csv` requests reassessment of three Android manifest rows and nine API ownership rows. It binds the exact c716 source blobs and candidate capture reports. The sources and reports are copied under `sources/` and `reports/`.
 
+For `U-APP-MANIFEST-PERMISSIONS-001` and `U-FIDO-ANDROID-MANIFEST-PERMISSIONS-001`, also review `runtime-permission-api29-api35/`. It records isolated diagnosticDebug fresh-install permission states and explicit grant results on the API 29 Mi A2 and API 35 ATD. It does not exercise the user prompt or Bluetooth operation.
+
 The previous completed 9972 response is included under `prior-review/` for context only. It records 228 Accepted with limitations and 120 Unresolved among 348 rows, plus six removed-passkey rows. Those outcomes do not automatically apply to c716. Please explicitly state whether the other 336 main rows and six removal rows carry forward, change, or remain unresolved. Keep all unsupported runtime, heap, production R8/signing, integration and release claims open.
 
 The 336-row `carry-forward-review-template.csv` and six-row `removed-passkey-carry-forward-template.csv` provide separate places for those decisions. They bind each row to the prior disposition and compare its source path in the exact 9972 and c716 trees. Three source paths are absent from both candidates and overlap the removal template. Run `python -B verify-carry-forward.py` to check the trees, row sets, source states, and blank reviewer fields. No earlier disposition carries forward automatically.

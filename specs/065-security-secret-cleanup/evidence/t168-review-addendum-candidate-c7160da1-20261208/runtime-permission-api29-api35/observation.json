@@ -1,0 +1,109 @@
+{
+  "candidateCommit": "c7160da1d692542e2e938230d7eca1f520a34d5e",
+  "candidateTree": "4953a9ce1ce976719b2509b12e7625a10957bf47",
+  "captureRun": "2d488709-e755-47e2-8c06-c404c5fcf91a",
+  "trustedHarness": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+  "apkPackage": "com.chimali.diagnosticdebug",
+  "apkSha256": "0ceaed4af2da1bd13f4516fe2bd858e419e35294acaea55c9e686f67db758a7b",
+  "permissionGrantMethod": "adb shell pm grant",
+  "scope": "Fresh installation, Package Manager permission records before and after explicit grants, and uninstall cleanup. No UI prompt, Bluetooth discovery/advertising operation, production R8/signing, or secret data.",
+  "deviceRuns": [
+    {
+      "serial": "2ac6876",
+      "api": 29,
+      "device": "Mi A2",
+      "installOutput": "Performing Streamed Install\r\nSuccess",
+      "permissionRecordsBefore": [
+        "android.permission.BLUETOOTH_ADVERTISE",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "grantAttempts": [
+        {
+          "permission": "android.permission.ACCESS_COARSE_LOCATION",
+          "exitCode": 0,
+          "output": ""
+        },
+        {
+          "permission": "android.permission.ACCESS_FINE_LOCATION",
+          "exitCode": 0,
+          "output": ""
+        }
+      ],
+      "permissionRecordsAfter": [
+        "android.permission.BLUETOOTH_ADVERTISE",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION: granted=true",
+        "android.permission.ACCESS_COARSE_LOCATION: granted=true"
+      ],
+      "uninstallOutput": "Success",
+      "uninstallExitCode": 0,
+      "packagePresentAfterUninstall": false,
+      "freshInstall": true
+    },
+    {
+      "serial": "emulator-5554",
+      "api": 35,
+      "device": "Android ATD",
+      "installOutput": "Performing Streamed Install\r\nSuccess",
+      "permissionRecordsBefore": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_ADVERTISE",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+        "android.permission.BLUETOOTH_CONNECT: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+        "android.permission.BLUETOOTH_ADVERTISE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+        "android.permission.BLUETOOTH_SCAN: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]"
+      ],
+      "grantAttempts": [
+        {
+          "permission": "android.permission.BLUETOOTH_ADVERTISE",
+          "exitCode": 0,
+          "output": ""
+        },
+        {
+          "permission": "android.permission.BLUETOOTH_CONNECT",
+          "exitCode": 0,
+          "output": ""
+        },
+        {
+          "permission": "android.permission.BLUETOOTH_SCAN",
+          "exitCode": 0,
+          "output": ""
+        },
+        {
+          "permission": "android.permission.POST_NOTIFICATIONS",
+          "exitCode": 0,
+          "output": ""
+        }
+      ],
+      "permissionRecordsAfter": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_ADVERTISE",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+        "android.permission.BLUETOOTH_CONNECT: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+        "android.permission.BLUETOOTH_ADVERTISE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+        "android.permission.BLUETOOTH_SCAN: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]"
+      ],
+      "uninstallOutput": "Success",
+      "uninstallExitCode": 0,
+      "packagePresentAfterUninstall": false,
+      "freshInstall": true
+    }
+  ],
+  "apkApplicationId": "com.chimali.diagnosticdebug",
+  "buildCommand": ".\\gradlew.bat :app:assembleDiagnosticDebug --no-daemon",
+  "buildResult": "BUILD SUCCESSFUL; 233 actionable tasks, 42 executed, 191 up-to-date",
+  "apkBinaryRetained": false,
+  "apkSha256RecheckedAfterDeviceRuns": "0ceaed4af2da1bd13f4516fe2bd858e419e35294acaea55c9e686f67db758a7b"
+}
