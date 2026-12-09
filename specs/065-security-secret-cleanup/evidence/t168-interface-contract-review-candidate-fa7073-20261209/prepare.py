@@ -17,8 +17,9 @@ def writecsv(p,rows,fields):
     with p.open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(rows)
 def git(*args):return subprocess.check_output(['git','-C',str(repo),*args])
-commit=git('rev-parse','HEAD').decode().strip(); tree=git('rev-parse','HEAD^{tree}').decode().strip()
-assert commit=='fa7073bcfef3d70b720731574c7ea66fe7136f89',commit
+commit='fa7073bcfef3d70b720731574c7ea66fe7136f89'
+tree=git('rev-parse',f'{commit}^{{tree}}').decode().strip()
+assert tree=='1d9117eb965771fea0ee58748531e1aa35fb3f4f',tree
 manifest=json.loads((run/'manifest.json').read_text(encoding='utf-8-sig'))
 decision=json.loads((Path(a.decision)).read_text(encoding='utf-8-sig'))
 assert manifest['run_id']=='808f6e8c-bdcd-4805-afc1-49bc325d6a03'
@@ -30,7 +31,13 @@ reviewed=readcsv(prior/'reassessment-completed.csv')+readcsv(prior/'carry-forwar
 removals=readcsv(prior/'carry-forward-removals-completed.csv')
 assert len(reviewed)==348 and len({r['usage_id'] for r in reviewed})==348
 assert len(removals)==6 and all(r['reviewer_carry_forward_decision']=='Accept carry-forward' for r in removals)
-focus_ids={'U-CORE-DOMAIN-AGGREGATE-SERVICE-CONTRACT-001','U-CORE-DOMAIN-EVENT-STORE-CONTRACT-001','U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001'}
+focus_ids={
+ 'U-CORE-DOMAIN-AGGREGATE-SERVICE-CONTRACT-001',
+ 'U-CORE-DOMAIN-EVENT-STORE-CONTRACT-001',
+ 'U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001',
+ 'U-SEC-MASTER-SEED-GENERATOR-API-001',
+ 'U-SEC-MASTER-SEED-PROVIDER-API-001',
+}
 prior_by_id={r['usage_id']:r for r in reviewed}
 assert focus_ids.issubset(prior_by_id)
 def prevsrc(r):
@@ -48,7 +55,7 @@ for r in reviewed:
     if expected and current!=expected:
         raise SystemExit(f'Unfocused production source changed: {uid} {path} expected={expected} actual={current}')
     carry.append({'usage_id':uid,'prior_43aa_disposition':r.get('reviewer_disposition') or r.get('prior_9972_disposition'),'candidate_source_path':path,'prior_candidate_source_sha256':expected,'current_candidate_source_sha256':current,'reviewer_carry_forward_decision':'','reviewer_rationale':''})
-assert len(carry)==345 and len(focus)==3,(len(carry),len(focus))
+assert len(carry)==343 and len(focus)==5,(len(carry),len(focus))
 for row in removals:
     path=(row.get('removed_source_path') or '').replace('\\','/')
     assert not path or subprocess.run(['git','-C',str(repo),'cat-file','-e',f'{commit}:{path}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode!=0
@@ -74,7 +81,17 @@ mappings={
  'source_paths':['core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/SnapshotRepository.kt','core/data/src/main/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImpl.kt','feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/eventsourcing/PasskeySnapshotRepositoryImpl.kt'],
  'test_paths':['core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImplTest.kt','feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventStorageOwnershipTest.kt'],
  'reports':['reports/tests/core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest.xml','reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.eventsourcing.PasskeyEventStorageOwnershipTest.xml'],
- 'scope':'Both active repository implementations have exact-candidate tests using SnapshotRepository-typed references for relevant operations; assess only methods and ownership scenarios covered by the 9/9 and 24/24 suites.'}}
+ 'scope':'Both active repository implementations have exact-candidate tests using SnapshotRepository-typed references for relevant operations; assess only methods and ownership scenarios covered by the 9/9 and 24/24 suites.'},
+'U-SEC-MASTER-SEED-GENERATOR-API-001':{
+ 'source_paths':['core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedGenerator.kt','core/security/src/androidMain/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGenerator.kt'],
+ 'test_paths':['core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/MasterSeedGeneratorContractTest.kt','core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGeneratorTest.kt','core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/SecurityApiOwnershipContractTest.kt'],
+ 'reports':['reports/tests/core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.Bip39MasterSeedGeneratorTest.xml','reports/tests/core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.SecurityApiOwnershipContractTest.xml'],
+ 'scope':'The reusable abstract conformance suite accepts a MasterSeedGenerator interface reference and the production Android implementation inherits it; the direct API test also calls through the interface. Assess only the documented 24-word profile, borrowed mnemonic, independent caller-owned outputs and validation covered by these exact host reports. There is one production implementation in the included Android source set; no other platform implementation or runtime is claimed.'},
+'U-SEC-MASTER-SEED-PROVIDER-API-001':{
+ 'source_paths':['core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt','feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt'],
+ 'test_paths':['feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/MasterSeedProviderContractTest.kt','feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt'],
+ 'reports':['reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml'],
+ 'scope':'The reusable abstract conformance suite tests through a MasterSeedProvider reference and the production Android provider inherits it. Assess only the owner/generation fencing, independent getter ownership and import-buffer erasure cases exercised by the exact 21/21 host report. There is one production implementation in the included Android source set; no other platform implementation or runtime is claimed.'}}
 assert {r['usage_id'] for r in focus}==focus_ids
 (out/'evidence').mkdir(parents=True,exist_ok=True); (out/'sources').mkdir(exist_ok=True); (out/'reports').mkdir(exist_ok=True); (out/'baseline').mkdir(exist_ok=True); (out/'prior-review').mkdir(exist_ok=True)
 # capture artifacts needed to independently bind this narrow addendum

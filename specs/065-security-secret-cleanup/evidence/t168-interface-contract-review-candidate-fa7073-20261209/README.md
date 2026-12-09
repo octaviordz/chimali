@@ -1,6 +1,6 @@
 # T168 Interface Contract Review Addendum — Candidate `fa7073bc`
 
-This packet requests a focused independent reassessment of three previously unresolved API contract rows on the exact candidate below. It includes the passing exact-candidate API suite reports, source snapshots and candidate-bound capture/comparison evidence. It does not change the prior reviewer response.
+This packet requests a focused independent reassessment of five previously unresolved API contract rows on the exact candidate below. It includes the passing exact-candidate API suite reports, source snapshots and candidate-bound capture/comparison evidence. It does not change the prior reviewer response.
 
 ## Exact candidate and comparison
 
@@ -18,8 +18,10 @@ Please reassess these rows against the included current candidate source and exa
 - `U-CORE-DOMAIN-AGGREGATE-SERVICE-CONTRACT-001`: Vault (16/16) and Passkey (18/18) tests use `AggregateService`-typed service references.
 - `U-CORE-DOMAIN-EVENT-STORE-CONTRACT-001`: Vault (9/9) and Passkey event storage ownership (24/24) suites exercise relevant APIs, including `EventStoreRepository`-typed references.
 - `U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001`: Vault (9/9) and Passkey event storage ownership (24/24) suites exercise relevant APIs, including `SnapshotRepository`-typed references.
+- `U-SEC-MASTER-SEED-GENERATOR-API-001`: the reusable `MasterSeedGeneratorContractTest` runs through an interface-typed reference for the only included production implementation; direct API tests also check borrowed input and independent caller-owned outputs (16/16 + 3/3 host tests).
+- `U-SEC-MASTER-SEED-PROVIDER-API-001`: the reusable `MasterSeedProviderContractTest` runs through an interface-typed reference for the only included production implementation, covering owner/generation fencing, independent getter ownership, and import-buffer erasure (21/21 host tests).
 
-All five reviewer fields for these three rows are intentionally blank. The 345 remaining main rows and six removed-Passkey rows are provided as carry-forward templates from candidate 43aa; please explicitly accept or reject each carry-forward. The prior 43aa reviewer response is included separately as provenance. Do not treat any previous disposition as transferred until you record the carry-forward decision here.
+Reviewer fields for all five rows are intentionally blank. The 343 remaining main rows and six removed-Passkey rows are provided as carry-forward templates from candidate 43aa; please explicitly accept or reject each carry-forward. The prior 43aa reviewer response is included separately as provenance. Do not treat any previous disposition as transferred until you record the carry-forward decision here.
 
 ## Limits to preserve
 
@@ -27,5 +29,5 @@ The listed reports are JVM/Android Host or unit reports using synthetic/in-memor
 
 ## Packet integrity
 
-Run `python -B verify.py` from this directory. It checks the included checksum manifest, candidate/capture/target bindings, the copied published-target receipt, removal proof identities and counts, source and JUnit hashes, the three-row reassessment template, and all carry-forward templates. `prepare.py` documents how this addendum was assembled from the exact capture, predecessor review, and accepted baseline readback.
+Run `python -B verify.py` from this directory. It checks the included checksum manifest, candidate/capture/target bindings, the copied published-target receipt, removal proof identities and counts, source and JUnit hashes, the five-row reassessment template, and all carry-forward templates. `prepare.py` documents how this addendum was assembled from the exact capture, predecessor review, and accepted baseline readback.
 

@@ -16,9 +16,11 @@
   "focused_rows": [
     "U-CORE-DOMAIN-AGGREGATE-SERVICE-CONTRACT-001",
     "U-CORE-DOMAIN-EVENT-STORE-CONTRACT-001",
-    "U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001"
+    "U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001",
+    "U-SEC-MASTER-SEED-GENERATOR-API-001",
+    "U-SEC-MASTER-SEED-PROVIDER-API-001"
   ],
-  "carry_forward_main_rows": 345,
+  "carry_forward_main_rows": 343,
   "carry_forward_removed_rows": 6,
   "sources": [
     {
@@ -95,6 +97,51 @@
       "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventStorageOwnershipTest.kt",
       "sha256": "9d324c1799d4358cdb458e80460d1e5dd51a5b6c1da3300d2b87ab53491eb705",
       "git_blob": "7fb4686d92b27c3060f4fbb14908b87b0eacbef9"
+    },
+    {
+      "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedGenerator.kt",
+      "sha256": "ff4f83cb66309a5f6f569173a2e053c52b97f781de0517b0f69d89f1c04ed110",
+      "git_blob": "acc3165aa7e799461ad99e11f2a4a10f1511f082"
+    },
+    {
+      "path": "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGenerator.kt",
+      "sha256": "4aebf8c33c733086ffeb02b981f3ce82b1d66f22872bce9e6dab7a07e092e428",
+      "git_blob": "1d0f0ae65b19d87b2349b433117d1a354303f6d7"
+    },
+    {
+      "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/MasterSeedGeneratorContractTest.kt",
+      "sha256": "8dc719bb64c9b91500f97890f089fdddb5a5f2b44ea4a9a656f616a7c0c00699",
+      "git_blob": "838f598c7a1b2ab34a0af57a7cfed22f57a99026"
+    },
+    {
+      "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGeneratorTest.kt",
+      "sha256": "891295692317bc5ddc7b093ba53d3ced762d74eac505200657987a111cad2a11",
+      "git_blob": "20dd55a2cdab8d73f924531bbf3bf23df54c0102"
+    },
+    {
+      "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/SecurityApiOwnershipContractTest.kt",
+      "sha256": "4af1ce479f37677472f97c2da224db23e8b31a45045304378118f6489c5874c2",
+      "git_blob": "bb288ea4d120ca7bdd15b9ed1f6fc226b8c2b26b"
+    },
+    {
+      "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt",
+      "sha256": "c3b6ae058f7bc422820c3ac3208b41f95de79cb4a83d2b88c6349544830e96e7",
+      "git_blob": "9c66e5c3903527b866ee35c30af600928a7a505e"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt",
+      "sha256": "987ee0baa4ff9d2ade6285dd6e4152507bae1835ee55e0e3221fd72d4434f57e",
+      "git_blob": "7b55ed8d19fcf73f9b465a80e235785f36d16efe"
+    },
+    {
+      "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/MasterSeedProviderContractTest.kt",
+      "sha256": "eff80cf5d493d569780ba7cd4a78516892e615bfccc2e873f3d3805225259740",
+      "git_blob": "3206344145cde2b1e3af4d088553ace604eecfb3"
+    },
+    {
+      "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt",
+      "sha256": "c202791f5c5cce3e2ed68c9555359cfc0e9ff38ea454d1cef0f6794cdc6d51a8",
+      "git_blob": "560da153a8ea886430f19e394c0b391cce1c4336"
     }
   ],
   "reports": [
@@ -142,6 +189,30 @@
       "path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.eventsourcing.PasskeyEventStorageOwnershipTest.xml",
       "sha256": "f13b7223b46c9da0e73c20ee542cdacd949f8b3033312475d22735bac408fb0d",
       "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/tests/core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.Bip39MasterSeedGeneratorTest.xml",
+      "sha256": "e729daf82ed559c3fb4637459cc4d33eede943b81e7b2c566d0c1036d56b32ee",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/tests/core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.SecurityApiOwnershipContractTest.xml",
+      "sha256": "cf11f92fed313d1a64b4ae8f7485cb383c4bd2dc81068f4cc6ed61cfba8dcc08",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml",
+      "sha256": "ee2077276665ba4f3978ed07d613c658e01fffd357e9b76e88c57c8d46bc1e8e",
+      "tests": 21,
       "failures": 0,
       "errors": 0,
       "skipped": 0

@@ -74,11 +74,11 @@ for item in b['reports']:
 def rows(name):
     with (HERE/name).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 focused=rows('reassessment-template.csv'); carry=rows('carry-forward-main-template.csv'); removed=rows('carry-forward-removals-template.csv')
-require(len(focused)==3 and {r['usage_id'] for r in focused}==set(b['focused_rows']),'focused rows mismatch')
+require(len(focused)==5 and {r['usage_id'] for r in focused}==set(b['focused_rows']),'focused rows mismatch')
 review_fields=['reviewer_assertion_adequacy','reviewer_runtime_and_evidence','reviewer_heap_and_evidence','reviewer_disposition','reviewer_rationale']
 require(all(not r[f].strip() for r in focused for f in review_fields),'focused reviewer fields are not blank')
-require(len(carry)==345 and len({r['usage_id'] for r in carry})==345,'main carry-forward set mismatch')
+require(len(carry)==343 and len({r['usage_id'] for r in carry})==343,'main carry-forward set mismatch')
 require(len(removed)==6 and len({r['usage_id'] for r in removed})==6,'removed path set mismatch')
 require(all(not r['reviewer_carry_forward_decision'].strip() and not r['reviewer_rationale'].strip() for r in carry+removed),'carry-forward fields are not blank')
 require(len({r['usage_id'] for r in focused+carry})==348,'main usage set does not total 348 unique rows')
-print('PASS: checksums; exact candidate/capture; transformed target acceptance; removed-module proof; source/report bindings; 3 focused + 345 carry-forward + 6 removal templates')
+print('PASS: checksums; exact candidate/capture; transformed target acceptance; removed-module proof; source/report bindings; 5 focused + 343 carry-forward + 6 removal templates')
