@@ -1,0 +1,56 @@
+{
+  "run_id": "b05d5638-09b7-45c4-8217-eeb6d96e8ad6",
+  "date": "2026-12-09",
+  "candidate_commit": "fa7073bcfef3d70b720731574c7ea66fe7136f89",
+  "candidate_tree": "1d9117eb965771fea0ee58748531e1aa35fb3f4f",
+  "canonical_capture_run_id": "808f6e8c-bdcd-4805-afc1-49bc325d6a03",
+  "gradle_task": ":app:connectedShrunkDebugAndroidTest",
+  "arguments": [
+    "--console=plain",
+    "--no-daemon",
+    "--no-configuration-cache",
+    "--max-workers=1",
+    "-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.WalletSessionMemoryPressureCallbackTest"
+  ],
+  "exit_code": 0,
+  "gradle_transcript": {
+    "path": "gradle-output.txt",
+    "sha256": "9d26cdb8ac9aee61060001c1264e88786d4f8563283c906636418c23365a29fe"
+  },
+  "variant": "shrunkDebug",
+  "device_inventory_path": "devices.json",
+  "application_apk": {
+    "package": "com.chimali.shrunk",
+    "size_bytes": 98235080,
+    "sha256": "6f0e6a4d1d6955eebfd27ed803784dbc98b3f7601465275794f906550ac4cd80"
+  },
+  "instrumentation_apk": {
+    "size_bytes": 2578475,
+    "sha256": "6fb56ece76b85e39302031ea281b7b90805d9a63ef63531a57b473bf8cfb5500"
+  },
+  "results": [
+    {
+      "path": "reports/TEST-Mi-A2-API29.xml",
+      "sha256": "87d0571a84578f677a9eddcd20fee6425a7a0110c54223c1816d67cf0c8c8c8a",
+      "device": "Mi A2",
+      "serial": "2ac6876",
+      "api": 29,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/TEST-Android-ATD-API35.xml",
+      "sha256": "52503ff6184df2a2e0654cda2ed9449ae986604f73a3eb26ebfc38bdaf4f4696",
+      "device": "Android ATD built for x86_64",
+      "serial": "emulator-5554",
+      "api": 35,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "outcome": "BUILD SUCCESSFUL; callback test passed 1/1 on each connected device."
+}

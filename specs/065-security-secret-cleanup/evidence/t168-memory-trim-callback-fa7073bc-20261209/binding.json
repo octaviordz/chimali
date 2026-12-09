@@ -1,0 +1,32 @@
+{
+  "schema": "ChimaliT168MemoryTrimCallbackEvidenceV1",
+  "usage_id": "U-APP-SESSION-TRIM-001",
+  "candidate_commit": "fa7073bcfef3d70b720731574c7ea66fe7136f89",
+  "candidate_tree": "1d9117eb965771fea0ee58748531e1aa35fb3f4f",
+  "canonical_capture_run_id": "808f6e8c-bdcd-4805-afc1-49bc325d6a03",
+  "supplemental_run_id": "b05d5638-09b7-45c4-8217-eeb6d96e8ad6",
+  "test_class": "com.chimali.WalletSessionMemoryPressureCallbackTest",
+  "test_method": "severeAndroidTrimCallbacksFenceTheProductionWalletGeneration",
+  "source_snapshots": [
+    {
+      "path": "app/ChimaliApplication.kt",
+      "sha256": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c",
+      "git_blob": "a0984ecb6369a8b122ff1b686813927459269aef"
+    },
+    {
+      "path": "app/WalletSessionMemoryPressureCallbackTest.kt",
+      "sha256": "082ff9d0ca8c046345a7c97e1a7e643bccf144f9191cf7e52e357691d49fd2f8",
+      "git_blob": "3a9dc9b7fadb862bafead107f8be2dea30c6cc49"
+    },
+    {
+      "path": "feature/WalletSessionMemoryPressure.kt",
+      "sha256": "6e18edde3c57258d3dd433a813fdc6d7dac5b4ea7712d930abde376f89d04ccb",
+      "git_blob": "155f1382a99e19f3a17984111ec70cccefe38bbf"
+    }
+  ],
+  "limitations": [
+    "The test directly invokes Application.onTrimMemory; it does not demonstrate Android delivering a real memory-pressure callback.",
+    "The test observes the provider session-generation fence, not heap, ART/native, provider, or caller-owned copy erasure.",
+    "Instrumentation uses shrunkDebug and does not establish production R8 optimization or production signing."
+  ]
+}
