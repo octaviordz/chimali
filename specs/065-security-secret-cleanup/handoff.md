@@ -1,4 +1,13 @@
-# T168 handoff — latest checkpoint (2026-12-08)
+# T168 handoff — latest checkpoint (2026-12-09)
+
+## Current T168 state — candidate `fa7073bc`
+
+- Current product/test candidate: `fa7073bcfef3d70b720731574c7ea66fe7136f89` / tree `1d9117eb965771fea0ee58748531e1aa35fb3f4f`; canonical API 35 capture `808f6e8c-bdcd-4805-afc1-49bc325d6a03`. The transformed-target-only comparison passed its configured floors, compatibility, regression, and `:core:bluetooth` removal checks. It remains `promotion_eligible: false`, publication `Pending`, integration `Unverified`.
+- Current focused review packet: `evidence/t168-interface-contract-review-candidate-fa7073-20261209/`. It asks for independent assessment of six focused rows, carries forward 342 main rows and six removed-path rows from the reviewed `43aa3a9` candidate, and its `python verify.py` passes. Reviewer fields remain blank.
+- The latest pasted reviewer report is for older candidate `9972d843a02d1f924519e8c8f5875feb67ea22d6` (228 Accepted with limitations / 120 Unresolved; overall Pending), not `fa7073bc`. It cannot disposition the current six rows or transfer automatically. The old response artifacts were verified, but its packet wrapper has a stale APK digest mismatch.
+- Exact-candidate clipboard DI supplement runs `VaultPasskeyWiringTest.productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder` on API 35 ATD and passes 1/1. It verifies Koin binding only; clipboard lifecycle, sensitive metadata behavior, process death, production R8 and signing remain outside its claim.
+- Evidence update commits: `03d15dd9` adds the six-row packet expansion and supplemental DI evidence; `e4fae5c2` repairs the transcript/execution/binding checksum chain. The verifier passes after both commits, and the `e4fae5c2` commit hook Local CI passed. Worktree has no tracked changes; the pre-existing untracked `.android/` directory is preserved.
+- T168 remains unchecked/open. The current packet needs its exact-candidate independent review; 112 owner outcomes remain unresolved from the `43aa3a9` review, and publication, integration, production R8/signing, and platform/provider/native/storage limits remain separate open gates. Do not mark T168 complete based on the `9972d843` reviewer report.
 
 ## Current candidate — both SnapshotRepository implementations (`efd40407`)
 
