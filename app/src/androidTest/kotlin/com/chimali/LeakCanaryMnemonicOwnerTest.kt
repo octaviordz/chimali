@@ -43,6 +43,7 @@ import com.chimali.feature.vault.internal.payload.SecureNotePayload
 import com.chimali.feature.vault.internal.payload.SensitivePayload
 import com.chimali.feature.vault.internal.vaultModule
 import com.chimali.fido2.data.crypto.WalletMasterSeedProvider
+import com.chimali.fido2.domain.model.AssertionObject
 import com.chimali.fido2.domain.model.PasskeyCredential
 import com.chimali.fido2.domain.repository.CredentialRepository
 import com.chimali.fido2.domain.usecase.DeleteAllCredentialsUseCase
@@ -95,6 +96,9 @@ class LeakCanaryMnemonicOwnerTest {
 
         @Volatile
         var heapAuditVaultDeleteItemOwner: VaultItem? = null
+
+        @Volatile
+        var heapAuditAssertionObjectOwner: AssertionObject? = null
     }
 
     @Test
@@ -120,6 +124,65 @@ class LeakCanaryMnemonicOwnerTest {
             heapAuditPositiveControl = null
             heapAuditSession?.close()
         }
+    }
+
+    @Test
+    fun assertionObjectClearMemoryErasesSyntheticResponseByteOwners() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val sessionId = InstrumentationRegistry.getArguments().getString("sec065HeapRunId")
+        val heapAuditSession = sessionId?.let { HeapAuditCaptureSession(context, it) }
+        val positiveControl = sessionId?.let { "SEC065_POSITIVE_CONTROL_$it" }
+        heapAuditPositiveControl = positiveControl
+        try {
+            heapAuditSession?.checkpoint("baseline")
+            exerciseSyntheticAssertionObjectCleanup(heapAuditSession, sessionId, positiveControl)
+            LeakAssertions.assertNoLeaks()
+            heapAuditSession?.checkpoint("terminal")
+        } finally {
+            heapAuditAssertionObjectOwner = null
+            heapAuditPositiveControl = null
+            heapAuditSession?.close()
+        }
+    }
+
+    /** Captures marker-bearing response arrays only while their AssertionObject owner is active. */
+    private fun exerciseSyntheticAssertionObjectCleanup(
+        heapAuditSession: HeapAuditCaptureSession?,
+        sessionId: String?,
+        positiveControl: String?,
+    ) {
+        val runSuffix = sessionId ?: UUID.randomUUID().toString()
+        val authDataMarker = ByteArray(37)
+        val signatureMarker = ByteArray(64)
+        "A$runSuffix".toByteArray(StandardCharsets.US_ASCII).copyInto(authDataMarker)
+        "S$runSuffix".toByteArray(StandardCharsets.US_ASCII).copyInto(signatureMarker)
+        heapAuditSession?.let { session ->
+            session.writeExpectedMarkers(emptyList(), requireNotNull(positiveControl))
+            session.writeBinaryMarker(authDataMarker)
+            session.writeBinaryMarker(signatureMarker)
+        }
+
+        var assertion: AssertionObject? =
+            AssertionObject(
+                credential = null,
+                authData = authDataMarker,
+                signature = signatureMarker,
+                user = null,
+            )
+        heapAuditAssertionObjectOwner = assertion
+        heapAuditSession?.checkpoint("active")
+
+        requireNotNull(assertion).clearMemory()
+        assertTrue(
+            "AssertionObject must zero its mutable authenticator-data owner",
+            authDataMarker.all {
+                it ==
+                    0.toByte()
+            },
+        )
+        assertTrue("AssertionObject must zero its mutable signature owner", signatureMarker.all { it == 0.toByte() })
+        assertion = null
+        heapAuditAssertionObjectOwner = null
     }
 
     @Test

@@ -78,6 +78,75 @@ kotlin {
     }
 }
 
+// Keep the language-neutral schema aligned with the Kotlinx ProtoBuf serializer model.
+// The .proto is a schema contract, not a second generated runtime for this multiplatform module.
+val verifyUserPreferencesProtoSchema by tasks.registering {
+    val protoFile = layout.projectDirectory.file("src/main/proto/user_preferences.proto")
+    val modelFile =
+        layout.projectDirectory.file(
+            "src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferences.kt",
+        )
+    inputs.files(protoFile, modelFile)
+
+    doLast {
+        val protoTypes =
+            mapOf(
+                "int32" to "Int",
+                "bool" to "Boolean",
+                "string" to "String",
+                "int64" to "Long",
+                "bytes" to "ByteArray",
+            )
+        val protoDeclarations =
+            protoFile.asFile
+                .readText()
+                .lineSequence()
+                .map { it.substringBefore("//").trim() }
+                .mapNotNull { line ->
+                    Regex("^(.+?)\\s+(\\w+)\\s*=\\s*(\\d+)\\s*;")
+                        .matchEntire(line)
+                        ?.destructured
+                        ?.let { (protoType, name, number) ->
+                            val kotlinType = protoTypes[protoType]
+                            check(kotlinType != null) {
+                                "Unsupported user_preferences.proto field type '$protoType' for '$name'"
+                            }
+                            number.toInt() to (name to kotlinType)
+                        }
+                }.toList()
+        val protoFields = protoDeclarations.toMap()
+        check(protoFields.size == protoDeclarations.size) {
+            "user_preferences.proto contains duplicate field numbers"
+        }
+        check(protoDeclarations.map { it.second.first }.distinct().size == protoDeclarations.size) {
+            "user_preferences.proto contains duplicate field names"
+        }
+
+        val modelText = modelFile.asFile.readText()
+        val modelDeclarations =
+            Regex(
+                "@ProtoNumber\\((\\d+)\\)\\s+(?:@[A-Za-z_]\\w*(?:\\([^)]*\\))?\\s+)*val\\s+(\\w+):\\s*(Int|Boolean|String|Long|ByteArray)",
+            ).findAll(modelText)
+                .map { match ->
+                    val (number, name, type) = match.destructured
+                    number.toInt() to (name.replace(Regex("[A-Z]")) { "_${it.value.lowercase()}" } to type)
+                }.toList()
+        val modelFields = modelDeclarations.toMap()
+        check(modelFields.size == modelDeclarations.size) {
+            "UserPreferences contains duplicate @ProtoNumber values"
+        }
+
+        check(protoFields == modelFields) {
+            "user_preferences.proto does not match UserPreferences @ProtoNumber fields. " +
+                "Proto=$protoFields; Kotlin=$modelFields"
+        }
+    }
+}
+
+tasks.named("check") {
+    dependsOn(verifyUserPreferencesProtoSchema)
+}
+
 // KSP: Target-specific processor wiring for Koin Annotations (T189)
 dependencies {
     add("kspAndroid", libs.koin.ksp.compiler)
