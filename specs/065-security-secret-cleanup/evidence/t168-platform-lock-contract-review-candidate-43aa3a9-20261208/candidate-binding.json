@@ -1,0 +1,39 @@
+{
+  "schema": "T168PlatformLockContractReviewV1",
+  "candidate_commit": "43aa3a965b52057f4b89d10d092785c314a3c180",
+  "candidate_tree": "285b69ea6f8b88d1d412057e5ca4cb12207ce085",
+  "review_scope": "Narrow synchronous lock contract and Android implementation behavior; focused Android Host tests only.",
+  "sources": [
+    {
+      "candidate_path": "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/util/logging/PlatformLock.kt",
+      "packet_path": "sources/common/PlatformLock.kt",
+      "sha256": "806d89e7b670031c4116fa8f76bdefc08c83ec10b468163fdafa545f77dd9ed9"
+    },
+    {
+      "candidate_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/logging/AndroidPlatformLock.kt",
+      "packet_path": "sources/android/AndroidPlatformLock.kt",
+      "sha256": "d660a0d83310fa10a13f154fa5356ec1fb8b0996c46fb7c6a7e03df120614757"
+    },
+    {
+      "candidate_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/logging/PlatformLockOwnershipTest.kt",
+      "packet_path": "sources/tests/PlatformLockOwnershipTest.kt",
+      "sha256": "84287e5dce2dca3b99581f3fb80be66514383a42e3807096d4fb0ee2a40c7dbd"
+    }
+  ],
+  "report": {
+    "packet_path": "reports/PlatformLockOwnershipTest.xml",
+    "suite": "com.chimali.fido2.util.logging.PlatformLockOwnershipTest",
+    "tests": 4,
+    "sha256": "794935c55250555d75ff0229e22aebab917c184a13745ad9e7d78f8a00dbd52c",
+    "cases": [
+      "withLock releases exactly once after a successful block()",
+      "withLock releases exactly once when a block throws()",
+      "Android platform lock permits reentrant use()",
+      "Android platform lock excludes a second thread until release()"
+    ]
+  },
+  "rows": [
+    "U-FIDO-PLATFORM-LOCK-CONTRACT-OWNER-001",
+    "U-FIDO-ANDROID-LOG-LOCK-OWNER-001"
+  ]
+}
