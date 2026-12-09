@@ -6,6 +6,7 @@ import com.chimali.core.domain.eventsourcing.EventKind
 import com.chimali.core.domain.eventsourcing.Snapshot
 import com.chimali.core.domain.eventsourcing.passkey.PasskeyEvent
 import com.chimali.core.domain.eventsourcing.passkey.PasskeyState
+import com.chimali.core.domain.repository.SnapshotRepository
 import com.chimali.core.security.api.EncryptionManager
 import com.chimali.core.security.api.EventStoreKeyProvider
 import com.chimali.fido2.data.database.Fido2Database
@@ -21,6 +22,7 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNotSame
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
@@ -878,7 +880,7 @@ class PasskeyEventStorageOwnershipTest {
 
     /** @see NFR-SEC-041 */
     @Test
-    fun `snapshot save and restore erase owned key and plaintext buffers`() =
+    fun `snapshot repository interface borrows input and transfers independent state`() =
         runTest {
             val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
             try {
@@ -908,6 +910,7 @@ class PasskeyEventStorageOwnershipTest {
                     }
                 }
                 val repository = PasskeySnapshotRepositoryImpl(database, encryptionManager, provider)
+                val api: SnapshotRepository = repository
                 lateinit var snapshotRowPayload: ByteArray
                 repository.afterSnapshotRowReadForTest = { snapshotRowPayload = it }
                 val snapshot =
@@ -928,18 +931,25 @@ class PasskeyEventStorageOwnershipTest {
                         timestamp = Clock.System.now(),
                     )
 
-                assertTrue(repository.save(EventKind.PASSKEY, snapshot).isSuccess)
+                assertTrue(api.save(EventKind.PASSKEY, snapshot).isSuccess)
+                assertContentEquals("snapshot.example".toCharArray(), snapshot.state.rpId)
+                assertContentEquals("snapshot-user-雪".toCharArray(), snapshot.state.userId)
+                assertContentEquals("snapshot-\"name\"".toCharArray(), snapshot.state.userName)
+                assertContentEquals("Snapshot User".toCharArray(), snapshot.state.userDisplayName)
                 encryptInputs.forEach { assertContentEquals(ByteArray(it.size), it) }
                 encryptKeys.forEach { assertContentEquals(ByteArray(32), it) }
 
-                val restored = repository.getLatest<PasskeyState>(EventKind.PASSKEY, snapshot.aggregateId).getOrThrow()
+                val restored = api.getLatest<PasskeyState>(EventKind.PASSKEY, snapshot.aggregateId).getOrThrow()
 
                 assertEquals(snapshot, restored)
+                assertNotSame(snapshot.state.rpId, restored?.state?.rpId)
+                assertNotSame(snapshot.state.userId, restored?.state?.userId)
                 assertContentEquals(ByteArray(snapshotRowPayload.size), snapshotRowPayload)
                 decryptOutputs.forEach { assertContentEquals(ByteArray(it.size), it) }
                 decryptKeys.forEach { assertContentEquals(ByteArray(32), it) }
-                snapshot.state.eraseSensitiveMetadata()
                 restored?.state?.eraseSensitiveMetadata()
+                assertContentEquals("snapshot.example".toCharArray(), snapshot.state.rpId)
+                snapshot.state.eraseSensitiveMetadata()
             } finally {
                 driver.close()
             }
@@ -965,6 +975,7 @@ class PasskeyEventStorageOwnershipTest {
                 every { encryptionManager.encrypt(any(), any()) } answers { firstArg<ByteArray>().copyOf() }
                 every { encryptionManager.decrypt(any(), any()) } answers { firstArg<ByteArray>().copyOf() }
                 val repository = PasskeySnapshotRepositoryImpl(database, encryptionManager, provider)
+                val api: SnapshotRepository = repository
                 val snapshot =
                     Snapshot(
                         aggregateId = "snapshot-payload-cleanup",
@@ -982,14 +993,15 @@ class PasskeyEventStorageOwnershipTest {
                             ),
                         timestamp = Clock.System.now(),
                     )
-                assertTrue(repository.save(EventKind.PASSKEY, snapshot).isSuccess)
+                assertTrue(api.save(EventKind.PASSKEY, snapshot).isSuccess)
 
                 lateinit var queryPayload: ByteArray
                 repository.afterSnapshotRowReadForTest = { queryPayload = it }
                 failKeyAcquisition = true
-                val result = repository.getLatest<PasskeyState>(EventKind.PASSKEY, snapshot.aggregateId)
+                val result = api.getLatest<PasskeyState>(EventKind.PASSKEY, snapshot.aggregateId)
 
                 assertTrue(result.isFailure)
+                assertContentEquals("synthetic.example".toCharArray(), snapshot.state.rpId)
                 assertContentEquals(ByteArray(queryPayload.size), queryPayload)
 
                 failKeyAcquisition = false
@@ -1001,6 +1013,7 @@ class PasskeyEventStorageOwnershipTest {
                     }
 
                 assertTrue(decodeFailure.isFailure)
+                assertContentEquals("synthetic.example".toCharArray(), snapshot.state.rpId)
                 assertContentEquals(ByteArray(decodeFailurePayload.size), decodeFailurePayload)
 
                 lateinit var cancelledReadPayload: ByteArray
