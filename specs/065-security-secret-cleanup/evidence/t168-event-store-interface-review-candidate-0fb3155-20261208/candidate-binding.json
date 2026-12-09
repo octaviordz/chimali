@@ -1,0 +1,53 @@
+{
+  "schema": "T168EventStoreInterfaceReviewV1",
+  "candidate_commit": "0fb3155353714dd838f12077950ebd2260fccf0a",
+  "candidate_tree": "32c3283a14db1d64cf107a071b18242c4e00e817",
+  "review_scope": "Narrow interface ownership contract reassessment only; focused synthetic in-memory host tests; not a canonical capture or release assessment.",
+  "sources": [
+    {
+      "sha256": "7404ac53611d9427595674d8ba2c03bad1889208fd870c05d41f7501a372b96d",
+      "candidate_path": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/EventStoreRepository.kt",
+      "packet_path": "sources/domain/EventStoreRepository.kt"
+    },
+    {
+      "sha256": "4a4d9c673347782081ebe9d1450b181189b09e31e5747bdfb9073bd4e3863642",
+      "candidate_path": "core/data/src/main/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImpl.kt",
+      "packet_path": "sources/vault/EventStoreRepositoryImpl.kt"
+    },
+    {
+      "sha256": "f091b88c19fa168f5af4a389e0257c5d37c97be481a88a3003c1dd95e5a2ec10",
+      "candidate_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventStoreRepositoryImpl.kt",
+      "packet_path": "sources/passkey/PasskeyEventStoreRepositoryImpl.kt"
+    },
+    {
+      "sha256": "285d70ba09d13cca9ed127d72edad02add972c247bf59d7277fd0ea865ff92c9",
+      "candidate_path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImplTest.kt",
+      "packet_path": "sources/tests/vault/EventStoreRepositoryImplTest.kt"
+    },
+    {
+      "sha256": "9d324c1799d4358cdb458e80460d1e5dd51a5b6c1da3300d2b87ab53491eb705",
+      "candidate_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventStorageOwnershipTest.kt",
+      "packet_path": "sources/tests/passkey/PasskeyEventStorageOwnershipTest.kt"
+    }
+  ],
+  "reports": [
+    {
+      "tests": 9,
+      "sha256": "c65db25aa090b26ba1065c557a50a48a1810dc9d185c70222da8ceba0d1c540e",
+      "suite": "com.chimali.core.data.eventsourcing.EventStoreRepositoryImplTest",
+      "cases": [
+        "event store API borrows append buffers and transfers independent read owners"
+      ],
+      "packet_path": "reports/VaultEventStoreRepositoryImplTest.xml"
+    },
+    {
+      "tests": 24,
+      "sha256": "5653eb2a8af2a8a8288c38df6c26946e82b5f2c30d43c85b6577edb57d8575ef",
+      "suite": "com.chimali.fido2.data.eventsourcing.PasskeyEventStorageOwnershipTest",
+      "cases": [
+        "event store interface borrows append owners and transfers independent read owners()"
+      ],
+      "packet_path": "reports/PasskeyEventStorageOwnershipTest.xml"
+    }
+  ]
+}

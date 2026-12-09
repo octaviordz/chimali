@@ -1591,6 +1591,14 @@ For reviewer convenience, the broader five-row packet `evidence/t168-api-ownersh
 
 The latest consolidated handoff is `evidence/t168-six-interface-api-review-candidate-96ca29e-20261208/`; its verifier passes and includes the `EventStoreRepository` interface ownership case as a sixth row. It binds four exact-candidate reports: AggregateService 16/16, SnapshotRepository 7/7, EventStoreRepository 9/9, and the three-case Security API suite 3/3. It supersedes the earlier five-row packet for reviewer convenience; both prior packets remain unchanged. All six reviewer dispositions are still pending, and the 9972 overall disposition remains Pending.
 
+## T168 EventStoreRepository interface reassessment (2026-12-08)
+
+- Added a Passkey `EventStoreRepository` interface-level test in `feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventStorageOwnershipTest.kt`. It verifies append preserves caller-owned mutable fields, separate successful reads contain distinct mutable owners, and clearing one returned owner leaves the other read intact. The test is exercised through the public domain interface.
+- Commit: `0fb3155353714dd838f12077950ebd2260fccf0a` / tree `32c3283a14db1d64cf107a071b18242c4e00e817`. Focused test on the implementation worktree passed, and the repository pre-commit Local CI passed.
+- Re-ran both relevant suites from the clean detached exact-candidate checkout at `0fb3155`: Vault `EventStoreRepositoryImplTest` 9/9 and Passkey `PasskeyEventStorageOwnershipTest` 24/24, with zero failures, errors, or skips.
+- Added `evidence/t168-event-store-interface-review-candidate-0fb3155-20261208/`. Its verifier passes and binds the interface, both implementations, both test sources, and both exact-candidate reports to the candidate commit/tree. The one-row response template requests reassessment of `U-CORE-DOMAIN-EVENT-STORE-CONTRACT-001`; reviewer fields remain blank.
+- Scope is limited to synthetic in-memory host tests for the two active implementations. This is not canonical coverage capture or independent acceptance; it does not prove device/heap/native/provider/WAL/media erasure, production R8/signing, hosted integration or release readiness. The `9972d843` disposition stays candidate-bound (228 Accepted with limitations / 120 Unresolved, overall Pending). T168 remains unchecked/open.
+
 
 ## T168 candidate c7160da1 capture and review handoff -- 2026-12-08
 
