@@ -1,3 +1,15 @@
+# Current continuation checkpoint — 2026-12-09
+
+## T168 candidate `c9a3b40`
+
+- Candidate: `c9a3b40a87d61f52e1948638a905d1c58e3bf365` / tree `99bce1055d3b8ba6e354ed8e6c6c969f63f661dd` on `codex/sec065-t168-crypto-api-contracts`. Local commit `c9a3b40` adds cleanup for an `AssertionObject` produced inside the owner context but dropped by coroutine prompt cancellation before reaching the ViewModel. `AuthenticationIntegrationTest` now simulates that cancellation and verifies the response/state and sensitive buffers are cleared and owner released. Full Local CI and pre-commit checks passed; targeted suite passed 28/28.
+- Exact API 35 candidate capture: `cf9d88ff-047e-4050-bdb7-1494fa74b66f` in `D:\temp\t168-candidate-c9a3b40-capture-20261209`. 311 suite entries, 1,980 cases (1,975 passed, 5 skipped, zero failures/errors); repository instruction coverage 68.421%. The post-capture `run-as: unknown package: com.chimali.fido2.test` warning remains unconfirmed.
+- Canonical comparison to published target run `5826020c-430c-4dc2-82cd-3bee8014a5ae` passed floors, compatibility, regression and the `:core:bluetooth` removal proof. Result remains `TransformedTargetComparisonOnly`, `promotion_eligible=false`, publication Pending, integration Unverified. Live `origin/main` was rechecked as `f1fd56baf8641cea99edc7fafa8725fdda21044c`.
+- Candidate-specific transferable review packet: `D:\temp\t168-candidate-c9a3b40-independent-review-package-20261209.zip` (SHA-256 `7b8918d4afc3ab4633e159c7817a7c206de43033a7b62fadbf403f5c9fb4d453`). Pointer and binding: `evidence/t168-independent-review-packet-c9a3b40-20261209/`. The exact-candidate packet verifier passes. The fa7073bc review remains valid only for that predecessor: 242 Accepted with limitations / 106 Unresolved; it does not disposition c9a3b40.
+- Next: obtain independent review of c9a3b40’s refreshed 348-row/6-row packet. Preserve the five skipped mnemonic-owner tests, unconfirmed cleanup warning, 106 predecessor unresolved outcomes until reassessed, comparison-only limits, hosted integration waiver, production R8/signing gaps, and broader provider/native/storage/runtime limitations. Keep T168 unchecked/open.
+
+## Historical handoff
+
 # T168 handoff — latest checkpoint (2026-12-09)
 
 ## Current T168 state — candidate `fa7073bc`

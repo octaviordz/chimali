@@ -1,0 +1,45 @@
+{
+  "schema": "ChimaliT168CandidateReviewPacketV1",
+  "candidate_commit": "c9a3b40a87d61f52e1948638a905d1c58e3bf365",
+  "candidate_tree": "99bce1055d3b8ba6e354ed8e6c6c969f63f661dd",
+  "base_candidate_commit": "9aa953a753ded34eccf78ff18d0c86a09f69987b",
+  "previous_review_candidate": "fa7073bcfef3d70b720731574c7ea66fe7136f89",
+  "capture_run_id": "cf9d88ff-047e-4050-bdb7-1494fa74b66f",
+  "capture_manifest_sha256": "5e0376b250b41d888c5e6ed25e0eddd4ed60a9c74cd3fac7026351c155c97e68",
+  "capture_summary_sha256": "ebc7399d3a150c42ada07cdb04092c410a256c71662b7701d1a4ea8d38804e4f",
+  "comparison_decision_sha256": "aea1cdf4e6f19e7358e076729c6601697056a0efa05eb6f07e713eaae17640f8",
+  "comparison_decision_type": "TransformedTargetComparisonOnly",
+  "comparison_result": "Passed",
+  "promotion_eligible": false,
+  "target_commit": "f1fd56baf8641cea99edc7fafa8725fdda21044c",
+  "target_original_tree": "3a41f6da4b81d7d16e3d90afad6f1b0c9d881487",
+  "target_tested_commit": "7b9636c3d3f95443af0a5bdab6a2aa20089a9ab6",
+  "target_tested_tree": "8830363360905650fdf8206b1e5f30a6b8a4d62c",
+  "accepted_target_run": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+  "target_transform": "OwnerReviewedAgp951TransformedTargetRefresh",
+  "trusted_harness_commit": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+  "trusted_harness_tree": "324b3a72d6701e425d8b827b458e393de64abfd4",
+  "removed_module_proof_sha256": "8e6ad01b1be912be6529728e6f0375c7c398518ad06d16346b0f53b10c3db5f9",
+  "changed_source_paths": [
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationIntegrationTest.kt",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/AuthenticationPromptViewModel.kt"
+  ],
+  "changed_source_sha256": {
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationIntegrationTest.kt": "cf6f07fa9a1fe1437d30ee3cc88fc68f34d56ccc6c1b2221dbb818b3fead4cff",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/AuthenticationPromptViewModel.kt": "caa3f88a80a5aa566470ecda157e4c5595536d581f39de32ab3e3906c174561a"
+  },
+  "authentication_integration_report": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.integration.AuthenticationIntegrationTest.xml",
+  "authentication_integration_report_sha256": "68127686edca2d26ec28d5db236316356a054e74bc79bd4b725b65a4d6e53b7d",
+  "review_rows": {
+    "main": 348,
+    "focused": 21,
+    "carry_forward": 327,
+    "removed": 6
+  },
+  "prior_fa7073_disposition": {
+    "accepted_with_limitations": 242,
+    "unresolved": 106,
+    "overall": "Pending"
+  },
+  "known_capture_limit": "5 expected LeakCanaryMnemonicOwnerTest skips; post-capture run-as filter cleanup warning remains unconfirmed"
+}
