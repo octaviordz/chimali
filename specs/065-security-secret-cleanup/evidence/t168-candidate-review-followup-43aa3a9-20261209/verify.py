@@ -55,7 +55,16 @@ req(clip.is_dir(),'exact-candidate clipboard process-termination supplement miss
 subprocess.run(['python','-B',str(clip/'verify-clipboard.py')],check=True)
 cm=json.loads((clip/'evidence-manifest.json').read_text(encoding='utf-8'))
 req(cm['candidate_commit']==CANDIDATE and cm['candidate_tree']==TREE and cm['run_id']=='t168-43aa-api29-process-term-20261209','clipboard supplement binding mismatch')
+heap=P/'supplemental-heap-api29-api35'
+req(heap.is_dir(),'exact-candidate heap supplement missing')
+subprocess.run(['python','-B',str(heap/'verify-heap.py')],check=True)
+hm=json.loads((heap/'restricted-artifact-manifest.json').read_text(encoding='utf-8'))
+req(hm['candidate_commit']==CANDIDATE and hm['candidate_tree']==TREE and hm['hprof_count']==40 and hm['analysis_count']==40,'heap supplement binding/count mismatch')
+req(hm['instrumentation_runs']==10 and hm['interpretation']['post_disposal_delete_terminal_rooted_target_markers']==0,'heap supplement outcome mismatch')
+req(hm['interpretation']['checkpoints_with_unrooted_target_matches']==22 and hm['interpretation']['post_disposal_delete_terminal_checkpoints_with_unrooted_matches']==18 and hm['interpretation']['post_disposal_delete_terminal_checkpoint_count']==18,'heap unrooted-match limitation mismatch')
 clip_rows={'U-CLIP-OBS-HOST-CTRL-027','U-CLIP-OBSERVER-ACTIVITY-001','U-CLIP-OBSERVER-ISOLATION-TEST-001','U-CLIP-OBSERVER-MANIFEST-001','U-CLIP-OBSERVER-TEST-MANIFEST-001','U-CLIP-TARGET-AUDIT-ACTIVITY-001','U-CLIP-TARGET-MANIFEST-001'}
+heap_carry_rows={'U-APP-MNEMONIC-LEAK-TEST-001','U-MNEMONIC-DEVTOOLS-001','U-SEC-MNEMONIC-ERASABLE-OWNER-001','U-FIDO-CREDENTIAL-REMOVAL-EVENT-OWNER-001','U-FIDO-MANAGEMENT-ERROR-001','U-FIDO-MANAGEMENT-SEARCH-OWNER-001','U-VAULT-LIST-STATE-OWNER-001','U-VAULT-REPOSITORY-READ-OWNER-001'}
+heap_focus_rows={'U-SEED-DERIVE-001','U-WALLET-MASTER-SEED-PROVIDER-OWNER-001','U-VAULT-PASSWORD-DETAIL-RENDER-001','U-VAULT-CARD-DETAIL-RENDER-001','U-VAULT-NOTE-DETAIL-RENDER-001'}
 req(cm['observed_outcome']['target_terminal_cleanup']=='NoTerminalOutcomeObserved' and 'verified absent afterward' in cm['observed_outcome']['independent_observer_cleanup'],'clipboard cleanup claim overstates target behavior')
 req(len(b['reports'])==10,'expected 10 selected exact-candidate report files')
 for x in b['reports']:
@@ -74,8 +83,13 @@ for row in carry:
   req('candidate43aa_supplemental_evidence' in row and 'supplemental-clipboard-process-term-api29/evidence-manifest.json' in row['candidate43aa_supplemental_evidence'],'clipboard supplement reference missing: '+row['usage_id'])
  else:
   req(not row.get('candidate43aa_supplemental_evidence','').strip(),'unexpected clipboard evidence mapping: '+row['usage_id'])
+ if row['usage_id'] in heap_carry_rows:
+  req('supplemental-heap-api29-api35/heap-results.csv' in row.get('candidate43aa_heap_evidence',''),'heap supplement reference missing: '+row['usage_id'])
+ else:
+  req(not row.get('candidate43aa_heap_evidence','').strip(),'unexpected heap evidence mapping: '+row['usage_id'])
  req(not row['reviewer_carry_forward_decision'] and not row['reviewer_rationale'],'carry-forward decision must remain blank')
 req(len([x for x in carry if x['usage_id'] in clip_rows])==len(clip_rows),'clipboard evidence row mapping incomplete')
+req(len([x for x in carry if x['usage_id'] in heap_carry_rows])==len(heap_carry_rows),'heap evidence row mapping incomplete')
 req(len(main)==348 and len(removed)==6,'prior review counts mismatch')
 req(len(template)==348,'prior blank template row count mismatch')
 review_cols=[x for x in template[0] if x.startswith('reviewer_') or x.startswith('supplemental_')]
@@ -88,6 +102,8 @@ req({x['usage_id'] for x in focus}|{x['usage_id'] for x in carry}=={x['usage_id'
 req(not({x['usage_id'] for x in focus}&{x['usage_id'] for x in carry}),'duplicate main usage IDs')
 for x in focus:
  req(all(not x[k].strip() for k in REVIEW),'focused reviewer fields must remain blank')
+ if x['usage_id'] in heap_focus_rows:
+  req('supplemental-heap-api29-api35/heap-results.csv' in x['exact_candidate_evidence_paths'],'focused heap evidence reference missing: '+x['usage_id'])
  for uid in ['U-VAULT-PASSWORD-DETAIL-RENDER-001','U-VAULT-CARD-DETAIL-RENDER-001','U-VAULT-NOTE-DETAIL-RENDER-001']:
   row=next(y for y in focus if y['usage_id']==uid)
   req('supplemental-vault-detail-api35/SensitiveDetailScreenDisposalTest.xml' in row['exact_candidate_evidence_paths'] and 'supplemental-vault-detail-api29-api35/api29-mi-a2.xml' in row['exact_candidate_evidence_paths'],'vault UI row omits exact-candidate detail reports: '+uid)

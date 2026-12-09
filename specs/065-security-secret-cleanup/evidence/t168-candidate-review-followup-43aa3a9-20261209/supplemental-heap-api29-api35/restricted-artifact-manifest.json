@@ -1,0 +1,834 @@
+{
+  "schema": "ChimaliT168HeapSupplementV1",
+  "candidate_commit": "43aa3a965b52057f4b89d10d092785c314a3c180",
+  "candidate_tree": "285b69ea6f8b88d1d412057e5ca4cb12207ce085",
+  "capture_type": "supplemental-exact-candidate-heap-audit-not-canonical-coverage",
+  "restricted_root": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209",
+  "device_cohorts": [
+    {
+      "name": "Mi A2",
+      "api_level": 29,
+      "serial": "2ac6876"
+    },
+    {
+      "name": "Android Test ATD",
+      "api_level": 35,
+      "serial": "emulator-5554"
+    }
+  ],
+  "source": {
+    "path": "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt",
+    "sha256": "45d6fa860142f38dcb13dded2f026234867a28352b6296b650fbbb95710deb56"
+  },
+  "apk_artifacts": {
+    "target": {
+      "restricted_path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\apk-artifacts\\app-heapAudit.apk",
+      "sha256": "b51f23cee5dd25ce747ecd8b9a3d1800da686e707ece7739a660aef91c0a42b6",
+      "size_bytes": 124549371
+    },
+    "test": {
+      "restricted_path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\apk-artifacts\\app-heapAudit-androidTest.apk",
+      "sha256": "9fc02d9c93e791827dca4a75b2d424acc6e90824fa0c72b38e5e8fa6d76d7b83",
+      "size_bytes": 4207146
+    }
+  },
+  "heap_inspector": {
+    "path": "tools/security/HeapMarkerInspector.java",
+    "sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22",
+    "shark_version": "2.14",
+    "compiled_classes": [
+      {
+        "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\tools\\HeapMarkerInspector$Hit.class",
+        "sha256": "778fd901899b390da3bdf256e49a73cc5f6aa4c7696cb21ab5d359ca032dd1bc"
+      },
+      {
+        "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\tools\\HeapMarkerInspector$Marker.class",
+        "sha256": "79a6f8b125b527cb5e2e5be9541ed35868849b5e1cecf31a02d5ff554d33293c"
+      },
+      {
+        "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\tools\\HeapMarkerInspector$Parent.class",
+        "sha256": "164caff232702df3565749c220663873c603bc92f2dfd83d2bad818d634ef054"
+      },
+      {
+        "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\tools\\HeapMarkerInspector.class",
+        "sha256": "403b5b6870d569b4aea93645badc47eafc8f303a183471449ecd9e87963685ff"
+      }
+    ]
+  },
+  "instrumentation_runs": 10,
+  "hprof_count": 40,
+  "analysis_count": 40,
+  "results_csv_sha256": "1ca290416ae84560c372a1fa6a1a2206e03c33da3863850a407cf1af3fbfa94a",
+  "restricted_artifacts": [
+    {
+      "path": "D:\\temp\\chimali-sec065-remediation-ebbfcd\\tools\\security\\HeapMarkerInspector.java",
+      "role": "candidate-heap-inspector-source",
+      "size_bytes": 9133,
+      "sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\apk-artifacts\\app-heapAudit.apk",
+      "role": "candidate-heapAudit-target-apk",
+      "size_bytes": 124549371,
+      "sha256": "b51f23cee5dd25ce747ecd8b9a3d1800da686e707ece7739a660aef91c0a42b6"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\apk-artifacts\\app-heapAudit-androidTest.apk",
+      "role": "candidate-heapAudit-test-apk",
+      "size_bytes": 4207146,
+      "sha256": "9fc02d9c93e791827dca4a75b2d424acc6e90824fa0c72b38e5e8fa6d76d7b83"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_capture-summary.json",
+      "role": "capture-summary",
+      "size_bytes": 1606,
+      "sha256": "31a9a54e51447b7f3243c1aab7503d6e860d34959d70dc16a7c62b5aed47a889"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_passkey_api29_capture-summary.json",
+      "role": "capture-summary",
+      "size_bytes": 1178,
+      "sha256": "071f08565932ea841cfbe4a8aa1382b45bf5674c8fef7590450aa2d55d09d07c"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultdelete_api29_capture-summary.json",
+      "role": "capture-summary",
+      "size_bytes": 1378,
+      "sha256": "c711d5aebeef95c1f2daec73cc5855d30bc2016867f44a0e5fb6f505450289af"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultnote_api29_capture-summary.json",
+      "role": "capture-summary",
+      "size_bytes": 1369,
+      "sha256": "ed09ecf29978b110138933358b6db20e5f23f13fe4ee49912186472914a55d1a"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultpayload_api29_capture-summary.json",
+      "role": "capture-summary",
+      "size_bytes": 1390,
+      "sha256": "fc546c6129c639b992b36d4f0f32eb5cd7765e44b4f3c787d6252cd1f1a60348"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_capture-summary.json",
+      "role": "capture-summary",
+      "size_bytes": 1578,
+      "sha256": "b8677237c2d00de2642de6edfccd9f05d7c24b50ba35fdafa1339e7dfcb05fda"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_passkey_api35_capture-summary.json",
+      "role": "capture-summary",
+      "size_bytes": 1182,
+      "sha256": "6ddc4902d1accd1784ac3c7f8d40a84e15ce3948f3af09e1b93e0d9e0f82bdf9"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultdelete_api35_capture-summary.json",
+      "role": "capture-summary",
+      "size_bytes": 1378,
+      "sha256": "a33a70be787fb1c7b174ee00e3cf513f148a4682b2ecbdeeee78cff2f7e37fd1"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultnote_api35_capture-summary.json",
+      "role": "capture-summary",
+      "size_bytes": 1375,
+      "sha256": "c8314c5d77258bfbb6d602661b483d46903e578a2063926bfdf543e1ca307371"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultpayload_api35_capture-summary.json",
+      "role": "capture-summary",
+      "size_bytes": 1392,
+      "sha256": "808917f9c94929ee8b8966db03839637c39e839f27bf26a22ae4af95807fec0c"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\tools\\HeapMarkerInspector$Hit.class",
+      "role": "compiled-heap-inspector-class",
+      "size_bytes": 1329,
+      "sha256": "778fd901899b390da3bdf256e49a73cc5f6aa4c7696cb21ab5d359ca032dd1bc"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\tools\\HeapMarkerInspector$Marker.class",
+      "role": "compiled-heap-inspector-class",
+      "size_bytes": 1473,
+      "sha256": "79a6f8b125b527cb5e2e5be9541ed35868849b5e1cecf31a02d5ff554d33293c"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\tools\\HeapMarkerInspector$Parent.class",
+      "role": "compiled-heap-inspector-class",
+      "size_bytes": 1485,
+      "sha256": "164caff232702df3565749c220663873c603bc92f2dfd83d2bad818d634ef054"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\tools\\HeapMarkerInspector.class",
+      "role": "compiled-heap-inspector-class",
+      "size_bytes": 11475,
+      "sha256": "403b5b6870d569b4aea93645badc47eafc8f303a183471449ecd9e87963685ff"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_instrumentation.txt.err",
+      "role": "instrumentation-stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_passkey_api29_instrumentation.txt.err",
+      "role": "instrumentation-stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultdelete_api29_instrumentation.txt.err",
+      "role": "instrumentation-stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultnote_api29_instrumentation.txt.err",
+      "role": "instrumentation-stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultpayload_api29_instrumentation.txt.err",
+      "role": "instrumentation-stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_instrumentation.txt.err",
+      "role": "instrumentation-stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_passkey_api35_instrumentation.txt.err",
+      "role": "instrumentation-stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultdelete_api35_instrumentation.txt.err",
+      "role": "instrumentation-stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultnote_api35_instrumentation.txt.err",
+      "role": "instrumentation-stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultpayload_api35_instrumentation.txt.err",
+      "role": "instrumentation-stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_instrumentation.txt",
+      "role": "instrumentation-transcript",
+      "size_bytes": 80,
+      "sha256": "176e16fa658323f484313937ea327b3391e96f5d0dfc98fce9aa276a2b9ba8dd"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_passkey_api29_instrumentation.txt",
+      "role": "instrumentation-transcript",
+      "size_bytes": 80,
+      "sha256": "9ec2d05a2c864e1710b5b464678d8197ede9347ba220f1e4ea7a15f3f4a5b1d6"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultdelete_api29_instrumentation.txt",
+      "role": "instrumentation-transcript",
+      "size_bytes": 80,
+      "sha256": "0f6f9786911831f8dd84805c2c7a7b3d0d0347922edf17cd99fe17987f2d8cf5"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultnote_api29_instrumentation.txt",
+      "role": "instrumentation-transcript",
+      "size_bytes": 80,
+      "sha256": "06436cbb5c9873880ef1037c2d7847846d4f2697a651b9de9a16e04911530a49"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultpayload_api29_instrumentation.txt",
+      "role": "instrumentation-transcript",
+      "size_bytes": 80,
+      "sha256": "a1d07d0c0ecef11dfd97b493805201a969b7510f1e43525538d8e702f9905ded"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_instrumentation.txt",
+      "role": "instrumentation-transcript",
+      "size_bytes": 80,
+      "sha256": "ed9257fb1ac80669f19f68e23fca8420602b90bddff257127caa35a55ec41bae"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_passkey_api35_instrumentation.txt",
+      "role": "instrumentation-transcript",
+      "size_bytes": 79,
+      "sha256": "c08d29b1df5b8cc751a07251758c8cbc731ebabb8a881cee83680367b6494c54"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultdelete_api35_instrumentation.txt",
+      "role": "instrumentation-transcript",
+      "size_bytes": 78,
+      "sha256": "08d73e6ed86a1781f15ecaad1c5715bbb146689cbbe4e5661d9cc85d735ecdd3"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultnote_api35_instrumentation.txt",
+      "role": "instrumentation-transcript",
+      "size_bytes": 80,
+      "sha256": "4e32c3053e15caefa66cba1acfa3bbf22de8193341fdb04d3cc4d979e13c4f5f"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultpayload_api35_instrumentation.txt",
+      "role": "instrumentation-transcript",
+      "size_bytes": 80,
+      "sha256": "12a9de597a7c70864bf49e73e65143d83c99a44bfb402a3128cd98126fa026b2"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_active.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 2805,
+      "sha256": "242a88690dd04b5d7f29729e24cbe6a2a157132f87d3ad2a782724f2a31ecaa5"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_baseline.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 909,
+      "sha256": "69c6cce8cf6573a74a93017809c8fdd61e02a208a3bd9e8ce0d4cf27fc655bfe"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_derivation.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 911,
+      "sha256": "417b986dd3aaa39b70a30fba7fb95d1b2f881c2c71865a033dc0e0260d659188"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_disposed.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 911,
+      "sha256": "67f9857c36add633647a3464ee302333c3b8e1a87cdaaef2b85a11c19bb4372e"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_terminal.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 911,
+      "sha256": "5ffd66d95bec4bc906c53245489bbceff520a24dcb58a4a79927fd075f6e004b"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_passkey_api29_active.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 6558,
+      "sha256": "d070f6e778f5455ce1c07356b6f517cd005b185150c7035aeb91d2d308f1073a"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_passkey_api29_baseline.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 990,
+      "sha256": "174f0d4971eafec470957a381131366b5eee27f92438cffe497df5c6835bb498"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_passkey_api29_terminal.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 992,
+      "sha256": "a70a81c8d33b989badbb90299ee384b4fd65f3c0f1e7a1466964855791f992c3"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultdelete_api29_active.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1942,
+      "sha256": "c40f072ac5d87e660bd9dbc9d8de4dde854987dff7966696526bc008bb07911f"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultdelete_api29_baseline.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 894,
+      "sha256": "3dc9b7611b7bea9033591d1a59d885f58c60a3010230e41c15233e8cd3773cac"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultdelete_api29_deleted.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 897,
+      "sha256": "c1ba9320c25544601f2f546be309b10f703e9bd83fc78854398b2f72548bb6cf"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultdelete_api29_terminal.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 897,
+      "sha256": "2d2d55ec2e33055aee8b91b3c6391aadaa4ca2f2b9bbe38ca5f3a40e895ae620"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultnote_api29_active.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 6149,
+      "sha256": "6ff4e2ed8009c149051f64418db50e74ccf860af0e59e69f3ba60ec02fa08165"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultnote_api29_baseline.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1087,
+      "sha256": "df32974fd2030da88d8911122cbfa6e0fc867634cd0b6374fe1c396670bdde78"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultnote_api29_disposed.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1087,
+      "sha256": "7c6bba09d3a283ca3c301794d4cd9b3c7d6f03dad90182bc2c25e5800fc8c128"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultnote_api29_terminal.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1087,
+      "sha256": "2b890a57b45ef24747f862e072ab5debc661d87f7a3f5d868f0cd68a5c5f1813"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultpayload_api29_active.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 17342,
+      "sha256": "f6c457fbc8d2f4802fa5079d63fd1d559f8440c4d8602ddd82464056523b2351"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultpayload_api29_baseline.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1784,
+      "sha256": "b6f78c800d0d70a56a933adf5f827aefc531081f148f3775eaa1a3f6e9d56a25"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultpayload_api29_disposed.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1784,
+      "sha256": "532913423e0b7d11a8e4a0d492c1660c45413a71d1edf4c66f83446e10a81ffa"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultpayload_api29_terminal.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1784,
+      "sha256": "d886e3231612e9dc3bc38932772232599b45f64a85dfa818870135f5fda33cff"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_active.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 2776,
+      "sha256": "72df507a73bddb6bddde04d5a096ca272f3b030536d239f4890fefa7a2c5d3b4"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_baseline.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 912,
+      "sha256": "bba0c979ff6c2f93a6a3f3b2ea615b4b68e9268ef61d93480b1c17d7944ca886"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_derivation.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 912,
+      "sha256": "be6d3e61634b3ca6eec8b00e7e69ed84c515436706843ef061bfe897f0c8d169"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_disposed.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 912,
+      "sha256": "8c2e91be3135f7adbbd7e374660bda115f9db96f08b5cbba6cc0af3fe7c1cf8d"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_terminal.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 912,
+      "sha256": "75c1fc3e0f677e3dc6259ce4f905d6b58a951dd99563a9c6296e4fe07f1b24f3"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_passkey_api35_active.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 6480,
+      "sha256": "53d0d529079e440b2d7ebc3b7165c6f3db93346c20941eb235ed0377b9e6a4c0"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_passkey_api35_baseline.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 993,
+      "sha256": "1b800f0c09c96e171506e6b82e55dcac32b0b400a440b7f08e5f750c47f5171c"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_passkey_api35_terminal.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 994,
+      "sha256": "332472f31e00a4a3308743d77cf0d2eec7294c8c6fb99b63eb5eb5ed3fb04416"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultdelete_api35_active.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1944,
+      "sha256": "bce12dd24c52de71acc8194e8a50ea029b2a983cd916322c8e780f8cfa01845f"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultdelete_api35_baseline.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 897,
+      "sha256": "509b8085fff2361bbe2348a80f31fe55d7fab0e462640756de0515c62a52c6ad"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultdelete_api35_deleted.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 898,
+      "sha256": "a440c39b736329d44c7a0b76712fbe5e4da71e0130e1cf38b8559288d323b3a5"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultdelete_api35_terminal.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 898,
+      "sha256": "b94328510dc444509537f2a254bea002d57fb774ba139eaf620c4d0e2ea05619"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultnote_api35_active.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 6081,
+      "sha256": "5321882f5c5b3db0e82046483737c3097982b4a19ab1388558703bbb253a79f7"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultnote_api35_baseline.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1089,
+      "sha256": "54e12befc5742515d2eb0b70cc131ad18cca5ac26b1e413eef6969fef3ef6a60"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultnote_api35_disposed.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1089,
+      "sha256": "053088aff9ad06a2a9df849a6cf281aed2724d65cdfdaba9879bf65e3c5f3ca6"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultnote_api35_terminal.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1089,
+      "sha256": "08120f875b0de01bec9edb41197bc89d88a321a1296153f90d386b7a4ed533a1"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultpayload_api35_active.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 17004,
+      "sha256": "5e33d4350fbbb9962473bfd92cb43247d42e8837edcfa776f3871755626a3cee"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultpayload_api35_baseline.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1786,
+      "sha256": "3588984a6395a1ea99723c11b37f5b1078d4184232465475fb204d4ff47e2406"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultpayload_api35_disposed.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1786,
+      "sha256": "b0f0e25fa3dc08f7f9d37f66d27f030977b07f2bd8639fdf534becf6dff6f74f"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultpayload_api35_terminal.heap-analysis.txt",
+      "role": "restricted-analysis-output",
+      "size_bytes": 1786,
+      "sha256": "ca02752d24dbec2b83586e5d56456463b5045287149de01a6b0b9a5345ff744b"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_active.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 22732109,
+      "sha256": "5c1b4769521184f353c22cfb70c4f4335e60f86af054ee083756f20b5eae998f"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_baseline.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 17852629,
+      "sha256": "f455c8e1b0aa0ca16e1d0b8ef038514e965697b71af601709ad4b45a5cb6206e"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_derivation.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 21968529,
+      "sha256": "352db8efd52200a565eb29e898d6c5b22cd729c427645a7f7f3771377c968bc9"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_disposed.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 22797923,
+      "sha256": "05ef91f0de4c40157a353ac9d20c2c30c3c86f1c835741cea0e5e13a05267473"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_terminal.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 22883372,
+      "sha256": "29361c8b9ca9ee5cca3459d00614f734b61d513fa6396cab032be4d88df2091a"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_passkey_api29_active.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 19869465,
+      "sha256": "6663c65b0a14731f065e1a6387417965e18bd750d7b2ddcc889149fd41316ce8"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_passkey_api29_baseline.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 18531547,
+      "sha256": "4702c264c1f5c6d7eadab95c418d8d91914f6f4db35b36092e0ed2f46f1d4bd1"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_passkey_api29_terminal.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 20035969,
+      "sha256": "2fc4f9fa9930d6a85f53711b597631c6dbc3a38e341e9c68b27eba3cc88ef743"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultdelete_api29_active.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 21617502,
+      "sha256": "f40aa19b219b80fe59a0fb1383b6f345ea8c4995953b7b0eb7a25c080331d4cc"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultdelete_api29_baseline.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 17820693,
+      "sha256": "d797ed0e4affef55ee5baf33a4a1662ee4352f572051628f8ddc55eb50798227"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultdelete_api29_deleted.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 22643558,
+      "sha256": "734be43b46d891db554503c70a2b1c01ca5b88884d56c340e9db3a6c77a58534"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultdelete_api29_terminal.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 22708962,
+      "sha256": "bc489fc31ba7eb2e84145796e2db10f3bbac708133129cb2b07de6d5cc4d8bcf"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultnote_api29_active.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 19649813,
+      "sha256": "5d96d7213e0cf1007c4bf097ff288aa2f30c624db843b055e796b5ff14ee7c86"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultnote_api29_baseline.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 19282841,
+      "sha256": "7c4b3ec9310c0329978b23fafb5371eff92f1bcb92b1a3b539ecd8f648f75999"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultnote_api29_disposed.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 19759135,
+      "sha256": "b6a95033e5488545428b9ee542400e3153f0eabc4138884a09c89dbc95c1d679"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultnote_api29_terminal.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 19838596,
+      "sha256": "87d94eb53d9db9ca54de83d8c8f118e564c90a719433939b09c3181e1fbde117"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultpayload_api29_active.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 19686618,
+      "sha256": "9768d7a0a9483e5000a4b45aeca701b1dd884f939302a26cdf2351ba38e24246"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultpayload_api29_baseline.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 19283685,
+      "sha256": "1382b525ebff0625da9df806faeb47e47d9b46ceb636186659cdc3141ad08b9f"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultpayload_api29_disposed.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 19797723,
+      "sha256": "46c910ebf4edbc514d87a886b032ba3165dbc543810202cba1e0af7b7c8fc74c"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultpayload_api29_terminal.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 19859991,
+      "sha256": "971ab604e94e28bc4bc3addaa686906d762ac1efd7a848b5add58a57f52aa36d"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_active.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 45484874,
+      "sha256": "858e95111ff84b62d79d50b4bc30edf81305cb1d4a5645047ca91c3d8ea99f4e"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_baseline.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 42376511,
+      "sha256": "f2133df2409c89f88381f1a71b8664c58ac5d35ffbc3957f17789fe363134dac"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_derivation.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 44715039,
+      "sha256": "4f4e52f4a452af9d6cda7a4a1ecb8f8de8e6079dee802cb34d73a1673584f195"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_disposed.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 45532620,
+      "sha256": "b4d977ca24841a712131a20738a57c14edd21feda907b6aeb7a3dd9adc0dcbdb"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_terminal.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 45608664,
+      "sha256": "7d5d1ab489f712720aa089e8366544eaa51120bc44aca5ce0306d58c4a09ab64"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_passkey_api35_active.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 43420706,
+      "sha256": "9487542645ddcf409ca3d90e38ea519b0816365c665ddb2436db8e18a069963b"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_passkey_api35_baseline.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 42907534,
+      "sha256": "c3f3ce43eb00c1e6206f4f43691ffcb9cf7cecab651fbdcf96818346f3b63596"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_passkey_api35_terminal.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 43564546,
+      "sha256": "e6c61fbc575878d02d631eae78863dc8d07dfa2a5a353bb5add8fea85dcaba8b"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultdelete_api35_active.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 44669312,
+      "sha256": "d6ef196c4eac16d0ad8e92f3e31aacaca7d9f6063552253c2fd1e8ed1f67e357"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultdelete_api35_baseline.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 42372244,
+      "sha256": "7ceca48e597dea1e70dd6edd5772d995a9e090b6ef76f66d628a887af89f4d3c"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultdelete_api35_deleted.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 45659291,
+      "sha256": "29cd0230075aa55601d59936874d6324065e574fd3ea0aa76e595afd1150cdb0"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultdelete_api35_terminal.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 45705527,
+      "sha256": "153254bbc8e73077fe66af5775eea51b9d8a2b08547610758b15c1a488d347ab"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultnote_api35_active.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 43218565,
+      "sha256": "cc5d683f16eb9dc5b05a8a7b5be43ee67ac6a254d39948e58a9ee3e996c80e18"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultnote_api35_baseline.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 42909574,
+      "sha256": "491f238afe0d86fd901185fd2d55d351e9ecef26d86c05aa9d9cd8ee5ac126f0"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultnote_api35_disposed.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 43303622,
+      "sha256": "e43d9b7f79b8d758662ae7a612df65ea8ec69f534efbace96e6d925bfe26911b"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultnote_api35_terminal.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 43360501,
+      "sha256": "0fd11101a019f1572088455e77a9bd8b8988e09d2279fc4d9b7bc039525e1526"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultpayload_api35_active.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 43255713,
+      "sha256": "38bd0e1d672eaf5b5930cb8edaa0810000df8e62b075f62e7bb43426ceff5ebb"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultpayload_api35_baseline.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 42906215,
+      "sha256": "483febda70a8b819d04c20a360bc89b852071cf32a2bebe498c5331c5809824c"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultpayload_api35_disposed.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 43340825,
+      "sha256": "580028f5fee11f2b183157b07c4eafc1b6db96cd63ad4d52417137fe6a9403a6"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultpayload_api35_terminal.hprof",
+      "role": "restricted-hprof",
+      "size_bytes": 43396970,
+      "sha256": "31ac6a56b44f9ce511d6708b27fe18918cbdd8992e217f7c3efbb5648e649af1"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa20261209_mnemonic_api29_expected-markers.txt",
+      "role": "restricted-marker-dictionary",
+      "size_bytes": 405,
+      "sha256": "a8da20befb41df4145ee4c1ae6dd0608cbe7238c9708d07303cda8bfe2305fa4"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_passkey_api29_expected-markers.txt",
+      "role": "restricted-marker-dictionary",
+      "size_bytes": 291,
+      "sha256": "d0a097d55592511ee3dc80b75089a9b367a6647f77e08f10240afc4dcfd4cb8d"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultdelete_api29_expected-markers.txt",
+      "role": "restricted-marker-dictionary",
+      "size_bytes": 254,
+      "sha256": "f49b19a10481d3cd7eb7678eb39a6ee2f8fa9b05918ac855bd1e717d71cd59fa"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultnote_api29_expected-markers.txt",
+      "role": "restricted-marker-dictionary",
+      "size_bytes": 483,
+      "sha256": "edb0fa0efb3c94528b8095f3ab8edc219b6317114a0af7e0f1ea901d6b551d2c"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api29-mi-a2\\sec065heap43aa3a9_vaultpayload_api29_expected-markers.txt",
+      "role": "restricted-marker-dictionary",
+      "size_bytes": 1232,
+      "sha256": "69ba35f4c9b92171f30a9b70806a8f57efa096b543fd93f2648d9e8bc6a16f68"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_mnemonic_api35_expected-markers.txt",
+      "role": "restricted-marker-dictionary",
+      "size_bytes": 402,
+      "sha256": "eb6d09369f1693e76fcbfd55978f515635713b5558075d7bd118dde2df519b86"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_passkey_api35_expected-markers.txt",
+      "role": "restricted-marker-dictionary",
+      "size_bytes": 291,
+      "sha256": "bf40c53af0ba03b7f5c46b3f3d078fd33b3d647270276e04011892e0d5a3f17d"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultdelete_api35_expected-markers.txt",
+      "role": "restricted-marker-dictionary",
+      "size_bytes": 254,
+      "sha256": "60d8d853affae90e0b4ce5512ce2fc2b487947209abc321c23ba66a8f4183fe5"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultnote_api35_expected-markers.txt",
+      "role": "restricted-marker-dictionary",
+      "size_bytes": 483,
+      "sha256": "9bf34ca1f0481041c2d44d3073f386df1395234e43d3b49fc8320ef587641352"
+    },
+    {
+      "path": "D:\\temp\\SEC065-heap-candidate-43aa3a9-20261209\\api35-atd\\sec065heap43aa3a9_vaultpayload_api35_expected-markers.txt",
+      "role": "restricted-marker-dictionary",
+      "size_bytes": 1232,
+      "sha256": "ff52ea19231de285df00d50bfe61ccb6381ecc68ca6c05eb4fb67be2fcda7f99"
+    }
+  ],
+  "interpretation": {
+    "active_owner_checkpoints_rooted": true,
+    "post_disposal_delete_terminal_rooted_target_markers": 0,
+    "checkpoints_with_unrooted_target_matches": 22,
+    "post_disposal_delete_terminal_checkpoints_with_unrooted_matches": 18,
+    "post_disposal_delete_terminal_checkpoint_count": 18,
+    "claim_limit": "No byte-level zeroization, object absence, ART/native/provider/OS erasure, persistence/WAL/media erasure, or production R8/signing claim."
+  }
+}
