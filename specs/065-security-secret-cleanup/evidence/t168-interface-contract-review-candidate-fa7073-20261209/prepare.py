@@ -37,6 +37,7 @@ focus_ids={
  'U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001',
  'U-SEC-MASTER-SEED-GENERATOR-API-001',
  'U-SEC-MASTER-SEED-PROVIDER-API-001',
+ 'U-APP-CLIPBOARD-DI-001',
 }
 prior_by_id={r['usage_id']:r for r in reviewed}
 assert focus_ids.issubset(prior_by_id)
@@ -55,7 +56,7 @@ for r in reviewed:
     if expected and current!=expected:
         raise SystemExit(f'Unfocused production source changed: {uid} {path} expected={expected} actual={current}')
     carry.append({'usage_id':uid,'prior_43aa_disposition':r.get('reviewer_disposition') or r.get('prior_9972_disposition'),'candidate_source_path':path,'prior_candidate_source_sha256':expected,'current_candidate_source_sha256':current,'reviewer_carry_forward_decision':'','reviewer_rationale':''})
-assert len(carry)==343 and len(focus)==5,(len(carry),len(focus))
+assert len(carry)==342 and len(focus)==6,(len(carry),len(focus))
 for row in removals:
     path=(row.get('removed_source_path') or '').replace('\\','/')
     assert not path or subprocess.run(['git','-C',str(repo),'cat-file','-e',f'{commit}:{path}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode!=0
@@ -91,7 +92,13 @@ mappings={
  'source_paths':['core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt','feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt'],
  'test_paths':['feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/MasterSeedProviderContractTest.kt','feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt'],
  'reports':['reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml'],
- 'scope':'The reusable abstract conformance suite tests through a MasterSeedProvider reference and the production Android provider inherits it. Assess only the owner/generation fencing, independent getter ownership and import-buffer erasure cases exercised by the exact 21/21 host report. There is one production implementation in the included Android source set; no other platform implementation or runtime is claimed.'}}
+'scope':'The reusable abstract conformance suite tests through a MasterSeedProvider reference and the production Android provider inherits it. Assess only the owner/generation fencing, independent getter ownership and import-buffer erasure cases exercised by the exact 21/21 host report. There is one production implementation in the included Android source set; no other platform implementation or runtime is claimed.'},
+'U-APP-CLIPBOARD-DI-001':{
+ 'source_paths':['app/src/main/kotlin/com/chimali/ChimaliApplication.kt','core/common/src/commonMain/kotlin/com/chimali/core/clipboard/ClipboardManagerService.kt','core/common/src/commonMain/kotlin/com/chimali/core/clipboard/di/ClipboardModule.kt','core/common/src/androidMain/kotlin/com/chimali/core/clipboard/AndroidClipboardManagerService.kt'],
+ 'test_paths':['app/src/androidTest/kotlin/com/chimali/di/VaultPasskeyWiringTest.kt'],
+ 'reports':[],
+ 'supplemental_reports':['supplemental-app-clipboard-di/TEST-VaultPasskeyWiringTest.xml'],
+ 'scope':'The exact fa7073 candidate app instrumentation test resolves ClipboardManagerService from the running ChimaliApplication Koin graph and from isolated graphs in both core/feature module orders. Assess only DI binding resolution on API 35 ATD shrunkDebug (1/1); it does not test clipboard publication/cleanup, production R8/signing, or other platform/runtime behavior.'}}
 assert {r['usage_id'] for r in focus}==focus_ids
 (out/'evidence').mkdir(parents=True,exist_ok=True); (out/'sources').mkdir(exist_ok=True); (out/'reports').mkdir(exist_ok=True); (out/'baseline').mkdir(exist_ok=True); (out/'prior-review').mkdir(exist_ok=True)
 # capture artifacts needed to independently bind this narrow addendum
@@ -107,25 +114,29 @@ for rel,name in [('baselines/current.json','current.json'),('runs/5826020c-430c-
 for rel,name in [('reassessment-completed.csv','reassessment-completed.csv'),('carry-forward-main-completed.csv','carry-forward-main-completed.csv'),('carry-forward-removals-completed.csv','carry-forward-removals-completed.csv'),('reviewer-disposition.md','reviewer-disposition.md')]:
     shutil.copy2(prior/rel,out/'prior-review'/name)
 # Selected sources and reports, bound to candidate Git objects and exact capture artifact hashes.
-source_rows=[]; report_rows=[]; new_focus=[]
+source_rows=[]; report_rows=[]; supplemental_report_rows=[]; new_focus=[]
 for uid,spec in mappings.items():
     for path in spec['source_paths']+spec['test_paths']:
         data=git('show',f'{commit}:{path}')
         dest=out/'sources'/path; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(data)
         source_rows.append({'path':path,'sha256':sha(data),'git_blob':git('rev-parse',f'{commit}:{path}').decode().strip()})
-    for rel in spec['reports']:
+    for rel in spec.get('reports',[]):
         data=(run/rel).read_bytes(); dest=out/rel; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(data)
         root=ET.fromstring(data); item={'path':rel,'sha256':sha(data),'tests':int(root.attrib['tests']),'failures':int(root.attrib['failures']),'errors':int(root.attrib.get('errors','0')),'skipped':int(root.attrib.get('skipped','0'))}
         report_rows.append(item)
+    for rel in spec.get('supplemental_reports',[]):
+        data=(out/rel).read_bytes()
+        root=ET.fromstring(data); item={'path':rel,'sha256':sha(data),'tests':int(root.attrib['tests']),'failures':int(root.attrib['failures']),'errors':int(root.attrib.get('errors','0')),'skipped':int(root.attrib.get('skipped','0')),'testcase':'com.chimali.di.VaultPasskeyWiringTest#productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder'}
+        supplemental_report_rows.append(item)
     pr=prior_by_id[uid]
-    paths='; '.join(spec['reports'])
+    paths='; '.join(spec.get('reports',[])+spec.get('supplemental_reports',[]))
     detail=' '.join(spec['scope'].split())
-    new_focus.append({'candidate_commit':commit,'candidate_tree':tree,'capture_run_id':manifest['run_id'],'usage_id':uid,'prior_43aa_disposition':pr['reviewer_disposition'],'candidate_source_path':pr.get('candidate_source_path',''),'candidate_source_sha256':prevhash(pr),'test_and_implementation_scope':detail,'exact_candidate_reports':paths,'reviewer_assertion_adequacy':'','reviewer_runtime_and_evidence':'','reviewer_heap_and_evidence':'','reviewer_disposition':'','reviewer_rationale':''})
+    new_focus.append({'candidate_commit':commit,'candidate_tree':tree,'capture_run_id':manifest['run_id'],'usage_id':uid,'prior_43aa_disposition':pr.get('reviewer_disposition') or pr.get('prior_9972_disposition'),'candidate_source_path':prevsrc(pr),'candidate_source_sha256':prevhash(pr),'test_and_implementation_scope':detail,'exact_candidate_reports':paths,'reviewer_assertion_adequacy':'','reviewer_runtime_and_evidence':'','reviewer_heap_and_evidence':'','reviewer_disposition':'','reviewer_rationale':''})
 writecsv(out/'reassessment-template.csv',new_focus,list(new_focus[0].keys()))
 writecsv(out/'carry-forward-main-template.csv',carry,list(carry[0].keys()))
 removed=[{'usage_id':r['usage_id'],'prior_43aa_disposition':r['reviewer_carry_forward_decision'] and r['prior_9972_disposition'] or r['prior_9972_disposition'],'removed_source_path':r['removed_source_path'],'reviewer_carry_forward_decision':'','reviewer_rationale':''} for r in removals]
 writecsv(out/'carry-forward-removals-template.csv',removed,list(removed[0].keys()))
-binding={'schema':'ChimaliT168InterfaceContractReviewAddendumV1','candidate_commit':commit,'candidate_tree':tree,'capture_run_id':manifest['run_id'],'capture_manifest_sha256':sha((out/'evidence/capture-manifest.json').read_bytes()),'decision_sha256':sha((out/'evidence/comparison-only-decision.json').read_bytes()),'target_baseline_run_id':'5826020c-430c-4dc2-82cd-3bee8014a5ae','target_baseline_bundle_digest':'23a671910c4587f303ee542f4e8cfae3458521feaf89d715ba5f0b26f19e253f','target_transform_record_digest':'f8d01a1eae1c28438be596a36d1cfbcd824a10817af286ad5566e8eba01caa6e','removed_module_proof_sha256':sha((out/'evidence/removed-module-proof.json').read_bytes()),'changed_kotlin_test_paths':changed,'focused_rows':sorted(focus_ids),'carry_forward_main_rows':len(carry),'carry_forward_removed_rows':len(removed),'sources':source_rows,'reports':report_rows,'previous_candidate_review':'43aa3a965b52057f4b89d10d092785c314a3c180 / 285b69ea6f8b88d1d412057e5ca4cb12207ce085','previous_overall_disposition':'Pending; 236 Accepted with limitations / 112 Unresolved; no promotion or release approval'}
+binding={'schema':'ChimaliT168InterfaceContractReviewAddendumV1','candidate_commit':commit,'candidate_tree':tree,'capture_run_id':manifest['run_id'],'capture_manifest_sha256':sha((out/'evidence/capture-manifest.json').read_bytes()),'decision_sha256':sha((out/'evidence/comparison-only-decision.json').read_bytes()),'target_baseline_run_id':'5826020c-430c-4dc2-82cd-3bee8014a5ae','target_baseline_bundle_digest':'23a671910c4587f303ee542f4e8cfae3458521feaf89d715ba5f0b26f19e253f','target_transform_record_digest':'f8d01a1eae1c28438be596a36d1cfbcd824a10817af286ad5566e8eba01caa6e','removed_module_proof_sha256':sha((out/'evidence/removed-module-proof.json').read_bytes()),'changed_kotlin_test_paths':changed,'focused_rows':sorted(focus_ids),'carry_forward_main_rows':len(carry),'carry_forward_removed_rows':len(removed),'sources':source_rows,'reports':report_rows,'supplemental_reports':supplemental_report_rows,'supplemental_execution_sha256':sha((out/'supplemental-app-clipboard-di/execution.json').read_bytes()),'previous_candidate_review':'43aa3a965b52057f4b89d10d092785c314a3c180 / 285b69ea6f8b88d1d412057e5ca4cb12207ce085','previous_overall_disposition':'Pending; 236 Accepted with limitations / 112 Unresolved; no promotion or release approval'}
 (out/'binding.json').write_text(json.dumps(binding,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({'candidate':commit,'tree':tree,'run':manifest['run_id'],'focus_rows':len(new_focus),'carry_forward_main':len(carry),'carry_forward_removals':len(removed),'changed_kotlin_test_paths':changed,'reports':report_rows},indent=2))
 

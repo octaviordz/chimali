@@ -70,15 +70,32 @@ for item in b['reports']:
     path=HERE/item['path']; require(sha(path)==item['sha256'],'report digest mismatch '+item['path'])
     suite=ET.parse(path).getroot()
     for field in ('tests','failures','errors','skipped'):require(int(suite.attrib.get(field,'0'))==item[field],f"report {field} mismatch {item['path']}")
+for item in b.get('supplemental_reports',[]):
+    path=HERE/item['path']; require(path.is_file() and sha(path)==item['sha256'],'supplemental report digest mismatch '+item['path'])
+    suite=ET.parse(path).getroot()
+    for field in ('tests','failures','errors','skipped'):require(int(suite.attrib.get(field,'0'))==item[field],f"supplemental report {field} mismatch {item['path']}")
+    cases=[f"{x.attrib.get('classname','')}#{x.attrib.get('name','')}" for x in suite.iter('testcase')]
+    require(cases==[item['testcase']],'supplemental test method mismatch '+item['path'])
+execution_path=HERE/'supplemental-app-clipboard-di/execution.json'
+execution=json.loads(execution_path.read_text(encoding='utf-8-sig'))
+require(sha(execution_path)==b['supplemental_execution_sha256'],'supplemental execution record digest mismatch')
+require(execution['candidate_commit']==b['candidate_commit'] and execution['candidate_tree']==b['candidate_tree'],'supplemental candidate identity mismatch')
+require(execution['canonical_capture_run_id']==b['capture_run_id'] and execution['device']['api_level']==35,'supplemental run/device binding mismatch')
+require(execution['test']['class']=='com.chimali.di.VaultPasskeyWiringTest' and execution['test']['method']=='productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder','supplemental test identity mismatch')
+require(execution['test']['tests']==1 and execution['test']['passed']==1 and not any(execution['test'][x] for x in ('failures','errors','skipped')),'supplemental test result is not a clean 1/1 pass')
+require(execution['gradle_transcript']['build_successful'] is True,'supplemental Gradle transcript lacks success marker')
+require(sha(HERE/'supplemental-app-clipboard-di/gradle-output.txt')==execution['gradle_transcript']['sha256'],'supplemental Gradle transcript digest mismatch')
+require(execution['report']['sha256']==b['supplemental_reports'][0]['sha256'],'supplemental execution/report digest mismatch')
+require('connectedShrunkDebugAndroidTest' in execution['gradle_command'] and execution['test']['method'] in execution['gradle_command'],'supplemental invocation does not select the reviewed test')
 # All requested reviewer fields remain blank; row sets are complete and unique.
 def rows(name):
     with (HERE/name).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 focused=rows('reassessment-template.csv'); carry=rows('carry-forward-main-template.csv'); removed=rows('carry-forward-removals-template.csv')
-require(len(focused)==5 and {r['usage_id'] for r in focused}==set(b['focused_rows']),'focused rows mismatch')
+require(len(focused)==6 and {r['usage_id'] for r in focused}==set(b['focused_rows']),'focused rows mismatch')
 review_fields=['reviewer_assertion_adequacy','reviewer_runtime_and_evidence','reviewer_heap_and_evidence','reviewer_disposition','reviewer_rationale']
 require(all(not r[f].strip() for r in focused for f in review_fields),'focused reviewer fields are not blank')
-require(len(carry)==343 and len({r['usage_id'] for r in carry})==343,'main carry-forward set mismatch')
+require(len(carry)==342 and len({r['usage_id'] for r in carry})==342,'main carry-forward set mismatch')
 require(len(removed)==6 and len({r['usage_id'] for r in removed})==6,'removed path set mismatch')
 require(all(not r['reviewer_carry_forward_decision'].strip() and not r['reviewer_rationale'].strip() for r in carry+removed),'carry-forward fields are not blank')
 require(len({r['usage_id'] for r in focused+carry})==348,'main usage set does not total 348 unique rows')
-print('PASS: checksums; exact candidate/capture; transformed target acceptance; removed-module proof; source/report bindings; 5 focused + 343 carry-forward + 6 removal templates')
+print('PASS: checksums; exact candidate/capture; transformed target acceptance; removed-module proof; source/report bindings; 6 focused + 342 carry-forward + 6 removal templates')

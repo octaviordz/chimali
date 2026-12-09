@@ -1,0 +1,78 @@
+{
+  "schema": "ChimaliT168ClipboardProductionDiSupplementV1",
+  "supplemental_run_id": "d48dfbe0-52b3-4361-bb1e-ad9eb90b99ed",
+  "observed_at_local": "2026-12-09T01:16:16-06:00",
+  "candidate_commit": "fa7073bcfef3d70b720731574c7ea66fe7136f89",
+  "candidate_tree": "1d9117eb965771fea0ee58748531e1aa35fb3f4f",
+  "canonical_capture_run_id": "808f6e8c-bdcd-4805-afc1-49bc325d6a03",
+  "gradle_command": ".\\gradlew.bat :app:connectedShrunkDebugAndroidTest --console=plain --no-daemon --no-configuration-cache --max-workers=1 -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.di.VaultPasskeyWiringTest#productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder",
+  "variant": "shrunkDebug",
+  "device": {
+    "serial": "emulator-5554",
+    "model": "Android Test ATD built for x86_64",
+    "api_level": 35,
+    "android_release": "15"
+  },
+  "test": {
+    "class": "com.chimali.di.VaultPasskeyWiringTest",
+    "method": "productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder",
+    "tests": 1,
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "report": {
+    "path": "TEST-VaultPasskeyWiringTest.xml",
+    "sha256": "58459b40db2e367294bb8dcec0f28864cf4f40351ff1c46f0f28447026752340"
+  },
+  "gradle_transcript": {
+    "path": "gradle-output.txt",
+    "sha256": "531e81bb4e9649da3ec1b4a3a341d209f38d21d53aa549b6116b6cd6f7d5aa6a",
+    "build_successful": true
+  },
+  "apk_fingerprints": [
+    {
+      "path": "app/build/outputs/apk/shrunkDebug/app-shrunkDebug.apk",
+      "size_bytes": 98235080,
+      "sha256": "6f0e6a4d1d6955eebfd27ed803784dbc98b3f7601465275794f906550ac4cd80"
+    },
+    {
+      "path": "app/build/outputs/apk/androidTest/shrunkDebug/app-shrunkDebug-androidTest.apk",
+      "size_bytes": 2578475,
+      "sha256": "6fb56ece76b85e39302031ea281b7b90805d9a63ef63531a57b473bf8cfb5500"
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "app/src/main/kotlin/com/chimali/ChimaliApplication.kt",
+      "sha256": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c",
+      "git_blob": "a0984ecb6369a8b122ff1b686813927459269aef"
+    },
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/di/VaultPasskeyWiringTest.kt",
+      "sha256": "796f80f1cb49ecba98a0d4d1a24c5b3861e40892bb910837fa7601b023a8ed02",
+      "git_blob": "62dfa8d6546c798a74a8885ad2197d58b0122ad4"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/clipboard/ClipboardManagerService.kt",
+      "sha256": "16ba8b04c6cc6fedc0a495fdd02c410434feed9467d492f009ee9155173526e2",
+      "git_blob": "e63e3c190b5dbcce597996b6cf0bee8a5a605397"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/clipboard/di/ClipboardModule.kt",
+      "sha256": "6c73163c1b3a6b74ef5a3206da4f64d0e276e685174a5780cfef2c57f698f647",
+      "git_blob": "c280a3438f53a46f61c059838b07ecc5697d662d"
+    },
+    {
+      "path": "core/common/src/androidMain/kotlin/com/chimali/core/clipboard/AndroidClipboardManagerService.kt",
+      "sha256": "2dd6dbc9085ceb4625a9587779dd329b1f3fa5e01ae389c8532fe8b97eb38f8d",
+      "git_blob": "85643360e9f7c566821bcc2bcb753b93d22d6c77"
+    }
+  ],
+  "post_run_packages": {
+    "target_package_com_chimali_installed": true,
+    "test_package_listed": false
+  },
+  "scope": "Production application Koin graph resolves ClipboardManagerService to AndroidClipboardManagerService and isolated core/feature module orders resolve the same binding. Does not exercise clipboard publication, sensitivity metadata, ownership checks, timed clear, process death, R8 optimization, production signing, or other platform/runtime implementations."
+}

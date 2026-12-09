@@ -14,13 +14,14 @@
     "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyAggregateServiceImplTest.kt"
   ],
   "focused_rows": [
+    "U-APP-CLIPBOARD-DI-001",
     "U-CORE-DOMAIN-AGGREGATE-SERVICE-CONTRACT-001",
     "U-CORE-DOMAIN-EVENT-STORE-CONTRACT-001",
     "U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001",
     "U-SEC-MASTER-SEED-GENERATOR-API-001",
     "U-SEC-MASTER-SEED-PROVIDER-API-001"
   ],
-  "carry_forward_main_rows": 343,
+  "carry_forward_main_rows": 342,
   "carry_forward_removed_rows": 6,
   "sources": [
     {
@@ -142,6 +143,31 @@
       "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt",
       "sha256": "c202791f5c5cce3e2ed68c9555359cfc0e9ff38ea454d1cef0f6794cdc6d51a8",
       "git_blob": "560da153a8ea886430f19e394c0b391cce1c4336"
+    },
+    {
+      "path": "app/src/main/kotlin/com/chimali/ChimaliApplication.kt",
+      "sha256": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c",
+      "git_blob": "a0984ecb6369a8b122ff1b686813927459269aef"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/clipboard/ClipboardManagerService.kt",
+      "sha256": "16ba8b04c6cc6fedc0a495fdd02c410434feed9467d492f009ee9155173526e2",
+      "git_blob": "e63e3c190b5dbcce597996b6cf0bee8a5a605397"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/clipboard/di/ClipboardModule.kt",
+      "sha256": "6c73163c1b3a6b74ef5a3206da4f64d0e276e685174a5780cfef2c57f698f647",
+      "git_blob": "c280a3438f53a46f61c059838b07ecc5697d662d"
+    },
+    {
+      "path": "core/common/src/androidMain/kotlin/com/chimali/core/clipboard/AndroidClipboardManagerService.kt",
+      "sha256": "2dd6dbc9085ceb4625a9587779dd329b1f3fa5e01ae389c8532fe8b97eb38f8d",
+      "git_blob": "85643360e9f7c566821bcc2bcb753b93d22d6c77"
+    },
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/di/VaultPasskeyWiringTest.kt",
+      "sha256": "796f80f1cb49ecba98a0d4d1a24c5b3861e40892bb910837fa7601b023a8ed02",
+      "git_blob": "62dfa8d6546c798a74a8885ad2197d58b0122ad4"
     }
   ],
   "reports": [
@@ -218,6 +244,18 @@
       "skipped": 0
     }
   ],
+  "supplemental_reports": [
+    {
+      "path": "supplemental-app-clipboard-di/TEST-VaultPasskeyWiringTest.xml",
+      "sha256": "58459b40db2e367294bb8dcec0f28864cf4f40351ff1c46f0f28447026752340",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testcase": "com.chimali.di.VaultPasskeyWiringTest#productionGraphResolvesQualifiedServicesInEitherRelativeModuleOrder"
+    }
+  ],
+  "supplemental_execution_sha256": "d65c755b7d5f60f18660a9cc570f9d5846634091feb4ac482d9a65d47c97e3f9",
   "previous_candidate_review": "43aa3a965b52057f4b89d10d092785c314a3c180 / 285b69ea6f8b88d1d412057e5ca4cb12207ce085",
   "previous_overall_disposition": "Pending; 236 Accepted with limitations / 112 Unresolved; no promotion or release approval"
 }
