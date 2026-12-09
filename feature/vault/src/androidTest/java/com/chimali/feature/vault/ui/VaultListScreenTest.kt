@@ -67,7 +67,8 @@ class VaultListScreenTest {
         val clipboard = composeTestRule.activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         var copyMessage by mutableStateOf<String?>(null)
         var receiptGeneration by mutableStateOf<Long?>(null)
-        val payload = PasswordPayload("entry", "user".toCharArray(), "synthetic-secret".toCharArray(), "uri")
+        val syntheticPassword = "synthetic-secret-${UUID.randomUUID()}"
+        val payload = PasswordPayload("entry", "user".toCharArray(), syntheticPassword.toCharArray(), "uri")
         composeTestRule.setContent {
             MaterialTheme {
                 PasswordDetailScreen(
@@ -99,20 +100,41 @@ class VaultListScreenTest {
             }
         }
         composeTestRule.onNodeWithContentDescription("Copy password").performClick()
-        composeTestRule.waitUntil(timeoutMillis = 10_000) { clipboard.primaryClipDescription != null }
-        assertTrue(clipboard.primaryClipDescription?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true)
-        composeTestRule.waitUntil(timeoutMillis = 5_000) { copyMessage != null }
-        composeTestRule.onNodeWithText(requireNotNull(copyMessage)).assertExists()
-        val generation = requireNotNull(receiptGeneration)
-        composeTestRule.waitUntil(timeoutMillis = 40_000) {
-            service.cleanupStatuses.value[generation]?.outcome?.let {
-                it != com.chimali.core.clipboard.CleanupOutcome.Pending
-            } == true
+
+        fun syntheticPasswordRemainsOnClipboard(): Boolean {
+            val clip = clipboard.primaryClip ?: return false
+            return (0 until clip.itemCount).any { index ->
+                clip.getItemAt(index).text?.toString() == syntheticPassword
+            }
         }
-        assertEquals(
-            com.chimali.core.clipboard.CleanupOutcome.ClearRequestSubmitted,
-            service.cleanupStatuses.value[generation]?.outcome,
-        )
+
+        try {
+            composeTestRule.waitUntil(timeoutMillis = 10_000) {
+                clipboard.primaryClipDescription?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true &&
+                    syntheticPasswordRemainsOnClipboard()
+            }
+            assertTrue(clipboard.primaryClipDescription?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true)
+            composeTestRule.waitUntil(timeoutMillis = 5_000) { copyMessage != null }
+            composeTestRule.onNodeWithText(requireNotNull(copyMessage)).assertExists()
+            val generation = requireNotNull(receiptGeneration)
+            composeTestRule.waitUntil(timeoutMillis = 40_000) {
+                service.cleanupStatuses.value[generation]?.outcome?.let {
+                    it != com.chimali.core.clipboard.CleanupOutcome.Pending
+                } == true
+            }
+            assertEquals(
+                com.chimali.core.clipboard.CleanupOutcome.ClearRequestSubmitted,
+                service.cleanupStatuses.value[generation]?.outcome,
+            )
+            composeTestRule.waitUntil(timeoutMillis = 5_000) { !syntheticPasswordRemainsOnClipboard() }
+            assertTrue(
+                "Synthetic password remains on clipboard after cleanup",
+                !syntheticPasswordRemainsOnClipboard(),
+            )
+        } finally {
+            // This test owns only its exact synthetic marker. Leave unrelated clip contents intact.
+            if (syntheticPasswordRemainsOnClipboard()) clipboard.clearPrimaryClip()
+        }
     }
 
     @Test
