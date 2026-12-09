@@ -24,3 +24,6 @@ The previous completed 9972 response is included under `prior-review/` for conte
 ## Verification
 
 Run `python -B verify.py` from this directory, then review `independent-review-instructions.md`. The checksum manifest covers every packet file other than itself.
+## Merged manifest permission evidence
+
+`merged-permissions/` retains the exact app debug/release and FIDO AndroidMain merged manifests plus merger-blame reports. Run `python -B merged-permissions/verify-merged-manifests.py` to verify the candidate tree, permission caps/flags, the app coarse-location origin, and artifact digests. This is declaration/provenance evidence only; runtime grants, permission necessity, and device behavior remain open. See [Android Bluetooth permissions](https://developer.android.com/develop/connectivity/bluetooth/bt-permissions).

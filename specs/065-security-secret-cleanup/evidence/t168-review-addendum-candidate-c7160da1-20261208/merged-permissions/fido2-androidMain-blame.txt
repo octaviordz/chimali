@@ -1,0 +1,84 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.chimali.fido2" >
+4
+5    <uses-sdk android:minSdkVersion="28" />
+5-->INJECTED
+5-->INJECTED
+6
+7    <!-- FIDO2 and Bluetooth Permissions -->
+8    <uses-permission
+8-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:5:5-95
+9        android:name="android.permission.BLUETOOTH"
+9-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:5:22-65
+10        android:maxSdkVersion="30" />
+10-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:5:66-92
+11    <uses-permission
+11-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:6:5-101
+12        android:name="android.permission.BLUETOOTH_ADMIN"
+12-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:6:22-71
+13        android:maxSdkVersion="30" />
+13-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:6:72-98
+14    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+14-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:7:5-78
+14-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:7:22-75
+15    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+15-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:8:5-76
+15-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:8:22-73
+16    <uses-permission
+16-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:9:5-106
+17        android:name="android.permission.ACCESS_FINE_LOCATION"
+17-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:9:22-76
+18        android:maxSdkVersion="30" />
+18-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:9:77-103
+19
+20    <!-- Required for Android 12+ -->
+21    <uses-permission
+21-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:12:5-13:58
+22        android:name="android.permission.BLUETOOTH_SCAN"
+22-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:12:22-70
+23        android:usesPermissionFlags="neverForLocation" />
+23-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:13:9-55
+24
+25    <!-- Biometric and KeyStore Permissions -->
+26    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+26-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:16:5-72
+26-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:16:22-69
+27    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+27-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:17:5-74
+27-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:17:22-71
+28
+29    <!-- Network permissions for FIDO2 communication -->
+30    <uses-permission android:name="android.permission.INTERNET" />
+30-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:20:5-67
+30-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:20:22-64
+31    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+31-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:21:5-77
+31-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:21:22-74
+32
+33    <!-- Foreground Service permissions (Android 14+) -->
+34    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+34-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:24:5-77
+34-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:24:22-74
+35    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+35-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:25:5-94
+35-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:25:22-91
+36
+37    <!-- Camera permission for Dev Tools QR Scanning (Debug only) -->
+38
+39
+40    <!-- Hardware requirements -->
+41    <uses-feature
+41-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:30:5-32:35
+42        android:name="android.hardware.bluetooth"
+42-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:31:9-50
+43        android:required="true" />
+43-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:32:9-32
+44    <uses-feature
+44-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:33:5-35:36
+45        android:name="android.hardware.fingerprint"
+45-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:34:9-52
+46        android:required="false" />
+46-->D:\temp\chimali-sec065-remediation-ebbfcd\feature\fido2\src\androidMain\AndroidManifest.xml:35:9-33
+47
+48</manifest>

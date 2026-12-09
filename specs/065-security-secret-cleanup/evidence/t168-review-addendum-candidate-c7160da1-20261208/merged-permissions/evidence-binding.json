@@ -1,0 +1,19 @@
+{
+  "candidate_commit": "c7160da1d692542e2e938230d7eca1f520a34d5e",
+  "candidate_tree": "4953a9ce1ce976719b2509b12e7625a10957bf47",
+  "capture_run_id": "2d488709-e755-47e2-8c06-c404c5fcf91a",
+  "trusted_harness_commit": "72d7c2a363a380a006cbf4a086602cdb9892bfe6",
+  "gradle_command": ":app:processDebugMainManifest :app:processReleaseMainManifest :feature:fido2:processAndroidMainManifest --no-daemon",
+  "gradle_result": "BUILD SUCCESSFUL (17s); all three manifest tasks UP-TO-DATE. Prior candidate capture and commit-hook Local CI built the same source candidate.",
+  "output_sha256": {
+    "app-debug.xml": "082bdb04ab524db0fde81f0a9f2fbe7a847eb70b4138d840274e55ff87f43343",
+    "app-debug-blame.txt": "345d971e80d861ff6efe1c2320e23c157a47d676a4c47104e4afd55c475467a2",
+    "app-release.xml": "31d227d7c0b8f888f1932fc99d086f76ec046ff673014acd7f0426c8c38c6786",
+    "app-release-blame.txt": "ee77c000249f72212a53dad630f08c51e2e8d49b0d812fb44c16a8397726ab85",
+    "fido2-androidMain.xml": "d50b45c93926ff9cde10ce05dcbde6183157e2dd6e1b116ded35cfe800211d40",
+    "fido2-androidMain-blame.txt": "5e01b70a32bf7ff96d47f094dcbd26fc58e4ea23eb582c54f118d74083a85f99"
+  },
+  "app_debug_release": "BLUETOOTH and BLUETOOTH_ADMIN maxSdkVersion 30; ACCESS_FINE_LOCATION maxSdkVersion 30; BLUETOOTH_SCAN usesPermissionFlags neverForLocation; ACCESS_COARSE_LOCATION maxSdkVersion 30 with merger blame to Nordic BLE advertiser 1.3.1.",
+  "fido2_androidMain": "Bluetooth and fine-location caps and neverForLocation are present; ACCESS_COARSE_LOCATION is absent.",
+  "limits": "Merged declarations and merger origins only. Runtime grants, runtime permission necessity, and device behavior are not established."
+}
