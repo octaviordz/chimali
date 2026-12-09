@@ -1,0 +1,37 @@
+{
+  "runId": "t168_mnemonic_api35_20261209",
+  "serial": "emulator-5554",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects",
+  "destination": "D:\\temp\\SEC065-heap-t168-001b16e-20261209",
+  "stages": [
+    {
+      "file": "t168_mnemonic_api35_20261209_baseline.hprof",
+      "sha256": "6CE43C9811EC0F8F9D9D277172BB613D7FF3D8D6613F0BBDBCA8D447887049F2",
+      "pid": "32068"
+    },
+    {
+      "file": "t168_mnemonic_api35_20261209_derivation.hprof",
+      "sha256": "9CCFF39740948A9FFF6E439036621CFDFDAB6E3F30EB4624A6C8D207A5CED57B",
+      "pid": "32068"
+    },
+    {
+      "file": "t168_mnemonic_api35_20261209_active.hprof",
+      "sha256": "B0A6F583DB764C7C97405DE12EA7A38266B3A7CDB3C853AB9EFE792BA2EDE275",
+      "pid": "32068"
+    },
+    {
+      "file": "t168_mnemonic_api35_20261209_disposed.hprof",
+      "sha256": "27D630339C6CDDF5F646437FCA61C6DF1DA7376FC48144C401D4485F0FD33AC5",
+      "pid": "32068"
+    },
+    {
+      "file": "t168_mnemonic_api35_20261209_terminal.hprof",
+      "sha256": "A318404AA5D4D239FC76006D2527A60BA125704C6BF95C931A28ABB95860E167",
+      "pid": "32068"
+    }
+  ],
+  "markersFile": "D:\\temp\\SEC065-heap-t168-001b16e-20261209\\t168_mnemonic_api35_20261209_expected-markers.txt",
+  "instrumentation": "\r\ncom.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 97.94\r\n\r\nOK (1 test)\r\n\r\n\r\n\n",
+  "instrumentationExitCode": 0,
+  "cleanupErrors": []
+}
