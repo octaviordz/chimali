@@ -414,14 +414,33 @@ class AuthenticationPromptViewModel(
                 currentCoroutineContext().ensureActive()
                 if (!isLiveRequest(generation)) return@launch
                 requireCurrentWallet(admittedWalletGeneration)
+                var resultProducedInsideOwner: Outcome<AssertionObject, DomainError>? = null
                 val result =
-                    masterSeedProvider.withSessionOwner(
-                        ownerKind = MasterSeedOwnerKind.AUTHENTICATOR,
-                    ) { ownerGeneration ->
-                        currentCoroutineContext().ensureActive()
-                        requireCurrentWallet(admittedWalletGeneration, ownerGeneration)
-                        if (!isLiveRequest(generation)) throw CancellationException("Authentication request ended")
-                        getAssertionUseCase(options, userVerificationPerformed)
+                    try {
+                        masterSeedProvider
+                            .withSessionOwner(
+                                ownerKind = MasterSeedOwnerKind.AUTHENTICATOR,
+                            ) { ownerGeneration ->
+                                currentCoroutineContext().ensureActive()
+                                requireCurrentWallet(admittedWalletGeneration, ownerGeneration)
+                                if (!isLiveRequest(generation)) {
+                                    throw CancellationException("Authentication request ended")
+                                }
+                                getAssertionUseCase(options, userVerificationPerformed).also {
+                                    // Keep a cleanup handle inside the owner boundary. `withContext`
+                                    // can discard a successful result when cancellation arrives as
+                                    // the owner block returns to its parent context.
+                                    resultProducedInsideOwner = it
+                                }
+                            }.also {
+                                resultProducedInsideOwner = null
+                            }
+                    } catch (cancellation: CancellationException) {
+                        resultProducedInsideOwner?.let {
+                            eraseAssertionUnlessTransferred(it, transferred = false)
+                        }
+                        resultProducedInsideOwner = null
+                        throw cancellation
                     }
                 if (!isLiveRequest(generation)) {
                     eraseAssertionUnlessTransferred(result, transferred = false)

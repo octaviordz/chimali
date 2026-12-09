@@ -286,6 +286,46 @@ class AuthenticationIntegrationTest {
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
     @Test
+    fun `successful assertion is erased when owner boundary cancels before returning it`() =
+        runTest {
+            val assertion =
+                AssertionObject.createTest(
+                    credentialId = testCredentialIdFromLabel("synthetic-owner-boundary-cancellation"),
+                    rpId = RpId("https://example.com"),
+                )
+            coEvery { getAssertionUseCase(any(), true) } returns Outcome.Success(assertion)
+            coEvery {
+                masterSeedProvider.withSessionOwner<Outcome<AssertionObject, DomainError>>(
+                    any(),
+                    MasterSeedOwnerKind.AUTHENTICATOR,
+                    any(),
+                )
+            } coAnswers {
+                try {
+                    thirdArg<suspend (Long) -> Outcome<AssertionObject, DomainError>>()(1L)
+                    throw CancellationException("synthetic cancellation after owner result")
+                } finally {
+                    ownerReleased = true
+                }
+            }
+            val response = CompletableDeferred<Outcome<AssertionObject, DomainError>>()
+            uiEventBus.dispatch(Fido2UiEvent.AuthenticationRequested(createOptions(), response))
+            advanceUntilIdle()
+            viewModel.handleIntent(AuthenticationIntent.ConfirmAuthentication)
+            advanceUntilIdle()
+            viewModel.handleIntent(AuthenticationIntent.UserVerificationSuccess(1L))
+            advanceUntilIdle()
+
+            assertTrue(response.isCancelled)
+            assertEquals(AuthenticationState.Cancelled, viewModel.state.value)
+            assertTrue(assertion.authData.all { it == 0.toByte() })
+            assertTrue(assertion.signature.all { it == 0.toByte() })
+            assertEquals(null, assertion.credential)
+            assertTrue(ownerReleased)
+        }
+
+    /** @see NFR-SEC-041 and TR-AUTH-031 */
+    @Test
     fun `init transitions to AwaitingUserConsent`() =
         runTest {
             val options = createOptions()
