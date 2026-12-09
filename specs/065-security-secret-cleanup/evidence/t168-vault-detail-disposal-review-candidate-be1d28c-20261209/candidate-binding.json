@@ -1,0 +1,52 @@
+{
+  "schema": "ChimaliT168VaultDetailDisposalReviewV1",
+  "candidate_commit": "be1d28c76361c6adc81f4078fa6f09f871ae4249",
+  "candidate_tree": "36e585026d501dc74df1ceeb0b3ac5806476ccaa",
+  "capture_run_id": "08c8b565-4080-45a7-ba4b-2d2a6922b3e1",
+  "capture_manifest_sha256": "6ce0e057563fdcc0f2b3910739d3e35ab1eb4e869c84555ba18b4376a7932090",
+  "comparison_decision_sha256": "883d11a5598469bd2e8756fa1c77b01f6d08b242d11a9e92c6c7cc6132e40e8e",
+  "source_path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/SensitiveDetailScreenDisposalTest.kt",
+  "source_sha256": "8cbb2cb04f91c7a291bf1eef7439d6546c29c6e2349e90a0de57f08a82b9df73",
+  "usage_ids": [
+    "U-VAULT-PASSWORD-DETAIL-RENDER-001",
+    "U-VAULT-CARD-DETAIL-RENDER-001",
+    "U-VAULT-NOTE-DETAIL-RENDER-001"
+  ],
+  "supplemental_instrumentation": {
+    "run_scope": "Focused connectedDebugAndroidTest on exact candidate source after commit; two independent device runs. Supplemental reports are not claimed as canonical capture artifacts.",
+    "reports": {
+      "api29": {
+        "file": "api29-SensitiveDetailScreenDisposalTest.html",
+        "sha256": "ccd37bc141b05f275877668527e6682c37fd5efd0a730c5de8e6618c3123cee7",
+        "device": "Xiaomi Mi A2 API 29",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "format": "Gradle connected Android test HTML report"
+      },
+      "api35": {
+        "file": "api35-SensitiveDetailScreenDisposalTest.html",
+        "sha256": "08f496a6f4e1daeda77be0db8b86a24f12226bac6031f3364dd0ecd8123df0d3",
+        "device": "Android Test ATD API 35",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "format": "Gradle connected Android test HTML report"
+      }
+    }
+  },
+  "target_baseline": {
+    "run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+    "bundle_digest": "23a671910c4587f303ee542f4e8cfae3458521feaf89d715ba5f0b26f19e253f",
+    "provenance": "TransformedTargetComparison"
+  },
+  "decision": {
+    "type": "TransformedTargetComparisonOnly",
+    "comparison_result": "Passed",
+    "promotion_eligible": false,
+    "publication": "Pending",
+    "integration": "Unverified"
+  }
+}
