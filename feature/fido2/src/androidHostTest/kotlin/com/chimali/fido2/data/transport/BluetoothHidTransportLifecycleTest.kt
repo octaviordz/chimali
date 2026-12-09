@@ -315,18 +315,19 @@ internal abstract class BluetoothHidTransportLifecycleTestSupport {
                 UserPreferences(
                     encryptedWalletSeed = Base64.getEncoder().encodeToString("synthetic-host-mnemonic".toByteArray()),
                 )
+            val preferencesState = MutableStateFlow(preferences)
             val store =
                 object : DataStore<UserPreferences> {
                     override val data =
                         flow {
                             if (phase == "bootstrap") awaitCancellation()
                             delay(BOOTSTRAP_MILLIS)
-                            emit(preferences)
+                            emit(preferencesState.value)
                         }
 
                     override suspend fun updateData(
                         transform: suspend (t: UserPreferences) -> UserPreferences,
-                    ): UserPreferences = error("Read-only synthetic recovery fixture")
+                    ): UserPreferences = transform(preferencesState.value).also { preferencesState.value = it }
                 }
             return WalletMasterSeedProvider(generator, store, encryption, lookupTokens, metadata)
         }

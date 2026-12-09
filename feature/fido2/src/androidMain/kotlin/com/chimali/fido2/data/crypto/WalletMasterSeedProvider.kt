@@ -20,6 +20,7 @@ import com.chimali.fido2.util.performance.PerformanceTrace
 import java.nio.ByteBuffer
 import java.nio.CharBuffer
 import java.nio.charset.StandardCharsets
+import java.util.Base64
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 import kotlin.coroutines.AbstractCoroutineContextElement
@@ -33,8 +34,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import okio.ByteString.Companion.decodeBase64
-import okio.ByteString.Companion.toByteString
 import org.koin.core.annotation.Single
 
 /**
@@ -177,9 +176,8 @@ class WalletMasterSeedProvider(
     @Req("NFR-SEC-041", "TR-AUTH-031")
     override suspend fun getMnemonic(): CharArray? {
         requireOwnedOperation()
-        val prefs = dataStore.data.first()
-        if (prefs.encryptedWalletSeed.isEmpty()) return null
-        return decryptMnemonic(prefs.encryptedWalletSeed)
+        val ciphertext = readEncryptedMnemonicCiphertext() ?: return null
+        return decryptMnemonic(ciphertext)
     }
 
     /** Validates and consumes [mnemonic], persists its encrypted form, and replaces session material. */
@@ -189,26 +187,33 @@ class WalletMasterSeedProvider(
             return initializationMutex.withLock {
                 val validationSeed = masterSeedGenerator.deriveSeed(mnemonic)
                 try {
-                    val alreadyExisted =
-                        dataStore.data
-                            .first()
-                            .encryptedWalletSeed
-                            .isNotEmpty()
+                    val existing = readEncryptedMnemonicCiphertext()
+                    val alreadyExisted = existing != null
+                    existing?.fill(0)
                     val encrypted = encryptMnemonic(mnemonic)
-                    clearSession()
-                    val (ownerId, owner) =
-                        registerSessionOwnerLocked(
-                            MasterSeedOwnerKind.FOREGROUND,
-                            currentCoroutineContext()[Job],
-                        )
                     try {
-                        withContext(owner.job + OwnerContext(ownerId)) {
-                            dataStore.updateData { current -> current.copy(encryptedWalletSeed = encrypted) }
+                        clearSession()
+                        val (ownerId, owner) =
+                            registerSessionOwnerLocked(
+                                MasterSeedOwnerKind.FOREGROUND,
+                                currentCoroutineContext()[Job],
+                            )
+                        try {
+                            withContext(owner.job + OwnerContext(ownerId)) {
+                                dataStore.updateData {
+                                    it.copy(
+                                        encryptedWalletSeed = "",
+                                        encryptedWalletSeedCiphertext = encrypted.copyOf(),
+                                    )
+                                }
+                            }
+                            if (alreadyExisted) ImportMnemonicResult.Replaced else ImportMnemonicResult.Created
+                        } finally {
+                            owner.job.cancel()
+                            releaseSessionOwnerLocked(ownerId, owner)
                         }
-                        if (alreadyExisted) ImportMnemonicResult.Replaced else ImportMnemonicResult.Created
                     } finally {
-                        owner.job.cancel()
-                        releaseSessionOwnerLocked(ownerId, owner)
+                        encrypted.fill(0)
                     }
                 } finally {
                     validationSeed.fill(0)
@@ -281,26 +286,75 @@ class WalletMasterSeedProvider(
     /** Returns a decrypted persisted phrase or generates and persists a fresh 24-word phrase. */
 
     private suspend fun getOrCreateMnemonic(): CharArray {
-        val prefs = dataStore.data.first()
-        if (prefs.encryptedWalletSeed.isNotEmpty()) return decryptMnemonic(prefs.encryptedWalletSeed)
+        readEncryptedMnemonicCiphertext()?.let { return decryptMnemonic(it) }
 
         val generated = masterSeedGenerator.generateMnemonic(MNEMONIC_WORD_COUNT)
         var persisted = false
+        var encrypted: ByteArray? = null
         try {
-            val encrypted = encryptMnemonic(generated)
-            dataStore.updateData { current -> current.copy(encryptedWalletSeed = encrypted) }
+            encrypted = encryptMnemonic(generated)
+            dataStore.updateData { current ->
+                current.copy(
+                    encryptedWalletSeed = "",
+                    encryptedWalletSeedCiphertext = requireNotNull(encrypted).copyOf(),
+                )
+            }
             persisted = true
             return generated
         } finally {
+            encrypted?.fill(0)
             if (!persisted) generated.fill('\u0000')
         }
     }
 
-    private fun decryptMnemonic(encodedCiphertext: String): CharArray {
-        val ciphertext =
-            requireNotNull(encodedCiphertext.decodeBase64()) {
-                "Encrypted wallet mnemonic is not valid Base64"
-            }.toByteArray()
+    /** Reads the mutable ciphertext field, migrating legacy Base64 string data once if present. */
+    private suspend fun readEncryptedMnemonicCiphertext(): ByteArray? {
+        val current = dataStore.data.first()
+        if (current.encryptedWalletSeedCiphertext.isNotEmpty()) {
+            if (current.encryptedWalletSeed.isNotEmpty()) {
+                dataStore.updateData { latest ->
+                    if (latest.encryptedWalletSeedCiphertext.isNotEmpty()) {
+                        latest.copy(encryptedWalletSeed = "")
+                    } else {
+                        latest
+                    }
+                }
+            }
+            return current.encryptedWalletSeedCiphertext.copyOf()
+        }
+        if (current.encryptedWalletSeed.isEmpty()) return null
+
+        val legacy = current.encryptedWalletSeed
+        val decoded =
+            try {
+                Base64.getDecoder().decode(legacy)
+            } catch (_: IllegalArgumentException) {
+                throw IllegalArgumentException("Encrypted wallet mnemonic is not valid Base64")
+            }
+        try {
+            val migrated =
+                dataStore.updateData { latest ->
+                    when {
+                        latest.encryptedWalletSeedCiphertext.isNotEmpty() -> latest
+                        latest.encryptedWalletSeed == legacy ->
+                            latest.copy(
+                                encryptedWalletSeed = "",
+                                encryptedWalletSeedCiphertext = decoded.copyOf(),
+                            )
+                        else -> latest
+                    }
+                }
+            if (migrated.encryptedWalletSeedCiphertext.isNotEmpty()) {
+                return migrated.encryptedWalletSeedCiphertext.copyOf()
+            }
+            if (migrated.encryptedWalletSeed.isEmpty()) return null
+            error("Encrypted wallet recovery material changed during migration")
+        } finally {
+            decoded.fill(0)
+        }
+    }
+
+    private fun decryptMnemonic(ciphertext: ByteArray): CharArray {
         var plaintext: ByteArray? = null
         var decoded: CharBuffer? = null
         try {
@@ -318,7 +372,7 @@ class WalletMasterSeedProvider(
 
     /** Encrypts borrowed mnemonic characters without constructing an immutable plaintext String. */
 
-    private fun encryptMnemonic(mnemonic: CharArray): String {
+    private fun encryptMnemonic(mnemonic: CharArray): ByteArray {
         require(mnemonic.isNotEmpty()) { "Mnemonic must not be empty" }
         var encoded: ByteBuffer? = null
         var plaintext: ByteArray? = null
@@ -329,7 +383,7 @@ class WalletMasterSeedProvider(
             val plainBytes = ByteArray(byteBuffer.remaining()).also { byteBuffer.get(it) }
             plaintext = plainBytes
             ciphertext = encryptionWrapper.encrypt(plainBytes)
-            return ciphertext.toByteString().base64()
+            return ciphertext.copyOf()
         } finally {
             plaintext?.fill(0)
             encoded?.let { buffer -> if (buffer.hasArray()) buffer.array().fill(0) }

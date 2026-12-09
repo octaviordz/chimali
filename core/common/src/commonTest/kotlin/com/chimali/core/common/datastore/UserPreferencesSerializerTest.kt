@@ -3,6 +3,7 @@ package com.chimali.core.common.datastore
 import androidx.datastore.core.CorruptionException
 import com.chimali.core.common.annotation.Req
 import kotlin.test.Test
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
@@ -15,11 +16,17 @@ class UserPreferencesSerializerTest {
     @Test
     fun diagnosticsRedactEncryptedWalletSeed() {
         val marker = "synthetic-encrypted-recovery-marker"
+        val ciphertextMarker = marker.encodeToByteArray()
 
-        val diagnostic = UserPreferences(encryptedWalletSeed = marker).toString()
+        val diagnostic =
+            UserPreferences(
+                encryptedWalletSeed = marker,
+                encryptedWalletSeedCiphertext = ciphertextMarker,
+            ).toString()
 
         assertFalse(diagnostic.contains(marker))
         assertTrue(diagnostic.contains("encryptedWalletSeed=<redacted>"))
+        assertTrue(diagnostic.contains("encryptedWalletSeedCiphertext=<redacted>"))
     }
 
     @Test
@@ -41,12 +48,30 @@ class UserPreferencesSerializerTest {
         }
 
     @Test
+    fun encryptedRecoveryCiphertextUsesMutableBytesAndRoundTripsByContent() =
+        runTest {
+            val marker = "synthetic-ciphertext-marker".encodeToByteArray()
+            val original = UserPreferences(encryptedWalletSeedCiphertext = marker)
+            val buffer = Buffer()
+
+            UserPreferencesSerializer.writeTo(original, buffer)
+            val deserialized = UserPreferencesSerializer.readFrom(buffer)
+
+            assertContentEquals(marker, deserialized.encryptedWalletSeedCiphertext)
+            assertTrue(deserialized.encryptedWalletSeed.isEmpty())
+            assertEquals(original, deserialized)
+            marker.fill(0)
+            deserialized.encryptedWalletSeedCiphertext.fill(0)
+        }
+
+    @Test
     @Req("FR-BT-SEL-010", "TR-BT-SEL-010")
     fun testDefaultValue() {
         val default = UserPreferencesSerializer.defaultValue
         assertEquals(0, default.migrationVersion)
         assertFalse(default.migrationCompleted)
         assertEquals("", default.encryptedWalletSeed)
+        assertTrue(default.encryptedWalletSeedCiphertext.isEmpty())
         assertEquals(0, default.maxCredentialCount)
         assertEquals("fido_ble", default.bluetoothTransport)
         assertEquals(0L, default.bluetoothTransportSelectedAtEpochMillis)

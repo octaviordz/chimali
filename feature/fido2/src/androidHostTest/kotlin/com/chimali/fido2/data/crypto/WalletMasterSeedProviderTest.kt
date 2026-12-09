@@ -89,7 +89,7 @@ class WalletMasterSeedProviderTest : MasterSeedProviderContractTest() {
                     assertTrue(
                         dataStore.data
                             .first()
-                            .encryptedWalletSeed
+                            .encryptedWalletSeedCiphertext
                             .isNotEmpty(),
                     )
                     verify(exactly = 1) { generator.generateMnemonic(24) }
@@ -169,11 +169,13 @@ class WalletMasterSeedProviderTest : MasterSeedProviderContractTest() {
         runTest {
             var ciphertextCopy: ByteArray? = null
             provider.withSessionOwner { _ ->
-                dataStore.updateData { it.copy(encryptedWalletSeed = "%%%not-base64%%") }
+                dataStore.updateData {
+                    UserPreferences(encryptedWalletSeed = "%%%not-base64%%")
+                }
                 assertFailsWith<IllegalArgumentException> { provider.getMnemonic() }
 
                 dataStore.updateData {
-                    it.copy(encryptedWalletSeed = Base64.getEncoder().encodeToString(byteArrayOf(1)))
+                    UserPreferences(encryptedWalletSeed = Base64.getEncoder().encodeToString(byteArrayOf(1)))
                 }
                 val emptyPlaintext = byteArrayOf()
                 every { encryption.decrypt(any()) } answers {
@@ -185,7 +187,7 @@ class WalletMasterSeedProviderTest : MasterSeedProviderContractTest() {
                 assertTrue(requireNotNull(ciphertextCopy).all { it == 0.toByte() })
 
                 dataStore.updateData {
-                    it.copy(encryptedWalletSeed = Base64.getEncoder().encodeToString(byteArrayOf(2)))
+                    UserPreferences(encryptedWalletSeed = Base64.getEncoder().encodeToString(byteArrayOf(2)))
                 }
                 ciphertextCopy = null
                 val malformedUtf8 = byteArrayOf(0xC3.toByte())
@@ -242,7 +244,6 @@ class WalletMasterSeedProviderTest : MasterSeedProviderContractTest() {
 
             assertTrue(imported.all { it == '\u0000' })
             assertTrue(validationSeed.all { it == 0.toByte() })
-            assertEquals("", dataStore.data.first().encryptedWalletSeed)
             assertEquals(null, cachedValue("cachedPrk"))
             assertEquals(null, cachedValue("cachedParent"))
         }

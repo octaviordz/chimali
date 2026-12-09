@@ -117,18 +117,20 @@ class LocalProfileLifecycleTest {
                 assertTrue(
                     dataStore.data
                         .first()
-                        .encryptedWalletSeed
+                        .encryptedWalletSeedCiphertext
                         .isEmpty(),
                 )
                 provider.withSessionOwner(ownerKind = MasterSeedOwnerKind.BOUNDED) {
                     initialRoot = requireNotNull(provider.getMasterSeed())
                 }
 
-                val persistedCiphertext = dataStore.data.first().encryptedWalletSeed
+                val persistedPreferences = dataStore.data.first()
+                val persistedCiphertext = persistedPreferences.encryptedWalletSeedCiphertext
                 assertTrue("Fresh wallet must persist encrypted recovery material", persistedCiphertext.isNotEmpty())
+                val plaintextPhrase = "$MNEMONIC_FIRST_WORDS $MNEMONIC_LAST_WORDS".toByteArray(Charsets.UTF_8)
                 assertFalse(
                     "The persisted field must not contain a plain BIP39 phrase",
-                    persistedCiphertext.contains(' '),
+                    persistedCiphertext.contentEquals(plaintextPhrase),
                 )
 
                 val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -322,10 +324,12 @@ class LocalProfileLifecycleTest {
                             "The imported wallet must not reconstruct the previous root",
                             initialRoot!!.contentEquals(replacementRoot),
                         )
-                        val persisted = dataStore.data.first().encryptedWalletSeed
+                        val persisted = dataStore.data.first().encryptedWalletSeedCiphertext
+                        val plaintextPhrase = "$MNEMONIC_FIRST_WORDS $MNEMONIC_LAST_WORDS".toByteArray(Charsets.UTF_8)
                         assertTrue(
                             "Replacement recovery material must remain encrypted",
-                            persisted.isNotEmpty() && !persisted.contains(' '),
+                            persisted.isNotEmpty() &&
+                                !persisted.contentEquals(plaintextPhrase),
                         )
                     } finally {
                         replacementRoot.fill(0)

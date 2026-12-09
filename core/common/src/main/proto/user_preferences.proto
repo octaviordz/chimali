@@ -13,8 +13,8 @@ message UserPreferences {
   // Flag indicating if the migration from EncryptedSharedPreferences is completed
   bool migration_completed = 2;
 
-  // The wallet master seed (BIP39 mnemonic).
-  // This is stored as an encrypted string/bytes.
+  // Legacy Base64-encoded encrypted recovery material. Read only for migration to field 11;
+  // new writes must leave this field empty.
   string encrypted_wallet_seed = 3;
 
   // FIDO2 settings
@@ -31,4 +31,7 @@ message UserPreferences {
 
   // Timestamp of the last explicit transport selection, in epoch milliseconds.
   int64 bluetooth_transport_selected_at_epoch_millis = 10;
+
+  // Raw encrypted recovery payload. The app migrates field 3 here and clears the legacy string.
+  bytes encrypted_wallet_seed_ciphertext = 11;
 }
