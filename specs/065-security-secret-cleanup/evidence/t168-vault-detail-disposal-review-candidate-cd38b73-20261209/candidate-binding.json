@@ -1,0 +1,50 @@
+{
+  "schema": "ChimaliT168VaultDetailDisposalReviewV1",
+  "candidate_commit": "cd38b730c6bb45358d975f92d4ce20fb521a66a7",
+  "candidate_tree": "1c961c0f22366753df6f04ebb14a40b37eef8a76",
+  "capture_run_id": "9937e9b9-36a1-4f83-ad44-b06e60756c7a",
+  "capture_manifest_sha256": "9516a1c644061d0b44f6e6b33bea39296b480d9333d57a0721594cc723657a70",
+  "comparison_decision_sha256": "5f3f027b113c2c602c72063cf7f5f0f0d7036eb7ba581d69ebfdf6d4d5f9e861",
+  "source_path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/SensitiveDetailScreenDisposalTest.kt",
+  "source_sha256": "1cabd692a4f684d48b257ee23d538ea617ccd8c4f1394741a4f5c47ba7957600",
+  "usage_ids": [
+    "U-VAULT-PASSWORD-DETAIL-RENDER-001",
+    "U-VAULT-CARD-DETAIL-RENDER-001",
+    "U-VAULT-NOTE-DETAIL-RENDER-001"
+  ],
+  "supplemental_instrumentation": {
+    "run_scope": "Focused connectedDebugAndroidTest on exact candidate source after commit; two independent device runs. Supplemental reports are not claimed as canonical capture artifacts.",
+    "reports": {
+      "api29": {
+        "file": "api29-SensitiveDetailScreenDisposalTest.xml",
+        "sha256": "dd3d32f14184f45c65b0d6136b638d90d5fc6fc6e761eba76795322716aaab39",
+        "device": "Xiaomi Mi A2 API 29",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "api35": {
+        "file": "api35-SensitiveDetailScreenDisposalTest.xml",
+        "sha256": "487a6ee6fd77a3f5f185e340882b2ea761efc1a06e99748e6372a4dc422816ba",
+        "device": "Android Test ATD API 35",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "target_baseline": {
+    "run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+    "bundle_digest": "23a671910c4587f303ee542f4e8cfae3458521feaf89d715ba5f0b26f19e253f",
+    "provenance": "TransformedTargetComparison"
+  },
+  "decision": {
+    "type": "TransformedTargetComparisonOnly",
+    "comparison_result": "Passed",
+    "promotion_eligible": false,
+    "publication": "Pending",
+    "integration": "Unverified"
+  }
+}

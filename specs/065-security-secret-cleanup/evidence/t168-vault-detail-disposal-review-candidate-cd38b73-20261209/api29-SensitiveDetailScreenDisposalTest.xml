@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="4" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-09T01:43:21" hostname="localhost">
+  <testsuite name="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" tests="4" failures="0" errors="0" skipped="0" time="4.418" timestamp="2026-12-09T01:43:21" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="creditCardDetailErasesAllPayloadBuffersOnDisposal" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="2.141" />
+    <testcase name="secureNoteDetailErasesAllPayloadBuffersOnDisposal" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="0.690" />
+    <testcase name="passwordDetailErasesAllPayloadBuffersOnDisposal" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="0.818" />
+    <testcase name="passwordDetailErasesReplacedPayloadWithoutErasingReplacement" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="0.769" />
+  </testsuite>
+</testsuites>
