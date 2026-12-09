@@ -46,6 +46,25 @@ req(o['testCleanup']['classification'] == 'absent' and o['testCleanup']['cleanup
 req(o['syntheticMarkerCleanupStatus'] == 'verified-absent-after-clear-request' and o['cleanupSucceeded'] is True, 'synthetic marker cleanup confirmation missing')
 req(o['targetForceStopped'] is False and o['behaviorFailure'] is False, 'run outcome differs from recorded observation')
 
+extra = m['additional_device_observation']
+req(extra['run_id'] == 't168-43aa-api35-process-term-20261209' and extra['serial'] == 'emulator-5554', 'API 35 observation identity mismatch')
+req(extra['model'] == 'Android ATD built for x86_64' and extra['api'] == 35 and extra['release'] == '15', 'API 35 emulator identity mismatch')
+o35path = P / extra['observation_json']
+o35 = json.loads(o35path.read_text(encoding='utf-8'))
+req(o35['runId'] == extra['run_id'] and o35['case'] == 'process-termination', 'API 35 observation run mismatch')
+req(o35['targetTerminationMethod'] == 'AmKillBackgroundProcess' and o35['targetProcessKilled'] and o35['targetBackgroundConfirmed'], 'API 35 process termination not confirmed')
+req(o35['waitPastScheduledDeadline'] and o35['scheduledDeadlineObserved'] and o35['timingVerification'] == 'Verified', 'API 35 scheduled deadline not verified')
+req(o35['terminalOutcomeStatus'] == 'NoTerminalOutcomeObserved', 'API 35 target terminal outcome must remain unobserved')
+req(o35['observation']['classification'] == 'marker-match' and o35['observation']['sensitiveFlag'] is True and o35['observation']['deviceLocked'] is False, 'API 35 marker persistence not observed')
+req(o35['testCleanup']['classification'] == 'absent' and o35['testCleanup']['cleanupOutcome'] == 'clear-request-submitted', 'API 35 observer cleanup not verified')
+req(o35['syntheticMarkerCleanupStatus'] == 'verified-absent-after-clear-request' and o35['cleanupSucceeded'] is True, 'API 35 marker cleanup confirmation missing')
+for rel, expected in extra['device_identity_artifacts_sha256'].items():
+    p = P / rel
+    req(p.is_file() and sha(p) == expected, 'API 35 device identity digest mismatch: ' + rel)
+for rel, expected in extra['receipt_artifacts_sha256'].items():
+    p = P / rel
+    req(p.is_file() and sha(p) == expected, 'API 35 receipt digest mismatch: ' + rel)
+
 install = (P / 'install-output.txt').read_text(encoding='utf-8')
 req(m['target_apk_sha256'] in install and m['observer_apk_sha256'] in install, 'installed APK hashes not bound to install receipt')
 cleanup = (P / 'package-cleanup.txt').read_text(encoding='utf-8')
@@ -64,4 +83,4 @@ for line in (P / 'SHA256SUMS.txt').read_text(encoding='utf-8-sig').splitlines():
 req(set(records) == expected_files, 'checksum manifest file set mismatch')
 for name, expected in records.items():
     req(sha(P / name) == expected, 'checksum mismatch: ' + name)
-print('PASS: exact 43aa source/tree; API 29 Mi A2 process-termination observation; synthetic marker persistence, observer cleanup, APK/device bindings and checksums verified')
+print('PASS: exact 43aa source/tree; API 29 Mi A2 and API 35 ATD process-termination observations; synthetic marker persistence, observer cleanup, APK/device bindings and checksums verified')

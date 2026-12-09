@@ -4,3 +4,8 @@ adb -s 2ac6876 uninstall com.chimali.clipboardaudit
 Success
 Verified absent: com.chimali.clipboardaudit
 Verified absent: com.chimali.clipboardaudit.test
+
+Android Test ATD API 35 / serial emulator-5554:
+adb uninstall com.chimali.clipboardaudit.test: Success
+adb uninstall com.chimali.clipboardaudit: Success
+Verified both audit packages absent from the emulator.

@@ -32,8 +32,19 @@
     "build-output.txt": "244a664b496a5fa1bf49203f2746ac404d67f8ae4660f8e19a8438cf46ce759e",
     "controller-output.txt": "60a8490f5d420e27ec2c002be8c0858a6b5ccd8ad57900650a2fc9e289cbe93a",
     "install-output.txt": "50008b680b55f3e5b98474c090bcbe6ebe35140f053750db257e7cdf239fcbb8",
-    "invocation.txt": "b409e559fafa17fd31189b89a2ec8b9ac708a166361a089e61eb731ada374fc5",
-    "package-cleanup.txt": "0d4ae6716fc9e93ad9b0d9020856e8307323abef2f9d7f68497983d61efbdaeb"
+    "invocation.txt": "66e80cc409ada33f45a7bcc0e7ee509b280b51db8ece6229c6204774dc5f2d8f",
+    "package-cleanup.txt": "20f4c5e5ba0ad10c3f6f889db68bf9f9f2af78c1d37611ccefc156fec50f3428",
+    "api35-atd/clipboard-observation-t168-43aa-api35-process-term-20261209.json": "4dc36d02b16826b207be7815713627b5c342080ffac085829869900768f4c708",
+    "api35-atd/controller-output.txt": "f73b1f403f2516858568c0207d02d2a86456f64e5022fdc83608497aeecfe354",
+    "api35-atd/device-api.txt": "f82cf59144a96566304c85bba4a1109856f78313add828a8e8629714ea2653ea",
+    "api35-atd/device-fingerprint.txt": "b8bd8c9c3df078dc95d04e736475ac76e594d3739c310cde89b662e15eb814d9",
+    "api35-atd/device-model.txt": "76bd425371d0d3aa79586d9cd8103376e64de0f95e3f59e1d0cb294c5bd5ca17",
+    "api35-atd/device-release.txt": "e2bb232cac786f7284bb237d193407e94f32ee0fbf64d27d0ae8b1642de44923",
+    "api35-atd/install-observer.txt": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3",
+    "api35-atd/install-target.txt": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3",
+    "api35-atd/package-cleanup.txt": "dc54d85ab7645be42837925e96eb44540f3e5f4de9cc265b98397ebf62d451a0",
+    "api35-atd/uninstall-observer.txt": "df5f678c3e897e8db27b8c5de5ae1938a25aa084aeee89a1a44958f104316b3d",
+    "api35-atd/uninstall-target.txt": "df5f678c3e897e8db27b8c5de5ae1938a25aa084aeee89a1a44958f104316b3d"
   },
   "observed_outcome": {
     "termination": "ordinary background process kill (am kill)",
@@ -46,5 +57,29 @@
     "synthetic audit harness only",
     "does not show app cleanup after process death",
     "does not test force-stop, production signing/R8, heap or native/provider/storage erasure"
-  ]
+  ],
+  "additional_device_observation": {
+    "run_id": "t168-43aa-api35-process-term-20261209",
+    "serial": "emulator-5554",
+    "model": "Android ATD built for x86_64",
+    "release": "15",
+    "api": 35,
+    "observation_json": "api35-atd/clipboard-observation-t168-43aa-api35-process-term-20261209.json",
+    "device_identity_artifacts_sha256": {
+      "api35-atd/device-api.txt": "f82cf59144a96566304c85bba4a1109856f78313add828a8e8629714ea2653ea",
+      "api35-atd/device-fingerprint.txt": "b8bd8c9c3df078dc95d04e736475ac76e594d3739c310cde89b662e15eb814d9",
+      "api35-atd/device-model.txt": "76bd425371d0d3aa79586d9cd8103376e64de0f95e3f59e1d0cb294c5bd5ca17",
+      "api35-atd/device-release.txt": "e2bb232cac786f7284bb237d193407e94f32ee0fbf64d27d0ae8b1642de44923"
+    },
+    "receipt_artifacts_sha256": {
+      "api35-atd/clipboard-observation-t168-43aa-api35-process-term-20261209.json": "4dc36d02b16826b207be7815713627b5c342080ffac085829869900768f4c708",
+      "api35-atd/controller-output.txt": "f73b1f403f2516858568c0207d02d2a86456f64e5022fdc83608497aeecfe354",
+      "api35-atd/install-observer.txt": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3",
+      "api35-atd/install-target.txt": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3",
+      "api35-atd/package-cleanup.txt": "dc54d85ab7645be42837925e96eb44540f3e5f4de9cc265b98397ebf62d451a0",
+      "api35-atd/uninstall-observer.txt": "df5f678c3e897e8db27b8c5de5ae1938a25aa084aeee89a1a44958f104316b3d",
+      "api35-atd/uninstall-target.txt": "df5f678c3e897e8db27b8c5de5ae1938a25aa084aeee89a1a44958f104316b3d"
+    }
+  },
+  "scope_summary": "Same ordinary-process-termination observation completed on one physical API 29 device and one API 35 ATD emulator."
 }

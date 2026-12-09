@@ -15,3 +15,8 @@ Ran from the remediation checkout:
 The observer saw the synthetic sensitive marker still present after ordinary background process termination and after the scheduled deadline. The target process emitted no terminal cleanup outcome. The independent observer then submitted an ownership-checked clear request and verified the entry absent. This is not evidence that the target app cleared its clipboard after process death.
 
 Both audit-only packages were uninstalled from serial 2ac6876; package-cleanup.txt records success and confirms both package paths absent.
+
+Repeated the same synthetic observation on Android Test ATD API 35 (serial emulator-5554), using the same exact-candidate APKs:
+  .\tools\security\run-clipboard-observation.ps1 -Serial emulator-5554 -TargetPackage com.chimali.clipboardaudit -TestPackage com.chimali.clipboardaudit.test -ObserverActivity com.chimali.security.ClipboardObserverActivity -RunId t168-43aa-api35-process-term-20261209 -Case process-termination -OutputDirectory api35-atd -WaitPastScheduledDeadline
+
+API 35 output and device identity are under api35-atd/. The marker remained after ordinary process termination and the scheduled deadline; the independent observer then performed ownership-checked cleanup. package-cleanup.txt records successful uninstall and absence of both audit packages.
