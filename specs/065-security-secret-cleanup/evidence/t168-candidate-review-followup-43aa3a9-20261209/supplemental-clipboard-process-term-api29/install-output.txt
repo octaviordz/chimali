@@ -1,0 +1,11 @@
+target APK SHA-256: 2677e554d720676dfcbf1d820ad825f1af407ad33147f65ed6e2c87212c16482
+observer APK SHA-256: c1a35295fcf9dd3bd0e48067ec65768ca67c368c542dedd70dac02e4c8b30d6a
+adb -s 2ac6876 install -r app\build\outputs\apk\clipboardAudit\app-clipboardAudit.apk
+Performing Streamed Install
+Success
+adb -s 2ac6876 install -r app\build\outputs\apk\androidTest\clipboardAudit\app-clipboardAudit-androidTest.apk
+Performing Streamed Install
+Success
+Installed audit packages:
+package:/data/app/com.chimali.clipboardaudit-mxSjhkvBYlf0muHjd_sfUA==/base.apk
+package:/data/app/com.chimali.clipboardaudit.test-cs4lG1vuaEVv8esRT_2MLQ==/base.apk

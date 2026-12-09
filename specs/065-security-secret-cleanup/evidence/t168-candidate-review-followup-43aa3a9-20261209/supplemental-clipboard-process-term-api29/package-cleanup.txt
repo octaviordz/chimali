@@ -1,0 +1,6 @@
+adb -s 2ac6876 uninstall com.chimali.clipboardaudit.test
+Success
+adb -s 2ac6876 uninstall com.chimali.clipboardaudit
+Success
+Verified absent: com.chimali.clipboardaudit
+Verified absent: com.chimali.clipboardaudit.test

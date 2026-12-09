@@ -1,0 +1,17 @@
+Candidate commit: 43aa3a965b52057f4b89d10d092785c314a3c180
+Candidate tree: 285b69ea6f8b88d1d412057e5ca4cb12207ce085
+Device: Xiaomi Mi A2 / Android 10 / API 29 / serial 2ac6876
+Run ID: t168-43aa-api29-process-term-20261209
+Synthetic data only: true
+
+Built from the detached exact-candidate checkout D:\temp\chimali-t168-candidate-cd38b73:
+  .\gradlew.bat --no-daemon --console=plain -PchimaliClipboardAudit=true :app:assembleClipboardAudit :app:assembleClipboardAuditAndroidTest --no-configuration-cache
+
+Installed the two audit-only APKs to serial 2ac6876 using adb install -r. APK SHA-256 values and install output are recorded in install-output.txt.
+
+Ran from the remediation checkout:
+  .\tools\security\run-clipboard-observation.ps1 -Serial 2ac6876 -TargetPackage com.chimali.clipboardaudit -TestPackage com.chimali.clipboardaudit.test -ObserverActivity com.chimali.security.ClipboardObserverActivity -RunId t168-43aa-api29-process-term-20261209 -Case process-termination -OutputDirectory api29-mi-a2 -WaitPastScheduledDeadline
+
+The observer saw the synthetic sensitive marker still present after ordinary background process termination and after the scheduled deadline. The target process emitted no terminal cleanup outcome. The independent observer then submitted an ownership-checked clear request and verified the entry absent. This is not evidence that the target app cleared its clipboard after process death.
+
+Both audit-only packages were uninstalled from serial 2ac6876; package-cleanup.txt records success and confirms both package paths absent.

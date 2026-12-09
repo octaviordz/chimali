@@ -50,6 +50,13 @@ req(supp_dual.is_dir(),'physical API 29 vault detail supplement missing')
 subprocess.run(['python','-B',str(supp_dual/'verify.py')],check=True)
 dm=json.loads((supp_dual/'evidence-manifest.json').read_text(encoding='utf-8'))
 req(dm['candidate_commit']==CANDIDATE and dm['candidate_tree']==TREE and len(dm['reports'])==2 and all(x['counts']=={'tests':6,'failures':0,'errors':0,'skipped':0} for x in dm['reports']),'dual-device vault detail supplement binding/result mismatch')
+clip=P/'supplemental-clipboard-process-term-api29'
+req(clip.is_dir(),'exact-candidate clipboard process-termination supplement missing')
+subprocess.run(['python','-B',str(clip/'verify-clipboard.py')],check=True)
+cm=json.loads((clip/'evidence-manifest.json').read_text(encoding='utf-8'))
+req(cm['candidate_commit']==CANDIDATE and cm['candidate_tree']==TREE and cm['run_id']=='t168-43aa-api29-process-term-20261209','clipboard supplement binding mismatch')
+clip_rows={'U-CLIP-OBS-HOST-CTRL-027','U-CLIP-OBSERVER-ACTIVITY-001','U-CLIP-OBSERVER-ISOLATION-TEST-001','U-CLIP-OBSERVER-MANIFEST-001','U-CLIP-OBSERVER-TEST-MANIFEST-001','U-CLIP-TARGET-AUDIT-ACTIVITY-001','U-CLIP-TARGET-MANIFEST-001'}
+req(cm['observed_outcome']['target_terminal_cleanup']=='NoTerminalOutcomeObserved' and 'verified absent afterward' in cm['observed_outcome']['independent_observer_cleanup'],'clipboard cleanup claim overstates target behavior')
 req(len(b['reports'])==10,'expected 10 selected exact-candidate report files')
 for x in b['reports']:
  p=P/x['path'];req(p.is_file() and digest(p)==x['sha256'] and p.stat().st_size==x['size_bytes'],'report digest mismatch: '+x['path'])
@@ -62,6 +69,13 @@ main=rows(prior/'t168-independent-review-response-completed.csv')
 removed=rows(prior/'removed-passkey-usage-review-completed.csv')
 template=rows(prior/'t168-independent-review-response-template.csv')
 focus=rows(P/'reassessment-template.csv');carry=rows(P/'carry-forward-main-template.csv');rem=rows(P/'carry-forward-removals-template.csv')
+for row in carry:
+ if row['usage_id'] in clip_rows:
+  req('candidate43aa_supplemental_evidence' in row and 'supplemental-clipboard-process-term-api29/evidence-manifest.json' in row['candidate43aa_supplemental_evidence'],'clipboard supplement reference missing: '+row['usage_id'])
+ else:
+  req(not row.get('candidate43aa_supplemental_evidence','').strip(),'unexpected clipboard evidence mapping: '+row['usage_id'])
+ req(not row['reviewer_carry_forward_decision'] and not row['reviewer_rationale'],'carry-forward decision must remain blank')
+req(len([x for x in carry if x['usage_id'] in clip_rows])==len(clip_rows),'clipboard evidence row mapping incomplete')
 req(len(main)==348 and len(removed)==6,'prior review counts mismatch')
 req(len(template)==348,'prior blank template row count mismatch')
 review_cols=[x for x in template[0] if x.startswith('reviewer_') or x.startswith('supplemental_')]

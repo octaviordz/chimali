@@ -17,6 +17,7 @@ The canonical coverage capture contains no `SensitiveDetailScreenDisposalTest` X
 - `supplemental-vault-detail-api35/`: separate exact-candidate API 35 invocation, report, source binding, and verifier.
 - `supplemental-vault-detail-api29-api35/`: later joint exact-candidate run with per-device API 29 physical and API 35 reports; not part of the canonical coverage capture.
 - `supplemental-vault-detail-api29/`: duplicate invocation descriptor and console transcript retained from evidence staging; the authoritative manifest and device-specific reports for that same run are in `supplemental-vault-detail-api29-api35/`.
+- `supplemental-clipboard-process-term-api29/`: exact-candidate synthetic clipboard audit on the physical Mi A2/API 29. After ordinary `am kill` and past the scheduled deadline, the observer found the sensitive-flagged marker still present and no target terminal outcome; the observer then submitted an ownership-checked clear and verified absence. This is not automatic app cleanup after process death. Its verifier binds the candidate source, APKs, device, observation and cleanup receipts.
 - `reassessment-template.csv`: 17 candidate-specific reassessments; reviewer fields are blank.
 - `carry-forward-main-template.csv`: 331 explicit carry-forward decisions; reviewer fields are blank.
 - `carry-forward-removals-template.csv`: six separate removed-passkey carry-forward decisions; reviewer fields are blank.

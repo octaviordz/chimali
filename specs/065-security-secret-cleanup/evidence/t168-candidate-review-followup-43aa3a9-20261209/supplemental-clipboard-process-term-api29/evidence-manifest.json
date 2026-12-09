@@ -1,0 +1,50 @@
+{
+  "schema": "ChimaliT168ClipboardProcessTerminationSupplementV1",
+  "candidate_commit": "43aa3a965b52057f4b89d10d092785c314a3c180",
+  "candidate_tree": "285b69ea6f8b88d1d412057e5ca4cb12207ce085",
+  "capture_context": "separate synthetic clipboard audit instrumentation run; not canonical coverage capture",
+  "run_id": "t168-43aa-api29-process-term-20261209",
+  "observation_json": "api29-mi-a2/clipboard-observation-t168-43aa-api29-process-term-20261209.json",
+  "device": {
+    "serial": "2ac6876",
+    "model": "Mi A2",
+    "release": "10",
+    "api": 29,
+    "fingerprint": "xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys"
+  },
+  "synthetic_data_only": true,
+  "target_apk_sha256": "2677e554d720676dfcbf1d820ad825f1af407ad33147f65ed6e2c87212c16482",
+  "observer_apk_sha256": "c1a35295fcf9dd3bd0e48067ec65768ca67c368c542dedd70dac02e4c8b30d6a",
+  "candidate_source_sha256": {
+    "app/build.gradle.kts": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8",
+    "app/src/clipboardAudit/AndroidManifest.xml": "2d8b803a2bea0f98c3f92cc5a2505683df655a3a9c960170ef170087c5bf47a0",
+    "app/src/clipboardAudit/java/com/chimali/security/ClipboardTargetCopyActivity.kt": "069d80cabe960d3d7c5db795bfd74e4138291169eb0231899c562ddb25d0ee66",
+    "app/src/androidTestClipboardAudit/AndroidManifest.xml": "d1b2b16bbfe977230f4a86f3e7546a6a2c07a5b17fe52cc5742ced6f15235a50",
+    "app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java": "acd092ba8fb10c85044f437af9315ee51908e06f0b82c687f27f67b2ac4af699",
+    "app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt": "28ee68d4e452171803b50b4a68357279c2f1a9a13409514bb43e652763a877f2",
+    "tools/security/run-clipboard-observation.ps1": "4ecc99055baac26a1bfa4b0d6ae3ec45ac394691a8c3d3603e10e895a6e5dd7f",
+    "gradle/wrapper/gradle-wrapper.properties": "10af740d6d50f4c4294ae3e3c2e593dbf9b5a03bf25ed0a955155ade7a1bc387"
+  },
+  "artifacts_sha256": {
+    "api29-mi-a2/clipboard-observation-t168-43aa-api29-process-term-20261209.json": "a8c86316dca41c0f3bf9334f449d4cb16c1c917b7d3fe4b4bdd90320b5678abb",
+    "clipboardAudit-main-merged-manifest.xml": "60d084aa72e293184ad5d922c1e270d12fd9d80c6828a4f3770952ce630c4213",
+    "clipboardAudit-androidTest-merged-manifest.xml": "c013392bfbbcb87960f2f73d07ed31fa115e5f87cc637d6c8f6c6635b43b68d2",
+    "build-output.txt": "244a664b496a5fa1bf49203f2746ac404d67f8ae4660f8e19a8438cf46ce759e",
+    "controller-output.txt": "60a8490f5d420e27ec2c002be8c0858a6b5ccd8ad57900650a2fc9e289cbe93a",
+    "install-output.txt": "50008b680b55f3e5b98474c090bcbe6ebe35140f053750db257e7cdf239fcbb8",
+    "invocation.txt": "b409e559fafa17fd31189b89a2ec8b9ac708a166361a089e61eb731ada374fc5",
+    "package-cleanup.txt": "0d4ae6716fc9e93ad9b0d9020856e8307323abef2f9d7f68497983d61efbdaeb"
+  },
+  "observed_outcome": {
+    "termination": "ordinary background process kill (am kill)",
+    "after_deadline": "synthetic marker remained; sensitiveFlag=true",
+    "target_terminal_cleanup": "NoTerminalOutcomeObserved",
+    "independent_observer_cleanup": "ownership-checked clear request; verified absent afterward"
+  },
+  "limits": [
+    "single physical API 29 Xiaomi Mi A2",
+    "synthetic audit harness only",
+    "does not show app cleanup after process death",
+    "does not test force-stop, production signing/R8, heap or native/provider/storage erasure"
+  ]
+}
