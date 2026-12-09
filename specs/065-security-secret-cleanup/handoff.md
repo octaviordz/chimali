@@ -1596,3 +1596,7 @@ The latest consolidated handoff is `evidence/t168-six-interface-api-review-candi
 ## c7160da1 merged permission evidence supplement -- 2026-12-08
 
 - Added exact app debug/release and FIDO AndroidMain merged manifests plus merger-blame reports under `evidence/t168-review-addendum-candidate-c7160da1-20261208/merged-permissions/`. The specialized verifier and packet verifier pass. Evidence is limited to merged declarations and dependency origin; runtime grants, permission necessity, and device behavior remain unverified.
+
+## c7160da1 candidate carry-forward review templates -- 2026-12-08
+
+- Added a 336-row main-outcome carry-forward template and a six-row removed-Passkey carry-forward template to `evidence/t168-review-addendum-candidate-c7160da1-20261208/`. The verifier binds both sets to exact c716 and 9972 trees, checks prior reviewer fields and source states, and requires reviewer fields to remain blank. It confirms 333 unchanged source blobs and three Passkey paths absent from both candidates; all six removal paths are absent in c716. All packet, carry-forward, and merged-manifest verifiers pass. No prior disposition transfers automatically. T168 remains unchecked/open pending independent review and outstanding runtime/release gates.

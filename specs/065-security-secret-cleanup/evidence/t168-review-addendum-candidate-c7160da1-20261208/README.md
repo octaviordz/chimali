@@ -21,9 +21,11 @@ The 12-row `review-response-template.csv` requests reassessment of three Android
 
 The previous completed 9972 response is included under `prior-review/` for context only. It records 228 Accepted with limitations and 120 Unresolved among 348 rows, plus six removed-passkey rows. Those outcomes do not automatically apply to c716. Please explicitly state whether the other 336 main rows and six removal rows carry forward, change, or remain unresolved. Keep all unsupported runtime, heap, production R8/signing, integration and release claims open.
 
+The 336-row `carry-forward-review-template.csv` and six-row `removed-passkey-carry-forward-template.csv` provide separate places for those decisions. They bind each row to the prior disposition and compare its source path in the exact 9972 and c716 trees. Three source paths are absent from both candidates and overlap the removal template. Run `python -B verify-carry-forward.py` to check the trees, row sets, source states, and blank reviewer fields. No earlier disposition carries forward automatically.
+
 ## Verification
 
-Run `python -B verify.py` from this directory, then review `independent-review-instructions.md`. The checksum manifest covers every packet file other than itself.
+Run `python -B verify.py`, `python -B verify-carry-forward.py`, and `python -B merged-permissions/verify-merged-manifests.py` from this directory, then review `independent-review-instructions.md`. The checksum manifest covers every packet file other than itself.
 ## Merged manifest permission evidence
 
 `merged-permissions/` retains the exact app debug/release and FIDO AndroidMain merged manifests plus merger-blame reports. Run `python -B merged-permissions/verify-merged-manifests.py` to verify the candidate tree, permission caps/flags, the app coarse-location origin, and artifact digests. This is declaration/provenance evidence only; runtime grants, permission necessity, and device behavior remain open. See [Android Bluetooth permissions](https://developer.android.com/develop/connectivity/bluetooth/bt-permissions).
