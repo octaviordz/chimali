@@ -1,0 +1,129 @@
+package com.chimali.feature.vault.ui
+
+import androidx.activity.ComponentActivity
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.chimali.feature.vault.internal.payload.CreditCardPayload
+import com.chimali.feature.vault.internal.payload.CustomField
+import com.chimali.feature.vault.internal.payload.PasswordPayload
+import com.chimali.feature.vault.internal.payload.SecureNotePayload
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+/** Verifies the detail screens erase each payload owner when removed from composition. */
+class SensitiveDetailScreenDisposalTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test
+    fun passwordDetailErasesAllPayloadBuffersOnDisposal() {
+        val title = "synthetic-password-entry".toCharArray()
+        val username = "synthetic-user".toCharArray()
+        val password = "synthetic-password-value".toCharArray()
+        val uri = "https://synthetic.invalid".toCharArray()
+        val notes = "synthetic-password-notes".toCharArray()
+        val customName = "synthetic-password-field".toCharArray()
+        val customValue = "synthetic-password-custom".toCharArray()
+        val payload =
+            PasswordPayload(
+                title,
+                username,
+                password,
+                uri,
+                notes,
+                listOf(CustomField(customName, customValue, isConcealed = false)),
+            )
+        val visible = mutableStateOf(true)
+
+        compose.setContent {
+            MaterialTheme {
+                if (visible.value) {
+                    PasswordDetailScreen(payload, onEdit = {}, onDelete = {}, onBack = {})
+                }
+            }
+        }
+        compose.onNodeWithContentDescription("Show password").performClick()
+        compose.onNodeWithText("synthetic-password-value").assertExists()
+
+        compose.runOnIdle { visible.value = false }
+        val buffers = listOf(title, username, password, uri, notes, customName, customValue)
+        compose.waitUntil(timeoutMillis = 5_000) { buffers.all(::isErased) }
+        assertTrue("Password payload and custom-field buffers must be overwritten", buffers.all(::isErased))
+    }
+
+    @Test
+    fun creditCardDetailErasesAllPayloadBuffersOnDisposal() {
+        val title = "synthetic-card-entry".toCharArray()
+        val cardholder = "synthetic-cardholder".toCharArray()
+        val number = "4111111111111111".toCharArray()
+        val expiration = "12/29".toCharArray()
+        val cvv = "987".toCharArray()
+        val notes = "synthetic-card-notes".toCharArray()
+        val customName = "synthetic-card-field".toCharArray()
+        val customValue = "synthetic-card-custom".toCharArray()
+        val payload =
+            CreditCardPayload(
+                title,
+                cardholder,
+                number,
+                expiration,
+                cvv,
+                notes,
+                listOf(CustomField(customName, customValue, isConcealed = false)),
+            )
+        val visible = mutableStateOf(true)
+
+        compose.setContent {
+            MaterialTheme {
+                if (visible.value) {
+                    CreditCardDetailScreen(payload, onEdit = {}, onDelete = {}, onBack = {})
+                }
+            }
+        }
+        compose.onNodeWithContentDescription("Show card number").performClick()
+        compose.onNodeWithContentDescription("Show CVV").performClick()
+        compose.onNodeWithText("4111 1111 1111 1111").assertExists()
+        compose.onNodeWithText("987").assertExists()
+
+        compose.runOnIdle { visible.value = false }
+        val buffers = listOf(title, cardholder, number, expiration, cvv, notes, customName, customValue)
+        compose.waitUntil(timeoutMillis = 5_000) { buffers.all(::isErased) }
+        assertTrue("Credit-card payload and custom-field buffers must be overwritten", buffers.all(::isErased))
+    }
+
+    @Test
+    fun secureNoteDetailErasesAllPayloadBuffersOnDisposal() {
+        val title = "synthetic-note-entry".toCharArray()
+        val content = "synthetic-secure-note-body".toCharArray()
+        val customName = "synthetic-note-field".toCharArray()
+        val customValue = "synthetic-note-custom".toCharArray()
+        val payload =
+            SecureNotePayload(
+                title,
+                content,
+                listOf(CustomField(customName, customValue, isConcealed = false)),
+            )
+        val visible = mutableStateOf(true)
+
+        compose.setContent {
+            MaterialTheme {
+                if (visible.value) {
+                    SecureNoteDetailScreen(payload, onEdit = {}, onDelete = {}, onBack = {})
+                }
+            }
+        }
+        compose.onNodeWithText("synthetic-secure-note-body").assertExists()
+
+        compose.runOnIdle { visible.value = false }
+        val buffers = listOf(title, content, customName, customValue)
+        compose.waitUntil(timeoutMillis = 5_000) { buffers.all(::isErased) }
+        assertTrue("Secure-note payload and custom-field buffers must be overwritten", buffers.all(::isErased))
+    }
+
+    private fun isErased(buffer: CharArray): Boolean = buffer.all { it == '\u0000' }
+}
