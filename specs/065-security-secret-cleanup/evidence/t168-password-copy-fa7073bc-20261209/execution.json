@@ -1,0 +1,60 @@
+{
+  "run_id": "d3b712f8-7978-43c7-92eb-cf8ef3a5b60c",
+  "date": "2026-12-09",
+  "candidate_commit": "fa7073bcfef3d70b720731574c7ea66fe7136f89",
+  "candidate_tree": "1d9117eb965771fea0ee58748531e1aa35fb3f4f",
+  "canonical_capture_run_id": "808f6e8c-bdcd-4805-afc1-49bc325d6a03",
+  "gradle_task": ":feature:vault:connectedDebugAndroidTest",
+  "arguments": [
+    "--console=plain",
+    "--no-daemon",
+    "--no-configuration-cache",
+    "--max-workers=1",
+    "-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.feature.vault.ui.VaultListScreenTest"
+  ],
+  "exit_code": 0,
+  "gradle_transcript": {
+    "path": "gradle-output.txt",
+    "sha256": "a416b67d8797a6d83f84454139b7ec11c1a2e1ba70f7f43ca02f3c614ab0bf06"
+  },
+  "instrumentation_apk": {
+    "path_at_run": "feature/vault/build/outputs/apk/androidTest/debug/vault-debug-androidTest.apk",
+    "size_bytes": 88369393,
+    "sha256": "ef4701a53cec4f3fe0c57dd053b35d60e313402e0653a3ae80efa98c178f9b49",
+    "binary_retained": false
+  },
+  "results": [
+    {
+      "path": "reports/TEST-Mi-A2-API29.xml",
+      "sha256": "4ed4ae78edf89029b354dc5bcf255967555d4c88f4252412eaa578d962ce6249",
+      "device": "Mi A2",
+      "serial": "2ac6876",
+      "api": 29,
+      "suite_tests": 5,
+      "target_test_time_seconds": 32.492,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/TEST-Android-ATD-API35.xml",
+      "sha256": "c7eeb3d580fa3fd01616fa4477ef90e3267883ed2abecd402e63e9d35293aa0b",
+      "device": "Android ATD built for x86_64",
+      "serial": "emulator-5554",
+      "api": 35,
+      "suite_tests": 5,
+      "target_test_time_seconds": 31.185,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "target_test_assertions": [
+    "The test clicks the Password detail Copy action with synthetic credential data.",
+    "It verifies that the published clip is marked EXTRA_IS_SENSITIVE.",
+    "It waits for the user-facing copy message and confirms the foreground cleanup result becomes ClearRequestSubmitted."
+  ],
+  "outcome": "BUILD SUCCESSFUL; VaultListScreenTest passed 5/5 on each connected device."
+}

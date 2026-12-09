@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="5" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-09T13:57:34" hostname="localhost">
+  <testsuite name="com.chimali.feature.vault.ui.VaultListScreenTest" tests="5" failures="0" errors="0" skipped="0" time="34.002" timestamp="2026-12-09T13:57:34" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="passwordDetailMarksAndAttemptsForegroundCleanupAfterThirtySeconds" classname="com.chimali.feature.vault.ui.VaultListScreenTest" time="31.185" />
+    <testcase name="vaultList_titleIsHeading" classname="com.chimali.feature.vault.ui.VaultListScreenTest" time="0.753" />
+    <testcase name="passwordDetailSmokeTest" classname="com.chimali.feature.vault.ui.VaultListScreenTest" time="0.725" />
+    <testcase name="simpleSmokeTest" classname="com.chimali.feature.vault.ui.VaultListScreenTest" time="0.679" />
+    <testcase name="vaultItemRow_mergedDescendants" classname="com.chimali.feature.vault.ui.VaultListScreenTest" time="0.660" />
+  </testsuite>
+</testsuites>
