@@ -6,6 +6,7 @@ import com.chimali.core.domain.eventsourcing.EventKind
 import com.chimali.core.domain.eventsourcing.Snapshot
 import com.chimali.core.domain.eventsourcing.passkey.PasskeyEvent
 import com.chimali.core.domain.eventsourcing.passkey.PasskeyState
+import com.chimali.core.domain.repository.EventStoreRepository
 import com.chimali.core.domain.repository.SnapshotRepository
 import com.chimali.core.security.api.EncryptionManager
 import com.chimali.core.security.api.EventStoreKeyProvider
@@ -726,6 +727,107 @@ class PasskeyEventStorageOwnershipTest {
                 event.eraseSensitiveMetadata()
                 secondEvent.eraseSensitiveMetadata()
             } finally {
+                driver.close()
+            }
+        }
+
+    /** @see NFR-SEC-041 and TR-AUTH-031 */
+    @Test
+    fun `event store interface borrows append owners and transfers independent read owners`() =
+        runTest {
+            val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
+            val originalKey = ByteArray(32) { (it + 1).toByte() }
+            val event = testEvent("event-store-interface-ownership")
+            val originalRpId = event.rpId.copyOf()
+            val originalUserId = event.userId.copyOf()
+            val originalUserName = event.userName.copyOf()
+            val originalDisplayName = event.userDisplayName.copyOf()
+            val originalCredentialId = event.credentialId.copyOf()
+            var firstRead: PasskeyEvent.Registered? = null
+            var secondRead: PasskeyEvent.Registered? = null
+            var tailRead: PasskeyEvent.Registered? = null
+            try {
+                Fido2Database.Schema.create(driver)
+                val database = Fido2Database(driver)
+                val provider =
+                    mockk<EventStoreKeyProvider> {
+                        coEvery { getEventStoreKey(any()) } answers { originalKey.copyOf() }
+                    }
+                val encryptionManager = mockk<EncryptionManager>()
+                every { encryptionManager.encrypt(any(), any()) } answers { firstArg<ByteArray>().copyOf() }
+                every { encryptionManager.decrypt(any(), any()) } answers { firstArg<ByteArray>().copyOf() }
+
+                // Exercise the public contract through the domain API, not the implementation type.
+                val api: EventStoreRepository =
+                    PasskeyEventStoreRepositoryImpl(database, encryptionManager, provider)
+
+                api.append(EventKind.PASSKEY, listOf(event)).getOrThrow()
+
+                assertContentEquals(originalRpId, event.rpId)
+                assertContentEquals(originalUserId, event.userId)
+                assertContentEquals(originalUserName, event.userName)
+                assertContentEquals(originalDisplayName, event.userDisplayName)
+                assertContentEquals(originalCredentialId, event.credentialId)
+
+                firstRead =
+                    api
+                        .getEvents(EventKind.PASSKEY, event.aggregateId)
+                        .getOrThrow()
+                        .single() as PasskeyEvent.Registered
+                secondRead =
+                    api
+                        .getEvents(EventKind.PASSKEY, event.aggregateId)
+                        .getOrThrow()
+                        .single() as PasskeyEvent.Registered
+                tailRead =
+                    api
+                        .getEventsFrom(EventKind.PASSKEY, event.aggregateId, 0)
+                        .getOrThrow()
+                        .single() as PasskeyEvent.Registered
+
+                assertContentEquals(originalRpId, firstRead.rpId)
+                assertContentEquals(originalUserId, firstRead.userId)
+                assertContentEquals(originalUserName, firstRead.userName)
+                assertContentEquals(originalDisplayName, firstRead.userDisplayName)
+                assertContentEquals(originalCredentialId, firstRead.credentialId)
+                assertNotSame(firstRead.rpId, secondRead.rpId)
+                assertNotSame(firstRead.userId, secondRead.userId)
+                assertNotSame(firstRead.userName, secondRead.userName)
+                assertNotSame(firstRead.userDisplayName, secondRead.userDisplayName)
+                assertNotSame(firstRead.credentialId, secondRead.credentialId)
+                assertNotSame(firstRead.rpId, tailRead.rpId)
+                assertNotSame(firstRead.credentialId, tailRead.credentialId)
+
+                firstRead.eraseSensitiveMetadata()
+                firstRead.credentialId.fill(0)
+                assertContentEquals(originalRpId, secondRead.rpId)
+                assertContentEquals(originalUserId, secondRead.userId)
+                assertContentEquals(originalUserName, secondRead.userName)
+                assertContentEquals(originalDisplayName, secondRead.userDisplayName)
+                assertContentEquals(originalCredentialId, secondRead.credentialId)
+                assertContentEquals(originalRpId, tailRead.rpId)
+                assertContentEquals(originalCredentialId, tailRead.credentialId)
+            } finally {
+                event.eraseSensitiveMetadata()
+                event.credentialId.fill(0)
+                firstRead?.let {
+                    it.eraseSensitiveMetadata()
+                    it.credentialId.fill(0)
+                }
+                secondRead?.let {
+                    it.eraseSensitiveMetadata()
+                    it.credentialId.fill(0)
+                }
+                tailRead?.let {
+                    it.eraseSensitiveMetadata()
+                    it.credentialId.fill(0)
+                }
+                originalRpId.fill('\u0000')
+                originalUserId.fill('\u0000')
+                originalUserName.fill('\u0000')
+                originalDisplayName.fill('\u0000')
+                originalCredentialId.fill(0)
+                originalKey.fill(0)
                 driver.close()
             }
         }
