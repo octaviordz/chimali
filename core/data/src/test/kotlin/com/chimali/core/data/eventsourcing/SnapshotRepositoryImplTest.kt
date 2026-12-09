@@ -181,6 +181,55 @@ class SnapshotRepositoryImplTest {
         }
 
     @Test
+    fun `interface save failure preserves caller owned state buffers`() =
+        runTest {
+            val title = "snapshot-save-failure-title".toCharArray()
+            val payload = byteArrayOf(2, 4, 6, 8)
+            val state = VaultState(aggregateId, "NOTE", title, payload, "synthetic-identity")
+            val api: SnapshotRepository = repository
+            val callerKey = ByteArray(32) { 7 }
+            coEvery { keyProvider.getEventStoreKey(any()) } returns callerKey
+            every { encryptionManager.encrypt(any(), any()) } throws IllegalStateException("synthetic encrypt failure")
+
+            try {
+                val result = api.save(EventKind.VAULT_ENTRY, Snapshot(aggregateId, 1, state, System.now()))
+
+                assertTrue(result.isFailure)
+                assertTrue("Failed save must not erase caller-owned title", title.contentEquals(state.title))
+                assertTrue("Failed save must not erase caller-owned payload", payload.contentEquals(state.payload))
+                assertTrue("Repository must erase the key buffer it acquired", callerKey.all { it == 0.toByte() })
+            } finally {
+                state.clearSensitiveMemory()
+                title.fill('\u0000')
+                payload.fill(0)
+            }
+        }
+
+    @Test
+    fun `interface read failure erases decrypted bytes and acquired key`() =
+        runTest {
+            val encryptedPayload = byteArrayOf(3, 1, 4, 1)
+            val timestamp = System.now()
+            database.vaultQueries.insert_snapshot(
+                aggregate_id = aggregateId,
+                sequence_number = 1,
+                timestamp = timestamp.toString(),
+                payload = encryptedPayload,
+            )
+            val callerKey = ByteArray(32) { 9 }
+            val decrypted = "{malformed-synthetic-snapshot".encodeToByteArray()
+            val api: SnapshotRepository = repository
+            coEvery { keyProvider.getEventStoreKey(any()) } returns callerKey
+            every { encryptionManager.decrypt(any(), any()) } returns decrypted
+
+            val result = api.getLatest<VaultState>(EventKind.VAULT_ENTRY, aggregateId)
+
+            assertTrue("Malformed plaintext must fail without transferring a snapshot", result.isFailure)
+            assertTrue("Repository must erase decrypted bytes after failure", decrypted.all { it == 0.toByte() })
+            assertTrue("Repository must erase the key buffer it acquired", callerKey.all { it == 0.toByte() })
+        }
+
+    @Test
     fun `getLatest discards serialization exception details`() =
         runTest {
             val marker = "SYNTHETIC-SNAPSHOT-DECODE-MARKER"
