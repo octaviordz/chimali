@@ -1,0 +1,152 @@
+{
+  "schema": "ChimaliT168InterfaceContractReviewAddendumV1",
+  "candidate_commit": "fa7073bcfef3d70b720731574c7ea66fe7136f89",
+  "candidate_tree": "1d9117eb965771fea0ee58748531e1aa35fb3f4f",
+  "capture_run_id": "808f6e8c-bdcd-4805-afc1-49bc325d6a03",
+  "capture_manifest_sha256": "5a1d6a3786edfe7cb29943be203c31b528b48ab65a431f931e9e356527c4f676",
+  "decision_sha256": "74855b3b05c2e80cb609e0329499fa8fc21316c748ba5168795c5bd3ec80552f",
+  "target_baseline_run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+  "target_baseline_bundle_digest": "23a671910c4587f303ee542f4e8cfae3458521feaf89d715ba5f0b26f19e253f",
+  "target_transform_record_digest": "f8d01a1eae1c28438be596a36d1cfbcd824a10817af286ad5566e8eba01caa6e",
+  "removed_module_proof_sha256": "47a495a27390a5cc60622ed7910e8f5648d219734530598238219ecc612e8c89",
+  "changed_kotlin_test_paths": [
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImplTest.kt",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyAggregateServiceImplTest.kt"
+  ],
+  "focused_rows": [
+    "U-CORE-DOMAIN-AGGREGATE-SERVICE-CONTRACT-001",
+    "U-CORE-DOMAIN-EVENT-STORE-CONTRACT-001",
+    "U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001"
+  ],
+  "carry_forward_main_rows": 345,
+  "carry_forward_removed_rows": 6,
+  "sources": [
+    {
+      "path": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/AggregateService.kt",
+      "sha256": "e52c8df7a79aca5ada50652de3d492aa80bda9e7dd3a84a12da74f216564bfba",
+      "git_blob": "a12cc41ca0c87de6d8a4b93eeba76b40bde94119"
+    },
+    {
+      "path": "core/data/src/main/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImpl.kt",
+      "sha256": "18d0a23726eb0792b1a951dc473db9411a1d16b55063605ecb359b28712b60ed",
+      "git_blob": "bbce247630bbd28addf1fc5bbd03a4cbe22f83d3"
+    },
+    {
+      "path": "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyAggregateServiceImpl.kt",
+      "sha256": "9ad56d3db5ccec1ce73d9214b71910841ad459d1ca4e4a3c80f29b9fe5a93fdf",
+      "git_blob": "347cd5af1d22d825ab6da26a5e6d46ba06648f3b"
+    },
+    {
+      "path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImplTest.kt",
+      "sha256": "f328311c98bf041b7d2670cdf2ae089d73860ca1cf7c4de6cb538e3ab751392f",
+      "git_blob": "b2a677974cc7945a23a3c17be4ee19c97f2c4456"
+    },
+    {
+      "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyAggregateServiceImplTest.kt",
+      "sha256": "6b87fbc862739ebc00f1772a6bc43f4fef140e00f36be0d333c6fb219263e9aa",
+      "git_blob": "fcb9c254414340dc204aa28d32b6c88c0a44f8ad"
+    },
+    {
+      "path": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/EventStoreRepository.kt",
+      "sha256": "7404ac53611d9427595674d8ba2c03bad1889208fd870c05d41f7501a372b96d",
+      "git_blob": "8ce74f29f2ce8dbebf9097d84f7220511abb3ac9"
+    },
+    {
+      "path": "core/data/src/main/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImpl.kt",
+      "sha256": "4a4d9c673347782081ebe9d1450b181189b09e31e5747bdfb9073bd4e3863642",
+      "git_blob": "56dd07f800085544369cd7458986e4ef3c3aa20c"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventStoreRepositoryImpl.kt",
+      "sha256": "f091b88c19fa168f5af4a389e0257c5d37c97be481a88a3003c1dd95e5a2ec10",
+      "git_blob": "d1d91bc375bdb9048be1b7616c45342491ea0f38"
+    },
+    {
+      "path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImplTest.kt",
+      "sha256": "285d70ba09d13cca9ed127d72edad02add972c247bf59d7277fd0ea865ff92c9",
+      "git_blob": "847daaecab39ab8345c25652d4d91aa609e0d150"
+    },
+    {
+      "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventStorageOwnershipTest.kt",
+      "sha256": "9d324c1799d4358cdb458e80460d1e5dd51a5b6c1da3300d2b87ab53491eb705",
+      "git_blob": "7fb4686d92b27c3060f4fbb14908b87b0eacbef9"
+    },
+    {
+      "path": "core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/SnapshotRepository.kt",
+      "sha256": "4ba326f0b8f9683a047c63616667995c09d03bb11be11921d25abf6ff7edf225",
+      "git_blob": "ae730a0fa471766ca8413c0fc45b13fb165c04df"
+    },
+    {
+      "path": "core/data/src/main/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImpl.kt",
+      "sha256": "3d6e6088b01dacc9a14d87c908605a32e118ea618e2a4ad01b2f762c305c00a8",
+      "git_blob": "6c7f6f303e8aebc0e34109b6f3030b4d1298f4a3"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/eventsourcing/PasskeySnapshotRepositoryImpl.kt",
+      "sha256": "8b4ed61814c85a1faf3437b471b7ff163b42dc93c61f58905ef16787bdbd4c86",
+      "git_blob": "bcb70253ba74eba1ad089b908e27b9a496194dc4"
+    },
+    {
+      "path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImplTest.kt",
+      "sha256": "d56aa8384769f37e382db5a42151e6a05bf857497665dd23b522c8ae38736290",
+      "git_blob": "e43fe1027313c1d2f79cada8ae07650b7ff5fcbc"
+    },
+    {
+      "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventStorageOwnershipTest.kt",
+      "sha256": "9d324c1799d4358cdb458e80460d1e5dd51a5b6c1da3300d2b87ab53491eb705",
+      "git_blob": "7fb4686d92b27c3060f4fbb14908b87b0eacbef9"
+    }
+  ],
+  "reports": [
+    {
+      "path": "reports/tests/core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.VaultAggregateServiceImplTest.xml",
+      "sha256": "ad8b39c16cf7b54ef2b0f916f3fe585f51023577341b94b9a05ede9b61311bae",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.eventsourcing.PasskeyAggregateServiceImplTest.xml",
+      "sha256": "3af9908bc622ee9f3f79e83262e6cb6f49750b437e44cf82288b12e0207cef99",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/tests/core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.EventStoreRepositoryImplTest.xml",
+      "sha256": "49cffe2e3654483c18f10b55cc43fbac051395bef887042fa744454590d9e2a1",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.eventsourcing.PasskeyEventStorageOwnershipTest.xml",
+      "sha256": "f13b7223b46c9da0e73c20ee542cdacd949f8b3033312475d22735bac408fb0d",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/tests/core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest.xml",
+      "sha256": "cb72b4e5b4902a6b8efc6e54af1a70286d076a7af8e2edd6258b4c0cbc3f4853",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.eventsourcing.PasskeyEventStorageOwnershipTest.xml",
+      "sha256": "f13b7223b46c9da0e73c20ee542cdacd949f8b3033312475d22735bac408fb0d",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "previous_candidate_review": "43aa3a965b52057f4b89d10d092785c314a3c180 / 285b69ea6f8b88d1d412057e5ca4cb12207ce085",
+  "previous_overall_disposition": "Pending; 236 Accepted with limitations / 112 Unresolved; no promotion or release approval"
+}

@@ -1,0 +1,31 @@
+# T168 Interface Contract Review Addendum — Candidate `fa7073bc`
+
+This packet requests a focused independent reassessment of three previously unresolved API contract rows on the exact candidate below. It includes the passing exact-candidate API suite reports, source snapshots and candidate-bound capture/comparison evidence. It does not change the prior reviewer response.
+
+## Exact candidate and comparison
+
+- Candidate commit: `fa7073bcfef3d70b720731574c7ea66fe7136f89`
+- Candidate tree: `1d9117eb965771fea0ee58748531e1aa35fb3f4f`
+- Capture run: `808f6e8c-bdcd-4805-afc1-49bc325d6a03` (API 35 Android Test ATD; collection complete; 310 suites, 1,974 recorded cases, 1,969 passed, 5 skipped, 0 failures/errors; repository instruction coverage 68.431%)
+- Target baseline: published run `5826020c-430c-4dc2-82cd-3bee8014a5ae`, AGP 9.5.1 transformed target; bundle digest `23a671910c4587f303ee542f4e8cfae3458521feaf89d715ba5f0b26f19e253f`
+- Canonical comparison: passed floors, compatibility, regression and removal proof in `TransformedTargetComparisonOnly`; promotion is false, publication is Pending, integration is Unverified.
+- Exact removal proof: `:core:bluetooth` is `RemovedFromCandidate`; it preserves the target inventory and counts.
+
+## Review scope
+
+Please reassess these rows against the included current candidate source and exact-run reports:
+
+- `U-CORE-DOMAIN-AGGREGATE-SERVICE-CONTRACT-001`: Vault (16/16) and Passkey (18/18) tests use `AggregateService`-typed service references.
+- `U-CORE-DOMAIN-EVENT-STORE-CONTRACT-001`: Vault (9/9) and Passkey event storage ownership (24/24) suites exercise relevant APIs, including `EventStoreRepository`-typed references.
+- `U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001`: Vault (9/9) and Passkey event storage ownership (24/24) suites exercise relevant APIs, including `SnapshotRepository`-typed references.
+
+All five reviewer fields for these three rows are intentionally blank. The 345 remaining main rows and six removed-Passkey rows are provided as carry-forward templates from candidate 43aa; please explicitly accept or reject each carry-forward. The prior 43aa reviewer response is included separately as provenance. Do not treat any previous disposition as transferred until you record the carry-forward decision here.
+
+## Limits to preserve
+
+The listed reports are JVM/Android Host or unit reports using synthetic/in-memory fixtures. They show only the interfaces and operations exercised by these suites. They do not establish all implementations on every platform, production storage behavior, Android SQLite/WAL or physical-media erasure, device/heap/native/provider/OS retention, real-secret handling, production R8/signing, hosted integration, publication for this candidate, or release readiness. The capture retains a post-workload `run-as: unknown package: com.chimali.fido2.test` cleanup warning as unverified.
+
+## Packet integrity
+
+Run `python -B verify.py` from this directory. It checks the included checksum manifest, candidate/capture/target bindings, the copied published-target receipt, removal proof identities and counts, source and JUnit hashes, the three-row reassessment template, and all carry-forward templates. `prepare.py` documents how this addendum was assembled from the exact capture, predecessor review, and accepted baseline readback.
+
