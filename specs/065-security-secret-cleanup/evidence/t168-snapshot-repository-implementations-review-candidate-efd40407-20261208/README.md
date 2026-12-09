@@ -1,0 +1,11 @@
+# T168 focused SnapshotRepository contract review — candidate `efd40407`
+
+This packet requests a candidate-specific reassessment of `U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001` against candidate `efd404072c200716792269de6acb867738d8719f` / tree `9ed6c2cb072ec5dd6fc53b4a786f0a3e02fc8244`, capture `d0a57502-1a03-440b-b81d-abd6aa55d933`. It includes both current production implementations: Vault `SnapshotRepositoryImpl` and FIDO `PasskeySnapshotRepositoryImpl`, called through the shared `SnapshotRepository` interface type.
+
+The evidence covers successful caller-borrow/read-owner transfer and failure-path cleanup. Vault cases verify caller-owned state remains intact on failed save, and repository-acquired key/decrypted plaintext are erased after malformed read. Passkey cases verify caller-owned metadata remains intact through save/read, the returned state is independent, clearing the returned owner does not clear the caller’s state, and a failed read clears the database query payload without mutating the caller’s source state. Exact reports and source files for both implementations are bound to this candidate.
+
+The full capture contains 309 suites and 1969 cases (1964 passed, 5 skipped, zero failures/errors). Repository instruction coverage is 68.431%. The canonical comparison against published transformed target `5826020c-430c-4dc2-82cd-3bee8014a5ae` passed floors, compatibility, regression and proof-bound `:core:bluetooth` removal. It remains `TransformedTargetComparisonOnly`: promotion is false, publication Pending, integration Unverified. The post-capture `run-as: unknown package: com.chimali.fido2.test` cleanup warning remains unconfirmed.
+
+The prior `9972d843` reviewer response left this row Unresolved because that candidate had no mapped suite. It is historical context only. Please independently reassess the single blank row in `review-response-template.csv` against the exact sources and reports in this packet. The tests cover the two current implementations through the API; they do not prove every possible future implementation, public-call cancellation for all implementations, Android/native/provider/WAL/media erasure, production R8/signing, hosted integration or release acceptance.
+
+Run `python -B verify.py` to check packet checksums, candidate/source/report/baseline/proof/decision bindings.
