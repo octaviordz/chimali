@@ -20,20 +20,22 @@ import org.junit.jupiter.api.Test
  * - NFR-SEC-041: Protection against ciphertext tampering and truncated payload injection.
  */
 class AesGcmEncryptedMetadataServiceTest {
-    private lateinit var service: AesGcmEncryptedMetadataService
+    private lateinit var service: EncryptedMetadataService
+    private lateinit var serviceOwner: AesGcmEncryptedMetadataService
     private lateinit var testKey: ByteArray
 
     @BeforeEach
     fun setup() {
-        service = AesGcmEncryptedMetadataService()
+        serviceOwner = AesGcmEncryptedMetadataService()
+        service = serviceOwner
         testKey = ByteArray(32)
         SecureRandom().nextBytes(testKey)
-        service.provisionKey(testKey)
+        serviceOwner.provisionKey(testKey)
     }
 
     @AfterEach
     fun tearDown() {
-        service.clearKey()
+        serviceOwner.clearKey()
         testKey.fill(0)
     }
 
@@ -46,7 +48,7 @@ class AesGcmEncryptedMetadataServiceTest {
         val ownedBuffers = mutableListOf<ByteArray>()
 
         val envelope =
-            service.encryptObserved(plaintext, associatedData) { ownedBuffers.addAll(it) }
+            serviceOwner.encryptObserved(plaintext, associatedData) { ownedBuffers.addAll(it) }
 
         assertEquals(2, ownedBuffers.size)
         assertTrue(ownedBuffers.all { buffer -> buffer.all { it == 0.toByte() } })
@@ -60,11 +62,11 @@ class AesGcmEncryptedMetadataServiceTest {
         val invalidKey = ByteArray(15) { 1 }
         val plaintext = "synthetic-encryption-input".toByteArray()
         val ownedBuffers = mutableListOf<ByteArray>()
-        service.provisionKey(invalidKey)
+        serviceOwner.provisionKey(invalidKey)
 
         try {
             assertFailsWith<java.security.InvalidKeyException> {
-                service.encryptObserved(plaintext, null) { ownedBuffers.addAll(it) }
+                serviceOwner.encryptObserved(plaintext, null) { ownedBuffers.addAll(it) }
             }
 
             assertEquals(1, ownedBuffers.size)
@@ -85,7 +87,7 @@ class AesGcmEncryptedMetadataServiceTest {
         val ownedBuffers = mutableListOf<ByteArray>()
 
         val decrypted =
-            service.decryptObserved(envelope, associatedData) { ownedBuffers.addAll(it) }
+            serviceOwner.decryptObserved(envelope, associatedData) { ownedBuffers.addAll(it) }
 
         assertEquals(2, ownedBuffers.size)
         assertTrue(ownedBuffers.all { buffer -> buffer.all { it == 0.toByte() } })
@@ -101,7 +103,7 @@ class AesGcmEncryptedMetadataServiceTest {
         val ownedBuffers = mutableListOf<ByteArray>()
 
         assertFailsWith<SecurityException> {
-            service.decryptObserved(envelope, "different-rp".toByteArray()) {
+            serviceOwner.decryptObserved(envelope, "different-rp".toByteArray()) {
                 ownedBuffers.addAll(it)
             }
         }
@@ -261,7 +263,7 @@ class AesGcmEncryptedMetadataServiceTest {
         val plaintext = "test_value".toByteArray()
         val ciphertext = service.encrypt(plaintext, null)
 
-        service.clearKey()
+        serviceOwner.clearKey()
 
         val encryptException =
             assertFailsWith<IllegalStateException> {

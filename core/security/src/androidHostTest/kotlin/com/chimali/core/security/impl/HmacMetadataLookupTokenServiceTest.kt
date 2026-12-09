@@ -20,6 +20,7 @@ import kotlin.test.assertTrue
 @Req("NFR-SEC-041", "TR-AUTH-031")
 class HmacMetadataLookupTokenServiceTest {
     private val service = HmacMetadataLookupTokenService()
+    private val api: MetadataLookupTokenService = service
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
     @Req("NFR-SEC-041", "TR-AUTH-031")
@@ -28,9 +29,9 @@ class HmacMetadataLookupTokenServiceTest {
         val key = ByteArray(KEY_BYTES) { it.toByte() }
         try {
             service.provisionKey(key)
-            val first = service.generateToken(RP_DOMAIN, RP_VALUE)
-            val repeated = service.generateToken(RP_DOMAIN, RP_VALUE)
-            val otherDomain = service.generateToken(USER_DOMAIN, RP_VALUE)
+            val first = api.generateToken(RP_DOMAIN, RP_VALUE)
+            val repeated = api.generateToken(RP_DOMAIN, RP_VALUE)
+            val otherDomain = api.generateToken(USER_DOMAIN, RP_VALUE)
             val otherKey = ByteArray(KEY_BYTES) { (it + 41).toByte() }
             val differentKey = referenceToken(otherKey, RP_DOMAIN, RP_VALUE)
 
@@ -86,7 +87,7 @@ class HmacMetadataLookupTokenServiceTest {
             assertTrue(retainedServiceOwner.all { it == 0.toByte() })
             assertTrue(requireNotNull(retainedOperationSnapshot).any { it != 0.toByte() })
             assertFailsWith<MetadataLookupKeyUnavailableException> {
-                service.generateToken(RP_DOMAIN, RP_VALUE)
+                api.generateToken(RP_DOMAIN, RP_VALUE)
             }
 
             continueFactory.countDown()
@@ -95,7 +96,7 @@ class HmacMetadataLookupTokenServiceTest {
             token.fill(0)
             assertTrue(requireNotNull(retainedOperationSnapshot).all { it == 0.toByte() })
             assertFailsWith<MetadataLookupKeyUnavailableException> {
-                service.generateToken(RP_DOMAIN, RP_VALUE)
+                api.generateToken(RP_DOMAIN, RP_VALUE)
             }
         } finally {
             continueFactory.countDown()
