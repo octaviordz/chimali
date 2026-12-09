@@ -1,6 +1,7 @@
 package com.chimali.fido2.data.eventsourcing
 
 import com.chimali.core.common.annotation.Req
+import com.chimali.core.domain.eventsourcing.AggregateService
 import com.chimali.core.domain.eventsourcing.EventKind
 import com.chimali.core.domain.eventsourcing.Snapshot
 import com.chimali.core.domain.eventsourcing.passkey.PasskeyCommand
@@ -35,7 +36,8 @@ class PasskeyAggregateServiceImplTest {
             coEvery { getLatest<com.chimali.core.domain.eventsourcing.passkey.PasskeyState>(any(), any()) } returns
                 Result.success(null)
         }
-    private val service = PasskeyAggregateServiceImpl(eventStoreRepository, snapshotRepository)
+    private val service: AggregateService<PasskeyCommand, PasskeyState> =
+        PasskeyAggregateServiceImpl(eventStoreRepository, snapshotRepository)
     private val aggregateId = UUID.randomUUID().toString()
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */

@@ -28,7 +28,7 @@ class SnapshotRepositoryImplTest {
     private lateinit var database: VaultDatabase
     private val encryptionManager = mockk<EncryptionManager>()
     private val keyProvider = mockk<EventStoreKeyProvider>()
-    private lateinit var repository: SnapshotRepositoryImpl
+    private lateinit var repository: SnapshotRepository
     private val aggregateId = UUID.randomUUID().toString()
     private val testKey = ByteArray(32) { 1 }
 
