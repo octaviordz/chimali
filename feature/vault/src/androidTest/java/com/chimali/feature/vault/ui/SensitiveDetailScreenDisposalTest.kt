@@ -57,6 +57,31 @@ class SensitiveDetailScreenDisposalTest {
     }
 
     @Test
+    fun passwordDetailErasesReplacedPayloadWithoutErasingReplacement() {
+        val oldBuffers = passwordBuffers("old")
+        val newBuffers = passwordBuffers("new")
+        val payload = mutableStateOf(oldBuffers.payload)
+        val visible = mutableStateOf(true)
+
+        compose.setContent {
+            MaterialTheme {
+                if (visible.value) {
+                    PasswordDetailScreen(payload.value, onEdit = {}, onDelete = {}, onBack = {})
+                }
+            }
+        }
+
+        compose.runOnIdle { payload.value = newBuffers.payload }
+        compose.waitUntil(timeoutMillis = 5_000) { oldBuffers.all(::isErased) }
+        assertTrue("Replacing a password payload must erase its old buffers", oldBuffers.all(::isErased))
+        assertTrue("The replacement remains owned by the visible screen", newBuffers.all { !isErased(it) })
+
+        compose.runOnIdle { visible.value = false }
+        compose.waitUntil(timeoutMillis = 5_000) { newBuffers.all(::isErased) }
+        assertTrue("Disposal must then erase the replacement buffers", newBuffers.all(::isErased))
+    }
+
+    @Test
     fun creditCardDetailErasesAllPayloadBuffersOnDisposal() {
         val title = "synthetic-card-entry".toCharArray()
         val cardholder = "synthetic-cardholder".toCharArray()
@@ -126,4 +151,30 @@ class SensitiveDetailScreenDisposalTest {
     }
 
     private fun isErased(buffer: CharArray): Boolean = buffer.all { it == '\u0000' }
+
+    private fun passwordBuffers(prefix: String): PasswordBuffers {
+        val title = "$prefix-title".toCharArray()
+        val username = "$prefix-user".toCharArray()
+        val password = "$prefix-password".toCharArray()
+        val uri = "https://$prefix.invalid".toCharArray()
+        val notes = "$prefix-notes".toCharArray()
+        val customName = "$prefix-custom-name".toCharArray()
+        val customValue = "$prefix-custom-value".toCharArray()
+        return PasswordBuffers(
+            PasswordPayload(
+                title,
+                username,
+                password,
+                uri,
+                notes,
+                listOf(CustomField(customName, customValue, isConcealed = false)),
+            ),
+            listOf(title, username, password, uri, notes, customName, customValue),
+        )
+    }
+
+    private data class PasswordBuffers(
+        val payload: PasswordPayload,
+        val buffers: List<CharArray>,
+    ) : List<CharArray> by buffers
 }
