@@ -122,6 +122,31 @@ class SensitiveDetailScreenDisposalTest {
     }
 
     @Test
+    fun creditCardDetailErasesReplacedPayloadWithoutErasingReplacement() {
+        val oldBuffers = creditCardBuffers("old")
+        val newBuffers = creditCardBuffers("new")
+        val payload = mutableStateOf(oldBuffers.payload)
+        val visible = mutableStateOf(true)
+
+        compose.setContent {
+            MaterialTheme {
+                if (visible.value) {
+                    CreditCardDetailScreen(payload.value, onEdit = {}, onDelete = {}, onBack = {})
+                }
+            }
+        }
+
+        compose.runOnIdle { payload.value = newBuffers.payload }
+        compose.waitUntil(timeoutMillis = 5_000) { oldBuffers.all(::isErased) }
+        assertTrue("Replacing a card payload must erase its old buffers", oldBuffers.all(::isErased))
+        assertTrue("The replacement remains owned by the visible screen", newBuffers.all { !isErased(it) })
+
+        compose.runOnIdle { visible.value = false }
+        compose.waitUntil(timeoutMillis = 5_000) { newBuffers.all(::isErased) }
+        assertTrue("Disposal must then erase the replacement buffers", newBuffers.all(::isErased))
+    }
+
+    @Test
     fun secureNoteDetailErasesAllPayloadBuffersOnDisposal() {
         val title = "synthetic-note-entry".toCharArray()
         val content = "synthetic-secure-note-body".toCharArray()
@@ -150,6 +175,31 @@ class SensitiveDetailScreenDisposalTest {
         assertTrue("Secure-note payload and custom-field buffers must be overwritten", buffers.all(::isErased))
     }
 
+    @Test
+    fun secureNoteDetailErasesReplacedPayloadWithoutErasingReplacement() {
+        val oldBuffers = secureNoteBuffers("old")
+        val newBuffers = secureNoteBuffers("new")
+        val payload = mutableStateOf(oldBuffers.payload)
+        val visible = mutableStateOf(true)
+
+        compose.setContent {
+            MaterialTheme {
+                if (visible.value) {
+                    SecureNoteDetailScreen(payload.value, onEdit = {}, onDelete = {}, onBack = {})
+                }
+            }
+        }
+
+        compose.runOnIdle { payload.value = newBuffers.payload }
+        compose.waitUntil(timeoutMillis = 5_000) { oldBuffers.all(::isErased) }
+        assertTrue("Replacing a note payload must erase its old buffers", oldBuffers.all(::isErased))
+        assertTrue("The replacement remains owned by the visible screen", newBuffers.all { !isErased(it) })
+
+        compose.runOnIdle { visible.value = false }
+        compose.waitUntil(timeoutMillis = 5_000) { newBuffers.all(::isErased) }
+        assertTrue("Disposal must then erase the replacement buffers", newBuffers.all(::isErased))
+    }
+
     private fun isErased(buffer: CharArray): Boolean = buffer.all { it == '\u0000' }
 
     private fun passwordBuffers(prefix: String): PasswordBuffers {
@@ -173,8 +223,56 @@ class SensitiveDetailScreenDisposalTest {
         )
     }
 
+    private fun creditCardBuffers(prefix: String): CreditCardBuffers {
+        val title = "$prefix-card-title".toCharArray()
+        val cardholder = "$prefix-cardholder".toCharArray()
+        val number = "4111111111111111".toCharArray()
+        val expiration = "12/29".toCharArray()
+        val cvv = "987".toCharArray()
+        val notes = "$prefix-card-notes".toCharArray()
+        val customName = "$prefix-card-custom-name".toCharArray()
+        val customValue = "$prefix-card-custom-value".toCharArray()
+        return CreditCardBuffers(
+            CreditCardPayload(
+                title,
+                cardholder,
+                number,
+                expiration,
+                cvv,
+                notes,
+                listOf(CustomField(customName, customValue, isConcealed = false)),
+            ),
+            listOf(title, cardholder, number, expiration, cvv, notes, customName, customValue),
+        )
+    }
+
+    private fun secureNoteBuffers(prefix: String): SecureNoteBuffers {
+        val title = "$prefix-note-title".toCharArray()
+        val content = "$prefix-note-content".toCharArray()
+        val customName = "$prefix-note-custom-name".toCharArray()
+        val customValue = "$prefix-note-custom-value".toCharArray()
+        return SecureNoteBuffers(
+            SecureNotePayload(
+                title,
+                content,
+                listOf(CustomField(customName, customValue, isConcealed = false)),
+            ),
+            listOf(title, content, customName, customValue),
+        )
+    }
+
     private data class PasswordBuffers(
         val payload: PasswordPayload,
+        val buffers: List<CharArray>,
+    ) : List<CharArray> by buffers
+
+    private data class CreditCardBuffers(
+        val payload: CreditCardPayload,
+        val buffers: List<CharArray>,
+    ) : List<CharArray> by buffers
+
+    private data class SecureNoteBuffers(
+        val payload: SecureNotePayload,
         val buffers: List<CharArray>,
     ) : List<CharArray> by buffers
 }
