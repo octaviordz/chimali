@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="3" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-09T01:16:13" hostname="localhost">
+  <testsuite name="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" tests="3" failures="0" errors="0" skipped="0" time="5.658" timestamp="2026-12-09T01:16:13" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="creditCardDetailErasesAllPayloadBuffersOnDisposal" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="3.090" />
+    <testcase name="secureNoteDetailErasesAllPayloadBuffersOnDisposal" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="0.774" />
+    <testcase name="passwordDetailErasesAllPayloadBuffersOnDisposal" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="1.794" />
+  </testsuite>
+</testsuites>

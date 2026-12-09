@@ -1,0 +1,50 @@
+{
+  "schema": "ChimaliT168VaultDetailDisposalReviewV1",
+  "candidate_commit": "5e7a8df0afdfac0cb66cfb459af4d94ee2005672",
+  "candidate_tree": "43aded847176fd4ca67e2e001bc1d935e2562563",
+  "capture_run_id": "ab8c47ee-efc8-4236-ac73-467b35e98db1",
+  "capture_manifest_sha256": "e6bd2156b3bfb85785ba99d8f849cf8d8133648e782a362c74f6e421c732d670",
+  "comparison_decision_sha256": "4cda02adaca17e09b52657c7c60c14b0f9118a9987160bd10b729668cd849925",
+  "source_path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/SensitiveDetailScreenDisposalTest.kt",
+  "source_sha256": "e73220909f86b794307ac276c08e70a6937a35bd804a623ce322dee301c37089",
+  "usage_ids": [
+    "U-VAULT-PASSWORD-DETAIL-RENDER-001",
+    "U-VAULT-CARD-DETAIL-RENDER-001",
+    "U-VAULT-NOTE-DETAIL-RENDER-001"
+  ],
+  "supplemental_instrumentation": {
+    "run_scope": "Focused connectedDebugAndroidTest on exact-source bytes before the commit was created; Git object verification confirms identical source bytes. This suite is supplementary and is not asserted to be a canonical capture artifact.",
+    "reports": {
+      "api35": {
+        "file": "api35-SensitiveDetailScreenDisposalTest.xml",
+        "sha256": "578cf21e75367067e89cf7c45bd698ca5e9143e59e3b86ef23aff707a9fabd2c",
+        "device": "Android Test ATD API 35",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "api29": {
+        "file": "api29-SensitiveDetailScreenDisposalTest.xml",
+        "sha256": "149fa8b9c6ad8be1d08a6edc30dd75774ed5aede2113034553d5b38a8a7995b6",
+        "device": "Xiaomi Mi A2 API 29",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "target_baseline": {
+    "run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+    "bundle_digest": "23a671910c4587f303ee542f4e8cfae3458521feaf89d715ba5f0b26f19e253f",
+    "provenance": "TransformedTargetComparison"
+  },
+  "decision": {
+    "type": "TransformedTargetComparisonOnly",
+    "comparison_result": "Passed",
+    "promotion_eligible": false,
+    "publication": "Pending",
+    "integration": "Unverified"
+  }
+}
