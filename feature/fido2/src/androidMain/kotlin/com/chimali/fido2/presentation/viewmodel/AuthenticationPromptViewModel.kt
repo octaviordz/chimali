@@ -424,7 +424,7 @@ class AuthenticationPromptViewModel(
                         getAssertionUseCase(options, userVerificationPerformed)
                     }
                 if (!isLiveRequest(generation)) {
-                    eraseUntransferredAssertion(result)
+                    eraseAssertionUnlessTransferred(result, transferred = false)
                     return@launch
                 }
                 when (result) {
@@ -586,8 +586,8 @@ class AuthenticationPromptViewModel(
     ): Boolean {
         responseCompletionOwned?.set(true)
         val completed = response?.complete(result) == true
+        eraseAssertionUnlessTransferred(result, transferred = completed)
         if (!completed) {
-            eraseUntransferredAssertion(result)
             if (response == null) return true
             pendingRequestJob?.let { request ->
                 request.cancel(CancellationException("Authentication response already ended"))
@@ -595,11 +595,6 @@ class AuthenticationPromptViewModel(
             }
         }
         return completed
-    }
-
-    /** Erases successful assertion owners that were not transferred to the CTAP response handler. */
-    private fun eraseUntransferredAssertion(result: Outcome<AssertionObject, DomainError>) {
-        if (result is Outcome.Success) result.data.clearMemory()
     }
 
     private fun finishUserInteraction() {
@@ -633,4 +628,12 @@ class AuthenticationPromptViewModel(
     }
 
     private suspend fun emit(effect: AuthenticationEffect) = _effects.send(effect)
+}
+
+/** Erases assertion owners unless the successful result was accepted by the CTAP response owner. */
+internal fun eraseAssertionUnlessTransferred(
+    result: Outcome<AssertionObject, DomainError>,
+    transferred: Boolean,
+) {
+    if (!transferred && result is Outcome.Success) result.data.clearMemory()
 }
