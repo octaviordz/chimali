@@ -13,6 +13,16 @@ import okio.Buffer
 
 class UserPreferencesSerializerTest {
     @Test
+    fun diagnosticsRedactEncryptedWalletSeed() {
+        val marker = "synthetic-encrypted-recovery-marker"
+
+        val diagnostic = UserPreferences(encryptedWalletSeed = marker).toString()
+
+        assertFalse(diagnostic.contains(marker))
+        assertTrue(diagnostic.contains("encryptedWalletSeed=<redacted>"))
+    }
+
+    @Test
     fun testSerializationAndDeserialization() =
         runTest {
             val original =

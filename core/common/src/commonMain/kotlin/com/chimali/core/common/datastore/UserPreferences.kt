@@ -30,4 +30,18 @@ data class UserPreferences(
     @ProtoNumber(10)
     @Req("FR-BT-SEL-010", "TR-BT-SEL-010")
     val bluetoothTransportSelectedAtEpochMillis: Long = 0L,
-)
+) {
+    /** Avoid exposing persisted recovery ciphertext through generated data-class diagnostics. */
+    override fun toString(): String =
+        "UserPreferences(" +
+            "migrationVersion=$migrationVersion, " +
+            "migrationCompleted=$migrationCompleted, " +
+            "encryptedWalletSeed=<redacted>, " +
+            "maxCredentialCount=$maxCredentialCount, " +
+            "onboardingCompleted=$onboardingCompleted, " +
+            "vaultFeatureEnabled=$vaultFeatureEnabled, " +
+            "passkeyAuthenticatorFeatureEnabled=$passkeyAuthenticatorFeatureEnabled, " +
+            "lastVisitedMainScreen=$lastVisitedMainScreen, " +
+            "bluetoothTransport=$bluetoothTransport, " +
+            "bluetoothTransportSelectedAtEpochMillis=$bluetoothTransportSelectedAtEpochMillis)"
+}
