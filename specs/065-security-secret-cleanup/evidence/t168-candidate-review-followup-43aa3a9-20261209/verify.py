@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+import csv,hashlib,json,pathlib,subprocess
+P=pathlib.Path(__file__).resolve().parent
+ROOT=P.parents[3]
+E=ROOT/'specs/065-security-secret-cleanup/evidence'
+PRIOR='9972d843a02d1f924519e8c8f5875feb67ea22d6'
+CANDIDATE='43aa3a965b52057f4b89d10d092785c314a3c180'
+TREE='285b69ea6f8b88d1d412057e5ca4cb12207ce085'
+RUN='0d762fd6-2722-493a-9675-4f605fbf42a5'
+REVIEW=['reviewer_assertion_adequacy','reviewer_runtime_applicability_and_evidence','reviewer_heap_applicability_and_evidence','reviewer_disposition','reviewer_rationale']
+def fail(s):raise SystemExit('FAIL: '+s)
+def req(ok,s):
+ if not ok:fail(s)
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def git(*args):return subprocess.run(['git','-C',str(ROOT),*args],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE).stdout.decode().strip()
+def rows(path):
+ with path.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+b=json.loads((P/'candidate-binding.json').read_text(encoding='utf-8'))
+req(b['schema']=='ChimaliT168CandidateReviewFollowupV1','schema mismatch')
+req(b['candidate_commit']==CANDIDATE and b['candidate_tree']==TREE and b['capture_run_id']==RUN,'candidate/run binding mismatch')
+req(git('rev-parse',f'{CANDIDATE}^{{tree}}')==TREE,'candidate tree does not resolve')
+delta=git('diff','--name-only',PRIOR,CANDIDATE,'--','.',':!specs').splitlines()
+req(delta==b['non_document_delta'] and len(delta)==17,'non-document source delta mismatch')
+raw_patch=subprocess.run(['git','-C',str(ROOT),'diff','--binary',PRIOR,CANDIDATE,'--','.',':!specs'],check=True,stdout=subprocess.PIPE).stdout
+patch=b'\n'.join(line.rstrip(b' \t') for line in raw_patch.splitlines())+(b'\n' if raw_patch.endswith(b'\n') else b'')
+req(patch==(P/'candidate-source-delta.patch').read_bytes(),'source delta patch mismatch')
+req(hashlib.sha256(patch).hexdigest()==b['source_delta_patch_sha256'],'patch digest mismatch')
+m=json.loads((P/'capture-manifest.json').read_text(encoding='utf-8'))
+d=json.loads((P/'comparison-only-decision.json').read_text(encoding='utf-8'))
+pf=json.loads((P/'removed-module-proof.json').read_text(encoding='utf-8'))
+req(digest(P/'capture-manifest.json')==b['capture_manifest_sha256'],'capture manifest digest mismatch')
+req(digest(P/'comparison-only-decision.json')==b['comparison_decision_sha256'],'comparison decision digest mismatch')
+req(digest(P/'comparison-only-decision.md')==b['comparison_decision_md_sha256'],'comparison decision markdown digest mismatch')
+req(digest(P/'capture-summary.md')==b['capture_summary_sha256'],'capture summary digest mismatch')
+req(digest(P/'removed-module-proof.json')==b['removed_module_proof_sha256'],'removed-module proof digest mismatch')
+req(m['run_id']==RUN and m['git']['source_commit']==CANDIDATE and m['git']['source_tree']==TREE,'capture identity mismatch')
+req(m['git']['target_commit']==b['target_commit'],'capture target mismatch')
+req(d['run_id']==RUN and d['decision_type']=='TransformedTargetComparisonOnly' and d['comparison_only'],'comparison mode mismatch')
+req(d['comparison_result']=='Passed' and not d['promotion_eligible'],'comparison outcome overclaimed')
+req(d['decisions']['floors']=='Passed' and d['decisions']['regression']=='Passed' and d['decisions']['integration']=='Unverified' and d['decisions']['publication']=='Pending','decision gates mismatch')
+req(pf['candidate_commit']==CANDIDATE and pf['candidate_tree']==TREE,'removed-module candidate binding mismatch')
+req(len(b['reports'])==10,'expected 10 selected exact-candidate report files')
+for x in b['reports']:
+ p=P/x['path'];req(p.is_file() and digest(p)==x['sha256'] and p.stat().st_size==x['size_bytes'],'report digest mismatch: '+x['path'])
+req('SensitiveDetailScreenDisposalTest' in b['missing_report_tokens'],'missing exact detail-disposal report not disclosed')
+prior=P/'prior-review'; sums=prior/'t168-independent-review-final-SHA256SUMS.txt'
+for line in sums.read_text(encoding='utf-8-sig').splitlines():
+ if not line.strip():continue
+ h,name=line.split(' *',1);q=prior/name;req(q.is_file() and digest(q)==h,'prior review digest mismatch: '+name)
+main=rows(prior/'t168-independent-review-response-completed.csv')
+removed=rows(prior/'removed-passkey-usage-review-completed.csv')
+template=rows(prior/'t168-independent-review-response-template.csv')
+focus=rows(P/'reassessment-template.csv');carry=rows(P/'carry-forward-main-template.csv');rem=rows(P/'carry-forward-removals-template.csv')
+req(len(main)==348 and len(removed)==6,'prior review counts mismatch')
+req(len(template)==348,'prior blank template row count mismatch')
+review_cols=[x for x in template[0] if x.startswith('reviewer_') or x.startswith('supplemental_')]
+packet_cols=[x for x in template[0] if x not in review_cols]
+req(all(all(a[k]==z[k] for k in packet_cols) for a,z in zip(template,main)),'prior reviewer response altered packet-owned columns')
+req(all(all(x.get(k,'').strip() for k in REVIEW) for x in main),'prior reviewer response has blank core reviewer cells')
+req({x['reviewer_disposition'] for x in removed}=={'Accepted with limitations'},'prior removed-source dispositions changed')
+req(len(focus)==17 and len(carry)==331 and len(rem)==6,'review template counts mismatch')
+req({x['usage_id'] for x in focus}|{x['usage_id'] for x in carry}=={x['usage_id'] for x in main},'main review rows not partitioned exactly')
+req(not({x['usage_id'] for x in focus}&{x['usage_id'] for x in carry}),'duplicate main usage IDs')
+for x in focus:
+ req(all(not x[k].strip() for k in REVIEW),'focused reviewer fields must remain blank')
+ path=x['candidate_source_path'];prior_hash=x['prior_source_sha256']
+ if path and prior_hash:
+  raw=subprocess.run(['git','-C',str(ROOT),'show',f'{CANDIDATE}:{path}'],check=True,stdout=subprocess.PIPE).stdout
+  req(hashlib.sha256(raw).hexdigest()==x['candidate_source_sha256'],'focused source hash mismatch: '+x['usage_id'])
+for x in carry:
+ req(not x['reviewer_carry_forward_decision'] and not x['reviewer_rationale'],'carry-forward decision must remain blank')
+ req(x['candidate43aa_source_status'] in ['PresentSameHash','RemovedAsPreviouslyReviewed'],'unknown carry-forward source status')
+ if x['candidate43aa_source_status']=='PresentSameHash':
+  raw=subprocess.run(['git','-C',str(ROOT),'show',f"{CANDIDATE}:{x['prior_source_path']}"],check=True,stdout=subprocess.PIPE).stdout
+  req(hashlib.sha256(raw).hexdigest()==x['prior_source_sha256']==x['candidate43aa_source_sha256'],'carry-forward source hash mismatch: '+x['usage_id'])
+for x in rem:req(not x['reviewer_carry_forward_decision'] and not x['reviewer_rationale'],'removal reviewer fields must remain blank')
+expected={p.relative_to(P).as_posix() for p in P.rglob('*') if p.is_file() and p.name!='SHA256SUMS.txt'}
+records={}
+for line in (P/'SHA256SUMS.txt').read_text(encoding='utf-8-sig').splitlines():
+ h,n=line.split(' *',1);req(n not in records,'duplicate checksum path');records[n]=h
+req(set(records)==expected,'checksum manifest file set mismatch')
+for n,h in records.items():req(digest(P/n)==h,'packet checksum mismatch: '+n)
+print(f'PASS: candidate {CANDIDATE[:7]}, run {RUN}, 17 source changes, 17 focused rows, 331 proposed carry-forwards, 6 removal rows, exact report/decision/proof digests, packet checksums')

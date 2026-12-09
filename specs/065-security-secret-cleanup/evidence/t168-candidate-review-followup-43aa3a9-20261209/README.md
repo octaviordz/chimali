@@ -1,0 +1,24 @@
+# T168 candidate review follow-up — `43aa3a9`
+
+This follow-up binds the current review to candidate `43aa3a965b52057f4b89d10d092785c314a3c180` / tree `285b69ea6f8b88d1d412057e5ca4cb12207ce085`, exact candidate capture `0d762fd6-2722-493a-9675-4f605fbf42a5`, and the comparison-only decision against accepted transformed target run `5826020c-430c-4dc2-82cd-3bee8014a5ae`.
+
+It preserves the independent `9972d843` review. That review recorded 228 `Accepted with limitations` and 120 `Unresolved` rows, plus six removed-passkey rows accepted with limitations. This packet proposes explicit reviewer decisions for 331 unchanged main rows and six removal rows, and requests focused reassessment of 17 rows using the current candidate and its 17-file non-document source delta.
+
+The candidate comparison passed coverage floors and regression checks. It remains `TransformedTargetComparisonOnly`, promotion-ineligible, publication `Pending`, and integration `Unverified`. The `:core:bluetooth` removal proof is bound to the exact target, transformed target, candidate and target inventory.
+
+The capture bundle contains no exact-`43aa3a9` XML report for `SensitiveDetailScreenDisposalTest`; the three corresponding UI rows must remain unresolved unless the reviewer independently verifies separately bound evidence. No report is fabricated or inferred from source presence.
+
+## Contents
+
+- `candidate-binding.json`: candidate, run, transformed-baseline and source-delta identities.
+- `candidate-source-delta.patch`: whitespace-trimmed display of the non-document diff from reviewed candidate `9972d843`; candidate Git blobs and their hashes are authoritative.
+- `capture-manifest.json`, `capture-summary.md`, selected `reports/`: exact capture evidence for the changed paths.
+- `comparison-only-decision.*`, `removed-module-proof.json`: coverage comparison and module-removal evidence.
+- `reassessment-template.csv`: 17 candidate-specific reassessments; reviewer fields are blank.
+- `carry-forward-main-template.csv`: 331 explicit carry-forward decisions; reviewer fields are blank.
+- `carry-forward-removals-template.csv`: six separate removed-passkey carry-forward decisions; reviewer fields are blank.
+- `prior-review/`: the verified `9972d843` reviewer response files and their original checksum manifest.
+- `reviewer-disposition-template.md`: overall candidate disposition record.
+- `verify.py`, `SHA256SUMS.txt`: packet integrity checks.
+
+Run `python -B verify.py` from this directory to verify packet bindings and checksums. The original `9972d843` packet verifier currently reports a mismatch for a mutable local ignored app APK; the prior reviewer response artifact hashes themselves match their checksum manifest. This follow-up preserves that verification limitation rather than altering prior evidence.

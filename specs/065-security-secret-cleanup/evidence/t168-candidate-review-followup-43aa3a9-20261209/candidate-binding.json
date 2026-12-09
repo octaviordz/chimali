@@ -1,0 +1,219 @@
+{
+  "schema": "ChimaliT168CandidateReviewFollowupV1",
+  "prior_candidate_commit": "9972d843a02d1f924519e8c8f5875feb67ea22d6",
+  "candidate_commit": "43aa3a965b52057f4b89d10d092785c314a3c180",
+  "candidate_tree": "285b69ea6f8b88d1d412057e5ca4cb12207ce085",
+  "capture_run_id": "0d762fd6-2722-493a-9675-4f605fbf42a5",
+  "capture_manifest_sha256": "b3c366315e5e9ee47d2d104e56e30c7a7e57129738a7d17720d758263b5158e6",
+  "comparison_decision_sha256": "f01c6bf3ca9e7ab8dbb578217f610e4860ca3239b3894695c62fa5ebdaaeb905",
+  "comparison_decision_md_sha256": "5e4a79231d93886424a5b60df0771c4e14ea2d3c9ef6917eaa799930a4923186",
+  "capture_summary_sha256": "589df58e1fc9ea4bd0c8bceb652b68aadd0845409d2ae8544d6304fdbdf72284",
+  "target_commit": "f1fd56baf8641cea99edc7fafa8725fdda21044c",
+  "accepted_baseline_run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+  "baseline_provenance": "TransformedTargetComparison",
+  "comparison_only": true,
+  "comparison_result": "Passed",
+  "promotion_eligible": false,
+  "publication": "Pending",
+  "integration": "Unverified",
+  "removed_module_proof_sha256": "94e41851481eec2614c4047ebb1e5d4d4f543c30e9a25ad5e68e705a0552fdae",
+  "removed_module": ":core:bluetooth / RemovedFromCandidate",
+  "non_document_delta": [
+    "app/src/main/AndroidManifest.xml",
+    "app/src/test/kotlin/com/chimali/security/AndroidManifestPermissionPolicyTest.kt",
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferences.kt",
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializerTest.kt",
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImplTest.kt",
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImplTest.kt",
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImplTest.kt",
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGeneratorTest.kt",
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/MasterSeedGeneratorContractTest.kt",
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/SecurityApiOwnershipContractTest.kt",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/MasterSeedProviderContractTest.kt",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventStorageOwnershipTest.kt",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/logging/PlatformLockOwnershipTest.kt",
+    "feature/fido2/src/androidMain/AndroidManifest.xml",
+    "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/util/logging/PlatformLock.kt",
+    "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/SensitiveDetailScreenDisposalTest.kt"
+  ],
+  "changed_source_count": 17,
+  "changed_source_hashes": [
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "prior_sha256": "fd8eaa55e0bf2ebcc99a53029fb8b57212c8cd7d7398440db4a3c47c91ce6eac",
+      "candidate_sha256": "7ab5e3c75d55c6b6081a053f531e7f2e0391892575120285cbf26694d2921f28"
+    },
+    {
+      "path": "app/src/test/kotlin/com/chimali/security/AndroidManifestPermissionPolicyTest.kt",
+      "prior_sha256": "ABSENT",
+      "candidate_sha256": "2be48297a36541de1bd7f91308d7d5ca357e20de1ef064017304d5a24e780c3f"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferences.kt",
+      "prior_sha256": "425a2e508e3e2bedd55c982e6dcef139a4e83ecb75c80fcb4577f01ddcef5c4c",
+      "candidate_sha256": "b2736380162faa96b21d3f35e504a33327da94fc927f4ba1f113f10a9df5accd"
+    },
+    {
+      "path": "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializerTest.kt",
+      "prior_sha256": "71dcf64e7b16049a95a00cbbf05d7a39377ddb3769f9ce560eb65d2a90d1f219",
+      "candidate_sha256": "1b4b0624fb8eaf71a3804377d51e6c5b642bc72debda7fec03ac54940e30cd72"
+    },
+    {
+      "path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImplTest.kt",
+      "prior_sha256": "dfd59f1f12c88e2f0cfa7dcee56ab3ebe83a76c416742ee8cea83808b5fc0c7e",
+      "candidate_sha256": "285d70ba09d13cca9ed127d72edad02add972c247bf59d7277fd0ea865ff92c9"
+    },
+    {
+      "path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImplTest.kt",
+      "prior_sha256": "46948288e41cd4775a4272dffd6b7f7c2988a5907f06f7dae9f8a70bf1a47f19",
+      "candidate_sha256": "0fb5a548380df097c9243d7f231fa18b3dfb92252e19b20009977f025ebc6e6d"
+    },
+    {
+      "path": "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImplTest.kt",
+      "prior_sha256": "97c0dc509b91d23e5a45b0b1a36d99b6d8dd0b8a3725678a0209636b83245b87",
+      "candidate_sha256": "f328311c98bf041b7d2670cdf2ae089d73860ca1cf7c4de6cb538e3ab751392f"
+    },
+    {
+      "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGeneratorTest.kt",
+      "prior_sha256": "ebd4341d6198cbc057235339e532fef0f3c68712686e6f95baf3e598c1ba4f1e",
+      "candidate_sha256": "891295692317bc5ddc7b093ba53d3ced762d74eac505200657987a111cad2a11"
+    },
+    {
+      "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/MasterSeedGeneratorContractTest.kt",
+      "prior_sha256": "ABSENT",
+      "candidate_sha256": "8dc719bb64c9b91500f97890f089fdddb5a5f2b44ea4a9a656f616a7c0c00699"
+    },
+    {
+      "path": "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/SecurityApiOwnershipContractTest.kt",
+      "prior_sha256": "ABSENT",
+      "candidate_sha256": "4af1ce479f37677472f97c2da224db23e8b31a45045304378118f6489c5874c2"
+    },
+    {
+      "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/MasterSeedProviderContractTest.kt",
+      "prior_sha256": "ABSENT",
+      "candidate_sha256": "eff80cf5d493d569780ba7cd4a78516892e615bfccc2e873f3d3805225259740"
+    },
+    {
+      "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt",
+      "prior_sha256": "b8ccf8e09ea824e5032ffb10f7bab36d807681cafdf5a381af65fd1a00945dac",
+      "candidate_sha256": "c202791f5c5cce3e2ed68c9555359cfc0e9ff38ea454d1cef0f6794cdc6d51a8"
+    },
+    {
+      "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventStorageOwnershipTest.kt",
+      "prior_sha256": "f391ad84acbb7ca4022ca1bcf0fd537688f89e9f5a32b399dca9a64022f26e48",
+      "candidate_sha256": "9d324c1799d4358cdb458e80460d1e5dd51a5b6c1da3300d2b87ab53491eb705"
+    },
+    {
+      "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/logging/PlatformLockOwnershipTest.kt",
+      "prior_sha256": "ABSENT",
+      "candidate_sha256": "84287e5dce2dca3b99581f3fb80be66514383a42e3807096d4fb0ee2a40c7dbd"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/AndroidManifest.xml",
+      "prior_sha256": "907014c973f319189e4550af09c6a320139d974daaf5695fb8e11ace16f250cf",
+      "candidate_sha256": "22d70e8fcef939a42447aa02ae5d711beebcc3286e4c17f398de100c243ab474"
+    },
+    {
+      "path": "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/util/logging/PlatformLock.kt",
+      "prior_sha256": "b0a116d59868ab668ef2b236c3d4fedcb885f6530c283656f3a85c20daa69ad4",
+      "candidate_sha256": "806d89e7b670031c4116fa8f76bdefc08c83ec10b468163fdafa545f77dd9ed9"
+    },
+    {
+      "path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/SensitiveDetailScreenDisposalTest.kt",
+      "prior_sha256": "ABSENT",
+      "candidate_sha256": "8cbb2cb04f91c7a291bf1eef7439d6546c29c6e2349e90a0de57f08a82b9df73"
+    }
+  ],
+  "main_review_rows": 348,
+  "main_rows_reassess": 17,
+  "main_rows_carry_forward_proposed": 331,
+  "removed_rows_carry_forward_proposed": 6,
+  "focused_rows": [
+    "U-APP-MANIFEST-BACKUP-001",
+    "U-APP-MANIFEST-PERMISSIONS-001",
+    "U-CORE-DOMAIN-AGGREGATE-SERVICE-CONTRACT-001",
+    "U-CORE-DOMAIN-EVENT-STORE-CONTRACT-001",
+    "U-CORE-DOMAIN-SNAPSHOT-REPOSITORY-CONTRACT-001",
+    "U-FIDO-ANDROID-LOG-LOCK-OWNER-001",
+    "U-FIDO-ANDROID-MANIFEST-PERMISSIONS-001",
+    "U-FIDO-PASSKEY-EVENT-DECODE-OWNER-001",
+    "U-FIDO-PLATFORM-LOCK-CONTRACT-OWNER-001",
+    "U-PREF-MODEL-001",
+    "U-SEC-MASTER-SEED-GENERATOR-API-001",
+    "U-SEC-MASTER-SEED-PROVIDER-API-001",
+    "U-SEED-DERIVE-001",
+    "U-VAULT-CARD-DETAIL-RENDER-001",
+    "U-VAULT-NOTE-DETAIL-RENDER-001",
+    "U-VAULT-PASSWORD-DETAIL-RENDER-001",
+    "U-WALLET-MASTER-SEED-PROVIDER-OWNER-001"
+  ],
+  "reports": [
+    {
+      "path": "reports/tests/app/build/test-results/testShrunkDebugUnitTest/TEST-com.chimali.security.AndroidManifestPermissionPolicyTest.xml",
+      "sha256": "7d9ed778803f2641e3aeaa78b622b4d086d4ca590218e8cff48c38462bb0a0cc",
+      "size_bytes": 850,
+      "match_token": "AndroidManifestPermissionPolicyTest"
+    },
+    {
+      "path": "reports/tests/core/common/build/test-results/testAndroidHostTest/TEST-com.chimali.core.common.datastore.UserPreferencesSerializerTest.xml",
+      "sha256": "c87975936a3e92a27424a928c5312c6afccf3a920eca2fd385bfe7b0b07e0cde",
+      "size_bytes": 1716,
+      "match_token": "UserPreferencesSerializerTest"
+    },
+    {
+      "path": "reports/tests/core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.EventStoreRepositoryImplTest.xml",
+      "sha256": "4bcfdcb84ea67ace23364e96f7176460f9124a23eaf2c8f4eabbe3daa5bb2927",
+      "size_bytes": 2367,
+      "match_token": "EventStoreRepositoryImplTest"
+    },
+    {
+      "path": "reports/tests/core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.SnapshotRepositoryImplTest.xml",
+      "sha256": "50dfaf5d9b4ed5b565e809e2f438081a8b4776016bd4f5a1a66632679416b172",
+      "size_bytes": 1815,
+      "match_token": "SnapshotRepositoryImplTest"
+    },
+    {
+      "path": "reports/tests/core/data/build/test-results/testDebugUnitTest/TEST-com.chimali.core.data.eventsourcing.VaultAggregateServiceImplTest.xml",
+      "sha256": "109caf4b55f47acd1aa35fb1a9bf3082f183fb2a771a586805a7377197187c4b",
+      "size_bytes": 3175,
+      "match_token": "VaultAggregateServiceImplTest"
+    },
+    {
+      "path": "reports/tests/core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.Bip39MasterSeedGeneratorTest.xml",
+      "sha256": "d35b23e15c434a004ff22df3557800aa9bbec1fddece1bd1ace671d2390eea95",
+      "size_bytes": 3051,
+      "match_token": "Bip39MasterSeedGeneratorTest"
+    },
+    {
+      "path": "reports/tests/core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.SecurityApiOwnershipContractTest.xml",
+      "sha256": "79c2dce0f41126319f8ad39c305f6f6f9a712bd89267f176b2720759db88931e",
+      "size_bytes": 940,
+      "match_token": "SecurityApiOwnershipContractTest"
+    },
+    {
+      "path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.WalletMasterSeedProviderTest.xml",
+      "sha256": "b6b38327238b66119769eea7a6c6072b0fe8ba826cb70a11049920f77a12711f",
+      "size_bytes": 4976,
+      "match_token": "WalletMasterSeedProviderTest"
+    },
+    {
+      "path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.eventsourcing.PasskeyEventStorageOwnershipTest.xml",
+      "sha256": "eaf6547bbac1ac3bd995a7dd623aa8edbbbed0f0f6a83bedc9fee2e8661a6885",
+      "size_bytes": 4961,
+      "match_token": "PasskeyEventStorageOwnershipTest"
+    },
+    {
+      "path": "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.util.logging.PlatformLockOwnershipTest.xml",
+      "sha256": "23df590711e18156775979b83d8197daea7061c92f6ed75b39f6dd05b873b0b5",
+      "size_bytes": 980,
+      "match_token": "PlatformLockOwnershipTest"
+    }
+  ],
+  "missing_report_tokens": [
+    "SensitiveDetailScreenDisposalTest"
+  ],
+  "prior_review_response_hashes_verified": true,
+  "prior_full_packet_current_workspace_verifier": "One process-restart supplement currently reports a local ignored app APK hash mismatch; reviewer response hashes themselves match.",
+  "source_delta_patch_sha256": "4b9d40998a003872714ff68b7b89486822137fc0f3895f542d0b8be9d4e5dea9"
+}
