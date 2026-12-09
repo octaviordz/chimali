@@ -1,0 +1,27 @@
+{
+  "schema": "ChimaliT168PreferencesRedactionReviewV1",
+  "candidate_commit": "7ed894f6ab32de37f0d2b2afa4e61bdb878f7903",
+  "candidate_tree": "0b1c70182cab858e78c1cce9c24851d1d1c369cd",
+  "capture_run_id": "672fc314-add5-4088-94ca-9d6455c164b4",
+  "capture_manifest_sha256": "4c35a2f60b515955d07bd97699c13d21e41a2085f1211ca2241e3b289627bda7",
+  "comparison_decision_sha256": "c6c069bd22ebb87c2d00eb57a8f25c896839a2e9a89bb66c3144b8b4d528c0de",
+  "target_baseline_run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+  "target_baseline_bundle_digest": "23a671910c4587f303ee542f4e8cfae3458521feaf89d715ba5f0b26f19e253f",
+  "source_paths": {
+    "model": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferences.kt",
+    "test": "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializerTest.kt"
+  },
+  "source_sha256": {
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferences.kt": "b2736380162faa96b21d3f35e504a33327da94fc927f4ba1f113f10a9df5accd",
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializerTest.kt": "1b4b0624fb8eaf71a3804377d51e6c5b642bc72debda7fec03ac54940e30cd72"
+  },
+  "report_file": "user-preferences-serializer-test.xml",
+  "report_sha256": "78b83e7b2787ad59eb70d6228fdfdd1ce32dda6326915018b3af3c389b9bd953",
+  "decision": {
+    "type": "TransformedTargetComparisonOnly",
+    "comparison_result": "Passed",
+    "promotion_eligible": false,
+    "publication": "Pending",
+    "integration": "Unverified"
+  }
+}
