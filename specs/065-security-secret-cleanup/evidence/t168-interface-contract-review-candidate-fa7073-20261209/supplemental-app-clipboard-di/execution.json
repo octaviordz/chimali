@@ -28,7 +28,7 @@
   },
   "gradle_transcript": {
     "path": "gradle-output.txt",
-    "sha256": "531e81bb4e9649da3ec1b4a3a341d209f38d21d53aa549b6116b6cd6f7d5aa6a",
+    "sha256": "9d343e6eb3a7ae9689e66f71fab75b9469fcc2a2f46a6fc4ff4024c614b0368d",
     "build_successful": true
   },
   "apk_fingerprints": [
