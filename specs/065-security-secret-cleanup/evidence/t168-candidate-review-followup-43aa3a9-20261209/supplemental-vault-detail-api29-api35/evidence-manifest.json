@@ -1,0 +1,88 @@
+{
+  "schema": "ChimaliT168CandidateRuntimeSupplementV1",
+  "supplement_id": "t168-vault-detail-api29-api35-43aa-20261208",
+  "candidate_commit": "43aa3a965b52057f4b89d10d092785c314a3c180",
+  "candidate_tree": "285b69ea6f8b88d1d412057e5ca4cb12207ce085",
+  "source": {
+    "path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/SensitiveDetailScreenDisposalTest.kt",
+    "git_blob": "1883b72c924b74871be8d80fdfa2cff609ff8992",
+    "sha256": "8cbb2cb04f91c7a291bf1eef7439d6546c29c6e2349e90a0de57f08a82b9df73"
+  },
+  "task": ":feature:vault:connectedDebugAndroidTest",
+  "test_class": "com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest",
+  "synthetic_fixtures_only": true,
+  "devices": [
+    {
+      "id": "api29-mi-a2",
+      "adb_serial": "2ac6876",
+      "model": "Mi A2",
+      "release": "10",
+      "api": 29,
+      "report": "api29-mi-a2.xml"
+    },
+    {
+      "id": "api35-atd",
+      "adb_serial": "emulator-5554",
+      "model": "sdk_slim_x86_64",
+      "release": "15",
+      "api": 35,
+      "avd": "dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15",
+      "report": "api35-atd.xml"
+    }
+  ],
+  "reports": [
+    {
+      "device_id": "api29-mi-a2",
+      "path": "api29-mi-a2.xml",
+      "sha256": "161e3c417239a7cdd5ac9821afc3430b1144b89e63f806a498e148475e52f0fd",
+      "size_bytes": 1481,
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_cases": [
+        "secureNoteDetailErasesReplacedPayloadWithoutErasingReplacement",
+        "creditCardDetailErasesAllPayloadBuffersOnDisposal",
+        "creditCardDetailErasesReplacedPayloadWithoutErasingReplacement",
+        "secureNoteDetailErasesAllPayloadBuffersOnDisposal",
+        "passwordDetailErasesAllPayloadBuffersOnDisposal",
+        "passwordDetailErasesReplacedPayloadWithoutErasingReplacement"
+      ]
+    },
+    {
+      "device_id": "api35-atd",
+      "path": "api35-atd.xml",
+      "sha256": "07fb9540c40dc007ba66a48a5a4ea31df48ad428e18dab554a52d15152d8c68f",
+      "size_bytes": 1487,
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_cases": [
+        "secureNoteDetailErasesReplacedPayloadWithoutErasingReplacement",
+        "creditCardDetailErasesAllPayloadBuffersOnDisposal",
+        "creditCardDetailErasesReplacedPayloadWithoutErasingReplacement",
+        "secureNoteDetailErasesAllPayloadBuffersOnDisposal",
+        "passwordDetailErasesAllPayloadBuffersOnDisposal",
+        "passwordDetailErasesReplacedPayloadWithoutErasingReplacement"
+      ]
+    }
+  ],
+  "invocation": {
+    "path": "invocation.txt",
+    "sha256": "14a56f058db517cad8fee55542b28ceb6440aeda301b44072a5ba43660cc3ef1",
+    "output_path": "invocation-output.txt",
+    "output_sha256": "3459a3b247dd4c3e42737fadcbf98378cdbad47987e2c1fcca1d0486e29e0c23",
+    "exit_code": 0
+  },
+  "limits": [
+    "This run selected two connected devices despite the injected Mi A2 serial; results are separately bound by device report.",
+    "Debug instrumentation only; not production signing or R8.",
+    "Exercises Compose disposal/replacement of synthetic mutable payload buffers only.",
+    "Does not prove heap absence, native/provider copies, process death, persistent storage erasure, OEM-wide behavior, or coverage-capture inclusion."
+  ]
+}

@@ -6,7 +6,7 @@ It preserves the independent `9972d843` review. That review recorded 228 `Accept
 
 The candidate comparison passed coverage floors and regression checks. It remains `TransformedTargetComparisonOnly`, promotion-ineligible, publication `Pending`, and integration `Unverified`. The `:core:bluetooth` removal proof is bound to the exact target, transformed target, candidate and target inventory.
 
-The canonical coverage capture contains no `SensitiveDetailScreenDisposalTest` XML. A separate exact-`43aa3a9` API 35 ATD instrumentation supplement is included; it reports six passing synthetic disposal/replacement cases. It is separate from canonical coverage and limited to one emulator/debug run.
+The canonical coverage capture contains no `SensitiveDetailScreenDisposalTest` XML. Separate exact-`43aa3a9` supplements report six passing synthetic disposal/replacement cases on API 35 ATD and, in a later joint run, six passing cases each on the physical Mi A2/API 29 and API 35 ATD. Gradle selected both attached devices despite the injected Mi A2 serial; both reports and the transcript are preserved. These are separate debug instrumentation runs, not canonical coverage, and do not establish heap absence, production R8, process-death, native/provider, or storage erasure.
 
 ## Contents
 
@@ -14,7 +14,9 @@ The canonical coverage capture contains no `SensitiveDetailScreenDisposalTest` X
 - `candidate-source-delta.patch`: whitespace-trimmed display of the non-document diff from reviewed candidate `9972d843`; candidate Git blobs and their hashes are authoritative.
 - `capture-manifest.json`, `capture-summary.md`, selected `reports/`: exact capture evidence for the changed paths.
 - `comparison-only-decision.*`, `removed-module-proof.json`: coverage comparison and module-removal evidence.
-- `supplemental-vault-detail-api35/`: separate exact-candidate invocation, report, source binding, and verifier; not part of the canonical coverage capture.
+- `supplemental-vault-detail-api35/`: separate exact-candidate API 35 invocation, report, source binding, and verifier.
+- `supplemental-vault-detail-api29-api35/`: later joint exact-candidate run with per-device API 29 physical and API 35 reports; not part of the canonical coverage capture.
+- `supplemental-vault-detail-api29/`: duplicate invocation descriptor and console transcript retained from evidence staging; the authoritative manifest and device-specific reports for that same run are in `supplemental-vault-detail-api29-api35/`.
 - `reassessment-template.csv`: 17 candidate-specific reassessments; reviewer fields are blank.
 - `carry-forward-main-template.csv`: 331 explicit carry-forward decisions; reviewer fields are blank.
 - `carry-forward-removals-template.csv`: six separate removed-passkey carry-forward decisions; reviewer fields are blank.
