@@ -40,10 +40,15 @@ req(d['run_id']==RUN and d['decision_type']=='TransformedTargetComparisonOnly' a
 req(d['comparison_result']=='Passed' and not d['promotion_eligible'],'comparison outcome overclaimed')
 req(d['decisions']['floors']=='Passed' and d['decisions']['regression']=='Passed' and d['decisions']['integration']=='Unverified' and d['decisions']['publication']=='Pending','decision gates mismatch')
 req(pf['candidate_commit']==CANDIDATE and pf['candidate_tree']==TREE,'removed-module candidate binding mismatch')
+supp=P/'supplemental-vault-detail-api35'
+req(supp.is_dir(),'exact-candidate vault detail supplement missing')
+subprocess.run(['python','-B',str(supp/'verify.py')],check=True)
+sm=json.loads((supp/'evidence-manifest.json').read_text(encoding='utf-8'))
+req(sm['candidate_commit']==CANDIDATE and sm['candidate_tree']==TREE and sm['report']['counts']=={'tests':6,'failures':0,'errors':0,'skipped':0},'vault detail supplement binding/result mismatch')
 req(len(b['reports'])==10,'expected 10 selected exact-candidate report files')
 for x in b['reports']:
  p=P/x['path'];req(p.is_file() and digest(p)==x['sha256'] and p.stat().st_size==x['size_bytes'],'report digest mismatch: '+x['path'])
-req('SensitiveDetailScreenDisposalTest' in b['missing_report_tokens'],'missing exact detail-disposal report not disclosed')
+req('SensitiveDetailScreenDisposalTest' in b['missing_from_capture_tokens'],'detail-disposal report absence from canonical capture not disclosed')
 prior=P/'prior-review'; sums=prior/'t168-independent-review-final-SHA256SUMS.txt'
 for line in sums.read_text(encoding='utf-8-sig').splitlines():
  if not line.strip():continue
@@ -64,6 +69,9 @@ req({x['usage_id'] for x in focus}|{x['usage_id'] for x in carry}=={x['usage_id'
 req(not({x['usage_id'] for x in focus}&{x['usage_id'] for x in carry}),'duplicate main usage IDs')
 for x in focus:
  req(all(not x[k].strip() for k in REVIEW),'focused reviewer fields must remain blank')
+ for uid in ['U-VAULT-PASSWORD-DETAIL-RENDER-001','U-VAULT-CARD-DETAIL-RENDER-001','U-VAULT-NOTE-DETAIL-RENDER-001']:
+  row=next(y for y in focus if y['usage_id']==uid)
+  req('supplemental-vault-detail-api35/SensitiveDetailScreenDisposalTest.xml' in row['exact_candidate_evidence_paths'],'vault UI row omits supplemental report: '+uid)
  path=x['candidate_source_path'];prior_hash=x['prior_source_sha256']
  if path and prior_hash:
   raw=subprocess.run(['git','-C',str(ROOT),'show',f'{CANDIDATE}:{path}'],check=True,stdout=subprocess.PIPE).stdout

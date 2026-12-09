@@ -210,10 +210,24 @@
       "match_token": "PlatformLockOwnershipTest"
     }
   ],
-  "missing_report_tokens": [
+  "missing_from_capture_tokens": [
     "SensitiveDetailScreenDisposalTest"
   ],
+  "supplemental_reports": [
+    {
+      "path": "supplemental-vault-detail-api35/evidence-manifest.json",
+      "sha256": "1c099ba2acb69da13da45b96e4da01b7082657b3064288ad29a7d5efb4331e57",
+      "supplement_id": "dcdbc9e2-84c8-4ab8-99ac-7e2a6835bc9b",
+      "test_class": "com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
   "prior_review_response_hashes_verified": true,
-  "prior_full_packet_current_workspace_verifier": "One process-restart supplement currently reports a local ignored app APK hash mismatch; reviewer response hashes themselves match.",
+  "prior_full_packet_current_workspace_verifier": "One process-restart supplement currently reports a local ignored app APK hash mismatch; reviewer response artifact hashes match their checksum manifest.",
   "source_delta_patch_sha256": "4b9d40998a003872714ff68b7b89486822137fc0f3895f542d0b8be9d4e5dea9"
 }

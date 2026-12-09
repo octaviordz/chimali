@@ -1,0 +1,54 @@
+{
+  "schema": "ChimaliT168CandidateRuntimeSupplementV1",
+  "supplement_id": "dcdbc9e2-84c8-4ab8-99ac-7e2a6835bc9b",
+  "candidate_commit": "43aa3a965b52057f4b89d10d092785c314a3c180",
+  "candidate_tree": "285b69ea6f8b88d1d412057e5ca4cb12207ce085",
+  "source": {
+    "path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/SensitiveDetailScreenDisposalTest.kt",
+    "git_blob": "1883b72c924b74871be8d80fdfa2cff609ff8992",
+    "sha256": "8cbb2cb04f91c7a291bf1eef7439d6546c29c6e2349e90a0de57f08a82b9df73"
+  },
+  "task": ":feature:vault:connectedDebugAndroidTest",
+  "test_class": "com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest",
+  "device": {
+    "adb_serial": "emulator-5554",
+    "model": "sdk_slim_x86_64",
+    "product": "emu64x",
+    "api": 35,
+    "avd": "dev35_aosp_atd_x86_64_Pixel_2(AVD) - 15"
+  },
+  "synthetic_fixtures_only": true,
+  "report": {
+    "path": "SensitiveDetailScreenDisposalTest.xml",
+    "sha256": "6bfc7b6ca90acb143e3a94a3239fd4b06732b99e92e3552c609ed9bab236f214",
+    "size_bytes": 1487,
+    "counts": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_cases": [
+      "secureNoteDetailErasesReplacedPayloadWithoutErasingReplacement",
+      "creditCardDetailErasesAllPayloadBuffersOnDisposal",
+      "creditCardDetailErasesReplacedPayloadWithoutErasingReplacement",
+      "secureNoteDetailErasesAllPayloadBuffersOnDisposal",
+      "passwordDetailErasesAllPayloadBuffersOnDisposal",
+      "passwordDetailErasesReplacedPayloadWithoutErasingReplacement"
+    ]
+  },
+  "invocation": {
+    "path": "invocation.txt",
+    "sha256": "9c65afd0785fd672fda78ab191d98f2adfb110b49bce27734a833cb21ba5c267",
+    "output_path": "invocation-output.txt",
+    "output_sha256": "d98d7c94a89e83313422a50b50e0bdd3e34a29d22a324c5af620dd937502b9fe",
+    "exit_code": 0
+  },
+  "limits": [
+    "One API 35 ATD emulator only.",
+    "Debug instrumentation test; not production R8 or signing.",
+    "Exercises Compose disposal/replacement of synthetic mutable payload buffers only.",
+    "Does not prove heap absence, native/provider copies, Android process death, device/OEM variation, or persistent storage erasure."
+  ],
+  "output_normalization": "Trailing whitespace removed from captured console lines; command/test result text unchanged."
+}

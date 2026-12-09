@@ -29,9 +29,9 @@ FOCUS={
 'U-FIDO-PASSKEY-EVENT-DECODE-OWNER-001':'PasskeyEventStorageOwnershipTest changed; inspect exact-candidate report and cleanup paths.',
 'U-FIDO-ANDROID-LOG-LOCK-OWNER-001':'Android lock implementation is covered by the common lock contract test; verify platform implementation binding and exception path.',
 'U-FIDO-PLATFORM-LOCK-CONTRACT-OWNER-001':'PlatformLock contract and test changed; assess reentrancy, exception release, and cross-thread exclusion claims.',
-'U-VAULT-PASSWORD-DETAIL-RENDER-001':'Sensitive detail disposal instrumentation source added; no exact-43aa report was present in the candidate capture bundle.',
-'U-VAULT-CARD-DETAIL-RENDER-001':'Sensitive detail disposal instrumentation source added; no exact-43aa report was present in the candidate capture bundle.',
-'U-VAULT-NOTE-DETAIL-RENDER-001':'Sensitive detail disposal instrumentation source added; no exact-43aa report was present in the candidate capture bundle.',
+'U-VAULT-PASSWORD-DETAIL-RENDER-001':'Supplemental exact-43aa API 35 ATD instrumentation report exercises password detail payload disposal and replacement; assess within the stated single-emulator/debug limitations.',
+'U-VAULT-CARD-DETAIL-RENDER-001':'Supplemental exact-43aa API 35 ATD instrumentation report exercises card detail payload disposal and replacement; assess within the stated single-emulator/debug limitations.',
+'U-VAULT-NOTE-DETAIL-RENDER-001':'Supplemental exact-43aa API 35 ATD instrumentation report exercises note detail payload disposal and replacement; assess within the stated single-emulator/debug limitations.',
 }
 TOKENS=['AndroidManifestPermissionPolicyTest','UserPreferencesSerializerTest','EventStoreRepositoryImplTest','SnapshotRepositoryImplTest','VaultAggregateServiceImplTest','Bip39MasterSeedGeneratorTest','SecurityApiOwnershipContractTest','WalletMasterSeedProviderTest','PasskeyEventStorageOwnershipTest','PlatformLockOwnershipTest','SensitiveDetailScreenDisposalTest']
 REVIEW_FIELDS=['reviewer_assertion_adequacy','reviewer_runtime_applicability_and_evidence','reviewer_heap_applicability_and_evidence','reviewer_disposition','reviewer_rationale']
@@ -76,6 +76,14 @@ for token in TOKENS:
   rel=src.relative_to(report_root)
   dst=P/'reports'/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
   selected.append({'path':('reports/'+rel.as_posix()),'sha256':sha(dst.read_bytes()),'size_bytes':dst.stat().st_size,'match_token':token})
+supplement_dir=P/'supplemental-vault-detail-api35'
+supplement_manifest_path=supplement_dir/'evidence-manifest.json'
+supplement_manifest=None
+if supplement_manifest_path.is_file():
+ subprocess.run(['python','-B',str(supplement_dir/'verify.py')],check=True)
+ supplement_manifest=json.loads(supplement_manifest_path.read_text(encoding='utf-8'))
+ if supplement_manifest.get('candidate_commit')!=CANDIDATE or supplement_manifest.get('candidate_tree')!=TREE:
+  raise SystemExit('Supplemental vault detail evidence is not bound to candidate 43aa3a9')
 # Bind the source delta to exact Git objects; all specs-only changes are excluded.
 delta=git('diff','--name-only',PRIOR,CANDIDATE,'--','.',':!specs').splitlines()
 raw_patch=git('diff','--binary',PRIOR,CANDIDATE,'--','.',':!specs',raw=True)
@@ -96,7 +104,7 @@ for row in prior_main:
   if new_hash!=old_hash:
    focused.add(row['usage_id']);source_updates[row['usage_id']]=(old_hash,new_hash)
 # Focus every direct row in our change/evidence review and retain exact prior disposition for reviewer comparison.
-focus_fields=['candidate_commit','candidate_tree','capture_run_id','usage_id','prior_9972_disposition','candidate_source_path','prior_source_sha256','candidate_source_sha256','review_scope','candidate_capture_reports','reviewer_assertion_adequacy','reviewer_runtime_applicability_and_evidence','reviewer_heap_applicability_and_evidence','reviewer_disposition','reviewer_rationale']
+focus_fields=['candidate_commit','candidate_tree','capture_run_id','usage_id','prior_9972_disposition','candidate_source_path','prior_source_sha256','candidate_source_sha256','review_scope','exact_candidate_evidence_paths','reviewer_assertion_adequacy','reviewer_runtime_applicability_and_evidence','reviewer_heap_applicability_and_evidence','reviewer_disposition','reviewer_rationale']
 reports_by_token={}
 for item in selected:reports_by_token.setdefault(item['match_token'],[]).append(item['path'])
 row_tokens={
@@ -127,7 +135,12 @@ for uid in sorted(focused):
  except subprocess.CalledProcessError:new_hash=''
  tokens=row_tokens.get(uid,[])
  reportpaths=sorted({p for t in tokens for p in reports_by_token.get(t,[])})
- focus_rows.append({'candidate_commit':CANDIDATE,'candidate_tree':TREE,'capture_run_id':RUN,'usage_id':uid,'prior_9972_disposition':prior['reviewer_disposition'],'candidate_source_path':path,'prior_source_sha256':prior['candidate_source_sha256'],'candidate_source_sha256':new_hash,'review_scope':FOCUS.get(uid,'Candidate source hash changed since 9972; reassess the exact current source and report mapping.'),'candidate_capture_reports':';'.join(reportpaths) if reportpaths else 'No matching exact-candidate XML in the retained 43aa capture; keep runtime disposition Unresolved unless separately verified.' ,**{x:'' for x in REVIEW_FIELDS}})
+ evidence_note='Canonical capture reports: '+(';'.join(reportpaths) if reportpaths else 'none for this mapping')
+ if not reportpaths and uid in {'U-VAULT-PASSWORD-DETAIL-RENDER-001','U-VAULT-CARD-DETAIL-RENDER-001','U-VAULT-NOTE-DETAIL-RENDER-001'} and supplement_manifest:
+  evidence_note='Separate exact-candidate supplement (not part of canonical coverage capture): supplemental-vault-detail-api35/SensitiveDetailScreenDisposalTest.xml; supplemental-vault-detail-api35/evidence-manifest.json'
+ elif not reportpaths:
+  evidence_note='No matching exact-candidate XML in the retained 43aa capture; keep runtime disposition Unresolved unless separately verified.'
+ focus_rows.append({'candidate_commit':CANDIDATE,'candidate_tree':TREE,'capture_run_id':RUN,'usage_id':uid,'prior_9972_disposition':prior['reviewer_disposition'],'candidate_source_path':path,'prior_source_sha256':prior['candidate_source_sha256'],'candidate_source_sha256':new_hash,'review_scope':FOCUS.get(uid,'Candidate source hash changed since 9972; reassess the exact current source and report mapping.'),'exact_candidate_evidence_paths':evidence_note ,**{x:'' for x in REVIEW_FIELDS}})
 writecsv(P/'reassessment-template.csv',focus_fields,focus_rows)
 carry_fields=['usage_id','prior_9972_disposition','prior_source_path','prior_source_sha256','candidate43aa_source_status','candidate43aa_source_sha256','reviewer_carry_forward_decision','reviewer_rationale']
 carry=[]
@@ -163,7 +176,7 @@ for path in delta:
  try: new=git('show',f'{CANDIDATE}:{path}',raw=True);newsha=sha(new)
  except subprocess.CalledProcessError:newsha='ABSENT'
  source_changed.append({'path':path,'prior_sha256':oldsha,'candidate_sha256':newsha})
-binding={'schema':'ChimaliT168CandidateReviewFollowupV1','prior_candidate_commit':PRIOR,'candidate_commit':CANDIDATE,'candidate_tree':TREE,'capture_run_id':RUN,'capture_manifest_sha256':sha((P/'capture-manifest.json').read_bytes()),'comparison_decision_sha256':sha((P/'comparison-only-decision.json').read_bytes()),'comparison_decision_md_sha256':sha((P/'comparison-only-decision.md').read_bytes()),'capture_summary_sha256':sha((P/'capture-summary.md').read_bytes()),'target_commit':manifest['git']['target_commit'],'accepted_baseline_run_id':'5826020c-430c-4dc2-82cd-3bee8014a5ae','baseline_provenance':'TransformedTargetComparison','comparison_only':True,'comparison_result':decision['comparison_result'],'promotion_eligible':decision['promotion_eligible'],'publication':decision['decisions']['publication'],'integration':decision['decisions']['integration'],'removed_module_proof_sha256':sha((P/'removed-module-proof.json').read_bytes()),'removed_module':':core:bluetooth / RemovedFromCandidate','non_document_delta':delta,'changed_source_count':len(delta),'changed_source_hashes':source_changed,'main_review_rows':len(prior_main),'main_rows_reassess':len(focus_rows),'main_rows_carry_forward_proposed':len(carry),'removed_rows_carry_forward_proposed':len(rem),'focused_rows':sorted(focused),'reports':selected,'missing_report_tokens':missing,'prior_review_response_hashes_verified':True,'prior_full_packet_current_workspace_verifier':'One process-restart supplement currently reports a local ignored app APK hash mismatch; reviewer response hashes themselves match.'}
+binding={'schema':'ChimaliT168CandidateReviewFollowupV1','prior_candidate_commit':PRIOR,'candidate_commit':CANDIDATE,'candidate_tree':TREE,'capture_run_id':RUN,'capture_manifest_sha256':sha((P/'capture-manifest.json').read_bytes()),'comparison_decision_sha256':sha((P/'comparison-only-decision.json').read_bytes()),'comparison_decision_md_sha256':sha((P/'comparison-only-decision.md').read_bytes()),'capture_summary_sha256':sha((P/'capture-summary.md').read_bytes()),'target_commit':manifest['git']['target_commit'],'accepted_baseline_run_id':'5826020c-430c-4dc2-82cd-3bee8014a5ae','baseline_provenance':'TransformedTargetComparison','comparison_only':True,'comparison_result':decision['comparison_result'],'promotion_eligible':decision['promotion_eligible'],'publication':decision['decisions']['publication'],'integration':decision['decisions']['integration'],'removed_module_proof_sha256':sha((P/'removed-module-proof.json').read_bytes()),'removed_module':':core:bluetooth / RemovedFromCandidate','non_document_delta':delta,'changed_source_count':len(delta),'changed_source_hashes':source_changed,'main_review_rows':len(prior_main),'main_rows_reassess':len(focus_rows),'main_rows_carry_forward_proposed':len(carry),'removed_rows_carry_forward_proposed':len(rem),'focused_rows':sorted(focused),'reports':selected,'missing_from_capture_tokens':missing,'supplemental_reports':[{'path':'supplemental-vault-detail-api35/evidence-manifest.json','sha256':sha(supplement_manifest_path.read_bytes()),'supplement_id':supplement_manifest['supplement_id'],'test_class':supplement_manifest['test_class'],'counts':supplement_manifest['report']['counts']} ] if supplement_manifest else [],'prior_review_response_hashes_verified':True,'prior_full_packet_current_workspace_verifier':'One process-restart supplement currently reports a local ignored app APK hash mismatch; reviewer response artifact hashes match their checksum manifest.'}
 (P/'candidate-binding.json').write_text(json.dumps(binding,indent=2)+'\n',encoding='utf-8')
 patchsha=sha(patch);binding['source_delta_patch_sha256']=patchsha
 (P/'candidate-binding.json').write_text(json.dumps(binding,indent=2)+'\n',encoding='utf-8')

@@ -1,0 +1,9 @@
+Command: .\gradlew.bat --no-daemon --console=plain :feature:vault:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest -Pandroid.injected.device.serial=emulator-5554
+Candidate commit: 43aa3a965b52057f4b89d10d092785c314a3c180
+Candidate tree: 285b69ea6f8b88d1d412057e5ca4cb12207ce085
+ADB serial: emulator-5554
+Device model: Android ATD built for x86_64
+Device product: sdk_slim_x86_64
+Android API: 35
+Synthetic fixtures only: true
+Start UTC: 2026-12-09T04:27:27.6167477Z

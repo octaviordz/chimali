@@ -16,7 +16,7 @@ Review the exact candidate, capture, and decision in `candidate-binding.json`. T
 - This is comparison-only against transformed target `f1fd56baf8641cea99edc7fafa8725fdda21044c`, tested tree `8830363360905650fdf8206b1e5f30a6b8a4d62c`, AGP 9.5.1. The target is not represented as an unmodified main build.
 - `promotion_eligible` is `false`; publication remains `Pending`; integration is `Unverified`. Do not grant integration or release approval.
 - The `:core:bluetooth` proof records `RemovedFromCandidate` and preserves target counts; it does not waive the fail-closed missing/unmapped module rules.
-- The 43aa capture does not contain an exact-candidate `SensitiveDetailScreenDisposalTest` report. Keep the three related UI rows unresolved unless separately bound evidence is reviewed.
+- The canonical 43aa capture does not contain a `SensitiveDetailScreenDisposalTest` report. A separate exact-candidate API 35 ATD supplement is included under `supplemental-vault-detail-api35/`; it reports 6/6 synthetic disposal/replacement cases passing. Treat it as a separate debug instrumentation run, not canonical coverage, and retain the single-emulator, no-heap/no-provider/no-production-R8 limits.
 - The prior 9972 response hashes match. Its full packet verifier currently fails in this checkout because a local ignored `app/build/outputs/apk/shrunkDebug/app-shrunkDebug.apk` differs from the APK hash recorded by the API 29 process-restart supplement; the instrumentation APK matches. Do not change the sealed response to hide this discrepancy.
 
 T168 remains open until this candidate-specific review and all other required gates are complete.
