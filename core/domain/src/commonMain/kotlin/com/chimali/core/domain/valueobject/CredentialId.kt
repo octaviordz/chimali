@@ -29,10 +29,7 @@ value class CredentialId private constructor(
     val encoded: String,
 ) {
     init {
-        require(encoded.isNotBlank()) { "CredentialId cannot be empty" }
-        withDecodedBytes(encoded) { decoded ->
-            require(encodeCanonical(decoded) == encoded) { "CredentialId must use canonical unpadded Base64URL" }
-        }
+        validateCanonicalEncoding(encoded)
     }
 
     /** Canonical unpadded Base64URL form. */
@@ -129,5 +126,73 @@ value class CredentialId private constructor(
 
         private fun encodeCanonical(bytes: ByteArray): String =
             Base64.UrlSafe.withPadding(Base64.PaddingOption.ABSENT).encode(bytes)
+
+        /**
+         * Validates the canonical unpadded Base64URL shape without decoding another credential-ID
+         * byte array. Factory methods already encode or validate the payload; decoding here would
+         * create a temporary raw-ID owner solely to prove canonical form again.
+         */
+        private fun validateCanonicalEncoding(encoded: String) {
+            require(encoded.isNotBlank()) { "CredentialId cannot be empty" }
+            require('=' !in encoded) { "CredentialId must use canonical unpadded Base64URL" }
+
+            val remainder = encoded.length % BASE64URL_QUARTET_SIZE
+            require(remainder != BASE64URL_INVALID_REMAINDER) { "CredentialId must be valid Base64URL" }
+            require(encoded.all { base64UrlValue(it) >= BASE64URL_MIN_VALUE }) {
+                "CredentialId must be valid Base64URL"
+            }
+
+            val decodedSize =
+                (encoded.length / BASE64URL_QUARTET_SIZE) * BASE64URL_BYTES_PER_QUARTET +
+                    when (remainder) {
+                        BASE64URL_ZERO_REMAINDER -> BASE64URL_ZERO_REMAINDER_BYTES
+                        BASE64URL_ONE_BYTE_REMAINDER -> BASE64URL_ONE_BYTE_DECODED_BYTES
+                        else -> BASE64URL_TWO_BYTE_DECODED_BYTES
+                    }
+            require(decodedSize in MIN_CREDENTIAL_ID_BYTES..MAX_CREDENTIAL_ID_BYTES) {
+                "Credential ID must be between $MIN_CREDENTIAL_ID_BYTES and " +
+                    "$MAX_CREDENTIAL_ID_BYTES bytes, got $decodedSize"
+            }
+
+            val finalValue = base64UrlValue(encoded.last())
+            when (remainder) {
+                BASE64URL_ONE_BYTE_REMAINDER ->
+                    require(finalValue and BASE64URL_UNUSED_FOUR_BITS_MASK == 0) {
+                        "CredentialId must use canonical unpadded Base64URL"
+                    }
+
+                BASE64URL_TWO_BYTE_REMAINDER ->
+                    require(finalValue and BASE64URL_UNUSED_TWO_BITS_MASK == 0) {
+                        "CredentialId must use canonical unpadded Base64URL"
+                    }
+            }
+        }
+
+        private fun base64UrlValue(character: Char): Int =
+            when (character) {
+                in 'A'..'Z' -> character.code - 'A'.code
+                in 'a'..'z' -> character.code - 'a'.code + BASE64URL_LOWERCASE_OFFSET
+                in '0'..'9' -> character.code - '0'.code + BASE64URL_DIGIT_OFFSET
+                '-' -> BASE64URL_URLSAFE_PLUS_VALUE
+                '_' -> BASE64URL_URLSAFE_SLASH_VALUE
+                else -> -1
+            }
+
+        private const val BASE64URL_QUARTET_SIZE = 4
+        private const val BASE64URL_BYTES_PER_QUARTET = 3
+        private const val BASE64URL_INVALID_REMAINDER = 1
+        private const val BASE64URL_ZERO_REMAINDER = 0
+        private const val BASE64URL_ONE_BYTE_REMAINDER = 2
+        private const val BASE64URL_TWO_BYTE_REMAINDER = 3
+        private const val BASE64URL_ZERO_REMAINDER_BYTES = 0
+        private const val BASE64URL_ONE_BYTE_DECODED_BYTES = 1
+        private const val BASE64URL_TWO_BYTE_DECODED_BYTES = 2
+        private const val BASE64URL_MIN_VALUE = 0
+        private const val BASE64URL_LOWERCASE_OFFSET = 26
+        private const val BASE64URL_DIGIT_OFFSET = 52
+        private const val BASE64URL_URLSAFE_PLUS_VALUE = 62
+        private const val BASE64URL_URLSAFE_SLASH_VALUE = 63
+        private const val BASE64URL_UNUSED_FOUR_BITS_MASK = 0x0F
+        private const val BASE64URL_UNUSED_TWO_BITS_MASK = 0x03
     }
 }

@@ -9,6 +9,8 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.json.Json
 
 @OptIn(ExperimentalEncodingApi::class)
 class CredentialIdTest {
@@ -69,6 +71,22 @@ class CredentialIdTest {
         assertEquals(fromUnpadded, fromPadded)
         assertEquals(unpadded, fromPadded.encoded)
         assertEquals(16, fromPadded.toByteArray().size)
+    }
+
+    /** @see NFR-SEC-041 and TR-AUTH-031 */
+    @Test
+    fun `serialized credential identifier rejects non-canonical unused base64url bits`() {
+        val oneByteRemainder = CredentialId.fromByteArray(ByteArray(16)).encoded
+        val twoByteRemainder = CredentialId.fromByteArray(ByteArray(17)).encoded
+        val nonCanonicalOneByte = oneByteRemainder.dropLast(1) + "B"
+        val nonCanonicalTwoBytes = twoByteRemainder.dropLast(1) + "B"
+
+        assertFailsWith<IllegalArgumentException> {
+            Json.decodeFromString(CredentialId.serializer(), "\"$nonCanonicalOneByte\"")
+        }
+        assertFailsWith<IllegalArgumentException> {
+            Json.decodeFromString(CredentialId.serializer(), "\"$nonCanonicalTwoBytes\"")
+        }
     }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */

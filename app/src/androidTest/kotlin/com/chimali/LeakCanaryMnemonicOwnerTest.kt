@@ -45,6 +45,7 @@ import com.chimali.feature.vault.internal.vaultModule
 import com.chimali.fido2.data.crypto.WalletMasterSeedProvider
 import com.chimali.fido2.domain.model.AssertionObject
 import com.chimali.fido2.domain.model.PasskeyCredential
+import com.chimali.fido2.domain.model.PublicKeyCredentialDescriptor
 import com.chimali.fido2.domain.repository.CredentialRepository
 import com.chimali.fido2.domain.usecase.DeleteAllCredentialsUseCase
 import com.chimali.fido2.domain.usecase.DeleteCredentialUseCase
@@ -127,15 +128,30 @@ class LeakCanaryMnemonicOwnerTest {
     }
 
     @Test
-    fun assertionObjectClearMemoryErasesSyntheticResponseByteOwners() {
+    fun assertionObjectClearMemoryErasesSyntheticCredentialAndResponseByteOwners() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val sessionId = InstrumentationRegistry.getArguments().getString("sec065HeapRunId")
         val heapAuditSession = sessionId?.let { HeapAuditCaptureSession(context, it) }
         val positiveControl = sessionId?.let { "SEC065_POSITIVE_CONTROL_$it" }
+        val runSuffix = sessionId ?: UUID.randomUUID().toString()
+        val credentialIdMarker = ByteArray(CredentialId.CREDENTIAL_ID_SIZE_BYTES)
+        "I$runSuffix".toByteArray(StandardCharsets.US_ASCII).copyInto(credentialIdMarker)
+        val credentialDescriptor =
+            PublicKeyCredentialDescriptor.create(id = CredentialId.fromByteArray(credentialIdMarker))
         heapAuditPositiveControl = positiveControl
         try {
+            heapAuditSession?.let { session ->
+                session.writeExpectedMarkers(emptyList(), requireNotNull(positiveControl))
+                session.writeBinaryMarker(credentialIdMarker)
+            }
+            credentialIdMarker.fill(0)
             heapAuditSession?.checkpoint("baseline")
-            exerciseSyntheticAssertionObjectCleanup(heapAuditSession, sessionId, positiveControl)
+            exerciseSyntheticAssertionObjectCleanup(
+                heapAuditSession,
+                sessionId,
+                credentialDescriptor,
+                credentialIdMarker,
+            )
             LeakAssertions.assertNoLeaks()
             heapAuditSession?.checkpoint("terminal")
         } finally {
@@ -145,11 +161,12 @@ class LeakCanaryMnemonicOwnerTest {
         }
     }
 
-    /** Captures marker-bearing response arrays only while their AssertionObject owner is active. */
+    /** Captures marker-bearing credential and response arrays only while AssertionObject owns them. */
     private fun exerciseSyntheticAssertionObjectCleanup(
         heapAuditSession: HeapAuditCaptureSession?,
         sessionId: String?,
-        positiveControl: String?,
+        credentialDescriptor: PublicKeyCredentialDescriptor,
+        credentialIdInput: ByteArray,
     ) {
         val runSuffix = sessionId ?: UUID.randomUUID().toString()
         val authDataMarker = ByteArray(37)
@@ -157,18 +174,26 @@ class LeakCanaryMnemonicOwnerTest {
         "A$runSuffix".toByteArray(StandardCharsets.US_ASCII).copyInto(authDataMarker)
         "S$runSuffix".toByteArray(StandardCharsets.US_ASCII).copyInto(signatureMarker)
         heapAuditSession?.let { session ->
-            session.writeExpectedMarkers(emptyList(), requireNotNull(positiveControl))
             session.writeBinaryMarker(authDataMarker)
             session.writeBinaryMarker(signatureMarker)
         }
 
         var assertion: AssertionObject? =
             AssertionObject(
-                credential = null,
+                credential = credentialDescriptor,
                 authData = authDataMarker,
                 signature = signatureMarker,
                 user = null,
             )
+        val credentialIdOwnerField =
+            AssertionObject::class.java.getDeclaredField("credentialIdOwner").apply { isAccessible = true }
+        val credentialIdOwner = credentialIdOwnerField.get(assertion) as ByteArray
+        assertTrue("AssertionObject must own a decoded credential-ID copy", credentialIdInput !== credentialIdOwner)
+        assertTrue(
+            "AssertionObject must store the synthetic credential ID before cleanup",
+            credentialIdOwner.size == CredentialId.CREDENTIAL_ID_SIZE_BYTES &&
+                credentialIdOwner.any { it != 0.toByte() },
+        )
         heapAuditAssertionObjectOwner = assertion
         heapAuditSession?.checkpoint("active")
 
@@ -179,6 +204,10 @@ class LeakCanaryMnemonicOwnerTest {
                 it ==
                     0.toByte()
             },
+        )
+        assertTrue(
+            "AssertionObject must zero its mutable credential-ID owner",
+            credentialIdOwner.all { it == 0.toByte() },
         )
         assertTrue("AssertionObject must zero its mutable signature owner", signatureMarker.all { it == 0.toByte() })
         assertion = null
