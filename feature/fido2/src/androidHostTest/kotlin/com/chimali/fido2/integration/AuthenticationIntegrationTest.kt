@@ -9,8 +9,6 @@ import com.chimali.core.security.api.MasterSeedOwnerKind
 import com.chimali.core.security.api.MasterSeedProvider
 import com.chimali.fido2.domain.model.AssertionObject
 import com.chimali.fido2.domain.model.GetAssertionOptions
-import com.chimali.fido2.domain.model.PasskeyCredential
-import com.chimali.fido2.domain.model.SensitiveCredentialText
 import com.chimali.fido2.domain.model.UserVerificationRequirement
 import com.chimali.fido2.domain.service.BiometricStrength
 import com.chimali.fido2.domain.service.BiometricType
@@ -365,103 +363,6 @@ class AuthenticationIntegrationTest {
             assertTrue(response.isCompleted)
         }
 
-    /** @see NFR-SEC-041 and TR-AUTH-031 */
-    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
-    @ValueSource(strings = ["success", "cancel", "replacement", "teardown"])
-    fun `selected assertion copy is erased without erasing its borrowed CTAP source`(terminal: String) =
-        runTest {
-            val marker = "synthetic-owner.example.com"
-            val sourceOwner = SensitiveCredentialText.copyOf(marker)
-            val sourceOptions =
-                GetAssertionOptions.fromSensitiveRpId(
-                    rpId = sourceOwner,
-                    clientDataHash = ByteArray(HASH_SIZE_32),
-                )
-            val sourceResponse = CompletableDeferred<Outcome<AssertionObject, DomainError>>()
-            var presenterOwner: SensitiveCredentialText? = null
-            var replacementSource: SensitiveCredentialText? = null
-            var replacementOptions: GetAssertionOptions? = null
-
-            try {
-                uiEventBus.dispatch(Fido2UiEvent.AuthenticationRequested(sourceOptions, sourceResponse))
-                advanceUntilIdle()
-
-                val selectedCredential =
-                    PasskeyCredential.createTest(
-                        id = testCredentialIdFromLabel("authentication-owner-selection"),
-                        rpId = RpId("example.com"),
-                        userName = "synthetic-owner",
-                    )
-                viewModel.handleIntent(AuthenticationIntent.SelectCredential(selectedCredential))
-                selectedCredential.eraseSensitiveText()
-                advanceUntilIdle()
-
-                val selectedOptions = retainedPendingOptions(viewModel)
-                presenterOwner = retainedRpIdOwner(selectedOptions)
-                assertTrue(presenterOwner !== sourceOwner)
-                assertOwnerText(sourceOwner, marker)
-                assertOwnerText(presenterOwner, marker)
-
-                when (terminal) {
-                    "success" -> {
-                        coEvery { getAssertionUseCase(any(), true) } coAnswers {
-                            assertOwnerText(retainedRpIdOwner(args[0] as GetAssertionOptions), marker)
-                            Outcome.Success(
-                                AssertionObject.createTest(
-                                    credentialId = testCredentialIdFromLabel("authentication-owner-result"),
-                                    rpId = RpId("example.com"),
-                                ),
-                            )
-                        }
-                        viewModel.handleIntent(AuthenticationIntent.UserVerificationSuccess(promptId = 1L))
-                        advanceUntilIdle()
-                        assertTrue(sourceResponse.isCompleted)
-                    }
-                    "cancel" -> {
-                        viewModel.handleIntent(AuthenticationIntent.CancelAuthentication)
-                        advanceUntilIdle()
-                        assertTrue(sourceResponse.isCompleted)
-                    }
-                    "replacement" -> {
-                        val nextOwner = SensitiveCredentialText.copyOf("replacement.example.com")
-                        val nextOptions =
-                            GetAssertionOptions.fromSensitiveRpId(
-                                rpId = nextOwner,
-                                clientDataHash = ByteArray(HASH_SIZE_32),
-                            )
-                        replacementSource = nextOwner
-                        replacementOptions = nextOptions
-                        viewModel.handleIntent(
-                            AuthenticationIntent.InitAuthentication(nextOptions),
-                        )
-                        advanceUntilIdle()
-                        assertTrue(sourceResponse.isCancelled)
-                    }
-                    "teardown" -> {
-                        ViewModelStore().apply {
-                            put("authentication", viewModel)
-                            clear()
-                        }
-                        advanceUntilIdle()
-                    }
-                }
-
-                assertOwnerErased(presenterOwner)
-                assertOwnerText(sourceOwner, marker)
-                replacementSource?.let { assertOwnerText(it, "replacement.example.com") }
-
-                if (terminal == "replacement") {
-                    viewModel.handleIntent(AuthenticationIntent.CancelAuthentication)
-                    advanceUntilIdle()
-                    replacementSource?.let { assertOwnerText(it, "replacement.example.com") }
-                }
-            } finally {
-                presenterOwner?.erase()
-                replacementOptions?.eraseSensitiveText()
-                sourceOptions.eraseSensitiveText()
-            }
-        }
-
     // ── Cancel ───────────────────────────────────────────────────────────────
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
@@ -811,36 +712,4 @@ class AuthenticationIntegrationTest {
             assertIs<AuthenticationState.AwaitingUserConsent>(viewModel.state.value)
         }
 
-    private fun retainedPendingOptions(viewModel: AuthenticationPromptViewModel): GetAssertionOptions {
-        val field = AuthenticationPromptViewModel::class.java.getDeclaredField("pendingOptions")
-        field.isAccessible = true
-        return requireNotNull(field.get(viewModel) as? GetAssertionOptions)
-    }
-
-    private fun retainedRpIdOwner(options: GetAssertionOptions): SensitiveCredentialText {
-        val field = GetAssertionOptions::class.java.getDeclaredField("rpIdOwner")
-        field.isAccessible = true
-        return requireNotNull(field.get(options) as? SensitiveCredentialText)
-    }
-
-    private fun assertOwnerText(
-        owner: SensitiveCredentialText,
-        expected: String,
-    ) {
-        val actual = owner.copyCharacters()
-        try {
-            assertTrue(actual.contentEquals(expected.toCharArray()))
-        } finally {
-            actual.fill('\u0000')
-        }
-    }
-
-    private fun assertOwnerErased(owner: SensitiveCredentialText) {
-        val actual = owner.copyCharacters()
-        try {
-            assertTrue(actual.all { it == '\u0000' })
-        } finally {
-            actual.fill('\u0000')
-        }
-    }
 }

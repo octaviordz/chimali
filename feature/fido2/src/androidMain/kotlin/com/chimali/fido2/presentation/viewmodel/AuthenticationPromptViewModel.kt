@@ -10,7 +10,6 @@ import com.chimali.core.security.api.MasterSeedOwnerKind
 import com.chimali.core.security.api.MasterSeedProvider
 import com.chimali.fido2.domain.model.AssertionObject
 import com.chimali.fido2.domain.model.GetAssertionOptions
-import com.chimali.fido2.domain.model.PasskeyCredential
 import com.chimali.fido2.domain.model.SensitiveCredentialText
 import com.chimali.fido2.domain.service.UserVerificationService
 import com.chimali.fido2.domain.service.VerificationMethod
@@ -61,10 +60,6 @@ sealed interface AuthenticationIntent {
         val message: String,
     ) : AuthenticationIntent
 
-    data class SelectCredential(
-        val credential: PasskeyCredential,
-    ) : AuthenticationIntent
-
     data object Retry : AuthenticationIntent
 }
 
@@ -84,18 +79,6 @@ sealed interface AuthenticationState {
         fun eraseSensitiveText() {
             rpId.erase()
             rpName.erase()
-        }
-    }
-
-    data class SelectingCredential(
-        val rpId: SensitiveCredentialText,
-        val credentials: List<PasskeyCredential>,
-    ) : AuthenticationState {
-        /** Erases the state-owned RP and credential text owners when the chooser state ends. */
-        @Req("NFR-SEC-041", "TR-AUTH-031")
-        fun eraseSensitiveText() {
-            rpId.erase()
-            credentials.forEach(PasskeyCredential::eraseSensitiveText)
         }
     }
 
@@ -222,7 +205,6 @@ class AuthenticationPromptViewModel(
                 setState(AuthenticationState.Error(intent.message))
                 viewModelScope.launch { emit(AuthenticationEffect.ShowSnackbar(intent.message)) }
             }
-            is AuthenticationIntent.SelectCredential -> onCredentialSelected(intent.credential)
             is AuthenticationIntent.Retry -> retry()
         }
     }
@@ -282,7 +264,6 @@ class AuthenticationPromptViewModel(
             // If the device has no biometric/PIN and UV is not strictly required,
             // we auto-confirm to skip the redundant "Sign in" button click.
             // Note: This only fires if we have 0 (discoverable) or 1 specific credential.
-            // If multiple credentials exist, we must still show SelectingCredential.
             if (availability.getBestAvailableMethod() == VerificationMethod.NONE &&
                 options.userVerification != com.chimali.fido2.domain.model.UserVerificationRequirement.REQUIRED &&
                 (options.allowCredentials?.size ?: 0) <= 1
@@ -294,9 +275,7 @@ class AuthenticationPromptViewModel(
     }
 
     private fun confirmAuthentication() {
-        if (_state.value !is AuthenticationState.AwaitingUserConsent &&
-            _state.value !is AuthenticationState.SelectingCredential
-        ) {
+        if (_state.value !is AuthenticationState.AwaitingUserConsent) {
             return
         }
         val generation = requestGeneration
@@ -321,9 +300,7 @@ class AuthenticationPromptViewModel(
 
     private fun startSystemVerification() {
         val options = pendingOptions ?: return
-        if (_state.value !is AuthenticationState.AwaitingUserConsent &&
-            _state.value !is AuthenticationState.SelectingCredential
-        ) {
+        if (_state.value !is AuthenticationState.AwaitingUserConsent) {
             return
         }
         if (activeVerificationPromptId != null || _state.value == AuthenticationState.Processing) return
@@ -350,21 +327,6 @@ class AuthenticationPromptViewModel(
         }
         activeVerificationPromptId = null
         return true
-    }
-
-    private fun onCredentialSelected(credential: PasskeyCredential) {
-        // Re-run with updated allow-list that only contains selected credential
-        val options = pendingOptions ?: return
-        val filtered =
-            listOf(
-                com.chimali.fido2.domain.model.PublicKeyCredentialDescriptor
-                    .create(id = credential.id),
-            )
-        val filteredOptions = options.copy(allowCredentials = filtered)
-        clearOwnedPendingOptions()
-        pendingOptions = filteredOptions
-        ownsPendingOptions = true
-        confirmAuthentication()
     }
 
     private fun cancel() {
@@ -635,7 +597,6 @@ class AuthenticationPromptViewModel(
     private fun eraseStateSensitiveText(state: AuthenticationState) {
         when (state) {
             is AuthenticationState.AwaitingUserConsent -> state.eraseSensitiveText()
-            is AuthenticationState.SelectingCredential -> state.eraseSensitiveText()
             AuthenticationState.AwaitingUserVerification,
             AuthenticationState.Cancelled,
             AuthenticationState.Idle,

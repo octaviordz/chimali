@@ -50,7 +50,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.chimali.fido2.domain.model.PasskeyCredential
 import com.chimali.fido2.presentation.ui.components.ChimaliButton
 import com.chimali.fido2.presentation.ui.components.ChimaliOutlinedButton
 import com.chimali.fido2.presentation.viewmodel.AuthenticationEffect
@@ -187,7 +186,6 @@ fun AuthenticationPromptScreen(
         state = state,
         onConfirm = { viewModel.handleIntent(AuthenticationIntent.ConfirmAuthentication) },
         onCancel = { viewModel.handleIntent(AuthenticationIntent.CancelAuthentication) },
-        onSelectCredential = { viewModel.handleIntent(AuthenticationIntent.SelectCredential(it)) },
         onRetry = { viewModel.handleIntent(AuthenticationIntent.Retry) },
         onOpenSettings = onOpenSettings,
     )
@@ -198,7 +196,6 @@ internal fun AuthenticationPromptContent(
     state: AuthenticationState,
     onConfirm: () -> Unit,
     onCancel: () -> Unit,
-    onSelectCredential: (PasskeyCredential) -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenSettings: () -> Unit = {},
@@ -293,14 +290,6 @@ internal fun AuthenticationPromptContent(
                             Text("Transport settings")
                         }
                     }
-                }
-
-                is AuthenticationState.SelectingCredential -> {
-                    CredentialSelectionDialog(
-                        credentials = currentState.credentials,
-                        onSelect = onSelectCredential,
-                        onDismiss = onCancel,
-                    )
                 }
 
                 is AuthenticationState.AwaitingUserVerification -> {

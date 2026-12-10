@@ -41,7 +41,6 @@ class TransportSettingsDuringCeremonyTest {
                     state = state,
                     onConfirm = { confirmed = true },
                     onCancel = { cancelled = true },
-                    onSelectCredential = {},
                     onRetry = {},
                     onOpenSettings = { settingsOpened = true },
                 )

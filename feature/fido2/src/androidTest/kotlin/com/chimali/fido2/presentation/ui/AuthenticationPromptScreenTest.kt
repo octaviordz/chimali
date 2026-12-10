@@ -61,7 +61,6 @@ class AuthenticationPromptScreenTest {
                     consentState("https://example.com", "Example", 1),
                 onConfirm = {},
                 onCancel = {},
-                onSelectCredential = {},
                 onRetry = {},
             )
         }
@@ -84,7 +83,6 @@ class AuthenticationPromptScreenTest {
                     consentState("https://example.com", "Example", 3),
                 onConfirm = {},
                 onCancel = {},
-                onSelectCredential = {},
                 onRetry = {},
             )
         }
@@ -101,7 +99,6 @@ class AuthenticationPromptScreenTest {
                 state = AuthenticationState.Processing,
                 onConfirm = {},
                 onCancel = {},
-                onSelectCredential = {},
                 onRetry = {},
             )
         }
@@ -118,7 +115,6 @@ class AuthenticationPromptScreenTest {
                 state = AuthenticationState.Success,
                 onConfirm = {},
                 onCancel = {},
-                onSelectCredential = {},
                 onRetry = {},
             )
         }
@@ -153,7 +149,6 @@ class AuthenticationPromptScreenTest {
                 state = AuthenticationState.Error("Network timeout", isRetryable = true),
                 onConfirm = {},
                 onCancel = {},
-                onSelectCredential = {},
                 onRetry = {},
             )
         }
@@ -185,7 +180,6 @@ class AuthenticationPromptScreenTest {
                 state = AuthenticationState.Error("Fatal error", isRetryable = false),
                 onConfirm = {},
                 onCancel = {},
-                onSelectCredential = {},
                 onRetry = {},
             )
         }
@@ -203,7 +197,6 @@ class AuthenticationPromptScreenTest {
                 state = AuthenticationState.AwaitingUserVerification,
                 onConfirm = {},
                 onCancel = {},
-                onSelectCredential = {},
                 onRetry = {},
             )
         }
