@@ -1,0 +1,7 @@
+API 29 device: 2ac6876
+ANDROID_SERIAL=2ac6876
+.\gradlew.bat :feature:vault:connectedDebugAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.feature.vault.ui.VaultListScreenTest' --no-configuration-cache
+
+API 35 device: emulator-5554
+ANDROID_SERIAL=emulator-5554
+.\gradlew.bat :feature:vault:connectedDebugAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.feature.vault.ui.VaultListScreenTest' --no-configuration-cache

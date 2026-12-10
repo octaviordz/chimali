@@ -32,8 +32,24 @@
     "U-APP-MNEMONIC-LEAK-TEST-001",
     "U-FIDO-ASSERTION-OBJECT-001",
     "U-PREF-PROTO-SEED-001",
-    "U-FIDO-AUTH-PROMPT-STATE-OWNER-001"
+    "U-FIDO-AUTH-PROMPT-STATE-OWNER-001",
+    "U-VAULT-PASSWORD-DETAIL-COPY-001"
   ],
+  "clipboard_password_copy_evidence": {
+    "path": "clipboard-password-copy/",
+    "test_name": "VaultListScreenTest.passwordDetailMarksAndAttemptsForegroundCleanupAfterThirtySeconds",
+    "source_path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/VaultListScreenTest.kt",
+    "source_git_blob": "808d8a08dae79af25f074f73734dabd77e21f642",
+    "source_sha256": "f3135ac9ed354c610ce32e0be4ecc501ca01d988ef4365d3e9ae55281a9eb04d",
+    "report_sha256": {
+      "TEST-API29-Mi-A2.xml": "509e7ad030bf1e3bf6fe62ba56e7ab0bf34ad74991fb5b1ae02177080462c5da",
+      "TEST-API35-ATD.xml": "8b3ad474e4ab473ab8c65e13a096754947b7c06e5706cb4e444f98ee6c89c64b"
+    },
+    "invocation_sha256": "6e5b91a25caa1add59c888d9b9741b5cbf3625fb97e6577ffd9bb96e08f7aa28",
+    "supplement_manifest_sha256": "e8e79ced881ca7486ef14c543a4271bb2884342fb4013b7e9af020d44106b026",
+    "test_apk_sha256": "14b487894e2e4593d5fe13394b7a056f6094c489a7fe7a803fe27a79be8983d2",
+    "scope": "foreground cleanup while app process remains alive; does not establish process-death or force-stop cleanup"
+  },
   "changed_source_snapshots": {
     "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt": "4643eb0ba94f5b46fe3d8ce2c830a6f1ba1b5745ff50582bbbb2c93aaa616fc2",
     "core/common/build.gradle.kts": "1519a5179dce9093fd7d49ebd865213432848927a6f8f9d0243430d4063c629a"

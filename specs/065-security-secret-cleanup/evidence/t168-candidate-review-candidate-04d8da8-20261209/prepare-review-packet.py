@@ -23,6 +23,7 @@ delta = {
     'U-FIDO-ASSERTION-OBJECT-001': 'Added assertion clearMemory byte-owner regression plus separate two-device heap cohort evidence; the heap supplement is bound to source commit 001b16ede1bf031ec7cca9582d42c99a6b5498c8, whose non-document source matches this candidate.',
     'U-PREF-PROTO-SEED-001': 'Added verifyUserPreferencesProtoSchema Gradle task and wired it to :core:common:check; this checks schema agreement only and does not generate/use the .proto serializer.',
     'U-FIDO-AUTH-PROMPT-STATE-OWNER-001': 'Focused source reachability note confirms that the exact candidate declares/renders/cleans SelectingCredential but has no production state constructor; assess whether this makes the mapped owner inapplicable or whether the dead path should be removed. No disposition is assumed.',
+    'U-VAULT-PASSWORD-DETAIL-COPY-001': 'Added exact-candidate foreground clipboard copy/cleanup instrumentation on Mi A2 API 29 and API 35 ATD. The synthetic clip had sensitive metadata, cleanup request was submitted after the 30-second schedule, and the exact marker was absent while the app remained alive; process death, force-stop, clipboard history, and production R8/signing remain open.',
 }
 def git_blob(path):
     try:
@@ -113,6 +114,10 @@ for rel in [
     blob = subprocess.check_output(['git', '-C', str(repo), 'show', f"72d7c2a363a380a006cbf4a086602cdb9892bfe6:{rel}"])
     trusted_harness_hashes[rel] = sha(blob)
 prior_sum = (prior / 't168-independent-review-final-SHA256SUMS.txt').read_text(encoding='utf-8-sig')
+clipboard = root / 'clipboard-password-copy'
+clipboard_source = 'feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/VaultListScreenTest.kt'
+clipboard_source_blob = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', f'{commit}:{clipboard_source}'], text=True).strip()
+clipboard_xmls = {name: sha((clipboard / name).read_bytes()) for name in ['TEST-API29-Mi-A2.xml', 'TEST-API35-ATD.xml']}
 binding = {
     'schema': 'ChimaliT168CandidateReviewPacketV1',
     'candidate_commit': commit,
@@ -143,7 +148,19 @@ binding = {
     'removed_module_proof_sha256': sha(proof_path.read_bytes()),
     'main_rows': main_n,
     'removed_rows': removed_n,
-    'focused_reassessment_ids': ['U-APP-MNEMONIC-LEAK-TEST-001', 'U-FIDO-ASSERTION-OBJECT-001', 'U-PREF-PROTO-SEED-001', 'U-FIDO-AUTH-PROMPT-STATE-OWNER-001'],
+    'focused_reassessment_ids': ['U-APP-MNEMONIC-LEAK-TEST-001', 'U-FIDO-ASSERTION-OBJECT-001', 'U-PREF-PROTO-SEED-001', 'U-FIDO-AUTH-PROMPT-STATE-OWNER-001', 'U-VAULT-PASSWORD-DETAIL-COPY-001'],
+    'clipboard_password_copy_evidence': {
+        'path': 'clipboard-password-copy/',
+        'test_name': 'VaultListScreenTest.passwordDetailMarksAndAttemptsForegroundCleanupAfterThirtySeconds',
+        'source_path': clipboard_source,
+        'source_git_blob': clipboard_source_blob,
+        'source_sha256': sha((clipboard / 'VaultListScreenTest.kt').read_bytes()),
+        'report_sha256': clipboard_xmls,
+        'invocation_sha256': sha((clipboard / 'invocation.txt').read_bytes()),
+        'supplement_manifest_sha256': sha((clipboard / 'SHA256SUMS.txt').read_bytes()),
+        'test_apk_sha256': '14b487894e2e4593d5fe13394b7a056f6094c489a7fe7a803fe27a79be8983d2',
+        'scope': 'foreground cleanup while app process remains alive; does not establish process-death or force-stop cleanup',
+    },
     'changed_source_snapshots': source_hashes,
     'trusted_harness_file_hashes': trusted_harness_hashes,
     'heap_evidence_source_commit': '001b16ede1bf031ec7cca9582d42c99a6b5498c8',

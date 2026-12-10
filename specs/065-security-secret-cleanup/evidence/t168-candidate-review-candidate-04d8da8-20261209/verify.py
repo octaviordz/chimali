@@ -7,6 +7,7 @@ import json
 import pathlib
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 root = pathlib.Path(__file__).resolve().parent
 parser = argparse.ArgumentParser()
@@ -154,15 +155,56 @@ for filename, expected_count in template_specs:
             break
         if filename == 'removed-row-response-template.csv' and row.get('candidate_source_status') != 'StillRemoved':
             errors.append('a legacy removed-source path is not still absent')
-if set(b.get('focused_reassessment_ids', [])) != {'U-APP-MNEMONIC-LEAK-TEST-001', 'U-FIDO-ASSERTION-OBJECT-001', 'U-PREF-PROTO-SEED-001', 'U-FIDO-AUTH-PROMPT-STATE-OWNER-001'}:
+if set(b.get('focused_reassessment_ids', [])) != {'U-APP-MNEMONIC-LEAK-TEST-001', 'U-FIDO-ASSERTION-OBJECT-001', 'U-PREF-PROTO-SEED-001', 'U-FIDO-AUTH-PROMPT-STATE-OWNER-001', 'U-VAULT-PASSWORD-DETAIL-COPY-001'}:
     errors.append('focused reassessment rows do not match the candidate delta')
-if b.get('heap_evidence_source_tree') != '50a6aeec2ba16c0267a7da4f311e927dceae4782' or b.get('main_rows') != 348 or b.get('removed_rows') != 6 or len(b.get('focused_reassessment_ids', [])) != 4:
+if b.get('heap_evidence_source_tree') != '50a6aeec2ba16c0267a7da4f311e927dceae4782' or b.get('main_rows') != 348 or b.get('removed_rows') != 6 or len(b.get('focused_reassessment_ids', [])) != 5:
     errors.append('review row counts or focused reassessment list mismatch')
 
 reachability = root / 'source-snapshot' / 'auth-prompt-selecting-state-reachability.md'
 reachability_text = reachability.read_text(encoding='utf-8') if reachability.exists() else ''
 if b.get('candidate_commit') not in reachability_text or b.get('candidate_tree') not in reachability_text or 'no production constructor' not in reachability_text:
     errors.append('authentication chooser reachability note is missing or not bound to the exact candidate')
+
+clipboard = root / 'clipboard-password-copy'
+clipboard_binding = b.get('clipboard_password_copy_evidence', {})
+clipboard_manifest = clipboard / 'SHA256SUMS.txt'
+if not clipboard_manifest.is_file():
+    errors.append('clipboard supplement checksum manifest is missing')
+else:
+    for line in clipboard_manifest.read_text(encoding='utf-8-sig').splitlines():
+        if not line.strip():
+            continue
+        expected_hash, relative = line.split('  ', 1)
+        path = clipboard / relative
+        if not path.is_file() or digest(path) != expected_hash:
+            errors.append(f'clipboard supplement checksum mismatch: {relative}')
+if clipboard_binding.get('invocation_sha256') != digest(clipboard / 'invocation.txt'):
+    errors.append('clipboard invocation record hash mismatch')
+clipboard_source = clipboard / 'VaultListScreenTest.kt'
+if not clipboard_source.is_file() or digest(clipboard_source) != clipboard_binding.get('source_sha256'):
+    errors.append('clipboard source snapshot hash mismatch')
+else:
+    try:
+        candidate_source = git_blob(b['candidate_commit'], clipboard_binding['source_path'])
+        if hashlib.sha256(candidate_source).hexdigest() != clipboard_binding.get('source_sha256'):
+            errors.append('clipboard source snapshot does not match the exact candidate')
+        candidate_blob = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', f"{b['candidate_commit']}:{clipboard_binding['source_path']}"], text=True).strip()
+        if candidate_blob != clipboard_binding.get('source_git_blob'):
+            errors.append('clipboard source Git blob does not match the exact candidate')
+    except Exception as error:
+        errors.append(f'cannot verify candidate clipboard source: {error}')
+for report in ['TEST-API29-Mi-A2.xml', 'TEST-API35-ATD.xml']:
+    path = clipboard / report
+    try:
+        xml = ET.parse(path).getroot()
+        suite = xml.find('testsuite')
+        names = {x.attrib.get('name') for x in suite.findall('testcase')} if suite is not None else set()
+        if suite is None or int(suite.attrib.get('tests', -1)) != 5 or any(int(suite.attrib.get(k, -1)) != 0 for k in ['failures', 'errors', 'skipped']) or clipboard_binding.get('test_name', '').split('.')[-1] not in names:
+            errors.append(f'clipboard report does not show the expected passing test class: {report}')
+        elif clipboard_binding.get('report_sha256', {}).get(report) != digest(path):
+            errors.append(f'clipboard report digest is not bound in candidate metadata: {report}')
+    except Exception as error:
+        errors.append(f'cannot parse clipboard report {report}: {error}')
 
 # The predecessor response is a separate completed review; verify its own four-file checksum manifest.
 prior = root / 'prior-review-3e971cb'
