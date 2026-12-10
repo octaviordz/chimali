@@ -217,6 +217,29 @@ for line in prior_sum.read_text(encoding='utf-8-sig').splitlines():
     if not path.is_file() or digest(path) != digest_expected:
         errors.append(f'predecessor reviewer artifact mismatch: {name}')
 
+# Candidate-bound clipboard process-termination evidence is independently verified.
+clipboard_termination = root / 'clipboard-process-termination'
+termination_binding = b.get('clipboard_process_termination_evidence', {})
+clipboard_termination_verifier = clipboard_termination / 'verify-clipboard-process-termination.py'
+if not clipboard_termination_verifier.is_file():
+    errors.append('candidate clipboard process-termination verifier is missing')
+else:
+    if termination_binding.get('path') != 'clipboard-process-termination/evidence-manifest.json':
+        errors.append('candidate clipboard process-termination binding path mismatch')
+    elif termination_binding.get('evidence_manifest_sha256') != digest(clipboard_termination / 'evidence-manifest.json'):
+        errors.append('candidate clipboard process-termination evidence manifest hash mismatch')
+    try:
+        result = subprocess.run(
+            [sys.executable, '-B', str(clipboard_termination_verifier), str(repo)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            errors.append('clipboard process-termination evidence failed verification: ' + result.stdout.strip() + result.stderr.strip())
+    except Exception as error:
+        errors.append(f'cannot verify clipboard process-termination evidence: {error}')
+
 if errors:
     print('FAIL: ' + '; '.join(errors))
     sys.exit(1)

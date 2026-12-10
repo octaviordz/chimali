@@ -1,0 +1,368 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/D:/packages/gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Reusing configuration cache.
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :feature:vault:preBuild UP-TO-DATE
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :core:database:preBuild UP-TO-DATE
+> Task :feature:onboarding:preBuild UP-TO-DATE
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :feature:authenticator:preBuild UP-TO-DATE
+> Task :app:preClipboardAuditBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :core:ui:preDebugBuild UP-TO-DATE
+> Task :feature:authenticator:preDebugBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :feature:settings:preDebugBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :core:data:preDebugBuild UP-TO-DATE
+> Task :feature:onboarding:preDebugBuild UP-TO-DATE
+> Task :core:database:preDebugBuild UP-TO-DATE
+> Task :app:mergeClipboardAuditNativeDebugMetadata NO-SOURCE
+> Task :core:common:kmpPartiallyResolvedDependenciesChecker
+> Task :core:security:kmpPartiallyResolvedDependenciesChecker
+> Task :feature:vault:preDebugBuild UP-TO-DATE
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:authenticator:processDebugNavigationResources UP-TO-DATE
+> Task :core:ui:processDebugNavigationResources UP-TO-DATE
+> Task :core:data:generateDebugResources UP-TO-DATE
+> Task :core:data:processDebugNavigationResources UP-TO-DATE
+> Task :feature:vault:processDebugNavigationResources UP-TO-DATE
+> Task :core:database:processDebugNavigationResources UP-TO-DATE
+> Task :core:security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:common:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :core:security:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :core:domain:kmpPartiallyResolvedDependenciesChecker
+> Task :feature:onboarding:processDebugNavigationResources UP-TO-DATE
+> Task :feature:settings:processDebugNavigationResources UP-TO-DATE
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:database:preReleaseBuild UP-TO-DATE
+> Task :core:domain:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :core:ui:preReleaseBuild UP-TO-DATE
+> Task :core:ui:generateDebugResources UP-TO-DATE
+> Task :core:database:generateDebugVaultDatabaseInterface UP-TO-DATE
+> Task :core:database:generateDebugResources UP-TO-DATE
+> Task :core:data:javaPreCompileDebug UP-TO-DATE
+> Task :core:database:javaPreCompileDebug UP-TO-DATE
+> Task :core:ui:javaPreCompileDebug UP-TO-DATE
+> Task :feature:authenticator:javaPreCompileDebug UP-TO-DATE
+> Task :feature:authenticator:generateDebugResources UP-TO-DATE
+> Task :feature:fido2:kmpPartiallyResolvedDependenciesChecker
+> Task :core:database:javaPreCompileRelease UP-TO-DATE
+> Task :feature:fido2:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:database:processReleaseNavigationResources UP-TO-DATE
+> Task :core:ui:generateReleaseResources UP-TO-DATE
+> Task :core:database:generateReleaseResources UP-TO-DATE
+> Task :core:ui:processReleaseNavigationResources UP-TO-DATE
+> Task :core:database:generateReleaseVaultDatabaseInterface UP-TO-DATE
+> Task :core:ui:javaPreCompileRelease UP-TO-DATE
+> Task :feature:fido2:generateComposeResClass SKIPPED
+> Task :feature:fido2:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :feature:onboarding:generateDebugResources UP-TO-DATE
+> Task :feature:fido2:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:settings:generateDebugResources UP-TO-DATE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:onboarding:javaPreCompileDebug UP-TO-DATE
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:generateCommonMainFido2DatabaseInterface UP-TO-DATE
+> Task :feature:settings:javaPreCompileDebug UP-TO-DATE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :feature:vault:generateDebugResources UP-TO-DATE
+> Task :feature:fido2:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :feature:fido2:generateResourceAccessorsForCommonMain SKIPPED
+> Task :feature:fido2:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :app:generateClipboardAuditAssets UP-TO-DATE
+> Task :core:data:generateDebugAssets UP-TO-DATE
+> Task :feature:fido2:copyAndroidMainComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :feature:vault:javaPreCompileDebug UP-TO-DATE
+> Task :core:database:generateDebugAssets UP-TO-DATE
+> Task :core:ui:generateDebugAssets UP-TO-DATE
+> Task :core:ui:mergeDebugAssets UP-TO-DATE
+> Task :core:data:mergeDebugAssets UP-TO-DATE
+> Task :feature:authenticator:generateDebugAssets UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainAssets UP-TO-DATE
+> Task :core:database:mergeDebugAssets UP-TO-DATE
+> Task :feature:settings:packageDebugResources UP-TO-DATE
+> Task :core:data:packageDebugResources UP-TO-DATE
+> Task :feature:authenticator:packageDebugResources UP-TO-DATE
+> Task :core:ui:packageReleaseResources UP-TO-DATE
+> Task :core:ui:packageDebugResources UP-TO-DATE
+> Task :core:database:packageReleaseResources UP-TO-DATE
+> Task :feature:onboarding:packageDebugResources UP-TO-DATE
+> Task :core:database:packageDebugResources UP-TO-DATE
+> Task :feature:authenticator:mergeDebugAssets UP-TO-DATE
+> Task :feature:fido2:mergeAndroidMainAssets UP-TO-DATE
+> Task :feature:onboarding:generateDebugAssets UP-TO-DATE
+> Task :feature:fido2:packageAndroidMainResources UP-TO-DATE
+> Task :feature:onboarding:mergeDebugAssets UP-TO-DATE
+> Task :feature:settings:generateDebugAssets UP-TO-DATE
+> Task :feature:vault:packageDebugResources UP-TO-DATE
+> Task :feature:settings:mergeDebugAssets UP-TO-DATE
+> Task :feature:vault:generateDebugAssets UP-TO-DATE
+> Task :feature:vault:mergeDebugAssets UP-TO-DATE
+> Task :feature:authenticator:parseDebugLocalResources UP-TO-DATE
+> Task :core:data:parseDebugLocalResources UP-TO-DATE
+> Task :core:database:parseDebugLocalResources UP-TO-DATE
+> Task :feature:onboarding:parseDebugLocalResources UP-TO-DATE
+> Task :core:database:parseReleaseLocalResources UP-TO-DATE
+> Task :feature:vault:parseDebugLocalResources UP-TO-DATE
+> Task :core:ui:parseDebugLocalResources UP-TO-DATE
+> Task :core:ui:parseReleaseLocalResources UP-TO-DATE
+> Task :feature:fido2:parseAndroidMainLocalResources UP-TO-DATE
+> Task :feature:settings:parseDebugLocalResources UP-TO-DATE
+> Task :core:ui:generateDebugRFile UP-TO-DATE
+> Task :feature:authenticator:generateDebugRFile UP-TO-DATE
+> Task :feature:vault:generateDebugRFile UP-TO-DATE
+> Task :core:data:generateDebugRFile UP-TO-DATE
+> Task :core:database:generateDebugRFile UP-TO-DATE
+> Task :core:ui:generateReleaseRFile UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainRFile UP-TO-DATE
+> Task :core:database:generateReleaseRFile UP-TO-DATE
+> Task :feature:onboarding:generateDebugRFile UP-TO-DATE
+> Task :feature:settings:generateDebugRFile UP-TO-DATE
+> Task :core:common:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :core:domain:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :core:ui:writeDebugAarMetadata UP-TO-DATE
+> Task :core:data:writeDebugAarMetadata UP-TO-DATE
+> Task :core:database:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:settings:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:onboarding:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:fido2:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :feature:vault:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:authenticator:writeDebugAarMetadata UP-TO-DATE
+> Task :core:security:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :core:data:extractDeepLinksDebug UP-TO-DATE
+> Task :core:database:extractDeepLinksDebug UP-TO-DATE
+> Task :core:common:processAndroidMainManifest UP-TO-DATE
+> Task :core:data:processDebugManifest UP-TO-DATE
+> Task :core:database:processDebugManifest UP-TO-DATE
+> Task :core:domain:processAndroidMainManifest UP-TO-DATE
+> Task :core:ui:extractDeepLinksDebug UP-TO-DATE
+> Task :core:ui:processDebugManifest UP-TO-DATE
+> Task :feature:authenticator:extractDeepLinksDebug UP-TO-DATE
+> Task :core:security:processAndroidMainManifest UP-TO-DATE
+> Task :feature:onboarding:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:fido2:processAndroidMainManifest UP-TO-DATE
+> Task :feature:authenticator:processDebugManifest UP-TO-DATE
+> Task :feature:settings:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:onboarding:processDebugManifest UP-TO-DATE
+> Task :feature:vault:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:settings:processDebugManifest UP-TO-DATE
+> Task :core:database:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:data:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:vault:processDebugManifest UP-TO-DATE
+> Task :core:database:compileDebugLibraryResources UP-TO-DATE
+> Task :core:data:compileDebugLibraryResources UP-TO-DATE
+> Task :core:ui:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:authenticator:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:fido2:mapAndroidMainSourceSetPaths UP-TO-DATE
+> Task :feature:authenticator:compileDebugLibraryResources UP-TO-DATE
+> Task :core:ui:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:fido2:compileAndroidMainLibraryResources UP-TO-DATE
+> Task :feature:onboarding:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:vault:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:settings:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:onboarding:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:vault:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:settings:compileDebugLibraryResources UP-TO-DATE
+> Task :core:common:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :core:data:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:common:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:data:mergeDebugNativeLibs NO-SOURCE
+> Task :core:common:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :core:data:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :core:database:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:domain:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :core:database:mergeDebugNativeLibs NO-SOURCE
+> Task :core:database:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :core:domain:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:domain:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :core:security:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :core:security:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:ui:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:security:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :core:ui:mergeDebugNativeLibs NO-SOURCE
+> Task :core:ui:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :feature:authenticator:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:authenticator:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:fido2:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :feature:authenticator:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :feature:fido2:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :feature:onboarding:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:fido2:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :feature:onboarding:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:settings:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:onboarding:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :feature:settings:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:settings:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :feature:vault:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:vault:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:vault:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :app:desugarClipboardAuditFileDependencies
+> Task :app:generateClipboardAuditResources
+> Task :app:createClipboardAuditCompatibleScreenManifests
+> Task :app:generateClipboardAuditBuildConfig
+> Task :app:preClipboardAuditAndroidTestBuild SKIPPED
+> Task :app:mapClipboardAuditSourceSetPaths
+> Task :app:generateClipboardAuditAndroidTestResources
+> Task :app:javaPreCompileClipboardAudit
+> Task :app:processClipboardAuditAndroidTestNavigationResources
+> Task :app:extractDeepLinksClipboardAudit
+> Task :app:writeClipboardAuditSigningConfigVersions
+> Task :app:generateClipboardAuditAndroidTestAssets UP-TO-DATE
+> Task :app:javaPreCompileClipboardAuditAndroidTest
+> Task :app:mergeClipboardAuditJniLibFolders
+> Task :app:packageClipboardAuditAndroidTestResources
+> Task :core:common:kspAndroidMain UP-TO-DATE
+> Task :app:writeClipboardAuditAppMetadata
+> Task :app:packageClipboardAuditResources
+> Task :app:parseClipboardAuditAndroidTestLocalResources
+> Task :app:desugarClipboardAuditAndroidTestFileDependencies
+> Task :app:validateSigningClipboardAudit
+> Task :app:mapClipboardAuditAndroidTestSourceSetPaths
+> Task :app:compileClipboardAuditAndroidTestNavigationResources
+> Task :app:generateClipboardAuditAndroidTestRFile
+> Task :app:mergeClipboardAuditAndroidTestJniLibFolders
+> Task :app:validateSigningClipboardAuditAndroidTest
+> Task :app:writeClipboardAuditAndroidTestSigningConfigVersions
+> Task :core:common:compileAndroidMain UP-TO-DATE
+> Task :core:common:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :app:mergeClipboardAuditAssets
+> Task :core:domain:kspAndroidMain UP-TO-DATE
+> Task :app:mergeClipboardAuditAndroidTestAssets
+> Task :core:security:kspAndroidMain UP-TO-DATE
+> Task :app:checkClipboardAuditAndroidTestAarMetadata
+> Task :app:checkClipboardAuditAarMetadata
+> Task :core:common:compressAndroidMainJavaRes UP-TO-DATE
+> Task :app:processClipboardAuditNavigationResources
+> Task :app:compressClipboardAuditAssets
+> Task :app:compileClipboardAuditNavigationResources
+> Task :core:common:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :app:compressClipboardAuditAndroidTestAssets
+> Task :core:domain:compileAndroidMain UP-TO-DATE
+> Task :core:domain:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:domain:compressAndroidMainJavaRes UP-TO-DATE
+> Task :app:checkClipboardAuditAndroidTestDuplicateClasses
+> Task :core:ui:compileDebugKotlin UP-TO-DATE
+> Task :core:ui:compileReleaseKotlin UP-TO-DATE
+> Task :core:domain:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :core:ui:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:ui:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:ui:compressDebugJavaRes UP-TO-DATE
+> Task :core:ui:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:security:compileAndroidMain UP-TO-DATE
+> Task :core:ui:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :core:security:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:security:compressAndroidMainJavaRes UP-TO-DATE
+> Task :app:parseClipboardAuditLocalResources
+> Task :feature:authenticator:compileDebugKotlin NO-SOURCE
+> Task :feature:authenticator:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:authenticator:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:authenticator:compressDebugJavaRes NO-SOURCE
+> Task :feature:authenticator:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :core:security:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :core:ui:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :core:database:compileReleaseKotlin UP-TO-DATE
+> Task :core:database:compileDebugKotlin UP-TO-DATE
+> Task :core:database:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:database:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:database:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :core:database:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:generateClipboardAuditRFile
+> Task :app:checkClipboardAuditDuplicateClasses
+> Task :core:database:compressDebugJavaRes UP-TO-DATE
+> Task :feature:onboarding:compileDebugKotlin UP-TO-DATE
+> Task :core:database:bundleLibRuntimeToDirDebug UP-TO-DATE
+
+> Task :app:mergeClipboardAuditAndroidTestManifest
+D:\temp\chimali-t168-candidate-5f1679b\app\src\androidTestClipboardAudit\AndroidManifest.xml:6:9-8:35 Warning:
+	provider#leakcanary.internal.LeakCanaryFileProvider was tagged at AndroidManifest.xml:6 to remove other declarations but no other declaration present
+
+> Task :feature:onboarding:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:onboarding:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:onboarding:compressDebugJavaRes UP-TO-DATE
+> Task :feature:settings:compileDebugKotlin UP-TO-DATE
+> Task :feature:onboarding:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :feature:settings:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:settings:compressDebugJavaRes UP-TO-DATE
+> Task :feature:settings:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:processClipboardAuditAndroidTestManifest
+> Task :feature:settings:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :app:generateClipboardAuditAndroidTestBuildConfig
+> Task :app:mergeClipboardAuditNativeLibs
+> Task :app:mergeClipboardAuditAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripClipboardAuditAndroidTestDebugSymbols NO-SOURCE
+> Task :core:data:compileDebugKotlin UP-TO-DATE
+> Task :core:data:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:data:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:data:compressDebugJavaRes UP-TO-DATE
+> Task :feature:fido2:kspAndroidMain UP-TO-DATE
+> Task :core:data:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :app:processClipboardAuditMainManifest
+> Task :feature:vault:kspDebugKotlin UP-TO-DATE
+> Task :feature:vault:compileDebugKotlin UP-TO-DATE
+> Task :feature:vault:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:vault:compressDebugJavaRes UP-TO-DATE
+> Task :feature:vault:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:vault:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :feature:fido2:compileAndroidMain UP-TO-DATE
+> Task :feature:fido2:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :feature:fido2:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+
+> Task :app:stripClipboardAuditDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libsqlitejdbc.so, libsurface_util_jni.so. Run with --info option to learn more.
+
+> Task :feature:fido2:compressAndroidMainJavaRes UP-TO-DATE
+> Task :app:mergeLibDexClipboardAuditAndroidTest
+> Task :app:generateClipboardAuditGlobalSynthetics
+> Task :app:generateClipboardAuditAndroidTestGlobalSynthetics
+> Task :app:mergeLibDexClipboardAudit
+> Task :app:processClipboardAuditManifest
+> Task :app:processClipboardAuditManifestForPackage
+> Task :app:mergeClipboardAuditAndroidTestResources
+> Task :app:mergeExtDexClipboardAuditAndroidTest
+> Task :app:mergeClipboardAuditResources
+> Task :app:processClipboardAuditAndroidTestResources
+> Task :app:processClipboardAuditResources
+> Task :app:mergeExtDexClipboardAudit
+> Task :app:compileClipboardAuditKotlin
+> Task :app:compressClipboardAuditJavaRes
+> Task :app:mergeClipboardAuditJavaResource
+> Task :app:compileClipboardAuditJavaWithJavac
+> Task :app:bundleClipboardAuditClassesToCompileJar
+> Task :app:dexBuilderClipboardAudit
+> Task :app:mergeProjectDexClipboardAudit
+> Task :app:packageClipboardAudit
+> Task :app:assembleClipboardAudit
+> Task :app:createClipboardAuditApkListingFileRedirect
+
+> Task :app:compileClipboardAuditAndroidTestKotlin
+w: file:///D:/temp/chimali-t168-candidate-5f1679b/app/src/androidTest/kotlin/com/chimali/StartupTest.kt:16:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/chimali-t168-candidate-5f1679b/app/src/androidTest/kotlin/com/chimali/navigation/AppShellWithOverlayTest.kt:26:23 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+
+> Task :app:compressClipboardAuditAndroidTestJavaRes
+> Task :app:mergeClipboardAuditAndroidTestJavaResource
+> Task :app:compileClipboardAuditAndroidTestJavaWithJavac
+> Task :app:dexBuilderClipboardAuditAndroidTest
+> Task :app:mergeProjectDexClipboardAuditAndroidTest
+> Task :app:packageClipboardAuditAndroidTest
+> Task :app:assembleClipboardAuditAndroidTest
+> Task :app:createClipboardAuditAndroidTestApkListingFileRedirect
+
+BUILD SUCCESSFUL in 31s
+266 actionable tasks: 75 executed, 191 up-to-date
+Configuration cache entry reused.

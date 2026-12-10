@@ -92,5 +92,14 @@
     "overall": "Pending",
     "carry_forward_only": true
   },
-  "reviewer_cells": "blank; all current dispositions pending"
+  "reviewer_cells": "blank; all current dispositions pending",
+  "clipboard_process_termination_evidence": {
+    "path": "clipboard-process-termination/evidence-manifest.json",
+    "evidence_manifest_sha256": "3fff42d084760da985c4370140f1a4acba23ac185a954680d95170c97ea2f263",
+    "successful_runs": [
+      "t168-04d8-api29-process-term-20261209",
+      "t168-04d8-api35-process-term-repeat-20261209"
+    ],
+    "retained_unverified_attempt": "t168-04d8-api35-process-term-20261209"
+  }
 }

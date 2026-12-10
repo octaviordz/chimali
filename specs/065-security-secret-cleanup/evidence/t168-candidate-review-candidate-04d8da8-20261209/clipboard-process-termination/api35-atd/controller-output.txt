@@ -1,0 +1,1 @@
+{"status":"Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)","artifact":"D:\\temp\\t168-process-term-04d8da8-20261210\\api35-atd\\clipboard-observation-t168-04d8-api35-process-term-repeat-20261209.json","sha256":"489b6e3f99c83f2402fd453c4d7fadcc521d8027e4ba8f33dff564a0fc0b3d91"}

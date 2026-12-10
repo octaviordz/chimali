@@ -1,0 +1,80 @@
+{
+  "schema": "ChimaliT168ClipboardProcessTerminationSupplementV1",
+  "candidate_commit": "04d8da83f8b0fe5854ea9eb9bf93cceea9ff84bf",
+  "candidate_tree": "352ced6849e82b23fd249aeead9c57118f5032c5",
+  "capture_run_id": "33ff796a-e459-4e19-a067-7d12e19cf93f",
+  "build_commit": "fec8aed2ef8b8400dc03e39bde5fffadd65787d3",
+  "build_tree": "aaad1b85bd48b0a6e5e357a3e1e4506bdf0bdb36",
+  "build_delta_outside_specs": [],
+  "build_command": ".\\gradlew.bat --no-daemon --console=plain -PchimaliClipboardAudit=true :app:assembleClipboardAudit :app:assembleClipboardAuditAndroidTest",
+  "build_log_sha256": "641f4f3b6409b162af9c2177b49661792f49dfdf749fe9eeab6727318f5155a2",
+  "target_apk_sha256": "697d6a2a0a93b24692217a2c3cd45863884611ed36bbf09d0d6f2b3870a8759b",
+  "target_apk_bytes": 124582247,
+  "observer_apk_sha256": "bbe96218465c98c4bfdf65f3a99f71f7adad8d15743c84d6a3156c7dbbb2c0a3",
+  "observer_apk_bytes": 4212154,
+  "merged_manifest_sha256": {
+    "clipboardAudit-main-merged-manifest.xml": "60d084aa72e293184ad5d922c1e270d12fd9d80c6828a4f3770952ce630c4213",
+    "clipboardAudit-androidTest-merged-manifest.xml": "c013392bfbbcb87960f2f73d07ed31fa115e5f87cc637d6c8f6c6635b43b68d2"
+  },
+  "candidate_sources": {
+    "app/build.gradle.kts": {
+      "git_blob": "38a76c02a1a6a4e79798972c8cdceecf9cb38a74",
+      "sha256": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8"
+    },
+    "app/src/clipboardAudit/AndroidManifest.xml": {
+      "git_blob": "0155b2b348ae4601dfa88d41fa3c31e78b115491",
+      "sha256": "2d8b803a2bea0f98c3f92cc5a2505683df655a3a9c960170ef170087c5bf47a0"
+    },
+    "app/src/clipboardAudit/java/com/chimali/security/ClipboardTargetCopyActivity.kt": {
+      "git_blob": "d86ae3b271c836f5fd4aa2b2261d5f981c16c56a",
+      "sha256": "069d80cabe960d3d7c5db795bfd74e4138291169eb0231899c562ddb25d0ee66"
+    },
+    "app/src/androidTestClipboardAudit/AndroidManifest.xml": {
+      "git_blob": "b1e3e1f0f5932deab2b8ef90bf33bf024ca15bcf",
+      "sha256": "d1b2b16bbfe977230f4a86f3e7546a6a2c07a5b17fe52cc5742ced6f15235a50"
+    },
+    "app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java": {
+      "git_blob": "90c13a697a1af8c091a2ddaecd423726f4d90597",
+      "sha256": "acd092ba8fb10c85044f437af9315ee51908e06f0b82c687f27f67b2ac4af699"
+    },
+    "app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt": {
+      "git_blob": "39ce7bec97884b113f0125e46a5a78ea3b23e5d8",
+      "sha256": "28ee68d4e452171803b50b4a68357279c2f1a9a13409514bb43e652763a877f2"
+    },
+    "tools/security/run-clipboard-observation.ps1": {
+      "git_blob": "5f8d9eab11819446717d85a236a454cfc74a6f2a",
+      "sha256": "4ecc99055baac26a1bfa4b0d6ae3ec45ac394691a8c3d3603e10e895a6e5dd7f"
+    },
+    "tools/security/clipboard-observation-classification.ps1": {
+      "git_blob": "287cdb2957e72f7774c9d6ad41a330a488d672e2",
+      "sha256": "0a900a0bd1e71dab5cfc9bfdc9f12ce7e3e77baf7b6f8e9ebcec7d032f393c7f"
+    },
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "git_blob": "7e7d24f6f29f0b86e10a92b8660106d628b9c3aa",
+      "sha256": "10af740d6d50f4c4294ae3e3c2e593dbf9b5a03bf25ed0a955155ade7a1bc387"
+    }
+  },
+  "observations": {
+    "api29-mi-a2": {
+      "run_id": "t168-04d8-api29-process-term-20261209",
+      "json": "api29-mi-a2/clipboard-observation-t168-04d8-api29-process-term-20261209.json",
+      "serial": "2ac6876",
+      "api": 29,
+      "model": "Mi A2"
+    },
+    "api35-atd": {
+      "run_id": "t168-04d8-api35-process-term-repeat-20261209",
+      "json": "api35-atd/clipboard-observation-t168-04d8-api35-process-term-repeat-20261209.json",
+      "serial": "emulator-5554",
+      "api": 35,
+      "model": "Android ATD built for x86_64"
+    }
+  },
+  "api35_unconfirmed_attempt": {
+    "run_id": "t168-04d8-api35-process-term-20261209",
+    "json": "attempts/api35-am-kill-not-confirmed/observation.json",
+    "status": "Unverified",
+    "failure_code": "TargetProcessTerminationFailed"
+  },
+  "collector_execution_mode_caveat": "The collector serializes all non-synthetic adb executions as physical-device. The API 35 device identity artifacts explicitly identify an Android Test ATD emulator; rely on those fields, not executionMode, for device type."
+}

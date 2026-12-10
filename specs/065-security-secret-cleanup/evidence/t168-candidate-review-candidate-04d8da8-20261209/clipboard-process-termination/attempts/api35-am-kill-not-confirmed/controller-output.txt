@@ -1,0 +1,1 @@
+{"status":"Unverified (controller or observation failure)","artifact":"D:\\temp\\t168-process-term-04d8da8-20261210\\api35-atd\\clipboard-observation-t168-04d8-api35-process-term-20261209.json","sha256":"fec9d5c8830926ac61ca48b4de6317e36eb328ff81c21dd4ccda3cda57e8d788"}
