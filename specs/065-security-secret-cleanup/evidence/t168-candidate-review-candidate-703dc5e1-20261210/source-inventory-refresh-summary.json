@@ -1,0 +1,18 @@
+{
+  "candidate_commit": "703dc5e15aa780c0badae3d9ca947f819b348b07",
+  "candidate_tree": "d0b8bf74853fafe0738914872dfbd56e637161af",
+  "historical_inventory_identity": {
+    "commit": "e4c64e947bc9d06740c30068d764570d536a2a39",
+    "tree": "a8acf6c59230d2a6e69de89d35aaba65d08acabc"
+  },
+  "candidate_files": 747,
+  "active_usages": 630,
+  "removed_paths": 7,
+  "removed_usage_records": 7,
+  "new_or_unmapped_files": 24,
+  "rebound_changed_hashes": 115,
+  "candidate_review": "Pending",
+  "canonical_inventory_modified": false,
+  "output": "specs\\065-security-secret-cleanup\\evidence\\t168-candidate-review-candidate-703dc5e1-20261210\\candidate-source-inventory.json",
+  "source_inventory_review_template": "specs\\065-security-secret-cleanup\\evidence\\t168-candidate-review-candidate-703dc5e1-20261210\\source-inventory-review-template.csv"
+}

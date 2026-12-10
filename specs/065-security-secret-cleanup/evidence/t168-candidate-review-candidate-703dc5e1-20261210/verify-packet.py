@@ -59,6 +59,26 @@ def main() -> None:
     if sha(ROOT / "candidate-run" / "removed-module-proof.json") != binding["removed_module_proof_sha256"]:
         fail("removed-module proof digest mismatch")
 
+    inventory = ROOT / "candidate-source-inventory.json"
+    inventory_summary = ROOT / "source-inventory-refresh-summary.json"
+    inventory_review_template = ROOT / "source-inventory-review-template.csv"
+    if sha(inventory) != binding.get("candidate_source_inventory_sha256"):
+        fail("candidate source inventory digest mismatch")
+    if sha(inventory_summary) != binding.get("candidate_source_inventory_summary_sha256"):
+        fail("candidate source inventory summary digest mismatch")
+    if sha(inventory_review_template) != binding.get("source_inventory_review_template_sha256"):
+        fail("source inventory review template digest mismatch")
+    inventory_counts = json.loads(inventory_summary.read_text(encoding="utf-8"))
+    expected_counts = {key: inventory_counts[key] for key in ("candidate_files", "active_usages", "removed_paths", "removed_usage_records", "new_or_unmapped_files", "rebound_changed_hashes")}
+    if binding.get("candidate_source_inventory_counts") != expected_counts:
+        fail("candidate source inventory counts do not match the bound summary")
+    inventory_verification = subprocess.run(
+        [sys.executable, "-B", str(ROOT / "verify-source-inventory.py"), "--repository", str(repo)],
+        check=False,
+    )
+    if inventory_verification.returncode:
+        fail("candidate source inventory verification failed")
+
     target_root = (ROOT / binding["accepted_target_reference"]).resolve()
     target_index = json.loads((target_root / "baselines" / "current.json").read_text(encoding="utf-8-sig"))
     if target_index["target_commit"] != binding["target_commit"] or target_index["provenance"] != "TransformedTargetComparison":
@@ -74,7 +94,7 @@ def main() -> None:
             for field in ("reviewer_assertion_adequacy", "reviewer_runtime_applicability_and_evidence", "reviewer_heap_applicability_and_evidence", "reviewer_disposition", "reviewer_rationale", "reviewer_carry_forward_decision"):
                 if row.get(field, ""):
                     fail(f"reviewer field must remain blank before review: {name}/{field}")
-    print(f"PASS: {checked} checksummed files; candidate, run, assessment, target, removal proof, and blank review templates are bound.")
+    print(f"PASS: {checked} checksummed files; candidate, run, assessment, target, removal proof, candidate inventory, and blank review templates are bound.")
 
 
 if __name__ == "__main__":

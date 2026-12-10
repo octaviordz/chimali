@@ -12,9 +12,17 @@
 
 ## Reviewer response requested
 
-Review all 348 owner rows in `review-response-template.csv` and all 6 removed-path rows in `removed-row-response-template.csv`. Complete the five reviewer columns for every row. For each predecessor disposition, explicitly accept or reject carry-forward after checking the cited evidence against this exact candidate. The predecessor review files under `prior-review-3e971cb/` are context only; no outcome transfers automatically.
+Review all 348 owner rows in `review-response-template.csv`, all 6 removed-path rows in `removed-row-response-template.csv`, and all 24 candidate inventory additions in `source-inventory-review-template.csv`. Complete the reviewer fields for every row. For each predecessor disposition, explicitly accept or reject carry-forward after checking the cited evidence against this exact candidate. The predecessor review files under `prior-review-3e971cb/` are context only; no outcome transfers automatically.
 
 Focus the source changes listed in `candidate-source-delta.patch`, including removal of the dead authentication chooser (`AuthenticationState.SelectingCredential`, its prompt-screen branch, and `CredentialSelectionDialog`) and clipboard observer test hardening. The active credential-management selection flow is separate and remains in scope. Assess whether prior focused runtime/heap supplements still apply to the exact current source. Identify any row needing new exact-candidate evidence as Unresolved; do not infer runtime, heap or production R8 behavior from host tests or source changes.
+
+## Candidate-bound source inventory
+
+`candidate-source-inventory.json` is a hash-bound snapshot for this exact candidate; it preserves the canonical inventory's historical identity and does not modify that file. It records 747 candidate source/configuration paths and 630 active historical usage records. The snapshot explicitly lists 7 removed paths with 7 associated usage records awaiting candidate-specific disposition, and 24 newly tracked or previously unmapped files whose owner/classification rows remain Open. It also records 115 source hashes that differ from the historical inventory. `source-inventory-review-template.csv` asks for independent mapping/disposition of all 24 unmapped additions. Run `verify-source-inventory.py --repository <candidate-checkout>` to confirm the candidate tree, complete tracked-source path set, removals, module list, and every Git blob digest.
+
+Reassess `U-PREF-PROTO-SEED-001` against the exact candidate. Unlike the predecessor review's statement that the schema was unwired, candidate 703 includes `verifyUserPreferencesProtoSchema` in `check`. The `.proto` is a checked language-neutral contract, not a generated runtime serializer; DataStore snapshots, migration copies, heap/WAL/media erasure, and production R8 remain separate questions. The corrected inventory records this distinction without pre-judging the reviewer disposition.
+
+The 24 unmapped additions and 7 removed-path records are deliberately not auto-accepted. Their inclusion makes the candidate inventory more complete while leaving owner mapping and independent dispositions pending.
 
 ## Candidate-specific clipboard process-termination evidence
 
@@ -22,7 +30,7 @@ Focus the source changes listed in `candidate-source-delta.patch`, including rem
 
 ## Limits to retain
 
-This result is a comparison-only result against a transformed AGP 9.5.1 target. It is not ordinary integration or release acceptance. Hosted integration, production signing/R8, live Bluetooth HID ceremony, untested OEM/runtime destinations, remaining sensitive-data runtime/heap applicability, and the collector cleanup warning remain separately reviewable/unverified. Raw HPROFs remain in the previously disclosed restricted location and are not included here.
+This result is a comparison-only result against a transformed AGP 9.5.1 target. It is not ordinary integration or release acceptance. The inventory refresh is structural and hash-bound; it does not itself complete the 24 unmapped owner assessments or any independent review. Hosted integration, production signing/R8, live Bluetooth HID ceremony, untested OEM/runtime destinations, remaining sensitive-data runtime/heap applicability, and the collector cleanup warning remain separately reviewable/unverified. Raw HPROFs remain in the previously disclosed restricted location and are not included here.
 
 ## Integrity
 
