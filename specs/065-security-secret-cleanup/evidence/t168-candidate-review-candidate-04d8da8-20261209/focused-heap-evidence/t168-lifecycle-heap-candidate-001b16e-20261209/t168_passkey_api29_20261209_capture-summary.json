@@ -1,0 +1,27 @@
+{
+  "runId": "t168_passkey_api29_20261209",
+  "serial": "2ac6876",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners",
+  "destination": "D:\\temp\\SEC065-heap-t168-001b16e-20261209",
+  "stages": [
+    {
+      "file": "t168_passkey_api29_20261209_baseline.hprof",
+      "sha256": "71E22E5275D09519E645B2652F8BFBF8A1AFAB507A3418CFB7DB2FE43E91FFBB",
+      "pid": "28183"
+    },
+    {
+      "file": "t168_passkey_api29_20261209_active.hprof",
+      "sha256": "5A69589821588798087FCF04A528CEEF103C239E18B956E3EBBAF18A52EAF8CA",
+      "pid": "28183"
+    },
+    {
+      "file": "t168_passkey_api29_20261209_terminal.hprof",
+      "sha256": "FD99FA3CAC2D91A4EB96BBC318BFE2283E645F2B334781D5ECCE81FFCCE5DEA0",
+      "pid": "28183"
+    }
+  ],
+  "markersFile": "D:\\temp\\SEC065-heap-t168-001b16e-20261209\\t168_passkey_api29_20261209_expected-markers.txt",
+  "instrumentation": "\r\ncom.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 11.757\r\n\r\nOK (1 test)\r\n\r\n\r\n\n",
+  "instrumentationExitCode": 0,
+  "cleanupErrors": []
+}

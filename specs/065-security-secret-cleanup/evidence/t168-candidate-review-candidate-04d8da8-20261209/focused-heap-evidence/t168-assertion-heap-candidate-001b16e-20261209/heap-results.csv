@@ -1,0 +1,7 @@
+device,api,stage,positive_control_hits,positive_control_rooted,auth_data_hits,auth_data_rooted,signature_hits,signature_rooted,hprof_sha256
+Mi A2 physical,29,baseline,3,2,0,0,0,0,261de1c6e9947ef4d66f5f1d04a634cb1220f9c2bab15613bacb133b836679a1
+Mi A2 physical,29,active,3,2,1,1,1,1,3f0ba37537bc6496a92fdae2cecd285c8ff2b5489b37975019cd90f6c35fcce9
+Mi A2 physical,29,terminal,3,2,0,0,0,0,9e6e52e62c02f7d913744c251d7ec909aa5080450eef74765d8de2941e11f429
+Android Test ATD emulator,35,baseline,3,2,0,0,0,0,c99f529614dc6148b5751102e553fe7d100255fe84ba8c0025bddb0efc4b7257
+Android Test ATD emulator,35,active,3,2,1,1,1,1,5f2e484759d2b362366caa98abddd575f27578c6c352639b670b648c4c9755df
+Android Test ATD emulator,35,terminal,3,2,0,0,0,0,4fba1040358ea0cd5ac638dbe98e205591f936c354178f6b07efb9b873a3e043

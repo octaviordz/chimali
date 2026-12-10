@@ -1,0 +1,180 @@
+{
+  "format": "chimali.t168.assertion-heap-supplement",
+  "schema_version": 1,
+  "candidate": {
+    "commit": "001b16ede1bf031ec7cca9582d42c99a6b5498c8",
+    "tree": "50a6aeec2ba16c0267a7da4f311e927dceae4782",
+    "branch": "codex/sec065-t168-crypto-api-contracts"
+  },
+  "capture_date": "2026-12-09",
+  "test": "LeakCanaryMnemonicOwnerTest.assertionObjectClearMemoryErasesSyntheticResponseByteOwners",
+  "devices": [
+    "Xiaomi Mi A2 physical API 29",
+    "Android Test ATD emulator API 35"
+  ],
+  "source_files": [
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt",
+      "sha256": "4643eb0ba94f5b46fe3d8ce2c830a6f1ba1b5745ff50582bbbb2c93aaa616fc2",
+      "git_blob": "52a51ae0f99d517c8f11449dca6670f6355da558"
+    },
+    {
+      "path": "core/common/build.gradle.kts",
+      "sha256": "1519a5179dce9093fd7d49ebd865213432848927a6f8f9d0243430d4063c629a",
+      "git_blob": "40f5603a54b000491fc9b9d25baefef158c43c28"
+    },
+    {
+      "path": "core/common/src/main/proto/user_preferences.proto",
+      "sha256": "fa47ab6f0cfd4afb97f366ab84ef1eca6732b795172db55bac96c62ea6088ae6",
+      "git_blob": "17ec681d12a6f31bd4f4805f270b73df53bfc030"
+    },
+    {
+      "path": "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferences.kt",
+      "sha256": "901d41ce82226792280c70e865cb6c1af3b14c81a465b6fe810b24dd737096e2",
+      "git_blob": "15c922d9f9ae7694e36692559dc332577f1a71a6"
+    },
+    {
+      "path": "tools/security/run-heap-capture.ps1",
+      "sha256": "4ee0ee9b35c3a63dfbe8c468ac0f8b949b9bc0aaec78259a5bf41d796ac1f462",
+      "git_blob": "32cc51358e8b28572ef437abef889a020416c87c"
+    },
+    {
+      "path": "tools/security/HeapMarkerInspector.java",
+      "sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22",
+      "git_blob": "a14e36a2a544740d87b71a73806594827e69693b"
+    }
+  ],
+  "apk_files": [
+    {
+      "path": "app/build/outputs/apk/heapAudit/app-heapAudit.apk",
+      "sha256": "8b1e4351c1cc4c715ce56f4308a6509b865ba07f07c4148a3a4336682334b60e",
+      "bytes": 124549371
+    },
+    {
+      "path": "app/build/outputs/apk/androidTest/heapAudit/app-heapAudit-androidTest.apk",
+      "sha256": "189936d6ae94250de15c2d6fe172876edff4fe80e3e59f9b14d3100a4b500383",
+      "bytes": 4385539
+    }
+  ],
+  "collector": {
+    "path": "tools/security/run-heap-capture.ps1",
+    "sha256": "4ee0ee9b35c3a63dfbe8c468ac0f8b949b9bc0aaec78259a5bf41d796ac1f462"
+  },
+  "analysis_tool": {
+    "path": "tools/security/HeapMarkerInspector.java",
+    "sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22",
+    "library": "LeakCanary Shark 2.14",
+    "dependencies": [
+      {
+        "name": "leakcanary-object-watcher-2.14.jar",
+        "sha256": "575a046bcc362916fa6f106373f393bacf5578f13640419a464b4c81d89e646e"
+      },
+      {
+        "name": "shark-2.14.jar",
+        "sha256": "ffadb874b3a4d4d0033afd302e37b26ade2b63d6e23f9bcd568f727304845f01"
+      },
+      {
+        "name": "shark-android-2.14.jar",
+        "sha256": "b79dfb05903e69018d598bb4da4f41e0f7732a585cb66a0a5ffb5b89d2076c72"
+      },
+      {
+        "name": "shark-graph-2.14.jar",
+        "sha256": "7596fc9caea47e95f6001f57098b66c64beaa968c1354ab6c0aa98dee901681b"
+      },
+      {
+        "name": "shark-hprof-2.14.jar",
+        "sha256": "8f19f11585b0fb34fb8cac021504208ed1c73dfe8cb1f69b2bdb0437bb1191fa"
+      },
+      {
+        "name": "shark-log-2.14.jar",
+        "sha256": "ba1011ae450664f7e8e37c5b6e5e01660b11456ddca8960b5cbe6df0e3f99926"
+      },
+      {
+        "name": "kotlin-stdlib-2.2.20.jar",
+        "sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+      },
+      {
+        "name": "annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      {
+        "name": "okio-jvm-3.9.1.jar",
+        "sha256": "fe6fe91378f9bfa7b08c3864828ce418005cf28acca12e8847eb65c565c37500"
+      }
+    ],
+    "method": "Exact synthetic marker search in String, char[] and byte[]; breadth-first reachability from HPROF GC roots through instance fields, object arrays and static fields; java.lang.ref.Reference.referent excluded."
+  },
+  "runs": [
+    {
+      "run_id": "t168assertapi29_20261209",
+      "serial": "2ac6876",
+      "api": 29,
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#assertionObjectClearMemoryErasesSyntheticResponseByteOwners",
+      "instrumentation": "com.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 10.454\r\n\r\nOK (1 test)",
+      "instrumentation_exit_code": 0,
+      "cleanup_errors": [],
+      "stages": [
+        {
+          "file": "t168assertapi29_20261209_baseline.hprof",
+          "bytes": 17868024,
+          "sha256": "261de1c6e9947ef4d66f5f1d04a634cb1220f9c2bab15613bacb133b836679a1",
+          "pid": "26903"
+        },
+        {
+          "file": "t168assertapi29_20261209_active.hprof",
+          "bytes": 17913771,
+          "sha256": "3f0ba37537bc6496a92fdae2cecd285c8ff2b5489b37975019cd90f6c35fcce9",
+          "pid": "26903"
+        },
+        {
+          "file": "t168assertapi29_20261209_terminal.hprof",
+          "bytes": 18027012,
+          "sha256": "9e6e52e62c02f7d913744c251d7ec909aa5080450eef74765d8de2941e11f429",
+          "pid": "26903"
+        }
+      ],
+      "restricted_expected_markers_sha256": "291ccbad7444b3569ea56bab871f50c27d2986c6c2faecfc66f78dca4d1ae65c",
+      "restricted_instrumentation_sha256": "e6e2f331048fb891c08f794cff37a8d7cd05e0a49f74e7ca3762e694c00f6605"
+    },
+    {
+      "run_id": "t168assertapi35_20261209",
+      "serial": "emulator-5554",
+      "api": 35,
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#assertionObjectClearMemoryErasesSyntheticResponseByteOwners",
+      "instrumentation": "com.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 110.856\r\n\r\nOK (1 test)",
+      "instrumentation_exit_code": 0,
+      "cleanup_errors": [],
+      "stages": [
+        {
+          "file": "t168assertapi35_20261209_baseline.hprof",
+          "bytes": 42468288,
+          "sha256": "c99f529614dc6148b5751102e553fe7d100255fe84ba8c0025bddb0efc4b7257",
+          "pid": "31834"
+        },
+        {
+          "file": "t168assertapi35_20261209_active.hprof",
+          "bytes": 41702621,
+          "sha256": "5f2e484759d2b362366caa98abddd575f27578c6c352639b670b648c4c9755df",
+          "pid": "31834"
+        },
+        {
+          "file": "t168assertapi35_20261209_terminal.hprof",
+          "bytes": 41843453,
+          "sha256": "4fba1040358ea0cd5ac638dbe98e205591f936c354178f6b07efb9b873a3e043",
+          "pid": "31834"
+        }
+      ],
+      "restricted_expected_markers_sha256": "3d8efa1979d68c8d5dede0e2b0d3721e879b26aba894200dc89515a300bcf3ad",
+      "restricted_instrumentation_sha256": "97b40ea7761bcf205be795d7126f9aa26b26649e90ec69d609fe16a1e9a00847"
+    }
+  ],
+  "raw_artifacts_restricted_path": "D:\\temp\\SEC065-heap-t168-001b16e-20261209",
+  "raw_artifact_acl": "Inheritance disabled; Full Control only for current operator and NT AUTHORITY\\SYSTEM",
+  "limits": [
+    "Synthetic heapAudit test only",
+    "API 29 physical Mi A2 and API 35 ATD emulator only",
+    "Positive control confirms detection of the known rooted control, not complete heap visibility",
+    "No production R8/signing, native/provider/OS erasure, process death, or other assertion owners are established.",
+    "Row remains subject to independent candidate-specific reassessment."
+  ]
+}

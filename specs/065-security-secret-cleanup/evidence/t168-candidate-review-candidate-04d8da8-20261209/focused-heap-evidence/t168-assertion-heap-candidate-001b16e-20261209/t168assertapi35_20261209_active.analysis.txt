@@ -1,0 +1,8 @@
+objects=404236 classes=28911 instances=197798 arrays=177527 roots=27487
+marker=1 kind=positive-control hits=3 rooted=2
+  java.lang.String via StickyClass -> android.os.GraphicsEnvironment.static.sInstance -> android.os.GraphicsEnvironment.mClassLoader -> dalvik.system.PathClassLoader.runtimeInternalObjects -> java.lang.Object[][1081] -> com.chimali.LeakCanaryMnemonicOwnerTest.static.heapAuditPositiveControl -> java.lang.String
+  byte[] via StickyClass -> android.os.GraphicsEnvironment.static.sInstance -> android.os.GraphicsEnvironment.mClassLoader -> dalvik.system.PathClassLoader.runtimeInternalObjects -> java.lang.Object[][1081] -> com.chimali.LeakCanaryMnemonicOwnerTest.static.heapAuditPositiveControl -> java.lang.String.value -> byte[]
+marker=2 kind=bytes hits=1 rooted=1
+  byte[] via StickyClass -> android.os.GraphicsEnvironment.static.sInstance -> android.os.GraphicsEnvironment.mClassLoader -> dalvik.system.PathClassLoader.runtimeInternalObjects -> java.lang.Object[][1081] -> com.chimali.LeakCanaryMnemonicOwnerTest.static.heapAuditAssertionObjectOwner -> com.chimali.fido2.domain.model.AssertionObject.authDataOwner -> byte[]
+marker=3 kind=bytes hits=1 rooted=1
+  byte[] via StickyClass -> android.os.GraphicsEnvironment.static.sInstance -> android.os.GraphicsEnvironment.mClassLoader -> dalvik.system.PathClassLoader.runtimeInternalObjects -> java.lang.Object[][1081] -> com.chimali.LeakCanaryMnemonicOwnerTest.static.heapAuditAssertionObjectOwner -> com.chimali.fido2.domain.model.AssertionObject.signatureOwner -> byte[]

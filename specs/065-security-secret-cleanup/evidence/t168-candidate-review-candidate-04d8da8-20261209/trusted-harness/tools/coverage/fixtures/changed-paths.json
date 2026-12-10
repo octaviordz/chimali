@@ -1,0 +1,95 @@
+{
+  "$schema": "./schema-fixture.json",
+  "description": "Changed-path Tier 1 regression scoping",
+  "cases": [
+    {
+      "id": "CHANGED_PATH_001_SINGLE_MODULE",
+      "paths_provided": true,
+      "paths": ["core/security/src/main/Example.kt"],
+      "expected_modules": [":core:security"]
+    },
+    {
+      "id": "CHANGED_PATH_002_TWO_MODULES",
+      "paths_provided": true,
+      "paths": ["core/data/src/commonMain/Example.kt", "feature/fido2/src/commonMain/Example.kt"],
+      "expected_modules": [":core:data", ":feature:fido2"]
+    },
+    {
+      "id": "CHANGED_PATH_003_SHARED_TOOL_CHANGE_EXPANDS_ALL",
+      "paths_provided": true,
+      "paths": ["tools/coverage/verify.ps1"],
+      "expected_modules": [":core:security", ":core:domain", ":core:data", ":feature:fido2", ":feature:authenticator"]
+    },
+    {
+      "id": "CHANGED_PATH_004_EMPTY_CHANGESET_GATES_NONE",
+      "paths_provided": true,
+      "paths": [],
+      "expected_modules": []
+    },
+    {
+      "id": "CHANGED_PATH_005_NO_CHANGESET_FALLS_BACK_TO_ALL",
+      "paths_provided": false,
+      "paths": [],
+      "expected_modules": [":core:security", ":core:domain", ":core:data", ":feature:fido2", ":feature:authenticator"]
+    },
+    {
+      "id": "CHANGED_PATH_006_TIER2_OWNER_FROM_INVENTORY",
+      "paths_provided": true,
+      "paths": ["core/bluetooth/src/main/kotlin/Example.kt"],
+      "expected_modules": [],
+      "expected_tier2_modules": [":core:bluetooth"]
+    },
+    {
+      "id": "CHANGED_PATH_007_SHARED_CHANGE_EXPANDS_TIER2_OWNERS",
+      "paths_provided": true,
+      "paths": ["tools/coverage/verify.ps1"],
+      "expected_modules": [":core:security", ":core:domain", ":core:data", ":feature:fido2", ":feature:authenticator"],
+      "expected_tier2_modules": [":app", ":core:bluetooth", ":core:common", ":core:database", ":core:ui"]
+    },
+    {
+      "id": "CHANGED_PATH_008_EMPTY_TIER2_CHANGESET_GATES_NONE",
+      "paths_provided": true,
+      "paths": [],
+      "expected_modules": [],
+      "expected_tier2_modules": []
+    },
+    {
+      "id": "CHANGED_PATH_009_MISSING_CHANGESET_EXPANDS_TIER2_OWNERS",
+      "paths_provided": false,
+      "paths": [],
+      "expected_modules": [":core:security", ":core:domain", ":core:data", ":feature:fido2", ":feature:authenticator"],
+      "expected_tier2_modules": [":app", ":core:bluetooth", ":core:common", ":core:database", ":core:ui"]
+    },
+    {
+      "id": "CHANGED_PATH_010_MISSING_CONFIGURED_TIER2_OWNER_REJECTED",
+      "paths_provided": true,
+      "paths": ["core/bluetooth/src/main/kotlin/Example.kt"],
+      "expected_modules": [],
+      "expected_tier2_modules": [],
+      "omit_configured_owner": true,
+      "expect_error": "Configured Tier 2 owner ':app' is missing from production inventory"
+    },
+    {
+      "id": "CHANGED_PATH_011_DUPLICATE_TIER2_OWNER_REJECTED",
+      "paths_provided": true,
+      "paths": ["core/bluetooth/src/main/kotlin/Example.kt"],
+      "expected_modules": [],
+      "expected_tier2_modules": [],
+      "duplicate_owner": true,
+      "expect_error": "duplicate Tier 2 module owners"
+    },
+    {
+      "id": "CHANGED_PATH_012_UNSAFE_TIER2_DIRECTORY_REJECTED",
+      "paths_provided": true,
+      "paths": ["core/bluetooth/src/main/kotlin/Example.kt"],
+      "expected_modules": [],
+      "expected_tier2_modules": [],
+      "unsafe_owner_directory": true,
+      "expect_error": "unsafe project_directory"
+    },
+    {
+      "id": "CHANGED_PATHS_001_COLLECTOR_RECEIPT_AND_OWNER_RESOLUTION",
+      "description": "Preserve Unicode, whitespace, deletions, cross-owner moves, ordinary paths, and unaffected changes from Git through the sealed receipt and tier selectors."
+    }
+  ]
+}

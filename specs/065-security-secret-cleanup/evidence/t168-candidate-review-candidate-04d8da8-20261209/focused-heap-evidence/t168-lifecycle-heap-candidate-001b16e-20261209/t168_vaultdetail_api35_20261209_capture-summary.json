@@ -1,0 +1,32 @@
+{
+  "runId": "t168_vaultdetail_api35_20261209",
+  "serial": "emulator-5554",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultDetailDisposalClearsSyntheticNoteAndStoredItemOwners",
+  "destination": "D:\\temp\\SEC065-heap-t168-001b16e-20261209",
+  "stages": [
+    {
+      "file": "t168_vaultdetail_api35_20261209_baseline.hprof",
+      "sha256": "7E2ADAFBD2101084301E4818122A0D64A62FB3B301B0CF679B5FD76329967855",
+      "pid": "32606"
+    },
+    {
+      "file": "t168_vaultdetail_api35_20261209_active.hprof",
+      "sha256": "B8FD9E07B009A894C747C0260391D373F55564299D4AF6795FA865334B4D44A2",
+      "pid": "32606"
+    },
+    {
+      "file": "t168_vaultdetail_api35_20261209_disposed.hprof",
+      "sha256": "D228D0D6DBA09977BB8ED545928CD31722073B26E4070A3D412BCC0820AEB8A1",
+      "pid": "32606"
+    },
+    {
+      "file": "t168_vaultdetail_api35_20261209_terminal.hprof",
+      "sha256": "07CB21A6CD3A067003E0890A48494CCA8E5DAF4E19F5C4A2E5EC25B9AB58BA57",
+      "pid": "32606"
+    }
+  ],
+  "markersFile": "D:\\temp\\SEC065-heap-t168-001b16e-20261209\\t168_vaultdetail_api35_20261209_expected-markers.txt",
+  "instrumentation": "\r\ncom.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 80.442\r\n\r\nOK (1 test)\r\n\r\n\r\n\n",
+  "instrumentationExitCode": 0,
+  "cleanupErrors": []
+}

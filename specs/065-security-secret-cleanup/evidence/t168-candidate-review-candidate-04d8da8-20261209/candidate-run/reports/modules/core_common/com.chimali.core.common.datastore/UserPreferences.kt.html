@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserPreferences.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">common</a> &gt; <a href="index.source.html" class="el_package">com.chimali.core.common.datastore</a> &gt; <span class="el_source">UserPreferences.kt</span></div><h1>UserPreferences.kt</h1><pre class="source lang-java linenums">package com.chimali.core.common.datastore
+
+import com.chimali.core.common.annotation.Req
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.protobuf.ProtoNumber
+
+<span class="fc" id="L8">@OptIn(ExperimentalSerializationApi::class)</span>
+@Serializable
+<span class="fc" id="L10">data class UserPreferences(</span>
+<span class="fc" id="L11">    @ProtoNumber(1)</span>
+<span class="fc" id="L12">    val migrationVersion: Int = 0,</span>
+<span class="fc" id="L13">    @ProtoNumber(2)</span>
+<span class="fc" id="L14">    val migrationCompleted: Boolean = false,</span>
+<span class="fc" id="L15">    @ProtoNumber(3)</span>
+<span class="fc" id="L16">    val encryptedWalletSeed: String = &quot;&quot;,</span>
+<span class="fc" id="L17">    @ProtoNumber(4)</span>
+<span class="fc" id="L18">    val maxCredentialCount: Int = 0,</span>
+<span class="fc" id="L19">    @ProtoNumber(5)</span>
+<span class="fc" id="L20">    val onboardingCompleted: Boolean = false,</span>
+<span class="fc" id="L21">    @ProtoNumber(6)</span>
+<span class="fc" id="L22">    val vaultFeatureEnabled: Boolean = false,</span>
+<span class="fc" id="L23">    @ProtoNumber(7)</span>
+<span class="fc" id="L24">    val passkeyAuthenticatorFeatureEnabled: Boolean = false,</span>
+<span class="fc" id="L25">    @ProtoNumber(8)</span>
+<span class="fc" id="L26">    val lastVisitedMainScreen: String = &quot;&quot;,</span>
+<span class="fc" id="L27">    @ProtoNumber(9)</span>
+    @Req(&quot;FR-BT-SEL-010&quot;, &quot;TR-BT-SEL-010&quot;)
+<span class="fc" id="L29">    val bluetoothTransport: String = &quot;fido_ble&quot;,</span>
+<span class="fc" id="L30">    @ProtoNumber(10)</span>
+    @Req(&quot;FR-BT-SEL-010&quot;, &quot;TR-BT-SEL-010&quot;)
+<span class="fc" id="L32">    val bluetoothTransportSelectedAtEpochMillis: Long = 0L,</span>
+    /** Mutable encrypted recovery payload. Field 3 is retained only for one-time legacy migration. */
+<span class="fc" id="L34">    @ProtoNumber(11)</span>
+<span class="fc" id="L35">    val encryptedWalletSeedCiphertext: ByteArray = byteArrayOf(),</span>
+<span class="fc" id="L36">) {</span>
+    override fun equals(other: Any?): Boolean =
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        this === other ||</span>
+            (
+<span class="pc bpc" id="L40" title="1 of 2 branches missed.">                other is UserPreferences &amp;&amp;</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">                    migrationVersion == other.migrationVersion &amp;&amp;</span>
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">                    migrationCompleted == other.migrationCompleted &amp;&amp;</span>
+<span class="pc bpc" id="L43" title="1 of 2 branches missed.">                    encryptedWalletSeed == other.encryptedWalletSeed &amp;&amp;</span>
+<span class="pc bpc" id="L44" title="1 of 2 branches missed.">                    maxCredentialCount == other.maxCredentialCount &amp;&amp;</span>
+<span class="pc bpc" id="L45" title="1 of 2 branches missed.">                    onboardingCompleted == other.onboardingCompleted &amp;&amp;</span>
+<span class="pc bpc" id="L46" title="1 of 2 branches missed.">                    vaultFeatureEnabled == other.vaultFeatureEnabled &amp;&amp;</span>
+<span class="pc bpc" id="L47" title="1 of 2 branches missed.">                    passkeyAuthenticatorFeatureEnabled == other.passkeyAuthenticatorFeatureEnabled &amp;&amp;</span>
+<span class="pc bpc" id="L48" title="1 of 2 branches missed.">                    lastVisitedMainScreen == other.lastVisitedMainScreen &amp;&amp;</span>
+<span class="pc bpc" id="L49" title="1 of 2 branches missed.">                    bluetoothTransport == other.bluetoothTransport &amp;&amp;</span>
+<span class="pc bpc" id="L50" title="1 of 2 branches missed.">                    bluetoothTransportSelectedAtEpochMillis == other.bluetoothTransportSelectedAtEpochMillis &amp;&amp;</span>
+<span class="pc bpc" id="L51" title="1 of 2 branches missed.">                    encryptedWalletSeedCiphertext.contentEquals(other.encryptedWalletSeedCiphertext)</span>
+<span class="fc" id="L52">            )</span>
+
+    override fun hashCode(): Int {
+<span class="fc" id="L55">        var result = migrationVersion</span>
+<span class="fc" id="L56">        result = 31 * result + migrationCompleted.hashCode()</span>
+<span class="fc" id="L57">        result = 31 * result + encryptedWalletSeed.hashCode()</span>
+<span class="fc" id="L58">        result = 31 * result + maxCredentialCount</span>
+<span class="fc" id="L59">        result = 31 * result + onboardingCompleted.hashCode()</span>
+<span class="fc" id="L60">        result = 31 * result + vaultFeatureEnabled.hashCode()</span>
+<span class="fc" id="L61">        result = 31 * result + passkeyAuthenticatorFeatureEnabled.hashCode()</span>
+<span class="fc" id="L62">        result = 31 * result + lastVisitedMainScreen.hashCode()</span>
+<span class="fc" id="L63">        result = 31 * result + bluetoothTransport.hashCode()</span>
+<span class="fc" id="L64">        result = 31 * result + bluetoothTransportSelectedAtEpochMillis.hashCode()</span>
+<span class="fc" id="L65">        result = 31 * result + encryptedWalletSeedCiphertext.contentHashCode()</span>
+<span class="fc" id="L66">        return result</span>
+    }
+
+    /** Avoid exposing persisted recovery ciphertext through generated data-class diagnostics. */
+    override fun toString(): String =
+        &quot;UserPreferences(&quot; +
+<span class="fc" id="L72">            &quot;migrationVersion=$migrationVersion, &quot; +</span>
+<span class="fc" id="L73">            &quot;migrationCompleted=$migrationCompleted, &quot; +</span>
+            &quot;encryptedWalletSeed=&lt;redacted&gt;, &quot; +
+<span class="fc" id="L75">            &quot;maxCredentialCount=$maxCredentialCount, &quot; +</span>
+<span class="fc" id="L76">            &quot;onboardingCompleted=$onboardingCompleted, &quot; +</span>
+<span class="fc" id="L77">            &quot;vaultFeatureEnabled=$vaultFeatureEnabled, &quot; +</span>
+<span class="fc" id="L78">            &quot;passkeyAuthenticatorFeatureEnabled=$passkeyAuthenticatorFeatureEnabled, &quot; +</span>
+<span class="fc" id="L79">            &quot;lastVisitedMainScreen=$lastVisitedMainScreen, &quot; +</span>
+<span class="fc" id="L80">            &quot;bluetoothTransport=$bluetoothTransport, &quot; +</span>
+<span class="fc" id="L81">            &quot;bluetoothTransportSelectedAtEpochMillis=$bluetoothTransportSelectedAtEpochMillis, &quot; +</span>
+<span class="fc" id="L82">            &quot;encryptedWalletSeedCiphertext=&lt;redacted&gt;)&quot;</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

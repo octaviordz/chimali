@@ -1,0 +1,12 @@
+{
+  "run_id": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+  "schema_version": "1.0",
+  "publication_purpose": "Comparison",
+  "archive_branch": "swe/coverage-evidence",
+  "archive_ref": "refs/heads/swe/coverage-evidence",
+  "bundle_digest": "23a671910c4587f303ee542f4e8cfae3458521feaf89d715ba5f0b26f19e253f",
+  "manifest_digest": "b9c67c83576985850c3f57d1c59dec47693b9261fe2f51d1cd40162cfe321834",
+  "assessment_record_digest": null,
+  "report_url": "https://github.com/octaviordz/chimali/blob/swe/coverage-evidence/runs/5826020c-430c-4dc2-82cd-3bee8014a5ae/summary.md",
+  "published_at": "2026-12-01T04:05:26Z"
+}

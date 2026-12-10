@@ -1,0 +1,27 @@
+{
+  "runId": "t168assertapi35_20261209",
+  "serial": "emulator-5554",
+  "testMethod": "com.chimali.LeakCanaryMnemonicOwnerTest#assertionObjectClearMemoryErasesSyntheticResponseByteOwners",
+  "destination": "D:\\temp\\SEC065-heap-t168-001b16e-20261209",
+  "stages": [
+    {
+      "file": "t168assertapi35_20261209_baseline.hprof",
+      "sha256": "C99F529614DC6148B5751102E553FE7D100255FE84BA8C0025BDDB0EFC4B7257",
+      "pid": "31834"
+    },
+    {
+      "file": "t168assertapi35_20261209_active.hprof",
+      "sha256": "5F2E484759D2B362366CAA98ABDDD575F27578C6C352639B670B648C4C9755DF",
+      "pid": "31834"
+    },
+    {
+      "file": "t168assertapi35_20261209_terminal.hprof",
+      "sha256": "4FBA1040358EA0CD5AC638DBE98E205591F936C354178F6B07EFB9B873A3E043",
+      "pid": "31834"
+    }
+  ],
+  "markersFile": "D:\\temp\\SEC065-heap-t168-001b16e-20261209\\t168assertapi35_20261209_expected-markers.txt",
+  "instrumentation": "\r\ncom.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 110.856\r\n\r\nOK (1 test)\r\n\r\n\r\n\n",
+  "instrumentationExitCode": 0,
+  "cleanupErrors": []
+}

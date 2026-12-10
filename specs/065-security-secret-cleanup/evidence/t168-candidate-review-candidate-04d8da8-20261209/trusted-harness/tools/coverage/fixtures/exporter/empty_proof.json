@@ -1,0 +1,21 @@
+{
+  "normalization_rule": "AnalyzedZeroProofV1",
+  "module_path": ":feature:authenticator",
+  "analyzer_identity": "jacoco-0.8.15",
+  "report_file": "empty.xml",
+  "report_digest": "13bd65cb89379eb20d75313de2e500a0dd71e99db255a601b4e7fd7e65bf0a02",
+  "inventory_digest": "5f14a8738a4ab5acab4d0134eacbd0555a6c082048e1aa9dcf0579662e348b58",
+  "class_inventory_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "counters": {
+    "INSTRUCTION": {
+      "covered": 0,
+      "missed": 0,
+      "total": 0
+    },
+    "BRANCH": {
+      "covered": 0,
+      "missed": 0,
+      "total": 0
+    }
+  }
+}

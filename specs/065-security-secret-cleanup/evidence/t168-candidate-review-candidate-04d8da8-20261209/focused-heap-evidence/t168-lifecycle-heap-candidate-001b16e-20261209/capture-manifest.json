@@ -1,0 +1,919 @@
+{
+  "format": "chimali.t168.lifecycle-heap-supplement",
+  "schema_version": 1,
+  "candidate": {
+    "source_commit": "001b16ede1bf031ec7cca9582d42c99a6b5498c8",
+    "source_tree": "50a6aeec2ba16c0267a7da4f311e927dceae4782",
+    "evidence_commit": "bd34a8df61f8f931a0f7f4d707ff65830fab38ea",
+    "branch": "codex/sec065-t168-crypto-api-contracts"
+  },
+  "capture_date": "2026-12-09",
+  "purpose": "Candidate-bound synthetic heap lifecycle evidence for five previously skipped LeakCanaryMnemonicOwnerTest heapAudit cases.",
+  "source_files": [
+    {
+      "path": "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt",
+      "sha256": "4643eb0ba94f5b46fe3d8ce2c830a6f1ba1b5745ff50582bbbb2c93aaa616fc2",
+      "git_blob": "52a51ae0f99d517c8f11449dca6670f6355da558"
+    },
+    {
+      "path": "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGenerator.kt",
+      "sha256": "4aebf8c33c733086ffeb02b981f3ce82b1d66f22872bce9e6dab7a07e092e428",
+      "git_blob": "1d0f0ae65b19d87b2349b433117d1a354303f6d7"
+    },
+    {
+      "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedGenerator.kt",
+      "sha256": "ff4f83cb66309a5f6f569173a2e053c52b97f781de0517b0f69d89f1c04ed110",
+      "git_blob": "acc3165aa7e799461ad99e11f2a4a10f1511f082"
+    },
+    {
+      "path": "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt",
+      "sha256": "c3b6ae058f7bc422820c3ac3208b41f95de79cb4a83d2b88c6349544830e96e7",
+      "git_blob": "9c66e5c3903527b866ee35c30af600928a7a505e"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt",
+      "sha256": "7ce8461d093874569763e6ffc2e5e1b3a731908b6b548c4476ecedd4d92c41cb",
+      "git_blob": "231da01735e2d218a2ce09af897c0f1bb29fba24"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PasskeyCredential.kt",
+      "sha256": "c8cf4143c5dd1a97a81af05128f6ca791b648759a58eeddde218fe19f1bb94e2",
+      "git_blob": "41fc8920a7d84074e885117942133846596065ef"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/SensitiveCredentialText.kt",
+      "sha256": "e9971e192c8e004b6ed67cccda96742043d28e2a045c60cb92442a09323a714d",
+      "git_blob": "c8ee7dc0a06dc35cbcd2ad5bea494642206df2c2"
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/DevToolsViewModel.kt",
+      "sha256": "5ed3e95f58b399a9e0106037e38319c438c3c9446d46fba0b851fb5d7981dc9a",
+      "git_blob": "636428e9559f83112707f8118dc676c77ca1a265"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/api/VaultService.kt",
+      "sha256": "54cd40e02fd9d16e2813d1580dbe463cd0c3d97c2d365fbf1aa496881a935136",
+      "git_blob": "803e389206b350bf1c802ac6c0c7ce3f5764bd66"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultRepositoryImpl.kt",
+      "sha256": "8043fb50609ea22f41a03c9a61c1cd7cfa4dd0acc7050aa12b1b48b737e313f8",
+      "git_blob": "30589e08fca4478740dddf38e5c907a49b2e29cf"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultViewModel.kt",
+      "sha256": "347207cebc3c83fee5e763b214ada9c5c9186db9abbc3acebd21d1275c675a8f",
+      "git_blob": "91c70d59e3748088e49f7bf5eb7b0689c1843f60"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/payload/CreditCardPayload.kt",
+      "sha256": "6e0db35cbc6dbc65a5381d19149b93bc04c7e581cc5e7c5a3603c4e0957f9b8c",
+      "git_blob": "98ba8e862f969effd92afa204af3d6719acc0439"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/payload/CustomField.kt",
+      "sha256": "50d2718a8c736d461f6f979d55fb787811e5547059dd05dce27407311312badc",
+      "git_blob": "a08978c32daf88679676aa454f48710f3efd6793"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/payload/PasswordPayload.kt",
+      "sha256": "561e013658e73a4c6696aaebc94916f8e323cbc8bc9b47ca1a7efd6bc5f4f33a",
+      "git_blob": "1289ebb45f50f96c3adf7c9a88c3e771d0e8fb68"
+    },
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/payload/SecureNotePayload.kt",
+      "sha256": "55a889e179e972353ef4a634937b0981679fd8a4d62a6b656fc1a1ae750e4bc0",
+      "git_blob": "1925d8bf82588e592239ed8694b0fe33d5aa9bfc"
+    },
+    {
+      "path": "tools/security/HeapMarkerInspector.java",
+      "sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22",
+      "git_blob": "a14e36a2a544740d87b71a73806594827e69693b"
+    },
+    {
+      "path": "tools/security/run-heap-capture.ps1",
+      "sha256": "4ee0ee9b35c3a63dfbe8c468ac0f8b949b9bc0aaec78259a5bf41d796ac1f462",
+      "git_blob": "32cc51358e8b28572ef437abef889a020416c87c"
+    }
+  ],
+  "apk_files": [
+    {
+      "path": "app/build/outputs/apk/heapAudit/app-heapAudit.apk",
+      "bytes": 124549371,
+      "sha256": "8b1e4351c1cc4c715ce56f4308a6509b865ba07f07c4148a3a4336682334b60e"
+    },
+    {
+      "path": "app/build/outputs/apk/androidTest/heapAudit/app-heapAudit-androidTest.apk",
+      "bytes": 4385539,
+      "sha256": "189936d6ae94250de15c2d6fe172876edff4fe80e3e59f9b14d3100a4b500383"
+    }
+  ],
+  "collector": {
+    "path": "tools/security/run-heap-capture.ps1",
+    "sha256": "4ee0ee9b35c3a63dfbe8c468ac0f8b949b9bc0aaec78259a5bf41d796ac1f462"
+  },
+  "analysis_tool": {
+    "path": "tools/security/HeapMarkerInspector.java",
+    "sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22",
+    "library": "LeakCanary Shark 2.14",
+    "dependencies": [
+      {
+        "name": "leakcanary-object-watcher-2.14.jar",
+        "sha256": "575a046bcc362916fa6f106373f393bacf5578f13640419a464b4c81d89e646e"
+      },
+      {
+        "name": "shark-2.14.jar",
+        "sha256": "ffadb874b3a4d4d0033afd302e37b26ade2b63d6e23f9bcd568f727304845f01"
+      },
+      {
+        "name": "shark-android-2.14.jar",
+        "sha256": "b79dfb05903e69018d598bb4da4f41e0f7732a585cb66a0a5ffb5b89d2076c72"
+      },
+      {
+        "name": "shark-graph-2.14.jar",
+        "sha256": "7596fc9caea47e95f6001f57098b66c64beaa968c1354ab6c0aa98dee901681b"
+      },
+      {
+        "name": "shark-hprof-2.14.jar",
+        "sha256": "8f19f11585b0fb34fb8cac021504208ed1c73dfe8cb1f69b2bdb0437bb1191fa"
+      },
+      {
+        "name": "shark-log-2.14.jar",
+        "sha256": "ba1011ae450664f7e8e37c5b6e5e01660b11456ddca8960b5cbe6df0e3f99926"
+      },
+      {
+        "name": "kotlin-stdlib-2.2.20.jar",
+        "sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+      },
+      {
+        "name": "annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      {
+        "name": "okio-jvm-3.9.1.jar",
+        "sha256": "fe6fe91378f9bfa7b08c3864828ce418005cf28acca12e8847eb65c565c37500"
+      }
+    ],
+    "method": "Exact synthetic marker search in String, char[] and byte[]; breadth-first reachability from HPROF GC roots through instance fields, object arrays and static fields; java.lang.ref.Reference.referent excluded."
+  },
+  "devices": [
+    {
+      "api": 29,
+      "model": "Xiaomi Mi A2",
+      "serial": "2ac6876",
+      "physical": true
+    },
+    {
+      "api": 35,
+      "model": "Android Test ATD",
+      "serial": "emulator-5554",
+      "physical": false
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "t168_mnemonic_api29_20261209",
+      "serial": "2ac6876",
+      "api": 29,
+      "cohort": "mnemonic",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects",
+      "instrumentation": "com.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 17.13\r\n\r\nOK (1 test)",
+      "instrumentation_exit_code": 0,
+      "cleanup_errors": [],
+      "capture_summary_sha256": "d86ccebebd49ce75fef68e13206b05abb1b930e399c8b512b7c0b8d21850c182",
+      "instrumentation_transcript_sha256": "81c890d82a1ba1328c16b73c87604ab64b3e9512a599d9ac402a5ccd15c0b5d2",
+      "restricted_collector_console_sha256": "17eb70a076ccf135e3cee54675f5d73b6b60431468e9fb98c4b80139a931cb5a",
+      "restricted_marker_dictionary": {
+        "file": "t168_mnemonic_api29_20261209_expected-markers.txt",
+        "bytes": 404,
+        "sha256": "b87233219d676f604604ac0e739fd31b2faba72deaeda1c022b9e99a99015f50"
+      },
+      "stages": [
+        {
+          "file": "t168_mnemonic_api29_20261209_baseline.hprof",
+          "bytes": 17864818,
+          "sha256": "266462461eef84348d528e8f0db320e9e1a3d27af6866f90b765d43c249b5107",
+          "pid": "27801",
+          "analysis_file": "t168_mnemonic_api29_20261209_baseline.analysis.txt",
+          "analysis_sha256": "59e1b8faba26ff2a4f1d6b07d92b55f76b963b46280fbed3130bd29f0c50b247"
+        },
+        {
+          "file": "t168_mnemonic_api29_20261209_derivation.hprof",
+          "bytes": 21981564,
+          "sha256": "149e8c1fad6b0dc90f3180e7264f8ecb7865b61cdb694d3c846cdd151fce6787",
+          "pid": "27801",
+          "analysis_file": "t168_mnemonic_api29_20261209_derivation.analysis.txt",
+          "analysis_sha256": "ac1235e2f0f8b8a205b520845e6b566dd853d2b3a201c176753cfa633209673e"
+        },
+        {
+          "file": "t168_mnemonic_api29_20261209_active.hprof",
+          "bytes": 22746478,
+          "sha256": "e346ac86f8efec72b82db9f25e14fdb4818e936a557459f59817064597e928b2",
+          "pid": "27801",
+          "analysis_file": "t168_mnemonic_api29_20261209_active.analysis.txt",
+          "analysis_sha256": "9e4ccd98acf1334cf9452d2321729fa92405a1c6b9f98ff221a2b694b873ef17"
+        },
+        {
+          "file": "t168_mnemonic_api29_20261209_disposed.hprof",
+          "bytes": 22809794,
+          "sha256": "515a9af4633cbc7bb4af9225da1a7ceef338d3dfa8b4f466bf5da9d6c067d7b2",
+          "pid": "27801",
+          "analysis_file": "t168_mnemonic_api29_20261209_disposed.analysis.txt",
+          "analysis_sha256": "5358bd66d58e76024b3c78b68b76e209b36ab8a6efe5768fcc2b4590d3954666"
+        },
+        {
+          "file": "t168_mnemonic_api29_20261209_terminal.hprof",
+          "bytes": 22894122,
+          "sha256": "b0ff0534f108ed618fca36e10e5b2489837f2888e5fb4eefc36aa480a570c04b",
+          "pid": "27801",
+          "analysis_file": "t168_mnemonic_api29_20261209_terminal.analysis.txt",
+          "analysis_sha256": "1e386ad787ee69791981cdd61927df6a34302bb74b3745f2142244a66dc03753"
+        }
+      ]
+    },
+    {
+      "run_id": "t168_mnemonic_api35_20261209",
+      "serial": "emulator-5554",
+      "api": 35,
+      "cohort": "mnemonic",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#activityDisposalClearsSyntheticMnemonicOwnerWithoutRetainingLifecycleObjects",
+      "instrumentation": "com.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 97.94\r\n\r\nOK (1 test)",
+      "instrumentation_exit_code": 0,
+      "cleanup_errors": [],
+      "capture_summary_sha256": "e46d977f6e86fd96834450aba25c906d34c87665855fcb390f6d2cb40f162571",
+      "instrumentation_transcript_sha256": "a7d1411d41c114d15d1a9d2f0d1e421fb785096833364a1f0a7f2d7a1b575ea5",
+      "restricted_collector_console_sha256": "46aec9f52dfe0be07777cda4416c2965ea3fdcb3cdeb7fa70d960cbc8005f592",
+      "restricted_marker_dictionary": {
+        "file": "t168_mnemonic_api35_20261209_expected-markers.txt",
+        "bytes": 413,
+        "sha256": "ce573d55f8f27299aa78b7450a984bb764824bf503c73ea57d8a5b29f8b27a7f"
+      },
+      "stages": [
+        {
+          "file": "t168_mnemonic_api35_20261209_baseline.hprof",
+          "bytes": 42402843,
+          "sha256": "6ce43c9811ec0f8f9d9d277172bb613d7ff3d8d6613f0bbdbca8d447887049f2",
+          "pid": "32068",
+          "analysis_file": "t168_mnemonic_api35_20261209_baseline.analysis.txt",
+          "analysis_sha256": "b8e0c7de3cf97933e38a4ff26eac21d8e3398225b6aff4ffb3ccf4d8afb9a5e7"
+        },
+        {
+          "file": "t168_mnemonic_api35_20261209_derivation.hprof",
+          "bytes": 43939563,
+          "sha256": "9ccff39740948a9fff6e439036621cfdfdab6e3f30eb4624a6c8d207a5ced57b",
+          "pid": "32068",
+          "analysis_file": "t168_mnemonic_api35_20261209_derivation.analysis.txt",
+          "analysis_sha256": "a3de8f55acf165ac154a7c01546c79b831b44ae8a88707ff5049531b632cc197"
+        },
+        {
+          "file": "t168_mnemonic_api35_20261209_active.hprof",
+          "bytes": 43095859,
+          "sha256": "b0a6f583db764c7c97405de12ea7a38266b3a7cdb3c853ab9efe792ba2ede275",
+          "pid": "32068",
+          "analysis_file": "t168_mnemonic_api35_20261209_active.analysis.txt",
+          "analysis_sha256": "9ab605f5cf7ed79ed0f4dc33f65cb5487209442c3f826b67598807c8b8774f7e"
+        },
+        {
+          "file": "t168_mnemonic_api35_20261209_disposed.hprof",
+          "bytes": 43173637,
+          "sha256": "27d630339c6cddf5f646437fca61c6df1da7376fc48144c401d4485f0fd33ac5",
+          "pid": "32068",
+          "analysis_file": "t168_mnemonic_api35_20261209_disposed.analysis.txt",
+          "analysis_sha256": "52eb9a523cbb93b54257e74e22983e6096f87cac039f267de525f14737e83bda"
+        },
+        {
+          "file": "t168_mnemonic_api35_20261209_terminal.hprof",
+          "bytes": 43280947,
+          "sha256": "a318404aa5d4d239fc76006d2527a60ba125704c6bf95c931a28abb95860e167",
+          "pid": "32068",
+          "analysis_file": "t168_mnemonic_api35_20261209_terminal.analysis.txt",
+          "analysis_sha256": "c176f916914c6398966ec7d50a13fca3af57547988734b3ee243d533b2196794"
+        }
+      ]
+    },
+    {
+      "run_id": "t168_passkey_api29_20261209",
+      "serial": "2ac6876",
+      "api": 29,
+      "cohort": "passkey",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners",
+      "instrumentation": "com.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 11.757\r\n\r\nOK (1 test)",
+      "instrumentation_exit_code": 0,
+      "cleanup_errors": [],
+      "capture_summary_sha256": "c92d99d65ef97d8982009d9dba43fef98f421ef0ca09101dd52e4b3722851c17",
+      "instrumentation_transcript_sha256": "76233a8cb0a89fe674c7d23c1206951cd0bd19a696a7e2542553ffa7888f7d55",
+      "restricted_collector_console_sha256": "8298acb1b5d5a62c606229a4a67020eb34026a5673d17fdc59edeb8fa5758883",
+      "restricted_marker_dictionary": {
+        "file": "t168_passkey_api29_20261209_expected-markers.txt",
+        "bytes": 279,
+        "sha256": "c75155825828b6dfb3f9aa8bba1759cccaf3f659c04ef6ffd011615907c8e3c7"
+      },
+      "stages": [
+        {
+          "file": "t168_passkey_api29_20261209_baseline.hprof",
+          "bytes": 19298836,
+          "sha256": "71e22e5275d09519e645b2652f8bfbf8a1afab507a3418cfb7db2fe43e91ffbb",
+          "pid": "28183",
+          "analysis_file": "t168_passkey_api29_20261209_baseline.analysis.txt",
+          "analysis_sha256": "fb8989744da3f71bd32f592528d6f027c8e326fda9ae9f2ee6fcf239d082a294"
+        },
+        {
+          "file": "t168_passkey_api29_20261209_active.hprof",
+          "bytes": 19935791,
+          "sha256": "5a69589821588798087fcf04a528ceef103c239e18b956e3ebbaf18a52eaf8ca",
+          "pid": "28183",
+          "analysis_file": "t168_passkey_api29_20261209_active.analysis.txt",
+          "analysis_sha256": "fb86e8ce6d8800d5bb3b591faef379c3b26abe61794d60d5b2bd26af455fd0e4"
+        },
+        {
+          "file": "t168_passkey_api29_20261209_terminal.hprof",
+          "bytes": 20055879,
+          "sha256": "fd99fa3cac2d91a4eb96bbc318bfe2283e645f2b334781d5ecce81ffcce5dea0",
+          "pid": "28183",
+          "analysis_file": "t168_passkey_api29_20261209_terminal.analysis.txt",
+          "analysis_sha256": "415e5697a4777bc1e5ac7edf09fd65e04ee14105f4354dde3abf68e053c7f457"
+        }
+      ]
+    },
+    {
+      "run_id": "t168_passkey_api35_20261209",
+      "serial": "emulator-5554",
+      "api": 35,
+      "cohort": "passkey",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners",
+      "instrumentation": "com.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 69.653\r\n\r\nOK (1 test)",
+      "instrumentation_exit_code": 0,
+      "cleanup_errors": [],
+      "capture_summary_sha256": "e759d480d17d8c9346016a566852fc3d35865de968ac03d9cecefca617e4060c",
+      "instrumentation_transcript_sha256": "9a3c955b809e9de064c24f4a3a90b8f89c7e44458fae8be6ffed78b4e4debdb0",
+      "restricted_collector_console_sha256": "0de1ee9722d167c408630a2dd2984a0acb89af1c5fd1e6972beee8a5aa5ce1e4",
+      "restricted_marker_dictionary": {
+        "file": "t168_passkey_api35_20261209_expected-markers.txt",
+        "bytes": 279,
+        "sha256": "fc2fde2647c3bf693e1369f5a71b8978b65e12c5f32bfb1e9c0c283dcb3af2b3"
+      },
+      "stages": [
+        {
+          "file": "t168_passkey_api35_20261209_baseline.hprof",
+          "bytes": 42980838,
+          "sha256": "78581b6f81690c62311ee782fb39766d1a8d3a2a250f0bb56093d1d18c49b070",
+          "pid": "32386",
+          "analysis_file": "t168_passkey_api35_20261209_baseline.analysis.txt",
+          "analysis_sha256": "6d095236bec56f86a670348686222cf727ea4cf3a1f6c6f0759b4b25ee8a19e3"
+        },
+        {
+          "file": "t168_passkey_api35_20261209_active.hprof",
+          "bytes": 42443525,
+          "sha256": "fa2ebf855fa27b522e5071a4e6a726db3330e184d78b6106fee4091c771fa972",
+          "pid": "32386",
+          "analysis_file": "t168_passkey_api35_20261209_active.analysis.txt",
+          "analysis_sha256": "a929b3a4951c57941a5cb72bb64c60d81d3f0ead8607dd43ea500329238f4fc5"
+        },
+        {
+          "file": "t168_passkey_api35_20261209_terminal.hprof",
+          "bytes": 42607421,
+          "sha256": "ff81bf0b05f297845b27bc70f334b8d5c6e7884f3f2a09d212b59423f3cd029d",
+          "pid": "32386",
+          "analysis_file": "t168_passkey_api35_20261209_terminal.analysis.txt",
+          "analysis_sha256": "e808bcb558492ac50134065a3fa4e5dbc543cb81cabb43f8d26242eb8df40b68"
+        }
+      ]
+    },
+    {
+      "run_id": "t168_vaultdetail_api29_20261209",
+      "serial": "2ac6876",
+      "api": 29,
+      "cohort": "vaultdetail",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultDetailDisposalClearsSyntheticNoteAndStoredItemOwners",
+      "instrumentation": "com.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 17.49\r\n\r\nOK (1 test)",
+      "instrumentation_exit_code": 0,
+      "cleanup_errors": [],
+      "capture_summary_sha256": "46b22349d0a2787d4f7a679a176f00925bf9b00367ee010857afa07690944e63",
+      "instrumentation_transcript_sha256": "c12a5ef6a42c862cc4865d6311811290a2811fac690beb2ed8184107eff707bf",
+      "restricted_collector_console_sha256": "4a9eaaca85341e9c401aea3309ab6b043b1a27bb9f6551259d54bb33d5fc8c17",
+      "restricted_marker_dictionary": {
+        "file": "t168_vaultdetail_api29_20261209_expected-markers.txt",
+        "bytes": 467,
+        "sha256": "8a94f47e9e001058d000fb10bc40e628463ce527c692f45726a0f7d77ab8252c"
+      },
+      "stages": [
+        {
+          "file": "t168_vaultdetail_api29_20261209_baseline.hprof",
+          "bytes": 19299834,
+          "sha256": "a78bc432208b10760e4f7fe848d514fe9b9aba2fa2c70c95dbd60ee0a5651a69",
+          "pid": "28468",
+          "analysis_file": "t168_vaultdetail_api29_20261209_baseline.analysis.txt",
+          "analysis_sha256": "62fdcac3f2e9141283dc30ca3fe5753c19d49a67f336de329689209b8632f343"
+        },
+        {
+          "file": "t168_vaultdetail_api29_20261209_active.hprof",
+          "bytes": 19715501,
+          "sha256": "8c8ec5c88dd354e9277d46e6220080112f93e15549c13c1f7ca3c380e3c0f539",
+          "pid": "28468",
+          "analysis_file": "t168_vaultdetail_api29_20261209_active.analysis.txt",
+          "analysis_sha256": "91aceeac9490e94181c195799002048fae8d8f524a1d15e85c4c96e6a6fee148"
+        },
+        {
+          "file": "t168_vaultdetail_api29_20261209_disposed.hprof",
+          "bytes": 19777418,
+          "sha256": "f4547873cc29da2093cccfc464d5051dd931985193381c89901455f7ea15fa88",
+          "pid": "28468",
+          "analysis_file": "t168_vaultdetail_api29_20261209_disposed.analysis.txt",
+          "analysis_sha256": "16c0645b8ce503205a9828ad832427a48c419f8ed783c0e756821dc1fb8de2ba"
+        },
+        {
+          "file": "t168_vaultdetail_api29_20261209_terminal.hprof",
+          "bytes": 19842322,
+          "sha256": "f5f9ff87cdf8c1dd4889923a4ea24863f990a2c18798e618820cb07771c92ecc",
+          "pid": "28468",
+          "analysis_file": "t168_vaultdetail_api29_20261209_terminal.analysis.txt",
+          "analysis_sha256": "397701860b417ca9dc31f69ab41cac66f1233b69fcf4c50b4b97d558c3ef247d"
+        }
+      ]
+    },
+    {
+      "run_id": "t168_vaultdetail_api35_20261209",
+      "serial": "emulator-5554",
+      "api": 35,
+      "cohort": "vaultdetail",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultDetailDisposalClearsSyntheticNoteAndStoredItemOwners",
+      "instrumentation": "com.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 80.442\r\n\r\nOK (1 test)",
+      "instrumentation_exit_code": 0,
+      "cleanup_errors": [],
+      "capture_summary_sha256": "1ff95c4c654d491983c56435f67aaf48f58e8a8fe507847e86edc8913ca0557f",
+      "instrumentation_transcript_sha256": "5b37b55b570d14fa3a5570e6bd4344a7478b2fdc5be46873866e0a5ef18cc7ca",
+      "restricted_collector_console_sha256": "bbed0f48d92232d1905077c8468f2ec87d63acd4e75cf906a0485ec7db1139a8",
+      "restricted_marker_dictionary": {
+        "file": "t168_vaultdetail_api35_20261209_expected-markers.txt",
+        "bytes": 467,
+        "sha256": "66772038a563944a15c3c8f506bbb89db1ed0f98d02a4a483016bc3285cfe38e"
+      },
+      "stages": [
+        {
+          "file": "t168_vaultdetail_api35_20261209_baseline.hprof",
+          "bytes": 42980777,
+          "sha256": "7e2adafbd2101084301e4818122a0d64a62fb3b301b0cf679b5fd76329967855",
+          "pid": "32606",
+          "analysis_file": "t168_vaultdetail_api35_20261209_baseline.analysis.txt",
+          "analysis_sha256": "1d642604aa31a57eeffbb5e295cde4a1f80972a2be9c5d73b9589936c770691d"
+        },
+        {
+          "file": "t168_vaultdetail_api35_20261209_active.hprof",
+          "bytes": 42231446,
+          "sha256": "b8fd9e07b009a894c747c0260391d373f55564299d4af6795fa865334b4d44a2",
+          "pid": "32606",
+          "analysis_file": "t168_vaultdetail_api35_20261209_active.analysis.txt",
+          "analysis_sha256": "6760faaf6ce462dfaa643aae502e7412a37040002746ce6e31605ab0389ec90a"
+        },
+        {
+          "file": "t168_vaultdetail_api35_20261209_disposed.hprof",
+          "bytes": 42312997,
+          "sha256": "d228d0d6dba09977bb8ed545928cd31722073b26e4070a3d412bcc0820aeb8a1",
+          "pid": "32606",
+          "analysis_file": "t168_vaultdetail_api35_20261209_disposed.analysis.txt",
+          "analysis_sha256": "31c4257a6393cdf44f09a6c3237a473713831e51a56550369730fd754b406da4"
+        },
+        {
+          "file": "t168_vaultdetail_api35_20261209_terminal.hprof",
+          "bytes": 42413291,
+          "sha256": "07cb21a6cd3a067003e0890a48494cca8e5daf4e19f5c4a2e5ec25b9ab58ba57",
+          "pid": "32606",
+          "analysis_file": "t168_vaultdetail_api35_20261209_terminal.analysis.txt",
+          "analysis_sha256": "d637cae91109aa1e515ac23786c1a4ac5e1d879b7de2e06e6d9a9203b189eb56"
+        }
+      ]
+    },
+    {
+      "run_id": "t168_vaultpayload_api29_20261209",
+      "serial": "2ac6876",
+      "api": 29,
+      "cohort": "vaultpayload",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultPasswordAndCardDisposalClearsSyntheticPayloadOwners",
+      "instrumentation": "com.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 12.642\r\n\r\nOK (1 test)",
+      "instrumentation_exit_code": 0,
+      "cleanup_errors": [],
+      "capture_summary_sha256": "285200bd177726e2c41c28c13f76c28d10e8bb04dcf68bd81e1858ed0d2a3309",
+      "instrumentation_transcript_sha256": "2bbd7d0ccd68a4efa5333b16c04f9421af6b719490c5769d703b48799936ae80",
+      "restricted_collector_console_sha256": "c55d7124ed7643115f8e02cadb3fec826c399bfb46d709b3c5d44ce0f36fe487",
+      "restricted_marker_dictionary": {
+        "file": "t168_vaultpayload_api29_20261209_expected-markers.txt",
+        "bytes": 1144,
+        "sha256": "4b462e49ef7a0ace58c2ce1ff022dbcd2a0150924588b239e6f18e201d1d3f01"
+      },
+      "stages": [
+        {
+          "file": "t168_vaultpayload_api29_20261209_baseline.hprof",
+          "bytes": 19295626,
+          "sha256": "012276275642f075a20ae0fe6bc9fd3debff5914e8449177dcd2ea87636fca80",
+          "pid": "28732",
+          "analysis_file": "t168_vaultpayload_api29_20261209_baseline.analysis.txt",
+          "analysis_sha256": "168912b93ad470896df5a9d792569828b39985bef5cdd2a7b90b62932740b4bb"
+        },
+        {
+          "file": "t168_vaultpayload_api29_20261209_active.hprof",
+          "bytes": 19695785,
+          "sha256": "d61028074fa58ca3da8a384eae7bf1b22cdcfd8139629bae2f087206c15e1577",
+          "pid": "28732",
+          "analysis_file": "t168_vaultpayload_api29_20261209_active.analysis.txt",
+          "analysis_sha256": "2f5ba496b76e7336d5c26cff4fed09b8af299b7a430232330a93da8df7a73b95"
+        },
+        {
+          "file": "t168_vaultpayload_api29_20261209_disposed.hprof",
+          "bytes": 19807795,
+          "sha256": "b944d03f0e4d1c29d3c4c8660a2219260d339079f14ebdd0277142104253c192",
+          "pid": "28732",
+          "analysis_file": "t168_vaultpayload_api29_20261209_disposed.analysis.txt",
+          "analysis_sha256": "c033d7134eff0d32a711fbf1bb49e0be6b1f546988a7430fa3103edf1a909433"
+        },
+        {
+          "file": "t168_vaultpayload_api29_20261209_terminal.hprof",
+          "bytes": 19870972,
+          "sha256": "bb084b122e2c16a1e7a8924380b6b4a28a1d3f6404b11613868a96b6fce41c72",
+          "pid": "28732",
+          "analysis_file": "t168_vaultpayload_api29_20261209_terminal.analysis.txt",
+          "analysis_sha256": "7d8e96b9e88434b541151c19250d7c627adc3a1526e90c2444fcafae40fda0a7"
+        }
+      ]
+    },
+    {
+      "run_id": "t168_vaultpayload_api35_20261209",
+      "serial": "emulator-5554",
+      "api": 35,
+      "cohort": "vaultpayload",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultPasswordAndCardDisposalClearsSyntheticPayloadOwners",
+      "instrumentation": "com.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 86.741\r\n\r\nOK (1 test)",
+      "instrumentation_exit_code": 0,
+      "cleanup_errors": [],
+      "capture_summary_sha256": "746f38485473c2190e8849a1e965715feaff2f412ec3873460056a60e950d27e",
+      "instrumentation_transcript_sha256": "1d9039cde878e7a2f9891eb61cef1fda0f9be8687d0e72801bcf826fa9a6b452",
+      "restricted_collector_console_sha256": "7fbff0214be60bcd72a74c8b635281e843068a15336914b64c22959b7cd54057",
+      "restricted_marker_dictionary": {
+        "file": "t168_vaultpayload_api35_20261209_expected-markers.txt",
+        "bytes": 1144,
+        "sha256": "e7da31a0bf8a9b12d132c27dc37c045de2a548bc040656719d94dc2661070ab0"
+      },
+      "stages": [
+        {
+          "file": "t168_vaultpayload_api35_20261209_baseline.hprof",
+          "bytes": 42969771,
+          "sha256": "ef32b696df8aee656918fd5785bd66c0b38e4f3dc08b191af68fc4107cc12912",
+          "pid": "523",
+          "analysis_file": "t168_vaultpayload_api35_20261209_baseline.analysis.txt",
+          "analysis_sha256": "ee47687a82ea15215d1be9e981302ca36c344386c9f3dd756a515675f7be287f"
+        },
+        {
+          "file": "t168_vaultpayload_api35_20261209_active.hprof",
+          "bytes": 42280207,
+          "sha256": "1812b11bc1ae80d1a37f61cf04e2e916a5379db61a78f9ee3caf83bed8523b67",
+          "pid": "523",
+          "analysis_file": "t168_vaultpayload_api35_20261209_active.analysis.txt",
+          "analysis_sha256": "eecd60a71ba4921f07d5384a9197ac75099ec90cb6ac590f90daf709bfb41dad"
+        },
+        {
+          "file": "t168_vaultpayload_api35_20261209_disposed.hprof",
+          "bytes": 42381132,
+          "sha256": "5269e20bba5f34b62f2958f3bb3ec5852b6199639e4c41a4b952af016921480f",
+          "pid": "523",
+          "analysis_file": "t168_vaultpayload_api35_20261209_disposed.analysis.txt",
+          "analysis_sha256": "1ed815445d7c5ec45af286e9f07fc891e5b11cadb42890de9da52c5355a2b10c"
+        },
+        {
+          "file": "t168_vaultpayload_api35_20261209_terminal.hprof",
+          "bytes": 42484554,
+          "sha256": "e6a0caeef82940cbfc20f7db89b29cb10187b663ca9f59d7b25039d19050bc7b",
+          "pid": "523",
+          "analysis_file": "t168_vaultpayload_api35_20261209_terminal.analysis.txt",
+          "analysis_sha256": "dc314bbfa2aba9c4ca44ad3c9015b4ee6df8f4d76e2ea33445e607c1b478c3d7"
+        }
+      ]
+    },
+    {
+      "run_id": "t168_vaultdelete_api29_20261209",
+      "serial": "2ac6876",
+      "api": 29,
+      "cohort": "vaultdelete",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners",
+      "instrumentation": "com.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 15.535\r\n\r\nOK (1 test)",
+      "instrumentation_exit_code": 0,
+      "cleanup_errors": [],
+      "capture_summary_sha256": "35a893e23e6ad452b108fcc77c8140859dcf7d9a1db20d8b68139b160748b0a7",
+      "instrumentation_transcript_sha256": "b73a83a34f50a005011a98d2fb455a445d4b61b9e228f8f6b66f1effd3ca36f2",
+      "restricted_collector_console_sha256": "3bf469c39d95b3c3671583559641f2249b0b7639e6f75cf0c7ddb56d57dce6bd",
+      "restricted_marker_dictionary": {
+        "file": "t168_vaultdelete_api29_20261209_expected-markers.txt",
+        "bytes": 238,
+        "sha256": "f0bfe91d159f6ac6352725d907494de3d64a389eb49ab548770786b8dd8031d5"
+      },
+      "stages": [
+        {
+          "file": "t168_vaultdelete_api29_20261209_baseline.hprof",
+          "bytes": 17834395,
+          "sha256": "6ab28408ba673c14cdd0679f598426a70c55da30813c3d0d31a60191788bb8be",
+          "pid": "29028",
+          "analysis_file": "t168_vaultdelete_api29_20261209_baseline.analysis.txt",
+          "analysis_sha256": "6b6a2198f92a42e9bccdc8eac0f6726cbc42e9f73026314d82756c8ca3079cb1"
+        },
+        {
+          "file": "t168_vaultdelete_api29_20261209_active.hprof",
+          "bytes": 21677978,
+          "sha256": "a9c787fc9133fa1ccc7dffadafea6677c1f8c075fed95c9ee035d5371da6abd5",
+          "pid": "29028",
+          "analysis_file": "t168_vaultdelete_api29_20261209_active.analysis.txt",
+          "analysis_sha256": "dfb42ee82913e63bdb21d6e2f241bf3835c877033f4d024108007aecebfae4e3"
+        },
+        {
+          "file": "t168_vaultdelete_api29_20261209_deleted.hprof",
+          "bytes": 22653252,
+          "sha256": "5092c68f3e37e2f852069b5465316b7de8fd235e050bddaf731e377368da6d5c",
+          "pid": "29028",
+          "analysis_file": "t168_vaultdelete_api29_20261209_deleted.analysis.txt",
+          "analysis_sha256": "06aa5622ad899c34745873c5d66865ace30356f968429a9d8a511f9f2873b997"
+        },
+        {
+          "file": "t168_vaultdelete_api29_20261209_terminal.hprof",
+          "bytes": 22718051,
+          "sha256": "8f622a8db32c14f4a4eded8a588ba3f6aed953cd1ce0c709fb7cb1f7349fb3e4",
+          "pid": "29028",
+          "analysis_file": "t168_vaultdelete_api29_20261209_terminal.analysis.txt",
+          "analysis_sha256": "17e8ad6376863dc24a06adf10304c983f907a1b8458569f4f550bce66ea4894b"
+        }
+      ]
+    },
+    {
+      "run_id": "t168_vaultdelete_api35_20261209",
+      "serial": "emulator-5554",
+      "api": 35,
+      "cohort": "vaultdelete",
+      "test_method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners",
+      "instrumentation": "com.chimali.LeakCanaryMnemonicOwnerTest:.\r\n\r\nTime: 85.99\r\n\r\nOK (1 test)",
+      "instrumentation_exit_code": 0,
+      "cleanup_errors": [],
+      "capture_summary_sha256": "8b5bd16cef582106ddbe276d6d8fece0fd725ff58f8ace2325e3666e48acce39",
+      "instrumentation_transcript_sha256": "9495f222c7b7bc4bf7a9266af0abaef34ba926f32a9a9e653191c028a57961e7",
+      "restricted_collector_console_sha256": "9f12146fb7b4df6ed4296fb409dcb2b18412496b5d1a4ac3fb1d95a8c76ac226",
+      "restricted_marker_dictionary": {
+        "file": "t168_vaultdelete_api35_20261209_expected-markers.txt",
+        "bytes": 238,
+        "sha256": "56d481fde03f9171a4d29433f62b8b3b789e364d684f9a33873d103aaada6231"
+      },
+      "stages": [
+        {
+          "file": "t168_vaultdelete_api35_20261209_baseline.hprof",
+          "bytes": 42445640,
+          "sha256": "42d19523151fba46c9cfe59cadca9368bdc057bfaa1f9e39ae3bb8006f3d87b8",
+          "pid": "1250",
+          "analysis_file": "t168_vaultdelete_api35_20261209_baseline.analysis.txt",
+          "analysis_sha256": "488f726ad502dd9f2961106b0c168492e0ba0527ccc2dad93f8d47d7bd35e25e"
+        },
+        {
+          "file": "t168_vaultdelete_api35_20261209_active.hprof",
+          "bytes": 43616023,
+          "sha256": "3a7d66fb884522450104a38f140079184c3f8d0c5c9915e7385b1168725f74ff",
+          "pid": "1250",
+          "analysis_file": "t168_vaultdelete_api35_20261209_active.analysis.txt",
+          "analysis_sha256": "b272bf514bc8864158722dab9d7213228658499e49b9742ee3e36fff601f3fa9"
+        },
+        {
+          "file": "t168_vaultdelete_api35_20261209_deleted.hprof",
+          "bytes": 44582881,
+          "sha256": "079be68cd73f48c17dafd4402646197b109a9254af12861cce40fd961dcfe86e",
+          "pid": "1250",
+          "analysis_file": "t168_vaultdelete_api35_20261209_deleted.analysis.txt",
+          "analysis_sha256": "d3afcf58f181f1f60c8584526e24f97c980706cd91a3de8c0546a1e148b6802b"
+        },
+        {
+          "file": "t168_vaultdelete_api35_20261209_terminal.hprof",
+          "bytes": 44678770,
+          "sha256": "145a6e23f5af5045f93ccd3340482f6e0786095388a7317053ee556766a5d3ba",
+          "pid": "1250",
+          "analysis_file": "t168_vaultdelete_api35_20261209_terminal.analysis.txt",
+          "analysis_sha256": "60e5f2297c94fae55f527d509aba6a3b352802aa6ee32f69dadc6c20b4acc3d7"
+        }
+      ]
+    }
+  ],
+  "sanitized_analysis_files": [
+    {
+      "path": "t168_mnemonic_api29_20261209_baseline.analysis.txt",
+      "bytes": 909,
+      "sha256": "59e1b8faba26ff2a4f1d6b07d92b55f76b963b46280fbed3130bd29f0c50b247"
+    },
+    {
+      "path": "t168_mnemonic_api29_20261209_derivation.analysis.txt",
+      "bytes": 911,
+      "sha256": "ac1235e2f0f8b8a205b520845e6b566dd853d2b3a201c176753cfa633209673e"
+    },
+    {
+      "path": "t168_mnemonic_api29_20261209_active.analysis.txt",
+      "bytes": 2805,
+      "sha256": "9e4ccd98acf1334cf9452d2321729fa92405a1c6b9f98ff221a2b694b873ef17"
+    },
+    {
+      "path": "t168_mnemonic_api29_20261209_disposed.analysis.txt",
+      "bytes": 911,
+      "sha256": "5358bd66d58e76024b3c78b68b76e209b36ab8a6efe5768fcc2b4590d3954666"
+    },
+    {
+      "path": "t168_mnemonic_api29_20261209_terminal.analysis.txt",
+      "bytes": 911,
+      "sha256": "1e386ad787ee69791981cdd61927df6a34302bb74b3745f2142244a66dc03753"
+    },
+    {
+      "path": "t168_mnemonic_api35_20261209_baseline.analysis.txt",
+      "bytes": 912,
+      "sha256": "b8e0c7de3cf97933e38a4ff26eac21d8e3398225b6aff4ffb3ccf4d8afb9a5e7"
+    },
+    {
+      "path": "t168_mnemonic_api35_20261209_derivation.analysis.txt",
+      "bytes": 912,
+      "sha256": "a3de8f55acf165ac154a7c01546c79b831b44ae8a88707ff5049531b632cc197"
+    },
+    {
+      "path": "t168_mnemonic_api35_20261209_active.analysis.txt",
+      "bytes": 2776,
+      "sha256": "9ab605f5cf7ed79ed0f4dc33f65cb5487209442c3f826b67598807c8b8774f7e"
+    },
+    {
+      "path": "t168_mnemonic_api35_20261209_disposed.analysis.txt",
+      "bytes": 912,
+      "sha256": "52eb9a523cbb93b54257e74e22983e6096f87cac039f267de525f14737e83bda"
+    },
+    {
+      "path": "t168_mnemonic_api35_20261209_terminal.analysis.txt",
+      "bytes": 912,
+      "sha256": "c176f916914c6398966ec7d50a13fca3af57547988734b3ee243d533b2196794"
+    },
+    {
+      "path": "t168_passkey_api29_20261209_baseline.analysis.txt",
+      "bytes": 991,
+      "sha256": "fb8989744da3f71bd32f592528d6f027c8e326fda9ae9f2ee6fcf239d082a294"
+    },
+    {
+      "path": "t168_passkey_api29_20261209_active.analysis.txt",
+      "bytes": 6558,
+      "sha256": "fb86e8ce6d8800d5bb3b591faef379c3b26abe61794d60d5b2bd26af455fd0e4"
+    },
+    {
+      "path": "t168_passkey_api29_20261209_terminal.analysis.txt",
+      "bytes": 992,
+      "sha256": "415e5697a4777bc1e5ac7edf09fd65e04ee14105f4354dde3abf68e053c7f457"
+    },
+    {
+      "path": "t168_passkey_api35_20261209_baseline.analysis.txt",
+      "bytes": 993,
+      "sha256": "6d095236bec56f86a670348686222cf727ea4cf3a1f6c6f0759b4b25ee8a19e3"
+    },
+    {
+      "path": "t168_passkey_api35_20261209_active.analysis.txt",
+      "bytes": 6480,
+      "sha256": "a929b3a4951c57941a5cb72bb64c60d81d3f0ead8607dd43ea500329238f4fc5"
+    },
+    {
+      "path": "t168_passkey_api35_20261209_terminal.analysis.txt",
+      "bytes": 994,
+      "sha256": "e808bcb558492ac50134065a3fa4e5dbc543cb81cabb43f8d26242eb8df40b68"
+    },
+    {
+      "path": "t168_vaultdetail_api29_20261209_baseline.analysis.txt",
+      "bytes": 1087,
+      "sha256": "62fdcac3f2e9141283dc30ca3fe5753c19d49a67f336de329689209b8632f343"
+    },
+    {
+      "path": "t168_vaultdetail_api29_20261209_active.analysis.txt",
+      "bytes": 6149,
+      "sha256": "91aceeac9490e94181c195799002048fae8d8f524a1d15e85c4c96e6a6fee148"
+    },
+    {
+      "path": "t168_vaultdetail_api29_20261209_disposed.analysis.txt",
+      "bytes": 1087,
+      "sha256": "16c0645b8ce503205a9828ad832427a48c419f8ed783c0e756821dc1fb8de2ba"
+    },
+    {
+      "path": "t168_vaultdetail_api29_20261209_terminal.analysis.txt",
+      "bytes": 1087,
+      "sha256": "397701860b417ca9dc31f69ab41cac66f1233b69fcf4c50b4b97d558c3ef247d"
+    },
+    {
+      "path": "t168_vaultdetail_api35_20261209_baseline.analysis.txt",
+      "bytes": 1089,
+      "sha256": "1d642604aa31a57eeffbb5e295cde4a1f80972a2be9c5d73b9589936c770691d"
+    },
+    {
+      "path": "t168_vaultdetail_api35_20261209_active.analysis.txt",
+      "bytes": 6081,
+      "sha256": "6760faaf6ce462dfaa643aae502e7412a37040002746ce6e31605ab0389ec90a"
+    },
+    {
+      "path": "t168_vaultdetail_api35_20261209_disposed.analysis.txt",
+      "bytes": 1089,
+      "sha256": "31c4257a6393cdf44f09a6c3237a473713831e51a56550369730fd754b406da4"
+    },
+    {
+      "path": "t168_vaultdetail_api35_20261209_terminal.analysis.txt",
+      "bytes": 1089,
+      "sha256": "d637cae91109aa1e515ac23786c1a4ac5e1d879b7de2e06e6d9a9203b189eb56"
+    },
+    {
+      "path": "t168_vaultpayload_api29_20261209_baseline.analysis.txt",
+      "bytes": 1784,
+      "sha256": "168912b93ad470896df5a9d792569828b39985bef5cdd2a7b90b62932740b4bb"
+    },
+    {
+      "path": "t168_vaultpayload_api29_20261209_active.analysis.txt",
+      "bytes": 17342,
+      "sha256": "2f5ba496b76e7336d5c26cff4fed09b8af299b7a430232330a93da8df7a73b95"
+    },
+    {
+      "path": "t168_vaultpayload_api29_20261209_disposed.analysis.txt",
+      "bytes": 1784,
+      "sha256": "c033d7134eff0d32a711fbf1bb49e0be6b1f546988a7430fa3103edf1a909433"
+    },
+    {
+      "path": "t168_vaultpayload_api29_20261209_terminal.analysis.txt",
+      "bytes": 1784,
+      "sha256": "7d8e96b9e88434b541151c19250d7c627adc3a1526e90c2444fcafae40fda0a7"
+    },
+    {
+      "path": "t168_vaultpayload_api35_20261209_baseline.analysis.txt",
+      "bytes": 1786,
+      "sha256": "ee47687a82ea15215d1be9e981302ca36c344386c9f3dd756a515675f7be287f"
+    },
+    {
+      "path": "t168_vaultpayload_api35_20261209_active.analysis.txt",
+      "bytes": 17004,
+      "sha256": "eecd60a71ba4921f07d5384a9197ac75099ec90cb6ac590f90daf709bfb41dad"
+    },
+    {
+      "path": "t168_vaultpayload_api35_20261209_disposed.analysis.txt",
+      "bytes": 1786,
+      "sha256": "1ed815445d7c5ec45af286e9f07fc891e5b11cadb42890de9da52c5355a2b10c"
+    },
+    {
+      "path": "t168_vaultpayload_api35_20261209_terminal.analysis.txt",
+      "bytes": 1786,
+      "sha256": "dc314bbfa2aba9c4ca44ad3c9015b4ee6df8f4d76e2ea33445e607c1b478c3d7"
+    },
+    {
+      "path": "t168_vaultdelete_api29_20261209_baseline.analysis.txt",
+      "bytes": 894,
+      "sha256": "6b6a2198f92a42e9bccdc8eac0f6726cbc42e9f73026314d82756c8ca3079cb1"
+    },
+    {
+      "path": "t168_vaultdelete_api29_20261209_active.analysis.txt",
+      "bytes": 1942,
+      "sha256": "dfb42ee82913e63bdb21d6e2f241bf3835c877033f4d024108007aecebfae4e3"
+    },
+    {
+      "path": "t168_vaultdelete_api29_20261209_deleted.analysis.txt",
+      "bytes": 897,
+      "sha256": "06aa5622ad899c34745873c5d66865ace30356f968429a9d8a511f9f2873b997"
+    },
+    {
+      "path": "t168_vaultdelete_api29_20261209_terminal.analysis.txt",
+      "bytes": 897,
+      "sha256": "17e8ad6376863dc24a06adf10304c983f907a1b8458569f4f550bce66ea4894b"
+    },
+    {
+      "path": "t168_vaultdelete_api35_20261209_baseline.analysis.txt",
+      "bytes": 897,
+      "sha256": "488f726ad502dd9f2961106b0c168492e0ba0527ccc2dad93f8d47d7bd35e25e"
+    },
+    {
+      "path": "t168_vaultdelete_api35_20261209_active.analysis.txt",
+      "bytes": 1944,
+      "sha256": "b272bf514bc8864158722dab9d7213228658499e49b9742ee3e36fff601f3fa9"
+    },
+    {
+      "path": "t168_vaultdelete_api35_20261209_deleted.analysis.txt",
+      "bytes": 897,
+      "sha256": "d3afcf58f181f1f60c8584526e24f97c980706cd91a3de8c0546a1e148b6802b"
+    },
+    {
+      "path": "t168_vaultdelete_api35_20261209_terminal.analysis.txt",
+      "bytes": 897,
+      "sha256": "60e5f2297c94fae55f527d509aba6a3b352802aa6ee32f69dadc6c20b4acc3d7"
+    }
+  ],
+  "raw_restricted_path": "D:\\temp\\SEC065-heap-t168-001b16e-20261209",
+  "raw_acl": "Directory ACL inheritance disabled; Full Control restricted to the current operator and NT AUTHORITY\\SYSTEM.",
+  "post_capture_cleanup": {
+    "packages": [
+      "com.chimali.heapaudit.test",
+      "com.chimali.heapaudit"
+    ],
+    "uninstalled_and_absence_verified_on": [
+      "2ac6876",
+      "emulator-5554"
+    ]
+  },
+  "limits": [
+    "Only five named synthetic heapAudit lifecycle tests and the source/owner paths documented in heap-evidence-row-map.csv.",
+    "Positive-control detection demonstrates only that the known control object was detected; it is not proof of complete ART heap visibility.",
+    "Unrooted synthetic marker matches persist at some lifecycle checkpoints and have unknown origin.",
+    "Vault deletion markers had unrooted matches at baseline before creation of the synthetic listed item; later unrooted matches cannot be attributed to retained owners.",
+    "No byte-level, native/provider/OS, database WAL/physical-media, process-death, production R8/signing, broad OEM, iOS or release-readiness claim.",
+    "Row map is navigation only; independent reviewer decisions are absent."
+  ],
+  "runs_count": 10,
+  "hprof_count": 40
+}
