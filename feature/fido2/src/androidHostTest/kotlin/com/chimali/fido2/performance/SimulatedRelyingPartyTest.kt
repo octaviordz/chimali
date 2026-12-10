@@ -82,7 +82,15 @@ class SimulatedRelyingPartyTest {
                 .verifyAssertion(
                     request,
                     verifiedCredential,
-                    response.copy(signature = byteArrayOf(1)),
+                    AssertionObject(
+                        credential =
+                            PublicKeyCredentialDescriptor.create(
+                                id = CredentialId.fromByteArray(credentialId),
+                            ),
+                        authData = assertionAuthData.copyOf(),
+                        signature = byteArrayOf(1),
+                        user = null,
+                    ),
                 ).verified,
         )
     }

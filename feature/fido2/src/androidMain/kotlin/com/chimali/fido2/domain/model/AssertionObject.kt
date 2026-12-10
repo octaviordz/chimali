@@ -15,8 +15,8 @@ import kotlinx.datetime.Instant
  */
 class AssertionObject(
     /**
-     * CTAP2 response 0x01 — credential descriptor identifying which credential was used.
-     * May be omitted if only one credential was in the allowCredentials list.
+     * Selected credential descriptor. Its identifier is copied into this model's erasable byte
+     * owner; the descriptor and its immutable encoded identifier are not retained.
      */
     credential: PublicKeyCredentialDescriptor?,
     /**
@@ -40,13 +40,12 @@ class AssertionObject(
     /** Timestamp of when this assertion was produced. */
     val timestamp: Instant = TimeProvider().now(),
 ) {
-    private var credentialOwner: PublicKeyCredentialDescriptor? = credential
+    // Keep only the response identifier's erasable bytes, not the descriptor's immutable
+    // Base64URL CredentialId string, for the lifetime of the assertion.
+    private var credentialIdOwner: ByteArray? = credential?.id?.toByteArray()
     private var authDataOwner: ByteArray = authData
     private var signatureOwner: ByteArray = signature
     private var userOwner: PublicKeyCredentialUserEntity? = user
-
-    /** Credential descriptor for the active ceremony, or null after [clearMemory]. */
-    val credential: PublicKeyCredentialDescriptor? get() = credentialOwner
 
     /** Mutable authenticator-data bytes owned by this assertion. */
     val authData: ByteArray get() = authDataOwner
@@ -57,43 +56,21 @@ class AssertionObject(
     /** User entity for the active ceremony, or null after [clearMemory]. */
     val user: PublicKeyCredentialUserEntity? get() = userOwner
 
-    /** Compatibility projection for UI/navigation callers; the immutable encoding is not retained here. */
-    val credentialId: String get() = credential?.getIdBase64Url() ?: ""
+    /** Returns an owned copy for serialization; the caller must erase it after use. */
+    internal fun credentialIdBytesCopy(): ByteArray? = credentialIdOwner?.copyOf()
 
     /**
-     * Erases mutable response owners and releases this model's descriptor and user references.
-     * The credential ID is represented internally by an immutable String; dropping this
-     * reference cannot erase copies already made by callers or the runtime.
+     * Erases mutable response owners and releases this model's credential ID and user owners.
+     * Compatibility projections may already have created immutable caller-owned Strings.
      */
     fun clearMemory() {
+        credentialIdOwner?.fill(0)
+        credentialIdOwner = null
         authDataOwner.fill(0)
         signatureOwner.fill(0)
         userOwner?.eraseSensitiveText()
         userOwner = null
-        credentialOwner = null
     }
-
-    // Preserve the data-class destructuring/copy surface used by callers.
-    operator fun component1(): PublicKeyCredentialDescriptor? = credential
-
-    operator fun component2(): ByteArray = authData
-
-    operator fun component3(): ByteArray = signature
-
-    operator fun component4(): PublicKeyCredentialUserEntity? = user
-
-    operator fun component5(): Int? = numberOfCredentials
-
-    operator fun component6(): Instant = timestamp
-
-    fun copy(
-        credential: PublicKeyCredentialDescriptor? = this.credential,
-        authData: ByteArray = this.authData,
-        signature: ByteArray = this.signature,
-        user: PublicKeyCredentialUserEntity? = this.user,
-        numberOfCredentials: Int? = this.numberOfCredentials,
-        timestamp: Instant = this.timestamp,
-    ): AssertionObject = AssertionObject(credential, authData, signature, user, numberOfCredentials, timestamp)
 
     companion object {
         private const val MIN_AUTH_DATA_SIZE = 37
@@ -184,15 +161,18 @@ class AssertionObject(
         if (other !is AssertionObject) return false
         return authData.contentEquals(other.authData) &&
             signature.contentEquals(other.signature) &&
-            credential == other.credential &&
+            credentialIdOwner.contentEqualsNullable(other.credentialIdOwner) &&
             user == other.user
     }
 
     override fun hashCode(): Int {
         var result = authData.contentHashCode()
         result = 31 * result + signature.contentHashCode()
-        result = 31 * result + (credential?.hashCode() ?: 0)
+        result = 31 * result + (credentialIdOwner?.contentHashCode() ?: 0)
         result = 31 * result + (user?.hashCode() ?: 0)
         return result
     }
+
+    private fun ByteArray?.contentEqualsNullable(other: ByteArray?): Boolean =
+        if (this == null) other == null else other != null && contentEquals(other)
 }

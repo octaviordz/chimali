@@ -278,7 +278,7 @@ class AuthenticationIntegrationTest {
             if (mode == "success") {
                 assertTrue(successfulAssertion.authData.all { it == 0.toByte() })
                 assertTrue(successfulAssertion.signature.all { it == 0.toByte() })
-                assertEquals(null, successfulAssertion.credential)
+                assertEquals(null, successfulAssertion.credentialIdBytesCopy())
             }
         }
 
@@ -318,7 +318,7 @@ class AuthenticationIntegrationTest {
             assertEquals(AuthenticationState.Cancelled, viewModel.state.value)
             assertTrue(assertion.authData.all { it == 0.toByte() })
             assertTrue(assertion.signature.all { it == 0.toByte() })
-            assertEquals(null, assertion.credential)
+            assertEquals(null, assertion.credentialIdBytesCopy())
             assertTrue(ownerReleased)
         }
 
@@ -441,7 +441,7 @@ class AuthenticationIntegrationTest {
             assertSame(testAssertion, assertIs<Outcome.Success<AssertionObject>>(response.await()).data)
             assertTrue(testAssertion.authData.any { it != 0.toByte() })
             assertTrue(testAssertion.signature.any { it != 0.toByte() })
-            assertTrue(testAssertion.credential != null)
+            assertTrue(testAssertion.credentialIdBytesCopy() != null)
             assertEquals(MasterSeedOwnerKind.AUTHENTICATOR, observedOwnerKind)
             assertTrue(ownerReleased)
         }
@@ -711,5 +711,4 @@ class AuthenticationIntegrationTest {
 
             assertIs<AuthenticationState.AwaitingUserConsent>(viewModel.state.value)
         }
-
 }

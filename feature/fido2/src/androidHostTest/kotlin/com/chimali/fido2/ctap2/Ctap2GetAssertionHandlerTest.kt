@@ -458,7 +458,7 @@ class Ctap2GetAssertionHandlerTest {
                 )
                 assertTrue(emptyDisplayNameOwner.toBoundaryString().isEmpty())
                 val encodedCredentialId = (responseFields["1"] as Map<*, *>)["id"] as ByteArray
-                assertTrue(encodedCredentialId.any { it != 0.toByte() })
+                assertContentEquals(credential.id.toByteArray(), encodedCredentialId)
                 byteArrayOf(0x44)
             }
             every { hidReportParser.encodeResponse(any()) } answers {
@@ -474,6 +474,7 @@ class Ctap2GetAssertionHandlerTest {
             assertTrue(userNameOwner.toBoundaryString().all { it == '\u0000' })
             assertTrue(emptyDisplayNameOwner.toBoundaryString().isEmpty())
             assertTrue(requireNotNull(capturedUserProjection).values.all { it is SensitiveCredentialText })
+            assertNull(assertion.credentialIdBytesCopy())
             assertEquals(0x00.toByte(), response.first())
             val encodedCredentialId = (responseFields["1"] as Map<*, *>)["id"] as ByteArray
             assertTrue(encodedCredentialId.all { it == 0.toByte() })
@@ -548,8 +549,7 @@ class Ctap2GetAssertionHandlerTest {
                 }
             val assertion =
                 mockk<AssertionObject> {
-                    every { credential } returns null
-                    every { credentialId } returns "id"
+                    every { credentialIdBytesCopy() } returns null
                     every { authData } returns byteArrayOf(1)
                     every { signature } returns byteArrayOf(2)
                     every { user } returns null
@@ -788,8 +788,7 @@ class Ctap2GetAssertionHandlerTest {
             }
         val assertion =
             mockk<AssertionObject> {
-                every { credential } returns null
-                every { credentialId } returns "synthetic-credential"
+                every { credentialIdBytesCopy() } returns null
                 every { authData } returns assertionAuthData
                 every { signature } returns assertionSignature
                 every { user } returns userEntity

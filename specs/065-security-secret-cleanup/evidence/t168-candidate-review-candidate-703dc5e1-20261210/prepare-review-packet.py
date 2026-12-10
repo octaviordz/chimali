@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 import pathlib
+import re
 import subprocess
 
 
@@ -11,9 +12,12 @@ RUN = ROOT / "candidate-run"
 ASSESSMENT = ROOT / "assessment" / "decision.json"
 PREVIOUS_PACKET = ROOT.parent / "t168-candidate-review-candidate-04d8da8-20261209"
 PRIOR_RESPONSE = pathlib.Path(r"D:\temp\t168-independent-review-response-3e971cb-20261209")
+FA707_RESPONSE = ROOT.parent / "t168-independent-review-response-fa7073-20261209"
 COMMIT = "703dc5e15aa780c0badae3d9ca947f819b348b07"
 TREE = "d0b8bf74853fafe0738914872dfbd56e637161af"
 PRIOR_COMMIT = "3e971cb2c2bfb750155ce1d9bb8905bd06855aa2"
+FA707_COMMIT = "fa7073bcfef3d70b720731574c7ea66fe7136f89"
+FA707_TREE = "1d9117eb965771fea0ee58748531e1aa35fb3f4f"
 RUN_ID = "72820c5a-475c-4810-9cb7-56cc9161613a"
 TARGET = "f1fd56baf8641cea99edc7fafa8725fdda21044c"
 TARGET_INDEX_REL = pathlib.Path("baselines") / "current.json"
@@ -51,6 +55,11 @@ CLIPBOARD_SUPPLEMENT_ROWS = {
     "U-CLIP-TARGET-MANIFEST-001": "clipboard-process-termination/ (exact-candidate audit target package evidence)",
     "U-VAULT-PASSWORD-DETAIL-COPY-001": "clipboard-process-termination/ (related Android process/clipboard limitation only; does not exercise production password-copy integration)",
 }
+VAULT_COPY_FEEDBACK_REPORT = (
+    "candidate-run/reports/tests/feature/vault/build/test-results/testDebugUnitTest/"
+    "TEST-com.chimali.feature.vault.internal.VaultViewModelTest.xml "
+    "[sha256=025925df13aa361c58c90c66af254a252ba8076a1be260ce68943cf2a8e66086]"
+)
 
 
 def sha(data: bytes) -> str:
@@ -87,6 +96,12 @@ def update_csv(source: pathlib.Path, destination: pathlib.Path, repo: pathlib.Pa
             )
             row["candidate_source_sha256"] = digest
             row["current_source_sha256"] = digest
+            evidence_paths = row.get("exact_candidate_evidence_paths", "")
+            row["exact_candidate_evidence_paths"] = re.sub(
+                r"candidate-run/ \(capture [0-9a-fA-F-]+\)",
+                f"candidate-run/ (capture {RUN_ID})",
+                evidence_paths,
+            )
         row["review_scope"] = (
             "Confirm the path remains absent from this exact candidate; explicitly accept or reject predecessor carry-forward."
             if removed
@@ -105,6 +120,17 @@ def update_csv(source: pathlib.Path, destination: pathlib.Path, repo: pathlib.Pa
             addition = CLIPBOARD_SUPPLEMENT_ROWS[row["usage_id"]]
             if addition not in evidence:
                 row["exact_candidate_evidence_paths"] = f"{evidence}; {addition}" if evidence else addition
+        if not removed and row.get("usage_id") == "U-VAULT-PASSWORD-DETAIL-COPY-001":
+            evidence = row.get("exact_candidate_evidence_paths", "")
+            if VAULT_COPY_FEEDBACK_REPORT not in evidence:
+                row["exact_candidate_evidence_paths"] = f"{evidence}; {VAULT_COPY_FEEDBACK_REPORT}" if evidence else VAULT_COPY_FEEDBACK_REPORT
+            note = (
+                " The exact-candidate VaultViewModelTest also asserts cleanup feedback for submitted, "
+                "ownership-unavailable, rejected, and interrupted outcomes; this host test verifies "
+                "truthful messaging, not clipboard removal."
+            )
+            if note.strip() not in row.get("new_candidate_delta", ""):
+                row["new_candidate_delta"] = row.get("new_candidate_delta", "") + note
         if removed and "reviewer_carry_forward_decision" in row:
             row["reviewer_carry_forward_decision"] = ""
     with destination.open("w", newline="", encoding="utf-8") as handle:
@@ -128,6 +154,17 @@ def main() -> None:
         raise SystemExit("assessment identity or decision type mismatch")
     if proof["candidate_commit"] != COMMIT or proof["candidate_tree"] != TREE:
         raise SystemExit("removed-module proof is not bound to current candidate")
+    ancestor = subprocess.run(
+        ["git", "-C", str(repo), "merge-base", "--is-ancestor", FA707_COMMIT, COMMIT],
+        check=False,
+    )
+    if ancestor.returncode:
+        raise SystemExit("fa7073bc is not an ancestor of candidate 703dc5e1")
+    fa707_tree = subprocess.check_output(
+        ["git", "-C", str(repo), "rev-parse", f"{FA707_COMMIT}^{{tree}}"], text=True
+    ).strip()
+    if fa707_tree != FA707_TREE:
+        raise SystemExit("fa7073bc review context tree mismatch")
 
     prior_dir = ROOT / "prior-review-3e971cb"
     prior_dir.mkdir(exist_ok=True)
@@ -145,25 +182,95 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    main = update_csv(PREVIOUS_PACKET / "review-response-template.csv", ROOT / "review-response-template.csv", repo)
-    removed = update_csv(PREVIOUS_PACKET / "removed-row-response-template.csv", ROOT / "removed-row-response-template.csv", repo, removed=True)
-    changed = subprocess.check_output(
-        ["git", "-C", str(repo), "diff", "--no-ext-diff", "--binary", f"{PRIOR_COMMIT}..{COMMIT}", "--", "app", "core", "feature"],
+    fa707_dir = ROOT / "prior-review-fa7073bc"
+    fa707_dir.mkdir(exist_ok=True)
+    for name in [
+        "reassessment-completed.csv",
+        "carry-forward-main-completed.csv",
+        "carry-forward-removals-completed.csv",
+        "t168-independent-review-disposition.md",
+        "t168-independent-security-review-findings.md",
+        "t168-independent-review-final-SHA256SUMS.txt",
+    ]:
+        (fa707_dir / name).write_bytes((FA707_RESPONSE / name).read_bytes())
+    (fa707_dir / "README.md").write_text(
+        "# Additional reviewed ancestor context\n\n"
+        f"These files record the independent review of `{FA707_COMMIT}` / `{FA707_TREE}` only. "
+        "That candidate is an ancestor of 703dc5e1 on a separate merged line of history. "
+        "Its 242 Accepted with limitations and 106 Unresolved main-row outcomes, and six removed-path "
+        "carry-forward decisions, are historical context only; no disposition transfers automatically "
+        "to candidate 703dc5e1. The reviewer must independently reassess the exact 703dc5e1 source, "
+        "capture and supplements.\n",
+        encoding="utf-8",
+    )
+
+    main_path = ROOT / "review-response-template.csv"
+    removed_path = ROOT / "removed-row-response-template.csv"
+    if main_path.is_file() and removed_path.is_file():
+        with main_path.open(newline="", encoding="utf-8-sig") as stream:
+            main_rows = list(csv.DictReader(stream))
+        with removed_path.open(newline="", encoding="utf-8-sig") as stream:
+            removed_rows = list(csv.DictReader(stream))
+        for name, rows in ((main_path.name, main_rows), (removed_path.name, removed_rows)):
+            if any(row.get("candidate_commit") != COMMIT or row.get("candidate_tree") != TREE for row in rows):
+                raise SystemExit(f"refusing to overwrite or reuse a template bound to another candidate: {name}")
+        if any(
+            f"candidate-run/ (capture {RUN_ID})" not in row.get("exact_candidate_evidence_paths", "")
+            for row in main_rows
+        ):
+            raise SystemExit("review template contains evidence paths not labeled with the exact candidate capture")
+        main = {"rows": len(main_rows), "fields": list(main_rows[0]) if main_rows else [], "blank_reviewer_rows": sum(not any(row.get(field, "") for field in SOURCE_REVIEW_FIELDS) for row in main_rows)}
+        removed = {"rows": len(removed_rows), "fields": list(removed_rows[0]) if removed_rows else [], "blank_reviewer_rows": sum(not any(row.get(field, "") for field in SOURCE_REVIEW_FIELDS) for row in removed_rows)}
+    else:
+        main = update_csv(PREVIOUS_PACKET / "review-response-template.csv", main_path, repo)
+        removed = update_csv(PREVIOUS_PACKET / "removed-row-response-template.csv", removed_path, repo, removed=True)
+    delta_path = ROOT / "candidate-source-delta.patch"
+    if not delta_path.is_file():
+        changed = subprocess.check_output(
+            ["git", "-C", str(repo), "diff", "--no-ext-diff", "--binary", f"{PRIOR_COMMIT}..{COMMIT}", "--", "app", "core", "feature"],
+            stderr=subprocess.STDOUT,
+        )
+        delta_path.write_bytes(changed)
+    fa707_changed = subprocess.check_output(
+        ["git", "-C", str(repo), "diff", "--no-ext-diff", "--binary", f"{FA707_COMMIT}..{COMMIT}", "--", "app", "core", "feature"],
         stderr=subprocess.STDOUT,
     )
-    (ROOT / "candidate-source-delta.patch").write_bytes(changed)
+    (ROOT / "candidate-source-delta-fa707.patch").write_bytes(fa707_changed)
 
     target_ref = pathlib.Path("../t168-candidate-review-candidate-04d8da8-20261209/accepted-target")
     target_index_path = PREVIOUS_PACKET / "accepted-target" / TARGET_INDEX_REL
     target_index = json.loads(target_index_path.read_text(encoding="utf-8-sig"))
     if target_index["target_commit"] != TARGET or target_index["provenance"] != "TransformedTargetComparison":
         raise SystemExit("accepted target identity mismatch")
+    inventory_path = ROOT / "candidate-source-inventory.json"
+    inventory_summary_path = ROOT / "source-inventory-refresh-summary.json"
+    inventory_review_path = ROOT / "source-inventory-review-template.csv"
+    inventory_summary = json.loads(inventory_summary_path.read_text(encoding="utf-8-sig"))
+    inventory_count_keys = (
+        "candidate_files",
+        "active_usages",
+        "removed_paths",
+        "removed_usage_records",
+        "new_or_unmapped_files",
+        "candidate_addition_rows_with_proposed_owner_mappings",
+        "candidate_addition_rows_with_proposed_no_use_disposition",
+        "candidate_addition_rows_with_direct_capture_reports",
+        "rebound_changed_hashes",
+    )
 
     binding = {
         "schema": "ChimaliT168CandidateReviewPacketV1",
         "candidate_commit": COMMIT,
         "candidate_tree": TREE,
         "previous_review_candidate": PRIOR_COMMIT,
+        "additional_reviewed_ancestor": {
+            "candidate_commit": FA707_COMMIT,
+            "candidate_tree": FA707_TREE,
+            "relative_path": "prior-review-fa7073bc",
+            "main_tally": {"accepted_with_limitations": 242, "unresolved": 106, "overall": "Pending"},
+            "removed_path_carry_forward": 6,
+            "source_delta": "candidate-source-delta-fa707.patch",
+        },
         "capture_run_id": RUN_ID,
         "capture_manifest_sha256": sha((RUN / "manifest.json").read_bytes()),
         "comparison_decision_sha256": sha(ASSESSMENT.read_bytes()),
@@ -187,6 +294,10 @@ def main() -> None:
         "main_rows": main["rows"],
         "removed_rows": removed["rows"],
         "predecessor_review_tally": {"accepted_with_limitations": 249, "unresolved": 99, "removed_accept_carry_forward": 6, "overall": "Pending"},
+        "candidate_source_inventory_sha256": sha(inventory_path.read_bytes()),
+        "candidate_source_inventory_summary_sha256": sha(inventory_summary_path.read_bytes()),
+        "candidate_source_inventory_counts": {key: inventory_summary[key] for key in inventory_count_keys},
+        "source_inventory_review_template_sha256": sha(inventory_review_path.read_bytes()),
         "reviewer_cells": "blank; candidate-specific disposition pending",
     }
     clipboard_manifest = ROOT / "clipboard-process-termination" / "evidence-manifest.json"
@@ -209,13 +320,29 @@ def main() -> None:
 
 ## Reviewer response requested
 
-Review all {main['rows']} owner rows in `review-response-template.csv` and all {removed['rows']} removed-path rows in `removed-row-response-template.csv`. Complete the five reviewer columns for every row. For each predecessor disposition, explicitly accept or reject carry-forward after checking the cited evidence against this exact candidate. The predecessor review files under `prior-review-3e971cb/` are context only; no outcome transfers automatically.
+Review all {main['rows']} owner rows in `review-response-template.csv`, all {removed['rows']} removed-path rows in `removed-row-response-template.csv`, and all 24 candidate inventory additions in `source-inventory-review-template.csv`. Complete reviewer fields for every row. For each predecessor disposition, explicitly accept or reject carry-forward after checking the cited evidence against this exact candidate. The 3e971cb review is the template's original predecessor context. The independently reviewed fa7073bc candidate is an additional ancestor in the merged history; inspect `prior-review-fa7073bc/` and `candidate-source-delta-fa707.patch` as supplemental context. No outcome from either earlier candidate transfers automatically.
 
-Focus the source changes listed in `candidate-source-delta.patch`, including removal of the dead authentication chooser (`AuthenticationState.SelectingCredential`, its prompt-screen branch, and `CredentialSelectionDialog`) and clipboard observer test hardening. The active credential-management selection flow is separate and remains in scope. Assess whether prior focused runtime/heap supplements still apply to the exact current source. Identify any row needing new exact-candidate evidence as Unresolved; do not infer runtime, heap or production R8 behavior from host tests or source changes.
+Focus the source changes listed in `candidate-source-delta.patch` and `candidate-source-delta-fa707.patch`, including removal of the dead authentication chooser (`AuthenticationState.SelectingCredential`, its prompt-screen branch, and `CredentialSelectionDialog`) and clipboard observer test hardening. The active credential-management selection flow is separate and remains in scope. Assess whether prior focused runtime/heap supplements still apply to the exact current source. Identify any row needing new exact-candidate evidence as Unresolved; do not infer runtime, heap or production R8 behavior from host tests or source changes.
+
+## Candidate-bound source inventory
+
+`candidate-source-inventory.json` is a hash-bound snapshot for this exact candidate; it preserves the canonical inventory's historical identity and does not modify that file. It records 747 candidate source/configuration paths and 630 active historical usage records. The snapshot explicitly lists 7 removed paths with 7 associated usage records awaiting candidate-specific disposition, and 24 newly tracked or previously unmapped files whose owner/classification rows remain Open. It also records 115 source hashes that differ from the historical inventory. `source-inventory-review-template.csv` covers all 24 additions: 23 rows include proposed owner-row links as review leads, 14 include exact-candidate JUnit report paths/digests, and one proposes `Assessed-no-relevant-usage` for an annotation marker based on the identical hash and disposition in the prior T121 inventory. Every proposal remains pending independent reviewer confirmation; they do not populate the candidate inventory's owner records or close any row. Entries without a report are identified explicitly and remain open. Run `verify-source-inventory.py --repository <candidate-checkout>` to confirm the candidate tree, complete tracked-source path set, removals, module list, source blob digests, proposed owner IDs, the no-use proposal's prior-candidate basis, and cited report hashes.
+
+Reassess `U-PREF-PROTO-SEED-001` against the exact candidate. Unlike a predecessor review's statement that the schema was unwired, candidate 703 includes `verifyUserPreferencesProtoSchema` in `check`. The `.proto` is a checked language-neutral contract, not a generated runtime serializer; DataStore snapshots, migration copies, heap/WAL/media erasure, and production R8 remain separate questions. The corrected inventory records this distinction without pre-judging the reviewer disposition.
+
+For focused row-level report attribution, the main response template links exact capture XML and SHA-256 values for `U-VAULT-ITEM-MUTABLE-OWNER-001` (`VaultViewModelTest` and `VaultRepositoryImplIntegrationTest`), `U-VAULT-REPOSITORY-READ-OWNER-001` (`VaultRepositoryImplIntegrationTest`), `U-VAULT-PASSWORD-DETAIL-COPY-001` (`VaultViewModelTest`), `U-FIDO-HMAC-PROCESSOR-OWNER-001` (`CredentialBoundHmacDeriverZeroingTest` and `GetAssertionSignedAuthenticatorDataTest`), and `U-FIDO-ASSERTION-OBJECT-001` (`GetAssertionSignedAuthenticatorDataTest`). The reports record 20/20 ViewModel tests, 11/11 repository integration tests, 4/4 credential-bound derivation tests, and 3/3 signed-assertion tests. The Vault ViewModel report includes `automatic and manual cleanup outcomes never claim clipboard removal`; that host test asserts the UI reports cleanup as unconfirmed after clear requests, ownership-unavailable skips, rejected clears, and interruption. It does not verify clipboard contents or prove removal. These are host/JVM test reports from the exact capture; they do not establish device heap retention, native/provider erasure, or live CTAP hmac-secret support. The packet verifier checks each cited XML against its digest and the capture manifest.
+
+For Bluetooth diagnostic and exception handling, the template links capture-bound suites to the callback coordinator, HID wrapper, permission-failure, report-sender, and transport-log owner rows. The XMLs contain 157 test cases total with zero failures, errors, or skips. Static source review is bound to candidate 703 for the callback coordinator, HID wrapper and transport implementation. This is host-test plus bounded source evidence only; it does not demonstrate a live HID ceremony, OEM behavior, release R8/signing, or production device exception behavior.
+
+The 24 unmapped additions and 7 removed-path records are deliberately not auto-accepted. Their inclusion makes the candidate inventory more complete while leaving owner mapping and independent dispositions pending.
 
 ## Candidate-specific clipboard process-termination evidence
 
 `clipboard-process-termination/` contains exact-candidate API 29 physical Mi A2 and API 35 Android Test ATD synthetic runs. In both, the marker remained observable after ordinary process termination and the scheduled 30-second deadline; the observer then performed an ownership-checked clear and verified absence. This supplement tests the audit harness and platform process boundary only; it does not exercise production password-copy integration, force-stop behavior, clipboard history/sync, or production signing/R8. One preflight attempt before the audit packages were installed is retained and explicitly excluded. The evidence manifest digest is bound in `candidate-binding.json`.
+
+## Background cleanup feasibility
+
+Android documents that `ClipboardManager.getPrimaryClip()` and `getPrimaryClipDescription()` return `null` when an app is not the default IME or does not have input focus ([ClipboardManager API](https://developer.android.com/reference/android/content/ClipboardManager)). A background cleanup job therefore cannot rely on reading the embedded ownership token under those conditions. To preserve the ownership rule, it must skip clearing when the token is unreadable; clearing blindly could erase newer clipboard content. Candidate 703 does not claim that a persistent background worker clears the clip after process termination. Review this platform limitation alongside the exact-candidate process-termination observations; it does not change their `marker remains` result or grant a cleanup-success disposition.
 
 ## Limits to retain
 
@@ -228,14 +355,14 @@ Run `python -B verify-packet.py --repository <candidate-checkout>` from this dir
         encoding="utf-8",
     )
     (ROOT / "README.md").write_text(
-        f"# T168 candidate review packet `703dc5e1`\n\nSee `independent-review-packet.md`. Exact candidate `{COMMIT}` / `{TREE}` has a complete API 35 capture and passing transformed-target comparison. Review is pending; the predecessor response for `3e971cb` is not approval of this candidate.\n",
+        f"# T168 candidate review packet `703dc5e1`\n\nSee `independent-review-packet.md`. Exact candidate `{COMMIT}` / `{TREE}` has a complete API 35 capture and passing transformed-target comparison. Candidate-specific review is pending. The `3e971cb` and `fa7073bc` review responses are prior-candidate context only and do not approve this candidate. The packet includes a candidate-bound source inventory and a 24-row addition review template; those owner proposals remain pending.\n",
         encoding="utf-8",
     )
     sums = []
     for path in sorted((p for p in ROOT.rglob("*") if p.is_file() and p.name != "SHA256SUMS.txt"), key=lambda p: p.relative_to(ROOT).as_posix()):
         sums.append(f"{sha(path.read_bytes())}  {path.relative_to(ROOT).as_posix()}")
     (ROOT / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8")
-    print(json.dumps({"main_rows": main, "removed_rows": removed, "source_delta_bytes": len(changed), "decision": decision["comparison_result"]}, indent=2))
+    print(json.dumps({"main_rows": main, "removed_rows": removed, "source_delta_bytes": delta_path.stat().st_size, "decision": decision["comparison_result"]}, indent=2))
 
 
 if __name__ == "__main__":

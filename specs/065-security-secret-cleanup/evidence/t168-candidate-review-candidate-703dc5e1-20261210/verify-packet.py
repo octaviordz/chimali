@@ -10,6 +10,15 @@ import xml.etree.ElementTree as ET
 
 
 ROOT = pathlib.Path(__file__).resolve().parent
+FA707_COMMIT = "fa7073bcfef3d70b720731574c7ea66fe7136f89"
+FA707_TREE = "1d9117eb965771fea0ee58748531e1aa35fb3f4f"
+FA707_RESPONSE_HASHES = {
+    "reassessment-completed.csv": "e889eead56d22ad3dae9e56291454dd99847fd4dce8eb54ccc75097531e8cb27",
+    "carry-forward-main-completed.csv": "53da905056e76e41a756c8184881b01e552f7226ad721b62203f70d471477906",
+    "carry-forward-removals-completed.csv": "b606df56a80773cd085d5f2d65975ebbce223c01f5ff4ade0154ca8a6aa76315",
+    "t168-independent-review-disposition.md": "1b7f1620fba2e89a69a01b5b95f17ce92f642bf6bb3f5933b20e2acd2d66b0d2",
+    "t168-independent-security-review-findings.md": "affbf24b90ac20a4833312c1a663754e09e3d08bb4038d8a31ec75ef99445a40",
+}
 FOCUSED_REPORT_REFERENCES = {
     "U-VAULT-ITEM-MUTABLE-OWNER-001": {
         "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultViewModelTest.xml": "025925df13aa361c58c90c66af254a252ba8076a1be260ce68943cf2a8e66086",
@@ -17,6 +26,9 @@ FOCUSED_REPORT_REFERENCES = {
     },
     "U-VAULT-REPOSITORY-READ-OWNER-001": {
         "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultRepositoryImplIntegrationTest.xml": "99b40544721dde0bbc82a3e69c064ab784515b86ed675cd518c6bda08e43027d",
+    },
+    "U-VAULT-PASSWORD-DETAIL-COPY-001": {
+        "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultViewModelTest.xml": "025925df13aa361c58c90c66af254a252ba8076a1be260ce68943cf2a8e66086",
     },
     "U-FIDO-HMAC-PROCESSOR-OWNER-001": {
         "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.CredentialBoundHmacDeriverZeroingTest.xml": "cf399ce36657935ac285c962de1b3024f3a2b6ac6f988629cdbb1e04ee309d48",
@@ -48,7 +60,7 @@ FOCUSED_REPORT_REFERENCES = {
     },
 }
 FOCUSED_REPORT_CASES = {
-    "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultViewModelTest.xml": (20, ("successful delete erases and removes listed item when reload fails",)),
+    "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultViewModelTest.xml": (20, ("successful delete erases and removes listed item when reload fails", "automatic and manual cleanup outcomes never claim clipboard removal")),
     "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultRepositoryImplIntegrationTest.xml": (11, ("deleteItemClearsReturnedAggregateStateWhenProjectionDeleteFails", "deleteItemClearsReturnedAggregateStateAndPropagatesCancellation")),
     "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.CredentialBoundHmacDeriverZeroingTest.xml": (4, ("derive erases its owned root copy()", "derive erases result when session owner cancels during result handoff()")),
     "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest.xml": (3, ("unsupported hmac-secret request signs an assertion without extension output()",)),
@@ -98,6 +110,56 @@ def main() -> None:
     tree = subprocess.check_output(["git", "-C", str(repo), "rev-parse", f"{commit}^{{tree}}"], text=True).strip()
     if tree != binding["candidate_tree"]:
         fail("candidate Git tree mismatch")
+    additional_review = binding.get("additional_reviewed_ancestor")
+    if not isinstance(additional_review, dict):
+        fail("additional fa7073bc reviewed-ancestor binding is missing")
+    if additional_review.get("candidate_commit") != FA707_COMMIT or additional_review.get("candidate_tree") != FA707_TREE:
+        fail("additional reviewed-ancestor identity mismatch")
+    if additional_review.get("relative_path") != "prior-review-fa7073bc" or additional_review.get("source_delta") != "candidate-source-delta-fa707.patch":
+        fail("additional reviewed-ancestor paths mismatch")
+    if subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", FA707_COMMIT, commit], check=False).returncode:
+        fail("fa7073bc is not an ancestor of the exact candidate")
+    actual_fa707_tree = subprocess.check_output(["git", "-C", str(repo), "rev-parse", f"{FA707_COMMIT}^{{tree}}"], text=True).strip()
+    if actual_fa707_tree != FA707_TREE:
+        fail("fa7073bc Git tree mismatch")
+    fa707_dir = ROOT / "prior-review-fa7073bc"
+    for name, expected_hash in FA707_RESPONSE_HASHES.items():
+        artifact = fa707_dir / name
+        if not artifact.is_file() or sha(artifact) != expected_hash:
+            fail(f"fa7073bc reviewer response artifact mismatch: {name}")
+    fa707_manifest = {}
+    for line in (fa707_dir / "t168-independent-review-final-SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
+        digest, name = line.split(" *", 1)
+        fa707_manifest[name] = digest
+    if fa707_manifest != FA707_RESPONSE_HASHES:
+        fail("fa7073bc reviewer response checksum manifest mismatch")
+    disposition_text = (fa707_dir / "t168-independent-review-disposition.md").read_text(encoding="utf-8")
+    if FA707_COMMIT not in disposition_text or FA707_TREE not in disposition_text or "Pending" not in disposition_text:
+        fail("fa7073bc reviewer disposition identity or pending status mismatch")
+    fa707_reassess = list(csv.DictReader((fa707_dir / "reassessment-completed.csv").open(newline="", encoding="utf-8-sig")))
+    fa707_carry = list(csv.DictReader((fa707_dir / "carry-forward-main-completed.csv").open(newline="", encoding="utf-8-sig")))
+    fa707_removed = list(csv.DictReader((fa707_dir / "carry-forward-removals-completed.csv").open(newline="", encoding="utf-8-sig")))
+    if len(fa707_reassess) != 6 or len(fa707_carry) != 342 or len(fa707_removed) != 6:
+        fail("fa7073bc reviewer response row counts mismatch")
+    if any(not row.get("reviewer_disposition") or not row.get("reviewer_rationale") for row in fa707_reassess):
+        fail("fa7073bc reassessment response has blank reviewer fields")
+    if any(row.get("reviewer_disposition") != "Accepted with limitations" for row in fa707_reassess):
+        fail("fa7073bc reassessment disposition tally mismatch")
+    if any(row.get("reviewer_carry_forward_decision") != "Accept carry-forward" or not row.get("reviewer_rationale") for row in fa707_carry + fa707_removed):
+        fail("fa7073bc carry-forward response has incomplete reviewer fields")
+    prior_counts = {row["prior_43aa_disposition"]: sum(r["prior_43aa_disposition"] == row["prior_43aa_disposition"] for r in fa707_carry) for row in fa707_carry}
+    if prior_counts != {"Accepted with limitations": 236, "Unresolved": 106}:
+        fail("fa7073bc carry-forward outcome tally mismatch")
+    fa707_main_ids = {row["usage_id"] for row in fa707_reassess + fa707_carry}
+    fa707_removed_ids = {row["usage_id"] for row in fa707_removed}
+    if len(fa707_main_ids) != 348 or len(fa707_removed_ids) != 6:
+        fail("fa7073bc reviewer response contains duplicate usage IDs")
+    with (ROOT / "review-response-template.csv").open(newline="", encoding="utf-8-sig") as stream:
+        current_main_ids = {row["usage_id"] for row in csv.DictReader(stream)}
+    with (ROOT / "removed-row-response-template.csv").open(newline="", encoding="utf-8-sig") as stream:
+        current_removed_ids = {row["usage_id"] for row in csv.DictReader(stream)}
+    if fa707_main_ids != current_main_ids or fa707_removed_ids != current_removed_ids:
+        fail("fa7073bc reviewer rows do not map exactly to current candidate templates")
     for source_path, expected_hash in BOUND_BLUETOOTH_SOURCE_HASHES.items():
         try:
             source = subprocess.check_output(["git", "-C", str(repo), "show", f"{commit}:{source_path}"])
@@ -156,6 +218,10 @@ def main() -> None:
         for row in rows:
             if row.get("candidate_commit") != commit or row.get("candidate_tree") != tree:
                 fail(f"row is not bound to current candidate: {name}")
+            if name == "review-response-template.csv":
+                capture_refs = re.findall(r"candidate-run/ \(capture ([0-9a-fA-F-]+)\)", row.get("exact_candidate_evidence_paths", ""))
+                if not capture_refs or any(run_id != binding["capture_run_id"] for run_id in capture_refs):
+                    fail(f"exact-candidate evidence path is not labeled with the bound capture run: {row.get('usage_id')}")
             for field in ("reviewer_assertion_adequacy", "reviewer_runtime_applicability_and_evidence", "reviewer_heap_applicability_and_evidence", "reviewer_disposition", "reviewer_rationale", "reviewer_carry_forward_decision"):
                 if row.get(field, ""):
                     fail(f"reviewer field must remain blank before review: {name}/{field}")

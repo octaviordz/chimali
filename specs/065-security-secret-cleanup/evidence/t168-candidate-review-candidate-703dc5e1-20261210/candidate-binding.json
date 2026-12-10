@@ -3,6 +3,18 @@
   "candidate_commit": "703dc5e15aa780c0badae3d9ca947f819b348b07",
   "candidate_tree": "d0b8bf74853fafe0738914872dfbd56e637161af",
   "previous_review_candidate": "3e971cb2c2bfb750155ce1d9bb8905bd06855aa2",
+  "additional_reviewed_ancestor": {
+    "candidate_commit": "fa7073bcfef3d70b720731574c7ea66fe7136f89",
+    "candidate_tree": "1d9117eb965771fea0ee58748531e1aa35fb3f4f",
+    "relative_path": "prior-review-fa7073bc",
+    "main_tally": {
+      "accepted_with_limitations": 242,
+      "unresolved": 106,
+      "overall": "Pending"
+    },
+    "removed_path_carry_forward": 6,
+    "source_delta": "candidate-source-delta-fa707.patch"
+  },
   "capture_run_id": "72820c5a-475c-4810-9cb7-56cc9161613a",
   "capture_manifest_sha256": "fd3e7e332806a09d78a787268367b561ce92b244058d05bd8201bb0fa79d10a1",
   "comparison_decision_sha256": "4a7b2c3d1fabd334a2b35a3d9b5919d69c9dc178f1daa4a39946d4e53dc37c51",
@@ -31,8 +43,6 @@
     "removed_accept_carry_forward": 6,
     "overall": "Pending"
   },
-  "reviewer_cells": "blank; candidate-specific disposition pending",
-  "clipboard_process_termination_evidence_manifest_sha256": "e054cb5176307aa18de39a541951e1cd64bebbb2d65f42b7f32e9cd24e0ca1e4",
   "candidate_source_inventory_sha256": "575485c55ad8f7d412ff5bb93d92bda54bc8d75e01bb8761140da8729dfb013c",
   "candidate_source_inventory_summary_sha256": "22adf2677fd32b1d44c1244bd00c41b6870322ba205384d0a463eb073db576ca",
   "candidate_source_inventory_counts": {
@@ -46,5 +56,7 @@
     "candidate_addition_rows_with_direct_capture_reports": 14,
     "rebound_changed_hashes": 115
   },
-  "source_inventory_review_template_sha256": "88d7f4a20f789134eefeffa5b12bdf80b7a7246db64e30866aedfc7c70fbd354"
+  "source_inventory_review_template_sha256": "88d7f4a20f789134eefeffa5b12bdf80b7a7246db64e30866aedfc7c70fbd354",
+  "reviewer_cells": "blank; candidate-specific disposition pending",
+  "clipboard_process_termination_evidence_manifest_sha256": "e054cb5176307aa18de39a541951e1cd64bebbb2d65f42b7f32e9cd24e0ca1e4"
 }

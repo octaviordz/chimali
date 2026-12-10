@@ -17,7 +17,6 @@ import java.security.spec.ECGenParameterSpec
 import java.security.spec.ECParameterSpec
 import java.security.spec.ECPoint
 import java.security.spec.ECPublicKeySpec
-import java.util.Base64
 
 /** In-process synthetic RP that validates registration data and verifies assertion signatures independently. */
 @Req("TR-PERF-010")
@@ -121,8 +120,15 @@ class SimulatedRelyingParty(
         ) {
             return VerificationResult(null, "assertion authenticator data is invalid")
         }
-        val expectedId = Base64.getUrlEncoder().withoutPadding().encodeToString(credential.credentialId)
-        if (response.credentialId != expectedId) return VerificationResult(null, "assertion credential is unexpected")
+        val responseCredentialId =
+            response.credentialIdBytesCopy() ?: return VerificationResult(null, "assertion credential is missing")
+        val credentialMatches =
+            try {
+                MessageDigest.isEqual(responseCredentialId, credential.credentialId)
+            } finally {
+                responseCredentialId.fill(0)
+            }
+        if (!credentialMatches) return VerificationResult(null, "assertion credential is unexpected")
         return try {
             val verifier = Signature.getInstance("SHA256withECDSA")
             verifier.initVerify(credential.publicKey)

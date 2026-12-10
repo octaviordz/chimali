@@ -52,6 +52,7 @@ import java.security.Security
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
@@ -399,7 +400,7 @@ class RegistrationAuthenticationDataIntegrationTest {
             assertTrue(authResult.isSuccess, "Authentication should succeed using persisted credential")
 
             val assertion = authResult.getOrThrow().also(ownedAssertions::add)
-            assertEquals(credId.encoded, assertion.credentialId)
+            assertContentEquals(credId.toByteArray(), assertion.credentialIdBytesCopy())
         }
 
     /**
@@ -462,6 +463,6 @@ class RegistrationAuthenticationDataIntegrationTest {
             assertTrue(authResult.isSuccess, "Authentication with migrated credential should succeed")
 
             val assertion = authResult.getOrThrow().also(ownedAssertions::add)
-            assertEquals(credId.encoded, assertion.credentialId)
+            assertContentEquals(credId.toByteArray(), assertion.credentialIdBytesCopy())
         }
 }

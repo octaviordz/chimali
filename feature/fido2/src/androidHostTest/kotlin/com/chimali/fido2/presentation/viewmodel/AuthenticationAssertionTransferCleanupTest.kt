@@ -26,7 +26,7 @@ class AuthenticationAssertionTransferCleanupTest {
 
         assertContentEquals(ByteArray(37), authData)
         assertContentEquals(ByteArray(64), signature)
-        assertNull(assertion.credential)
+        assertNull(assertion.credentialIdBytesCopy())
     }
 
     @Test
@@ -38,14 +38,14 @@ class AuthenticationAssertionTransferCleanupTest {
             )
         val authDataBefore = assertion.authData.copyOf()
         val signatureBefore = assertion.signature.copyOf()
-        val credentialBefore = assertion.credential
+        val credentialIdBefore = assertNotNull(assertion.credentialIdBytesCopy())
 
         eraseAssertionUnlessTransferred(Outcome.Success(assertion), transferred = true)
 
         assertContentEquals(authDataBefore, assertion.authData)
         assertContentEquals(signatureBefore, assertion.signature)
-        assertNotNull(assertion.credential)
-        kotlin.test.assertSame(credentialBefore, assertion.credential)
+        assertNotNull(assertion.credentialIdBytesCopy())
+        assertContentEquals(credentialIdBefore, assertion.credentialIdBytesCopy())
     }
 
     @Test

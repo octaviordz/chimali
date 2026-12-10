@@ -300,8 +300,7 @@ class Ctap2GetAssertionHandler(
 
                             assertion.user?.eraseSensitiveText()
 
-                            // Also drop the model's descriptor and user references. Keep the
-                            // direct wipes above for mocked assertions used by handler tests.
+                            // Also drop the model's erasable credential ID and user owners.
                             assertion.clearMemory()
                         }
                     }
@@ -634,14 +633,9 @@ class Ctap2GetAssertionHandler(
         try {
             // 0x01 — credential descriptor
 
-            assertion.credential?.let { desc ->
-
-                val credentialIdBytes = desc.id.toByteArray()
-
+            assertion.credentialIdBytesCopy()?.let { credentialIdBytes ->
                 responseCredentialId = credentialIdBytes
-
                 responseMap[RESP_CREDENTIAL] =
-
                     mapOf(
                         "type" to "public-key",
                         "id" to credentialIdBytes,

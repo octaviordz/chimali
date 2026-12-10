@@ -371,8 +371,17 @@ class Fido2DomainModelsTest {
         val rpId = RpId("service.test")
         val assertion = AssertionObject.createTest(credentialId = credId, rpId = rpId)
 
-        assertEquals(credId.encoded, assertion.credentialId)
-        assertFalse(AssertionObject::class.java.declaredFields.any { it.name == "credentialId" })
+        assertFalse(
+            AssertionObject::class.java.declaredFields.any {
+                PublicKeyCredentialDescriptor::class.java.isAssignableFrom(it.type)
+            },
+            "AssertionObject must not retain the descriptor's immutable CredentialId string",
+        )
+        assertFalse(
+            AssertionObject::class.java.declaredFields.any { it.type == String::class.java },
+            "AssertionObject must not retain an immutable credential identifier String",
+        )
+        assertContentEquals(credId.toByteArray(), assertion.credentialIdBytesCopy())
         assertEquals(1L, assertion.extractSignCount())
         assertTrue(assertion.isUserPresent())
         assertTrue(assertion.isUserVerified())
@@ -422,7 +431,7 @@ class Fido2DomainModelsTest {
     }
 
     @Test
-    fun `assertionObject cleanup erases buffers and releases descriptor and user owners`() {
+    fun `assertionObject cleanup erases credential ID and response owners`() {
         val credentialId = CredentialId.fromByteArray("synthetic-credential".encodeToByteArray())
         val authData = ByteArray(37) { 0x31 }
         val signature = ByteArray(64) { 0x42 }
@@ -440,15 +449,18 @@ class Fido2DomainModelsTest {
                 signature = signature,
                 user = user,
             )
+        val credentialIdOwnerField =
+            AssertionObject::class.java.getDeclaredField("credentialIdOwner").apply { isAccessible = true }
+        val credentialIdOwner = credentialIdOwnerField.get(assertion) as ByteArray
 
         assertion.clearMemory()
         assertion.clearMemory()
 
+        assertTrue(credentialIdOwner.all { it == 0.toByte() })
+        assertEquals(null, assertion.credentialIdBytesCopy())
         assertTrue(authData.all { it == 0.toByte() })
         assertTrue(signature.all { it == 0.toByte() })
-        assertEquals(null, assertion.credential)
         assertEquals(null, assertion.user)
-        assertEquals("", assertion.credentialId)
         assertTrue(user.name.all { it == '\u0000' })
         assertTrue(user.displayName.all { it == '\u0000' })
     }
