@@ -1,0 +1,81 @@
+import argparse
+import csv
+import hashlib
+import json
+import pathlib
+import subprocess
+import sys
+
+
+ROOT = pathlib.Path(__file__).resolve().parent
+
+
+def sha(path: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def fail(message: str) -> None:
+    raise SystemExit(f"FAIL: {message}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repository", required=True)
+    args = parser.parse_args()
+    repo = pathlib.Path(args.repository).resolve()
+    binding = json.loads((ROOT / "candidate-binding.json").read_text(encoding="utf-8"))
+    sums = ROOT / "SHA256SUMS.txt"
+    checked = 0
+    for line in sums.read_text(encoding="utf-8").splitlines():
+        digest, rel = line.split("  ", 1)
+        path = (ROOT / pathlib.PurePosixPath(rel)).resolve()
+        if not path.is_file() or sha(path) != digest:
+            fail(f"checksum mismatch or missing file: {rel}")
+        checked += 1
+
+    commit = binding["candidate_commit"]
+    tree = subprocess.check_output(["git", "-C", str(repo), "rev-parse", f"{commit}^{{tree}}"], text=True).strip()
+    if tree != binding["candidate_tree"]:
+        fail("candidate Git tree mismatch")
+    manifest = json.loads((ROOT / "candidate-run" / "manifest.json").read_text(encoding="utf-8-sig"))
+    if manifest["run_id"] != binding["capture_run_id"] or manifest["git"]["source_commit"] != commit or manifest["git"]["source_tree"] != tree:
+        fail("candidate capture identity mismatch")
+    if sha(ROOT / "candidate-run" / "manifest.json") != binding["capture_manifest_sha256"]:
+        fail("capture manifest digest mismatch")
+    decision = json.loads((ROOT / "assessment" / "decision.json").read_text(encoding="utf-8-sig"))
+    if decision["run_id"] != binding["capture_run_id"] or decision["decision_type"] != "TransformedTargetComparisonOnly":
+        fail("assessment identity mismatch")
+    if sha(ROOT / "assessment" / "decision.json") != binding["comparison_decision_sha256"]:
+        fail("assessment digest mismatch")
+    if decision["comparison_result"] != "Passed" or decision["promotion_eligible"] is not False:
+        fail("comparison must pass while remaining promotion-ineligible")
+    proof = json.loads((ROOT / "candidate-run" / "removed-module-proof.json").read_text(encoding="utf-8-sig"))
+    if proof["candidate_commit"] != commit or proof["candidate_tree"] != tree:
+        fail("removed-module proof identity mismatch")
+    if sha(ROOT / "candidate-run" / "removed-module-proof.json") != binding["removed_module_proof_sha256"]:
+        fail("removed-module proof digest mismatch")
+
+    target_root = (ROOT / binding["accepted_target_reference"]).resolve()
+    target_index = json.loads((target_root / "baselines" / "current.json").read_text(encoding="utf-8-sig"))
+    if target_index["target_commit"] != binding["target_commit"] or target_index["provenance"] != "TransformedTargetComparison":
+        fail("accepted target index mismatch")
+    for name, count in [("review-response-template.csv", binding["main_rows"]), ("removed-row-response-template.csv", binding["removed_rows"])]:
+        with (ROOT / name).open(newline="", encoding="utf-8-sig") as stream:
+            rows = list(csv.DictReader(stream))
+        if len(rows) != count:
+            fail(f"row count mismatch: {name}")
+        for row in rows:
+            if row.get("candidate_commit") != commit or row.get("candidate_tree") != tree:
+                fail(f"row is not bound to current candidate: {name}")
+            for field in ("reviewer_assertion_adequacy", "reviewer_runtime_applicability_and_evidence", "reviewer_heap_applicability_and_evidence", "reviewer_disposition", "reviewer_rationale", "reviewer_carry_forward_decision"):
+                if row.get(field, ""):
+                    fail(f"reviewer field must remain blank before review: {name}/{field}")
+    print(f"PASS: {checked} checksummed files; candidate, run, assessment, target, removal proof, and blank review templates are bound.")
+
+
+if __name__ == "__main__":
+    main()

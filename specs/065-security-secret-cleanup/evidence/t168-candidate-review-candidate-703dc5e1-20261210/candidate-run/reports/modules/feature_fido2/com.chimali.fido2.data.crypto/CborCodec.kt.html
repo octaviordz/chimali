@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CborCodec.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.data.crypto</a> &gt; <span class="el_source">CborCodec.kt</span></div><h1>CborCodec.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.data.crypto
+
+import com.chimali.core.common.annotation.Req
+import com.chimali.fido2.domain.model.SensitiveCredentialText
+import java.io.ByteArrayOutputStream
+import java.nio.ByteBuffer
+import java.nio.charset.CodingErrorAction
+import java.nio.charset.StandardCharsets
+import org.koin.core.annotation.Single
+
+/**
+ * Minimal RFC 7049 (CBOR) codec for the CTAP2 HID protocol.
+ *
+ * CTAP2 messages from Windows are binary CBOR with **integer keys**.
+ * The previous JSON-based implementation silently returned emptyMap() on every
+ * incoming CTAP2 payload, causing all credential lookups to fail.
+ *
+ * This implementation supports the CBOR types used by CTAP2:
+ * - Major type 0: unsigned integer  → Long / Int
+ * - Major type 1: negative integer  → Long
+ * - Major type 2: byte string       → ByteArray
+ * - Major type 3: text string       → String for compatibility decode; erasable owners for sensitive requests
+ * - Major type 4: array             → List&lt;Any&gt;
+ * - Major type 5: map               → Map&lt;String, Any&gt;  (int keys → &quot;1&quot;,&quot;2&quot;,…)
+ * - Major type 7 / simple:          → Boolean / null
+ */
+<span class="fc" id="L27">@Single</span>
+@Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+class CborCodec {
+    /** Explicit CBOR simple values retained so protocol validation can distinguish them from absent fields. */
+    internal enum class SimpleValue {
+<span class="fc" id="L32">        NULL,</span>
+<span class="fc" id="L33">        UNDEFINED,</span>
+    }
+
+    /** Test-only observer for retained intermediate output buffers after erasure. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="pc" id="L38">    internal var onIntermediateBufferErasedForTest: ((ByteArray) -&gt; Unit)? = null</span>
+
+    /** Test-only observer for decoded byte-string owners at the ownership transfer boundary. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="pc" id="L42">    internal var onDecodedByteStringForTest: ((ByteArray) -&gt; Unit)? = null</span>
+
+    /** Test-only failure injection immediately before a decoded byte-string owner is admitted. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="pc" id="L46">    internal var beforeDecodedByteStringAdmissionForTest: ((ByteArray) -&gt; Unit)? = null</span>
+
+    /** Test-only observer for decoded text owners, including map keys erased during parsing. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="pc" id="L50">    internal var onDecodedTextOwnerForTest: ((SensitiveCredentialText) -&gt; Unit)? = null</span>
+
+    /** Test-only failure injection immediately before a decoded text owner is admitted. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="pc" id="L54">    internal var beforeDecodedTextOwnerAdmissionForTest: ((SensitiveCredentialText) -&gt; Unit)? = null</span>
+
+    /** Test-only observer for temporary UTF-8 buffers after they are erased. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="pc" id="L58">    internal var onTemporaryTextBytesErasedForTest: ((ByteArray) -&gt; Unit)? = null</span>
+
+    /** Test-only failure injection immediately before a copied map key is admitted to its cleanup list. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="pc" id="L62">    internal var beforeEncodedMapKeyAdmissionForTest: ((ByteArray) -&gt; Unit)? = null</span>
+
+    private val encodingEngine =
+<span class="fc" id="L65">        CborEncodingEngine(</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">            onIntermediateBufferErased = { onIntermediateBufferErasedForTest?.invoke(it) },</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">            onTemporaryTextBytesErased = { onTemporaryTextBytesErasedForTest?.invoke(it) },</span>
+<span class="pc bpc" id="L68" title="1 of 2 branches missed.">            beforeEncodedMapKeyAdmission = { beforeEncodedMapKeyAdmissionForTest?.invoke(it) },</span>
+        )
+
+    companion object {
+        // CBOR Major Types
+        private const val MAJOR_TYPE_UNSIGNED_INT = 0
+        private const val MAJOR_TYPE_NEGATIVE_INT = 1
+        private const val MAJOR_TYPE_BYTE_STRING = 2
+        private const val MAJOR_TYPE_TEXT_STRING = 3
+        private const val MAJOR_TYPE_ARRAY = 4
+        private const val MAJOR_TYPE_MAP = 5
+        private const val MAJOR_TYPE_SIMPLE = 7
+
+        private const val MAJOR_TYPE_SHIFT = 5
+        private const val INFO_MASK = 0x1F
+
+        // CBOR Simple Values
+        private const val SIMPLE_FALSE = 20
+        private const val SIMPLE_TRUE = 21
+        private const val SIMPLE_NULL = 22
+        private const val SIMPLE_UNDEFINED = 23
+
+        // CBOR Header Constants
+        private const val HEADER_SMALL_LIMIT = 24
+        private const val HEADER_UINT8 = 24
+        private const val HEADER_UINT16 = 25
+        private const val HEADER_UINT32 = 26
+        private const val HEADER_UINT64 = 27
+
+        // CTAP2/COSE Constants
+
+        // ML-DSA-65 raw public key size per NIST FIPS 204 §5
+
+        // CBOR Negative Int Helper (-7 -&gt; 0x26)
+
+        private const val BYTE_SHIFT_8 = 8
+        private const val MASK_8_BITS = 0xFF
+        private const val SIZE_UINT32 = 4
+        private const val SIZE_UINT64 = 8
+        private const val INDEX_3 = 3
+        private const val INDEX_7 = 7
+        private const val MAX_CBOR_INPUT_BYTES = 1_048_576
+        private const val MAX_CBOR_NESTING_DEPTH = 64
+        private const val MAX_CBOR_CONTAINER_ITEMS = 16_384
+
+        /** Fixed protocol field names accepted by sensitive CTAP decoding; unknown text keys are discarded. */
+        private val SENSITIVE_REQUEST_TEXT_KEYS =
+<span class="fc" id="L115">            setOf(</span>
+<span class="fc" id="L116">                &quot;rp&quot;,</span>
+<span class="fc" id="L117">                &quot;user&quot;,</span>
+<span class="fc" id="L118">                &quot;id&quot;,</span>
+<span class="fc" id="L119">                &quot;name&quot;,</span>
+<span class="fc" id="L120">                &quot;displayName&quot;,</span>
+<span class="fc" id="L121">                &quot;icon&quot;,</span>
+<span class="fc" id="L122">                &quot;type&quot;,</span>
+<span class="fc" id="L123">                &quot;alg&quot;,</span>
+<span class="fc" id="L124">                &quot;pubKeyCredParams&quot;,</span>
+<span class="fc" id="L125">                &quot;clientDataHash&quot;,</span>
+<span class="fc" id="L126">                &quot;options&quot;,</span>
+<span class="fc" id="L127">                &quot;uv&quot;,</span>
+<span class="fc" id="L128">                &quot;rk&quot;,</span>
+<span class="fc" id="L129">                &quot;extensions&quot;,</span>
+<span class="fc" id="L130">                &quot;credProtect&quot;,</span>
+<span class="fc" id="L131">                &quot;hmac-secret&quot;,</span>
+<span class="fc" id="L132">                &quot;saltEnc&quot;,</span>
+<span class="fc" id="L133">                &quot;prf&quot;,</span>
+<span class="fc" id="L134">                &quot;allowList&quot;,</span>
+<span class="fc" id="L135">                &quot;allowCredentials&quot;,</span>
+<span class="fc" id="L136">                &quot;userVerification&quot;,</span>
+<span class="fc" id="L137">                &quot;largeBlob&quot;,</span>
+<span class="fc" id="L138">                &quot;largeBlobKey&quot;,</span>
+<span class="fc" id="L139">                &quot;credBlob&quot;,</span>
+<span class="fc" id="L140">                &quot;uvm&quot;,</span>
+<span class="fc" id="L141">                &quot;appid&quot;,</span>
+<span class="fc" id="L142">                &quot;appidExclude&quot;,</span>
+<span class="fc" id="L143">                &quot;hmac-secret-mc&quot;,</span>
+<span class="fc" id="L144">                &quot;credentialBlob&quot;,</span>
+<span class="fc" id="L145">                &quot;getCredBlob&quot;,</span>
+            )
+    }
+
+    // ── Decoding ──────────────────────────────────────────────────────────────
+
+    /**
+     * Decodes bounded CTAP2 binary CBOR into a Kotlin map. Integer keys become strings for handler compatibility;
+     * malformed or unsupported input returns an empty map, while byte-string owners transfer only on valid decode.
+     */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L156">    fun decodeFromFido2Format(data: ByteArray): Map&lt;String, Any&gt; = decodeMap(data, sensitiveTextValues = false)</span>
+
+    /** Decodes a CTAP request with mutable owners for text values that must be cleared at request end. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L160">    fun decodeSensitiveRequest(data: ByteArray): Map&lt;String, Any&gt; = decodeMap(data, sensitiveTextValues = true)</span>
+
+    private fun retainDecodedByteString(
+        bytes: ByteArray,
+        owners: MutableList&lt;ByteArray&gt;,
+    ): ByteArray {
+<span class="fc" id="L166">        var retained = false</span>
+<span class="fc" id="L167">        try {</span>
+<span class="pc bpc" id="L168" title="1 of 2 branches missed.">            beforeDecodedByteStringAdmissionForTest?.invoke(bytes)</span>
+<span class="fc" id="L169">            owners.add(bytes)</span>
+<span class="fc" id="L170">            retained = true</span>
+        } finally {
+<span class="fc" id="L172">            if (!retained) bytes.fill(0)</span>
+<span class="fc" id="L173">        }</span>
+<span class="fc" id="L174">        return bytes</span>
+    }
+
+    private fun retainDecodedTextOwner(
+        owner: SensitiveCredentialText,
+        owners: MutableList&lt;SensitiveCredentialText&gt;,
+    ): SensitiveCredentialText {
+<span class="fc" id="L181">        var retained = false</span>
+<span class="fc" id="L182">        try {</span>
+<span class="pc bpc" id="L183" title="1 of 2 branches missed.">            beforeDecodedTextOwnerAdmissionForTest?.invoke(owner)</span>
+<span class="fc" id="L184">            owners.add(owner)</span>
+<span class="fc" id="L185">            retained = true</span>
+        } finally {
+<span class="fc" id="L187">            if (!retained) owner.erase()</span>
+<span class="fc" id="L188">        }</span>
+<span class="fc" id="L189">        return owner</span>
+    }
+
+    private fun decodeMap(
+        data: ByteArray,
+        sensitiveTextValues: Boolean,
+    ): Map&lt;String, Any&gt; {
+<span class="pc bpc" id="L196" title="3 of 6 branches missed.">        if (data.isEmpty() || data.size &gt; MAX_CBOR_INPUT_BYTES) return emptyMap()</span>
+<span class="fc" id="L197">        val decodedByteStrings = mutableListOf&lt;ByteArray&gt;()</span>
+<span class="fc" id="L198">        val decodedTextOwners = mutableListOf&lt;SensitiveCredentialText&gt;()</span>
+<span class="fc" id="L199">        var ownershipTransferred = false</span>
+<span class="fc" id="L200">        return try {</span>
+<span class="fc" id="L201">            val (value, nextOffset) =</span>
+<span class="fc" id="L202">                decodeItem(data, 0, 0, decodedByteStrings, decodedTextOwners, sensitiveTextValues)</span>
+<span class="pc bpc" id="L203" title="1 of 2 branches missed.">            if (nextOffset != data.size) malformedCbor(&quot;Trailing CBOR data&quot;)</span>
+            @Suppress(&quot;UNCHECKED_CAST&quot;)
+<span class="pc bpc" id="L205" title="2 of 4 branches missed.">            val decodedMap = value as? Map&lt;String, Any&gt; ?: return emptyMap()</span>
+<span class="fc" id="L206">            ownershipTransferred = true</span>
+<span class="fc" id="L207">            decodedMap</span>
+<span class="fc" id="L208">        } catch (_: MalformedCborException) {</span>
+<span class="fc" id="L209">            emptyMap()</span>
+        } finally {
+<span class="pc bpc" id="L211" title="1 of 2 branches missed.">            if (!ownershipTransferred) {</span>
+<span class="pc" id="L212">                decodedByteStrings.eraseAll()</span>
+<span class="pc" id="L213">                decodedTextOwners.forEach(SensitiveCredentialText::erase)</span>
+            }
+<span class="fc" id="L215">        }</span>
+    }
+
+    /** Erases decoded byte and text value owners after the consuming request ends. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun eraseDecodedRequestValues(value: Any?) {
+<span class="fc" id="L221">        when (value) {</span>
+<span class="fc bfc" id="L222" title="All 2 branches covered.">            is ByteArray -&gt; value.fill(0)</span>
+<span class="fc bfc" id="L223" title="All 2 branches covered.">            is SensitiveCredentialText -&gt; value.erase()</span>
+<span class="fc bfc" id="L224" title="All 2 branches covered.">            is Map&lt;*, *&gt; -&gt; value.values.forEach(::eraseDecodedRequestValues)</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">            is Iterable&lt;*&gt; -&gt; value.forEach(::eraseDecodedRequestValues)</span>
+        }
+<span class="fc" id="L227">    }</span>
+
+    // ── Encoding ──────────────────────────────────────────────────────────────
+
+    /** Encodes a Kotlin map as canonical CTAP2 CBOR and erases intermediate buffers. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L233">    fun encodeToFido2Format(data: Map&lt;String, Any&gt;): ByteArray = encodingEngine.encodeToFido2Format(data)</span>
+
+    /** Encodes a P-256 public key as a COSE_Key map. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun encodeCosePublicKeyFromUncompressed(uncompressedPoint: ByteArray): ByteArray =
+<span class="nc" id="L238">        encodingEngine.encodeCosePublicKeyFromUncompressed(uncompressedPoint)</span>
+
+    /** Encodes a raw ML-DSA-65 public key as a COSE_Key map. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun encodeCoseMlDsaPublicKey(publicKeyBytes: ByteArray): ByteArray =
+<span class="fc" id="L243">        encodingEngine.encodeCoseMlDsaPublicKey(publicKeyBytes)</span>
+
+    /** Encodes an Ed25519 public key as a COSE_Key map. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun encodeCoseEd25519PublicKey(publicKeyBytes: ByteArray): ByteArray =
+<span class="nc" id="L248">        encodingEngine.encodeCoseEd25519PublicKey(publicKeyBytes)</span>
+
+    /** Converts the supported Java public-key encodings to COSE_Key maps. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun encodeCosePublicKeyFromJavaKey(publicKey: java.security.PublicKey): ByteArray =
+<span class="fc" id="L253">        encodingEngine.encodeCosePublicKeyFromJavaKey(publicKey)</span>
+    // ── Recursive decoder ─────────────────────────────────────────────────────
+
+    /** Returns (decodedValue, nextOffset). */
+    private fun decodeItem(
+        data: ByteArray,
+        offset: Int,
+        depth: Int,
+        decodedByteStrings: MutableList&lt;ByteArray&gt;,
+        decodedTextOwners: MutableList&lt;SensitiveCredentialText&gt;,
+        sensitiveTextValues: Boolean,
+    ): Pair&lt;Any?, Int&gt; {
+<span class="pc bpc" id="L265" title="1 of 2 branches missed.">        if (depth &gt; MAX_CBOR_NESTING_DEPTH) malformedCbor(&quot;CBOR nesting exceeds supported depth&quot;)</span>
+<span class="fc" id="L266">        requireAvailable(data, offset, 1)</span>
+<span class="fc" id="L267">        val initial = data[offset].toInt() and MASK_8_BITS</span>
+<span class="fc" id="L268">        val major = initial shr MAJOR_TYPE_SHIFT</span>
+<span class="fc" id="L269">        val info = initial and INFO_MASK</span>
+<span class="fc" id="L270">        var pos = offset + 1</span>
+
+<span class="fc" id="L272">        val (argument, newPos) = decodeArgument(data, pos, info)</span>
+<span class="fc" id="L273">        pos = newPos</span>
+
+<span class="pc bpc" id="L275" title="1 of 8 branches missed.">        return when (major) {</span>
+            MAJOR_TYPE_UNSIGNED_INT -&gt; {
+<span class="pc bpc" id="L277" title="1 of 2 branches missed.">                if (argument &lt; 0) malformedCbor(&quot;CBOR unsigned integer exceeds supported range&quot;)</span>
+<span class="fc" id="L278">                Pair(argument, pos)</span>
+            }
+<span class="fc" id="L280">            MAJOR_TYPE_NEGATIVE_INT -&gt; Pair(-argument - 1L, pos) // negative integer</span>
+            MAJOR_TYPE_BYTE_STRING -&gt; { // byte string
+<span class="fc" id="L282">                val len = checkedLength(data, pos, argument)</span>
+<span class="fc" id="L283">                val bytes = retainDecodedByteString(data.copyOfRange(pos, pos + len), decodedByteStrings)</span>
+<span class="fc bfc" id="L284" title="All 2 branches covered.">                onDecodedByteStringForTest?.invoke(bytes)</span>
+<span class="fc" id="L285">                Pair(bytes, pos + len)</span>
+            }
+
+            MAJOR_TYPE_TEXT_STRING -&gt; { // text string
+<span class="fc" id="L289">                val len = checkedLength(data, pos, argument)</span>
+<span class="fc bfc" id="L290" title="All 2 branches covered.">                if (sensitiveTextValues) {</span>
+<span class="fc" id="L291">                    val owner =</span>
+<span class="fc" id="L292">                        try {</span>
+<span class="fc" id="L293">                            SensitiveCredentialText.fromUtf8Range(data, pos, len)</span>
+<span class="nc" id="L294">                        } catch (_: java.nio.charset.CharacterCodingException) {</span>
+<span class="nc" id="L295">                            malformedCbor(&quot;Malformed CBOR UTF-8 text&quot;)</span>
+                        }
+<span class="fc" id="L297">                    val retainedOwner = retainDecodedTextOwner(owner, decodedTextOwners)</span>
+<span class="fc bfc" id="L298" title="All 2 branches covered.">                    onDecodedTextOwnerForTest?.invoke(retainedOwner)</span>
+<span class="fc" id="L299">                    return Pair(retainedOwner, pos + len)</span>
+                }
+<span class="fc" id="L301">                val str =</span>
+<span class="fc" id="L302">                    try {</span>
+<span class="fc" id="L303">                        StandardCharsets.UTF_8</span>
+<span class="fc" id="L304">                            .newDecoder()</span>
+<span class="fc" id="L305">                            .onMalformedInput(CodingErrorAction.REPORT)</span>
+<span class="fc" id="L306">                            .onUnmappableCharacter(CodingErrorAction.REPORT)</span>
+<span class="fc" id="L307">                            .decode(ByteBuffer.wrap(data, pos, len))</span>
+<span class="fc" id="L308">                            .toString()</span>
+<span class="fc" id="L309">                    } catch (_: java.nio.charset.CharacterCodingException) {</span>
+<span class="nc" id="L310">                        malformedCbor(&quot;Malformed CBOR UTF-8 text&quot;)</span>
+                    }
+<span class="fc" id="L312">                Pair(str, pos + len)</span>
+            }
+
+            MAJOR_TYPE_ARRAY -&gt; { // array
+<span class="fc" id="L316">                val count = checkedContainerCount(data, pos, argument, minimumBytesPerItem = 1)</span>
+<span class="fc" id="L317">                val list = ArrayList&lt;Any?&gt;(count)</span>
+<span class="fc" id="L318">                var cur = pos</span>
+<span class="fc bfc" id="L319" title="All 2 branches covered.">                repeat(count) {</span>
+<span class="fc" id="L320">                    val (item, next) =</span>
+<span class="fc" id="L321">                        decodeItem(data, cur, depth + 1, decodedByteStrings, decodedTextOwners, sensitiveTextValues)</span>
+<span class="fc" id="L322">                    list.add(item)</span>
+<span class="fc" id="L323">                    cur = next</span>
+<span class="fc" id="L324">                }</span>
+<span class="fc" id="L325">                Pair(list, cur)</span>
+            }
+
+            MAJOR_TYPE_MAP -&gt; { // map
+<span class="fc" id="L329">                val count = checkedContainerCount(data, pos, argument, minimumBytesPerItem = 2)</span>
+<span class="fc" id="L330">                val map = LinkedHashMap&lt;String, Any&gt;(count)</span>
+<span class="fc" id="L331">                val seenKeys = HashSet&lt;String&gt;(count)</span>
+<span class="fc" id="L332">                var cur = pos</span>
+<span class="fc bfc" id="L333" title="All 2 branches covered.">                repeat(count) {</span>
+<span class="fc" id="L334">                    val (key, kNext) =</span>
+<span class="fc" id="L335">                        decodeItem(data, cur, depth + 1, decodedByteStrings, decodedTextOwners, sensitiveTextValues)</span>
+<span class="fc" id="L336">                    val (value, vNext) =</span>
+<span class="fc" id="L337">                        decodeItem(data, kNext, depth + 1, decodedByteStrings, decodedTextOwners, sensitiveTextValues)</span>
+<span class="fc" id="L338">                    val keyString =</span>
+<span class="fc" id="L339">                        when (key) {</span>
+<span class="fc bfc" id="L340" title="All 2 branches covered.">                            is Long -&gt; key.toString()</span>
+<span class="fc bfc" id="L341" title="All 2 branches covered.">                            is String -&gt; key</span>
+<span class="pc bpc" id="L342" title="1 of 2 branches missed.">                            is SensitiveCredentialText -&gt;</span>
+<span class="fc" id="L343">                                SENSITIVE_REQUEST_TEXT_KEYS.firstOrNull(key::contentEquals)</span>
+<span class="nc" id="L344">                            else -&gt; malformedCbor(&quot;Unsupported CBOR map key type&quot;)</span>
+                        }
+<span class="fc bfc" id="L346" title="All 2 branches covered.">                    if (key is SensitiveCredentialText) key.erase()</span>
+<span class="fc bfc" id="L347" title="All 2 branches covered.">                    if (keyString != null) {</span>
+<span class="pc bpc" id="L348" title="1 of 2 branches missed.">                        if (!seenKeys.add(keyString)) malformedCbor(&quot;Duplicate CBOR map key&quot;)</span>
+<span class="pc bpc" id="L349" title="1 of 2 branches missed.">                        map[keyString] = value ?: malformedCbor(&quot;CBOR map values must retain explicit null markers&quot;)</span>
+                    } else {
+                        // Unknown text-keyed fields are ignored by CTAP callers. Erase their decoded
+                        // values now instead of retaining attacker-controlled text until request end.
+<span class="fc" id="L353">                        eraseDecodedRequestValues(value)</span>
+                    }
+<span class="fc" id="L355">                    cur = vNext</span>
+<span class="fc" id="L356">                }</span>
+<span class="fc" id="L357">                Pair(map, cur)</span>
+            }
+
+            MAJOR_TYPE_SIMPLE -&gt; { // float/simple/break
+<span class="fc" id="L361">                val value: Any? =</span>
+<span class="pc bpc" id="L362" title="1 of 5 branches missed.">                    when (info) {</span>
+<span class="fc" id="L363">                        SIMPLE_FALSE -&gt; false</span>
+<span class="fc" id="L364">                        SIMPLE_TRUE -&gt; true</span>
+<span class="fc" id="L365">                        SIMPLE_NULL -&gt; SimpleValue.NULL</span>
+<span class="fc" id="L366">                        SIMPLE_UNDEFINED -&gt; SimpleValue.UNDEFINED</span>
+<span class="nc" id="L367">                        else -&gt; malformedCbor(&quot;Unsupported CBOR simple or floating-point value&quot;)</span>
+                    }
+<span class="fc" id="L369">                Pair(value, pos)</span>
+            }
+
+<span class="nc" id="L372">            else -&gt; malformedCbor(&quot;Unsupported CBOR major type&quot;)</span>
+        }
+    }
+
+    private fun checkedLength(
+        data: ByteArray,
+        offset: Int,
+        argument: Long,
+    ): Int {
+<span class="pc bpc" id="L381" title="2 of 4 branches missed.">        if (argument &lt; 0 || argument &gt; Int.MAX_VALUE) malformedCbor(&quot;CBOR string length is out of range&quot;)</span>
+<span class="fc" id="L382">        val length = argument.toInt()</span>
+<span class="fc" id="L383">        requireAvailable(data, offset, length)</span>
+<span class="fc" id="L384">        return length</span>
+    }
+
+    private fun checkedContainerCount(
+        data: ByteArray,
+        offset: Int,
+        argument: Long,
+        minimumBytesPerItem: Int,
+    ): Int {
+<span class="pc bpc" id="L393" title="1 of 4 branches missed.">        if (argument &lt; 0 || argument &gt; MAX_CBOR_CONTAINER_ITEMS) {</span>
+<span class="nc" id="L394">            malformedCbor(&quot;CBOR container item count exceeds supported limit&quot;)</span>
+        }
+<span class="fc" id="L396">        val count = argument.toInt()</span>
+<span class="pc bpc" id="L397" title="1 of 2 branches missed.">        if (count &gt; (data.size - offset) / minimumBytesPerItem) {</span>
+<span class="nc" id="L398">            malformedCbor(&quot;CBOR container count exceeds remaining input&quot;)</span>
+        }
+<span class="fc" id="L400">        return count</span>
+    }
+
+    private fun requireAvailable(
+        data: ByteArray,
+        offset: Int,
+        length: Int,
+    ) {
+<span class="pc bpc" id="L408" title="2 of 6 branches missed.">        if (offset &lt; 0 || length &lt; 0 || offset &gt; data.size - length) {</span>
+<span class="nc" id="L409">            malformedCbor(&quot;Truncated CBOR input&quot;)</span>
+        }
+<span class="fc" id="L411">    }</span>
+
+    private fun MutableList&lt;ByteArray&gt;.eraseAll() {
+<span class="fc" id="L414">        forEach { it.fill(0) }</span>
+<span class="fc" id="L415">        clear()</span>
+<span class="fc" id="L416">    }</span>
+
+    /**
+     * Decode the CBOR additional-info argument (length / small integer).
+     * Returns (valueAsLong, nextOffset).
+     */
+    private fun decodeArgument(
+        data: ByteArray,
+        offset: Int,
+        info: Int,
+    ): Pair&lt;Long, Int&gt; =
+<span class="fc" id="L427">        when {</span>
+<span class="fc bfc" id="L428" title="All 2 branches covered.">            info &lt; HEADER_SMALL_LIMIT -&gt; Pair(info.toLong(), offset)</span>
+<span class="fc bfc" id="L429" title="All 2 branches covered.">            info == HEADER_UINT8 -&gt; {</span>
+<span class="fc" id="L430">                requireAvailable(data, offset, 1)</span>
+<span class="fc" id="L431">                Pair((data[offset].toInt() and MASK_8_BITS).toLong(), offset + 1)</span>
+            }
+<span class="fc bfc" id="L433" title="All 2 branches covered.">            info == HEADER_UINT16 -&gt; {</span>
+<span class="fc" id="L434">                requireAvailable(data, offset, 2)</span>
+<span class="fc" id="L435">                val v =</span>
+<span class="fc" id="L436">                    ((data[offset].toInt() and MASK_8_BITS) shl BYTE_SHIFT_8) or</span>
+<span class="fc" id="L437">                        (data[offset + 1].toInt() and MASK_8_BITS)</span>
+<span class="fc" id="L438">                Pair(v.toLong(), offset + 2)</span>
+            }
+
+<span class="pc bpc" id="L441" title="1 of 2 branches missed.">            info == HEADER_UINT32 -&gt; {</span>
+<span class="fc" id="L442">                requireAvailable(data, offset, SIZE_UINT32)</span>
+<span class="fc" id="L443">                var v = 0L</span>
+<span class="fc bfc" id="L444" title="All 2 branches covered.">                for (i in 0..INDEX_3) v = (v shl BYTE_SHIFT_8) or (data[offset + i].toInt() and MASK_8_BITS).toLong()</span>
+<span class="fc" id="L445">                Pair(v, offset + SIZE_UINT32)</span>
+            }
+
+<span class="nc bnc" id="L448" title="All 2 branches missed.">            info == HEADER_UINT64 -&gt; {</span>
+<span class="nc" id="L449">                requireAvailable(data, offset, SIZE_UINT64)</span>
+<span class="nc" id="L450">                var v = 0L</span>
+<span class="nc bnc" id="L451" title="All 2 branches missed.">                for (i in 0..INDEX_7) v = (v shl BYTE_SHIFT_8) or (data[offset + i].toInt() and MASK_8_BITS).toLong()</span>
+<span class="nc bnc" id="L452" title="All 2 branches missed.">                if (v &lt; 0) malformedCbor(&quot;CBOR argument exceeds supported range&quot;)</span>
+<span class="nc" id="L453">                Pair(v, offset + SIZE_UINT64)</span>
+            }
+
+<span class="nc" id="L456">            else -&gt; malformedCbor(&quot;Indefinite or reserved CBOR argument is unsupported&quot;)</span>
+<span class="fc" id="L457">        }</span>
+
+<span class="fc" id="L459">    private class MalformedCborException(</span>
+        message: String,
+<span class="fc" id="L461">    ) : IllegalArgumentException(message)</span>
+
+<span class="fc" id="L463">    private fun malformedCbor(message: String): Nothing = throw MalformedCborException(message)</span>
+
+    /**
+     * Owns the intermediate wire buffer and clears it after copying the returned response bytes.
+     *
+     * Erases every superseded buffer before allowing the stream to continue growing.
+     * All writes reserve capacity here first so ByteArrayOutputStream never replaces
+     * a sensitive backing array without this class clearing it.
+     */
+<span class="fc" id="L472">    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)</span>
+<span class="pc" id="L473">    internal class ErasableByteArrayOutputStream(</span>
+<span class="pc" id="L474">        private val onBufferErased: ((ByteArray) -&gt; Unit)? = null,</span>
+<span class="nc" id="L475">    ) : ByteArrayOutputStream() {</span>
+        /** Writes one byte after reserving and erasing replaced sensitive backing storage. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        @Synchronized
+        override fun write(b: Int) {
+<span class="fc" id="L480">            ensureCapacityFor(1)</span>
+<span class="fc" id="L481">            super.write(b)</span>
+<span class="fc" id="L482">        }</span>
+
+        /** Writes a byte range after reserving and erasing replaced sensitive backing storage. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        @Synchronized
+        override fun write(
+            bytes: ByteArray,
+            offset: Int,
+            length: Int,
+        ) {
+<span class="pc bpc" id="L492" title="3 of 6 branches missed.">            if (offset &lt; 0 || length &lt; 0 || length &gt; bytes.size - offset) {</span>
+<span class="nc" id="L493">                throw IndexOutOfBoundsException(&quot;Invalid byte range&quot;)</span>
+            }
+<span class="fc" id="L495">            ensureCapacityFor(length)</span>
+<span class="fc" id="L496">            super.write(bytes, offset, length)</span>
+<span class="fc" id="L497">        }</span>
+
+        /** Erases the current intermediate response buffer and resets its logical length. */
+        @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+        @Synchronized
+        fun erase() {
+<span class="fc" id="L503">            eraseBuffer(buf)</span>
+<span class="fc" id="L504">            reset()</span>
+<span class="fc" id="L505">        }</span>
+
+        private fun ensureCapacityFor(additionalBytes: Int) {
+<span class="pc bpc" id="L508" title="1 of 2 branches missed.">            if (additionalBytes == 0) return</span>
+<span class="fc" id="L509">            val requiredCapacity = Math.addExact(count, additionalBytes)</span>
+<span class="fc bfc" id="L510" title="All 2 branches covered.">            if (requiredCapacity &lt;= buf.size) return</span>
+
+<span class="pc bpc" id="L512" title="1 of 2 branches missed.">            val doubledCapacity = if (buf.size &lt;= Int.MAX_VALUE / 2) buf.size * 2 else Int.MAX_VALUE</span>
+<span class="fc" id="L513">            val replacement = buf.copyOf(maxOf(requiredCapacity, doubledCapacity))</span>
+<span class="fc" id="L514">            val previous = buf</span>
+<span class="fc" id="L515">            buf = replacement</span>
+<span class="fc" id="L516">            eraseBuffer(previous)</span>
+<span class="fc" id="L517">        }</span>
+
+        private fun eraseBuffer(buffer: ByteArray) {
+<span class="fc" id="L520">            buffer.fill(0)</span>
+<span class="pc bpc" id="L521" title="1 of 2 branches missed.">            onBufferErased?.invoke(buffer)</span>
+<span class="fc" id="L522">        }</span>
+    }
+
+    // ── Legacy helpers ────────────────────────────────────────────────────────
+
+    /** Encodes the structured attestation object as canonical CTAP2 CBOR. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun encodeAttestationObject(
+        rpIdHash: ByteArray,
+        flags: Byte,
+        counter: Int,
+        aaguid: ByteArray,
+        credentialId: ByteArray,
+        publicKeyBytes: ByteArray,
+    ): ByteArray =
+<span class="fc" id="L537">        encodeToFido2Format(</span>
+<span class="fc" id="L538">            mapOf(</span>
+<span class="fc" id="L539">                &quot;fmt&quot; to &quot;packed&quot;,</span>
+<span class="fc" id="L540">                &quot;authData&quot; to</span>
+<span class="fc" id="L541">                    mapOf(</span>
+<span class="fc" id="L542">                        &quot;rpIdHash&quot; to rpIdHash,</span>
+<span class="fc" id="L543">                        &quot;flags&quot; to flags.toInt(),</span>
+<span class="fc" id="L544">                        &quot;counter&quot; to counter,</span>
+<span class="fc" id="L545">                        &quot;aaguid&quot; to aaguid,</span>
+<span class="fc" id="L546">                        &quot;credentialId&quot; to credentialId,</span>
+<span class="fc" id="L547">                        &quot;publicKey&quot; to publicKeyBytes,</span>
+                    ),
+            ),
+<span class="fc" id="L550">        )</span>
+
+    /** Encodes the relying-party hash, flags and counter as CTAP2 CBOR. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+    fun encodeAuthenticatorData(
+        rpIdHash: ByteArray,
+        flags: Byte,
+        counter: Int,
+<span class="fc" id="L558">    ): ByteArray = encodeToFido2Format(mapOf(&quot;rpIdHash&quot; to rpIdHash, &quot;flags&quot; to flags.toInt(), &quot;counter&quot; to counter))</span>
+
+    /** Encodes client-data fields using the legacy CBOR representation retained by this compatibility helper. */
+    @Req(&quot;NFR-SEC-041&quot;, &quot;TR-AUTH-031&quot;)
+<span class="fc" id="L562">    fun encodeClientDataJson(</span>
+        type: String,
+        challenge: ByteArray,
+        origin: String,
+<span class="fc" id="L566">        crossOrigin: Boolean = false,</span>
+    ): ByteArray =
+<span class="fc" id="L568">        encodeToFido2Format(</span>
+<span class="fc" id="L569">            mapOf(</span>
+<span class="fc" id="L570">                &quot;type&quot; to type,</span>
+<span class="fc" id="L571">                &quot;challenge&quot; to challenge,</span>
+<span class="fc" id="L572">                &quot;origin&quot; to origin,</span>
+<span class="fc" id="L573">                &quot;crossOrigin&quot; to crossOrigin,</span>
+            ),
+<span class="fc" id="L575">        )</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

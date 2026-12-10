@@ -1,0 +1,898 @@
+diff --git a/app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java b/app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java
+index 90c13a69..4c5409c5 100644
+--- a/app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java
++++ b/app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java
+@@ -21,6 +21,9 @@ import java.io.BufferedWriter;
+ import java.io.InputStreamReader;
+ import java.io.OutputStreamWriter;
+ import java.util.regex.Pattern;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.Executors;
++import java.util.concurrent.atomic.AtomicBoolean;
+ 
+ /** Test-APK-only clipboard observer. It reads description metadata and never reads clip text. */
+ public final class ClipboardObserverActivity extends Activity {
+@@ -38,7 +41,8 @@ public final class ClipboardObserverActivity extends Activity {
+     private String pendingRunId;
+     private String pendingMode;
+     private String pendingExpectedToken;
+-    private boolean resultWritten;
++    private final AtomicBoolean resultWritten = new AtomicBoolean(false);
++    private final ExecutorService observerExecutor = Executors.newSingleThreadExecutor();
+ 
+     @Override
+     protected void onCreate(Bundle savedInstanceState) {
+@@ -48,6 +52,7 @@ public final class ClipboardObserverActivity extends Activity {
+         statusView.setText("Clipboard observation ready");
+         statusView.setGravity(Gravity.CENTER);
+         setContentView(statusView);
++        if (hasWindowFocus()) writePendingResult();
+     }
+ 
+     @Override
+@@ -64,26 +69,40 @@ public final class ClipboardObserverActivity extends Activity {
+         if (hasFocus) writePendingResult();
+     }
+ 
++    @Override
++    protected void onDestroy() {
++        observerExecutor.shutdownNow();
++        super.onDestroy();
++    }
++
+     private void acceptIntent(Intent intent) {
+         pendingRunId = intent.getStringExtra(EXTRA_RUN_ID);
+         pendingMode = intent.getStringExtra(EXTRA_MODE);
+         pendingExpectedToken = intent.getStringExtra(EXTRA_EXPECTED_TOKEN);
+         if (pendingMode == null) pendingMode = MODE_OBSERVE;
+-        resultWritten = false;
++        resultWritten.set(false);
+     }
+ 
+     private void writePendingResult() {
+-        if (resultWritten || pendingRunId == null || statusView == null) return;
+-        resultWritten = true;
+-        String result = "invalid-run";
+-        if (Pattern.matches("[A-Za-z0-9_-]{1,64}", pendingRunId)) {
+-            result = observe(pendingRunId, pendingMode);
+-        }
+-        statusView.setText("Clipboard observation: " + result);
++        if (pendingRunId == null || statusView == null || !resultWritten.compareAndSet(false, true)) return;
++        final String runId = pendingRunId;
++        final String mode = pendingMode;
++        final String expectedToken = pendingExpectedToken;
++        final boolean windowFocused = hasWindowFocus();
++        observerExecutor.execute(() -> {
++            String result = "invalid-run";
++            if (Pattern.matches("[A-Za-z0-9_-]{1,64}", runId)) {
++                result = observe(runId, mode, expectedToken, windowFocused);
++            }
++            final String summary = result;
++            runOnUiThread(() -> {
++                if (statusView != null) statusView.setText("Clipboard observation: " + summary);
++            });
++        });
+     }
+ 
+-    private String observe(String runId, String mode) {
+-        String expected = pendingExpectedToken == null ? readExpectedToken() : pendingExpectedToken;
++    private String observe(String runId, String mode, String expectedToken, boolean windowFocused) {
++        String expected = expectedToken == null ? readExpectedToken() : expectedToken;
+         ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+         String controlResult = "not-run";
+         if (MODE_CONTROL_MATCH.equals(mode) || MODE_CONTROL_MISMATCH.equals(mode)) {
+@@ -105,7 +124,7 @@ public final class ClipboardObserverActivity extends Activity {
+             record.put("observerPid", Process.myPid());
+             record.put("classification", classification);
+             record.put("sensitiveFlag", sensitiveFlag == null ? JSONObject.NULL : sensitiveFlag);
+-            record.put("windowFocused", hasWindowFocus());
++            record.put("windowFocused", windowFocused);
+             record.put("deviceLocked", locked);
+             record.put("capabilityControl", controlResult);
+             record.put("cleanupOutcome", cleanupOutcome);
+diff --git a/app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt b/app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt
+index 53b64235..52a51ae0 100644
+--- a/app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt
++++ b/app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt
+@@ -43,6 +43,7 @@ import com.chimali.feature.vault.internal.payload.SecureNotePayload
+ import com.chimali.feature.vault.internal.payload.SensitivePayload
+ import com.chimali.feature.vault.internal.vaultModule
+ import com.chimali.fido2.data.crypto.WalletMasterSeedProvider
++import com.chimali.fido2.domain.model.AssertionObject
+ import com.chimali.fido2.domain.model.PasskeyCredential
+ import com.chimali.fido2.domain.repository.CredentialRepository
+ import com.chimali.fido2.domain.usecase.DeleteAllCredentialsUseCase
+@@ -95,6 +96,9 @@ class LeakCanaryMnemonicOwnerTest {
+ 
+         @Volatile
+         var heapAuditVaultDeleteItemOwner: VaultItem? = null
++
++        @Volatile
++        var heapAuditAssertionObjectOwner: AssertionObject? = null
+     }
+ 
+     @Test
+@@ -122,6 +126,65 @@ class LeakCanaryMnemonicOwnerTest {
+         }
+     }
+ 
++    @Test
++    fun assertionObjectClearMemoryErasesSyntheticResponseByteOwners() {
++        val context = InstrumentationRegistry.getInstrumentation().targetContext
++        val sessionId = InstrumentationRegistry.getArguments().getString("sec065HeapRunId")
++        val heapAuditSession = sessionId?.let { HeapAuditCaptureSession(context, it) }
++        val positiveControl = sessionId?.let { "SEC065_POSITIVE_CONTROL_$it" }
++        heapAuditPositiveControl = positiveControl
++        try {
++            heapAuditSession?.checkpoint("baseline")
++            exerciseSyntheticAssertionObjectCleanup(heapAuditSession, sessionId, positiveControl)
++            LeakAssertions.assertNoLeaks()
++            heapAuditSession?.checkpoint("terminal")
++        } finally {
++            heapAuditAssertionObjectOwner = null
++            heapAuditPositiveControl = null
++            heapAuditSession?.close()
++        }
++    }
++
++    /** Captures marker-bearing response arrays only while their AssertionObject owner is active. */
++    private fun exerciseSyntheticAssertionObjectCleanup(
++        heapAuditSession: HeapAuditCaptureSession?,
++        sessionId: String?,
++        positiveControl: String?,
++    ) {
++        val runSuffix = sessionId ?: UUID.randomUUID().toString()
++        val authDataMarker = ByteArray(37)
++        val signatureMarker = ByteArray(64)
++        "A$runSuffix".toByteArray(StandardCharsets.US_ASCII).copyInto(authDataMarker)
++        "S$runSuffix".toByteArray(StandardCharsets.US_ASCII).copyInto(signatureMarker)
++        heapAuditSession?.let { session ->
++            session.writeExpectedMarkers(emptyList(), requireNotNull(positiveControl))
++            session.writeBinaryMarker(authDataMarker)
++            session.writeBinaryMarker(signatureMarker)
++        }
++
++        var assertion: AssertionObject? =
++            AssertionObject(
++                credential = null,
++                authData = authDataMarker,
++                signature = signatureMarker,
++                user = null,
++            )
++        heapAuditAssertionObjectOwner = assertion
++        heapAuditSession?.checkpoint("active")
++
++        requireNotNull(assertion).clearMemory()
++        assertTrue(
++            "AssertionObject must zero its mutable authenticator-data owner",
++            authDataMarker.all {
++                it ==
++                    0.toByte()
++            },
++        )
++        assertTrue("AssertionObject must zero its mutable signature owner", signatureMarker.all { it == 0.toByte() })
++        assertion = null
++        heapAuditAssertionObjectOwner = null
++    }
++
+     @Test
+     fun credentialManagementDisposalClearsSyntheticPasskeyIdentityOwners() {
+         val context = InstrumentationRegistry.getInstrumentation().targetContext
+diff --git a/app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt b/app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt
+index 39ce7bec..fe2cef90 100644
+--- a/app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt
++++ b/app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt
+@@ -73,7 +73,7 @@ class ClipboardObserverIsolationTest {
+         val component = "$testPackage/${ClipboardObserverActivity::class.java.name}"
+         val command =
+             listOf(
+-                "am start -W -n",
++                "am start -n",
+                 component,
+                 "--es ${ClipboardObserverActivity.EXTRA_RUN_ID}",
+                 runId,
+@@ -84,9 +84,12 @@ class ClipboardObserverIsolationTest {
+             ).joinToString(" ")
+         val start =
+             shell(command)
+-        assertTrue("Observer activity launch failed", start.contains("Status: ok"))
++        assertTrue(
++            "Observer activity launch failed: $start",
++            !start.contains("Error:") && !start.contains("Error type"),
++        )
+ 
+-        val deadline = android.os.SystemClock.elapsedRealtime() + 10_000L
++        val deadline = android.os.SystemClock.elapsedRealtime() + OBSERVER_RESULT_TIMEOUT_MS
+         var lastOutput = ""
+         try {
+             while (android.os.SystemClock.elapsedRealtime() < deadline) {
+@@ -168,6 +171,7 @@ class ClipboardObserverIsolationTest {
+     }
+ 
+     private companion object {
++        const val OBSERVER_RESULT_TIMEOUT_MS = 60_000L
+         const val MISMATCH_CONTROL_TOKEN = "deliberately-different-observer-control"
+     }
+ }
+diff --git a/app/src/androidTest/kotlin/com/chimali/security/MainActivityPermissionDiagnosticInstrumentedTest.kt b/app/src/androidTest/kotlin/com/chimali/security/MainActivityPermissionDiagnosticInstrumentedTest.kt
+index 95ac369e..e24667cb 100644
+--- a/app/src/androidTest/kotlin/com/chimali/security/MainActivityPermissionDiagnosticInstrumentedTest.kt
++++ b/app/src/androidTest/kotlin/com/chimali/security/MainActivityPermissionDiagnosticInstrumentedTest.kt
+@@ -29,7 +29,7 @@ class MainActivityPermissionDiagnosticInstrumentedTest {
+ 
+         val logOutput =
+             instrumentation.uiAutomation
+-                .executeShellCommand("logcat -d -t 100 --pid ${Process.myPid()} -v raw")
++                .executeShellCommand("logcat -d -t $LOGCAT_CAPTURE_LINE_LIMIT --pid ${Process.myPid()} -v raw")
+                 .use { descriptor -> FileInputStream(descriptor.fileDescriptor).bufferedReader().use { it.readText() } }
+         val beginIndex = logOutput.lastIndexOf(begin)
+         val endIndex = logOutput.indexOf(end, beginIndex + begin.length)
+@@ -49,6 +49,7 @@ class MainActivityPermissionDiagnosticInstrumentedTest {
+ 
+     private companion object {
+         const val TEST_TAG = "SEC065-PermissionAudit"
++        const val LOGCAT_CAPTURE_LINE_LIMIT = 5_000
+         const val EXPECTED_WARNING = "Some startup permissions were denied at startup."
+     }
+ }
+diff --git a/core/common/build.gradle.kts b/core/common/build.gradle.kts
+index 8298ec5f..40f5603a 100644
+--- a/core/common/build.gradle.kts
++++ b/core/common/build.gradle.kts
+@@ -78,6 +78,75 @@ kotlin {
+     }
+ }
+ 
++// Keep the language-neutral schema aligned with the Kotlinx ProtoBuf serializer model.
++// The .proto is a schema contract, not a second generated runtime for this multiplatform module.
++val verifyUserPreferencesProtoSchema by tasks.registering {
++    val protoFile = layout.projectDirectory.file("src/main/proto/user_preferences.proto")
++    val modelFile =
++        layout.projectDirectory.file(
++            "src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferences.kt",
++        )
++    inputs.files(protoFile, modelFile)
++
++    doLast {
++        val protoTypes =
++            mapOf(
++                "int32" to "Int",
++                "bool" to "Boolean",
++                "string" to "String",
++                "int64" to "Long",
++                "bytes" to "ByteArray",
++            )
++        val protoDeclarations =
++            protoFile.asFile
++                .readText()
++                .lineSequence()
++                .map { it.substringBefore("//").trim() }
++                .mapNotNull { line ->
++                    Regex("^(.+?)\\s+(\\w+)\\s*=\\s*(\\d+)\\s*;")
++                        .matchEntire(line)
++                        ?.destructured
++                        ?.let { (protoType, name, number) ->
++                            val kotlinType = protoTypes[protoType]
++                            check(kotlinType != null) {
++                                "Unsupported user_preferences.proto field type '$protoType' for '$name'"
++                            }
++                            number.toInt() to (name to kotlinType)
++                        }
++                }.toList()
++        val protoFields = protoDeclarations.toMap()
++        check(protoFields.size == protoDeclarations.size) {
++            "user_preferences.proto contains duplicate field numbers"
++        }
++        check(protoDeclarations.map { it.second.first }.distinct().size == protoDeclarations.size) {
++            "user_preferences.proto contains duplicate field names"
++        }
++
++        val modelText = modelFile.asFile.readText()
++        val modelDeclarations =
++            Regex(
++                "@ProtoNumber\\((\\d+)\\)\\s+(?:@[A-Za-z_]\\w*(?:\\([^)]*\\))?\\s+)*val\\s+(\\w+):\\s*(Int|Boolean|String|Long|ByteArray)",
++            ).findAll(modelText)
++                .map { match ->
++                    val (number, name, type) = match.destructured
++                    number.toInt() to (name.replace(Regex("[A-Z]")) { "_${it.value.lowercase()}" } to type)
++                }.toList()
++        val modelFields = modelDeclarations.toMap()
++        check(modelFields.size == modelDeclarations.size) {
++            "UserPreferences contains duplicate @ProtoNumber values"
++        }
++
++        check(protoFields == modelFields) {
++            "user_preferences.proto does not match UserPreferences @ProtoNumber fields. " +
++                "Proto=$protoFields; Kotlin=$modelFields"
++        }
++    }
++}
++
++tasks.named("check") {
++    dependsOn(verifyUserPreferencesProtoSchema)
++}
++
+ // KSP: Target-specific processor wiring for Koin Annotations (T189)
+ dependencies {
+     add("kspAndroid", libs.koin.ksp.compiler)
+diff --git a/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/TransportSettingsDuringCeremonyTest.kt b/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/TransportSettingsDuringCeremonyTest.kt
+index 39475d5d..32765407 100644
+--- a/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/TransportSettingsDuringCeremonyTest.kt
++++ b/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/TransportSettingsDuringCeremonyTest.kt
+@@ -41,7 +41,6 @@ class TransportSettingsDuringCeremonyTest {
+                     state = state,
+                     onConfirm = { confirmed = true },
+                     onCancel = { cancelled = true },
+-                    onSelectCredential = {},
+                     onRetry = {},
+                     onOpenSettings = { settingsOpened = true },
+                 )
+diff --git a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationConsentStateOwnershipTest.kt b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationConsentStateOwnershipTest.kt
+index 38094c10..afc8c398 100644
+--- a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationConsentStateOwnershipTest.kt
++++ b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationConsentStateOwnershipTest.kt
+@@ -2,13 +2,8 @@ package com.chimali.fido2.integration
+ 
+ import androidx.lifecycle.ViewModelStore
+ import com.chimali.core.common.annotation.Req
+-import com.chimali.core.domain.model.CredentialKeyDescriptor
+-import com.chimali.core.domain.time.TimeProvider
+-import com.chimali.core.domain.valueobject.RpId
+-import com.chimali.core.domain.valueobject.UserId
+ import com.chimali.core.security.api.MasterSeedProvider
+ import com.chimali.fido2.domain.model.GetAssertionOptions
+-import com.chimali.fido2.domain.model.PasskeyCredential
+ import com.chimali.fido2.domain.model.SensitiveCredentialText
+ import com.chimali.fido2.domain.service.BiometricStrength
+ import com.chimali.fido2.domain.service.BiometricType
+@@ -19,7 +14,6 @@ import com.chimali.fido2.presentation.navigation.Fido2UiEventBus
+ import com.chimali.fido2.presentation.viewmodel.AuthenticationIntent
+ import com.chimali.fido2.presentation.viewmodel.AuthenticationPromptViewModel
+ import com.chimali.fido2.presentation.viewmodel.AuthenticationState
+-import com.chimali.fido2.testing.testCredentialIdFromLabel
+ import io.mockk.coEvery
+ import io.mockk.every
+ import io.mockk.mockk
+@@ -139,41 +133,6 @@ class AuthenticationConsentStateOwnershipTest {
+             }
+         }
+ 
+-    /** @see NFR-SEC-041 and TR-AUTH-031 */
+-    @Req("NFR-SEC-041", "TR-AUTH-031")
+-    @Test
+-    fun selectingCredentialStateErasesItsCredentialOwners() =
+-        runTest {
+-            val rpOwner = SensitiveCredentialText.copyOf("example.com")
+-            val timestamp = TimeProvider().now()
+-            val credential =
+-                PasskeyCredential(
+-                    id = testCredentialIdFromLabel("selection-owner"),
+-                    rpId = RpId("example.com"),
+-                    userId = UserId("synthetic-user"),
+-                    userName = "synthetic-name",
+-                    userDisplayName = "Synthetic Name",
+-                    publicKey = mockk(),
+-                    signCount = 0,
+-                    createdAt = timestamp,
+-                    lastUsedAt = timestamp,
+-                    aaguid = ByteArray(16),
+-                    credentialId = ByteArray(32) { 0x31 },
+-                    coseAlgorithm = PasskeyCredential.COSE_ES256,
+-                    derivationProfile = CredentialKeyDescriptor.profileFor(PasskeyCredential.COSE_ES256),
+-                )
+-            val state = AuthenticationState.SelectingCredential(rpOwner, listOf(credential))
+-
+-            state.eraseSensitiveText()
+-
+-            assertTrue(rpOwner.all { it == '\u0000' })
+-            assertTrue(credential.rpId.all { it == '\u0000' })
+-            assertTrue(credential.userId.all { it == '\u0000' })
+-            assertTrue(credential.userName.all { it == '\u0000' })
+-            assertTrue(credential.userDisplayName.all { it == '\u0000' })
+-            assertTrue(credential.credentialId.all { it == 0.toByte() })
+-        }
+-
+     private fun assertOwnerErased(owner: SensitiveCredentialText) {
+         val copy = owner.copyCharacters()
+         try {
+diff --git a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationIntegrationTest.kt b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationIntegrationTest.kt
+index 58e797e0..1cbeb235 100644
+--- a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationIntegrationTest.kt
++++ b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationIntegrationTest.kt
+@@ -9,8 +9,6 @@ import com.chimali.core.security.api.MasterSeedOwnerKind
+ import com.chimali.core.security.api.MasterSeedProvider
+ import com.chimali.fido2.domain.model.AssertionObject
+ import com.chimali.fido2.domain.model.GetAssertionOptions
+-import com.chimali.fido2.domain.model.PasskeyCredential
+-import com.chimali.fido2.domain.model.SensitiveCredentialText
+ import com.chimali.fido2.domain.model.UserVerificationRequirement
+ import com.chimali.fido2.domain.service.BiometricStrength
+ import com.chimali.fido2.domain.service.BiometricType
+@@ -365,103 +363,6 @@ class AuthenticationIntegrationTest {
+             assertTrue(response.isCompleted)
+         }
+ 
+-    /** @see NFR-SEC-041 and TR-AUTH-031 */
+-    @ParameterizedTest(name = "{displayName} [{index}] {arguments}")
+-    @ValueSource(strings = ["success", "cancel", "replacement", "teardown"])
+-    fun `selected assertion copy is erased without erasing its borrowed CTAP source`(terminal: String) =
+-        runTest {
+-            val marker = "synthetic-owner.example.com"
+-            val sourceOwner = SensitiveCredentialText.copyOf(marker)
+-            val sourceOptions =
+-                GetAssertionOptions.fromSensitiveRpId(
+-                    rpId = sourceOwner,
+-                    clientDataHash = ByteArray(HASH_SIZE_32),
+-                )
+-            val sourceResponse = CompletableDeferred<Outcome<AssertionObject, DomainError>>()
+-            var presenterOwner: SensitiveCredentialText? = null
+-            var replacementSource: SensitiveCredentialText? = null
+-            var replacementOptions: GetAssertionOptions? = null
+-
+-            try {
+-                uiEventBus.dispatch(Fido2UiEvent.AuthenticationRequested(sourceOptions, sourceResponse))
+-                advanceUntilIdle()
+-
+-                val selectedCredential =
+-                    PasskeyCredential.createTest(
+-                        id = testCredentialIdFromLabel("authentication-owner-selection"),
+-                        rpId = RpId("example.com"),
+-                        userName = "synthetic-owner",
+-                    )
+-                viewModel.handleIntent(AuthenticationIntent.SelectCredential(selectedCredential))
+-                selectedCredential.eraseSensitiveText()
+-                advanceUntilIdle()
+-
+-                val selectedOptions = retainedPendingOptions(viewModel)
+-                presenterOwner = retainedRpIdOwner(selectedOptions)
+-                assertTrue(presenterOwner !== sourceOwner)
+-                assertOwnerText(sourceOwner, marker)
+-                assertOwnerText(presenterOwner, marker)
+-
+-                when (terminal) {
+-                    "success" -> {
+-                        coEvery { getAssertionUseCase(any(), true) } coAnswers {
+-                            assertOwnerText(retainedRpIdOwner(args[0] as GetAssertionOptions), marker)
+-                            Outcome.Success(
+-                                AssertionObject.createTest(
+-                                    credentialId = testCredentialIdFromLabel("authentication-owner-result"),
+-                                    rpId = RpId("example.com"),
+-                                ),
+-                            )
+-                        }
+-                        viewModel.handleIntent(AuthenticationIntent.UserVerificationSuccess(promptId = 1L))
+-                        advanceUntilIdle()
+-                        assertTrue(sourceResponse.isCompleted)
+-                    }
+-                    "cancel" -> {
+-                        viewModel.handleIntent(AuthenticationIntent.CancelAuthentication)
+-                        advanceUntilIdle()
+-                        assertTrue(sourceResponse.isCompleted)
+-                    }
+-                    "replacement" -> {
+-                        val nextOwner = SensitiveCredentialText.copyOf("replacement.example.com")
+-                        val nextOptions =
+-                            GetAssertionOptions.fromSensitiveRpId(
+-                                rpId = nextOwner,
+-                                clientDataHash = ByteArray(HASH_SIZE_32),
+-                            )
+-                        replacementSource = nextOwner
+-                        replacementOptions = nextOptions
+-                        viewModel.handleIntent(
+-                            AuthenticationIntent.InitAuthentication(nextOptions),
+-                        )
+-                        advanceUntilIdle()
+-                        assertTrue(sourceResponse.isCancelled)
+-                    }
+-                    "teardown" -> {
+-                        ViewModelStore().apply {
+-                            put("authentication", viewModel)
+-                            clear()
+-                        }
+-                        advanceUntilIdle()
+-                    }
+-                }
+-
+-                assertOwnerErased(presenterOwner)
+-                assertOwnerText(sourceOwner, marker)
+-                replacementSource?.let { assertOwnerText(it, "replacement.example.com") }
+-
+-                if (terminal == "replacement") {
+-                    viewModel.handleIntent(AuthenticationIntent.CancelAuthentication)
+-                    advanceUntilIdle()
+-                    replacementSource?.let { assertOwnerText(it, "replacement.example.com") }
+-                }
+-            } finally {
+-                presenterOwner?.erase()
+-                replacementOptions?.eraseSensitiveText()
+-                sourceOptions.eraseSensitiveText()
+-            }
+-        }
+-
+     // ── Cancel ───────────────────────────────────────────────────────────────
+ 
+     /** @see NFR-SEC-041 and TR-AUTH-031 */
+@@ -811,36 +712,4 @@ class AuthenticationIntegrationTest {
+             assertIs<AuthenticationState.AwaitingUserConsent>(viewModel.state.value)
+         }
+ 
+-    private fun retainedPendingOptions(viewModel: AuthenticationPromptViewModel): GetAssertionOptions {
+-        val field = AuthenticationPromptViewModel::class.java.getDeclaredField("pendingOptions")
+-        field.isAccessible = true
+-        return requireNotNull(field.get(viewModel) as? GetAssertionOptions)
+-    }
+-
+-    private fun retainedRpIdOwner(options: GetAssertionOptions): SensitiveCredentialText {
+-        val field = GetAssertionOptions::class.java.getDeclaredField("rpIdOwner")
+-        field.isAccessible = true
+-        return requireNotNull(field.get(options) as? SensitiveCredentialText)
+-    }
+-
+-    private fun assertOwnerText(
+-        owner: SensitiveCredentialText,
+-        expected: String,
+-    ) {
+-        val actual = owner.copyCharacters()
+-        try {
+-            assertTrue(actual.contentEquals(expected.toCharArray()))
+-        } finally {
+-            actual.fill('\u0000')
+-        }
+-    }
+-
+-    private fun assertOwnerErased(owner: SensitiveCredentialText) {
+-        val actual = owner.copyCharacters()
+-        try {
+-            assertTrue(actual.all { it == '\u0000' })
+-        } finally {
+-            actual.fill('\u0000')
+-        }
+-    }
+ }
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/AuthenticationPromptScreen.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/AuthenticationPromptScreen.kt
+index e21547cb..49267b3e 100644
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/AuthenticationPromptScreen.kt
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/AuthenticationPromptScreen.kt
+@@ -50,7 +50,6 @@ import androidx.compose.ui.unit.dp
+ import androidx.core.content.ContextCompat
+ import androidx.fragment.app.FragmentActivity
+ import androidx.lifecycle.compose.collectAsStateWithLifecycle
+-import com.chimali.fido2.domain.model.PasskeyCredential
+ import com.chimali.fido2.presentation.ui.components.ChimaliButton
+ import com.chimali.fido2.presentation.ui.components.ChimaliOutlinedButton
+ import com.chimali.fido2.presentation.viewmodel.AuthenticationEffect
+@@ -187,7 +186,6 @@ fun AuthenticationPromptScreen(
+         state = state,
+         onConfirm = { viewModel.handleIntent(AuthenticationIntent.ConfirmAuthentication) },
+         onCancel = { viewModel.handleIntent(AuthenticationIntent.CancelAuthentication) },
+-        onSelectCredential = { viewModel.handleIntent(AuthenticationIntent.SelectCredential(it)) },
+         onRetry = { viewModel.handleIntent(AuthenticationIntent.Retry) },
+         onOpenSettings = onOpenSettings,
+     )
+@@ -198,7 +196,6 @@ internal fun AuthenticationPromptContent(
+     state: AuthenticationState,
+     onConfirm: () -> Unit,
+     onCancel: () -> Unit,
+-    onSelectCredential: (PasskeyCredential) -> Unit,
+     onRetry: () -> Unit,
+     modifier: Modifier = Modifier,
+     onOpenSettings: () -> Unit = {},
+@@ -295,14 +292,6 @@ internal fun AuthenticationPromptContent(
+                     }
+                 }
+ 
+-                is AuthenticationState.SelectingCredential -> {
+-                    CredentialSelectionDialog(
+-                        credentials = currentState.credentials,
+-                        onSelect = onSelectCredential,
+-                        onDismiss = onCancel,
+-                    )
+-                }
+-
+                 is AuthenticationState.AwaitingUserVerification -> {
+                     Box(
+                         modifier =
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/CredentialSelectionDialog.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/CredentialSelectionDialog.kt
+deleted file mode 100644
+index b9e5ac33..00000000
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/CredentialSelectionDialog.kt
++++ /dev/null
+@@ -1,128 +0,0 @@
+-package com.chimali.fido2.presentation.ui
+-
+-import androidx.compose.foundation.clickable
+-import androidx.compose.foundation.layout.Arrangement
+-import androidx.compose.foundation.layout.Column
+-import androidx.compose.foundation.layout.Row
+-import androidx.compose.foundation.layout.Spacer
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.height
+-import androidx.compose.foundation.layout.heightIn
+-import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.layout.size
+-import androidx.compose.foundation.lazy.LazyColumn
+-import androidx.compose.foundation.lazy.items
+-import androidx.compose.foundation.shape.RoundedCornerShape
+-import androidx.compose.material.icons.Icons
+-import androidx.compose.material.icons.filled.AccountCircle
+-import androidx.compose.material.icons.filled.Lock
+-import androidx.compose.material3.AlertDialog
+-import androidx.compose.material3.Card
+-import androidx.compose.material3.CardDefaults
+-import androidx.compose.material3.Icon
+-import androidx.compose.material3.MaterialTheme
+-import androidx.compose.material3.Text
+-import androidx.compose.runtime.Composable
+-import androidx.compose.ui.Alignment
+-import androidx.compose.ui.Modifier
+-import androidx.compose.ui.semantics.contentDescription
+-import androidx.compose.ui.semantics.semantics
+-import androidx.compose.ui.text.font.FontWeight
+-import androidx.compose.ui.unit.dp
+-import com.chimali.fido2.domain.model.PasskeyCredential
+-import com.chimali.fido2.presentation.ui.components.ChimaliOutlinedButton
+-
+-/**
+- * T097 — Credential Selection Dialog.
+- *
+- * Shown when multiple passkeys are available for the same RP.
+- * Lets the user pick which credential to use for sign-in.
+- */
+-@Composable
+-fun CredentialSelectionDialog(
+-    credentials: List<PasskeyCredential>,
+-    onSelect: (credential: PasskeyCredential) -> Unit,
+-    onDismiss: () -> Unit,
+-) {
+-    AlertDialog(
+-        onDismissRequest = onDismiss,
+-        icon = {
+-            Icon(imageVector = Icons.Filled.Lock, contentDescription = "Select passkey")
+-        },
+-        title = { Text("Choose a Passkey") },
+-        text = {
+-            Column {
+-                Text(
+-                    "Multiple passkeys are available for this site. Select one to sign in.",
+-                    style = MaterialTheme.typography.bodyMedium,
+-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+-                )
+-                Spacer(Modifier.height(12.dp))
+-                LazyColumn(
+-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+-                    modifier = Modifier.heightIn(max = 300.dp),
+-                ) {
+-                    items(credentials, key = { it.id.encoded }) { credential ->
+-                        CredentialItem(credential = credential, onSelect = onSelect)
+-                    }
+-                }
+-            }
+-        },
+-        confirmButton = {},
+-        dismissButton = {
+-            ChimaliOutlinedButton(onClick = onDismiss) { Text("Cancel") }
+-        },
+-        shape = MaterialTheme.shapes.large,
+-    )
+-}
+-
+-@Composable
+-private fun CredentialItem(
+-    credential: PasskeyCredential,
+-    onSelect: (PasskeyCredential) -> Unit,
+-) {
+-    Card(
+-        modifier =
+-            Modifier
+-                .fillMaxWidth()
+-                .clickable { onSelect(credential) }
+-                .semantics {
+-                    contentDescription = "Select credential ${credential.userDisplayName.toBoundaryString()}"
+-                },
+-        shape = RoundedCornerShape(8.dp),
+-        colors =
+-            CardDefaults.cardColors(
+-                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+-            ),
+-    ) {
+-        Row(
+-            modifier = Modifier.padding(12.dp),
+-            verticalAlignment = Alignment.CenterVertically,
+-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+-        ) {
+-            Icon(
+-                imageVector = Icons.Filled.AccountCircle,
+-                contentDescription = null,
+-                modifier = Modifier.size(40.dp),
+-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+-            )
+-            Column(modifier = Modifier.weight(1f)) {
+-                Text(
+-                    text = credential.userDisplayName.toBoundaryString(),
+-                    style = MaterialTheme.typography.bodyLarge,
+-                    fontWeight = FontWeight.Medium,
+-                )
+-                Text(
+-                    text = credential.userName.toBoundaryString(),
+-                    style = MaterialTheme.typography.bodySmall,
+-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+-                )
+-                Text(
+-                    text = credential.rpId.toBoundaryString(),
+-                    style = MaterialTheme.typography.labelSmall,
+-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+-                )
+-            }
+-        }
+-    }
+-}
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/AuthenticationPromptViewModel.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/AuthenticationPromptViewModel.kt
+index 87763d07..6e88ddd5 100644
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/AuthenticationPromptViewModel.kt
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/AuthenticationPromptViewModel.kt
+@@ -10,7 +10,6 @@ import com.chimali.core.security.api.MasterSeedOwnerKind
+ import com.chimali.core.security.api.MasterSeedProvider
+ import com.chimali.fido2.domain.model.AssertionObject
+ import com.chimali.fido2.domain.model.GetAssertionOptions
+-import com.chimali.fido2.domain.model.PasskeyCredential
+ import com.chimali.fido2.domain.model.SensitiveCredentialText
+ import com.chimali.fido2.domain.service.UserVerificationService
+ import com.chimali.fido2.domain.service.VerificationMethod
+@@ -61,10 +60,6 @@ sealed interface AuthenticationIntent {
+         val message: String,
+     ) : AuthenticationIntent
+ 
+-    data class SelectCredential(
+-        val credential: PasskeyCredential,
+-    ) : AuthenticationIntent
+-
+     data object Retry : AuthenticationIntent
+ }
+ 
+@@ -87,18 +82,6 @@ sealed interface AuthenticationState {
+         }
+     }
+ 
+-    data class SelectingCredential(
+-        val rpId: SensitiveCredentialText,
+-        val credentials: List<PasskeyCredential>,
+-    ) : AuthenticationState {
+-        /** Erases the state-owned RP and credential text owners when the chooser state ends. */
+-        @Req("NFR-SEC-041", "TR-AUTH-031")
+-        fun eraseSensitiveText() {
+-            rpId.erase()
+-            credentials.forEach(PasskeyCredential::eraseSensitiveText)
+-        }
+-    }
+-
+     data object AwaitingUserVerification : AuthenticationState
+ 
+     data object Processing : AuthenticationState
+@@ -222,7 +205,6 @@ class AuthenticationPromptViewModel(
+                 setState(AuthenticationState.Error(intent.message))
+                 viewModelScope.launch { emit(AuthenticationEffect.ShowSnackbar(intent.message)) }
+             }
+-            is AuthenticationIntent.SelectCredential -> onCredentialSelected(intent.credential)
+             is AuthenticationIntent.Retry -> retry()
+         }
+     }
+@@ -282,7 +264,6 @@ class AuthenticationPromptViewModel(
+             // If the device has no biometric/PIN and UV is not strictly required,
+             // we auto-confirm to skip the redundant "Sign in" button click.
+             // Note: This only fires if we have 0 (discoverable) or 1 specific credential.
+-            // If multiple credentials exist, we must still show SelectingCredential.
+             if (availability.getBestAvailableMethod() == VerificationMethod.NONE &&
+                 options.userVerification != com.chimali.fido2.domain.model.UserVerificationRequirement.REQUIRED &&
+                 (options.allowCredentials?.size ?: 0) <= 1
+@@ -294,9 +275,7 @@ class AuthenticationPromptViewModel(
+     }
+ 
+     private fun confirmAuthentication() {
+-        if (_state.value !is AuthenticationState.AwaitingUserConsent &&
+-            _state.value !is AuthenticationState.SelectingCredential
+-        ) {
++        if (_state.value !is AuthenticationState.AwaitingUserConsent) {
+             return
+         }
+         val generation = requestGeneration
+@@ -321,9 +300,7 @@ class AuthenticationPromptViewModel(
+ 
+     private fun startSystemVerification() {
+         val options = pendingOptions ?: return
+-        if (_state.value !is AuthenticationState.AwaitingUserConsent &&
+-            _state.value !is AuthenticationState.SelectingCredential
+-        ) {
++        if (_state.value !is AuthenticationState.AwaitingUserConsent) {
+             return
+         }
+         if (activeVerificationPromptId != null || _state.value == AuthenticationState.Processing) return
+@@ -352,21 +329,6 @@ class AuthenticationPromptViewModel(
+         return true
+     }
+ 
+-    private fun onCredentialSelected(credential: PasskeyCredential) {
+-        // Re-run with updated allow-list that only contains selected credential
+-        val options = pendingOptions ?: return
+-        val filtered =
+-            listOf(
+-                com.chimali.fido2.domain.model.PublicKeyCredentialDescriptor
+-                    .create(id = credential.id),
+-            )
+-        val filteredOptions = options.copy(allowCredentials = filtered)
+-        clearOwnedPendingOptions()
+-        pendingOptions = filteredOptions
+-        ownsPendingOptions = true
+-        confirmAuthentication()
+-    }
+-
+     private fun cancel() {
+         val request = pendingRequestJob
+         pendingRequestJob = null
+@@ -635,7 +597,6 @@ class AuthenticationPromptViewModel(
+     private fun eraseStateSensitiveText(state: AuthenticationState) {
+         when (state) {
+             is AuthenticationState.AwaitingUserConsent -> state.eraseSensitiveText()
+-            is AuthenticationState.SelectingCredential -> state.eraseSensitiveText()
+             AuthenticationState.AwaitingUserVerification,
+             AuthenticationState.Cancelled,
+             AuthenticationState.Idle,
+diff --git a/feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/ui/AuthenticationPromptScreenTest.kt b/feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/ui/AuthenticationPromptScreenTest.kt
+index 0cca7310..dd9923ab 100644
+--- a/feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/ui/AuthenticationPromptScreenTest.kt
++++ b/feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/ui/AuthenticationPromptScreenTest.kt
+@@ -61,7 +61,6 @@ class AuthenticationPromptScreenTest {
+                     consentState("https://example.com", "Example", 1),
+                 onConfirm = {},
+                 onCancel = {},
+-                onSelectCredential = {},
+                 onRetry = {},
+             )
+         }
+@@ -84,7 +83,6 @@ class AuthenticationPromptScreenTest {
+                     consentState("https://example.com", "Example", 3),
+                 onConfirm = {},
+                 onCancel = {},
+-                onSelectCredential = {},
+                 onRetry = {},
+             )
+         }
+@@ -101,7 +99,6 @@ class AuthenticationPromptScreenTest {
+                 state = AuthenticationState.Processing,
+                 onConfirm = {},
+                 onCancel = {},
+-                onSelectCredential = {},
+                 onRetry = {},
+             )
+         }
+@@ -118,7 +115,6 @@ class AuthenticationPromptScreenTest {
+                 state = AuthenticationState.Success,
+                 onConfirm = {},
+                 onCancel = {},
+-                onSelectCredential = {},
+                 onRetry = {},
+             )
+         }
+@@ -153,7 +149,6 @@ class AuthenticationPromptScreenTest {
+                 state = AuthenticationState.Error("Network timeout", isRetryable = true),
+                 onConfirm = {},
+                 onCancel = {},
+-                onSelectCredential = {},
+                 onRetry = {},
+             )
+         }
+@@ -185,7 +180,6 @@ class AuthenticationPromptScreenTest {
+                 state = AuthenticationState.Error("Fatal error", isRetryable = false),
+                 onConfirm = {},
+                 onCancel = {},
+-                onSelectCredential = {},
+                 onRetry = {},
+             )
+         }
+@@ -203,7 +197,6 @@ class AuthenticationPromptScreenTest {
+                 state = AuthenticationState.AwaitingUserVerification,
+                 onConfirm = {},
+                 onCancel = {},
+-                onSelectCredential = {},
+                 onRetry = {},
+             )
+         }
