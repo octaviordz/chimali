@@ -14,7 +14,11 @@
 
 Review all 348 owner rows in `review-response-template.csv` and all 6 removed-path rows in `removed-row-response-template.csv`. Complete the five reviewer columns for every row. For each predecessor disposition, explicitly accept or reject carry-forward after checking the cited evidence against this exact candidate. The predecessor review files under `prior-review-3e971cb/` are context only; no outcome transfers automatically.
 
-Focus the source changes listed in `candidate-source-delta.patch`, including the dead authentication chooser removal and clipboard observer test hardening. Assess whether prior focused runtime/heap supplements still apply to the exact current source. Identify any row needing new exact-candidate evidence as Unresolved; do not infer runtime, heap or production R8 behavior from host tests or source changes.
+Focus the source changes listed in `candidate-source-delta.patch`, including removal of the dead authentication chooser (`AuthenticationState.SelectingCredential`, its prompt-screen branch, and `CredentialSelectionDialog`) and clipboard observer test hardening. The active credential-management selection flow is separate and remains in scope. Assess whether prior focused runtime/heap supplements still apply to the exact current source. Identify any row needing new exact-candidate evidence as Unresolved; do not infer runtime, heap or production R8 behavior from host tests or source changes.
+
+## Candidate-specific clipboard process-termination evidence
+
+`clipboard-process-termination/` contains exact-candidate API 29 physical Mi A2 and API 35 Android Test ATD synthetic runs. In both, the marker remained observable after ordinary process termination and the scheduled 30-second deadline; the observer then performed an ownership-checked clear and verified absence. This supplement tests the audit harness and platform process boundary only; it does not exercise production password-copy integration, force-stop behavior, clipboard history/sync, or production signing/R8. One preflight attempt before the audit packages were installed is retained and explicitly excluded. The evidence manifest digest is bound in `candidate-binding.json`.
 
 ## Limits to retain
 

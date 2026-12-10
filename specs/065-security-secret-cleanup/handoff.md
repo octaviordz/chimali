@@ -1,4 +1,15 @@
-# Current continuation checkpoint — 2026-12-09
+# Current continuation checkpoint — 2026-12-10
+
+## T168 candidate `703dc5e1`
+
+- Worktree: `D:\temp\chimali-t168-candidate-5f1679b`; branch `codex/sec065-t168-crypto-api-contracts`; source candidate `703dc5e15aa780c0badae3d9ca947f819b348b07` / tree `d0b8bf74853fafe0738914872dfbd56e637161af`. Packet-only commit at HEAD is `ead8543f`; the working tree contains uncommitted review-packet/evidence-index/handoff edits. No product source differs from candidate `703dc5e1`.
+- Canonical API 35 capture `72820c5a-475c-4810-9cb7-56cc9161613a`: 312 suites, 1,978 cases (1,973 passed, 5 expected skips), zero failures/errors, 68.736% instruction coverage. Comparison against the accepted transformed AGP 9.5.1 target passes, but remains `TransformedTargetComparisonOnly`, promotion-ineligible, publication Pending, integration Unverified. The post-capture `run-as: unknown package: com.chimali.fido2.test` warning remains unconfirmed.
+- Current candidate-specific packet: `evidence/t168-candidate-review-candidate-703dc5e1-20261210/`. It contains 348 main rows and 6 removed-path rows, all reviewer cells blank. The packet verifier passes 3,683 checksummed artifacts. It includes corrected candidate-specific explanations for the removed auth chooser and separately active credential-management selection flow.
+- Exact-candidate clipboard process-termination supplement: `.../clipboard-process-termination/`. Rebuilt audit APKs from a docs-only descendant checkout after verifying all nine audited source files match candidate `703dc5e1`. The physical Mi A2/API 29 and API 35 ATD runs both observed the sensitive synthetic marker after ordinary `am kill` and beyond 30 seconds; the independent observer ownership-checked clearing and verified absence. Both audit packages are now removed and verified absent. The initial API 29 preflight-before-install attempt is retained as Unverified and did not publish a clip. Supplement and outer packet verifiers pass.
+- Latest reviewer return in this session concerns predecessor `3e971cb` only. Its four response-file digests match; tally is 249 Accepted with limitations / 99 Unresolved plus six removed-path carry-forwards, overall Pending. None of these outcomes transfer to `703dc5e1`; its independent review is still outstanding.
+- D: has about 132 MB free. Keep `T168` unchecked/open. Remaining gates include candidate-specific independent review, hosted integration/publication, production R8/signing, live HID and remaining runtime/heap applicability; preserve the comparison-only and platform/provider/storage limitations.
+
+## Superseded continuation checkpoint — 2026-12-09
 
 ## T168 candidate `c9a3b40`
 

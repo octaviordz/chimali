@@ -24,6 +24,33 @@ SOURCE_REVIEW_FIELDS = [
     "reviewer_disposition",
     "reviewer_rationale",
 ]
+DELTA_BY_USAGE = {
+    "U-FIDO-AUTH-PROMPT-STATE-OWNER-001": (
+        "Candidate 703dc5e1 removes AuthenticationState.SelectingCredential and its prompt-screen rendering/cleanup branch. "
+        "Reassess whether the mapped auth-prompt state owner is now inapplicable; distinguish it from the separate active "
+        "CredentialManagementIntent.SelectCredential flow. AuthenticationPromptScreenTest is 7/7 in the exact candidate capture; "
+        "this does not establish behavior of the removed chooser or runtime/heap cleanup."
+    ),
+    "U-FIDO-CREDENTIAL-SELECTION-DIALOG-001": (
+        "CredentialSelectionDialog.kt is absent because the dead authentication chooser path was removed in this candidate. "
+        "Do not conflate it with the active feature/fido2 credential-management selection flow. The exact-candidate "
+        "AuthenticationPromptScreenTest covers the remaining prompt flow (7/7), not the removed dialog's former behavior."
+    ),
+    "U-FIDO-AUTH-CHOOSER-SCREEN-OWNER-001": (
+        "AuthenticationPromptScreen.kt changed with removal of the dead SelectingCredential authentication-chooser branch. "
+        "Reassess the remaining prompt-screen ownership against the exact candidate; do not infer the separate active "
+        "credential-management selection flow was removed."
+    ),
+}
+CLIPBOARD_SUPPLEMENT_ROWS = {
+    "U-CLIP-OBS-HOST-CTRL-027": "clipboard-process-termination/ (exact-candidate audit-harness process-termination evidence)",
+    "U-CLIP-OBSERVER-ACTIVITY-001": "clipboard-process-termination/ (exact-candidate observer behavior; synthetic only)",
+    "U-CLIP-OBSERVER-ISOLATION-TEST-001": "clipboard-process-termination/ (exact-candidate observer behavior; synthetic only)",
+    "U-CLIP-OBSERVER-TEST-MANIFEST-001": "clipboard-process-termination/ (exact-candidate audit test package evidence)",
+    "U-CLIP-TARGET-AUDIT-ACTIVITY-001": "clipboard-process-termination/ (exact-candidate target audit behavior; synthetic only)",
+    "U-CLIP-TARGET-MANIFEST-001": "clipboard-process-termination/ (exact-candidate audit target package evidence)",
+    "U-VAULT-PASSWORD-DETAIL-COPY-001": "clipboard-process-termination/ (related Android process/clipboard limitation only; does not exercise production password-copy integration)",
+}
 
 
 def sha(data: bytes) -> str:
@@ -71,6 +98,13 @@ def update_csv(source: pathlib.Path, destination: pathlib.Path, repo: pathlib.Pa
         )
         for field in SOURCE_REVIEW_FIELDS:
             row[field] = ""
+        if not removed and row.get("usage_id") in DELTA_BY_USAGE:
+            row["new_candidate_delta"] = DELTA_BY_USAGE[row["usage_id"]]
+        if not removed and row.get("usage_id") in CLIPBOARD_SUPPLEMENT_ROWS:
+            evidence = row.get("exact_candidate_evidence_paths", "")
+            addition = CLIPBOARD_SUPPLEMENT_ROWS[row["usage_id"]]
+            if addition not in evidence:
+                row["exact_candidate_evidence_paths"] = f"{evidence}; {addition}" if evidence else addition
         if removed and "reviewer_carry_forward_decision" in row:
             row["reviewer_carry_forward_decision"] = ""
     with destination.open("w", newline="", encoding="utf-8") as handle:
@@ -155,6 +189,9 @@ def main() -> None:
         "predecessor_review_tally": {"accepted_with_limitations": 249, "unresolved": 99, "removed_accept_carry_forward": 6, "overall": "Pending"},
         "reviewer_cells": "blank; candidate-specific disposition pending",
     }
+    clipboard_manifest = ROOT / "clipboard-process-termination" / "evidence-manifest.json"
+    if clipboard_manifest.is_file():
+        binding["clipboard_process_termination_evidence_manifest_sha256"] = sha(clipboard_manifest.read_bytes())
     (ROOT / "candidate-binding.json").write_text(json.dumps(binding, indent=2) + "\n", encoding="utf-8")
 
     (ROOT / "independent-review-packet.md").write_text(
@@ -174,7 +211,11 @@ def main() -> None:
 
 Review all {main['rows']} owner rows in `review-response-template.csv` and all {removed['rows']} removed-path rows in `removed-row-response-template.csv`. Complete the five reviewer columns for every row. For each predecessor disposition, explicitly accept or reject carry-forward after checking the cited evidence against this exact candidate. The predecessor review files under `prior-review-3e971cb/` are context only; no outcome transfers automatically.
 
-Focus the source changes listed in `candidate-source-delta.patch`, including the dead authentication chooser removal and clipboard observer test hardening. Assess whether prior focused runtime/heap supplements still apply to the exact current source. Identify any row needing new exact-candidate evidence as Unresolved; do not infer runtime, heap or production R8 behavior from host tests or source changes.
+Focus the source changes listed in `candidate-source-delta.patch`, including removal of the dead authentication chooser (`AuthenticationState.SelectingCredential`, its prompt-screen branch, and `CredentialSelectionDialog`) and clipboard observer test hardening. The active credential-management selection flow is separate and remains in scope. Assess whether prior focused runtime/heap supplements still apply to the exact current source. Identify any row needing new exact-candidate evidence as Unresolved; do not infer runtime, heap or production R8 behavior from host tests or source changes.
+
+## Candidate-specific clipboard process-termination evidence
+
+`clipboard-process-termination/` contains exact-candidate API 29 physical Mi A2 and API 35 Android Test ATD synthetic runs. In both, the marker remained observable after ordinary process termination and the scheduled 30-second deadline; the observer then performed an ownership-checked clear and verified absence. This supplement tests the audit harness and platform process boundary only; it does not exercise production password-copy integration, force-stop behavior, clipboard history/sync, or production signing/R8. One preflight attempt before the audit packages were installed is retained and explicitly excluded. The evidence manifest digest is bound in `candidate-binding.json`.
 
 ## Limits to retain
 

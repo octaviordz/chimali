@@ -1,0 +1,12 @@
+adb -s emulator-5554 install -r app/build/outputs/apk/clipboardAudit/app-clipboardAudit.apk
+Performing Streamed Install
+Success
+adb -s emulator-5554 install -r app/build/outputs/apk/androidTest/clipboardAudit/app-clipboardAudit-androidTest.apk
+Performing Streamed Install
+Success
+adb -s emulator-5554 uninstall com.chimali.clipboardaudit.test
+Success
+pm path com.chimali.clipboardaudit.test => absent
+adb -s emulator-5554 uninstall com.chimali.clipboardaudit
+Success
+pm path com.chimali.clipboardaudit => absent

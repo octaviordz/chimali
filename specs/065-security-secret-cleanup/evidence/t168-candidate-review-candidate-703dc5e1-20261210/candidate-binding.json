@@ -31,5 +31,6 @@
     "removed_accept_carry_forward": 6,
     "overall": "Pending"
   },
-  "reviewer_cells": "blank; candidate-specific disposition pending"
+  "reviewer_cells": "blank; candidate-specific disposition pending",
+  "clipboard_process_termination_evidence_manifest_sha256": "e054cb5176307aa18de39a541951e1cd64bebbb2d65f42b7f32e9cd24e0ca1e4"
 }

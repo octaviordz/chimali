@@ -1,0 +1,1 @@
+serial=2ac6876 model=Mi A2 device=jasmine_sprout release=10 api=29 fingerprint=xiaomi/jasmine/jasmine_sprout:10/QKQ1.190910.002/V11.0.28.0.QDIMIXM:user/release-keys

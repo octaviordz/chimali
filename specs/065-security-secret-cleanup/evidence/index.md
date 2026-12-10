@@ -2269,3 +2269,16 @@ Created `evidence/t168-reviewer-follow-up-9972d843-20261208.md` as a navigation 
 - The exact-candidate source reachability review for `04d8da83` found no production producer for `AuthenticationState.SelectingCredential`; the screen chooser callback and dialog were only reachable through that never-produced state. Removed the chooser state/intent, handler, screen callback, dialog and the tests that manually injected the unreachable path. The reachable consent-state owner lifecycle tests remain.
 - Validation: `:feature:fido2:testAndroidHostTest` passed; `:feature:fido2:compileAndroidDeviceTest` passed; `AuthenticationPromptScreenTest` passed 7/7 on Mi A2/API 29 and 7/7 on API 35 ATD, with zero failures/errors/skips on either device.
 - Scope is limited to removal of the currently unreachable chooser path and its stale synthetic tests. This does not establish a live FIDO ceremony or disposition the related review rows. Frozen candidate `04d8da83` and its packet remain unchanged; this source change requires a refreshed candidate and renewed independent review. T168 remains unchecked/open.
+
+### T168 clipboard process-termination supplement — candidate 703dc5e1 — 2026-12-10
+
+- requirement: T168; FR-003/010/014; SC-003; clipboard cleanup lifecycle and synthetic evidence integrity.
+- scope: Candidate `703dc5e15aa780c0badae3d9ca947f819b348b07` / tree `d0b8bf74853fafe0738914872dfbd56e637161af`; synthetic clipboard audit harness on physical Mi A2/API 29 and Android Test ATD/API 35.
+- revision: Candidate `703dc5e1`; canonical capture `72820c5a-475c-4810-9cb7-56cc9161613a`; build source files verified against the exact candidate, build checkout `ead8543f` with docs-only delta.
+- named_procedure: `run-clipboard-observation.ps1 -Case process-termination -WaitPastScheduledDeadline`; isolated `clipboardAudit` and `clipboardAuditAndroidTest` build; exact-candidate supplement verifier.
+- environment: Windows/Gradle host; Xiaomi Mi A2 Android 10/API 29; Android Test ATD Android 15/API 35; synthetic marker only.
+- expected_observed_result: On both devices, the synthetic sensitive marker remained observable after ordinary `am kill` and past the 30-second deadline; the independent observer ownership-checked clearing and verified absence. API 35 device provenance is recorded as emulator.
+- date: 2026-12-10.
+- limitations: This is audit-harness/platform evidence, not production password-copy integration, automatic clearing after process death, force-stop, OS clipboard history/sync, OEM-wide behavior, production R8/signing, or heap/provider/native erasure. One preflight attempt before audit-package installation is retained as Unverified and did not publish a clip. Candidate-specific independent review remains pending.
+- status: Observed; candidate-specific independent review pending; T168 remains open.
+- artifact_link: `evidence/t168-candidate-review-candidate-703dc5e1-20261210/clipboard-process-termination/README.md`, `evidence-manifest.json`, and `verify-clipboard-process-termination.py`; outer candidate packet `SHA256SUMS.txt` and `verify-packet.py`.
