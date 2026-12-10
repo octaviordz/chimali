@@ -6,6 +6,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -24,6 +25,12 @@ FOCUSED_REPORT_REFERENCES = {
     "U-FIDO-ASSERTION-OBJECT-001": {
         "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest.xml": "d50ec53493dc568631a0a42ba9e6a365df6bec83d964f4475f10e1876eee622c",
     },
+}
+FOCUSED_REPORT_CASES = {
+    "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultViewModelTest.xml": (20, ("successful delete erases and removes listed item when reload fails",)),
+    "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultRepositoryImplIntegrationTest.xml": (11, ("deleteItemClearsReturnedAggregateStateWhenProjectionDeleteFails", "deleteItemClearsReturnedAggregateStateAndPropagatesCancellation")),
+    "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.CredentialBoundHmacDeriverZeroingTest.xml": (4, ("derive erases its owned root copy()", "derive erases result when session owner cancels during result handoff()")),
+    "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest.xml": (3, ("unsupported hmac-secret request signs an assertion without extension output()",)),
 }
 
 
@@ -123,6 +130,16 @@ def main() -> None:
                     report = ROOT / "candidate-run" / pathlib.PurePosixPath(report_path)
                     if not report.is_file() or sha(report) != digest or capture_artifacts.get(report_path) != digest:
                         fail(f"focused report missing or not capture-bound: {row['usage_id']}/{report_path}")
+                    expected_count, required_tests = FOCUSED_REPORT_CASES[report_path]
+                    suite = ET.parse(report).getroot()
+                    tests = list(suite.iter("testcase"))
+                    if int(suite.attrib.get("tests", -1)) != expected_count or len(tests) != expected_count:
+                        fail(f"focused report test count mismatch: {row['usage_id']}/{report_path}")
+                    if any(int(suite.attrib.get(counter, 0)) != 0 for counter in ("failures", "errors", "skipped")):
+                        fail(f"focused report is not a clean pass: {row['usage_id']}/{report_path}")
+                    test_names = {test.attrib.get("name", "") for test in tests}
+                    if not set(required_tests).issubset(test_names):
+                        fail(f"focused report does not contain required cases: {row['usage_id']}/{report_path}")
     print(f"PASS: {checked} checksummed files; candidate, run, assessment, target, removal proof, candidate inventory, and blank review templates are bound.")
 
 
