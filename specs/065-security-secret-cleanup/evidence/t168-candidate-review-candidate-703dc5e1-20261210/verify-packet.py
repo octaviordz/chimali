@@ -25,12 +25,40 @@ FOCUSED_REPORT_REFERENCES = {
     "U-FIDO-ASSERTION-OBJECT-001": {
         "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest.xml": "d50ec53493dc568631a0a42ba9e6a365df6bec83d964f4475f10e1876eee622c",
     },
+    "U-FIDO-BT-ADAPTER-WAITER-001": {
+        "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest.xml": "59aea5f047f04c9bf2c0fd5af16555278eafd705101f37130ee05e219c5154c3",
+    },
+    "U-FIDO-BT-LOG-001": {
+        "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest.xml": "59aea5f047f04c9bf2c0fd5af16555278eafd705101f37130ee05e219c5154c3",
+    },
+    "U-FIDO-BT-LOG-002": {
+        "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest.xml": "423c7860ac1da976508bb8adb179c4524aef1138231817a2ed873009144f1f03",
+        "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperPermissionFailureTest.xml": "49a732f3816dc8a1b195ad0a84014da91684a8ce1cff48ab410cb19a4ed52665",
+    },
+    "U-FIDO-BT-REPORT-SENDER-LOG-001": {
+        "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.bluetooth.BluetoothHidReportSenderPrivacyTest.xml": "66a5720029a84a3288124029c98125d379796ba756e428aa8e8d3d13383a2a21",
+        "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.transport.HidReportSenderTest.xml": "672b8cfd01395d8e36dad396b35a0361e31ce5496a4daa1841b2e56d661e257f",
+    },
+    "U-FIDO-BT-TRANSPORT-LOG-001": {
+        "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.transport.BluetoothHidTransportLifecycleTest.xml": "97da04c630e262c56ada97f929dd667f9708c013081e947d093bc8b6c8c2b073",
+        "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.transport.BluetoothHidTransportRequestLifecycleTest.xml": "f225ebd1d3b3a4749b43808e7b1ee74150b2b9500b5e01ec9ac070abdb0a5fd1",
+    },
+    "U-FIDO-BT-WRAPPER-INVALID-ADDRESS-LOG-001": {
+        "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest.xml": "423c7860ac1da976508bb8adb179c4524aef1138231817a2ed873009144f1f03",
+    },
 }
 FOCUSED_REPORT_CASES = {
     "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultViewModelTest.xml": (20, ("successful delete erases and removes listed item when reload fails",)),
     "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultRepositoryImplIntegrationTest.xml": (11, ("deleteItemClearsReturnedAggregateStateWhenProjectionDeleteFails", "deleteItemClearsReturnedAggregateStateAndPropagatesCancellation")),
     "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.CredentialBoundHmacDeriverZeroingTest.xml": (4, ("derive erases its owned root copy()", "derive erases result when session owner cancels during result handoff()")),
     "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest.xml": (3, ("unsupported hmac-secret request signs an assertion without extension output()",)),
+    "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.bluetooth.BluetoothHidCallbackCoordinatorTest.xml": (43, ("adapter state waiter omits platform exception details()", "incoming report diagnostics omit callback supplied identifiers()")),
+    "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperIncomingReportTest.xml": (32, ("connect diagnostics omit host address and platform exception message()", "invalid address diagnostics omit platform exception content()", "unregister diagnostics omit platform exception content()")),
+    "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.bluetooth.BluetoothHidDeviceWrapperPermissionFailureTest.xml": (4, ("profile proxy permission failure drops platform cause and message()", "register permission denial is returned without platform cause or message()")),
+    "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.bluetooth.BluetoothHidReportSenderPrivacyTest.xml": (1, ("send failure diagnostics omit platform exception content()",)),
+    "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.transport.HidReportSenderTest.xml": (3, ("driver exception diagnostic omits platform exception details()",)),
+    "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.transport.BluetoothHidTransportLifecycleTest.xml": (21, ("connection failure state uses a fixed message instead of provider details()", "wallet-fenced cancellation diagnostic omits exception details()", "availability warm-up cancellation is not logged as an ordinary failure()")),
+    "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.transport.BluetoothHidTransportRequestLifecycleTest.xml": (53, ("handler failure still erases its admitted request payload()",)),
 }
 
 
