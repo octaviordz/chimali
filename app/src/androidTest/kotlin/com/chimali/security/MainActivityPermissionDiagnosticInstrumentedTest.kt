@@ -29,7 +29,7 @@ class MainActivityPermissionDiagnosticInstrumentedTest {
 
         val logOutput =
             instrumentation.uiAutomation
-                .executeShellCommand("logcat -d -t 100 --pid ${Process.myPid()} -v raw")
+                .executeShellCommand("logcat -d -t $LOGCAT_CAPTURE_LINE_LIMIT --pid ${Process.myPid()} -v raw")
                 .use { descriptor -> FileInputStream(descriptor.fileDescriptor).bufferedReader().use { it.readText() } }
         val beginIndex = logOutput.lastIndexOf(begin)
         val endIndex = logOutput.indexOf(end, beginIndex + begin.length)
@@ -49,6 +49,7 @@ class MainActivityPermissionDiagnosticInstrumentedTest {
 
     private companion object {
         const val TEST_TAG = "SEC065-PermissionAudit"
+        const val LOGCAT_CAPTURE_LINE_LIMIT = 5_000
         const val EXPECTED_WARNING = "Some startup permissions were denied at startup."
     }
 }

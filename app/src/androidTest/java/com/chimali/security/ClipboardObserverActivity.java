@@ -21,6 +21,9 @@ import java.io.BufferedWriter;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.util.regex.Pattern;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Test-APK-only clipboard observer. It reads description metadata and never reads clip text. */
 public final class ClipboardObserverActivity extends Activity {
@@ -38,7 +41,8 @@ public final class ClipboardObserverActivity extends Activity {
     private String pendingRunId;
     private String pendingMode;
     private String pendingExpectedToken;
-    private boolean resultWritten;
+    private final AtomicBoolean resultWritten = new AtomicBoolean(false);
+    private final ExecutorService observerExecutor = Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +52,7 @@ public final class ClipboardObserverActivity extends Activity {
         statusView.setText("Clipboard observation ready");
         statusView.setGravity(Gravity.CENTER);
         setContentView(statusView);
+        if (hasWindowFocus()) writePendingResult();
     }
 
     @Override
@@ -64,26 +69,40 @@ public final class ClipboardObserverActivity extends Activity {
         if (hasFocus) writePendingResult();
     }
 
+    @Override
+    protected void onDestroy() {
+        observerExecutor.shutdownNow();
+        super.onDestroy();
+    }
+
     private void acceptIntent(Intent intent) {
         pendingRunId = intent.getStringExtra(EXTRA_RUN_ID);
         pendingMode = intent.getStringExtra(EXTRA_MODE);
         pendingExpectedToken = intent.getStringExtra(EXTRA_EXPECTED_TOKEN);
         if (pendingMode == null) pendingMode = MODE_OBSERVE;
-        resultWritten = false;
+        resultWritten.set(false);
     }
 
     private void writePendingResult() {
-        if (resultWritten || pendingRunId == null || statusView == null) return;
-        resultWritten = true;
-        String result = "invalid-run";
-        if (Pattern.matches("[A-Za-z0-9_-]{1,64}", pendingRunId)) {
-            result = observe(pendingRunId, pendingMode);
-        }
-        statusView.setText("Clipboard observation: " + result);
+        if (pendingRunId == null || statusView == null || !resultWritten.compareAndSet(false, true)) return;
+        final String runId = pendingRunId;
+        final String mode = pendingMode;
+        final String expectedToken = pendingExpectedToken;
+        final boolean windowFocused = hasWindowFocus();
+        observerExecutor.execute(() -> {
+            String result = "invalid-run";
+            if (Pattern.matches("[A-Za-z0-9_-]{1,64}", runId)) {
+                result = observe(runId, mode, expectedToken, windowFocused);
+            }
+            final String summary = result;
+            runOnUiThread(() -> {
+                if (statusView != null) statusView.setText("Clipboard observation: " + summary);
+            });
+        });
     }
 
-    private String observe(String runId, String mode) {
-        String expected = pendingExpectedToken == null ? readExpectedToken() : pendingExpectedToken;
+    private String observe(String runId, String mode, String expectedToken, boolean windowFocused) {
+        String expected = expectedToken == null ? readExpectedToken() : expectedToken;
         ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
         String controlResult = "not-run";
         if (MODE_CONTROL_MATCH.equals(mode) || MODE_CONTROL_MISMATCH.equals(mode)) {
@@ -105,7 +124,7 @@ public final class ClipboardObserverActivity extends Activity {
             record.put("observerPid", Process.myPid());
             record.put("classification", classification);
             record.put("sensitiveFlag", sensitiveFlag == null ? JSONObject.NULL : sensitiveFlag);
-            record.put("windowFocused", hasWindowFocus());
+            record.put("windowFocused", windowFocused);
             record.put("deviceLocked", locked);
             record.put("capabilityControl", controlResult);
             record.put("cleanupOutcome", cleanupOutcome);

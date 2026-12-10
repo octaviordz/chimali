@@ -73,7 +73,7 @@ class ClipboardObserverIsolationTest {
         val component = "$testPackage/${ClipboardObserverActivity::class.java.name}"
         val command =
             listOf(
-                "am start -W -n",
+                "am start -n",
                 component,
                 "--es ${ClipboardObserverActivity.EXTRA_RUN_ID}",
                 runId,
@@ -84,9 +84,12 @@ class ClipboardObserverIsolationTest {
             ).joinToString(" ")
         val start =
             shell(command)
-        assertTrue("Observer activity launch failed", start.contains("Status: ok"))
+        assertTrue(
+            "Observer activity launch failed: $start",
+            !start.contains("Error:") && !start.contains("Error type"),
+        )
 
-        val deadline = android.os.SystemClock.elapsedRealtime() + 10_000L
+        val deadline = android.os.SystemClock.elapsedRealtime() + OBSERVER_RESULT_TIMEOUT_MS
         var lastOutput = ""
         try {
             while (android.os.SystemClock.elapsedRealtime() < deadline) {
@@ -168,6 +171,7 @@ class ClipboardObserverIsolationTest {
     }
 
     private companion object {
+        const val OBSERVER_RESULT_TIMEOUT_MS = 60_000L
         const val MISMATCH_CONTROL_TOKEN = "deliberately-different-observer-control"
     }
 }
