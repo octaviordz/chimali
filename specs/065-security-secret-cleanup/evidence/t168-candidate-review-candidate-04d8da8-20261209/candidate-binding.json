@@ -31,7 +31,8 @@
   "focused_reassessment_ids": [
     "U-APP-MNEMONIC-LEAK-TEST-001",
     "U-FIDO-ASSERTION-OBJECT-001",
-    "U-PREF-PROTO-SEED-001"
+    "U-PREF-PROTO-SEED-001",
+    "U-FIDO-AUTH-PROMPT-STATE-OWNER-001"
   ],
   "changed_source_snapshots": {
     "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt": "4643eb0ba94f5b46fe3d8ce2c830a6f1ba1b5745ff50582bbbb2c93aaa616fc2",

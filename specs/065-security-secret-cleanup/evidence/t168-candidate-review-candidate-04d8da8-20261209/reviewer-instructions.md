@@ -8,11 +8,12 @@ The review must cover the assertions, runtime applicability/evidence, and heap a
 
 ## Focused reassessments
 
-Reassess these three rows against the candidate delta and exact-candidate evidence:
+Reassess these four rows against the candidate delta and exact-candidate evidence:
 
 - `U-APP-MNEMONIC-LEAK-TEST-001`: the existing instrumentation test class gained the assertion response-buffer clear-memory case; five heap-specific methods remain skipped in this standard capture and are covered by a separate `heapAudit` supplement.
 - `U-FIDO-ASSERTION-OBJECT-001`: inspect the new test asserting synthetic response arrays are zeroed by `AssertionObject.clearMemory()`, plus its two-device heap supplement. The supplement is source-bound to `001b16e`; verify the relevant non-document source blobs still match `04d8da83`. Record the unrooted-match and managed-heap limitations.
 - `U-PREF-PROTO-SEED-001`: inspect the new schema guard in `core/common/build.gradle.kts`. It checks the `.proto` schema against Kotlin serializer fields and is wired to `:core:common:check`; the `.proto` is not used to generate the current serializer. Decide whether this is sufficient for a limited disposition or whether the runtime/wiring gap keeps the row unresolved.
+- `U-FIDO-AUTH-PROMPT-STATE-OWNER-001`: inspect `source-snapshot/auth-prompt-selecting-state-reachability.md`. The candidate declares and renders `SelectingCredential` and has cleanup logic, but the source audit found no production constructor or transition that produces it. Decide whether the mapped owner is inapplicable for this candidate or whether the unused path needs a later removal. The note is bounded source analysis, not runtime/heap proof; keep the row unresolved unless your independent review supports a disposition.
 
 ## Other rows and removed paths
 

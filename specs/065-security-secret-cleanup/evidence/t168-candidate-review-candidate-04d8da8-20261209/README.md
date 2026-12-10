@@ -18,6 +18,8 @@ Only two product/test source paths changed in the 87-path Git delta:
 
 The remaining paths in the 87-path delta are evidence and documentation updates. Review the exact current source snapshots and patch in `source-snapshot/` and `candidate-code-delta.patch`.
 
+The focused source reachability note `source-snapshot/auth-prompt-selecting-state-reachability.md` also supports reassessment of `U-FIDO-AUTH-PROMPT-STATE-OWNER-001`: it records that the state is declared, rendered and cleaned, but no production constructor was found at the exact candidate. This does not set a reviewer disposition or establish runtime/heap behavior.
+
 ## Predecessor review context
 
 The independent review for `3e971cb2c2bfb750155ce1d9bb8905bd06855aa2` is included under `prior-review-3e971cb/`. All four response-artifact hashes match its checksum manifest; its response has 348 main rows (249 `Accepted with limitations`, 99 `Unresolved`) and six removed-path `Accept carry-forward` rows. That review applies to `3e971cb` only. The current templates expose those outcomes as predecessor context and leave all current reviewer fields blank. No disposition transfers automatically.

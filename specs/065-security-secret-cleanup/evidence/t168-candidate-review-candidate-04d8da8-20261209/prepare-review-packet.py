@@ -22,6 +22,7 @@ delta = {
     'U-APP-MNEMONIC-LEAK-TEST-001': 'Updated LeakCanaryMnemonicOwnerTest with the assertion response-buffer clearMemory regression; five heap-owner tests remain skipped in the normal candidate run and separate heapAudit evidence is included with its exact source binding.',
     'U-FIDO-ASSERTION-OBJECT-001': 'Added assertion clearMemory byte-owner regression plus separate two-device heap cohort evidence; the heap supplement is bound to source commit 001b16ede1bf031ec7cca9582d42c99a6b5498c8, whose non-document source matches this candidate.',
     'U-PREF-PROTO-SEED-001': 'Added verifyUserPreferencesProtoSchema Gradle task and wired it to :core:common:check; this checks schema agreement only and does not generate/use the .proto serializer.',
+    'U-FIDO-AUTH-PROMPT-STATE-OWNER-001': 'Focused source reachability note confirms that the exact candidate declares/renders/cleans SelectingCredential but has no production state constructor; assess whether this makes the mapped owner inapplicable or whether the dead path should be removed. No disposition is assumed.',
 }
 def git_blob(path):
     try:
@@ -142,7 +143,7 @@ binding = {
     'removed_module_proof_sha256': sha(proof_path.read_bytes()),
     'main_rows': main_n,
     'removed_rows': removed_n,
-    'focused_reassessment_ids': ['U-APP-MNEMONIC-LEAK-TEST-001', 'U-FIDO-ASSERTION-OBJECT-001', 'U-PREF-PROTO-SEED-001'],
+    'focused_reassessment_ids': ['U-APP-MNEMONIC-LEAK-TEST-001', 'U-FIDO-ASSERTION-OBJECT-001', 'U-PREF-PROTO-SEED-001', 'U-FIDO-AUTH-PROMPT-STATE-OWNER-001'],
     'changed_source_snapshots': source_hashes,
     'trusted_harness_file_hashes': trusted_harness_hashes,
     'heap_evidence_source_commit': '001b16ede1bf031ec7cca9582d42c99a6b5498c8',

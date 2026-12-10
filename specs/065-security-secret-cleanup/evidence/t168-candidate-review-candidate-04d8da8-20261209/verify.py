@@ -154,10 +154,15 @@ for filename, expected_count in template_specs:
             break
         if filename == 'removed-row-response-template.csv' and row.get('candidate_source_status') != 'StillRemoved':
             errors.append('a legacy removed-source path is not still absent')
-if set(b.get('focused_reassessment_ids', [])) != {'U-APP-MNEMONIC-LEAK-TEST-001', 'U-FIDO-ASSERTION-OBJECT-001', 'U-PREF-PROTO-SEED-001'}:
+if set(b.get('focused_reassessment_ids', [])) != {'U-APP-MNEMONIC-LEAK-TEST-001', 'U-FIDO-ASSERTION-OBJECT-001', 'U-PREF-PROTO-SEED-001', 'U-FIDO-AUTH-PROMPT-STATE-OWNER-001'}:
     errors.append('focused reassessment rows do not match the candidate delta')
-if b.get('heap_evidence_source_tree') != '50a6aeec2ba16c0267a7da4f311e927dceae4782' or b.get('main_rows') != 348 or b.get('removed_rows') != 6 or len(b.get('focused_reassessment_ids', [])) != 3:
+if b.get('heap_evidence_source_tree') != '50a6aeec2ba16c0267a7da4f311e927dceae4782' or b.get('main_rows') != 348 or b.get('removed_rows') != 6 or len(b.get('focused_reassessment_ids', [])) != 4:
     errors.append('review row counts or focused reassessment list mismatch')
+
+reachability = root / 'source-snapshot' / 'auth-prompt-selecting-state-reachability.md'
+reachability_text = reachability.read_text(encoding='utf-8') if reachability.exists() else ''
+if b.get('candidate_commit') not in reachability_text or b.get('candidate_tree') not in reachability_text or 'no production constructor' not in reachability_text:
+    errors.append('authentication chooser reachability note is missing or not bound to the exact candidate')
 
 # The predecessor response is a separate completed review; verify its own four-file checksum manifest.
 prior = root / 'prior-review-3e971cb'
