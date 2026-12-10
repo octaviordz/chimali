@@ -1,0 +1,83 @@
+{
+  "schema": "ChimaliT168ClipboardProcessTerminationSupplementV1",
+  "candidate_commit": "703dc5e15aa780c0badae3d9ca947f819b348b07",
+  "candidate_tree": "d0b8bf74853fafe0738914872dfbd56e637161af",
+  "candidate_capture_run_id": "72820c5a-475c-4810-9cb7-56cc9161613a",
+  "candidate_capture_manifest_sha256": "fd3e7e332806a09d78a787268367b561ce92b244058d05bd8201bb0fa79d10a1",
+  "build_checkout_commit": "ead8543f71baec98799c003c72245eb30b0a1ce9",
+  "build_checkout_tree": "46ccadeb15a974aada78629ec64a5016d23ae9f5",
+  "build_checkout_non_spec_delta_from_candidate": [],
+  "build_command": ".\\gradlew.bat --no-daemon --console=plain -PchimaliClipboardAudit=true :app:assembleClipboardAudit :app:assembleClipboardAuditAndroidTest",
+  "build_output_sha256": "d5cb29af523193bf18b5d6d4ac010fc0b01fda1111fb01aaff71dae67abae9b0",
+  "target_apk": {
+    "path": "app/build/outputs/apk/clipboardAudit/app-clipboardAudit.apk",
+    "bytes": 124582247,
+    "sha256": "5ea30bd24398dc3afccfcb17f82e4885117e69118442572044c9878fd2b5182c"
+  },
+  "observer_apk": {
+    "path": "app/build/outputs/apk/androidTest/clipboardAudit/app-clipboardAudit-androidTest.apk",
+    "bytes": 4262351,
+    "sha256": "e6d6dd846e56fe847fffee6add9742cb2cf9bd6bdca73e7054df20f0de145a51"
+  },
+  "source_files": {
+    "app/build.gradle.kts": {
+      "git_blob": "38a76c02a1a6a4e79798972c8cdceecf9cb38a74",
+      "sha256": "6f3bce714cf95bb8e4b34e9b7596ff8713c2ee1a326148e835127c4aedd984c8"
+    },
+    "app/src/clipboardAudit/AndroidManifest.xml": {
+      "git_blob": "0155b2b348ae4601dfa88d41fa3c31e78b115491",
+      "sha256": "2d8b803a2bea0f98c3f92cc5a2505683df655a3a9c960170ef170087c5bf47a0"
+    },
+    "app/src/clipboardAudit/java/com/chimali/security/ClipboardTargetCopyActivity.kt": {
+      "git_blob": "d86ae3b271c836f5fd4aa2b2261d5f981c16c56a",
+      "sha256": "069d80cabe960d3d7c5db795bfd74e4138291169eb0231899c562ddb25d0ee66"
+    },
+    "app/src/androidTestClipboardAudit/AndroidManifest.xml": {
+      "git_blob": "b1e3e1f0f5932deab2b8ef90bf33bf024ca15bcf",
+      "sha256": "d1b2b16bbfe977230f4a86f3e7546a6a2c07a5b17fe52cc5742ced6f15235a50"
+    },
+    "app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java": {
+      "git_blob": "4c5409c5bdfad3686326547b1508dd24f8e72ba2",
+      "sha256": "fb105a80a16a9190856f6894a435c000338b4f24a902c058cbdcbc53aaaaa963"
+    },
+    "app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt": {
+      "git_blob": "fe2cef907c56c2a0f81ce3c9bb1d38cc5fd0ba81",
+      "sha256": "1eced4aaba859ec08479ce0adae8af26b6d5584dd671d4266d45824604ffe52b"
+    },
+    "tools/security/run-clipboard-observation.ps1": {
+      "git_blob": "8658915a6b97b51f1da4981f87492caaf73e93e1",
+      "sha256": "8dc061c737d114e6d29f4f3ce3b5a007de3cf81ac03b11bd54ff8daaa2617a50"
+    },
+    "tools/security/clipboard-observation-classification.ps1": {
+      "git_blob": "c10bf4e288ac4f0e34e2d4b73f6e52850265eb6a",
+      "sha256": "d725d265ba0728fde90974297a98db89a7ecfb02073c1d6c05f33396150d6e30"
+    },
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "git_blob": "7e7d24f6f29f0b86e10a92b8660106d628b9c3aa",
+      "sha256": "10af740d6d50f4c4294ae3e3c2e593dbf9b5a03bf25ed0a955155ade7a1bc387"
+    }
+  },
+  "observations": {
+    "api29-mi-a2": {
+      "run_id": "t168-703-api29-process-term-repeat-20261210",
+      "artifact": "api29-mi-a2/observation.json",
+      "serial": "2ac6876",
+      "api": 29,
+      "model": "Mi A2"
+    },
+    "api35-atd": {
+      "run_id": "t168-703-api35-process-term-20261210",
+      "artifact": "api35-atd/observation.json",
+      "serial": "emulator-5554",
+      "api": 35,
+      "model": "Android ATD built for x86_64"
+    }
+  },
+  "excluded_attempt": {
+    "run_id": "t168-703-api29-process-term-20261210",
+    "artifact": "attempts/api29-preflight-not-installed/observation.json",
+    "classification": "Unverified",
+    "reason": "Observer preflight failed because audit packages were not installed; no target publication or process termination occurred."
+  },
+  "scope": "Synthetic clipboard/process observation only; not the production password-copy path, force-stop, OS history/sync, OEM-wide behavior, production R8/signing, or memory/provider erasure."
+}

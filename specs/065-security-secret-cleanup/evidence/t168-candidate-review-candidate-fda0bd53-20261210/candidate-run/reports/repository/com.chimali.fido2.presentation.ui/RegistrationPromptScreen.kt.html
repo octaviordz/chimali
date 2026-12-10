@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegistrationPromptScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Chimali</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.presentation.ui</a> &gt; <span class="el_source">RegistrationPromptScreen.kt</span></div><h1>RegistrationPromptScreen.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.presentation.ui
+
+import android.content.Context
+import android.content.ContextWrapper
+import androidx.biometric.BiometricPrompt
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.chimali.core.common.annotation.Req
+import com.chimali.fido2.domain.service.VerificationMethod
+import com.chimali.fido2.presentation.ui.components.ChimaliButton
+import com.chimali.fido2.presentation.ui.components.ChimaliOutlinedButton
+import com.chimali.fido2.presentation.viewmodel.RegistrationEffect
+import com.chimali.fido2.presentation.viewmodel.RegistrationIntent
+import com.chimali.fido2.presentation.viewmodel.RegistrationPromptViewModel
+import com.chimali.fido2.presentation.viewmodel.RegistrationState
+import kotlinx.coroutines.flow.collectLatest
+import org.koin.compose.viewmodel.koinViewModel
+
+/** Walk up the ContextWrapper chain to find the underlying FragmentActivity. */
+private fun Context.findFragmentActivity(): FragmentActivity? {
+<span class="nc" id="L66">    var ctx = this</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">    while (ctx is ContextWrapper) {</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        if (ctx is FragmentActivity) return ctx</span>
+<span class="nc" id="L69">        ctx = ctx.baseContext</span>
+    }
+<span class="nc" id="L71">    return null</span>
+}
+
+/**
+ * T063 — FIDO2 Registration Prompt Screen.
+ *
+ * Shown to the user when a website/app requests a new passkey credential.
+ * Collects user consent (confirm or cancel), then delegates to biometric or PIN.
+ *
+ * @param onSuccess   Called with the new credential after successful registration.
+ * @param onCancel    Called when user dismisses without registering.
+ * @param viewModel   Hilt-injected [RegistrationPromptViewModel].
+ * Also forwards biometric completion or cancellation to [viewModel].
+ */
+@Composable
+@Req(&quot;FR-HID-030&quot;, &quot;FR-AUTH-010&quot;)
+<span class="nc bnc" id="L87" title="All 2 branches missed.">fun RegistrationPromptScreen(</span>
+    onSuccess: (credentialId: String) -&gt; Unit,
+    onCancel: () -&gt; Unit,
+<span class="nc bnc" id="L90" title="All 2 branches missed.">    modifier: Modifier = Modifier,</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">    onOpenSettings: () -&gt; Unit = {},</span>
+<span class="nc" id="L92">    viewModel: RegistrationPromptViewModel = koinViewModel(),</span>
+<span class="nc bnc" id="L93" title="All 6 branches missed.">) {</span>
+<span class="nc" id="L94">    val state by viewModel.state.collectAsStateWithLifecycle()</span>
+
+<span class="nc" id="L96">    val context = LocalContext.current</span>
+<span class="nc" id="L97">    val activity = context.findFragmentActivity()</span>
+
+<span class="nc" id="L99">    val updatedOnSuccess by rememberUpdatedState(onSuccess)</span>
+<span class="nc" id="L100">    val updatedOnCancel by rememberUpdatedState(onCancel)</span>
+<span class="nc" id="L101">    var activePrompt by remember { mutableStateOf&lt;Pair&lt;Long, BiometricPrompt&gt;?&gt;(null) }</span>
+
+<span class="nc" id="L103">    DisposableEffect(Unit) {</span>
+<span class="nc" id="L104">        onDispose {</span>
+<span class="nc" id="L105">            activePrompt?.second?.cancelAuthentication()</span>
+<span class="nc" id="L106">            activePrompt = null</span>
+<span class="nc" id="L107">        }</span>
+    }
+
+    // Handle one-shot effects
+<span class="nc" id="L111">    LaunchedEffect(Unit) {</span>
+<span class="nc" id="L112">        viewModel.effects.collectLatest { effect -&gt;</span>
+<span class="nc" id="L113">            when (effect) {</span>
+<span class="nc bnc" id="L114" title="All 2 branches missed.">                is RegistrationEffect.NavigateBack -&gt; updatedOnCancel()</span>
+<span class="nc bnc" id="L115" title="All 2 branches missed.">                is RegistrationEffect.NavigateToSuccess -&gt; updatedOnSuccess(effect.credentialId)</span>
+<span class="nc bnc" id="L116" title="All 2 branches missed.">                is RegistrationEffect.CancelSystemPrompt -&gt; {</span>
+<span class="nc bnc" id="L117" title="All 6 branches missed.">                    if (activePrompt?.first == effect.promptId) {</span>
+<span class="nc bnc" id="L118" title="All 4 branches missed.">                        activePrompt?.second?.cancelAuthentication()</span>
+<span class="nc" id="L119">                        activePrompt = null</span>
+                    }
+                }
+<span class="nc bnc" id="L122" title="All 2 branches missed.">                is RegistrationEffect.LaunchSystemPrompt -&gt; {</span>
+<span class="nc bnc" id="L123" title="All 2 branches missed.">                    activity?.let { act -&gt;</span>
+<span class="nc" id="L124">                        val executor = ContextCompat.getMainExecutor(act)</span>
+<span class="nc" id="L125">                        val promptInfo =</span>
+                            BiometricPrompt.PromptInfo
+<span class="nc" id="L127">                                .Builder()</span>
+<span class="nc" id="L128">                                .setTitle(effect.promptTitle)</span>
+<span class="nc" id="L129">                                .setSubtitle(effect.promptSubtitle)</span>
+<span class="nc" id="L130">                                .allowFidoUserVerification()</span>
+<span class="nc" id="L131">                                .build()</span>
+
+<span class="nc" id="L133">                        val biometricPrompt =</span>
+<span class="nc" id="L134">                            BiometricPrompt(</span>
+<span class="nc" id="L135">                                act,</span>
+<span class="nc" id="L136">                                executor,</span>
+<span class="nc" id="L137">                                object : BiometricPrompt.AuthenticationCallback() {</span>
+                                    override fun onAuthenticationError(
+                                        errorCode: Int,
+                                        errString: CharSequence,
+                                    ) {
+<span class="nc" id="L142">                                        super.onAuthenticationError(errorCode, errString)</span>
+                                        // Only treat cancel as an explicit failure vs error
+<span class="nc" id="L144">                                        val isCancel =</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">                                            errorCode == BiometricPrompt.ERROR_CANCELED ||</span>
+<span class="nc bnc" id="L146" title="All 2 branches missed.">                                                errorCode == BiometricPrompt.ERROR_USER_CANCELED</span>
+<span class="nc bnc" id="L147" title="All 2 branches missed.">                                        if (isCancel) {</span>
+<span class="nc bnc" id="L148" title="All 6 branches missed.">                                            if (activePrompt?.first == effect.promptId) activePrompt = null</span>
+<span class="nc" id="L149">                                            viewModel.handleIntent(</span>
+<span class="nc" id="L150">                                                RegistrationIntent.UserVerificationFailed(</span>
+<span class="nc" id="L151">                                                    effect.promptId,</span>
+<span class="nc" id="L152">                                                    &quot;Verification cancelled by user&quot;,</span>
+                                                ),
+                                            )
+                                        } else {
+<span class="nc bnc" id="L156" title="All 6 branches missed.">                                            if (activePrompt?.first == effect.promptId) activePrompt = null</span>
+<span class="nc" id="L157">                                            viewModel.handleIntent(</span>
+<span class="nc" id="L158">                                                RegistrationIntent.UserVerificationFailed(</span>
+<span class="nc" id="L159">                                                    effect.promptId,</span>
+<span class="nc" id="L160">                                                    errString.toString(),</span>
+                                                ),
+                                            )
+                                        }
+<span class="nc" id="L164">                                    }</span>
+
+                                    override fun onAuthenticationSucceeded(
+                                        result: BiometricPrompt.AuthenticationResult,
+                                    ) {
+<span class="nc" id="L169">                                        super.onAuthenticationSucceeded(result)</span>
+<span class="nc bnc" id="L170" title="All 6 branches missed.">                                        if (activePrompt?.first == effect.promptId) activePrompt = null</span>
+<span class="nc" id="L171">                                        viewModel.handleIntent(</span>
+<span class="nc" id="L172">                                            RegistrationIntent.UserVerificationSuccess(effect.promptId),</span>
+                                        )
+<span class="nc" id="L174">                                    }</span>
+                                },
+                            )
+<span class="nc" id="L177">                        activePrompt = effect.promptId to biometricPrompt</span>
+<span class="nc" id="L178">                        biometricPrompt.authenticate(promptInfo)</span>
+<span class="nc" id="L179">                    } ?: run {</span>
+<span class="nc" id="L180">                        viewModel.handleIntent(</span>
+<span class="nc" id="L181">                            RegistrationIntent.UserVerificationFailed(</span>
+<span class="nc" id="L182">                                effect.promptId,</span>
+<span class="nc" id="L183">                                &quot;Activity context required for biometric prompt&quot;,</span>
+                            ),
+                        )
+<span class="nc" id="L186">                    }</span>
+                }
+<span class="nc bnc" id="L188" title="All 2 branches missed.">                is RegistrationEffect.ShowSnackbar -&gt; { /* handled via state */ }</span>
+            }
+<span class="nc" id="L190">        }</span>
+<span class="nc" id="L191">    }</span>
+
+<span class="nc" id="L193">    RegistrationPromptContent(</span>
+<span class="nc" id="L194">        state = state,</span>
+<span class="nc" id="L195">        onConfirm = { viewModel.handleIntent(RegistrationIntent.ConfirmRegistration) },</span>
+<span class="nc" id="L196">        onCancel = { viewModel.handleIntent(RegistrationIntent.CancelRegistration) },</span>
+<span class="nc" id="L197">        onRetry = { viewModel.handleIntent(RegistrationIntent.Retry) },</span>
+<span class="nc" id="L198">        onOpenSettings = onOpenSettings,</span>
+<span class="nc" id="L199">        modifier = modifier,</span>
+    )
+<span class="nc" id="L201">}</span>
+
+/** Renders [state] and invokes the supplied registration action callbacks. */
+@Composable
+@Req(&quot;FR-HID-030&quot;, &quot;FR-AUTH-010&quot;)
+internal fun RegistrationPromptContent(
+    state: RegistrationState,
+    onConfirm: () -&gt; Unit,
+    onCancel: () -&gt; Unit,
+    onRetry: () -&gt; Unit,
+<span class="fc bfc" id="L211" title="All 2 branches covered.">    modifier: Modifier = Modifier,</span>
+<span class="pc" id="L212">    onOpenSettings: () -&gt; Unit = {},</span>
+<span class="pc bpc" id="L213" title="1 of 2 branches missed.">) {</span>
+<span class="fc" id="L214">    Surface(</span>
+<span class="fc" id="L215">        modifier = modifier.fillMaxSize(),</span>
+<span class="fc" id="L216">        color = MaterialTheme.colorScheme.background,</span>
+<span class="fc" id="L217">    ) {</span>
+<span class="fc" id="L218">        AnimatedContent(</span>
+<span class="fc" id="L219">            targetState = state,</span>
+<span class="fc" id="L220">            transitionSpec = { fadeIn() togetherWith fadeOut() },</span>
+<span class="fc" id="L221">            label = &quot;registration-state&quot;,</span>
+<span class="fc" id="L222">        ) { currentState -&gt;</span>
+<span class="pc" id="L223">            when (currentState) {</span>
+<span class="pc bpc" id="L224" title="1 of 2 branches missed.">                is RegistrationState.Idle -&gt; {</span>
+<span class="nc" id="L225">                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {</span>
+<span class="nc" id="L226">                        CircularProgressIndicator()</span>
+<span class="nc" id="L227">                    }</span>
+                }
+
+<span class="fc bfc" id="L230" title="All 2 branches covered.">                is RegistrationState.AwaitingUserConsent -&gt; {</span>
+<span class="fc" id="L231">                    AwaitingConsentContent(</span>
+<span class="fc" id="L232">                        state = currentState,</span>
+<span class="fc" id="L233">                        onConfirm = onConfirm,</span>
+<span class="fc" id="L234">                        onCancel = onCancel,</span>
+<span class="fc" id="L235">                        onOpenSettings = onOpenSettings,</span>
+                    )
+                }
+
+<span class="pc bpc" id="L239" title="1 of 2 branches missed.">                is RegistrationState.AwaitingUserVerification -&gt; {</span>
+<span class="nc" id="L240">                    Box(</span>
+<span class="nc" id="L241">                        Modifier.fillMaxSize().semantics { contentDescription = &quot;User verification prompt&quot; },</span>
+<span class="nc" id="L242">                        contentAlignment = Alignment.Center,</span>
+                    ) {
+<span class="nc" id="L244">                        Column(</span>
+<span class="nc" id="L245">                            horizontalAlignment = Alignment.CenterHorizontally,</span>
+<span class="nc" id="L246">                            verticalArrangement = Arrangement.spacedBy(16.dp),</span>
+                        ) {
+<span class="nc" id="L248">                            Icon(</span>
+<span class="nc" id="L249">                                imageVector = Icons.Filled.Lock,</span>
+<span class="nc" id="L250">                                contentDescription = &quot;Authentication&quot;,</span>
+<span class="nc" id="L251">                                modifier = Modifier.size(72.dp),</span>
+<span class="nc" id="L252">                                tint = MaterialTheme.colorScheme.primary,</span>
+                            )
+<span class="nc" id="L254">                            Text(&quot;Please verify your identity&quot;, style = MaterialTheme.typography.titleMedium)</span>
+<span class="nc" id="L255">                        }</span>
+<span class="nc" id="L256">                    }</span>
+                }
+
+<span class="fc bfc" id="L259" title="All 2 branches covered.">                is RegistrationState.Processing -&gt; {</span>
+<span class="fc" id="L260">                    Box(</span>
+<span class="fc" id="L261">                        Modifier.fillMaxSize().semantics { contentDescription = &quot;Registering credential&quot; },</span>
+<span class="fc" id="L262">                        contentAlignment = Alignment.Center,</span>
+                    ) {
+<span class="fc" id="L264">                        RegistrationProgressIndicator()</span>
+<span class="fc" id="L265">                    }</span>
+                }
+
+<span class="fc bfc" id="L268" title="All 2 branches covered.">                is RegistrationState.Success -&gt; {</span>
+<span class="fc" id="L269">                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {</span>
+<span class="fc" id="L270">                        Column(</span>
+<span class="fc" id="L271">                            horizontalAlignment = Alignment.CenterHorizontally,</span>
+<span class="fc" id="L272">                            verticalArrangement = Arrangement.spacedBy(16.dp),</span>
+<span class="fc" id="L273">                            modifier = Modifier.padding(32.dp).semantics { liveRegion = LiveRegionMode.Polite },</span>
+                        ) {
+<span class="fc" id="L275">                            Surface(</span>
+<span class="fc" id="L276">                                shape = CircleShape,</span>
+<span class="fc" id="L277">                                color = MaterialTheme.colorScheme.primaryContainer,</span>
+<span class="fc" id="L278">                                modifier = Modifier.size(80.dp),</span>
+<span class="fc" id="L279">                            ) {</span>
+<span class="fc" id="L280">                                Box(contentAlignment = Alignment.Center) {</span>
+<span class="fc" id="L281">                                    Icon(</span>
+<span class="fc" id="L282">                                        Icons.Filled.Lock,</span>
+<span class="fc" id="L283">                                        contentDescription = null,</span>
+<span class="fc" id="L284">                                        modifier = Modifier.size(40.dp),</span>
+<span class="fc" id="L285">                                        tint = MaterialTheme.colorScheme.onPrimaryContainer,</span>
+                                    )
+<span class="fc" id="L287">                                }</span>
+<span class="fc" id="L288">                            }</span>
+<span class="fc" id="L289">                            Text(</span>
+<span class="fc" id="L290">                                &quot;Passkey created!&quot;,</span>
+<span class="fc" id="L291">                                style = MaterialTheme.typography.headlineSmall,</span>
+<span class="fc" id="L292">                                fontWeight = FontWeight.Bold,</span>
+<span class="fc" id="L293">                                modifier = Modifier.semantics { heading() },</span>
+                            )
+<span class="fc" id="L295">                            Text(</span>
+<span class="fc" id="L296">                                &quot;You can now sign in with your passkey.&quot;,</span>
+<span class="fc" id="L297">                                textAlign = TextAlign.Center,</span>
+<span class="fc" id="L298">                                color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+                            )
+<span class="fc" id="L300">                        }</span>
+<span class="fc" id="L301">                    }</span>
+                }
+
+<span class="pc bpc" id="L304" title="1 of 2 branches missed.">                is RegistrationState.Error -&gt; {</span>
+<span class="fc" id="L305">                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {</span>
+<span class="fc" id="L306">                        Column(</span>
+<span class="fc" id="L307">                            horizontalAlignment = Alignment.CenterHorizontally,</span>
+<span class="fc" id="L308">                            verticalArrangement = Arrangement.spacedBy(16.dp),</span>
+<span class="fc" id="L309">                            modifier = Modifier.padding(32.dp).semantics { liveRegion = LiveRegionMode.Polite },</span>
+                        ) {
+<span class="fc" id="L311">                            Text(</span>
+<span class="fc" id="L312">                                &quot;Registration failed&quot;,</span>
+<span class="fc" id="L313">                                style = MaterialTheme.typography.titleLarge,</span>
+<span class="fc" id="L314">                                color = MaterialTheme.colorScheme.error,</span>
+                            )
+<span class="fc" id="L316">                            Text(currentState.message, textAlign = TextAlign.Center)</span>
+<span class="fc" id="L317">                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {</span>
+<span class="fc" id="L318">                                ChimaliOutlinedButton(onClick = onCancel) { Text(&quot;Cancel&quot;) }</span>
+<span class="fc bfc" id="L319" title="All 2 branches covered.">                                if (currentState.isRetryable) {</span>
+<span class="fc" id="L320">                                    ChimaliButton(onClick = onRetry) { Text(&quot;Try again&quot;) }</span>
+<span class="fc" id="L321">                                }</span>
+<span class="fc" id="L322">                            }</span>
+<span class="fc" id="L323">                        }</span>
+<span class="fc" id="L324">                    }</span>
+                }
+
+<span class="nc bnc" id="L327" title="All 2 branches missed.">                is RegistrationState.Cancelled -&gt; {</span>
+                    // Will navigate away; show nothing
+<span class="nc" id="L329">                }</span>
+<span class="nc" id="L330">            }</span>
+<span class="fc" id="L331">        }</span>
+<span class="fc" id="L332">    }</span>
+<span class="fc" id="L333">}</span>
+
+@Composable
+private fun AwaitingConsentContent(
+    state: RegistrationState.AwaitingUserConsent,
+    onConfirm: () -&gt; Unit,
+    onCancel: () -&gt; Unit,
+    onOpenSettings: () -&gt; Unit,
+<span class="fc" id="L341">) {</span>
+<span class="fc" id="L342">    Column(</span>
+        modifier =
+<span class="fc" id="L344">            Modifier</span>
+<span class="fc" id="L345">                .fillMaxSize()</span>
+<span class="fc" id="L346">                .padding(24.dp),</span>
+<span class="fc" id="L347">        verticalArrangement = Arrangement.Center,</span>
+<span class="fc" id="L348">        horizontalAlignment = Alignment.CenterHorizontally,</span>
+    ) {
+        // Shield icon
+<span class="fc" id="L351">        Surface(</span>
+<span class="fc" id="L352">            shape = CircleShape,</span>
+<span class="fc" id="L353">            color = MaterialTheme.colorScheme.primaryContainer,</span>
+<span class="fc" id="L354">            modifier = Modifier.size(96.dp),</span>
+<span class="fc" id="L355">        ) {</span>
+<span class="fc" id="L356">            Box(contentAlignment = Alignment.Center) {</span>
+<span class="fc" id="L357">                Icon(</span>
+<span class="fc" id="L358">                    imageVector = Icons.Filled.Lock,</span>
+<span class="fc" id="L359">                    contentDescription = &quot;Security&quot;,</span>
+<span class="fc" id="L360">                    modifier = Modifier.size(48.dp),</span>
+<span class="fc" id="L361">                    tint = MaterialTheme.colorScheme.onPrimaryContainer,</span>
+                )
+<span class="fc" id="L363">            }</span>
+<span class="fc" id="L364">        }</span>
+
+<span class="fc" id="L366">        Spacer(Modifier.height(24.dp))</span>
+
+<span class="fc" id="L368">        Text(</span>
+<span class="fc" id="L369">            text = &quot;Create Passkey&quot;,</span>
+<span class="fc" id="L370">            style = MaterialTheme.typography.headlineMedium,</span>
+<span class="fc" id="L371">            fontWeight = FontWeight.Bold,</span>
+<span class="fc" id="L372">            modifier = Modifier.semantics { heading() },</span>
+        )
+
+<span class="fc" id="L375">        Spacer(Modifier.height(8.dp))</span>
+
+        // Site/RP card
+<span class="fc" id="L378">        Card(</span>
+            modifier =
+<span class="fc" id="L380">                Modifier</span>
+<span class="fc" id="L381">                    .fillMaxWidth()</span>
+<span class="fc" id="L382">                    .semantics(mergeDescendants = true) { },</span>
+<span class="fc" id="L383">            shape = RoundedCornerShape(12.dp),</span>
+<span class="fc" id="L384">        ) {</span>
+<span class="fc" id="L385">            Column(</span>
+<span class="fc" id="L386">                modifier = Modifier.padding(16.dp),</span>
+<span class="fc" id="L387">                verticalArrangement = Arrangement.spacedBy(4.dp),</span>
+            ) {
+<span class="fc" id="L389">                Text(</span>
+<span class="fc" id="L390">                    text = state.rpName.toBoundaryString(),</span>
+<span class="fc" id="L391">                    style = MaterialTheme.typography.titleMedium,</span>
+<span class="fc" id="L392">                    fontWeight = FontWeight.SemiBold,</span>
+                )
+<span class="fc" id="L394">                Text(</span>
+<span class="fc" id="L395">                    text = state.rpId.toBoundaryString(),</span>
+<span class="fc" id="L396">                    style = MaterialTheme.typography.bodySmall,</span>
+<span class="fc" id="L397">                    color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+                )
+<span class="fc" id="L399">            }</span>
+<span class="fc" id="L400">        }</span>
+
+<span class="fc" id="L402">        Spacer(Modifier.height(8.dp))</span>
+
+        // User card
+<span class="fc" id="L405">        Card(</span>
+            modifier =
+<span class="fc" id="L407">                Modifier</span>
+<span class="fc" id="L408">                    .fillMaxWidth()</span>
+<span class="fc" id="L409">                    .semantics(mergeDescendants = true) { },</span>
+<span class="fc" id="L410">            shape = RoundedCornerShape(12.dp),</span>
+<span class="fc" id="L411">        ) {</span>
+<span class="fc" id="L412">            Column(</span>
+<span class="fc" id="L413">                modifier = Modifier.padding(16.dp),</span>
+<span class="fc" id="L414">                verticalArrangement = Arrangement.spacedBy(4.dp),</span>
+            ) {
+<span class="fc" id="L416">                Text(</span>
+<span class="fc" id="L417">                    &quot;Signing in as&quot;,</span>
+<span class="fc" id="L418">                    style = MaterialTheme.typography.labelMedium,</span>
+<span class="fc" id="L419">                    color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+                )
+<span class="fc" id="L421">                Text(</span>
+<span class="fc" id="L422">                    text = state.userDisplayName.toBoundaryString(),</span>
+<span class="fc" id="L423">                    style = MaterialTheme.typography.bodyLarge,</span>
+<span class="fc" id="L424">                    fontWeight = FontWeight.Medium,</span>
+                )
+<span class="pc bpc" id="L426" title="1 of 2 branches missed.">                if (!state.userName.contentEquals(state.userDisplayName)) {</span>
+<span class="fc" id="L427">                    Text(</span>
+<span class="fc" id="L428">                        state.userName.toBoundaryString(),</span>
+<span class="fc" id="L429">                        style = MaterialTheme.typography.bodySmall,</span>
+<span class="fc" id="L430">                        color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+                    )
+<span class="pc" id="L432">                }</span>
+<span class="fc" id="L433">            }</span>
+<span class="fc" id="L434">        }</span>
+
+<span class="fc" id="L436">        Spacer(Modifier.height(8.dp))</span>
+
+        // Verification method info
+<span class="fc bfc" id="L439" title="All 2 branches covered.">        if (state.availableMethod != VerificationMethod.NONE) {</span>
+<span class="fc" id="L440">            val methodLabel =</span>
+<span class="pc bpc" id="L441" title="2 of 3 branches missed.">                when (state.availableMethod) {</span>
+<span class="fc" id="L442">                    VerificationMethod.BIOMETRIC -&gt; &quot;You'll verify with biometric&quot;</span>
+<span class="nc" id="L443">                    VerificationMethod.PIN -&gt; &quot;You'll verify with your PIN&quot;</span>
+<span class="nc" id="L444">                    else -&gt; &quot;Verification required&quot;</span>
+                }
+<span class="fc" id="L446">            Text(</span>
+<span class="fc" id="L447">                text = methodLabel,</span>
+<span class="fc" id="L448">                style = MaterialTheme.typography.bodySmall,</span>
+<span class="fc" id="L449">                color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+            )
+<span class="fc" id="L451">            Spacer(Modifier.height(16.dp))</span>
+<span class="fc" id="L452">        }</span>
+
+<span class="fc" id="L454">        Spacer(Modifier.height(16.dp))</span>
+
+        // Action buttons
+<span class="fc" id="L457">        ChimaliButton(</span>
+<span class="fc" id="L458">            onClick = onConfirm,</span>
+            modifier =
+<span class="fc" id="L460">                Modifier</span>
+<span class="fc" id="L461">                    .fillMaxWidth()</span>
+<span class="fc" id="L462">                    .semantics { contentDescription = &quot;Confirm registration button&quot; },</span>
+<span class="fc" id="L463">        ) {</span>
+<span class="fc" id="L464">            Text(&quot;Create Passkey&quot;)</span>
+<span class="fc" id="L465">        }</span>
+
+<span class="fc" id="L467">        Spacer(Modifier.height(8.dp))</span>
+
+<span class="fc" id="L469">        ChimaliOutlinedButton(</span>
+<span class="fc" id="L470">            onClick = onCancel,</span>
+            modifier =
+<span class="fc" id="L472">                Modifier</span>
+<span class="fc" id="L473">                    .fillMaxWidth()</span>
+<span class="fc" id="L474">                    .semantics { contentDescription = &quot;Cancel registration button&quot; },</span>
+<span class="fc" id="L475">        ) {</span>
+<span class="fc" id="L476">            Text(&quot;Cancel&quot;)</span>
+<span class="fc" id="L477">        }</span>
+<span class="fc" id="L478">        TextButton(</span>
+<span class="fc" id="L479">            onClick = onOpenSettings,</span>
+<span class="fc" id="L480">            modifier = Modifier.fillMaxWidth().semantics { contentDescription = &quot;Open transport settings&quot; },</span>
+<span class="fc" id="L481">        ) {</span>
+<span class="fc" id="L482">            Text(&quot;Transport settings&quot;)</span>
+<span class="fc" id="L483">        }</span>
+<span class="fc" id="L484">    }</span>
+<span class="fc" id="L485">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

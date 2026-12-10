@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PairedDevicesSection.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.presentation.ui</a> &gt; <span class="el_source">PairedDevicesSection.kt</span></div><h1>PairedDevicesSection.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.presentation.ui
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bluetooth
+import androidx.compose.material.icons.filled.Computer
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Label
+import androidx.compose.material.icons.filled.Smartphone
+import androidx.compose.material.icons.filled.Watch
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSwipeToDismissBoxState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import com.chimali.fido2.domain.model.PairedDevice
+import java.text.DateFormat
+import java.util.Date
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collect
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun PairedDevicesSection(
+    onEditDevice: (String) -&gt; Unit,
+    devices: List&lt;PairedDevice&gt;,
+    onPendingRemove: (PairedDevice) -&gt; Unit,
+    onUndoRemove: (String) -&gt; Unit,
+    onCommitRemove: (String) -&gt; Unit,
+    removalEvents: Flow&lt;String&gt;,
+<span class="fc bfc" id="L68" title="All 2 branches covered.">    modifier: Modifier = Modifier,</span>
+<span class="fc" id="L69">    onDeviceClick: ((PairedDevice) -&gt; Unit)? = null,</span>
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">) {</span>
+<span class="fc" id="L71">    val snackbarHostState = remember { SnackbarHostState() }</span>
+<span class="fc" id="L72">    val lifecycle = LocalLifecycleOwner.current.lifecycle</span>
+
+<span class="pc bpc" id="L74" title="1 of 4 branches missed.">    LaunchedEffect(removalEvents, onUndoRemove, onCommitRemove) {</span>
+<span class="fc" id="L75">        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {</span>
+<span class="pc" id="L76">            removalEvents.collect { macAddress -&gt;</span>
+<span class="fc" id="L77">                try {</span>
+<span class="nc" id="L78">                    val result =</span>
+<span class="fc" id="L79">                        snackbarHostState.showSnackbar(</span>
+<span class="fc" id="L80">                            message = &quot;Device removed&quot;,</span>
+<span class="fc" id="L81">                            actionLabel = &quot;Undo&quot;,</span>
+<span class="fc" id="L82">                            duration = SnackbarDuration.Long,</span>
+                        )
+<span class="nc bnc" id="L84" title="All 2 branches missed.">                    if (result == SnackbarResult.ActionPerformed) {</span>
+<span class="nc" id="L85">                        onUndoRemove(macAddress)</span>
+                    } else {
+<span class="nc" id="L87">                        onCommitRemove(macAddress)</span>
+                    }
+<span class="fc" id="L89">                } catch (cancelled: CancellationException) {</span>
+                    // If the screen stops or leaves composition during the undo window, restore
+                    // the device instead of retaining an unfinishable pending-delete owner.
+<span class="fc" id="L92">                    onUndoRemove(macAddress)</span>
+<span class="fc" id="L93">                    throw cancelled</span>
+                }
+<span class="nc" id="L95">            }</span>
+<span class="fc" id="L96">        }</span>
+<span class="fc" id="L97">    }</span>
+
+<span class="fc" id="L99">    AnimatedVisibility(visible = true, modifier = modifier) {</span>
+<span class="fc" id="L100">        Box(modifier = Modifier.fillMaxWidth()) {</span>
+<span class="fc" id="L101">            Column(modifier = Modifier.fillMaxWidth()) {</span>
+<span class="fc bfc" id="L102" title="All 4 branches covered.">                if (devices.isNotEmpty()) {</span>
+<span class="fc" id="L103">                    Text(</span>
+<span class="fc" id="L104">                        text = &quot;Devices&quot;,</span>
+<span class="fc" id="L105">                        style = MaterialTheme.typography.titleMedium,</span>
+<span class="fc" id="L106">                        fontWeight = FontWeight.Bold,</span>
+<span class="fc" id="L107">                        color = MaterialTheme.colorScheme.onSurface,</span>
+<span class="fc" id="L108">                        modifier = Modifier.padding(bottom = 8.dp),</span>
+                    )
+
+<span class="fc" id="L111">                    Card(</span>
+<span class="fc" id="L112">                        modifier = Modifier.fillMaxWidth(),</span>
+<span class="fc" id="L113">                        shape = MaterialTheme.shapes.large,</span>
+                        colors =
+<span class="fc" id="L115">                            CardDefaults.cardColors(</span>
+                                containerColor =
+<span class="fc" id="L117">                                    MaterialTheme.colorScheme.surfaceVariant</span>
+<span class="fc" id="L118">                                        .copy(alpha = 0.5f),</span>
+                            ),
+<span class="fc" id="L120">                    ) {</span>
+<span class="fc" id="L121">                        LazyColumn(</span>
+                            modifier =
+<span class="fc" id="L123">                                Modifier</span>
+<span class="fc" id="L124">                                    .fillMaxWidth()</span>
+<span class="fc" id="L125">                                    .heightIn(max = 280.dp),</span>
+<span class="fc" id="L126">                        ) {</span>
+<span class="fc" id="L127">                            items(</span>
+<span class="fc" id="L128">                                items = devices,</span>
+<span class="fc" id="L129">                                key = { it.macAddress },</span>
+                            ) { device -&gt;
+<span class="fc" id="L131">                                PairedDeviceItem(</span>
+<span class="fc" id="L132">                                    device = device,</span>
+<span class="fc" id="L133">                                    onSwipedAway = {</span>
+<span class="nc" id="L134">                                        onPendingRemove(device)</span>
+<span class="nc" id="L135">                                    },</span>
+<span class="fc" id="L136">                                    onEditClick = { onEditDevice(device.macAddress) },</span>
+<span class="fc" id="L137">                                    onDeviceClick = onDeviceClick,</span>
+<span class="fc" id="L138">                                )</span>
+<span class="fc" id="L139">                            }</span>
+<span class="fc" id="L140">                        }</span>
+<span class="fc" id="L141">                    }</span>
+<span class="fc" id="L142">                }</span>
+<span class="fc" id="L143">            }</span>
+
+            // Snackbar pinned to the bottom of the section box
+<span class="fc" id="L146">            SnackbarHost(</span>
+<span class="fc" id="L147">                hostState = snackbarHostState,</span>
+<span class="fc" id="L148">                modifier = Modifier.align(Alignment.BottomCenter),</span>
+            )
+<span class="fc" id="L150">        }</span>
+<span class="fc" id="L151">    }</span>
+<span class="fc" id="L152">}</span>
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PairedDeviceItem(
+    device: PairedDevice,
+    onSwipedAway: () -&gt; Unit,
+    onEditClick: () -&gt; Unit,
+<span class="pc" id="L160">    onDeviceClick: ((PairedDevice) -&gt; Unit)? = null,</span>
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">) {</span>
+<span class="fc" id="L162">    val dateFormat = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)</span>
+<span class="fc" id="L163">    val lastUsed = dateFormat.format(Date(device.lastUsedAt))</span>
+
+<span class="fc" id="L165">    val dismissState =</span>
+<span class="fc" id="L166">        rememberSwipeToDismissBoxState(</span>
+<span class="pc bpc" id="L167" title="1 of 2 branches missed.">            confirmValueChange = { value -&gt;</span>
+<span class="nc bnc" id="L168" title="All 2 branches missed.">                if (value != SwipeToDismissBoxValue.Settled) {</span>
+<span class="nc" id="L169">                    onSwipedAway()</span>
+                    // Return false: we handle visibility via ViewModel, not SwipeToDismissBox
+<span class="nc" id="L171">                    false</span>
+                } else {
+<span class="nc" id="L173">                    false</span>
+<span class="nc" id="L174">                }</span>
+            },
+            // Require 40% drag before triggering — prevents accidental deletes
+<span class="pc" id="L177">            positionalThreshold = { totalDistance -&gt; totalDistance * 0.4f },</span>
+        )
+
+<span class="fc" id="L180">    SwipeToDismissBox(</span>
+<span class="fc" id="L181">        state = dismissState,</span>
+<span class="fc" id="L182">        enableDismissFromEndToStart = true,</span>
+<span class="fc" id="L183">        enableDismissFromStartToEnd = true,</span>
+<span class="fc" id="L184">        backgroundContent = {</span>
+<span class="fc" id="L185">            val progress = dismissState.progress</span>
+<span class="fc" id="L186">            val targetValue = dismissState.targetValue</span>
+
+            // Background only becomes visible when actively swiping
+<span class="pc bpc" id="L189" title="1 of 2 branches missed.">            val isSwiping = progress &gt; 0.01f</span>
+
+<span class="fc" id="L191">            val bgAlpha by animateFloatAsState(</span>
+<span class="pc bpc" id="L192" title="1 of 2 branches missed.">                targetValue = if (isSwiping) 1f else 0f,</span>
+<span class="fc" id="L193">                label = &quot;bg_alpha&quot;,</span>
+            )
+<span class="fc" id="L195">            val iconAlpha by animateFloatAsState(</span>
+<span class="pc bpc" id="L196" title="1 of 2 branches missed.">                targetValue = if (progress &gt; 0.15f) 1f else 0f,</span>
+<span class="fc" id="L197">                label = &quot;icon_alpha&quot;,</span>
+            )
+
+            // Determine swipe direction from targetValue (not dismissDirection which can be null)
+<span class="pc bpc" id="L201" title="1 of 2 branches missed.">            val isSwipingLeft = targetValue == SwipeToDismissBoxValue.EndToStart</span>
+
+<span class="fc" id="L203">            Box(</span>
+                modifier =
+<span class="fc" id="L205">                    Modifier</span>
+<span class="fc" id="L206">                        .fillMaxSize()</span>
+<span class="fc" id="L207">                        .alpha(bgAlpha)</span>
+<span class="fc" id="L208">                        .background(MaterialTheme.colorScheme.errorContainer)</span>
+<span class="fc" id="L209">                        .padding(horizontal = 20.dp),</span>
+<span class="pc bpc" id="L210" title="1 of 2 branches missed.">                contentAlignment = if (isSwipingLeft) Alignment.CenterEnd else Alignment.CenterStart,</span>
+            ) {
+<span class="fc" id="L212">                Icon(</span>
+<span class="fc" id="L213">                    imageVector = Icons.Default.Delete,</span>
+<span class="fc" id="L214">                    contentDescription = &quot;Delete device&quot;,</span>
+<span class="fc" id="L215">                    tint = MaterialTheme.colorScheme.onErrorContainer,</span>
+<span class="fc" id="L216">                    modifier = Modifier.alpha(iconAlpha),</span>
+                )
+<span class="fc" id="L218">            }</span>
+<span class="fc" id="L219">        },</span>
+<span class="fc" id="L220">    ) {</span>
+        // Foreground — icon depends on device class
+<span class="fc" id="L222">        val iconInfo = getDeviceIcon(device.deviceClass)</span>
+
+<span class="fc" id="L224">        ListItem(</span>
+            modifier =
+<span class="fc bfc" id="L226" title="All 2 branches covered.">                if (onDeviceClick != null) {</span>
+<span class="pc" id="L227">                    Modifier.clickable { onDeviceClick(device) }</span>
+<span class="fc" id="L228">                } else {</span>
+<span class="fc" id="L229">                    Modifier</span>
+<span class="fc" id="L230">                },</span>
+<span class="fc" id="L231">            headlineContent = {</span>
+<span class="fc" id="L232">                Text(</span>
+<span class="fc bfc" id="L233" title="All 4 branches covered.">                    text = device.alias ?: device.name ?: &quot;Unknown Device&quot;,</span>
+<span class="fc bfc" id="L234" title="All 2 branches covered.">                    fontWeight = if (device.alias != null) FontWeight.Bold else FontWeight.Normal,</span>
+                )
+<span class="fc" id="L236">            },</span>
+<span class="fc" id="L237">            supportingContent = {</span>
+<span class="fc" id="L238">                Column {</span>
+<span class="pc bpc" id="L239" title="1 of 4 branches missed.">                    if (device.alias != null &amp;&amp; device.name != null) {</span>
+<span class="fc" id="L240">                        Text(</span>
+<span class="fc" id="L241">                            text = &quot;Device: ${device.name}&quot;,</span>
+<span class="fc" id="L242">                            style = MaterialTheme.typography.labelSmall,</span>
+<span class="fc" id="L243">                            color = MaterialTheme.colorScheme.onSurfaceVariant,</span>
+                        )
+<span class="fc" id="L245">                    }</span>
+<span class="fc" id="L246">                    Text(&quot;Last used: $lastUsed&quot;)</span>
+<span class="fc" id="L247">                }</span>
+<span class="fc" id="L248">            },</span>
+<span class="fc" id="L249">            leadingContent = {</span>
+<span class="fc" id="L250">                Icon(</span>
+<span class="fc" id="L251">                    imageVector = iconInfo.first,</span>
+<span class="fc" id="L252">                    contentDescription = iconInfo.second,</span>
+<span class="fc" id="L253">                    tint = MaterialTheme.colorScheme.primary,</span>
+                )
+<span class="fc" id="L255">            },</span>
+<span class="fc" id="L256">            trailingContent = {</span>
+<span class="fc" id="L257">                Row {</span>
+<span class="fc bfc" id="L258" title="All 2 branches covered.">                    if (onDeviceClick != null) {</span>
+<span class="fc" id="L259">                        IconButton(onClick = { onDeviceClick(device) }) {</span>
+<span class="fc" id="L260">                            Icon(</span>
+<span class="fc" id="L261">                                imageVector = Icons.Default.Bluetooth,</span>
+<span class="fc" id="L262">                                contentDescription = &quot;Connect device&quot;,</span>
+<span class="fc" id="L263">                                tint = MaterialTheme.colorScheme.primary,</span>
+                            )
+<span class="fc" id="L265">                        }</span>
+<span class="fc" id="L266">                    }</span>
+<span class="fc" id="L267">                    IconButton(onClick = onEditClick) {</span>
+<span class="fc" id="L268">                        Icon(</span>
+<span class="fc bfc" id="L269" title="All 2 branches covered.">                            imageVector = if (device.alias != null) Icons.Default.Label else Icons.Default.Edit,</span>
+<span class="fc" id="L270">                            contentDescription = &quot;Edit name&quot;,</span>
+<span class="fc" id="L271">                            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),</span>
+                        )
+<span class="fc" id="L273">                    }</span>
+<span class="fc" id="L274">                }</span>
+<span class="fc" id="L275">            },</span>
+            colors =
+<span class="fc" id="L277">                ListItemDefaults.colors(</span>
+<span class="fc" id="L278">                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,</span>
+                ),
+        )
+<span class="fc" id="L281">    }</span>
+<span class="fc" id="L282">}</span>
+
+private const val MAJOR_CLASS_MASK = 0x1F00
+private const val MAJOR_CLASS_COMPUTER = 0x0100
+private const val MAJOR_CLASS_PHONE = 0x0200
+private const val MAJOR_CLASS_WEARABLE = 0x0700
+
+/**
+ * Maps a raw Bluetooth Device Class integer into a specific Material Icon.
+ */
+@Composable
+<span class="fc" id="L293">private fun getDeviceIcon(deviceClass: Int?): Pair&lt;androidx.compose.ui.graphics.vector.ImageVector, String&gt; {</span>
+<span class="fc bfc" id="L294" title="All 2 branches covered.">    if (deviceClass == null) return Icons.Default.Bluetooth to &quot;Generic Bluetooth device&quot;</span>
+
+    // The major class is stored in bits 8-12. Masking extracts these bits.
+<span class="fc bfc" id="L297" title="All 4 branches covered.">    return when (deviceClass and MAJOR_CLASS_MASK) {</span>
+<span class="fc" id="L298">        MAJOR_CLASS_COMPUTER -&gt; Icons.Default.Computer to &quot;Computer&quot;</span>
+<span class="fc" id="L299">        MAJOR_CLASS_PHONE -&gt; Icons.Default.Smartphone to &quot;Phone&quot;</span>
+<span class="fc" id="L300">        MAJOR_CLASS_WEARABLE -&gt; Icons.Default.Watch to &quot;Wearable&quot;</span>
+<span class="fc" id="L301">        else -&gt; Icons.Default.Bluetooth to &quot;Generic Bluetooth device&quot;</span>
+    }
+<span class="fc" id="L303">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -1,0 +1,3 @@
+# T168 candidate review packet `fda0bd53`
+
+See `independent-review-packet.md`. Exact candidate `fda0bd53f55a73fce6313ccca45a01b6b6f4296a` / `38c5dfc09751849c672674ea2c0725214e9d2c8c` has a complete API 35 capture and passing transformed-target comparison. Candidate-specific review is pending. The `3e971cb`, `fa7073bc`, and `703dc5e1` materials are predecessor context only and do not approve this candidate. The packet includes a candidate-bound source inventory, a 24-row addition review template, and predecessor clipboard evidence that is not represented as an exact-current-candidate runtime run; all owner proposals remain pending.

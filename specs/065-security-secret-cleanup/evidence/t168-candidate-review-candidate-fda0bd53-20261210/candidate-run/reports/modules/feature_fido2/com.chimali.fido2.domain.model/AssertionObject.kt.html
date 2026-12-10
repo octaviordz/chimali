@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AssertionObject.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">fido2</a> &gt; <a href="index.source.html" class="el_package">com.chimali.fido2.domain.model</a> &gt; <span class="el_source">AssertionObject.kt</span></div><h1>AssertionObject.kt</h1><pre class="source lang-java linenums">package com.chimali.fido2.domain.model
+
+import com.chimali.core.domain.time.TimeProvider
+import com.chimali.core.domain.valueobject.CredentialId
+import com.chimali.core.domain.valueobject.RpId
+import com.chimali.fido2.domain.usecase.GetAssertionUseCase
+import kotlinx.datetime.Instant
+
+/**
+ * T079 — Domain model representing the output of a FIDO2 GetAssertion ceremony.
+ *
+ * Maps to CTAP2 `authenticatorGetAssertion` response fields (§6.2 table).
+ * Returned from [GetAssertionUseCase] and serialised by the CTAP2 response builder
+ * before being sent over the BLE HID transport to the host.
+ */
+<span class="fc" id="L16">class AssertionObject(</span>
+    /**
+     * Selected credential descriptor. Its identifier is copied into this model's erasable byte
+     * owner; the descriptor and its immutable encoded identifier are not retained.
+     */
+    credential: PublicKeyCredentialDescriptor?,
+    /**
+     * CTAP2 response 0x02 — serialised authenticatorData.
+     * Contains: rpIdHash (32) | flags (1) | signCount (4) | [extensions-CBOR].
+     */
+    authData: ByteArray,
+    /**
+     * CTAP2 response 0x03 — DER-encoded ECDSA P-256 signature over (authData || clientDataHash).
+     */
+    signature: ByteArray,
+    /**
+     * CTAP2 response 0x04 — user entity (optional; present for discoverable credentials).
+     */
+    user: PublicKeyCredentialUserEntity?,
+    /**
+     * CTAP2 response 0x05 — number of credentials in the allowCredentials list
+     * that matched this RP. Present only when &gt; 1 match found.
+     */
+<span class="fc" id="L39">    val numberOfCredentials: Int? = null,</span>
+    /** Timestamp of when this assertion was produced. */
+<span class="pc" id="L41">    val timestamp: Instant = TimeProvider().now(),</span>
+<span class="fc" id="L42">) {</span>
+    // Keep only the response identifier's erasable bytes, not the descriptor's immutable
+    // Base64URL CredentialId string, for the lifetime of the assertion.
+<span class="fc bfc" id="L45" title="All 2 branches covered.">    private var credentialIdOwner: ByteArray? = credential?.id?.toByteArray()</span>
+<span class="fc" id="L46">    private var authDataOwner: ByteArray = authData</span>
+<span class="fc" id="L47">    private var signatureOwner: ByteArray = signature</span>
+<span class="fc" id="L48">    private var userOwner: PublicKeyCredentialUserEntity? = user</span>
+
+    /** Mutable authenticator-data bytes owned by this assertion. */
+<span class="fc" id="L51">    val authData: ByteArray get() = authDataOwner</span>
+
+    /** Mutable signature bytes owned by this assertion. */
+<span class="fc" id="L54">    val signature: ByteArray get() = signatureOwner</span>
+
+    /** User entity for the active ceremony, or null after [clearMemory]. */
+<span class="fc" id="L57">    val user: PublicKeyCredentialUserEntity? get() = userOwner</span>
+
+    /** Returns an owned copy for serialization; the caller must erase it after use. */
+<span class="fc bfc" id="L60" title="All 2 branches covered.">    internal fun credentialIdBytesCopy(): ByteArray? = credentialIdOwner?.copyOf()</span>
+
+    /**
+     * Erases mutable response owners and releases this model's credential ID and user owners.
+     * Compatibility projections may already have created immutable caller-owned Strings.
+     */
+    fun clearMemory() {
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        credentialIdOwner?.fill(0)</span>
+<span class="fc" id="L68">        credentialIdOwner = null</span>
+<span class="fc" id="L69">        authDataOwner.fill(0)</span>
+<span class="fc" id="L70">        signatureOwner.fill(0)</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">        userOwner?.eraseSensitiveText()</span>
+<span class="fc" id="L72">        userOwner = null</span>
+<span class="fc" id="L73">    }</span>
+
+    companion object {
+        private const val MIN_AUTH_DATA_SIZE = 37
+        private const val FLAGS_OFFSET = 32
+        private const val SIGN_COUNT_OFFSET = 33
+        private const val SIGN_COUNT_BYTE_0_SHIFT = 24
+        private const val SIGN_COUNT_BYTE_1_SHIFT = 16
+        private const val SIGN_COUNT_BYTE_2_SHIFT = 8
+        private const val BYTE_MASK = 0xFF
+
+        private const val FLAG_UP_MASK = 0x01
+        private const val FLAG_UV_MASK = 0x04
+        private const val TEST_FLAGS_UP_UV = 0x05
+        private const val TEST_SIG_SIZE = 64
+
+        private const val SIGN_COUNT_BYTE_OFFSET_1 = 1
+        private const val SIGN_COUNT_BYTE_OFFSET_2 = 2
+        private const val SIGN_COUNT_BYTE_OFFSET_3 = 3
+
+        /**
+         * Creates a minimal AssertionObject for testing without real crypto.
+         */
+        fun createTest(
+            credentialId: CredentialId,
+            rpId: RpId,
+        ): AssertionObject {
+<span class="fc" id="L100">            val rpIdHash =</span>
+                java.security.MessageDigest
+<span class="fc" id="L102">                    .getInstance(&quot;SHA-256&quot;)</span>
+<span class="fc" id="L103">                    .digest(rpId.value.toByteArray())</span>
+<span class="fc" id="L104">            val flags = byteArrayOf(TEST_FLAGS_UP_UV.toByte()) // UP | UV</span>
+<span class="fc" id="L105">            val counter = byteArrayOf(0, 0, 0, 1)</span>
+<span class="fc" id="L106">            val authData = rpIdHash + flags + counter // 37 bytes</span>
+<span class="fc" id="L107">            return AssertionObject(</span>
+<span class="fc" id="L108">                credential = PublicKeyCredentialDescriptor.create(id = credentialId),</span>
+<span class="fc" id="L109">                authData = authData,</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">                signature = ByteArray(TEST_SIG_SIZE) { it.toByte() },</span>
+<span class="fc" id="L111">                user = null,</span>
+            )
+        }
+    }
+
+<span class="fc" id="L116">    init {</span>
+<span class="fc bfc" id="L117" title="All 4 branches covered.">        require(authData.size &gt;= MIN_AUTH_DATA_SIZE) {</span>
+<span class="fc" id="L118">            &quot;authData must be at least 37 bytes (rpIdHash+flags+counter), got ${authData.size}&quot;</span>
+        }
+<span class="fc bfc" id="L120" title="All 6 branches covered.">        require(signature.isNotEmpty()) { &quot;signature cannot be empty&quot; }</span>
+<span class="fc" id="L121">    }</span>
+
+    /** Extracts the sign-count from bytes 33–36 (big-endian uint32) of authData. */
+    @Suppress(&quot;unused&quot;)
+    fun extractSignCount(): Long {
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">        if (authData.size &lt; MIN_AUTH_DATA_SIZE) return 0L</span>
+<span class="fc" id="L127">        return ((authData[SIGN_COUNT_OFFSET].toLong() and BYTE_MASK.toLong()) shl SIGN_COUNT_BYTE_0_SHIFT) or</span>
+            (
+<span class="fc" id="L129">                (</span>
+<span class="fc" id="L130">                    authData[SIGN_COUNT_OFFSET + SIGN_COUNT_BYTE_OFFSET_1].toLong() and</span>
+<span class="fc" id="L131">                        BYTE_MASK.toLong()</span>
+<span class="fc" id="L132">                ) shl SIGN_COUNT_BYTE_1_SHIFT</span>
+            ) or
+            (
+<span class="fc" id="L135">                (</span>
+<span class="fc" id="L136">                    authData[SIGN_COUNT_OFFSET + SIGN_COUNT_BYTE_OFFSET_2].toLong() and</span>
+<span class="fc" id="L137">                        BYTE_MASK.toLong()</span>
+<span class="fc" id="L138">                ) shl SIGN_COUNT_BYTE_2_SHIFT</span>
+            ) or
+            (
+                (
+<span class="fc" id="L142">                    authData[SIGN_COUNT_OFFSET + SIGN_COUNT_BYTE_OFFSET_3].toLong() and</span>
+<span class="fc" id="L143">                        BYTE_MASK.toLong()</span>
+                )
+            )
+    }
+
+    /** Returns true if the UP (user present) flag is set in authData byte 32. */
+    @Suppress(&quot;unused&quot;)
+    fun isUserPresent(): Boolean =
+<span class="pc bpc" id="L151" title="1 of 4 branches missed.">        authData.size &gt; FLAGS_OFFSET &amp;&amp; (authData[FLAGS_OFFSET].toInt() and FLAG_UP_MASK) != 0</span>
+
+    /** Returns true if the UV (user verified) flag is set in authData byte 32. */
+    @Suppress(&quot;unused&quot;)
+    fun isUserVerified(): Boolean =
+<span class="pc bpc" id="L156" title="1 of 4 branches missed.">        authData.size &gt; FLAGS_OFFSET &amp;&amp; (authData[FLAGS_OFFSET].toInt() and FLAG_UV_MASK) != 0</span>
+
+    // ByteArray equality
+    override fun equals(other: Any?): Boolean {
+<span class="fc bfc" id="L160" title="All 2 branches covered.">        if (this === other) return true</span>
+<span class="fc bfc" id="L161" title="All 2 branches covered.">        if (other !is AssertionObject) return false</span>
+<span class="fc bfc" id="L162" title="All 2 branches covered.">        return authData.contentEquals(other.authData) &amp;&amp;</span>
+<span class="pc bpc" id="L163" title="1 of 2 branches missed.">            signature.contentEquals(other.signature) &amp;&amp;</span>
+<span class="pc bpc" id="L164" title="1 of 2 branches missed.">            credentialIdOwner.contentEqualsNullable(other.credentialIdOwner) &amp;&amp;</span>
+<span class="pc bpc" id="L165" title="1 of 2 branches missed.">            user == other.user</span>
+    }
+
+    override fun hashCode(): Int {
+<span class="nc" id="L169">        var result = authData.contentHashCode()</span>
+<span class="nc" id="L170">        result = 31 * result + signature.contentHashCode()</span>
+<span class="nc bnc" id="L171" title="All 2 branches missed.">        result = 31 * result + (credentialIdOwner?.contentHashCode() ?: 0)</span>
+<span class="nc bnc" id="L172" title="All 2 branches missed.">        result = 31 * result + (user?.hashCode() ?: 0)</span>
+<span class="nc" id="L173">        return result</span>
+    }
+
+    private fun ByteArray?.contentEqualsNullable(other: ByteArray?): Boolean =
+<span class="pc bpc" id="L177" title="5 of 8 branches missed.">        if (this == null) other == null else other != null &amp;&amp; contentEquals(other)</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
