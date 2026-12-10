@@ -6,7 +6,16 @@ $runner = Join-Path $PSScriptRoot 'run-clipboard-observation.ps1'
 . (Join-Path $PSScriptRoot 'clipboard-observation-classification.ps1')
 Assert-ClipboardPostTerminationWaitCases
 if ((Get-ClipboardExecutionMode -SyntheticInput $true) -ne 'simulated' -or
-    (Get-ClipboardExecutionMode -SyntheticInput $false) -ne 'physical-device') { throw 'Clipboard execution mode classification failed.' }
+    (Get-ClipboardExecutionMode -SyntheticInput $false) -ne 'device') { throw 'Clipboard execution mode classification failed.' }
+if ((Get-ClipboardDeviceKind -Fingerprint 'Android/sdk_slim_x86_64/emu64x:userdebug/test-keys' -Model 'Android ATD built for x86_64' -Characteristics 'emulator' -Hardware 'ranchu') -ne 'emulator') {
+    throw 'Android ATD device-kind classification failed.'
+}
+if ((Get-ClipboardDeviceKind -Fingerprint 'xiaomi/jasmine/jasmine_sprout:10/build:user/release-keys' -Model 'Mi A2' -Characteristics 'nosdcard' -Hardware 'qcom') -ne 'physical-device') {
+    throw 'Physical Android device-kind classification failed.'
+}
+if ((Get-ClipboardDeviceKind -Fingerprint 'unknown' -Model '' -Characteristics '' -Hardware '') -ne 'unknown') {
+    throw 'Unknown device identity must fail closed.'
+}
 $baseObserverArgs = @(New-ClipboardObserverLaunchArguments -Component 'com.example.test/com.example.Observer' -RunId 'run-id' -Mode 'control-match' -ExpectedToken $null)
 if ($baseObserverArgs -contains 'com.chimali.security.extra.EXPECTED_TOKEN') { throw 'Optional observer token must be omitted when absent.' }
 $ownedCleanupArgs = @(New-ClipboardObserverLaunchArguments -Component 'com.example.test/com.example.Observer' -RunId 'run-id' -Mode 'clear-if-owned' -ExpectedToken 'synthetic-control-token')

@@ -1,7 +1,26 @@
 function Get-ClipboardExecutionMode {
     param([bool]$SyntheticInput)
     if ($SyntheticInput) { return 'simulated' }
-    return 'physical-device'
+    return 'device'
+}
+
+function Get-ClipboardDeviceKind {
+    param(
+        [AllowNull()][string]$Fingerprint,
+        [AllowNull()][string]$Model,
+        [AllowNull()][string]$Characteristics,
+        [AllowNull()][string]$Hardware
+    )
+    $identity = @($Fingerprint, $Model, $Characteristics, $Hardware) -join ' '
+    if ($identity -match '(?i)Android ATD|sdk_gphone|generic/sdk|/emulator:|\bemulator\b|\branchu\b|\bgoldfish\b') {
+        return 'emulator'
+    }
+    if ($Fingerprint -match '(?i):user/release-keys$' -and
+        $Model -and $Hardware -and
+        $identity -notmatch '(?i)generic|unknown|sdk|x86_64') {
+        return 'physical-device'
+    }
+    return 'unknown'
 }
 
 function New-ClipboardObserverLaunchArguments {

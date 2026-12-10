@@ -322,7 +322,9 @@ function Get-RecordErrors([string[]]$Cells, [string]$CurrentCandidate, [bool]$Va
                     $errors.Add("declared clipboard controller artifact is missing required schema fields and has unknown provenance: $clean")
                     continue
                 }
-                if ($isClipboardControllerRecord -and $clipboardRecord.executionMode -ne 'physical-device') {
+                $deviceBackedClipboardRecord = $clipboardRecord.executionMode -eq 'physical-device' -or
+                    ($clipboardRecord.executionMode -eq 'device' -and $clipboardRecord.deviceKind -in @('physical-device', 'emulator'))
+                if ($isClipboardControllerRecord -and -not $deviceBackedClipboardRecord) {
                     $errors.Add("clipboard controller artifact is simulated or has unknown provenance and cannot support an accepted device-result record: $clean")
                 }
             }
@@ -497,6 +499,31 @@ try {
     $physicalRecord[9] = '[clipboard-controller] `' + $physicalArtifact + '` (SHA-256 `' + $physicalDigest + '`)'
     if (@(Get-RecordErrors $physicalRecord $syntheticCandidate).Count -gt 0) { throw 'Eligible physical controller evidence was rejected by candidate validation.' }
 
+    $physicalKindArtifact = Join-Path ([IO.Path]::GetTempPath()) "physical-kind-controller-$([guid]::NewGuid().ToString('N')).json"
+    Set-Content -LiteralPath $physicalKindArtifact -Value '{"executionMode":"device","deviceKind":"physical-device","runId":"physical-kind","case":"manual-clear","targetOutcome":{},"observation":{}}' -NoNewline -Encoding utf8
+    $physicalKindRecord = $physicalRecord.Clone()
+    $physicalKindDigest = (Get-FileHash -LiteralPath $physicalKindArtifact -Algorithm SHA256).Hash.ToLowerInvariant()
+    $physicalKindRecord[9] = '[clipboard-controller] `' + $physicalKindArtifact + '` (SHA-256 `' + $physicalKindDigest + '`)'
+    if (@(Get-RecordErrors $physicalKindRecord $syntheticCandidate).Count -gt 0) { throw 'Explicit physical-device controller evidence was rejected by candidate validation.' }
+
+    $emulatorArtifact = Join-Path ([IO.Path]::GetTempPath()) "emulator-controller-$([guid]::NewGuid().ToString('N')).json"
+    Set-Content -LiteralPath $emulatorArtifact -Value '{"executionMode":"device","deviceKind":"emulator","runId":"emulator","case":"manual-clear","targetOutcome":{},"observation":{}}' -NoNewline -Encoding utf8
+    $emulatorRecord = $physicalRecord.Clone()
+    $emulatorDigest = (Get-FileHash -LiteralPath $emulatorArtifact -Algorithm SHA256).Hash.ToLowerInvariant()
+    $emulatorRecord[9] = '[clipboard-controller] `' + $emulatorArtifact + '` (SHA-256 `' + $emulatorDigest + '`)'
+    if (@(Get-RecordErrors $emulatorRecord $syntheticCandidate).Count -gt 0) { throw 'Explicit emulator controller evidence was rejected by candidate validation.' }
+
+    $unknownDeviceArtifact = Join-Path ([IO.Path]::GetTempPath()) "unknown-device-controller-$([guid]::NewGuid().ToString('N')).json"
+    Set-Content -LiteralPath $unknownDeviceArtifact -Value '{"executionMode":"device","deviceKind":"unknown","runId":"unknown","case":"manual-clear","targetOutcome":{},"observation":{}}' -NoNewline -Encoding utf8
+    $unknownDeviceRecord = $physicalRecord.Clone()
+    $unknownDeviceDigest = (Get-FileHash -LiteralPath $unknownDeviceArtifact -Algorithm SHA256).Hash.ToLowerInvariant()
+    $unknownDeviceRecord[9] = '[clipboard-controller] `' + $unknownDeviceArtifact + '` (SHA-256 `' + $unknownDeviceDigest + '`)'
+    $unknownDeviceErrors = @(Get-RecordErrors $unknownDeviceRecord $syntheticCandidate)
+    if (-not ($unknownDeviceErrors -match 'cannot support an accepted device-result record')) {
+        throw 'Unknown device-kind clipboard evidence was not rejected fail-closed.'
+    }
+    $null = $invalidExamples.Add([pscustomobject]@{ Example = 'clipboard device kind unknown'; Rejected = $true; Reason = ($unknownDeviceErrors -join '; ') })
+
     # The validator source contains JSON-key patterns as PowerShell literals, not a
     # clipboard-controller record. Exercise it through candidate record validation.
     $validatorSourceArtifact = Join-Path ([IO.Path]::GetTempPath()) "validator-source-$([guid]::NewGuid().ToString('N')).ps1"
@@ -535,6 +562,9 @@ try {
     if ($unlabeledMalformedArtifact) { Remove-Item -LiteralPath $unlabeledMalformedArtifact -Force -ErrorAction SilentlyContinue }
     if ($validLargeArtifact) { Remove-Item -LiteralPath $validLargeArtifact -Force -ErrorAction SilentlyContinue }
     if ($physicalArtifact) { Remove-Item -LiteralPath $physicalArtifact -Force -ErrorAction SilentlyContinue }
+    if ($physicalKindArtifact) { Remove-Item -LiteralPath $physicalKindArtifact -Force -ErrorAction SilentlyContinue }
+    if ($emulatorArtifact) { Remove-Item -LiteralPath $emulatorArtifact -Force -ErrorAction SilentlyContinue }
+    if ($unknownDeviceArtifact) { Remove-Item -LiteralPath $unknownDeviceArtifact -Force -ErrorAction SilentlyContinue }
     if ($validatorSourceArtifact) { Remove-Item -LiteralPath $validatorSourceArtifact -Force -ErrorAction SilentlyContinue }
 }
 

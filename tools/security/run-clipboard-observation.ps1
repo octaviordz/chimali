@@ -21,6 +21,7 @@ if ($WaitPastScheduledDeadline -and $Case -notin @('process-death', 'process-ter
     throw 'WaitPastScheduledDeadline is valid only for process-death or process-termination cases.'
 }
 $executionMode = Get-ClipboardExecutionMode -SyntheticInput ($null -ne $syntheticScenario)
+$deviceKind = if ($null -ne $syntheticScenario) { 'simulated' } else { 'unknown' }
 
 $ErrorActionPreference = 'Stop'
 $adbPath = if ($null -eq $syntheticScenario) { (Get-Command adb -ErrorAction Stop).Source } else { $null }
@@ -229,6 +230,20 @@ function Wait-TargetBackground {
 try {
     $deviceState = Invoke-AdbProcess -Arguments @('-s', $Serial, 'get-state')
     if ($deviceState.ExitCode -ne 0 -or $deviceState.StdOut.Trim() -ne 'device') { throw 'Device is unavailable.' }
+    if ($null -eq $syntheticScenario) {
+        $deviceProperties = @{}
+        foreach ($property in @('ro.build.fingerprint', 'ro.product.model', 'ro.build.characteristics', 'ro.hardware')) {
+            $value = Invoke-DeviceShell -Command @('getprop', $property)
+            if ($value.ExitCode -ne 0) { throw 'Device identity properties could not be read.' }
+            $deviceProperties[$property] = $value.StdOut.Trim()
+        }
+        $deviceKind = Get-ClipboardDeviceKind `
+            -Fingerprint $deviceProperties['ro.build.fingerprint'] `
+            -Model $deviceProperties['ro.product.model'] `
+            -Characteristics $deviceProperties['ro.build.characteristics'] `
+            -Hardware $deviceProperties['ro.hardware']
+        if ($deviceKind -eq 'unknown') { throw 'Device kind could not be classified from platform identity properties.' }
+    }
     foreach ($package in @($TargetPackage, $TestPackage)) {
         $packagePath = Invoke-DeviceShell -Command @('pm', 'path', $package)
         if ($packagePath.ExitCode -ne 0 -or $packagePath.StdOut -notmatch 'package:') { throw 'Required package is not installed.' }
@@ -674,6 +689,7 @@ try {
     $record = [ordered]@{
         runId = $RunId
         executionMode = $executionMode
+        deviceKind = $deviceKind
         fixtureId = $RunId
         case = $Case
         targetPackage = $TargetPackage
@@ -769,6 +785,7 @@ try {
     $record = [ordered]@{
         runId = $RunId
         executionMode = $executionMode
+        deviceKind = $deviceKind
         fixtureId = $RunId
         case = $Case
         targetPackage = $TargetPackage
