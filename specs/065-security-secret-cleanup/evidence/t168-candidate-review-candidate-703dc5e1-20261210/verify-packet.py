@@ -60,6 +60,11 @@ FOCUSED_REPORT_CASES = {
     "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.transport.BluetoothHidTransportLifecycleTest.xml": (21, ("connection failure state uses a fixed message instead of provider details()", "wallet-fenced cancellation diagnostic omits exception details()", "availability warm-up cancellation is not logged as an ordinary failure()")),
     "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.transport.BluetoothHidTransportRequestLifecycleTest.xml": (53, ("handler failure still erases its admitted request payload()",)),
 }
+BOUND_BLUETOOTH_SOURCE_HASHES = {
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidCallbackCoordinator.kt": "0c72c0e9e6c8648daf5fece98d85208435c83664cce6e6e9544945a70bda91fc",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidDeviceWrapper.kt": "9de69cc7d7c3f6a9cd35b127bae0697a57419449c074109e3a0b343d8f5f7bbe",
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportImpl.kt": "ca80fd7ed6499831a90c44a4c9f50209766db7746fe533bdcfe77784a445e488",
+}
 
 
 def sha(path: pathlib.Path) -> str:
@@ -93,6 +98,13 @@ def main() -> None:
     tree = subprocess.check_output(["git", "-C", str(repo), "rev-parse", f"{commit}^{{tree}}"], text=True).strip()
     if tree != binding["candidate_tree"]:
         fail("candidate Git tree mismatch")
+    for source_path, expected_hash in BOUND_BLUETOOTH_SOURCE_HASHES.items():
+        try:
+            source = subprocess.check_output(["git", "-C", str(repo), "show", f"{commit}:{source_path}"])
+        except subprocess.CalledProcessError:
+            fail(f"candidate Bluetooth source is missing: {source_path}")
+        if hashlib.sha256(source).hexdigest() != expected_hash:
+            fail(f"candidate Bluetooth source hash mismatch: {source_path}")
     manifest = json.loads((ROOT / "candidate-run" / "manifest.json").read_text(encoding="utf-8-sig"))
     if manifest["run_id"] != binding["capture_run_id"] or manifest["git"]["source_commit"] != commit or manifest["git"]["source_tree"] != tree:
         fail("candidate capture identity mismatch")
