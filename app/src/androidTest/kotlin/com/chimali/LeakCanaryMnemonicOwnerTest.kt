@@ -134,8 +134,11 @@ class LeakCanaryMnemonicOwnerTest {
         val heapAuditSession = sessionId?.let { HeapAuditCaptureSession(context, it) }
         val positiveControl = sessionId?.let { "SEC065_POSITIVE_CONTROL_$it" }
         val runSuffix = sessionId ?: UUID.randomUUID().toString()
-        val credentialIdMarker = ByteArray(CredentialId.CREDENTIAL_ID_SIZE_BYTES)
-        "I$runSuffix".toByteArray(StandardCharsets.US_ASCII).copyInto(credentialIdMarker)
+        val credentialIdMarker =
+            "I$runSuffix"
+                .padEnd(CredentialId.CREDENTIAL_ID_SIZE_BYTES, 'X')
+                .take(CredentialId.CREDENTIAL_ID_SIZE_BYTES)
+                .toByteArray(StandardCharsets.US_ASCII)
         val credentialDescriptor =
             PublicKeyCredentialDescriptor.create(id = CredentialId.fromByteArray(credentialIdMarker))
         heapAuditPositiveControl = positiveControl
