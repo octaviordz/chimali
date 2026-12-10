@@ -34,14 +34,17 @@
   "reviewer_cells": "blank; candidate-specific disposition pending",
   "clipboard_process_termination_evidence_manifest_sha256": "e054cb5176307aa18de39a541951e1cd64bebbb2d65f42b7f32e9cd24e0ca1e4",
   "candidate_source_inventory_sha256": "575485c55ad8f7d412ff5bb93d92bda54bc8d75e01bb8761140da8729dfb013c",
-  "candidate_source_inventory_summary_sha256": "04e974dc6c16086d57cf629ce283d39463174625f4bcc38f1ffc1eaf1082fedf",
+  "candidate_source_inventory_summary_sha256": "22adf2677fd32b1d44c1244bd00c41b6870322ba205384d0a463eb073db576ca",
   "candidate_source_inventory_counts": {
     "candidate_files": 747,
     "active_usages": 630,
     "removed_paths": 7,
     "removed_usage_records": 7,
     "new_or_unmapped_files": 24,
+    "candidate_addition_rows_with_proposed_owner_mappings": 23,
+    "candidate_addition_rows_with_proposed_no_use_disposition": 1,
+    "candidate_addition_rows_with_direct_capture_reports": 14,
     "rebound_changed_hashes": 115
   },
-  "source_inventory_review_template_sha256": "3186e7e3d4a69448e7b9163c07e49f408509fca0ba26a9c686c47a72b749315a"
+  "source_inventory_review_template_sha256": "88d7f4a20f789134eefeffa5b12bdf80b7a7246db64e30866aedfc7c70fbd354"
 }

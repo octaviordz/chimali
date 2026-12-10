@@ -13,12 +13,14 @@ import sys
 
 COMMIT = "703dc5e15aa780c0badae3d9ca947f819b348b07"
 TREE = "d0b8bf74853fafe0738914872dfbd56e637161af"
+PRIOR_T121_INVENTORY = "specs/065-security-secret-cleanup/evidence/candidate-e703-t121-inventory-refresh-20261128/source-inventory.json"
 
 
 ROOT = pathlib.Path(__file__).resolve().parent
 INVENTORY = ROOT / "candidate-source-inventory.json"
 SUMMARY = ROOT / "source-inventory-refresh-summary.json"
 REVIEW_TEMPLATE = ROOT / "source-inventory-review-template.csv"
+OWNER_TEMPLATE = ROOT / "review-response-template.csv"
 
 
 def candidate_source_like_paths(repo: pathlib.Path) -> set[str]:
@@ -91,6 +93,11 @@ def main() -> int:
         errors.append("proto schema-vs-runtime limitation missing")
     with REVIEW_TEMPLATE.open(newline="", encoding="utf-8-sig") as stream:
         review_rows = list(csv.DictReader(stream))
+    with OWNER_TEMPLATE.open(newline="", encoding="utf-8-sig") as stream:
+        owner_rows = list(csv.DictReader(stream))
+    owner_ids = {r["usage_id"] for r in owner_rows}
+    capture_manifest = json.loads((ROOT / "candidate-run" / "manifest.json").read_text(encoding="utf-8-sig"))
+    capture_artifacts = {item["path"]: item["sha256"] for item in capture_manifest.get("artifacts", [])}
     expected_unmapped = {f["path"] for f in files if f.get("candidate_reconciliation_status") == "NewSinceHistoricalInventory;OwnerMappingRequired"}
     if {r.get("source_path") for r in review_rows} != expected_unmapped:
         errors.append("source-inventory review template does not cover exact unmapped additions")
@@ -99,6 +106,31 @@ def main() -> int:
             errors.append(f"source-inventory review row identity mismatch: {row.get('source_path')}")
         if any(row.get(key) for key in ("reviewer_disposition", "reviewer_usage_mapping", "reviewer_rationale")):
             errors.append(f"source-inventory reviewer cells must remain blank: {row.get('source_path')}")
+        proposed = {value for value in row.get("proposed_owner_usage_ids", "").split(";") if value}
+        if proposed - owner_ids:
+            errors.append(f"proposed owner IDs absent from candidate review: {row.get('source_path')}")
+        report_paths = [value for value in row.get("candidate_report_paths", "").split(";") if value]
+        report_hashes = [value for value in row.get("candidate_report_sha256", "").split(";") if value]
+        if len(report_paths) != len(report_hashes):
+            errors.append(f"candidate report path/hash list lengths differ: {row.get('source_path')}")
+        for rel, expected in zip(report_paths, report_hashes):
+            report = ROOT / pathlib.PurePosixPath(rel)
+            if not report.is_file() or hashlib.sha256(report.read_bytes()).hexdigest() != expected:
+                errors.append(f"candidate report missing or hash mismatch: {rel}")
+            manifest_path = rel.removeprefix("candidate-run/")
+            if capture_artifacts.get(manifest_path) != expected:
+                errors.append(f"candidate report is not bound by the capture manifest: {rel}")
+        if not row.get("mapping_basis") or not row.get("candidate_report_status"):
+            errors.append(f"inventory addition lacks mapping/report status: {row.get('source_path')}")
+        if row.get("current_disposition") != "Open" or row.get("proposed_file_disposition") not in ("Open", "Assessed-no-relevant-usage"):
+            errors.append(f"inventory addition was auto-dispositioned: {row.get('source_path')}")
+        if row.get("proposed_file_disposition") == "Assessed-no-relevant-usage":
+            if row.get("source_path") != "app/src/androidTest/kotlin/com/chimali/coverage/RoutineCoverageExcluded.kt":
+                errors.append(f"unrecognized proposed no-use disposition: {row.get('source_path')}")
+            prior = json.loads(subprocess.check_output(["git", "-C", str(repo), "show", f"{COMMIT}:{PRIOR_T121_INVENTORY}"], text=True))
+            prior_file = next((f for f in prior.get("files", []) if f.get("path") == row["source_path"]), None)
+            if not prior_file or prior_file.get("sha256") != row.get("source_sha256") or prior_file.get("disposition") != "Assessed-no-relevant-usage":
+                errors.append(f"proposed no-use basis is not bound to an identical T121 reviewed source: {row.get('source_path')}")
     for record in files:
         if len(record.get("sha256", "")) != 64:
             errors.append(f"invalid SHA-256: {record.get('path')}")
@@ -130,6 +162,14 @@ def main() -> int:
                 errors.append(f"source hash mismatch: {record['path']}")
     if summary.get("candidate_files") != len(files) or summary.get("active_usages") != len(inv.get("usages", [])):
         errors.append("refresh summary counts differ from candidate inventory")
+    expected_summary_counts = {
+        "candidate_addition_rows_with_proposed_owner_mappings": sum(bool(r.get("proposed_owner_usage_ids")) for r in review_rows),
+        "candidate_addition_rows_with_proposed_no_use_disposition": sum(r.get("proposed_file_disposition") == "Assessed-no-relevant-usage" for r in review_rows),
+        "candidate_addition_rows_with_direct_capture_reports": sum(bool(r.get("candidate_report_paths")) for r in review_rows),
+    }
+    for key, expected in expected_summary_counts.items():
+        if summary.get(key) != expected:
+            errors.append(f"refresh summary count differs from review template: {key}")
     print(f"candidate={COMMIT} tree={tree} files={len(files)} active_usages={len(inv.get('usages', []))} removed={len(inv.get('candidate_removed_paths', []))} unmapped={len(review_rows)} errors={len(errors)}")
     for error in errors:
         print(error, file=sys.stderr)

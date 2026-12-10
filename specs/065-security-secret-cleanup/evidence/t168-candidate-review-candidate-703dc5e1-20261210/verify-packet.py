@@ -69,7 +69,7 @@ def main() -> None:
     if sha(inventory_review_template) != binding.get("source_inventory_review_template_sha256"):
         fail("source inventory review template digest mismatch")
     inventory_counts = json.loads(inventory_summary.read_text(encoding="utf-8"))
-    expected_counts = {key: inventory_counts[key] for key in ("candidate_files", "active_usages", "removed_paths", "removed_usage_records", "new_or_unmapped_files", "rebound_changed_hashes")}
+    expected_counts = {key: inventory_counts[key] for key in ("candidate_files", "active_usages", "removed_paths", "removed_usage_records", "new_or_unmapped_files", "candidate_addition_rows_with_proposed_owner_mappings", "candidate_addition_rows_with_proposed_no_use_disposition", "candidate_addition_rows_with_direct_capture_reports", "rebound_changed_hashes")}
     if binding.get("candidate_source_inventory_counts") != expected_counts:
         fail("candidate source inventory counts do not match the bound summary")
     inventory_verification = subprocess.run(
