@@ -3,11 +3,28 @@ import csv
 import hashlib
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
 
 ROOT = pathlib.Path(__file__).resolve().parent
+FOCUSED_REPORT_REFERENCES = {
+    "U-VAULT-ITEM-MUTABLE-OWNER-001": {
+        "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultViewModelTest.xml": "025925df13aa361c58c90c66af254a252ba8076a1be260ce68943cf2a8e66086",
+        "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultRepositoryImplIntegrationTest.xml": "99b40544721dde0bbc82a3e69c064ab784515b86ed675cd518c6bda08e43027d",
+    },
+    "U-VAULT-REPOSITORY-READ-OWNER-001": {
+        "reports/tests/feature/vault/build/test-results/testDebugUnitTest/TEST-com.chimali.feature.vault.internal.VaultRepositoryImplIntegrationTest.xml": "99b40544721dde0bbc82a3e69c064ab784515b86ed675cd518c6bda08e43027d",
+    },
+    "U-FIDO-HMAC-PROCESSOR-OWNER-001": {
+        "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.crypto.CredentialBoundHmacDeriverZeroingTest.xml": "cf399ce36657935ac285c962de1b3024f3a2b6ac6f988629cdbb1e04ee309d48",
+        "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest.xml": "d50ec53493dc568631a0a42ba9e6a365df6bec83d964f4475f10e1876eee622c",
+    },
+    "U-FIDO-ASSERTION-OBJECT-001": {
+        "reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.usecase.GetAssertionSignedAuthenticatorDataTest.xml": "d50ec53493dc568631a0a42ba9e6a365df6bec83d964f4475f10e1876eee622c",
+    },
+}
 
 
 def sha(path: pathlib.Path) -> str:
@@ -46,6 +63,7 @@ def main() -> None:
         fail("candidate capture identity mismatch")
     if sha(ROOT / "candidate-run" / "manifest.json") != binding["capture_manifest_sha256"]:
         fail("capture manifest digest mismatch")
+    capture_artifacts = {item["path"]: item["sha256"] for item in manifest.get("artifacts", [])}
     decision = json.loads((ROOT / "assessment" / "decision.json").read_text(encoding="utf-8-sig"))
     if decision["run_id"] != binding["capture_run_id"] or decision["decision_type"] != "TransformedTargetComparisonOnly":
         fail("assessment identity mismatch")
@@ -94,6 +112,17 @@ def main() -> None:
             for field in ("reviewer_assertion_adequacy", "reviewer_runtime_applicability_and_evidence", "reviewer_heap_applicability_and_evidence", "reviewer_disposition", "reviewer_rationale", "reviewer_carry_forward_decision"):
                 if row.get(field, ""):
                     fail(f"reviewer field must remain blank before review: {name}/{field}")
+            if name == "review-response-template.csv" and row.get("usage_id") in FOCUSED_REPORT_REFERENCES:
+                expected_reports = FOCUSED_REPORT_REFERENCES[row["usage_id"]]
+                cited_reports = {}
+                for match in re.finditer(r"candidate-run/(reports/[^; ]+) \[sha256=([0-9a-f]{64})\]", row.get("exact_candidate_evidence_paths", "")):
+                    cited_reports[match.group(1)] = match.group(2)
+                if cited_reports != expected_reports:
+                    fail(f"focused evidence references differ from expected candidate reports: {row['usage_id']}")
+                for report_path, digest in expected_reports.items():
+                    report = ROOT / "candidate-run" / pathlib.PurePosixPath(report_path)
+                    if not report.is_file() or sha(report) != digest or capture_artifacts.get(report_path) != digest:
+                        fail(f"focused report missing or not capture-bound: {row['usage_id']}/{report_path}")
     print(f"PASS: {checked} checksummed files; candidate, run, assessment, target, removal proof, candidate inventory, and blank review templates are bound.")
 
 
