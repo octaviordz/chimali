@@ -42,7 +42,7 @@ class AssertionObject(
 ) {
     // Keep only the response identifier's erasable bytes, not the descriptor's immutable
     // Base64URL CredentialId string, for the lifetime of the assertion.
-    private var credentialIdOwner: ByteArray? = credential?.id?.toByteArray()
+    private var credentialIdOwner: ByteArray? = null
     private var authDataOwner: ByteArray = authData
     private var signatureOwner: ByteArray = signature
     private var userOwner: PublicKeyCredentialUserEntity? = user
@@ -114,10 +114,27 @@ class AssertionObject(
     }
 
     init {
-        require(authData.size >= MIN_AUTH_DATA_SIZE) {
-            "authData must be at least 37 bytes (rpIdHash+flags+counter), got ${authData.size}"
+        var initialized = false
+        try {
+            require(authData.size >= MIN_AUTH_DATA_SIZE) {
+                "authData must be at least 37 bytes (rpIdHash+flags+counter), got ${authData.size}"
+            }
+            require(signature.isNotEmpty()) { "signature cannot be empty" }
+
+            // Decode only after validation: if construction fails, no credential-ID
+            // buffer should have been allocated before this instance can own cleanup.
+            credentialIdOwner = credential?.id?.toByteArray()
+            initialized = true
+        } finally {
+            if (!initialized) {
+                credentialIdOwner?.fill(0)
+                credentialIdOwner = null
+                authDataOwner.fill(0)
+                signatureOwner.fill(0)
+                userOwner?.eraseSensitiveText()
+                userOwner = null
+            }
         }
-        require(signature.isNotEmpty()) { "signature cannot be empty" }
     }
 
     /** Extracts the sign-count from bytes 33–36 (big-endian uint32) of authData. */

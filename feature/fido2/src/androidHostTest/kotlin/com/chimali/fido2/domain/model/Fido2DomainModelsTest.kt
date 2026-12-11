@@ -412,22 +412,40 @@ class Fido2DomainModelsTest {
         assertFalse(customAssertion == nullRef)
         assertFalse(customAssertion == otherTypeObj)
 
+        val rejectedCredential = PublicKeyCredentialDescriptor.create(id = credId)
+        val shortAuthData = ByteArray(36) { 0x5A }
+        val rejectedSignature = ByteArray(64) { 0x6B }
+        val rejectedUser =
+            PublicKeyCredentialUserEntity(
+                id = UserId.fromByteArray("rejected-user-id".encodeToByteArray()),
+                name = "rejected-user-name",
+                displayName = "rejected-user-display",
+                icon = null,
+            )
         assertFailsWith<IllegalArgumentException> {
             AssertionObject(
-                credential = null,
-                authData = ByteArray(36), // < 37 bytes
-                signature = customSignature,
+                credential = rejectedCredential,
+                authData = shortAuthData, // < 37 bytes
+                signature = rejectedSignature,
+                user = rejectedUser,
+            )
+        }
+        assertTrue(shortAuthData.all { it == 0.toByte() })
+        assertTrue(rejectedSignature.all { it == 0.toByte() })
+        assertTrue(rejectedUser.name.all { it == '\u0000' })
+        assertTrue(rejectedUser.displayName.all { it == '\u0000' })
+
+        val validAuthData = customAuthData.copyOf()
+        val emptySignature = ByteArray(0)
+        assertFailsWith<IllegalArgumentException> {
+            AssertionObject(
+                credential = rejectedCredential,
+                authData = validAuthData,
+                signature = emptySignature, // empty signature
                 user = null,
             )
         }
-        assertFailsWith<IllegalArgumentException> {
-            AssertionObject(
-                credential = null,
-                authData = customAuthData,
-                signature = ByteArray(0), // empty signature
-                user = null,
-            )
-        }
+        assertTrue(validAuthData.all { it == 0.toByte() })
     }
 
     @Test
