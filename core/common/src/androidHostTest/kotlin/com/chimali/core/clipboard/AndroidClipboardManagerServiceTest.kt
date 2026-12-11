@@ -121,6 +121,30 @@ class AndroidClipboardManagerServiceTest {
         }
 
     @Test
+    fun `missing sensitive flag is unconfirmed while token-owned cleanup remains scheduled`() =
+        runTest(testDispatcher) {
+            every { clipboardManager.setPrimaryClip(any()) } just Runs
+            every { clipboardManager.clearPrimaryClip() } just Runs
+            every { anyConstructed<PersistableBundle>().getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) } returns false
+
+            val receipt = service.copySensitiveData(TEST_LABEL, TEST_SENSITIVE_DATA.toCharArray()).getOrThrow()
+            runCurrent()
+
+            assertEquals(PublicationStatus.Unconfirmed, receipt.publication)
+            assertEquals(CleanupOutcome.Pending, service.cleanupStatuses.value[receipt.generation]?.outcome)
+            assertEquals(1, writtenOwnershipTokens.size)
+
+            advanceTimeBy(CLIPBOARD_CLEANUP_DELAY_MS)
+            runCurrent()
+
+            verify(exactly = 1) { clipboardManager.clearPrimaryClip() }
+            assertEquals(
+                CleanupOutcome.ClearRequestSubmitted,
+                service.cleanupStatuses.value[receipt.generation]?.outcome,
+            )
+        }
+
+    @Test
     fun `caller supplied label is replaced with fixed non-identifying clipboard label`() =
         runTest(testDispatcher) {
             every { clipboardManager.setPrimaryClip(any()) } just Runs

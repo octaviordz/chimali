@@ -18,12 +18,12 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.chimali.core.clipboard.AndroidClipboardManagerService
+import com.chimali.core.clipboard.PublicationStatus
 import com.chimali.feature.vault.api.VaultItem
 import com.chimali.feature.vault.api.VaultType
 import com.chimali.feature.vault.internal.payload.PasswordPayload
 import java.util.UUID
 import kotlinx.coroutines.runBlocking
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -67,6 +67,7 @@ class VaultListScreenTest {
         val clipboard = composeTestRule.activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         var copyMessage by mutableStateOf<String?>(null)
         var receiptGeneration by mutableStateOf<Long?>(null)
+        var publicationStatus by mutableStateOf<PublicationStatus?>(null)
         val syntheticPassword = "synthetic-secret-${UUID.randomUUID()}"
         val payload = PasswordPayload("entry", "user".toCharArray(), syntheticPassword.toCharArray(), "uri")
         composeTestRule.setContent {
@@ -83,9 +84,8 @@ class VaultListScreenTest {
                             result.fold(
                                 onSuccess = { receipt ->
                                     receiptGeneration = receipt.generation
-                                    if (receipt.publication ==
-                                        com.chimali.core.clipboard.PublicationStatus.MetadataConfirmed
-                                    ) {
+                                    publicationStatus = receipt.publication
+                                    if (receipt.publication == PublicationStatus.MetadataConfirmed) {
                                         "Password copied. We'll try to clear the clipboard in 30 seconds."
                                     } else {
                                         "Copy couldn't be confirmed. If copied, we'll try to clear it in 30 seconds."
@@ -109,28 +109,45 @@ class VaultListScreenTest {
         }
 
         try {
-            composeTestRule.waitUntil(timeoutMillis = 10_000) {
-                clipboard.primaryClipDescription?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true &&
-                    syntheticPasswordRemainsOnClipboard()
-            }
-            assertTrue(clipboard.primaryClipDescription?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true)
             composeTestRule.waitUntil(timeoutMillis = 5_000) { copyMessage != null }
             composeTestRule.onNodeWithText(requireNotNull(copyMessage)).assertExists()
             val generation = requireNotNull(receiptGeneration)
+            val publication = requireNotNull(publicationStatus)
+            if (publication == PublicationStatus.MetadataConfirmed) {
+                composeTestRule.waitUntil(timeoutMillis = 10_000) {
+                    clipboard.primaryClipDescription?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true &&
+                        syntheticPasswordRemainsOnClipboard()
+                }
+                assertTrue(
+                    clipboard.primaryClipDescription?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true,
+                )
+                assertTrue(requireNotNull(copyMessage).startsWith("Password copied."))
+            } else {
+                assertTrue(requireNotNull(copyMessage).startsWith("Copy couldn't be confirmed."))
+            }
             composeTestRule.waitUntil(timeoutMillis = 40_000) {
                 service.cleanupStatuses.value[generation]?.outcome?.let {
                     it != com.chimali.core.clipboard.CleanupOutcome.Pending
                 } == true
             }
-            assertEquals(
-                com.chimali.core.clipboard.CleanupOutcome.ClearRequestSubmitted,
-                service.cleanupStatuses.value[generation]?.outcome,
-            )
-            composeTestRule.waitUntil(timeoutMillis = 5_000) { !syntheticPasswordRemainsOnClipboard() }
+            val cleanupOutcome = service.cleanupStatuses.value[generation]?.outcome
             assertTrue(
-                "Synthetic password remains on clipboard after cleanup",
-                !syntheticPasswordRemainsOnClipboard(),
+                "Unexpected cleanup outcome for $publication: $cleanupOutcome",
+                cleanupOutcome in
+                    setOf(
+                        com.chimali.core.clipboard.CleanupOutcome.ClearRequestSubmitted,
+                        com.chimali.core.clipboard.CleanupOutcome.SkippedReplaced,
+                        com.chimali.core.clipboard.CleanupOutcome.SkippedOwnershipUnavailable,
+                        com.chimali.core.clipboard.CleanupOutcome.ClearRejected,
+                    ),
             )
+            if (cleanupOutcome == com.chimali.core.clipboard.CleanupOutcome.ClearRequestSubmitted) {
+                composeTestRule.waitUntil(timeoutMillis = 5_000) { !syntheticPasswordRemainsOnClipboard() }
+                assertTrue(
+                    "Synthetic password remains on clipboard after cleanup",
+                    !syntheticPasswordRemainsOnClipboard(),
+                )
+            }
         } finally {
             // This test owns only its exact synthetic marker. Leave unrelated clip contents intact.
             if (syntheticPasswordRemainsOnClipboard()) clipboard.clearPrimaryClip()

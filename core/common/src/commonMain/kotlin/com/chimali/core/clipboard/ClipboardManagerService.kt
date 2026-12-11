@@ -12,6 +12,7 @@ data class ClipboardCopyReceipt(
     val publication: PublicationStatus,
 )
 
+/** MetadataConfirmed means both the ownership token and Android sensitive flag were read back. */
 enum class PublicationStatus { MetadataConfirmed, Unconfirmed }
 
 /** Sanitized lifecycle state. It must never contain copied text, labels or raw exceptions. */

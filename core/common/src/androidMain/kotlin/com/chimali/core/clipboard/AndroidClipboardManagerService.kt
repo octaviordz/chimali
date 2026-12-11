@@ -27,12 +27,13 @@ private const val OWNERSHIP_TOKEN_KEY = "com.chimali.clipboard.OWNERSHIP_TOKEN"
 private const val SENSITIVE_KEY = ClipDescription.EXTRA_IS_SENSITIVE
 private const val SAFE_CLIP_LABEL = "Password"
 
-private sealed interface OwnershipTokenRead {
+private sealed interface ClipboardMetadataRead {
     data class Readable(
-        val token: String?,
-    ) : OwnershipTokenRead
+        val ownershipToken: String?,
+        val isSensitive: Boolean,
+    ) : ClipboardMetadataRead
 
-    data object Unavailable : OwnershipTokenRead
+    data object Unavailable : ClipboardMetadataRead
 }
 
 @Single(binds = [ClipboardManagerService::class])
@@ -108,7 +109,9 @@ class AndroidClipboardManagerService(
                 val dueAt = copiedAt + CLIPBOARD_CLEANUP_DELAY_MS
                 val confirmed =
                     try {
-                        (readOwnershipToken(clipboard) as? OwnershipTokenRead.Readable)?.token == token
+                        (readClipboardMetadata(clipboard) as? ClipboardMetadataRead.Readable)?.let {
+                            it.ownershipToken == token && it.isSensitive
+                        } == true
                     } catch (cancellation: CancellationException) {
                         tokens[generation] = token
                         lastPublication[generation] = PublicationStatus.Unconfirmed
@@ -178,15 +181,15 @@ class AndroidClipboardManagerService(
         if (tokens[generation] != token) return@withLock
         val clipboard = manager
         val callbackElapsedMs = SystemClock.elapsedRealtime()
-        val ownership = readOwnershipToken(clipboard)
+        val ownership = readClipboardMetadata(clipboard)
         val ownershipCheckElapsedMs = SystemClock.elapsedRealtime()
         var clearAttemptElapsedMs: Long? = null
         val outcome =
             when (ownership) {
-                OwnershipTokenRead.Unavailable -> CleanupOutcome.SkippedOwnershipUnavailable
-                is OwnershipTokenRead.Readable ->
+                ClipboardMetadataRead.Unavailable -> CleanupOutcome.SkippedOwnershipUnavailable
+                is ClipboardMetadataRead.Readable ->
                     when {
-                        ownership.token == null || ownership.token != token -> CleanupOutcome.SkippedReplaced
+                        ownership.ownershipToken != token -> CleanupOutcome.SkippedReplaced
                         else ->
                             try {
                                 clearAttemptElapsedMs = SystemClock.elapsedRealtime()
@@ -257,22 +260,26 @@ class AndroidClipboardManagerService(
             }
         }
 
-    private fun readOwnershipToken(clipboard: ClipboardManager?): OwnershipTokenRead =
+    private fun readClipboardMetadata(clipboard: ClipboardManager?): ClipboardMetadataRead =
         try {
             if (clipboard == null) {
-                OwnershipTokenRead.Unavailable
+                ClipboardMetadataRead.Unavailable
             } else {
                 val description = clipboard.primaryClipDescription
                 if (description == null) {
-                    OwnershipTokenRead.Unavailable
+                    ClipboardMetadataRead.Unavailable
                 } else {
-                    OwnershipTokenRead.Readable(description.extras?.getString(OWNERSHIP_TOKEN_KEY))
+                    val extras = description.extras
+                    ClipboardMetadataRead.Readable(
+                        ownershipToken = extras?.getString(OWNERSHIP_TOKEN_KEY),
+                        isSensitive = extras?.getBoolean(SENSITIVE_KEY) == true,
+                    )
                 }
             }
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (_: Exception) {
-            OwnershipTokenRead.Unavailable
+            ClipboardMetadataRead.Unavailable
         }
 
     override fun acknowledge(generation: Long) = releaseTerminal(generation)
