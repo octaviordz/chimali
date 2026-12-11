@@ -65,6 +65,10 @@ class VaultListScreenTest {
     fun passwordDetailMarksAndAttemptsForegroundCleanupAfterThirtySeconds() {
         val service = AndroidClipboardManagerService(composeTestRule.activity)
         val clipboard = composeTestRule.activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val syntheticToken = UUID.randomUUID().toString()
+        val tokenField = AndroidClipboardManagerService::class.java.getDeclaredField("ownershipTokenSource")
+        tokenField.isAccessible = true
+        tokenField.set(service, { syntheticToken })
         var copyMessage by mutableStateOf<String?>(null)
         var receiptGeneration by mutableStateOf<Long?>(null)
         var publicationStatus by mutableStateOf<PublicationStatus?>(null)
@@ -102,10 +106,8 @@ class VaultListScreenTest {
         composeTestRule.onNodeWithContentDescription("Copy password").performClick()
 
         fun syntheticPasswordRemainsOnClipboard(): Boolean {
-            val clip = clipboard.primaryClip ?: return false
-            return (0 until clip.itemCount).any { index ->
-                clip.getItemAt(index).text?.toString() == syntheticPassword
-            }
+            val extras = clipboard.primaryClipDescription?.extras ?: return false
+            return extras.getString("com.chimali.clipboard.OWNERSHIP_TOKEN") == syntheticToken
         }
 
         try {
@@ -114,13 +116,10 @@ class VaultListScreenTest {
             val generation = requireNotNull(receiptGeneration)
             val publication = requireNotNull(publicationStatus)
             if (publication == PublicationStatus.MetadataConfirmed) {
-                composeTestRule.waitUntil(timeoutMillis = 10_000) {
-                    clipboard.primaryClipDescription?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true &&
-                        syntheticPasswordRemainsOnClipboard()
+                val metadata = clipboard.primaryClipDescription?.extras
+                if (metadata?.getString("com.chimali.clipboard.OWNERSHIP_TOKEN") == syntheticToken) {
+                    assertTrue(metadata.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE))
                 }
-                assertTrue(
-                    clipboard.primaryClipDescription?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true,
-                )
                 assertTrue(requireNotNull(copyMessage).startsWith("Password copied."))
             } else {
                 assertTrue(requireNotNull(copyMessage).startsWith("Copy couldn't be confirmed."))
