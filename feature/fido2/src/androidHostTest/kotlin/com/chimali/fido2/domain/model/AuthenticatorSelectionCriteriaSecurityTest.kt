@@ -26,16 +26,22 @@ class AuthenticatorSelectionCriteriaSecurityTest {
     }
 
     @Test
-    fun `diagnostic summary does not traverse or expose credential identifiers`() {
+    fun `selection criteria does not retain or expose an allow credential list`() {
         val identifierBytes = ByteArray(32) { (it + 1).toByte() }
         try {
             val encodedIdentifier = Base64.getUrlEncoder().withoutPadding().encodeToString(identifierBytes)
             val descriptor = PublicKeyCredentialDescriptor.create(id = CredentialId.fromByteArray(identifierBytes))
-            val criteria = AuthenticatorSelectionCriteria.create(allowCredentials = listOf(descriptor))
+            val criteria = AuthenticatorSelectionCriteria.create()
 
+            assertFalse(
+                AuthenticatorSelectionCriteria::class.java.declaredFields.any { it.name == "allowCredentials" },
+            )
+            assertFalse(
+                AuthenticatorSelectionCriteria::class.java.declaredMethods.any { it.name == "getAllowCredentials" },
+            )
             assertFalse(encodedIdentifier in criteria.toString())
             assertFalse(encodedIdentifier in criteria.getDescription())
-            assertTrue("Allow Credentials: 1 items" in criteria.toString())
+            assertFalse(encodedIdentifier in descriptor.toString())
         } finally {
             identifierBytes.fill(0)
         }
@@ -52,24 +58,6 @@ class AuthenticatorSelectionCriteriaSecurityTest {
         }
         assertFailsWith<IllegalArgumentException> {
             AuthenticatorSelectionCriteria.create(timeoutSeconds = 301)
-        }
-    }
-
-    @Test
-    fun `allow credential list enforces maximum without rendering descriptor contents`() {
-        val identifierBytes = ByteArray(16) { (it + 17).toByte() }
-        try {
-            val descriptor = PublicKeyCredentialDescriptor.create(id = CredentialId.fromByteArray(identifierBytes))
-            val maxListCriteria =
-                AuthenticatorSelectionCriteria.create(
-                    allowCredentials = List(32) { descriptor },
-                )
-            assertEquals(32, maxListCriteria.allowCredentials?.size)
-            assertFailsWith<IllegalArgumentException> {
-                AuthenticatorSelectionCriteria.create(allowCredentials = List(33) { descriptor })
-            }
-        } finally {
-            identifierBytes.fill(0)
         }
     }
 

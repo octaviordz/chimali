@@ -4,14 +4,14 @@ import com.chimali.core.common.annotation.Req
 
 /**
  * Domain model representing AuthenticatorSelectionCriteria.
- * This specifies criteria for selecting authenticators.
+ * This specifies authenticator policy only. Credential filters stay on their request owner
+ * and are not retained by this selection-policy object.
  */
 data class AuthenticatorSelectionCriteria(
     val authenticatorAttachment: AuthenticatorAttachment?,
     val requireResidentKey: ResidentKeyRequirement?,
     val userVerification: UserVerificationRequirement?,
     val timeoutSeconds: Long?,
-    val allowCredentials: List<PublicKeyCredentialDescriptor>?,
 ) {
     init {
         validate()
@@ -54,10 +54,6 @@ data class AuthenticatorSelectionCriteria(
             parts.add("Timeout: ${timeout}s")
         }
 
-        allowCredentials?.let { credentials ->
-            parts.add("Allow Credentials: ${credentials.size} items")
-        }
-
         return if (parts.isNotEmpty()) parts.joinToString(", ") else "No specific criteria"
     }
 
@@ -68,7 +64,6 @@ data class AuthenticatorSelectionCriteria(
     companion object {
         private const val MAX_TIMEOUT_SECONDS = 300
         private const val DEFAULT_TIMEOUT_SECONDS = 300L
-        private const val MAX_ALLOW_CREDENTIALS = 32
 
         /**
          * Creates a new AuthenticatorSelectionCriteria with validation.
@@ -78,14 +73,12 @@ data class AuthenticatorSelectionCriteria(
             requireResidentKey: ResidentKeyRequirement? = null,
             userVerification: UserVerificationRequirement? = null,
             timeoutSeconds: Long? = null,
-            allowCredentials: List<PublicKeyCredentialDescriptor>? = null,
         ): AuthenticatorSelectionCriteria =
             AuthenticatorSelectionCriteria(
                 authenticatorAttachment = authenticatorAttachment,
                 requireResidentKey = requireResidentKey,
                 userVerification = userVerification,
                 timeoutSeconds = timeoutSeconds,
-                allowCredentials = allowCredentials,
             )
     }
 
@@ -98,16 +91,6 @@ data class AuthenticatorSelectionCriteria(
         timeoutSeconds?.let { timeout ->
             require(timeout > 0) { "Timeout must be positive" }
             require(timeout <= MAX_TIMEOUT_SECONDS) { "Timeout cannot exceed 5 minutes (${MAX_TIMEOUT_SECONDS}s)" }
-        }
-
-        // Validate credential list if present
-        allowCredentials?.let { allowList ->
-            require(allowList.size <= MAX_ALLOW_CREDENTIALS) {
-                "Allow credentials list cannot exceed $MAX_ALLOW_CREDENTIALS items"
-            }
-            allowList.forEach { descriptor ->
-                descriptor.validate()
-            }
         }
     }
 

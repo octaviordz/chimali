@@ -19,17 +19,12 @@ class Fido2DomainModelsTest {
 
     @Test
     fun `authenticatorSelectionCriteria property contracts and helpers`() {
-        val credDescriptor =
-            PublicKeyCredentialDescriptor.create(
-                id = CredentialId.fromByteArray(ByteArray(16) { it.toByte() }),
-            )
         val criteria =
             AuthenticatorSelectionCriteria.create(
                 authenticatorAttachment = AuthenticatorAttachment.CROSS_PLATFORM,
                 requireResidentKey = ResidentKeyRequirement.REQUIRED,
                 userVerification = UserVerificationRequirement.REQUIRED,
                 timeoutSeconds = 60L,
-                allowCredentials = listOf(credDescriptor),
             )
 
         assertTrue(criteria.allowsCrossPlatform())
@@ -40,7 +35,7 @@ class Fido2DomainModelsTest {
         assertTrue(description.contains("cross_platform"))
         assertTrue(description.contains("required"))
         assertTrue(description.contains("60s"))
-        assertTrue(description.contains("1 items"))
+        assertFalse(description.contains("allow credentials", ignoreCase = true))
 
         val emptyCriteria = AuthenticatorSelectionCriteria.create()
         assertFalse(emptyCriteria.allowsCrossPlatform())
@@ -65,16 +60,6 @@ class Fido2DomainModelsTest {
         }
         assertFailsWith<IllegalArgumentException> {
             AuthenticatorSelectionCriteria.create(timeoutSeconds = 301L)
-        }
-
-        val oversizedList =
-            List(33) {
-                PublicKeyCredentialDescriptor.create(
-                    id = CredentialId.fromByteArray(ByteArray(16) { byteIdx -> (byteIdx + it).toByte() }),
-                )
-            }
-        assertFailsWith<IllegalArgumentException> {
-            AuthenticatorSelectionCriteria.create(allowCredentials = oversizedList)
         }
     }
 
