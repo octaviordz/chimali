@@ -44,6 +44,18 @@ public final class ClipboardObserverActivity extends Activity {
     private final AtomicBoolean resultWritten = new AtomicBoolean(false);
     private final ExecutorService observerExecutor = Executors.newSingleThreadExecutor();
 
+    private static final class ClipboardSnapshot {
+        final String classification;
+        final Boolean sensitiveFlag;
+        final String ownershipToken;
+
+        ClipboardSnapshot(String classification, Boolean sensitiveFlag, String ownershipToken) {
+            this.classification = classification;
+            this.sensitiveFlag = sensitiveFlag;
+            this.ownershipToken = ownershipToken;
+        }
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -104,29 +116,31 @@ public final class ClipboardObserverActivity extends Activity {
     private String observe(String runId, String mode, String expectedToken, boolean windowFocused) {
         String expected = expectedToken == null ? readExpectedToken() : expectedToken;
         ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-        String controlResult = "not-run";
+        ClipboardSnapshot controlSnapshot = null;
         if (MODE_CONTROL_MATCH.equals(mode) || MODE_CONTROL_MISMATCH.equals(mode)) {
-            controlResult = runCapabilityControl(clipboard, expected, mode);
+            controlSnapshot = runCapabilityControl(clipboard, expected, mode);
         }
-        String classification = classify(clipboard, expected);
+        ClipboardSnapshot snapshot = readSnapshot(clipboard, expected);
         String cleanupOutcome = "not-requested";
         if (MODE_CLEAR_IF_OWNED.equals(mode)) {
-            cleanupOutcome = clearOnlyIfStillOwned(clipboard, expected, classification);
-            classification = classify(clipboard, expected);
+            cleanupOutcome = clearOnlyIfStillOwned(clipboard, expected, snapshot);
+            snapshot = readSnapshot(clipboard, expected);
         }
         KeyguardManager keyguard = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
         boolean locked = keyguard != null && keyguard.isKeyguardLocked();
-        Boolean sensitiveFlag = readSensitiveFlag(clipboard);
         try {
             JSONObject record = new JSONObject();
             record.put("runId", runId);
             record.put("elapsedRealtimeMs", SystemClock.elapsedRealtime());
             record.put("observerPid", Process.myPid());
-            record.put("classification", classification);
-            record.put("sensitiveFlag", sensitiveFlag == null ? JSONObject.NULL : sensitiveFlag);
+            record.put("classification", snapshot.classification);
+            record.put("sensitiveFlag", snapshot.sensitiveFlag == null ? JSONObject.NULL : snapshot.sensitiveFlag);
             record.put("windowFocused", windowFocused);
             record.put("deviceLocked", locked);
-            record.put("capabilityControl", controlResult);
+            record.put("capabilityControl", controlSnapshot == null ? "not-run" : controlSnapshot.classification);
+            record.put("capabilityControlSensitiveFlag", controlSnapshot == null || controlSnapshot.sensitiveFlag == null
+                    ? JSONObject.NULL
+                    : controlSnapshot.sensitiveFlag);
             record.put("cleanupOutcome", cleanupOutcome);
             try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(
                     openFileOutput(RESULT_PREFIX + runId + ".json", Context.MODE_PRIVATE)))) {
@@ -135,22 +149,19 @@ public final class ClipboardObserverActivity extends Activity {
         } catch (Exception ignored) {
             return "inaccessible";
         }
-        return classification;
+        return snapshot.classification;
     }
 
-    private String clearOnlyIfStillOwned(ClipboardManager clipboard, String expected, String classification) {
-        if (clipboard == null || expected == null || "inaccessible".equals(classification)) {
+    private String clearOnlyIfStillOwned(ClipboardManager clipboard, String expected, ClipboardSnapshot snapshot) {
+        if (clipboard == null || expected == null || "inaccessible".equals(snapshot.classification)) {
             return "skipped-ownership-unavailable";
         }
-        if (!"marker-match".equals(classification)) {
+        if (!"marker-match".equals(snapshot.classification)) {
             return "skipped-replaced-or-absent";
         }
         try {
-            ClipDescription description = clipboard.getPrimaryClipDescription();
-            String observed = description == null || description.getExtras() == null
-                    ? null
-                    : description.getExtras().getString(TOKEN_KEY);
-            if (!expected.equals(observed)) return "skipped-replaced-or-absent";
+            ClipboardSnapshot current = readSnapshot(clipboard, expected);
+            if (!expected.equals(current.ownershipToken)) return "skipped-replaced-or-absent";
             clipboard.clearPrimaryClip();
             return "clear-request-submitted";
         } catch (SecurityException | IllegalStateException ignored) {
@@ -167,8 +178,8 @@ public final class ClipboardObserverActivity extends Activity {
         }
     }
 
-    private String runCapabilityControl(ClipboardManager clipboard, String expected, String mode) {
-        if (clipboard == null || expected == null) return "inaccessible";
+    private ClipboardSnapshot runCapabilityControl(ClipboardManager clipboard, String expected, String mode) {
+        if (clipboard == null || expected == null) return new ClipboardSnapshot("inaccessible", null, null);
         String token = MODE_CONTROL_MATCH.equals(mode)
                 ? expected
                 : "deliberately-different-observer-control";
@@ -179,32 +190,28 @@ public final class ClipboardObserverActivity extends Activity {
             extras.putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true);
             clip.getDescription().setExtras(extras);
             clipboard.setPrimaryClip(clip);
-            return classify(clipboard, expected);
+            return readSnapshot(clipboard, expected);
         } catch (SecurityException | IllegalStateException ignored) {
-            return "inaccessible";
+            return new ClipboardSnapshot("inaccessible", null, null);
         }
     }
 
-    private Boolean readSensitiveFlag(ClipboardManager clipboard) {
-        if (clipboard == null) return null;
+    private ClipboardSnapshot readSnapshot(ClipboardManager clipboard, String expected) {
+        if (clipboard == null || expected == null) return new ClipboardSnapshot("inaccessible", null, null);
         try {
             ClipDescription description = clipboard.getPrimaryClipDescription();
-            if (description == null || description.getExtras() == null) return null;
-            return description.getExtras().getBoolean(ClipDescription.EXTRA_IS_SENSITIVE, false);
+            if (description == null) return new ClipboardSnapshot("absent", null, null);
+            PersistableBundle extras = description.getExtras();
+            String observed = extras == null ? null : extras.getString(TOKEN_KEY);
+            Boolean sensitiveFlag = extras == null
+                    ? null
+                    : extras.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE, false);
+            return new ClipboardSnapshot(
+                    expected.equals(observed) ? "marker-match" : "replaced",
+                    sensitiveFlag,
+                    observed);
         } catch (SecurityException | IllegalStateException ignored) {
-            return null;
-        }
-    }
-
-    private String classify(ClipboardManager clipboard, String expected) {
-        if (clipboard == null || expected == null) return "inaccessible";
-        try {
-            ClipDescription description = clipboard.getPrimaryClipDescription();
-            if (description == null) return "absent";
-            String observed = description.getExtras() == null ? null : description.getExtras().getString(TOKEN_KEY);
-            return expected.equals(observed) ? "marker-match" : "replaced";
-        } catch (SecurityException | IllegalStateException ignored) {
-            return "inaccessible";
+            return new ClipboardSnapshot("inaccessible", null, null);
         }
     }
 }

@@ -168,8 +168,9 @@ function Get-PackagePid {
 function Start-Observer {
     param([string]$Mode, [AllowNull()][string]$ExpectedToken = $null)
     if ($null -ne $syntheticScenario) {
-        if ($Mode -eq 'control-match') { return [pscustomobject]@{capabilityControl='marker-match'} }
-        if ($Mode -eq 'control-mismatch') { return [pscustomobject]@{capabilityControl='replaced'} }
+        $controlSensitiveFlag = if ($syntheticScenario.ContainsKey('ControlSensitiveFlag')) { $syntheticScenario.ControlSensitiveFlag } else { $null }
+        if ($Mode -eq 'control-match') { return [pscustomobject]@{capabilityControl='marker-match'; capabilityControlSensitiveFlag=$controlSensitiveFlag} }
+        if ($Mode -eq 'control-mismatch') { return [pscustomobject]@{capabilityControl='replaced'; capabilityControlSensitiveFlag=$controlSensitiveFlag} }
         if ($Mode -eq 'clear-if-owned') {
             if ($syntheticScenario.TestCleanupFailureCode) { throw 'Observer result was unavailable.' }
             return [pscustomobject]$syntheticScenario.TestCleanupRecord
@@ -286,9 +287,11 @@ try {
     $script:activeStage = 'positive-capability-control'
     $controlMatch = Start-Observer -Mode 'control-match'
     if ($controlMatch.capabilityControl -ne 'marker-match') { throw 'Observer positive control failed.' }
+    if ($controlMatch.capabilityControlSensitiveFlag -ne $true) { throw 'Observer positive control did not confirm EXTRA_IS_SENSITIVE.' }
     $script:activeStage = 'mismatch-capability-control'
     $controlMismatch = Start-Observer -Mode 'control-mismatch'
     if ($controlMismatch.capabilityControl -ne 'replaced') { throw 'Observer mismatch control failed.' }
+    if ($controlMismatch.capabilityControlSensitiveFlag -ne $true) { throw 'Observer mismatch control did not confirm EXTRA_IS_SENSITIVE.' }
 
     $script:activeStage = 'target-synthetic-copy-launch'
     $targetComponent = "$TargetPackage/com.chimali.security.ClipboardTargetCopyActivity"
@@ -376,6 +379,7 @@ try {
             $script:activeStage = 'observer-replacement-injection'
             $replacement = Start-Observer -Mode 'control-mismatch'
             if ($replacement.capabilityControl -ne 'replaced') { throw 'Observer replacement injection failed.' }
+            if ($replacement.capabilityControlSensitiveFlag -ne $true) { throw 'Observer replacement control did not confirm EXTRA_IS_SENSITIVE.' }
             $controlMismatch = $replacement
             $replacementInjected = $true
         }

@@ -31,9 +31,8 @@ class ClipboardObserverIsolationTest {
                     ClipboardObserverActivity.MODE_CONTROL_MATCH,
                     expectedToken,
                 )
-            assertEquals("marker-match", match.getString("classification"))
             assertEquals("marker-match", match.getString("capabilityControl"))
-            assertEquals(true, match.getBoolean("sensitiveFlag"))
+            assertEquals(true, match.getBoolean("capabilityControlSensitiveFlag"))
             assertNotEquals(
                 "Observer must use its declared isolated process",
                 Process.myPid(),
@@ -49,9 +48,8 @@ class ClipboardObserverIsolationTest {
                     ClipboardObserverActivity.MODE_CONTROL_MISMATCH,
                     expectedToken,
                 )
-            assertEquals("replaced", mismatch.getString("classification"))
             assertEquals("replaced", mismatch.getString("capabilityControl"))
-            assertEquals(true, mismatch.getBoolean("sensitiveFlag"))
+            assertEquals(true, mismatch.getBoolean("capabilityControlSensitiveFlag"))
             assertNotEquals(
                 "Observer must remain outside the target process",
                 Process.myPid(),
@@ -160,6 +158,7 @@ class ClipboardObserverIsolationTest {
                 "windowFocused",
                 "deviceLocked",
                 "capabilityControl",
+                "capabilityControlSensitiveFlag",
                 "cleanupOutcome",
             ),
             record.keys().asSequence().toSet(),
@@ -168,6 +167,8 @@ class ClipboardObserverIsolationTest {
         assertTrue(record.getString("classification") in setOf("marker-match", "replaced", "absent", "inaccessible"))
         val sensitiveFlag = record.get("sensitiveFlag")
         assertTrue(sensitiveFlag == JSONObject.NULL || sensitiveFlag is Boolean)
+        val capabilityControlSensitiveFlag = record.get("capabilityControlSensitiveFlag")
+        assertTrue(capabilityControlSensitiveFlag == JSONObject.NULL || capabilityControlSensitiveFlag is Boolean)
     }
 
     private companion object {

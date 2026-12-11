@@ -68,7 +68,7 @@ try {
         $observer = if ($case.Clip) { [ordered]@{ runId=$case.Name; classification=$case.Clip; elapsedRealtimeMs=$observerElapsedMs; observedElapsedMs=$observerElapsedMs; capabilityControl='passed'; cleanupOutcome='not-requested'; observerPid=4231 } } else { $null }
         $cleanupRecord = if ($case.TestCleanupOutcome) { [ordered]@{runId=$case.Name; classification=$case.CleanupClip; cleanupOutcome=$case.TestCleanupOutcome; observerPid=4231} } else { [ordered]@{runId=$case.Name; classification=$case.Clip; cleanupOutcome='skipped-ownership-unavailable'; observerPid=4231} }
         $attemptObserved = if ($case.ContainsKey('AttemptObserved')) { [bool]$case.AttemptObserved } else { $true }
-        $input = [ordered]@{ RunId=$case.Name; Case=$case.Case; TargetReady=$ready; TargetReadyRepeat=$readyRepeat; TargetReceipt=$receipt; PredecessorReceipt=$predecessor; PredecessorReadFailure=$case.ReadFailure; ObserverRecord=$observer; TestCleanupRecord=$cleanupRecord; TestCleanupFailureCode=$case.TestCleanupFailureCode; InjectedFailureCode=$case.Failure; TargetBackgroundConfirmed=$case.TargetBackgroundConfirmed; TargetPidAfterKill=$case.TargetPidAfterKill; AttemptObserved=$attemptObserved; CleanupSucceeded=$case.Cleanup }
+        $input = [ordered]@{ RunId=$case.Name; Case=$case.Case; TargetReady=$ready; TargetReadyRepeat=$readyRepeat; TargetReceipt=$receipt; PredecessorReceipt=$predecessor; PredecessorReadFailure=$case.ReadFailure; ObserverRecord=$observer; TestCleanupRecord=$cleanupRecord; TestCleanupFailureCode=$case.TestCleanupFailureCode; InjectedFailureCode=$case.Failure; TargetBackgroundConfirmed=$case.TargetBackgroundConfirmed; TargetPidAfterKill=$case.TargetPidAfterKill; AttemptObserved=$attemptObserved; CleanupSucceeded=$case.Cleanup; ControlSensitiveFlag=$true }
         $inputPath = Join-Path $testRoot ($case.Name + '.input.json')
         $outputDir = Join-Path $testRoot $case.Name
         [IO.File]::WriteAllText($inputPath,($input|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
@@ -150,4 +150,23 @@ try {
         throw 'Scheduled-deadline wait option was not rejected for a different case.'
     }
     'PASS WaitPastScheduledDeadline rejected for non-termination case'
+    foreach ($badSensitiveFlag in @($false, $null)) {
+        $negativeInputPath = Join-Path $testRoot ('missing-control-sensitive-flag-' + [guid]::NewGuid().ToString('N') + '.json')
+        $negativeInput = [ordered]@{
+            RunId='sensitive-flag-negative'; Case='scheduled-attempt'
+            TargetReady=[ordered]@{runId='sensitive-flag-negative';generation=10;scheduledElapsedMs=30001;publication='MetadataConfirmed';targetWindowFocused=$true;copyCallStartedElapsedMs=1;publicationElapsedMs=1;copyCallReturnedElapsedMs=2}
+            TargetReceipt=$null;PredecessorReceipt=$null;ObserverRecord=$null;TestCleanupRecord=$null
+            CleanupSucceeded=$true;ControlSensitiveFlag=$badSensitiveFlag
+        }
+        if ($null -eq $badSensitiveFlag) { $negativeInput.Remove('ControlSensitiveFlag') }
+        [IO.File]::WriteAllText($negativeInputPath,($negativeInput|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
+        $negative = & pwsh -NoProfile -File $runner -Serial synthetic -TargetPackage com.chimali.synthetic -TestPackage com.chimali.syntheticobserver -ObserverActivity com.chimali.security.ClipboardObserverActivity -RunId sensitive-flag-negative -Case scheduled-attempt -OutputDirectory (Join-Path $testRoot ('negative-sensitive-flag-' + [guid]::NewGuid().ToString('N'))) -SyntheticInputPath $negativeInputPath
+        if ($LASTEXITCODE -ne 0) { throw "Negative observer-control run did not produce a classified record: $negative" }
+        $negativeResult = $negative | ConvertFrom-Json
+        $negativeRecord = Get-Content -LiteralPath $negativeResult.artifact -Raw | ConvertFrom-Json
+        if ($negativeRecord.failureCode -ne 'ObserverPositiveControlFailed' -or $negativeRecord.status -notlike 'Unverified*') {
+            throw "Observer control accepted an absent or false EXTRA_IS_SENSITIVE flag ($badSensitiveFlag)."
+        }
+    }
+    'PASS Observer controls reject absent or false EXTRA_IS_SENSITIVE'
 } finally { Remove-Item -LiteralPath $testRoot -Recurse -Force }
