@@ -25,6 +25,10 @@ if (hasAnyReleaseSigningValue && !hasCompleteReleaseSigning) {
 }
 
 android {
+    if (providers.gradleProperty("chimaliTestBuildType").orNull == "heapAudit") {
+        sourceSets.getByName("androidTest").kotlin.srcDir("src/heapAuditTest/kotlin")
+    }
+
     namespace = "com.chimali"
     compileSdk =
         libs.versions.android.compileSdk
