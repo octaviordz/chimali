@@ -44,16 +44,30 @@ import com.chimali.feature.vault.internal.payload.SensitivePayload
 import com.chimali.feature.vault.internal.vaultModule
 import com.chimali.fido2.data.crypto.WalletMasterSeedProvider
 import com.chimali.fido2.domain.model.AssertionObject
+import com.chimali.fido2.domain.model.GetAssertionOptions
 import com.chimali.fido2.domain.model.PasskeyCredential
 import com.chimali.fido2.domain.model.PublicKeyCredentialDescriptor
+import com.chimali.fido2.domain.model.SensitiveCredentialText
 import com.chimali.fido2.domain.repository.CredentialRepository
+import com.chimali.fido2.domain.service.BiometricStrength
+import com.chimali.fido2.domain.service.BiometricType
+import com.chimali.fido2.domain.service.UserVerificationAvailability
+import com.chimali.fido2.domain.service.UserVerificationService
 import com.chimali.fido2.domain.usecase.DeleteAllCredentialsUseCase
 import com.chimali.fido2.domain.usecase.DeleteCredentialUseCase
 import com.chimali.fido2.domain.usecase.GetAllCredentialsUseCase
+import com.chimali.fido2.domain.usecase.GetAssertionUseCase
 import com.chimali.fido2.domain.usecase.SearchCredentialsUseCase
 import com.chimali.fido2.presentation.management.CredentialManagementViewModel
+import com.chimali.fido2.presentation.navigation.Fido2UiEventBus
+import com.chimali.fido2.presentation.viewmodel.AuthenticationIntent
+import com.chimali.fido2.presentation.viewmodel.AuthenticationPromptViewModel
+import com.chimali.fido2.presentation.viewmodel.AuthenticationState
 import com.chimali.fido2.presentation.viewmodel.DevToolsIntent
 import com.chimali.fido2.presentation.viewmodel.DevToolsViewModel
+import io.mockk.coEvery
+import io.mockk.every
+import io.mockk.mockk
 import java.io.File
 import java.io.FileOutputStream
 import java.lang.reflect.Proxy
@@ -91,6 +105,7 @@ class LeakCanaryMnemonicOwnerTest {
         const val TEST_TIMEOUT_MILLIS = 30_000L
         const val HEAP_AUDIT_TIMEOUT_MILLIS = 300_000L
         const val VIEW_MODEL_KEY = "synthetic-mnemonic-owner"
+        const val AUTHENTICATION_PROMPT_VIEW_MODEL_KEY = "synthetic-authentication-prompt-owner"
 
         @Volatile
         var heapAuditPositiveControl: String? = null
@@ -296,6 +311,115 @@ class LeakCanaryMnemonicOwnerTest {
             heapAuditPositiveControl = null
             heapAuditSession?.close()
         }
+    }
+
+    @Test
+    fun authenticationPromptDisposalClearsSyntheticConsentRpOwners() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val sessionId = InstrumentationRegistry.getArguments().getString("sec065HeapRunId")
+        val heapAuditSession = sessionId?.let { HeapAuditCaptureSession(context, it) }
+        val positiveControl = sessionId?.let { "SEC065_POSITIVE_CONTROL_$it" }
+        heapAuditPositiveControl = positiveControl
+        val activityScenario = launchHeapAuditOwnerHostActivity()
+        var fixture: AuthenticationConsentHeapFixture? = null
+        var activityClosed = false
+        try {
+            heapAuditSession?.checkpoint("baseline")
+            fixture =
+                createAuthenticationConsentHeapFixture(
+                    sessionId ?: UUID.randomUUID().toString(),
+                    activityScenario,
+                )
+            if (heapAuditSession != null && positiveControl != null) {
+                heapAuditSession.writeExpectedMarkers(
+                    requireNotNull(fixture).expectedMarkers,
+                    positiveControl,
+                )
+            }
+            assertAuthenticationConsentActive(requireNotNull(fixture))
+            fixture = requireNotNull(fixture).copy(expectedMarkers = emptyList())
+            heapAuditSession?.checkpoint("active")
+
+            activityScenario.close()
+            activityClosed = true
+            assertAuthenticationConsentDisposed(requireNotNull(fixture))
+            fixture = null
+            LeakAssertions.assertNoLeaks()
+            heapAuditSession?.checkpoint("terminal")
+        } finally {
+            if (!activityClosed) activityScenario.close()
+            fixture?.let { remaining ->
+                remaining.rpIdOwner.erase()
+                remaining.rpNameOwner.erase()
+                remaining.options.eraseSensitiveText()
+            }
+            heapAuditPositiveControl = null
+            heapAuditSession?.close()
+        }
+    }
+
+    private data class AuthenticationConsentHeapFixture(
+        val options: GetAssertionOptions,
+        val rpIdOwner: SensitiveCredentialText,
+        val rpNameOwner: SensitiveCredentialText,
+        val expectedMarkers: List<String>,
+    )
+
+    /** Creates state owners in a short-lived frame so its synthetic marker String is not kept live. */
+    private fun createAuthenticationConsentHeapFixture(
+        runSuffix: String,
+        activityScenario: ActivityScenario<out ComponentActivity>,
+    ): AuthenticationConsentHeapFixture {
+        val rpMarker = "sec065-auth-prompt-$runSuffix.example"
+        val options = GetAssertionOptions(RpId(rpMarker), ByteArray(32), null)
+        val userVerificationService = mockk<UserVerificationService>()
+        coEvery { userVerificationService.getUserVerificationAvailability() } returns
+            UserVerificationAvailability(
+                isBiometricAvailable = true,
+                isPinAvailable = false,
+                isDeviceLockAvailable = false,
+                supportedBiometricTypes = listOf(BiometricType.FINGERPRINT),
+                maxPinLength = 8,
+                minPinLength = 4,
+                biometricStrength = BiometricStrength.STRONG,
+            )
+        val masterSeedProvider = mockk<MasterSeedProvider>()
+        every { masterSeedProvider.sessionGeneration() } returns 1L
+        every { masterSeedProvider.isSessionGenerationCurrent(any()) } returns true
+        val viewModel =
+            AuthenticationPromptViewModel(
+                mockk<GetAssertionUseCase>(),
+                userVerificationService,
+                Fido2UiEventBus(),
+                masterSeedProvider,
+            )
+        activityScenario.onActivity { activity ->
+            activity.viewModelStore.put(AUTHENTICATION_PROMPT_VIEW_MODEL_KEY, viewModel)
+        }
+        viewModel.handleIntent(AuthenticationIntent.InitAuthentication(options))
+        val consent =
+            runBlocking {
+                withTimeout(TEST_TIMEOUT_MILLIS) {
+                    viewModel.state.first { it is AuthenticationState.AwaitingUserConsent }
+                }
+            } as AuthenticationState.AwaitingUserConsent
+        check(consent.rpId.contentEquals(rpMarker))
+        return AuthenticationConsentHeapFixture(
+            options = options,
+            rpIdOwner = consent.rpId,
+            rpNameOwner = consent.rpName,
+            expectedMarkers = listOf(rpMarker),
+        )
+    }
+
+    private fun assertAuthenticationConsentDisposed(fixture: AuthenticationConsentHeapFixture) {
+        assertSensitiveTextCleared(fixture.rpIdOwner)
+        assertSensitiveTextCleared(fixture.rpNameOwner)
+        fixture.options.eraseSensitiveText()
+    }
+
+    private fun assertAuthenticationConsentActive(fixture: AuthenticationConsentHeapFixture) {
+        assertTrue(fixture.rpIdOwner.contentEquals(fixture.expectedMarkers.single()))
     }
 
     private data class SyntheticPasskeyHeapFixture(
