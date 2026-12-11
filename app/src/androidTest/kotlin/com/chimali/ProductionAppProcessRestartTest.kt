@@ -94,7 +94,6 @@ class ProductionAppProcessRestartTest {
                                             requireResidentKey = null,
                                             userVerification = UserVerificationRequirement.DISCOURAGED,
                                             timeoutSeconds = null,
-                                            allowCredentials = null,
                                         ),
                                     timeout = null,
                                     allowCredentials = null,
