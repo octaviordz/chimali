@@ -1,5 +1,7 @@
 package com.chimali.fido2.domain.model
 
+import com.chimali.core.common.annotation.Req
+
 /**
  * Domain model representing AuthenticatorSelectionCriteria.
  * This specifies criteria for selecting authenticators.
@@ -58,6 +60,10 @@ data class AuthenticatorSelectionCriteria(
 
         return if (parts.isNotEmpty()) parts.joinToString(", ") else "No specific criteria"
     }
+
+    /** Returns a diagnostic summary without traversing credential descriptors or identifiers. */
+    @Req("NFR-SEC-041", "TR-AUTH-031")
+    override fun toString(): String = "AuthenticatorSelectionCriteria(${getDescription()})"
 
     companion object {
         private const val MAX_TIMEOUT_SECONDS = 300
