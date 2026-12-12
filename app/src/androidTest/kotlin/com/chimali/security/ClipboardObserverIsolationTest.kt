@@ -31,8 +31,10 @@ class ClipboardObserverIsolationTest {
                     ClipboardObserverActivity.MODE_CONTROL_MATCH,
                     expectedToken,
                 )
-            assertEquals("marker-match", match.getString("capabilityControl"))
-            assertEquals(true, match.getBoolean("capabilityControlSensitiveFlag"))
+            assertEquals(controlSummary(match), "marker-match", match.getString("capabilityControl"))
+            assertEquals(true, match.getBoolean("capabilityControlOwnershipTokenPresent"))
+            assertEquals(true, match.getBoolean("capabilityControlSensitiveFlagPresent"))
+            assertEquals(controlSummary(match), true, match.getBoolean("capabilityControlSensitiveFlag"))
             assertNotEquals(
                 "Observer must use its declared isolated process",
                 Process.myPid(),
@@ -48,14 +50,42 @@ class ClipboardObserverIsolationTest {
                     ClipboardObserverActivity.MODE_CONTROL_MISMATCH,
                     expectedToken,
                 )
-            assertEquals("replaced", mismatch.getString("capabilityControl"))
-            assertEquals(true, mismatch.getBoolean("capabilityControlSensitiveFlag"))
+            assertEquals(controlSummary(mismatch), "replaced", mismatch.getString("capabilityControl"))
+            assertEquals(true, mismatch.getBoolean("capabilityControlOwnershipTokenPresent"))
+            assertEquals(true, mismatch.getBoolean("capabilityControlSensitiveFlagPresent"))
+            assertEquals(controlSummary(mismatch), true, mismatch.getBoolean("capabilityControlSensitiveFlag"))
             assertNotEquals(
                 "Observer must remain outside the target process",
                 Process.myPid(),
                 mismatch.getInt("observerPid"),
             )
             assertMetadataOnly(mismatch)
+
+            val missing =
+                launchAndRead(
+                    testPackage,
+                    "control-${UUID.randomUUID()}",
+                    ClipboardObserverActivity.MODE_CONTROL_MISSING_SENSITIVE,
+                    expectedToken,
+                )
+            assertEquals(controlSummary(missing), "marker-match", missing.getString("capabilityControl"))
+            assertEquals(true, missing.getBoolean("capabilityControlOwnershipTokenPresent"))
+            assertEquals(false, missing.getBoolean("capabilityControlSensitiveFlagPresent"))
+            assertEquals(false, missing.getBoolean("capabilityControlSensitiveFlag"))
+            assertMetadataOnly(missing)
+
+            val falseFlag =
+                launchAndRead(
+                    testPackage,
+                    "control-${UUID.randomUUID()}",
+                    ClipboardObserverActivity.MODE_CONTROL_FALSE_SENSITIVE,
+                    expectedToken,
+                )
+            assertEquals(controlSummary(falseFlag), "marker-match", falseFlag.getString("capabilityControl"))
+            assertEquals(true, falseFlag.getBoolean("capabilityControlOwnershipTokenPresent"))
+            assertEquals(true, falseFlag.getBoolean("capabilityControlSensitiveFlagPresent"))
+            assertEquals(false, falseFlag.getBoolean("capabilityControlSensitiveFlag"))
+            assertMetadataOnly(falseFlag)
         } finally {
             clearSyntheticClipIfStillOwned(testPackage, expectedToken)
         }
@@ -155,10 +185,14 @@ class ClipboardObserverIsolationTest {
                 "observerPid",
                 "classification",
                 "sensitiveFlag",
+                "sensitiveFlagPresent",
+                "ownershipTokenPresent",
                 "windowFocused",
                 "deviceLocked",
                 "capabilityControl",
                 "capabilityControlSensitiveFlag",
+                "capabilityControlSensitiveFlagPresent",
+                "capabilityControlOwnershipTokenPresent",
                 "cleanupOutcome",
             ),
             record.keys().asSequence().toSet(),
@@ -169,7 +203,23 @@ class ClipboardObserverIsolationTest {
         assertTrue(sensitiveFlag == JSONObject.NULL || sensitiveFlag is Boolean)
         val capabilityControlSensitiveFlag = record.get("capabilityControlSensitiveFlag")
         assertTrue(capabilityControlSensitiveFlag == JSONObject.NULL || capabilityControlSensitiveFlag is Boolean)
+        for (field in listOf(
+            "sensitiveFlagPresent",
+            "ownershipTokenPresent",
+            "capabilityControlSensitiveFlagPresent",
+            "capabilityControlOwnershipTokenPresent",
+        )) {
+            val value = record.get(field)
+            assertTrue(value == JSONObject.NULL || value is Boolean)
+        }
     }
+
+    private fun controlSummary(record: JSONObject): String =
+        "control=${record.optString("capabilityControl")}, " +
+            "tokenKeyPresent=${record.opt("capabilityControlOwnershipTokenPresent")}, " +
+            "sensitivityKeyPresent=${record.opt("capabilityControlSensitiveFlagPresent")}, " +
+            "sensitive=${record.opt("capabilityControlSensitiveFlag")}, " +
+            "focused=${record.opt("windowFocused")}, locked=${record.opt("deviceLocked")}"
 
     private companion object {
         const val OBSERVER_RESULT_TIMEOUT_MS = 60_000L

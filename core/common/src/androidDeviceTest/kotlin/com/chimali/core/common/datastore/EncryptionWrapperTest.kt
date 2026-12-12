@@ -1,8 +1,11 @@
 package com.chimali.core.common.datastore
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import java.security.KeyStore
+import java.util.UUID
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.runner.RunWith
 
@@ -10,8 +13,10 @@ import org.junit.runner.RunWith
 class EncryptionWrapperTest {
     @Test
     fun testEncryptionAndDecryption() {
-        val wrapper = EncryptionWrapper()
-        val plainText = "my_super_secret_seed_phrase".toByteArray()
+        val keyAlias = "chimali_device_test_${UUID.randomUUID()}"
+        val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        val wrapper = EncryptionWrapper.forIsolatedTesting(keyAlias)
+        val plainText = "synthetic-recovery-marker".toByteArray()
         val plainTextCopy = plainText.clone()
         var encrypted: ByteArray? = null
         var decrypted: ByteArray? = null
@@ -28,6 +33,9 @@ class EncryptionWrapperTest {
             plainTextCopy.fill(0)
             encrypted?.fill(0)
             decrypted?.fill(0)
+            if (keyStore.containsAlias(keyAlias)) keyStore.deleteEntry(keyAlias)
         }
+
+        assertFalse(keyStore.containsAlias(keyAlias), "The isolated device-test key must be removed")
     }
 }

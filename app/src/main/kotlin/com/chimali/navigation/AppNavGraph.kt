@@ -24,7 +24,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.DataStore
 import com.chimali.core.common.datastore.UserPreferences
 import com.chimali.feature.onboarding.presentation.navigation.OnboardingNavGraph
@@ -37,8 +36,6 @@ import com.chimali.fido2.domain.repository.TransportUnavailableReason
 import com.chimali.fido2.presentation.navigation.Fido2Destinations
 import com.chimali.fido2.presentation.navigation.Fido2RegistrationNavGraph
 import com.chimali.fido2.presentation.viewmodel.TransportSettingsViewModel
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.map
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -54,17 +51,7 @@ fun AppNavGraph(
     modifier: Modifier = Modifier,
     dataStore: DataStore<UserPreferences> = koinInject(),
 ) {
-    val routingFlow =
-        remember(dataStore) {
-            dataStore.data
-                .catch { exception ->
-                    if (exception is CorruptionException) {
-                        emit(UserPreferences())
-                    } else {
-                        throw exception
-                    }
-                }.map(AppRoutingState::from)
-        }
+    val routingFlow = remember(dataStore) { dataStore.routingStateFlow() }
     val routingState by routingFlow.collectAsState(initial = null)
 
     var screenOverride by rememberSaveable { mutableStateOf<AppScreen?>(null) }
@@ -207,9 +194,7 @@ private fun MainShell(
             isValidMainRoute &&
             routingState.normalizedLastVisitedMainScreen() != selectedRoute
         ) {
-            dataStore.updateData { preferences ->
-                preferences.copy(lastVisitedMainScreen = selectedRoute)
-            }
+            dataStore.persistSelectedRoute(selectedRoute)
         }
     }
 

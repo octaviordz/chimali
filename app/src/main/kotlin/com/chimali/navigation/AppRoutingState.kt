@@ -1,7 +1,12 @@
 package com.chimali.navigation
 
+import androidx.datastore.core.CorruptionException
+import androidx.datastore.core.DataStore
 import com.chimali.core.common.datastore.UserPreferences
 import com.chimali.fido2.presentation.navigation.Fido2Destinations
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
 
 data class AppRoutingState(
     val onboardingCompleted: Boolean,
@@ -37,4 +42,20 @@ data class AppRoutingState(
                 lastVisitedMainScreen = preferences.lastVisitedMainScreen,
             )
     }
+}
+
+/** Projects borrowed DataStore snapshots to navigation-only state before Compose retains them. */
+internal fun DataStore<UserPreferences>.routingStateFlow(): Flow<AppRoutingState> =
+    data
+        .catch { exception ->
+            if (exception is CorruptionException) {
+                emit(UserPreferences())
+            } else {
+                throw exception
+            }
+        }.map(AppRoutingState::from)
+
+/** Persists route selection with a copy; DataStore retains ownership of the source snapshot. */
+internal suspend fun DataStore<UserPreferences>.persistSelectedRoute(route: String) {
+    updateData { preferences -> preferences.copy(lastVisitedMainScreen = route) }
 }

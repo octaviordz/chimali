@@ -3,6 +3,8 @@ package com.chimali.feature.vault.ui
 import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
+import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
@@ -17,6 +19,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.test.platform.app.InstrumentationRegistry
 import com.chimali.core.clipboard.AndroidClipboardManagerService
 import com.chimali.core.clipboard.PublicationStatus
 import com.chimali.feature.vault.api.VaultItem
@@ -72,6 +75,7 @@ class VaultListScreenTest {
         var copyMessage by mutableStateOf<String?>(null)
         var receiptGeneration by mutableStateOf<Long?>(null)
         var publicationStatus by mutableStateOf<PublicationStatus?>(null)
+        var publicationElapsedMs by mutableStateOf<Long?>(null)
         val syntheticPassword = "synthetic-secret-${UUID.randomUUID()}"
         val payload = PasswordPayload("entry", "user".toCharArray(), syntheticPassword.toCharArray(), "uri")
         composeTestRule.setContent {
@@ -89,6 +93,7 @@ class VaultListScreenTest {
                                 onSuccess = { receipt ->
                                     receiptGeneration = receipt.generation
                                     publicationStatus = receipt.publication
+                                    publicationElapsedMs = SystemClock.elapsedRealtime()
                                     if (receipt.publication == PublicationStatus.MetadataConfirmed) {
                                         "Password copied. We'll try to clear the clipboard in 30 seconds."
                                     } else {
@@ -103,6 +108,7 @@ class VaultListScreenTest {
                 )
             }
         }
+        val clickElapsedMs = SystemClock.elapsedRealtime()
         composeTestRule.onNodeWithContentDescription("Copy password").performClick()
 
         fun syntheticPasswordRemainsOnClipboard(): Boolean {
@@ -115,6 +121,32 @@ class VaultListScreenTest {
             composeTestRule.onNodeWithText(requireNotNull(copyMessage)).assertExists()
             val generation = requireNotNull(receiptGeneration)
             val publication = requireNotNull(publicationStatus)
+            val initialMetadata = runCatching { clipboard.primaryClipDescription?.extras }.getOrNull()
+            InstrumentationRegistry.getInstrumentation().sendStatus(
+                2,
+                Bundle().apply {
+                    putString("clipboard_event", "publication")
+                    putString("publication_status", publication.toString())
+                    // Synthetic correlation token only, so a later separate-process observer can
+                    // classify the clip without reading or recording clipboard text.
+                    putString("observer_expected_token", syntheticToken)
+                    putLong("click_elapsed_ms", clickElapsedMs)
+                    putLong("publication_elapsed_ms", requireNotNull(publicationElapsedMs))
+                    putBoolean("metadata_readable", initialMetadata != null)
+                    putBoolean(
+                        "ownership_token_matches",
+                        initialMetadata?.getString("com.chimali.clipboard.OWNERSHIP_TOKEN") == syntheticToken,
+                    )
+                    putBoolean(
+                        "sensitivity_key_present",
+                        initialMetadata?.containsKey(ClipDescription.EXTRA_IS_SENSITIVE) == true,
+                    )
+                    putBoolean(
+                        "sensitive_flag",
+                        initialMetadata?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true,
+                    )
+                },
+            )
             if (publication == PublicationStatus.MetadataConfirmed) {
                 val metadata = clipboard.primaryClipDescription?.extras
                 if (metadata?.getString("com.chimali.clipboard.OWNERSHIP_TOKEN") == syntheticToken) {
@@ -130,6 +162,14 @@ class VaultListScreenTest {
                 } == true
             }
             val cleanupOutcome = service.cleanupStatuses.value[generation]?.outcome
+            InstrumentationRegistry.getInstrumentation().sendStatus(
+                2,
+                Bundle().apply {
+                    putString("clipboard_event", "cleanup-observed")
+                    putString("cleanup_outcome", cleanupOutcome.toString())
+                    putLong("cleanup_observed_elapsed_ms", SystemClock.elapsedRealtime())
+                },
+            )
             assertTrue(
                 "Unexpected cleanup outcome for $publication: $cleanupOutcome",
                 cleanupOutcome in
