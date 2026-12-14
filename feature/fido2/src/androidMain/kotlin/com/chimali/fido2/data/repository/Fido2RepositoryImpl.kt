@@ -19,8 +19,11 @@ class Fido2RepositoryImpl(
         userName: String,
         userDisplayName: String,
     ): Outcome<CredentialId, DomainError> {
-        // DEFERRED(040): FIDO2 registration — pending CTAP2 ceremony implementation
-        return Outcome.Success(CredentialId.fromEncoded("mock-credential-id"))
+        // The legacy endpoint lacks the MakeCredential challenge/options and cannot safely
+        // claim registration. Fail closed instead of returning a fabricated credential ID.
+        return Outcome.Error(
+            DomainError.ValidationError("Credential registration requires a complete MakeCredential request"),
+        )
     }
 
     override fun getAllCredentials(): Flow<PasskeyCredential> = credentialRepository.getAllCredentials()

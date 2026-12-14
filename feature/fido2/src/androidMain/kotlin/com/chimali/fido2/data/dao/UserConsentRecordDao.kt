@@ -56,6 +56,17 @@ class UserConsentRecordDao(
         }
     }
 
+    /** Deletes all records for an RP using an operation-owned searchable token. */
+    @Req("NFR-SEC-041", "TR-AUTH-031")
+    fun deleteConsentByRpId(rpId: RpId) {
+        val rpIdIndex = metadataProtectionService.getRpIdIndex(rpId.value)
+        try {
+            database.userConsentRecordQueries.delete_by_rp_id(rpIdIndex)
+        } finally {
+            rpIdIndex.fill(0)
+        }
+    }
+
     /**
      * Returns recent consent rows, optionally filtered by RP ID. On filtered collection, the lookup token is
      * created for the collection lifetime, borrowed by SQLDelight, and erased on completion, failure, or

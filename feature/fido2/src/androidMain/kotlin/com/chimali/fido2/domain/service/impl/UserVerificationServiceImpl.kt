@@ -10,6 +10,7 @@ import com.chimali.core.common.result.Outcome
 import com.chimali.core.domain.model.UserConsentRecord
 import com.chimali.core.domain.time.TimeProvider
 import com.chimali.core.domain.valueobject.RpId
+import com.chimali.fido2.domain.repository.UserConsentRepository
 import com.chimali.fido2.domain.service.BiometricEnrollmentStatus
 import com.chimali.fido2.domain.service.BiometricStrength
 import com.chimali.fido2.domain.service.BiometricType
@@ -19,7 +20,8 @@ import com.chimali.fido2.domain.service.UserVerificationRequirement
 import com.chimali.fido2.domain.service.UserVerificationService
 import com.chimali.fido2.domain.service.VerificationContext
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.flow
 import org.koin.core.annotation.Single
 
 @Single
@@ -27,6 +29,7 @@ class UserVerificationServiceImpl(
     private val biometricManager: BiometricManager,
     private val keyguardManager: KeyguardManager,
     private val timeProvider: TimeProvider,
+    private val userConsentRepository: UserConsentRepository,
 ) : UserVerificationService {
     private var elapsedRealtimeMs: () -> Long = SystemClock::elapsedRealtime
 
@@ -35,8 +38,9 @@ class UserVerificationServiceImpl(
         biometricManager: BiometricManager,
         keyguardManager: KeyguardManager,
         timeProvider: TimeProvider,
+        userConsentRepository: UserConsentRepository,
         elapsedRealtimeMs: () -> Long,
-    ) : this(biometricManager, keyguardManager, timeProvider) {
+    ) : this(biometricManager, keyguardManager, timeProvider, userConsentRepository) {
         this.elapsedRealtimeMs = elapsedRealtimeMs
     }
 
@@ -177,18 +181,55 @@ class UserVerificationServiceImpl(
             lockoutDuration = DEFAULT_LOCKOUT_DURATION,
         )
 
-    override suspend fun recordUserConsent(consent: UserConsentRecord): Outcome<Unit, DomainError> {
-        // DEFERRED(040): Consent persistence — pending UserConsentRepository completion
-        return Outcome.Success(Unit)
-    }
+    override suspend fun recordUserConsent(consent: UserConsentRecord): Outcome<Unit, DomainError> =
+        userConsentRepository.recordConsent(consent).fold(
+            onSuccess = { Outcome.Success(Unit) },
+            onFailure = { Outcome.Error(DomainError.DatabaseError("Unable to persist user consent")) },
+        )
 
     override fun getRecentConsentRecords(
         rpId: RpId?,
         limit: Int,
-    ): Flow<UserConsentRecord> {
-        // DEFERRED(040): Consent query — pending UserConsentRepository completion
-        return flowOf()
-    }
+    ): Flow<UserConsentRecord> =
+        flow {
+            if (limit <= 0) return@flow
+            var emitted = 0
+            val records =
+                if (rpId ==
+                    null
+                ) {
+                    userConsentRepository.getAllConsentRecords()
+                } else {
+                    userConsentRepository.getConsentRecordsByRpId(rpId)
+                }
+            val pendingOwners = mutableListOf<UserConsentRecord>()
+            try {
+                records.collect { batch ->
+                    pendingOwners.addAll(batch)
+                    while (pendingOwners.isNotEmpty()) {
+                        val record = pendingOwners.first()
+                        if (emitted >= limit) {
+                            record.eraseSensitiveText()
+                            pendingOwners.removeAt(0)
+                            continue
+                        }
+                        emitted++
+                        var transferred = false
+                        try {
+                            emit(record)
+                            transferred = true
+                        } finally {
+                            // Match repository batch ownership: downstream failure means ownership
+                            // did not transfer, so erase the current record before propagating.
+                            if (!transferred) record.eraseSensitiveText()
+                        }
+                        pendingOwners.removeAt(0)
+                    }
+                }
+            } finally {
+                pendingOwners.forEach(UserConsentRecord::eraseSensitiveText)
+            }
+        }
 
     /** Current verification policy borrows the RP only for this decision and retains no association. */
     @Req("NFR-SEC-041", "TR-AUTH-031")

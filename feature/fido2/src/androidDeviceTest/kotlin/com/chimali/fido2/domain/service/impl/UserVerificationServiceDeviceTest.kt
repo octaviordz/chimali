@@ -9,7 +9,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.chimali.core.common.annotation.Req
 import com.chimali.core.domain.time.TimeProvider
+import com.chimali.fido2.domain.repository.UserConsentRepository
 import com.chimali.fido2.presentation.ui.allowFidoUserVerification
+import io.mockk.mockk
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -26,7 +28,13 @@ class UserVerificationServiceDeviceTest {
             val context = InstrumentationRegistry.getInstrumentation().targetContext
             val biometricManager = BiometricManager.from(context)
             val keyguardManager = context.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
-            val service = UserVerificationServiceImpl(biometricManager, keyguardManager, TimeProvider())
+            val service =
+                UserVerificationServiceImpl(
+                    biometricManager,
+                    keyguardManager,
+                    TimeProvider(),
+                    mockk<UserConsentRepository>(relaxed = true),
+                )
 
             val expected =
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {

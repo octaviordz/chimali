@@ -3,6 +3,7 @@ package com.chimali.fido2.domain.service.impl
 import android.app.KeyguardManager
 import androidx.biometric.BiometricManager
 import com.chimali.core.domain.time.TimeProvider
+import com.chimali.fido2.domain.repository.UserConsentRepository
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -28,7 +29,12 @@ class UserVerificationServiceCacheTest {
             every { timeProvider.epochMillis() } returnsMany listOf(100_000L, 0L, 1L)
             var elapsedRealtimeMs = 1_000L
             val service =
-                UserVerificationServiceImpl(biometricManager, keyguardManager, timeProvider) {
+                UserVerificationServiceImpl(
+                    biometricManager,
+                    keyguardManager,
+                    timeProvider,
+                    mockk<UserConsentRepository>(relaxed = true),
+                ) {
                     elapsedRealtimeMs
                 }
 
