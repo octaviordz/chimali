@@ -10,6 +10,8 @@ import com.chimali.fido2.data.database.User_consent_record
 import com.chimali.fido2.data.service.CredentialMetadataProtectionService
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkObject
+import io.mockk.unmockkObject
 import io.mockk.verify
 import java.nio.ByteBuffer
 import kotlin.test.Test
@@ -114,11 +116,33 @@ class UserConsentRepositoryImplTest {
             val dao = mockk<UserConsentRecordDao>()
             every { dao.getRecentConsent(null, any()) } returns flowOf(rows)
             val repository = UserConsentRepositoryImpl(dao)
+            val projectedRecords = mutableListOf<UserConsentRecord>()
 
-            assertFailsWith<IllegalArgumentException> {
-                repository.getAllConsentRecords().first()
+            mockkObject(UserConsentRecord.Companion)
+            try {
+                every {
+                    UserConsentRecord.fromText(
+                        id = any(),
+                        operationType = any(),
+                        rpId = any(),
+                        credentialId = null,
+                        timestamp = any(),
+                        isBiometricUsed = any(),
+                        isPinUsed = any(),
+                    )
+                } answers {
+                    callOriginal().also(projectedRecords::add)
+                }
+
+                assertFailsWith<IllegalArgumentException> {
+                    repository.getAllConsentRecords().first()
+                }
+            } finally {
+                unmockkObject(UserConsentRecord.Companion)
             }
 
+            assertEquals(1, projectedRecords.size)
+            assertTrue(projectedRecords.single().rpIdText.all { it == '\u0000' })
             assertTrue(firstRp.all { it == 0.toByte() })
             assertTrue(firstIndex.all { it == 0.toByte() })
             assertTrue(secondRp.all { it == 0.toByte() })
