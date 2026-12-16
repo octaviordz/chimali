@@ -1,0 +1,27 @@
+# T181 / T188 bounded follow-up review round
+
+This transfer bundle contains six separate, candidate-bound supplemental packets. They are not one combined candidate: each packet has its own source revision, ZIP hash, source/test evidence, and reviewer instructions. Preserve those identities when recording any response.
+
+## Review procedure
+
+1. Verify this round's `SHA256SUMS.txt` and run `verify_review_round.py`.
+2. For each nested packet, verify its archive hash against the table below, inspect its own `reviewer-instructions.md`, and run its included verifier when provided.
+3. Return a row-specific disposition and rationale for every row requested in each nested packet. State reviewer identity and independence from the implementation author and the original T188 reviewer. Do not infer task closure, release or production acceptance from these narrow follow-ups.
+4. Keep the response separate from the sealed packets and include a SHA-256 manifest.
+
+## Nested packets
+
+| Packet | Candidate commit | Candidate tree | SHA-256 | Scope |
+| --- | --- | --- | --- | --- |
+| `t181-t188-truncated-snapshot-review-1fc87f4e-20261216.zip` | `1fc87f4e4a42633b95bc5bb07470953f42e4d61c` | `aac8530c79d872fbc8c861e7adf04d22580c6609` | `058ed5608c777e6468fc02be0301ddcec37ce028cbbb7362473693d9a3af4af1` | Truncated snapshot decoder cleanup and ownership test |
+| `t181-t188-storage-result-review-57308f4-20261216.zip` | `57308f4c229816319331024a5219579c8333cbba` | `84fcea215cafa19e072b4eb8e8abec5ae42f3e2e` | `f32029af0c6c17f7b8512758563e4919abec6c51f2f4c5452c87a4a2424972fa` | Repository storage-error sanitization and direct cleanup assertion |
+| `t181-t188-ctap-result-owner-review-03a8d834-20261216.zip` | `03a8d8342b087506d47b873794450949cd0ad536` | `f4af19e8d7fbf83152f0c26397953272f0abffd1` | `42d6af2b1e3342ac4b0b92d73c0198ca607434e880492e54f8b3e6ff47c3612c` | CTAP reset and result-buffer ownership assertions |
+| `t181-t188-vault-command-owner-review-cea88b7-20261216.zip` | `cea88b7d12bcecf3305f7016bfdaa9ca1c898416` | `05fadc996b164cef847470a95ad4f97dc38693ae` | `7a7eb74a65da79889289a752babe0a856301ad247a98ef87dee0a6eb56ca3b5e` | Vault command clearing for Create, Update and Delete |
+| `t181-t188-hdk-manager-api-review-6403a138-20261216.zip` | `6403a138063a5a04fbca7669ffdf636f7934b7f0` | `fff22d9e3b332d70c9526197674e4318db9350a1` | `73a5feb73ca7ee2073a003743c54d3e63c665e093daf1c78a8b194a23f9a3aa5` | HDK manager interface-level borrowed-input and caller-owned result contract |
+| `t181-t188-direct-fido-logcat-privacy-review-e743a14-20261216.zip` | `e743a14cced05a8b972a1dde0c333789e35841a7` | `6bd75d0e86b52b65f3ac5065d08e8872ba8e31ac` | `4b374472dc42aae6579a924010f440629f81b7435ce5ca57b6bd6555aafd5243` | API 35 diagnosticDebug Logcat privacy and diagnosticRelease suppression |
+
+The first five packets cover host/API-level checks; the final packet contains direct API 35 emulator instrumentation with installed APK hash binding. The final packet's `diagnosticRelease` uses development signing and a test-reachability seam; it is not production R8/signing evidence.
+
+## Remaining task scope
+
+These supplemental packets do not complete the full T181 or T188 criteria. The current T181 register still includes device/OEM/runtime rows, API 29/physical-peer and iOS gates, release/minified and clipboard-audit runs, benchmark evidence, and other platform boundaries. The broader T188 94-row reassessment and previously recorded external/runtime limitations remain separate. Keep T181 and T188 open until their authoritative criteria are reconciled after eligible independent review.
