@@ -2,8 +2,12 @@ package com.chimali.core.security.impl
 
 import com.chimali.core.common.annotation.Req
 import com.chimali.core.security.api.EncryptedMetadataService
+import com.chimali.core.security.api.HdkChild
+import com.chimali.core.security.api.HdkManager
 import com.chimali.core.security.api.MasterSeedGenerator
 import com.chimali.core.security.api.MetadataLookupTokenService
+import com.chimali.core.security.hdkeys.HdkP256
+import com.chimali.core.security.hdkeys.P256Group
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -17,6 +21,56 @@ import kotlin.test.assertTrue
  */
 @Req("NFR-SEC-041", "TR-AUTH-031")
 class SecurityApiOwnershipContractTest {
+    @Test
+    fun `HDK manager API borrows inputs and returns caller-owned child buffers`() {
+        val manager: HdkManager = HdkP256
+        val localSecret = ByteArray(32) { (it + 1).toByte() }
+        val parentScalar = ByteArray(32).also { it[31] = 1 }
+        val parentPublic = P256Group.serializeElement(P256Group.G)
+        val localSecretBefore = localSecret.copyOf()
+        val parentScalarBefore = parentScalar.copyOf()
+        val parentPublicBefore = parentPublic.copyOf()
+        val invalidFactor = ByteArray(32)
+        var child: HdkChild? = null
+        var childScalar: ByteArray? = null
+
+        try {
+            child = manager.deriveChild(localSecret, parentPublic, 7u)
+            childScalar = manager.deriveChildPrivateKey(parentScalar, child.factor)
+
+            assertContentEquals(localSecretBefore, localSecret, "deriveChild must borrow the local secret")
+            assertContentEquals(parentPublicBefore, parentPublic, "deriveChild must borrow the parent point")
+            assertContentEquals(parentScalarBefore, parentScalar, "deriveChildPrivateKey must borrow the parent scalar")
+            assertNotSame(parentPublic, child.publicKey)
+            assertNotSame(localSecret, child.factor)
+            assertNotSame(parentScalar, child.factor)
+            assertNotSame(parentScalar, childScalar)
+            assertNotSame(child.factor, childScalar)
+            assertFailsWith<IllegalArgumentException> {
+                manager.deriveChildPrivateKey(parentScalar, invalidFactor)
+            }
+            assertContentEquals(parentScalarBefore, parentScalar, "rejected derivation must preserve borrowed input")
+            assertContentEquals(ByteArray(32), invalidFactor, "rejected derivation must not mutate borrowed factor")
+
+            child.eraseFactor()
+            childScalar.fill(0)
+            assertContentEquals(ByteArray(32), child.factor)
+            assertContentEquals(ByteArray(32), childScalar)
+            assertContentEquals(parentPublicBefore, parentPublic)
+            assertContentEquals(parentScalarBefore, parentScalar)
+        } finally {
+            child?.eraseFactor()
+            childScalar?.fill(0)
+            localSecret.fill(0)
+            parentScalar.fill(0)
+            parentPublic.fill(0)
+            localSecretBefore.fill(0)
+            parentScalarBefore.fill(0)
+            parentPublicBefore.fill(0)
+            invalidFactor.fill(0)
+        }
+    }
+
     @Test
     fun `encrypted metadata API borrows inputs and returns independent owned buffers`() {
         val implementation = AesGcmEncryptedMetadataService()
