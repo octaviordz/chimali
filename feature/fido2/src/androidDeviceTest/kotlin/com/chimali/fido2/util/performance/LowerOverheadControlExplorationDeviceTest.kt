@@ -16,6 +16,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -25,9 +26,10 @@ class LowerOverheadControlExplorationDeviceTest {
     @Test
     fun collectMatchedControls() =
         runBlocking {
-            check(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && Trace.isEnabled()) {
-                "Android Q and enabled tracing required"
-            }
+            assumeTrue(
+                "Android Q and enabled tracing required",
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && Trace.isEnabled(),
+            )
             val args = InstrumentationRegistry.getArguments()
             val runId = requireNotNull(args.getString("run_id"))
             require(runId.matches(Regex("f062-overhead-explore-07-(quiet|cpu_load)")))
