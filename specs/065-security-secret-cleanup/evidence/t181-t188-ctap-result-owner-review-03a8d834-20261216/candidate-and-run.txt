@@ -1,0 +1,9 @@
+Candidate commit: 03a8d8342b087506d47b873794450949cd0ad536
+Candidate tree: f4af19e8d7fbf83152f0c26397953272f0abffd1
+Branch: codex/t189-consent-registration-fix
+Capture kind: focused local AndroidHostTest reports after commit; no device; no canonical coverage capture or comparison
+Gradle: 9.6.0
+JDK: OpenJDK 25.0.5.1
+Platform: Windows x64
+Execution: `:feature:fido2:testAndroidHostTest --tests com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandlerTest --tests com.chimali.fido2.domain.model.MakeCredentialResultOwnershipTest --no-daemon`
+Report totals: 2 CTAP reset tests, 1 result ownership tests; total 3 tests, 0 failures/errors/skips.
