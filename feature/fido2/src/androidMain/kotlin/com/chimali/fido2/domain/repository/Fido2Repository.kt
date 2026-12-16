@@ -14,6 +14,11 @@ interface Fido2Repository {
         userDisplayName: String,
     ): Outcome<CredentialId, DomainError>
 
+    /**
+     * Emits caller-owned mutable credentials. The collector must erase each credential after its
+     * final borrower completes. If downstream rejects an emission, the producer retains cleanup
+     * responsibility for that rejected value; cancellation of collection is propagated.
+     */
     fun getAllCredentials(): Flow<PasskeyCredential>
 
     suspend fun deleteCredential(credentialId: CredentialId): Outcome<Unit, DomainError>

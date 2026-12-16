@@ -26,6 +26,7 @@ interface Fido2Service {
         userDisplayName: String,
     ): Outcome<CredentialId, DomainError>
 
+    /** Emits mutable credential owners to the collector, which must erase them after final use. */
     @Req("NFR-SEC-041", "TR-AUTH-031")
     fun getAllCredentials(): Flow<PasskeyCredential>
 
