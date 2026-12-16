@@ -1,0 +1,9 @@
+Candidate commit: a39d8801a4a947277fe72111ef246bc8e339125e
+Candidate tree: 45e3ce4f56309c2d034d994d079192893c095051
+Branch: codex/t189-consent-registration-fix
+Row: USAGE-U-CORE-CREDENTIAL-ID-HEX-001
+Test command: .\gradlew.bat :feature:fido2:testAndroidHostTest --tests com.chimali.fido2.domain.model.CredentialIdRepresentationPrivacyTest
+Result: 2 tests passed; 0 failures, 0 errors, 0 skipped
+JUnit timestamp: 2026-12-16T09:39:13.457Z
+Toolchain: Gradle 9.6.0; Microsoft OpenJDK 25.0.5.1
+Test type: JVM Android host test; no device workload

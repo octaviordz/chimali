@@ -1,0 +1,4 @@
+repository_path,packet_path,sha256
+feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/CredentialIdRepresentationPrivacyTest.kt,inputs/CredentialIdRepresentationPrivacyTest.kt,4df7a50c8506d763be14d5ec4fdcc33c299ec05a51bd6c57ffe435ea1a9d64c7
+feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PublicKeyCredentialDescriptor.kt,inputs/PublicKeyCredentialDescriptor.kt,79292922986d1263cdd48ea40860070721e03b827cb4f0e70970cd50b7f33a96
+core/domain/src/commonMain/kotlin/com/chimali/core/domain/valueobject/CredentialId.kt,inputs/CredentialId.kt,4023035b764e4e1241d775585da5b950cc1ee9fc8506f213c73600326d54cc8f

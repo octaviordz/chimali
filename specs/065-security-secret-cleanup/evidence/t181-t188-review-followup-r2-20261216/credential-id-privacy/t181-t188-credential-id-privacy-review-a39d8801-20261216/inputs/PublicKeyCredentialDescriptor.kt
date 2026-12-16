@@ -1,0 +1,115 @@
+package com.chimali.fido2.domain.model
+
+import com.chimali.core.domain.valueobject.CredentialId
+
+/**
+ * Domain model representing a PublicKeyCredentialDescriptor.
+ * This describes existing credentials that can be excluded from creation.
+ */
+data class PublicKeyCredentialDescriptor(
+    val type: PublicKeyCredentialType,
+    val id: CredentialId,
+    val transports: List<AuthenticatorTransport>?,
+) {
+    init {
+        validate()
+    }
+
+    /**
+     * Validates the PublicKeyCredentialDescriptor according to FIDO2 specifications.
+     * Throws IllegalArgumentException if validation fails.
+     */
+    fun validate() {
+        // Validate required fields
+        require(type != PublicKeyCredentialType.UNKNOWN) { "Credential type must be specified" }
+
+        // Validate transports if present
+        transports?.let { transportList ->
+            require(transportList.isNotEmpty()) { "Transports list cannot be empty if provided" }
+            require(
+                transportList.size <= MAX_TRANSPORTS_SIZE,
+            ) { "Transports list cannot exceed $MAX_TRANSPORTS_SIZE items" }
+            transportList.forEach { transport ->
+                require(transport != AuthenticatorTransport.UNKNOWN) {
+                    "Transport cannot be UNKNOWN"
+                }
+            }
+        }
+    }
+
+    /** Returns the credential ID as a Base64URL string for CTAP response compatibility. */
+    fun getIdBase64Url(): String = id.encoded
+
+    /**
+     * Checks if this descriptor supports specific transport.
+     */
+    fun supportsTransport(transport: AuthenticatorTransport): Boolean = transports?.contains(transport) ?: false
+
+    /**
+     * Returns a list of supported transports.
+     */
+    fun getSupportedTransports(): List<AuthenticatorTransport> = transports ?: emptyList()
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (javaClass != other?.javaClass) return false
+
+        other as PublicKeyCredentialDescriptor
+
+        if (type != other.type) return false
+        if (id != other.id) return false
+        if (transports != other.transports) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = type.hashCode()
+        result = 31 * result + id.hashCode()
+        result = 31 * result + (transports?.hashCode() ?: 0)
+        return result
+    }
+
+    companion object {
+        /**
+         * Maximum allowed sizes for various fields.
+         */
+        const val MAX_CREDENTIAL_ID_LENGTH = 1023
+        const val MAX_TRANSPORTS_SIZE = 5
+
+        /**
+         * Creates a new PublicKeyCredentialDescriptor with validation.
+         */
+        fun create(
+            type: PublicKeyCredentialType = PublicKeyCredentialType.PUBLIC_KEY,
+            id: CredentialId,
+            transports: List<AuthenticatorTransport>? = null,
+        ): PublicKeyCredentialDescriptor =
+            PublicKeyCredentialDescriptor(
+                type = type,
+                id = id,
+                transports = transports,
+            )
+
+        /**
+         * Creates a descriptor from base64 credential ID.
+         */
+        fun fromBase64Id(
+            type: PublicKeyCredentialType = PublicKeyCredentialType.PUBLIC_KEY,
+            idBase64: String,
+            transports: List<AuthenticatorTransport>? = null,
+        ): PublicKeyCredentialDescriptor = create(type, CredentialId.fromEncoded(idBase64), transports)
+    }
+}
+
+/**
+ * Enumeration of authenticator transport types.
+ */
+enum class AuthenticatorTransport {
+    USB,
+    NFC,
+    BLE,
+    INTERNAL,
+    HYBRID,
+    UNKNOWN,
+}

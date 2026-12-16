@@ -1,0 +1,7 @@
+Candidate commit: f73e09f61a683af683762058c0461bdcef7cf668
+Candidate tree: 84f7cd52182daa094482b3b05c7c80c33b1cf06b
+Parent commit: 53275df298f5ed312e1131812f6d881ca10ff994
+Test task: :feature:fido2:testAndroidHostTest --tests *SimulatedAssessmentFixtureDisposeOwnershipTest
+Result: tests=1, failures=0, errors=0, skipped=0
+Execution: Gradle 9.6.0, JBR 25.0.4.1; host JVM test; synthetic fixture only.
+The exact test passed after commit on this candidate. The broader local pre-commit suite also passed on the retry; an earlier hook run had one non-reproducing PasskeyCredentialTest failure. The worktree contained unrelated uncommitted/untracked files; this is not a clean-checkout or platform-key-erasure claim.
