@@ -91,6 +91,7 @@ internal object SensitiveJsonFields {
         fieldObjectPath: List<String> = emptyList(),
         deserializeSanitized: (ByteArray) -> T,
         attachFields: (T, Map<String, CharArray>) -> T,
+        afterSensitiveFieldCapturedForTest: ((CharArray) -> Unit)? = null,
     ): T {
         require(input.size <= MAX_JSON_DOCUMENT_BYTES) { "JSON document exceeds the supported size" }
         val document = decodeUtf8(input)
@@ -99,7 +100,14 @@ internal object SensitiveJsonFields {
         var sanitized: ByteArray? = null
         var transferred = false
         try {
-            JsonFieldParser(document, fieldNames, fieldObjectPath, fields, redactions).parse()
+            JsonFieldParser(
+                document,
+                fieldNames,
+                fieldObjectPath,
+                fields,
+                redactions,
+                afterSensitiveFieldCapturedForTest,
+            ).parse()
             val sanitizedCharacters = redact(document, redactions)
             try {
                 sanitized = encodeUtf8(sanitizedCharacters)
@@ -236,6 +244,7 @@ internal object SensitiveJsonFields {
         private val fieldObjectPath: List<String>,
         private val fields: MutableMap<String, CharArray>,
         private val redactions: MutableList<Redaction>,
+        private val afterSensitiveFieldCapturedForTest: ((CharArray) -> Unit)?,
     ) {
         private var cursor = 0
 
@@ -263,6 +272,7 @@ internal object SensitiveJsonFields {
                         require(fieldKey !in fields) { "Duplicate sensitive JSON field" }
                         val parsed = parseString()
                         fields[fieldKey] = parsed.characters
+                        afterSensitiveFieldCapturedForTest?.invoke(parsed.characters)
                         redactions += Redaction(parsed.start, parsed.endExclusive)
                     } else {
                         parseString().characters.fill('\u0000')

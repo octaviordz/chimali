@@ -124,6 +124,12 @@ class PasskeyEventStorageOwnershipTest {
             ).encodeToByteArray()
         var sanitizedCopy: ByteArray? = null
         var decoderCalled = false
+        val extractedOwners = mutableListOf<CharArray>()
+        val capturedValues = mutableListOf<CharArray>()
+        repository.afterSnapshotSensitiveFieldCapturedForTest = {
+            extractedOwners += it
+            capturedValues += it.copyOf()
+        }
         try {
             assertFailsWith<IllegalArgumentException> {
                 repository.decodePasskeySnapshotWithDecoder<PasskeyState>(truncated) {
@@ -132,6 +138,11 @@ class PasskeyEventStorageOwnershipTest {
                 }
             }
             assertFalse(decoderCalled)
+            assertEquals(1, extractedOwners.size)
+            assertContentEquals("synthetic-rp".toCharArray(), capturedValues.single())
+            assertContentEquals(CharArray(extractedOwners.single().size), extractedOwners.single())
+
+            repository.afterSnapshotSensitiveFieldCapturedForTest = null
             assertFailsWith<IllegalStateException> {
                 repository.decodePasskeySnapshotWithDecoder<PasskeyState>(complete) {
                     sanitizedCopy = it
@@ -144,6 +155,8 @@ class PasskeyEventStorageOwnershipTest {
         } finally {
             truncated.fill(0)
             complete.fill(0)
+            extractedOwners.forEach { it.fill('\u0000') }
+            capturedValues.forEach { it.fill('\u0000') }
         }
     }
 

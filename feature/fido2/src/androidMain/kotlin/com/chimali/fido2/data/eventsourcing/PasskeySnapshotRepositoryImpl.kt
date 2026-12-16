@@ -28,6 +28,7 @@ class PasskeySnapshotRepositoryImpl(
     private val keyProvider: EventStoreKeyProvider,
 ) : SnapshotRepository {
     internal var afterSnapshotRowReadForTest: ((ByteArray) -> Unit)? = null
+    internal var afterSnapshotSensitiveFieldCapturedForTest: ((CharArray) -> Unit)? = null
     private val json =
         Json {
             ignoreUnknownKeys = true
@@ -193,6 +194,7 @@ class PasskeySnapshotRepositoryImpl(
                     deserializeSanitized = { sanitized ->
                         deserializeSanitized(sanitized).also { decodedSnapshot = it }
                     },
+                    afterSensitiveFieldCapturedForTest = afterSnapshotSensitiveFieldCapturedForTest,
                     attachFields = { snapshot, fields ->
                         val state =
                             snapshot.state as? PasskeyState
