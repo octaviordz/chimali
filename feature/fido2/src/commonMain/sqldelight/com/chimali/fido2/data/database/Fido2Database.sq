@@ -157,10 +157,23 @@ AND sequence_number NOT IN (
     LIMIT 2
 );
 
-truncate_all:
+clear_passkey_credentials:
 DELETE FROM passkey_credential;
+
+clear_relying_parties:
 DELETE FROM relying_party;
+
+clear_user_consent_records:
 DELETE FROM user_consent_record;
+
+clear_bluetooth_hid_sessions:
 DELETE FROM bluetooth_hid_session;
+
+clear_event_store:
 DELETE FROM event_store;
+
+clear_snapshot_store:
 DELETE FROM snapshot_store;
+
+clear_paired_devices:
+DELETE FROM paired_device;
