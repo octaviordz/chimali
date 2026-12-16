@@ -205,6 +205,15 @@ class PostQuantumCryptoTest {
                 !pqCrypto.verify(publicKey, message + byteArrayOf(0), signature),
                 "The independent signature must reject a changed message",
             )
+            val alteredSignature = signature.copyOf().also { it[0] = (it[0].toInt() xor 1).toByte() }
+            try {
+                assertTrue(
+                    !pqCrypto.verify(publicKey, message, alteredSignature),
+                    "The cross-engine fixture must reject an altered expected signature",
+                )
+            } finally {
+                alteredSignature.fill(0)
+            }
         } finally {
             seed.fill(0)
             message.fill(0)
