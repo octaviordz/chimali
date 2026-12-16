@@ -66,6 +66,5 @@ class SimulatedAssessmentFixtureDisposeOwnershipTest {
         return field.get(this) as T
     }
 
-    private fun Any.byteArray(getter: String): ByteArray =
-        javaClass.getMethod(getter).invoke(this) as ByteArray
+    private fun Any.byteArray(getter: String): ByteArray = javaClass.getMethod(getter).invoke(this) as ByteArray
 }
