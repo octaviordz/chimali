@@ -217,6 +217,39 @@ class Ctap2ProtocolTest {
     }
 
     @Test
+    fun `serialized authenticator data is erased when response consumer rejects it`() {
+        val authData = makeAuthData()
+        val borrowedBuffers =
+            listOf(
+                authData.rpIdHash,
+                authData.flags,
+                authData.aaguid,
+                authData.credentialId,
+                authData.publicKey,
+            )
+        val borrowedSnapshots = borrowedBuffers.map(ByteArray::copyOf)
+        var retained: ByteArray? = null
+        try {
+            kotlin.test.assertFailsWith<IllegalStateException> {
+                withSerializedAuthenticatorData(authData) { serialized ->
+                    retained = serialized
+                    assertTrue(serialized.any { it != 0.toByte() }, "serialized control must be nonzero")
+                    error("synthetic response consumer rejection")
+                }
+            }
+
+            val serialized = requireNotNull(retained)
+            assertContentEquals(ByteArray(serialized.size), serialized)
+            borrowedBuffers.zip(borrowedSnapshots).forEach { (borrowed, snapshot) ->
+                assertContentEquals(snapshot, borrowed)
+            }
+        } finally {
+            retained?.fill(0)
+            borrowedSnapshots.forEach { it.fill(0) }
+        }
+    }
+
+    @Test
     fun `success status payload is erased after HID encoding and leaves encoded body borrowed`() {
         val encodedBody = byteArrayOf(0x21, 0x22, 0x23)
         var retained: ByteArray? = null
