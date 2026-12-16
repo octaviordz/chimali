@@ -1,0 +1,2 @@
+review_item_id,source_owner_path,existing_status,evidence_summary,review_question
+USAGE-U-FIDO-PASSKEY-STORAGE-ERROR-001,feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/eventsourcing/StorageResult.kt,Unresolved,"Exact-candidate host test verifies exception sanitization, marker/cause removal, and identity-preserving cancellation propagation; call sites are included for context.","Does this directly satisfy the storage-result boundary? Is an end-to-end repository failure assertion needed for this inventory row? Record exact disposition and limitations."

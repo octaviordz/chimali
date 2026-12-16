@@ -1,0 +1,9 @@
+Candidate commit: 4989fcb9299695fae31d9cacd155f8795be811e6
+Candidate tree: a9b13b051248aa867925da427fe629c362bad0d8
+Branch: codex/t189-consent-registration-fix
+Capture kind: local AndroidHostTest report from full repository pre-commit pipeline; no device; no canonical coverage capture or comparison
+Gradle: 9.6.0
+JDK: OpenJDK 25.0.5.1
+Platform: Windows x64
+Execution provenance: report generated on staged source contents that became this exact candidate during successful local pre-commit verification.
+Focused suite: PasskeyEventStorageOwnershipTest 26/26 passed; 0 failures, errors, skips. Relevant method: `storage result sanitizes malformed UTF-8 failures and preserves cancellation`.

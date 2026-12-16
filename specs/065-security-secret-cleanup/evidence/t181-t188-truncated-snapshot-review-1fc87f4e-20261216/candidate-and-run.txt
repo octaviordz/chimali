@@ -1,0 +1,10 @@
+Candidate commit: 1fc87f4e4a42633b95bc5bb07470953f42e4d61c
+Candidate tree: aac8530c79d872fbc8c861e7adf04d22580c6609
+Branch: codex/t189-consent-registration-fix
+Capture kind: local AndroidHostTest run after commit; no device; no canonical coverage capture or comparison
+Gradle: 9.6.0
+JDK: OpenJDK 25.0.5.1
+Platform: Windows x64
+Execution: `:feature:fido2:testAndroidHostTest --tests com.chimali.fido2.data.eventsourcing.PasskeyEventStorageOwnershipTest --no-daemon`
+Focused report: PasskeyEventStorageOwnershipTest 26 tests; 0 failures, 0 errors, 0 skipped.
+Relevant assertion: `snapshot decoder rejects truncated input and clears sanitized bytes after decoder failure`; updated behavior captures the earlier extracted `rpId` char array, demonstrates it contained the expected synthetic value before return, and verifies the same array is zeroed after a later malformed field truncates parsing.
