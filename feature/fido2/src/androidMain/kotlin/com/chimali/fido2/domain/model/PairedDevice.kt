@@ -12,4 +12,7 @@ data class PairedDevice(
     val alias: String? = null,
     val lastUsedAt: Long,
     val createdAt: Long,
-)
+) {
+    /** Avoid exposing Bluetooth and user-provided host identifiers through generated diagnostics. */
+    override fun toString(): String = "PairedDevice([sensitive host fields redacted])"
+}
