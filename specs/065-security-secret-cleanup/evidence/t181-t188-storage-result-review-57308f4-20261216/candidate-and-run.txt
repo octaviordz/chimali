@@ -1,0 +1,10 @@
+Candidate commit: 57308f4c229816319331024a5219579c8333cbba
+Candidate tree: 84fcea215cafa19e072b4eb8e8abec5ae42f3e2e
+Branch: codex/t189-consent-registration-fix
+Capture kind: local AndroidHostTest run after commit; no device; no canonical coverage capture or comparison
+Gradle: 9.6.0
+JDK: OpenJDK 25.0.5.1
+Platform: Windows x64
+Execution: `:feature:fido2:testAndroidHostTest --tests com.chimali.fido2.data.eventsourcing.PasskeyEventStorageOwnershipTest --no-daemon`
+Focused report: PasskeyEventStorageOwnershipTest 26 tests; 0 failures, 0 errors, 0 skipped.
+Relevant assertions: `storage result sanitizes malformed UTF-8 failures and preserves cancellation` (direct wrapper) and `event append failure erases owned key and plaintext` (real repository append path returns the fixed generic failure, without cause or synthetic error marker, and erases observed plaintext/key).
