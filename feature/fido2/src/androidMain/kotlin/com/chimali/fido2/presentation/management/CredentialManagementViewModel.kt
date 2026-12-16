@@ -10,6 +10,7 @@ import com.chimali.core.common.result.onSuccess
 import com.chimali.core.domain.valueobject.CredentialId
 import com.chimali.fido2.domain.model.PasskeyCredential
 import com.chimali.fido2.domain.model.SensitiveCredentialText
+import com.chimali.fido2.domain.model.admitCredential
 import com.chimali.fido2.domain.usecase.DeleteAllCredentialsUseCase
 import com.chimali.fido2.domain.usecase.DeleteCredentialUseCase
 import com.chimali.fido2.domain.usecase.GetAllCredentialsUseCase
@@ -198,7 +199,9 @@ class CredentialManagementViewModel(
                         val stagedResults = mutableListOf<PasskeyCredential>()
                         var transferred = false
                         try {
-                            searchCredentialsUseCase(operationQuery).collect(stagedResults::add)
+                            searchCredentialsUseCase(operationQuery).collect { credential ->
+                                stagedResults.admitCredential(credential)
+                            }
                             if (generation != requestGeneration) return@collectLatest
                             val replaced = fullCredentialList
                             fullCredentialList = stagedResults.toList()

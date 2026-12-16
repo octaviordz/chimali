@@ -23,6 +23,7 @@ import com.chimali.fido2.data.database.Relying_party
 import com.chimali.fido2.data.service.CredentialMetadataProtectionService
 import com.chimali.fido2.domain.model.PasskeyCredential
 import com.chimali.fido2.domain.model.SensitiveCredentialText
+import com.chimali.fido2.domain.model.admitCredential
 import com.chimali.fido2.domain.repository.CredentialRepository
 import com.chimali.fido2.testing.CapturedDiagnostics
 import com.chimali.fido2.testing.testCredentialIdFromLabel
@@ -248,6 +249,32 @@ class CredentialRepositoryImplTest {
             userIdText.fill('\u0000')
             userNameText.fill('\u0000')
             displayNameText.fill('\u0000')
+            candidate.eraseSensitiveText()
+        }
+    }
+
+    @Test
+    fun `throwing credential batch admission erases owner and propagates failure`() {
+        val candidate = testCredential.copy()
+        val callbackFailure = IllegalStateException("synthetic admission failure")
+        val originalCredentialId = candidate.credentialId.copyOf()
+
+        try {
+            assertTrue(candidate.rpId.contentEquals("https://example.com"))
+            val thrown =
+                assertFailsWith<IllegalStateException> {
+                    mutableListOf<PasskeyCredential>().admitCredential(candidate) { throw callbackFailure }
+                }
+
+            assertSame(callbackFailure, thrown)
+            assertTrue((0 until candidate.rpId.length).all { candidate.rpId[it] == '\u0000' })
+            assertTrue((0 until candidate.userId.length).all { candidate.userId[it] == '\u0000' })
+            assertTrue((0 until candidate.userName.length).all { candidate.userName[it] == '\u0000' })
+            assertTrue((0 until candidate.userDisplayName.length).all { candidate.userDisplayName[it] == '\u0000' })
+            assertContentEquals(ByteArray(originalCredentialId.size), candidate.credentialId)
+            assertTrue(testCredential.rpId.contentEquals("https://example.com"))
+        } finally {
+            originalCredentialId.fill(0)
             candidate.eraseSensitiveText()
         }
     }

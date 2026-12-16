@@ -21,6 +21,7 @@ import com.chimali.fido2.data.mapper.toDomainModel
 import com.chimali.fido2.data.service.CredentialMetadataProtectionService
 import com.chimali.fido2.domain.model.PasskeyCredential
 import com.chimali.fido2.domain.model.SensitiveCredentialText
+import com.chimali.fido2.domain.model.admitCredential
 import com.chimali.fido2.domain.util.matchesCredentialId
 import kotlin.time.Duration.Companion.days
 import kotlinx.coroutines.flow.Flow
@@ -517,20 +518,6 @@ private fun PasskeyCredentialEntity.toCredentialSummary(rpId: CharSequence): Cre
                 .decode(public_key),
         credProtectPolicy = CredentialProtectionPolicy.fromPersisted(cred_protect_policy),
     )
-}
-
-/** Retains a newly hydrated credential only after the local result batch accepts it. */
-internal fun MutableList<PasskeyCredential>.admitCredential(
-    credential: PasskeyCredential,
-    admit: () -> Boolean = { add(credential) },
-) {
-    var admitted = false
-    try {
-        check(admit()) { "Credential batch admission failed" }
-        admitted = true
-    } finally {
-        if (!admitted) credential.eraseSensitiveText()
-    }
 }
 
 /** Retains a newly hydrated summary only after the local result batch accepts it. */
