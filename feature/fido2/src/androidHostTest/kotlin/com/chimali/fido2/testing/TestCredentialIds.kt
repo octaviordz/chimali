@@ -7,12 +7,13 @@ import com.chimali.core.domain.valueobject.CredentialId
 @Req("NFR-SEC-041")
 internal fun testCredentialIdFromLabel(
     label: String,
+    credentialIdFactory: (ByteArray) -> CredentialId = { CredentialId.fromByteArray(it) },
     afterTemporaryBuffersErasedForTest: ((ByteArray, ByteArray) -> Unit)? = null,
 ): CredentialId {
     val labelBytes = label.toByteArray(Charsets.UTF_8)
     val credentialBytes = labelBytes.copyOf(maxOf(CredentialId.MIN_CREDENTIAL_ID_BYTES, labelBytes.size))
     return try {
-        CredentialId.fromByteArray(credentialBytes)
+        credentialIdFactory(credentialBytes)
     } finally {
         labelBytes.fill(0)
         credentialBytes.fill(0)
