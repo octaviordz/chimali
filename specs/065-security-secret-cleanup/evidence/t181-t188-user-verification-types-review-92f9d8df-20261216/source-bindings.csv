@@ -1,0 +1,4 @@
+path,sha256,role
+feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/UserVerificationTypes.kt,ad563e34b90d40a56518409beebb1a73c7d5074012c6b5b9db271af8ded860b0,production source
+feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/UserVerificationTypesOwnershipTest.kt,6e2fba7dc19a10262543cf62e40307e33330d881fa22d9b88d09b9c181517f54,candidate host test
+feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.domain.service.UserVerificationTypesOwnershipTest.xml,6d25a74d690cdc7f79ad972985aa559d1b8e7d63d9db44d344a67e5ac48d0e55,JUnit report

@@ -1,0 +1,4 @@
+candidate_commit=92f9d8df4f5c03f897b49ebc2700eb2fa1c6bdc8
+candidate_tree=64cd845eeb8be2bf5222dd4f0a76b78cc1fef7e2
+run_task=:feature:fido2:testAndroidHostTest --tests com.chimali.fido2.domain.service.UserVerificationTypesOwnershipTest
+result=tests=8 failures=0 errors=0 skipped=0 time=0.062
