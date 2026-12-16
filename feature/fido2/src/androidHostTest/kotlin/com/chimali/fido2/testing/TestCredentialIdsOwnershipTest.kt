@@ -6,6 +6,7 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 
 class TestCredentialIdsOwnershipTest {
     @Test
@@ -40,12 +41,14 @@ class TestCredentialIdsOwnershipTest {
             expectedLabelBytes.copyOf(maxOf(CredentialId.MIN_CREDENTIAL_ID_BYTES, expectedLabelBytes.size))
         var erasedLabelBytes: ByteArray? = null
         var erasedCredentialBytes: ByteArray? = null
+        var factoryCredentialBytes: ByteArray? = null
 
         try {
             assertFailsWith<IllegalStateException> {
                 testCredentialIdFromLabel(
                     label = label,
                     credentialIdFactory = { bytes ->
+                        factoryCredentialBytes = bytes
                         assertContentEquals(expectedCredentialBytes, bytes)
                         error("synthetic construction failure")
                     },
@@ -57,7 +60,9 @@ class TestCredentialIdsOwnershipTest {
             }
 
             assertContentEquals(ByteArray(expectedLabelBytes.size), erasedLabelBytes)
-            assertContentEquals(ByteArray(expectedCredentialBytes.size), checkNotNull(erasedCredentialBytes))
+            val erasedCredentialBuffer = checkNotNull(erasedCredentialBytes)
+            assertSame(factoryCredentialBytes, erasedCredentialBuffer)
+            assertContentEquals(ByteArray(expectedCredentialBytes.size), erasedCredentialBuffer)
         } finally {
             expectedLabelBytes.fill(0)
             expectedCredentialBytes.fill(0)
@@ -72,12 +77,14 @@ class TestCredentialIdsOwnershipTest {
         val expectedLabelBytes = label.toByteArray(Charsets.UTF_8)
         var erasedLabelBytes: ByteArray? = null
         var credentialBytesAtCleanup: ByteArray? = ByteArray(0)
+        var copierLabelBytes: ByteArray? = null
 
         try {
             assertFailsWith<IllegalStateException> {
                 testCredentialIdFromLabel(
                     label = label,
                     credentialBufferCopier = { labelBuffer, requestedSize ->
+                        copierLabelBytes = labelBuffer
                         assertContentEquals(expectedLabelBytes, labelBuffer)
                         assertEquals(
                             maxOf(CredentialId.MIN_CREDENTIAL_ID_BYTES, expectedLabelBytes.size),
@@ -93,6 +100,7 @@ class TestCredentialIdsOwnershipTest {
             }
 
             assertContentEquals(ByteArray(expectedLabelBytes.size), erasedLabelBytes)
+            assertSame(copierLabelBytes, erasedLabelBytes)
             assertNull(credentialBytesAtCleanup)
         } finally {
             expectedLabelBytes.fill(0)
