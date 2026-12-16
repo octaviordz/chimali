@@ -645,6 +645,9 @@ class PasskeyEventStorageOwnershipTest {
                 val result = repository.append(EventKind.PASSKEY, listOf(testEvent("failure-aggregate")))
 
                 assertTrue(result.isFailure)
+                assertEquals("Passkey storage operation failed", result.exceptionOrNull()?.message)
+                assertNull(result.exceptionOrNull()?.cause)
+                assertFalse(result.exceptionOrNull().toString().contains("synthetic encrypt failure"))
                 assertContentEquals(ByteArray(plaintext.size), plaintext)
                 assertContentEquals(ByteArray(32), key)
                 assertTrue(
