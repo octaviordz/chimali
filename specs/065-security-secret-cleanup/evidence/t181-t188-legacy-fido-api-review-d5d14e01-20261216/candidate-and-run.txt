@@ -1,0 +1,11 @@
+Candidate commit: d5d14e01e6dea89223c7bcee47aeb805390de182
+Candidate tree: 4738091d370d58a63f7a6f2a014c84c76d5efc5d
+Branch: codex/t189-consent-registration-fix
+Parent commit: 47f91ecc4a7ca9fc607a87cdcb9b2efc17915ba3
+Capture kind: focused local AndroidHostTest; no device; no canonical coverage capture or comparison
+Gradle: 9.6.0
+JDK: OpenJDK 25.0.5.1
+Platform: Windows x64
+Execution provenance: repository local pre-commit pipeline completed successfully against the staged source contents that became this commit. Reports were generated at 2026-12-16T07:51Z.
+Focused reports: Fido2ServiceImplCredentialFlowOwnershipTest 1/1 passed; Fido2RepositoryImplRegistrationTest 1/1 passed; 0 failures, errors, skips.
+Rerun note: a subsequent wrapper invocation could not open the Gradle distribution lock (access denied); invoking the installed Gradle directly failed to load native-platform.dll. No post-commit rerun is claimed.
