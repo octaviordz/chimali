@@ -1,0 +1,9 @@
+Candidate commit: 36a1b0d982ac9a4ea958d18eed86c4aab01f38d6
+Candidate tree: c7f46eaea16a2a22b836789ffea62ecf5f18008a
+Branch: codex/t189-consent-registration-fix
+Review row: U-FIDO-CAPTURED-DIAGNOSTICS-HELPER-001
+Test command: .\gradlew.bat :feature:fido2:testAndroidHostTest --tests com.chimali.fido2.testing.CapturedDiagnosticsOwnershipTest
+Result: 1 passed; 0 failures, 0 errors, 0 skipped
+JUnit timestamp: 2026-12-16T09:49:21.007Z
+Toolchain: Gradle 9.6.0; Microsoft OpenJDK 25.0.5.1
+Test type: JVM Android host test; no device workload

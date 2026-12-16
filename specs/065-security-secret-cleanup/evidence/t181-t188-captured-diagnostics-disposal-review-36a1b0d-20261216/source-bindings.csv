@@ -1,0 +1,3 @@
+repository_path,packet_path,sha256
+feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/CapturedDiagnostics.kt,inputs/CapturedDiagnostics.kt,dc2ee59331f9d775ee1597f0316d89e6a7c77d2dcaa6bbb4a0a4c3cbdd943cb3
+feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/CapturedDiagnosticsOwnershipTest.kt,inputs/CapturedDiagnosticsOwnershipTest.kt,87d369a9683d71692957b2b92e6c7953f7556a23a79485607bdb9d1e6e510268
