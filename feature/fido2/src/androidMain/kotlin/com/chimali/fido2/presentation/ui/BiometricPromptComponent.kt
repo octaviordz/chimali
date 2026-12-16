@@ -1,7 +1,5 @@
 package com.chimali.fido2.presentation.ui
 
-import androidx.biometric.BiometricManager
-import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,8 +28,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
-import androidx.fragment.app.FragmentActivity
 
 /**
  * T064 — Biometric Prompt Compose component.
@@ -59,65 +55,55 @@ fun BiometricPromptComponent(
     description: String? = null,
     negativeButtonText: String = "Use PIN instead",
 ) {
+    BiometricPromptComponentWithLauncher(
+        title = title,
+        subtitle = subtitle,
+        onSuccess = onSuccess,
+        onError = onError,
+        onFallback = onFallback,
+        modifier = modifier,
+        description = description,
+        negativeButtonText = negativeButtonText,
+        launcher = AndroidBiometricPromptLauncher,
+    )
+}
+
+@Composable
+internal fun BiometricPromptComponentWithLauncher(
+    title: String,
+    subtitle: String,
+    onSuccess: () -> Unit,
+    onError: (errorCode: Int, message: String) -> Unit,
+    onFallback: () -> Unit,
+    launcher: BiometricPromptLauncher,
+    modifier: Modifier = Modifier,
+    description: String? = null,
+    negativeButtonText: String = "Use PIN instead",
+) {
     val context = LocalContext.current
 
     val updatedOnSuccess by rememberUpdatedState(onSuccess)
     val updatedOnError by rememberUpdatedState(onError)
     val updatedOnFallback by rememberUpdatedState(onFallback)
 
-    // Display the Android system biometric dialog when this composable enters composition
-    DisposableEffect(title, subtitle) {
-        val executor = ContextCompat.getMainExecutor(context)
-        val activity = context as? FragmentActivity
+    // Display the Android system biometric dialog when this composable enters composition.
+    // Include every displayed prompt field in the key so identity or fallback text changes restart it.
+    DisposableEffect(launcher, title, subtitle, description, negativeButtonText) {
+        val request = BiometricPromptRequest(title, subtitle, description, negativeButtonText)
+        val callbacks =
+            object : BiometricPromptResultCallbacks {
+                override fun onSuccess() = updatedOnSuccess()
 
-        val promptInfo =
-            BiometricPrompt.PromptInfo
-                .Builder()
-                .setTitle(title)
-                .setSubtitle(subtitle)
-                .apply {
-                    description?.let { setDescription(it) }
-                    setNegativeButtonText(negativeButtonText)
-                    val authenticators =
-                        BiometricManager.Authenticators.BIOMETRIC_STRONG or
-                            BiometricManager.Authenticators.BIOMETRIC_WEAK
-                    setAllowedAuthenticators(authenticators)
-                }.build()
+                override fun onError(
+                    errorCode: Int,
+                    message: String,
+                ) = updatedOnError(errorCode, message)
 
-        val biometricPrompt =
-            activity?.let {
-                BiometricPrompt(
-                    it,
-                    executor,
-                    object : BiometricPrompt.AuthenticationCallback() {
-                        override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                            updatedOnSuccess()
-                        }
-
-                        override fun onAuthenticationError(
-                            errorCode: Int,
-                            errString: CharSequence,
-                        ) {
-                            if (errorCode == BiometricPrompt.ERROR_NEGATIVE_BUTTON ||
-                                errorCode == BiometricPrompt.ERROR_USER_CANCELED
-                            ) {
-                                updatedOnFallback()
-                            } else {
-                                updatedOnError(errorCode, errString.toString())
-                            }
-                        }
-
-                        override fun onAuthenticationFailed() {
-                            // Partial attempt — dialog remains open, no action needed
-                        }
-                    },
-                )
+                override fun onFallback() = updatedOnFallback()
             }
-
-        biometricPrompt?.authenticate(promptInfo)
-
+        val session = launcher.launch(context, request, callbacks)
         onDispose {
-            biometricPrompt?.cancelAuthentication()
+            session?.cancel()
         }
     }
 
