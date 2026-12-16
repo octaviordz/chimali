@@ -2,6 +2,7 @@ package com.chimali.core.domain.eventsourcing.vault
 
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 
@@ -39,6 +40,16 @@ class VaultCommandOwnershipTest {
         empty.clearSensitiveMemory()
         assertNull(empty.title)
         assertNull(empty.payload)
+
+        val titleOnly = VaultCommand.Update(id = "id", title = "title-only".toCharArray())
+        titleOnly.clearSensitiveMemory()
+        assertContentEquals(CharArray("title-only".length) { '\u0000' }, titleOnly.title)
+        assertNull(titleOnly.payload)
+
+        val payloadOnly = VaultCommand.Update(id = "id", payload = byteArrayOf(4, 5))
+        payloadOnly.clearSensitiveMemory()
+        assertNull(payloadOnly.title)
+        assertContentEquals(byteArrayOf(0, 0), payloadOnly.payload)
     }
 
     @Test
@@ -46,6 +57,6 @@ class VaultCommandOwnershipTest {
         val command = VaultCommand.Delete(id = "id")
         command.clearSensitiveMemory()
         assertIs<VaultCommand.Delete>(command)
-        assert(command.id == "id")
+        assertEquals("id", command.id)
     }
 }
