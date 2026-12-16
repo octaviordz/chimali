@@ -1,0 +1,10 @@
+Candidate commit: 9bb77de82545fdb78b6f07453a3d01601bc2aa79
+Candidate tree: ef879141c65453da4748afb007e3d6baa175a8d7
+Test-source-introducing commit: 4989fcb9 (source remains identical in tested candidate)
+Branch: codex/t189-consent-registration-fix
+Review row: U-FIDO-TEST-CREDENTIAL-ID-BUFFER-CLEANUP-001
+Test command: .\gradlew.bat :feature:fido2:testAndroidHostTest --tests com.chimali.fido2.testing.TestCredentialIdsOwnershipTest
+Result: 1 passed; 0 failures, 0 errors, 0 skipped
+JUnit timestamp: 2026-12-16T10:02:07.167Z
+Toolchain: Gradle 9.6.0; Microsoft OpenJDK 25.0.5.1
+Test type: JVM Android host test; no device workload

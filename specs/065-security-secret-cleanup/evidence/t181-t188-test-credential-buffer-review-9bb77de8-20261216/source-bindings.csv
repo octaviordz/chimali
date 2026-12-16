@@ -1,0 +1,3 @@
+repository_path,packet_path,sha256
+feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/TestCredentialIds.kt,inputs/TestCredentialIds.kt,edc190500fffdbae4378d29fd453d29e6ff85591befe938f424a9295a4622159
+feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/TestCredentialIdsOwnershipTest.kt,inputs/TestCredentialIdsOwnershipTest.kt,6f84e459dd2e44b78d84c2d85e5294912ee464227236f61fbba5bf76eec9fb8c
