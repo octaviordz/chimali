@@ -1,0 +1,2 @@
+review_item_id,usage_id,source_path,candidate_commit,candidate_tree,claim_under_review,reviewer_disposition,reviewer_rationale,reviewer_limitations,reviewer_name,reviewer_role,review_date,independence_statement
+USAGE-U-SEC-HDK-MANAGER-API-001,U-SEC-HDK-MANAGER-API-001,core/security/src/commonMain/kotlin/com/chimali/core/security/api/HdkManager.kt,6403a138063a5a04fbca7669ffdf636f7934b7f0,fff22d9e3b332d70c9526197674e4318db9350a1,Interface-level borrowed-input and caller-owned child output contract with invalid-factor non-mutation assertion.,,,,,,,

@@ -1,0 +1,14 @@
+Candidate commit: 6403a138063a5a04fbca7669ffdf636f7934b7f0
+Candidate tree: fff22d9e3b332d70c9526197674e4318db9350a1
+Branch: codex/t189-consent-registration-fix
+Date: 2026-12-16
+Gradle: 9.6.0 wrapper
+JDK: OpenJDK 25.0.5.1
+Platform: Windows x64
+Task: :core:security:testAndroidHostTest
+Filter: com.chimali.core.security.impl.SecurityApiOwnershipContractTest
+Report: candidate-source/TEST-SecurityApiOwnershipContractTest.xml
+Result: 4 tests; 0 failures; 0 errors; 0 skipped
+Device: none; Android host test execution
+Test-only commit: one API-level contract test and imports in SecurityApiOwnershipContractTest.kt
+Scope: HdkManager interface, HdkP256 implementation, HdkChild caller ownership; not full ceremony or production lifecycle acceptance.

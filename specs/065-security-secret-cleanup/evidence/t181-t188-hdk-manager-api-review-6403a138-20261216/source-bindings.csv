@@ -1,0 +1,7 @@
+role,repository_path,packet_path,sha256
+interface,core/security/src/commonMain/kotlin/com/chimali/core/security/api/HdkManager.kt,candidate-source/HdkManager.kt,085a36ffcd412e9077b21c48c20972c10fa5a95ed41ff42b83fbbdc74fbad828
+result-types,core/security/src/commonMain/kotlin/com/chimali/core/security/api/HdkTypes.kt,candidate-source/HdkTypes.kt,04c07a7745e1a9fe5fd61d11ffa7bf8464159161f7b066d2163ff6b4070cd1b5
+implementation,core/security/src/androidMain/kotlin/com/chimali/core/security/hdkeys/HdkP256.kt,candidate-source/HdkP256.kt,a564606accd8cdf2a11cdabbfa6958655517d6b3f51c843a884a5eab7d303d70
+curve-helper,core/security/src/androidMain/kotlin/com/chimali/core/security/hdkeys/P256Group.kt,candidate-source/P256Group.kt,cd8e3d667d986b1785336cb07fa19a191215515183a3b5d35854aa2be472da11
+test,core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/SecurityApiOwnershipContractTest.kt,candidate-source/SecurityApiOwnershipContractTest.kt,dbb92e164cd8e28341c47f9e86eae3c8ca647fd438426b065ba6e5f1355ca1fa
+report,core/security/build/test-results/testAndroidHostTest/TEST-com.chimali.core.security.impl.SecurityApiOwnershipContractTest.xml,candidate-source/TEST-SecurityApiOwnershipContractTest.xml,c15444bf8ce097cf68b137780faa3757da9fbddd2e2b8dde12e4857b46cc9b97
