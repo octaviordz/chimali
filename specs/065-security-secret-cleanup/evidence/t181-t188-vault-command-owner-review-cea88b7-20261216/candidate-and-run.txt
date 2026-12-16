@@ -1,0 +1,13 @@
+Candidate commit: cea88b7d12bcecf3305f7016bfdaa9ca1c898416
+Candidate tree: 05fadc996b164cef847470a95ad4f97dc38693ae
+Branch: codex/t189-consent-registration-fix
+Evidence date: 2026-12-16
+Gradle wrapper: Gradle 9.6.0
+Task: :core:domain:testAndroidHostTest
+Filter: com.chimali.core.domain.eventsourcing.vault.VaultCommandOwnershipTest
+Report: candidate-source/TEST-VaultCommandOwnershipTest.xml
+Result: 3 tests; 0 failures; 0 errors; 0 skipped
+Scope: Android host test execution; no device workload
+Implementation source path: core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultCommand.kt
+Test source path: core/domain/src/commonTest/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultCommandOwnershipTest.kt
+Note: The worktree contains unrelated pre-existing changes. The named candidate commit includes only the VaultCommand ownership test; all other dirty/untracked paths were excluded.

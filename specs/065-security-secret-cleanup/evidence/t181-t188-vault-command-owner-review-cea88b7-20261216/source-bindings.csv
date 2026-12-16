@@ -1,0 +1,4 @@
+role,repository_path,packet_path,sha256
+implementation,core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultCommand.kt,candidate-source/VaultCommand.kt,a9cceed735228498e3db337b27b0739c6c3a5240ffafacfdc1b58a13e92f719b
+test,core/domain/src/commonTest/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultCommandOwnershipTest.kt,candidate-source/VaultCommandOwnershipTest.kt,9d52492ba056213afc3cfb78046b14dec513fd7de736b95ba91ffb247092003c
+report,core/domain/build/test-results/testAndroidHostTest/TEST-com.chimali.core.domain.eventsourcing.vault.VaultCommandOwnershipTest.xml,candidate-source/TEST-VaultCommandOwnershipTest.xml,9c4769c9bfbe4ee44efd4fa8375a304aa28be6bed64133f414c96940631cac35

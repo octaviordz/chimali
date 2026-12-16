@@ -1,0 +1,2 @@
+review_item_id,usage_id,source_path,candidate_commit,candidate_tree,claim_under_review,reviewer_disposition,reviewer_rationale,reviewer_limitations,reviewer_name,reviewer_role,review_date,independence_statement
+USAGE-U-VAULT-COMMAND-OWNER-001,U-VAULT-COMMAND-OWNER-001,core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultCommand.kt,cea88b7d12bcecf3305f7016bfdaa9ca1c898416,05fadc996b164cef847470a95ad4f97dc38693ae,Direct command-level buffer clearing for Create/Update and buffer-free Delete.,,,,,,,
