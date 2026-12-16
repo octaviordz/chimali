@@ -1100,6 +1100,50 @@ class CredentialRepositoryImplTest {
         /** @see NFR-SEC-041 and TR-AUTH-031 */
         @Req("NFR-SEC-041", "TR-AUTH-031")
         @Test
+        fun `search cancellation after emission erases credential and source row`() =
+            runTest {
+                val row = testEntity.copyCredentialRow()
+                coEvery { passkeyCredentialDao.getAllCredentials() } returns flowOf(listOf(row))
+                val query = SensitiveCredentialText.copyOf("test")
+                val cancellation = CancellationException("synthetic search collector cancellation")
+                var emitted: PasskeyCredential? = null
+
+                try {
+                    val thrown =
+                        assertFailsWith<CancellationException> {
+                            repository.searchCredentials(query).collect { credential ->
+                                emitted = credential
+                                throw cancellation
+                            }
+                        }
+                    assertSame(cancellation, thrown)
+                } finally {
+                    query.erase()
+                }
+
+                val credential = requireNotNull(emitted)
+                listOf(
+                    credential.rpId,
+                    credential.userId,
+                    credential.userName,
+                    credential.userDisplayName,
+                ).forEach { owner ->
+                    val copy = owner.copyCharacters()
+                    try {
+                        assertContentEquals(CharArray(copy.size), copy)
+                    } finally {
+                        copy.fill('\u0000')
+                    }
+                }
+                assertContentEquals(ByteArray(credential.credentialId.size), credential.credentialId)
+                listOf(row.rp_id, row.rp_name, row.user_id, row.user_name, row.user_display_name).forEach { bytes ->
+                    assertContentEquals(ByteArray(bytes.size), bytes)
+                }
+            }
+
+        /** @see NFR-SEC-041 and TR-AUTH-031 */
+        @Req("NFR-SEC-041", "TR-AUTH-031")
+        @Test
         fun `projection failure is returned after the event append succeeds`() =
             runTest {
                 val commandSlot = slot<PasskeyCommand>()
