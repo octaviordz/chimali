@@ -84,4 +84,27 @@ class CredentialRepositoryTest {
 
             assertTrue(repository.getAllCredentials().getOrThrow().isEmpty())
         }
+
+    /** @see NFR-SEC-041 and TR-AUTH-031 */
+    @Test
+    fun returnedCredentialSnapshotRemainsCallerOwnedAfterReplacementAndClear() =
+        runTest {
+            val id = CredentialId.fromByteArray(ByteArray(16) { 7 })
+            val original = TestDataFactory.createCredential(id = id, title = "synthetic-original")
+            val replacement = TestDataFactory.createCredential(id = id, title = "synthetic-replacement")
+            repository.saveCredential(original)
+
+            val returnedSnapshot = repository.getAllCredentials().getOrThrow()
+            repository.saveCredential(replacement)
+
+            assertEquals(original, returnedSnapshot.single())
+            assertEquals(replacement, repository.getCredentialById(id).getOrThrow())
+
+            repository.clear()
+
+            assertTrue(repository.getAllCredentials().getOrThrow().isEmpty())
+            // Clearing the fake drops its map reference; it cannot erase immutable values already returned to callers.
+            assertEquals(original, returnedSnapshot.single())
+            assertEquals("synthetic-original", returnedSnapshot.single().title)
+        }
 }
