@@ -19,6 +19,7 @@ import com.chimali.fido2.data.dao.RelyingPartyDao
 import com.chimali.fido2.data.dao.UserConsentRecordDao
 import com.chimali.fido2.data.database.Fido2Database
 import com.chimali.fido2.data.database.Passkey_credential
+import com.chimali.fido2.data.mapper.toDomainModel
 import com.chimali.fido2.data.service.CredentialMetadataProtectionService
 import com.chimali.fido2.domain.model.PasskeyCredential
 import io.mockk.Runs
@@ -316,13 +317,22 @@ class CredentialRepositoryDestructiveBatchTest {
     /** @see NFR-SEC-041 and TR-AUTH-031 */
     @Req("NFR-SEC-041", "TR-AUTH-031")
     @Test
-    fun `authenticator reset rolls back metadata cleanup failure and then removes persisted rows`() =
+    fun `authenticator reset deletes credential before metadata failure and clears remaining stores on retry`() =
         runTest {
             val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
             try {
                 Fido2Database.Schema.create(driver)
                 val database = Fido2Database(driver)
-                val protection = mockk<CredentialMetadataProtectionService>(relaxed = true)
+                val protection =
+                    mockk<CredentialMetadataProtectionService>(relaxed = true) {
+                        every { decryptCredentialMetadata(any(), any()) } answers {
+                            CredentialMetadataProtectionService.CredentialMetadata(
+                                "https://example.com".toCharArray(),
+                                "user-123".toCharArray(),
+                            )
+                        }
+                    }
+                every { decoder.decodePublicKey(any(), any()) } returns Outcome.Success(credential.publicKey)
                 val rpBytes = "https://example.com".encodeToByteArray()
                 database.relyingPartyQueries.insert(
                     id = rpBytes.copyOf(),
@@ -361,6 +371,43 @@ class CredentialRepositoryDestructiveBatchTest {
                         aggregate,
                         protection,
                     )
+                database.passkeyCredentialQueries.insert(
+                    id = row.id,
+                    created_at = row.created_at,
+                    last_used_at = row.last_used_at,
+                    updated_at = row.updated_at,
+                    aaguid = row.aaguid,
+                    cose_algorithm = row.cose_algorithm,
+                    credential_id = row.credential_id,
+                    cred_protect_policy = row.cred_protect_policy,
+                    derivation_profile = row.derivation_profile,
+                    label = row.label,
+                    public_key = row.public_key,
+                    rp_id = row.rp_id.copyOf(),
+                    rp_name = row.rp_name.copyOf(),
+                    sign_count = row.sign_count,
+                    user_display_name = row.user_display_name.copyOf(),
+                    user_id = row.user_id.copyOf(),
+                    user_name = row.user_name.copyOf(),
+                    rp_id_index = row.rp_id_index?.copyOf(),
+                    user_id_index = row.user_id_index?.copyOf(),
+                    encrypted_metadata = row.encrypted_metadata?.copyOf(),
+                )
+                assertEquals(
+                    credential.id.encoded,
+                    database.passkeyCredentialQueries
+                        .select_by_id(credential.id.encoded)
+                        .executeAsOneOrNull()
+                        ?.id,
+                )
+                val mappedCredential =
+                    assertIs<Outcome.Success<*>>(
+                        database.passkeyCredentialQueries
+                            .select_by_id(credential.id.encoded)
+                            .executeAsOne()
+                            .toDomainModel(decoder, protection),
+                    ).data as PasskeyCredential
+                mappedCredential.eraseSensitiveText()
 
                 driver.execute(
                     null,
@@ -390,6 +437,12 @@ class CredentialRepositoryDestructiveBatchTest {
                         .executeAsList()
                         .size,
                 )
+                assertNull(
+                    database.passkeyCredentialQueries
+                        .select_by_id(credential.id.encoded)
+                        .executeAsOneOrNull(),
+                    "Credential deletion commits before the separate RP metadata cleanup",
+                )
 
                 driver.execute(null, "DROP TRIGGER reject_reset_rp_delete", 0)
 
@@ -407,7 +460,14 @@ class CredentialRepositoryDestructiveBatchTest {
                         .executeAsList()
                         .isEmpty(),
                 )
+                assertNull(
+                    database.passkeyCredentialQueries
+                        .select_by_id(credential.id.encoded)
+                        .executeAsOneOrNull(),
+                    "A successful reset removes the persisted credential row",
+                )
             } finally {
+                credential.eraseSensitiveText()
                 driver.close()
             }
         }
