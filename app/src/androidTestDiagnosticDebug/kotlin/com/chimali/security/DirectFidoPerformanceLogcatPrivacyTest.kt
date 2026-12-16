@@ -47,6 +47,14 @@ class DirectFidoPerformanceLogcatPrivacyTest {
                 "The fixed MakeCredential operation label must reach Logcat",
                 emittedSegment.contains("operation=MakeCredential"),
             )
+            assertTrue(
+                "The elapsed timing field must reach Logcat as a non-negative integer",
+                Regex("\\btotal_ns=\\d+\\b").containsMatchIn(emittedSegment),
+            )
+            assertTrue(
+                "The measured user-time field must reach Logcat as a non-negative integer",
+                Regex("\\buser_ns=\\d+\\b").containsMatchIn(emittedSegment),
+            )
             assertFalse("Raw synthetic packet text must not reach Logcat", emittedSegment.contains(marker))
             assertFalse("Base64 synthetic packet text must not reach Logcat", emittedSegment.contains(encodedMarker))
             assertFalse("Hex synthetic packet text must not reach Logcat", emittedSegment.contains(hexMarker))
