@@ -2,8 +2,8 @@ package com.chimali.fido2.performance
 
 import java.lang.reflect.Field
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 
@@ -44,25 +44,16 @@ class SimulatedAssessmentFixtureDisposeOwnershipTest {
 
                 fixture.dispose()
 
-                val summaryKeyAfter =
-                    fixture
-                        .field<Any>("currentSummary")
-                        .javaClass
-                        .getMethod("getStoredPublicKeyEncoding")
-                        .invoke(fixture.field<Any>("currentSummary"))
-                        .let { it as ByteArray }
-                assertEquals(summaryKeyBefore.size, summaryKeyAfter.size)
-                assertTrue(summaryKeyAfter.all { it == 0.toByte() })
-                assertTrue(fixture.field<ByteArray>("generatedKeyBytes").all { it == 0.toByte() })
-                val rpCredentialIdAfter =
-                    fixture
-                        .field<Any>("relyingPartyCredential")
-                        .javaClass
-                        .getMethod("getCredentialId")
-                        .invoke(fixture.field<Any>("relyingPartyCredential"))
-                        .let { it as ByteArray }
-                assertEquals(rpCredentialIdBefore.size, rpCredentialIdAfter.size)
-                assertTrue(rpCredentialIdAfter.all { it == 0.toByte() })
+                // Assert the exact pre-disposal arrays were cleared. Re-reading fields alone could
+                // pass if dispose replaced an owner with a clean copy and left the old bytes live.
+                assertSame(summaryBefore, fixture.field<Any>("currentSummary"))
+                assertSame(rpCredentialBefore, fixture.field<Any>("relyingPartyCredential"))
+                assertSame(generatedBefore, fixture.field<ByteArray>("generatedKeyBytes"))
+                assertSame(summaryKeyBefore, summaryBefore.byteArray("getStoredPublicKeyEncoding"))
+                assertSame(rpCredentialIdBefore, rpCredentialBefore.byteArray("getCredentialId"))
+                assertTrue(summaryKeyBefore.all { it == 0.toByte() })
+                assertTrue(rpCredentialIdBefore.all { it == 0.toByte() })
+                assertTrue(generatedBefore.all { it == 0.toByte() })
             } finally {
                 fixture.dispose()
             }
@@ -74,4 +65,7 @@ class SimulatedAssessmentFixtureDisposeOwnershipTest {
         @Suppress("UNCHECKED_CAST")
         return field.get(this) as T
     }
+
+    private fun Any.byteArray(getter: String): ByteArray =
+        javaClass.getMethod(getter).invoke(this) as ByteArray
 }
