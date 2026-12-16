@@ -239,6 +239,27 @@ class Ctap2ProtocolTest {
         }
     }
 
+    @Test
+    fun `success status payload is erased when HID encoding rejects it`() {
+        val encodedBody = byteArrayOf(0x21, 0x22, 0x23)
+        var retained: ByteArray? = null
+        try {
+            kotlin.test.assertFailsWith<IllegalStateException> {
+                withCtapSuccessStatus(encodedBody) { payload ->
+                    retained = payload
+                    assertContentEquals(byteArrayOf(CTAP2_OK, 0x21, 0x22, 0x23), payload)
+                    error("synthetic HID encoding rejection")
+                }
+            }
+            val payload = requireNotNull(retained)
+            assertContentEquals(ByteArray(payload.size), payload)
+            assertContentEquals(byteArrayOf(0x21, 0x22, 0x23), encodedBody)
+        } finally {
+            encodedBody.fill(0)
+            retained?.fill(0)
+        }
+    }
+
     // ── getInfoResponse ───────────────────────────────────────────────────────
 
     /** @see Ctap2ResponseBuilder.getInfoResponse FR-HID-020 / FR-VAL-020. */

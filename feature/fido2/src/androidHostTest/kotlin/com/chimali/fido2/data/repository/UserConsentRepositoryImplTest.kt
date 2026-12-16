@@ -17,12 +17,36 @@ import java.nio.ByteBuffer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 
 class UserConsentRepositoryImplTest {
+    @Test
+    fun `consent query and deletion propagate cancellation`() =
+        runTest {
+            val dao = mockk<UserConsentRecordDao>()
+            val queryCancellation = CancellationException("synthetic query cancellation")
+            val deleteCancellation = CancellationException("synthetic delete cancellation")
+            every { dao.getRecentConsent(any(), any()) } returns flow { throw queryCancellation }
+            every { dao.deleteConsentByRpId(any()) } throws deleteCancellation
+            val repository = UserConsentRepositoryImpl(dao)
+
+            val queryFailure = assertFailsWith<CancellationException> { repository.getAllConsentRecords().first() }
+            val deleteFailure =
+                assertFailsWith<CancellationException> {
+                    repository.deleteConsentRecordsByRpId(RpId("example.com"))
+                }
+
+            assertSame(queryCancellation, queryFailure)
+            assertSame(deleteCancellation, deleteFailure)
+            verify(exactly = 1) { dao.deleteConsentByRpId(RpId("example.com")) }
+        }
+
     @Test
     fun `record and delete delegate to persistent DAO`() =
         runTest {

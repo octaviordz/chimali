@@ -47,6 +47,40 @@ import kotlinx.serialization.json.jsonObject
 @OptIn(ExperimentalSerializationApi::class)
 @Suppress("LargeClass")
 class PasskeyEventStorageOwnershipTest {
+    @Test
+    fun `snapshot decoder rejects truncated input and clears sanitized bytes after decoder failure`() {
+        val repository = PasskeySnapshotRepositoryImpl(mockk(relaxed = true), mockk(), mockk())
+        val truncated = """{"state":{"rpId":"synthetic-rp","userId":"synthetic-user""".encodeToByteArray()
+        val complete =
+            (
+                """{"state":{"rpId":"synthetic-rp","userId":"synthetic-user",""" +
+                    """"userName":"name","userDisplayName":"display"}}"""
+            ).encodeToByteArray()
+        var sanitizedCopy: ByteArray? = null
+        var decoderCalled = false
+        try {
+            assertFailsWith<IllegalArgumentException> {
+                repository.decodePasskeySnapshotWithDecoder<PasskeyState>(truncated) {
+                    decoderCalled = true
+                    error("truncated input reached decoder")
+                }
+            }
+            assertFalse(decoderCalled)
+            assertFailsWith<IllegalStateException> {
+                repository.decodePasskeySnapshotWithDecoder<PasskeyState>(complete) {
+                    sanitizedCopy = it
+                    error("synthetic decoder failure")
+                }
+            }
+            val observed = requireNotNull(sanitizedCopy)
+            assertTrue(observed.isNotEmpty())
+            assertContentEquals(ByteArray(observed.size), observed)
+        } finally {
+            truncated.fill(0)
+            complete.fill(0)
+        }
+    }
+
     /** @see NFR-SEC-041 and TR-AUTH-031 */
     @Test
     fun `sensitive JSON capacity overflow erases the sanitized serialization copy`() {

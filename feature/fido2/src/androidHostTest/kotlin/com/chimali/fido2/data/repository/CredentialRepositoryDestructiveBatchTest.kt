@@ -374,7 +374,7 @@ class CredentialRepositoryDestructiveBatchTest {
                     0,
                 )
                 assertFailsWith<Exception> {
-                    RelyingPartyDao(database, timeProvider, protection).clearAuthenticatorMetadata()
+                    repository.resetAuthenticator()
                 }
                 assertEquals(
                     1,
