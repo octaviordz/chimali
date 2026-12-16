@@ -1,0 +1,10 @@
+Candidate commit: 4989fcb9299695fae31d9cacd155f8795be811e6
+Candidate tree: a9b13b051248aa867925da427fe629c362bad0d8
+Branch: codex/t189-consent-registration-fix
+Parent commit: f28db76574f25a60c5609585f22876efb451a4fd
+Capture kind: focused local AndroidHostTest; no device; no canonical coverage capture or comparison
+Gradle: 9.6.0
+JDK: OpenJDK 25.0.5.1
+Platform: Windows x64
+Execution provenance: focused test passed; repository local pre-commit pipeline then passed, including full Android host tests on staged source contents that became this exact commit.
+Focused report: TestCredentialIdsOwnershipTest 1/1 passed; 0 failures, errors, skips.

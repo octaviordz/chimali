@@ -1,0 +1,2 @@
+review_item_id,source_owner_path,existing_status,evidence_summary,review_question
+USAGE-U-FIDO-TEST-CREDENTIAL-ID-BUFFER-CLEANUP-001,feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/TestCredentialIds.kt,Unresolved,"Exact-candidate host test asserts both temporary helper buffers are zeroed and confirms the returned synthetic CredentialId remains usable.","Does this establish the test-helper scratch-buffer cleanup claim? State the treatment of immutable input/output strings and any remaining limits."
