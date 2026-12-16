@@ -23,19 +23,17 @@ object Fido2Initializer {
     /** Configures local privacy-scrubbed logging and starts best-effort cryptographic warm-up. */
     @Req("NFR-SEC-010", "FR-AUTH-030")
     fun init(context: Context) {
-        val writers = mutableListOf<LogWriter>()
-        if (com.chimali.core.common.isDebug) {
-            writers.add(PrivacyScrubbingLogWriter(LogcatWriter()))
-        }
-
-        // This writer writes EVERYTHING >= INFO to the local file for post-crash analysis,
-        // and ALWAYS masks sensitive parameters via PrivacyLogScrubber.
-        writers.add(
-            LocalCrashReportingLogWriter(
-                com.chimali.fido2.util.logging
-                    .AndroidLogDirectoryProvider(context),
-            ),
-        )
+        val writers =
+            buildFido2LogWriters(
+                isDebugBuild = com.chimali.core.common.isDebug,
+                createDebugWriter = { LogcatWriter() },
+                createLocalWriter = {
+                    LocalCrashReportingLogWriter(
+                        com.chimali.fido2.util.logging
+                            .AndroidLogDirectoryProvider(context),
+                    )
+                },
+            )
 
         runFido2StartupSequence(
             installLogWriters = {
@@ -56,6 +54,16 @@ object Fido2Initializer {
         )
     }
 }
+
+internal fun buildFido2LogWriters(
+    isDebugBuild: Boolean,
+    createDebugWriter: () -> LogWriter,
+    createLocalWriter: () -> LogWriter,
+): List<LogWriter> =
+    buildList {
+        if (isDebugBuild) add(PrivacyScrubbingLogWriter(createDebugWriter()))
+        add(createLocalWriter())
+    }
 
 internal fun runFido2StartupSequence(
     installLogWriters: () -> Unit,
