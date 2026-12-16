@@ -1,0 +1,9 @@
+Candidate commit: f2bb17b099f603c6a5a8fc397987d9468d126e23
+Candidate tree: 6b575197d4c204cb83fe2717e2c388a4bf719e5b
+Branch: codex/t189-consent-registration-fix
+Review row: U-PAIRED-DEVICE-SCHEMA-001
+Test command: .\gradlew.bat :feature:fido2:testAndroidHostTest --tests com.chimali.fido2.data.database.PairedDeviceSchemaCleanupTest
+Result: 1 passed; 0 failures, 0 errors, 0 skipped
+JUnit timestamp: 2026-12-16T09:55:02.783Z
+Toolchain: Gradle 9.6.0; Microsoft OpenJDK 25.0.5.1
+Driver: SQLDelight JDBC in-memory SQLite; no device workload
