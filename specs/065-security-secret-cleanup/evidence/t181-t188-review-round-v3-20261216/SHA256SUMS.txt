@@ -1,0 +1,10 @@
+6997593f85162b02a1868c800ff3f810282833459390df64434136340ba2a065  nested-packets/t181-t188-credential-id-privacy-review-a39d8801-20261216.zip
+42d6af2b1e3342ac4b0b92d73c0198ca607434e880492e54f8b3e6ff47c3612c  nested-packets/t181-t188-ctap-result-owner-review-03a8d834-20261216.zip
+4b374472dc42aae6579a924010f440629f81b7435ce5ca57b6bd6555aafd5243  nested-packets/t181-t188-direct-fido-logcat-privacy-review-e743a14-20261216.zip
+73a5feb73ca7ee2073a003743c54d3e63c665e093daf1c78a8b194a23f9a3aa5  nested-packets/t181-t188-hdk-manager-api-review-6403a138-20261216.zip
+0ba97d74ea328a28a5074514d7783087c21e0257dd7c3ecbc4d246497d872e95  nested-packets/t181-t188-simulated-assessment-dispose-review-d1c02b8-20261216.zip
+f32029af0c6c17f7b8512758563e4919abec6c51f2f4c5452c87a4a2424972fa  nested-packets/t181-t188-storage-result-review-57308f4-20261216.zip
+058ed5608c777e6468fc02be0301ddcec37ce028cbbb7362473693d9a3af4af1  nested-packets/t181-t188-truncated-snapshot-review-1fc87f4e-20261216.zip
+7a7eb74a65da79889289a752babe0a856301ad247a98ef87dee0a6eb56ca3b5e  nested-packets/t181-t188-vault-command-owner-review-cea88b7-20261216.zip
+e22fbbb0cd88d4f8b9e2d551b33b02037c1a3925016071e82a56b2aad6e6d6fb  README.md
+a0632f73a7c73b36f0338718bab486167b2f0b7b6aabf824ae57542e1304f45f  verify_review_round.py
