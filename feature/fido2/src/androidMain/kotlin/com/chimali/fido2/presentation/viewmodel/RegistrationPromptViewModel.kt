@@ -12,6 +12,7 @@ import com.chimali.fido2.domain.model.MakeCredentialOptions
 import com.chimali.fido2.domain.model.MakeCredentialResult
 import com.chimali.fido2.domain.model.PasskeyCredential
 import com.chimali.fido2.domain.model.SensitiveCredentialText
+import com.chimali.fido2.domain.model.copyCredentialForUiOrEraseResult
 import com.chimali.fido2.domain.service.UserVerificationService
 import com.chimali.fido2.domain.service.VerificationMethod
 import com.chimali.fido2.domain.usecase.RegisterCredentialUseCase
@@ -464,8 +465,7 @@ class RegistrationPromptViewModel(
 
                 if (result is Outcome.Success) {
                     val makeResult = result.data
-                    val credential = makeResult.credential
-                    val uiCredential = credential.copyWithIndependentSensitiveText()
+                    val uiCredential = makeResult.copyCredentialForUiOrEraseResult()
 
                     // Complete transport's deferred only on success with the attestation object
                     if (!completeResponse(

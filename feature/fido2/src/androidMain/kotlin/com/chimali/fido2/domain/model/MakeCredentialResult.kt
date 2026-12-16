@@ -26,3 +26,18 @@ data class MakeCredentialResult(
         attestationObject.eraseSensitiveData()
     }
 }
+
+/**
+ * Creates the independent UI credential owner while the response remains owned by this result.
+ * If copy construction is interrupted, the response cannot be handed off and must be erased.
+ */
+internal fun MakeCredentialResult.copyCredentialForUiOrEraseResult(
+    copyCredential: (PasskeyCredential) -> PasskeyCredential = PasskeyCredential::copyWithIndependentSensitiveText,
+): PasskeyCredential {
+    var copyCompleted = false
+    try {
+        return copyCredential(credential).also { copyCompleted = true }
+    } finally {
+        if (!copyCompleted) eraseSensitiveData()
+    }
+}
