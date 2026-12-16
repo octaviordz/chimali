@@ -48,6 +48,72 @@ import kotlinx.serialization.json.jsonObject
 @Suppress("LargeClass")
 class PasskeyEventStorageOwnershipTest {
     @Test
+    fun `snapshot read clears row payload plaintext and key after truncated payload fails decoding`() =
+        runTest {
+            val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
+            val malformedPayload =
+                """{"state":{"rpId":"synthetic-rp","userId":"synthetic-user""".encodeToByteArray()
+            var snapshotState: PasskeyState? = null
+            try {
+                Fido2Database.Schema.create(driver)
+                val database = Fido2Database(driver)
+                var encryptedPayload: ByteArray? = null
+                var rowPayload: ByteArray? = null
+                var decryptedPayload: ByteArray? = null
+                val observedKeys = mutableListOf<ByteArray>()
+                val provider =
+                    mockk<EventStoreKeyProvider> {
+                        coEvery { getEventStoreKey(any()) } answers {
+                            ByteArray(32) { 3 }.also(observedKeys::add)
+                        }
+                    }
+                val encryptionManager =
+                    mockk<EncryptionManager> {
+                        every { encrypt(any(), any()) } answers {
+                            malformedPayload.copyOf().also { encryptedPayload = it }
+                        }
+                        every { decrypt(any(), any()) } answers {
+                            firstArg<ByteArray>().copyOf().also { decryptedPayload = it }
+                        }
+                    }
+                val repository = PasskeySnapshotRepositoryImpl(database, encryptionManager, provider)
+                val snapshot =
+                    Snapshot(
+                        aggregateId = "truncated-snapshot-payload",
+                        sequenceNumber = 1,
+                        state =
+                            PasskeyState(
+                                id = "truncated-snapshot-payload",
+                                rpId = "synthetic.example".toCharArray(),
+                                userId = "synthetic-user".toCharArray(),
+                                userName = "synthetic-name".toCharArray(),
+                                userDisplayName = "Synthetic Name".toCharArray(),
+                                publicKey = "synthetic-public-key",
+                                coseAlgorithm = -7,
+                                derivationProfile = "chimali-local-hdk-p256-v1",
+                            ).also { snapshotState = it },
+                        timestamp = Clock.System.now(),
+                    )
+                assertTrue(repository.save(EventKind.PASSKEY, snapshot).isSuccess)
+                assertContentEquals(ByteArray(requireNotNull(encryptedPayload).size), encryptedPayload)
+
+                repository.afterSnapshotRowReadForTest = { rowPayload = it }
+                val result = repository.getLatest<PasskeyState>(EventKind.PASSKEY, snapshot.aggregateId)
+
+                assertTrue(result.isFailure)
+                val observedRowPayload = requireNotNull(rowPayload)
+                val observedDecryptedPayload = requireNotNull(decryptedPayload)
+                assertContentEquals(ByteArray(observedRowPayload.size), observedRowPayload)
+                assertContentEquals(ByteArray(observedDecryptedPayload.size), observedDecryptedPayload)
+                observedKeys.forEach { assertContentEquals(ByteArray(it.size), it) }
+            } finally {
+                malformedPayload.fill(0)
+                snapshotState?.eraseSensitiveMetadata()
+                driver.close()
+            }
+        }
+
+    @Test
     fun `snapshot decoder rejects truncated input and clears sanitized bytes after decoder failure`() {
         val repository = PasskeySnapshotRepositoryImpl(mockk(relaxed = true), mockk(), mockk())
         val truncated = """{"state":{"rpId":"synthetic-rp","userId":"synthetic-user""".encodeToByteArray()
