@@ -1,0 +1,2 @@
+review_item_id,candidate_commit,candidate_tree,reviewer,role,review_date,independence_statement,disposition,rationale,accepted_limitations,follow_up
+USAGE-U-FIDO-PAIRED-HOST-MODEL-001,a1e48ff3e248ef841e744df1e2ea57a92aac147a,c69607259ee8c5bad5a5cd8d989f09daf3ea61a9,,,,,,,,
