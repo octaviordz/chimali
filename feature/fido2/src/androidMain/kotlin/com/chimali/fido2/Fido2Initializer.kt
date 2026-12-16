@@ -23,10 +23,6 @@ object Fido2Initializer {
     /** Configures local privacy-scrubbed logging and starts best-effort cryptographic warm-up. */
     @Req("NFR-SEC-010", "FR-AUTH-030")
     fun init(context: Context) {
-        // Authentication request owners are process-local. A prior process may have died before
-        // its Service.onDestroy callback could cancel the request notification.
-        clearStaleAuthenticationRequestNotification(context)
-
         val writers = mutableListOf<LogWriter>()
         if (com.chimali.core.common.isDebug) {
             writers.add(PrivacyScrubbingLogWriter(LogcatWriter()))
@@ -41,13 +37,32 @@ object Fido2Initializer {
             ),
         )
 
-        Logger.setLogWriters(writers)
-
-        Logger.d("FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)")
-
-        // Best-effort provider warm-up; device measurements remain the source of performance evidence.
-        featureScope.launch {
-            WarmUpHelper.warmUpBouncyCastle()
-        }
+        runFido2StartupSequence(
+            installLogWriters = {
+                Logger.setLogWriters(writers)
+                Logger.d("FIDO2 Logging Initialized (Local-only. Privacy Scrubbing Active)")
+            },
+            clearStaleNotification = {
+                // Authentication request owners are process-local. A prior process may have died
+                // before its Service.onDestroy callback could cancel the request notification.
+                clearStaleAuthenticationRequestNotification(context)
+            },
+            startProviderWarmup = {
+                // Best-effort provider warm-up; device measurements remain the source of performance evidence.
+                featureScope.launch {
+                    WarmUpHelper.warmUpBouncyCastle()
+                }
+            },
+        )
     }
+}
+
+internal fun runFido2StartupSequence(
+    installLogWriters: () -> Unit,
+    clearStaleNotification: () -> Unit,
+    startProviderWarmup: () -> Unit,
+) {
+    installLogWriters()
+    clearStaleNotification()
+    startProviderWarmup()
 }
