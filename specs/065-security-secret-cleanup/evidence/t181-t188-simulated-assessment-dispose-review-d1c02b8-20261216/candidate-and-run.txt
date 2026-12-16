@@ -1,0 +1,11 @@
+Candidate commit: d1c02b823467f96264eb1c9da26f28bee2ffc221
+Candidate tree: e5bfc4ff8750f6b8d7494a87f2811f22730b640e
+Branch: codex/t189-consent-registration-fix
+Candidate source path: feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/SimulatedAssessmentFixture.kt
+Test source path: feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/SimulatedAssessmentFixtureDisposeOwnershipTest.kt
+Test task: :feature:fido2:testAndroidHostTest --tests com.chimali.fido2.performance.SimulatedAssessmentFixtureDisposeOwnershipTest
+Observed result: tests=1, skipped=0, failures=0, errors=0
+Report timestamp: 2026-12-16T09:32:02.731Z
+Gradle: 9.6.0
+JDK: Microsoft OpenJDK 25.0.5.1
+Scope: synthetic JVM Android host-test source set; no device run
