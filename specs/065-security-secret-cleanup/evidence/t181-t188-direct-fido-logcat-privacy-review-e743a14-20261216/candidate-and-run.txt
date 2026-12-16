@@ -1,0 +1,19 @@
+Candidate commit: e743a14cced05a8b972a1dde0c333789e35841a7
+Candidate tree: 6bd75d0e86b52b65f3ac5065d08e8872ba8e31ac
+Branch: codex/t189-consent-registration-fix
+Device: emulator-5554 (AOSP Android Test), API 35, x86_64
+ADB server port: 5039
+Gradle: 9.6.0
+AGP: 9.5.1
+Kotlin: 2.3.21
+JDK: Microsoft OpenJDK 25.0.5.1
+
+DiagnosticDebug build: :app:assembleDiagnosticDebug :app:packageDiagnosticDebugAndroidTest -PchimaliTestBuildType=diagnosticDebug
+DiagnosticDebug run: adb -P 5039 shell am instrument -w -r -e class com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest com.chimali.diagnosticdebug.test/androidx.test.runner.AndroidJUnitRunner
+DiagnosticDebug result: OK (1 test)
+
+DiagnosticRelease build: :app:assembleDiagnosticRelease :app:packageDiagnosticReleaseAndroidTest -PchimaliTestBuildType=diagnosticRelease
+DiagnosticRelease run: adb -P 5039 shell am instrument -w -r -e class com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest com.chimali.diagnosticrelease.test/androidx.test.runner.AndroidJUnitRunner
+DiagnosticRelease result: OK (1 test)
+
+The build/run outputs and APK bindings are preserved in runs/. APKs are deliberately not duplicated in this packet.

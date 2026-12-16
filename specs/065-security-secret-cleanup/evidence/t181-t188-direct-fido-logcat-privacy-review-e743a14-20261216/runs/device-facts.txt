@@ -1,0 +1,5 @@
+serial=emulator-5554
+api=35
+abi=x86_64
+fingerprint=Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+captured=2026-12-16 America/Mexico_City
