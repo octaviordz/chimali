@@ -3,7 +3,9 @@ package com.chimali.fido2.testing
 import com.chimali.core.domain.valueobject.CredentialId
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNull
 
 class TestCredentialIdsOwnershipTest {
     @Test
@@ -17,7 +19,8 @@ class TestCredentialIdsOwnershipTest {
         val credentialId =
             testCredentialIdFromLabel(label) { erasedLabelBytes, erasedCredentialBytes ->
                 assertContentEquals(ByteArray(erasedLabelBytes.size), erasedLabelBytes)
-                assertContentEquals(ByteArray(erasedCredentialBytes.size), erasedCredentialBytes)
+                val credentialBuffer = checkNotNull(erasedCredentialBytes)
+                assertContentEquals(ByteArray(credentialBuffer.size), credentialBuffer)
             }
         val returnedBytes = credentialId.toByteArray()
 
@@ -54,12 +57,47 @@ class TestCredentialIdsOwnershipTest {
             }
 
             assertContentEquals(ByteArray(expectedLabelBytes.size), erasedLabelBytes)
-            assertContentEquals(ByteArray(expectedCredentialBytes.size), erasedCredentialBytes)
+            assertContentEquals(ByteArray(expectedCredentialBytes.size), checkNotNull(erasedCredentialBytes))
         } finally {
             expectedLabelBytes.fill(0)
             expectedCredentialBytes.fill(0)
             erasedLabelBytes?.fill(0)
             erasedCredentialBytes?.fill(0)
+        }
+    }
+
+    @Test
+    fun `helper erases label buffer when credential buffer allocation fails`() {
+        val label = "synthetic-allocation-failure"
+        val expectedLabelBytes = label.toByteArray(Charsets.UTF_8)
+        var erasedLabelBytes: ByteArray? = null
+        var credentialBytesAtCleanup: ByteArray? = ByteArray(0)
+
+        try {
+            assertFailsWith<IllegalStateException> {
+                testCredentialIdFromLabel(
+                    label = label,
+                    credentialBufferCopier = { labelBuffer, requestedSize ->
+                        assertContentEquals(expectedLabelBytes, labelBuffer)
+                        assertEquals(
+                            maxOf(CredentialId.MIN_CREDENTIAL_ID_BYTES, expectedLabelBytes.size),
+                            requestedSize,
+                        )
+                        error("synthetic credential buffer allocation failure")
+                    },
+                    afterTemporaryBuffersErasedForTest = { labelBuffer, credentialBuffer ->
+                        erasedLabelBytes = labelBuffer
+                        credentialBytesAtCleanup = credentialBuffer
+                    },
+                )
+            }
+
+            assertContentEquals(ByteArray(expectedLabelBytes.size), erasedLabelBytes)
+            assertNull(credentialBytesAtCleanup)
+        } finally {
+            expectedLabelBytes.fill(0)
+            erasedLabelBytes?.fill(0)
+            credentialBytesAtCleanup?.fill(0)
         }
     }
 }
