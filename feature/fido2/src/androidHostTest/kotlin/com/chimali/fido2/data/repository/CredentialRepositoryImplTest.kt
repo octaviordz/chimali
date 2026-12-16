@@ -758,6 +758,7 @@ class CredentialRepositoryImplTest {
                         copy.fill('\u0000')
                     }
                 }
+                assertContentEquals(ByteArray(credential.credentialId.size), credential.credentialId)
                 listOf(row.rp_id, row.rp_name, row.user_id, row.user_name, row.user_display_name).forEach { bytes ->
                     assertContentEquals(ByteArray(bytes.size), bytes)
                 }
