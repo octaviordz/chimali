@@ -1,0 +1,90 @@
+{
+  "candidate": {
+    "commit": "f3a3bb755edee07b7675a44e4735eb190dfafdfb",
+    "tree": "157ddd39b6891833ba067f95c60fe1051439de71",
+    "parent": "440009e7017e68c83875e20f07355ad34b4d4b1b",
+    "subject": "test(fido2): cover credential list identity lifecycle"
+  },
+  "run": {
+    "task": ":feature:fido2:connectedAndroidDeviceTest",
+    "arguments": [
+      "-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.presentation.management.CredentialListScreenTest",
+      "--no-daemon"
+    ],
+    "device": "sec065_candidate3b_aosp35 (AVD)",
+    "adb_serial": "emulator-5554",
+    "adb_server_port": 5039,
+    "api": 35,
+    "abi": "x86_64",
+    "gradle": "9.6.0",
+    "java": "Microsoft OpenJDK 25.0.5.1",
+    "junit_path": "run/TEST-sec065_candidate3b_aosp35(AVD) - 15.xml",
+    "junit_sha256": "6b0bb03a8cd9fa6283deb621bbd76e26429759fee12a56ec12bc1f5f6dcb3d26",
+    "timestamp": "2026-12-17T03:42:29",
+    "result": {
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "screen_displaysEmptyState_whenNoCredentials",
+        "screen_displaysCredentials_whenAvailable",
+        "screen_showsDeleteDialog_whenDeleteIconClicked",
+        "credentialReplacementAndCompositionDisposalUpdateAccessibleContent"
+      ]
+    },
+    "gradle_log_path": "run/gradle-test.log",
+    "gradle_log_sha256": "c3ee547a48a3cd93561f519586c87b23db7c47f002fc74039e4f6128a51a795e",
+    "apk_path": "feature/fido2/build/outputs/apk/androidTest/fido2-androidTest.apk",
+    "apk_sha256": "47e3545b941b3d9511794f4dfcf8dfe55ddc10f63b3e04cd55d8ff136177e025",
+    "apk_bytes": 164077602,
+    "avd": "C:/Users/octav/.android/avd/sec065_candidate3b_aosp35.avd",
+    "captured_gradle_log_sha256": "1936482a01ef93a2454753f2f84f85dd9e5e0e8fe3c2132930572c2c67b843cf",
+    "gradle_log_normalization": "Trailing horizontal whitespace removed and line endings normalized to LF; captured raw log SHA-256 is retained separately."
+  },
+  "sources": [
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialComponents.kt",
+      "git_blob": "114007eb562b4c854e2b27a37722261a81fb7611",
+      "sha256": "625214c164161fe5b08ecf35187d774fa440f644e7fe8271bc2ee743fb089b59",
+      "bytes": 6970
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialListScreen.kt",
+      "git_blob": "57f1895ec31e3b0327c92e19bf73654d457d9175",
+      "sha256": "2d495c79c04ca5dead70afcbced0178b8c93cc2d8fc03d187419c1514695475b",
+      "bytes": 16710
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModel.kt",
+      "git_blob": "0864b91e23c158bb971ee5c5b203d97ab29e65b6",
+      "sha256": "6893e3e9b3fc59ad49a6e5c364f8b118a43f5af1d956da8d4f0ec1df7d0688ae",
+      "bytes": 26146
+    },
+    {
+      "path": "feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/management/CredentialListScreenTest.kt",
+      "git_blob": "02efdb78837f95387cf36551af7c9c5d784fd3fd",
+      "sha256": "bdb7c0c384fb9e7e77ccb229e64c1aba6a259847105e9537e5c822a831b8c7b4",
+      "bytes": 10091
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PasskeyCredential.kt",
+      "git_blob": "41fc8920a7d84074e885117942133846596065ef",
+      "sha256": "c8cf4143c5dd1a97a81af05128f6ca791b648759a58eeddde218fe19f1bb94e2",
+      "bytes": 28287
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/SensitiveCredentialText.kt",
+      "git_blob": "c8ee7dc0a06dc35cbcd2ad5bea494642206df2c2",
+      "sha256": "e9971e192c8e004b6ed67cccda96742043d28e2a045c60cb92442a09323a714d",
+      "bytes": 10346
+    }
+  ],
+  "limitations": [
+    "The existing checkout had unrelated tracked and untracked changes; included source snapshots are byte-identical to the named candidate Git blobs.",
+    "Single API 35 x86_64 AVD; synthetic credentials; test-only evidence.",
+    "Compose semantics and mutable text-owner zeroing are observed; immutable Compose/Android renderer strings, accessibility-service caches, heap/native/provider/OS copies and physical erasure are not.",
+    "No production R8/signing, release, hosted integration or overall T188 closure is claimed."
+  ]
+}

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="4" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-17T03:42:29" hostname="localhost">
+  <testsuite name="com.chimali.fido2.presentation.management.CredentialListScreenTest" tests="4" failures="0" errors="0" skipped="0" time="7.279" timestamp="2026-12-17T03:42:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="screen_displaysEmptyState_whenNoCredentials" classname="com.chimali.fido2.presentation.management.CredentialListScreenTest" time="3.143" />
+    <testcase name="screen_displaysCredentials_whenAvailable" classname="com.chimali.fido2.presentation.management.CredentialListScreenTest" time="1.395" />
+    <testcase name="screen_showsDeleteDialog_whenDeleteIconClicked" classname="com.chimali.fido2.presentation.management.CredentialListScreenTest" time="1.264" />
+    <testcase name="credentialReplacementAndCompositionDisposalUpdateAccessibleContent" classname="com.chimali.fido2.presentation.management.CredentialListScreenTest" time="1.477" />
+  </testsuite>
+</testsuites>
