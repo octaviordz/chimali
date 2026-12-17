@@ -195,7 +195,7 @@ class PostQuantumCryptoTest {
                 if (decodeCount == 1) {
                     ByteArray(8) { 0x5A.toByte() }.also { firstDecoded = it }
                 } else {
-                    throw IllegalArgumentException("synthetic later-field decode failure")
+                    requireNotNull<ByteArray>(null) { "synthetic later-field decode failure" }
                 }
             }
         }
@@ -213,7 +213,7 @@ class PostQuantumCryptoTest {
         assertFailsWith<IllegalStateException> {
             rejectsChangedMessage(originalMessage) { candidate ->
                 changedMessage = candidate
-                throw IllegalStateException("synthetic verifier failure")
+                error("synthetic verifier failure")
             }
         }
 
@@ -231,7 +231,7 @@ class PostQuantumCryptoTest {
             assertFailsWith<IllegalStateException> {
                 publicKeySha256AndClear(publicKey) { copy ->
                     publicDataCopy = copy
-                    throw IllegalStateException("synthetic digest failure")
+                    error("synthetic digest failure")
                 }
             }
         } finally {

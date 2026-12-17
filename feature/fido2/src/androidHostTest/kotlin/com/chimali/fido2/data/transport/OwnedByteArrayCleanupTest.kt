@@ -11,7 +11,7 @@ class OwnedByteArrayCleanupTest {
 
         assertThrows(IllegalStateException::class.java) {
             forEachAndClear(arrays) { index, _ ->
-                if (index == 0) throw IllegalStateException("synthetic first-fragment failure")
+                if (index == 0) error("synthetic first-fragment failure")
             }
         }
 
