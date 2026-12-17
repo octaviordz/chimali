@@ -32,12 +32,19 @@ class PairedDeviceSchemaCleanupTest {
 
                 val remaining = queries.select_all().executeAsList()
                 assertEquals(1, remaining.size)
-                assertEquals("AA:BB:CC:00:00:02", remaining.single().mac_address)
+                val retainedRow = remaining.single()
+                assertEquals("AA:BB:CC:00:00:02", retainedRow.mac_address)
+                assertEquals("synthetic-host-AA:BB:CC:00:00:02", retainedRow.name)
+                assertEquals("synthetic-alias-AA:BB:CC:00:00:02", retainedRow.alias)
+                assertEquals(0x0200L, retainedRow.device_class)
+                assertEquals(2_000L, retainedRow.created_at)
+                assertEquals(2_000L, retainedRow.last_used_at)
                 assertNull(queries.select_by_address("AA:BB:CC:00:00:01").executeAsOneOrNull())
 
-                // The repository flow agrees with the raw query state.
+                // The repository flow agrees with the raw query state and preserves
+                // the complete owner for the paired identity that remains.
                 val flowRows = repository.getAllPairedDevices().first()
-                assertEquals(listOf("AA:BB:CC:00:00:02"), flowRows.map { it.macAddress })
+                assertEquals(listOf(device("AA:BB:CC:00:00:02", createdAt = 2_000L)), flowRows)
             } finally {
                 driver.close()
             }
@@ -50,7 +57,7 @@ class PairedDeviceSchemaCleanupTest {
         macAddress = mac,
         name = "synthetic-host-$mac",
         deviceClass = 0x0200,
-        alias = null,
+        alias = "synthetic-alias-$mac",
         lastUsedAt = createdAt,
         createdAt = createdAt,
     )
