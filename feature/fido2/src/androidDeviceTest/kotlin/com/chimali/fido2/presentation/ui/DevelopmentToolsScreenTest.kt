@@ -174,6 +174,7 @@ class DevelopmentToolsScreenTest {
     /** @see NFR-SEC-041 and TR-AUTH-031 */
     @Test
     fun manualRecoveryDisablesImeLearningAutofillAndExtractedText() {
+        val originalAutofillImportance = composeTestRule.activity.window.decorView.importantForAutofill
         composeTestRule.setContent {
             MaterialTheme {
                 DevelopmentToolsContent(
@@ -223,6 +224,14 @@ class DevelopmentToolsScreenTest {
                 composeTestRule.activity.window.decorView.importantForAutofill,
             )
         }
+
+        composeTestRule.onNodeWithContentDescription("Toggle recover form").performClick()
+        composeTestRule.waitForIdle()
+        assertEquals(
+            "Autofill importance must be restored when the sensitive form leaves composition",
+            originalAutofillImportance,
+            composeTestRule.activity.window.decorView.importantForAutofill,
+        )
     }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
