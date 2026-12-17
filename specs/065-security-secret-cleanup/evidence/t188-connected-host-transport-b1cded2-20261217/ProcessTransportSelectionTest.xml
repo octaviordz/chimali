@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-17T23:42:19.610Z" hostname="LOQ15IRX10-3" time="0.982">
+  <properties/>
+  <testcase name="testOneSnapshotBeforeTransportConstructionOrHardware()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.096"/>
+  <testcase name="testUnknownCapabilityYieldsSelectedNotStarted()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.002"/>
+  <testcase name="testNonInitializingCapabilityCheckUnsupportedAndRecoverableStates()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.004"/>
+  <testcase name="reconnectKeepsTheFrozenModeAndARecreatedProcessRestoresTheSavedMode()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.006"/>
+  <testcase name="testSnapshotTimeoutEnforces5sDeadline()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.006"/>
+  <testcase name="testFreshBoundedRetryAfterCorrectedCapability()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.012"/>
+  <testcase name="testImmutableSelectionOnceFrozen()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.003"/>
+  <testcase name="activationFailureDiagnosticsOmitExceptionDetailsAndPreserveFailureCause()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.143"/>
+  <testcase name="testConcurrentCallersShareActivationAttempt()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.005"/>
+  <testcase name="testZeroUnselectedFakeCalls()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.004"/>
+  <testcase name="cancelledActivationReleasesResourcesAndCompletesConcurrentWaiters()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.004"/>
+  <testcase name="failedActivationCleansPartialTransportBeforeRetry()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.004"/>
+  <testcase name="testServiceFirstCreationWithoutPrematureUse()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.002"/>
+  <testcase name="connectedHostStateDropsPreviousDeviceOnReplacementErrorAndDisconnect()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.657"/>
+  <testcase name="preferenceReadFailureAndSnapshotTimeoutEmitOnlyFixedDiagnostics()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.005"/>
+  <testcase name="classicHidCapabilityIsUnknownWhenAndroidCannotPreflightOemProfileBinding()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.001"/>
+  <testcase name="testBleOutboundConnectionRejection()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.003"/>
+  <testcase name="testLazyActivationTimeoutEnforces5sDeadline()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.005"/>
+  <testcase name="testInvalidPreferenceYieldsUnavailableInvalidPreferenceWithoutFallback()" classname="com.chimali.fido2.data.transport.ProcessTransportSelectionTest" time="0.003"/>
+  <system-out><![CDATA[Warn: ProcessTransportSelection: Initial preference snapshot timed out
+Warn: ProcessTransportSelection: Selected transport startup timed out
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

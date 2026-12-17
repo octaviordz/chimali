@@ -1,0 +1,2 @@
+task_id,register,row_id,candidate_commit,candidate_tree,reviewer,reviewer_role,independence_statement,disposition,rationale,accepted_limits,additional_evidence_required
+T250,T188,USAGE-U-FIDO-CONNECTED-HOST-TRANSPORT-001,b1cded2d8976bfdf0e3d50299f869352059122f6,1184fbb1a4a0899936b17f6b998759713de4803f,,,,,,,,
