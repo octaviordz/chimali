@@ -14,6 +14,7 @@ import com.chimali.fido2.domain.repository.TransportAvailability
 import com.chimali.fido2.domain.repository.TransportUnavailableReason
 import com.chimali.fido2.presentation.navigation.Fido2UiEvent
 import com.chimali.fido2.presentation.navigation.Fido2UiEventBus
+import com.chimali.fido2.presentation.navigation.PendingRequestNavigationTracker
 import com.chimali.fido2.service.Fido2TransportService
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -79,6 +80,7 @@ class Fido2HomeViewModel(
     private val repository: com.chimali.fido2.domain.repository.PairedDeviceRepository,
     private val uiEventBus: Fido2UiEventBus,
 ) : ViewModel() {
+    internal val pendingRequestNavigationTracker = PendingRequestNavigationTracker()
     val connectionState: StateFlow<Fido2ConnectionState> = fido2Transport.connectionState
     val processTransportState = processTransportSelection.state
     val uiEvents: SharedFlow<Fido2UiEvent> = uiEventBus.events

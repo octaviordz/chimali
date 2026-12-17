@@ -81,6 +81,7 @@ import com.chimali.fido2.R
 import com.chimali.fido2.data.transport.Fido2ConnectionState
 import com.chimali.fido2.domain.repository.BluetoothTransportMode
 import com.chimali.fido2.presentation.navigation.Fido2UiEvent
+import com.chimali.fido2.presentation.navigation.PendingRequestNavigationTracker
 import com.chimali.fido2.presentation.ui.components.ChimaliButton
 import com.chimali.fido2.presentation.ui.components.ChimaliOutlinedButton
 import com.chimali.fido2.presentation.viewmodel.Fido2HomeViewModel
@@ -135,6 +136,7 @@ fun Fido2HomeScreen(
     Fido2EventObserver(
         pendingRegistration = viewModel.pendingRegistrationRequest,
         pendingAuthentication = viewModel.pendingAuthenticationRequest,
+        navigationTracker = viewModel.pendingRequestNavigationTracker,
         onRegisterRequest = onRegisterRequest,
         onAuthenticateRequest = onAuthenticateRequest,
     )
@@ -462,9 +464,10 @@ internal fun PairingRecoveryDialog(
 }
 
 @Composable
-private fun Fido2EventObserver(
+internal fun Fido2EventObserver(
     pendingRegistration: kotlinx.coroutines.flow.StateFlow<Fido2UiEvent.RegistrationRequested?>,
     pendingAuthentication: kotlinx.coroutines.flow.StateFlow<Fido2UiEvent.AuthenticationRequested?>,
+    navigationTracker: PendingRequestNavigationTracker,
     onRegisterRequest: () -> Unit,
     onAuthenticateRequest: () -> Unit,
 ) {
@@ -474,10 +477,22 @@ private fun Fido2EventObserver(
     val latestOnAuthenticate by rememberUpdatedState(onAuthenticateRequest)
 
     LaunchedEffect(registration?.deferred) {
-        if (registration != null) latestOnRegister()
+        val request = registration
+        if (request != null && navigationTracker.claimRegistration(request.deferred)) {
+            latestOnRegister()
+        }
     }
     LaunchedEffect(authentication?.deferred, registration?.deferred) {
-        if (authentication != null && registration == null) latestOnAuthenticate()
+        val request = authentication
+        if (
+            request != null &&
+            navigationTracker.claimAuthentication(
+                response = request.deferred,
+                registrationPending = registration != null,
+            )
+        ) {
+            latestOnAuthenticate()
+        }
     }
 }
 
