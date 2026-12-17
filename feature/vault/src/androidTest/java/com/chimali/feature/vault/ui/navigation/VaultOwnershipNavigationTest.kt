@@ -170,6 +170,7 @@ class VaultOwnershipNavigationTest(
             vm.state.value.labels
                 .isNotEmpty()
         }
+        compose.onNodeWithText("entry").assertExists()
         val original =
             vm.state.value
                 .items
@@ -188,6 +189,7 @@ class VaultOwnershipNavigationTest(
                 vm.state.value.labels
                     .isEmpty()
         }
+        compose.onNodeWithText("entry").assertDoesNotExist()
 
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         compose.waitUntil(timeoutMillis = 10_000) {
@@ -203,6 +205,7 @@ class VaultOwnershipNavigationTest(
                 .single()
                 .title !== title,
         )
+        compose.onNodeWithText("entry").assertExists()
     }
 
     @Test
