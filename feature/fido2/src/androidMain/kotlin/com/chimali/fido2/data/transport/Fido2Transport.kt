@@ -26,19 +26,25 @@ sealed class Fido2ConnectionState {
     data class Connecting(
         @Req("FR-BLE-080", "FR-BT-SEL-040")
         val device: BluetoothDevice? = null,
-    ) : Fido2ConnectionState()
+    ) : Fido2ConnectionState() {
+        override fun toString(): String = "Connecting"
+    }
 
     @Req("FR-BLE-080", "FR-BT-SEL-040")
     data class Connected(
         @Req("FR-BLE-080", "FR-BT-SEL-040")
         val device: BluetoothDevice? = null,
-    ) : Fido2ConnectionState()
+    ) : Fido2ConnectionState() {
+        override fun toString(): String = "Connected"
+    }
 
     @Req("FR-BLE-080", "FR-BT-SEL-040")
     data class Error(
         @Req("FR-BLE-080", "FR-BT-SEL-040")
         val message: String,
-    ) : Fido2ConnectionState()
+    ) : Fido2ConnectionState() {
+        override fun toString(): String = "Error"
+    }
 }
 
 /** Exception returned when BLE transport is asked to initiate an outbound host connection. */

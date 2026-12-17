@@ -1,5 +1,6 @@
 package com.chimali.fido2.data.transport
 
+import android.bluetooth.BluetoothDevice
 import android.os.Build
 import co.touchlab.kermit.LogWriter
 import co.touchlab.kermit.Logger
@@ -12,12 +13,14 @@ import com.chimali.fido2.domain.repository.TransportPreference
 import com.chimali.fido2.domain.repository.TransportPreferenceResult
 import com.chimali.fido2.domain.repository.TransportSaveResult
 import com.chimali.fido2.domain.repository.TransportUnavailableReason
+import io.mockk.mockk
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -30,6 +33,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -97,6 +101,10 @@ class ProcessTransportSelectionTest {
         var connectCallCount = AtomicInteger(0)
         var disconnectCallCount = AtomicInteger(0)
         var connectDeviceCallCount = AtomicInteger(0)
+
+        fun emitConnectionState(state: Fido2ConnectionState) {
+            mutableConnectionState.value = state
+        }
 
         override suspend fun connect(): Result<Unit> {
             connectCallCount.incrementAndGet()
@@ -518,6 +526,56 @@ class ProcessTransportSelectionTest {
                 assertTrue(controller.connect().isSuccess)
                 assertEquals(TransportAvailability.Ready, controller.state.value.availability)
                 assertEquals(1, recovered.connectCallCount.get())
+            } finally {
+                controller.close()
+            }
+        }
+
+    @Test
+    @Req("FR-BLE-080", "FR-BT-SEL-040", "NFR-SEC-041")
+    fun connectedHostStateDropsPreviousDeviceOnReplacementErrorAndDisconnect() =
+        runTest {
+            val fakeTransport = FakeTransport("FIDO_BLE")
+            val controller =
+                ProcessTransportSelection(
+                    settingsRepository = FakeSettingsRepository(),
+                    capabilityChecker = FakeCapabilityChecker(),
+                    bleTransportFactory = { fakeTransport },
+                    classicTransportFactory = { FakeTransport("CLASSIC_HID") },
+                    coroutineScope = this,
+                )
+            val previousHost = mockk<BluetoothDevice>()
+            val replacementHost = mockk<BluetoothDevice>()
+
+            try {
+                controller.startSnapshot()
+                advanceUntilIdle()
+                assertTrue(controller.connect().isSuccess)
+
+                fakeTransport.emitConnectionState(Fido2ConnectionState.Connected(previousHost))
+                runCurrent()
+                val previousState = assertIs<Fido2ConnectionState.Connected>(controller.connectionState.value)
+                assertSame(previousHost, previousState.device)
+                assertEquals("Connected", previousState.toString())
+
+                fakeTransport.emitConnectionState(Fido2ConnectionState.Connected(replacementHost))
+                runCurrent()
+                val replaced = assertIs<Fido2ConnectionState.Connected>(controller.connectionState.value)
+                assertSame(replacementHost, replaced.device)
+                assertTrue(replaced.device !== previousHost)
+                assertEquals("Connected", replaced.toString())
+
+                val errorMarker = "synthetic-host-marker-and-address"
+                fakeTransport.emitConnectionState(Fido2ConnectionState.Error(errorMarker))
+                runCurrent()
+                val error = assertIs<Fido2ConnectionState.Error>(controller.connectionState.value)
+                assertEquals(errorMarker, error.message)
+                assertEquals("Error", error.toString())
+                assertTrue(!error.toString().contains(errorMarker))
+                assertTrue(!replaced.toString().contains(errorMarker))
+
+                assertTrue(controller.disconnect().isSuccess)
+                assertEquals(Fido2ConnectionState.Idle, controller.connectionState.value)
             } finally {
                 controller.close()
             }
