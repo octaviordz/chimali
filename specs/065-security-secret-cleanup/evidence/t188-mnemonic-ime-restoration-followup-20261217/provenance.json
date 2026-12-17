@@ -1,0 +1,73 @@
+{
+  "candidate": {
+    "commit": "25268e5c01e96e911c8a8af69d33c8494bf1405a",
+    "tree": "b965f7aaab3d59d7e3832423a38a7ece674b0ce9",
+    "parent": "a813c17ea529168d0c2a47d229cb77dae7cd2fbf",
+    "subject": "test(fido2): verify mnemonic input policy restoration"
+  },
+  "run": {
+    "gradleTask": ":feature:fido2:connectedAndroidDeviceTest",
+    "arguments": [
+      "-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest#manualRecoveryDisablesImeLearningAutofillAndExtractedText",
+      "--no-daemon"
+    ],
+    "device": {
+      "serial": "emulator-5554",
+      "avd": "sec065_candidate3b_aosp35",
+      "api": 35,
+      "abi": "x86_64",
+      "adbServerPort": 5039,
+      "defaultInputMethod": "com.android.inputmethod.latin/.LatinIME",
+      "installedInputMethodIds": [
+        "com.android.inputmethod.latin/.LatinIME"
+      ],
+      "capturedBy": "adb shell settings get secure default_input_method; adb shell ime list -a"
+    },
+    "gradle": "9.6.0",
+    "java": "Microsoft OpenJDK 25.0.5.1",
+    "junitPath": "run/TEST-sec065_candidate3b_aosp35(AVD) - 15.xml",
+    "junitSha256": "e8823c2b46d43a52ded28c787b2e59d52e9bf4647af8b0759fcc26461f2fe44d",
+    "junitTimestamp": "2026-12-17T03:57:18",
+    "result": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "case": "manualRecoveryDisablesImeLearningAutofillAndExtractedText"
+    },
+    "gradleLogPath": "run/gradle-test.log",
+    "gradleLogSha256": "db5da0a16324e81ca70a223accdd722aacfa13742d2ca27ebd84111a46a37330",
+    "capturedGradleLogSha256": "384b369157265b9635cfec899304d0eeb127c51f8b5e9313de97114cdcdb1794",
+    "gradleLogNormalization": "Trailing horizontal whitespace removed and line endings normalized to LF.",
+    "testApkPath": "feature/fido2/build/outputs/apk/androidTest/fido2-androidTest.apk",
+    "testApkSha256": "574999d11044322198a115dd1022ac57d6aa02c0efd71eeae82b860b583eb358",
+    "testApkBytes": 163303628
+  },
+  "sources": [
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicy.kt",
+      "git_blob": "c115f3b82c95ebfafeca2edcbf2ebda6226d8396",
+      "sha256": "4fc304c7e34e687b280bfa3e7e58f7b570959f0441b17eeb525c633f74f21676",
+      "bytes": 2615
+    },
+    {
+      "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/DevelopmentToolsScreen.kt",
+      "git_blob": "bff40ea4605940d89ac0adc8af64c7f17e4bd1bd",
+      "sha256": "f183db7b0144bbb6d70d775afaf824f597add6fc3098d9fe336dd4869a67cf74",
+      "bytes": 33065
+    },
+    {
+      "path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/DevelopmentToolsScreenTest.kt",
+      "git_blob": "bd874e5a597f74f201c734d569ec3d782e85c373",
+      "sha256": "34d041d8595ba328775d4138c33247cb88688f6e88726b4c6f2268849ed3534a",
+      "bytes": 13443
+    }
+  ],
+  "limitations": [
+    "Single API 35 x86_64 AVD with Android LatinIME configured; no alternate or third-party IME and no physical device was exercised.",
+    "The test verifies advertised EditorInfo restrictions and root view autofill importance restoration when the manual form leaves composition. It does not prove that an IME honors these hints or that an autofill service, accessibility service, Android renderer, heap, provider, OS or physical memory retains no copy.",
+    "Checkout contained unrelated dirty/untracked paths; the three bundled source snapshots exactly match the named candidate Git blobs.",
+    "No production R8/signing, release, hosted integration or overall T188 closure is claimed."
+  ]
+}

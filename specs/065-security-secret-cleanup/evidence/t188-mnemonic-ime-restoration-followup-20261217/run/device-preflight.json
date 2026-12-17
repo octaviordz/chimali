@@ -1,0 +1,12 @@
+{
+  "serial": "emulator-5554",
+  "avd": "sec065_candidate3b_aosp35",
+  "api": 35,
+  "abi": "x86_64",
+  "adbServerPort": 5039,
+  "defaultInputMethod": "com.android.inputmethod.latin/.LatinIME",
+  "installedInputMethodIds": [
+    "com.android.inputmethod.latin/.LatinIME"
+  ],
+  "capturedBy": "adb shell settings get secure default_input_method; adb shell ime list -a"
+}
