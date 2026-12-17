@@ -1,7 +1,5 @@
 package com.chimali.fido2.presentation.ui
 
-import android.content.Context
-import android.content.ContextWrapper
 import androidx.biometric.BiometricPrompt
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -47,8 +45,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
-import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.chimali.core.common.annotation.Req
 import com.chimali.fido2.domain.service.VerificationMethod
@@ -60,16 +56,6 @@ import com.chimali.fido2.presentation.viewmodel.RegistrationPromptViewModel
 import com.chimali.fido2.presentation.viewmodel.RegistrationState
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.viewmodel.koinViewModel
-
-/** Walk up the ContextWrapper chain to find the underlying FragmentActivity. */
-private fun Context.findFragmentActivity(): FragmentActivity? {
-    var ctx = this
-    while (ctx is ContextWrapper) {
-        if (ctx is FragmentActivity) return ctx
-        ctx = ctx.baseContext
-    }
-    return null
-}
 
 /**
  * T063 — FIDO2 Registration Prompt Screen.
@@ -91,18 +77,18 @@ fun RegistrationPromptScreen(
     onOpenSettings: () -> Unit = {},
     viewModel: RegistrationPromptViewModel = koinViewModel(),
 ) {
+    val promptLauncher = LocalRegistrationPromptLauncher.current
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     val context = LocalContext.current
-    val activity = context.findFragmentActivity()
 
     val updatedOnSuccess by rememberUpdatedState(onSuccess)
     val updatedOnCancel by rememberUpdatedState(onCancel)
-    var activePrompt by remember { mutableStateOf<Pair<Long, BiometricPrompt>?>(null) }
+    var activePrompt by remember { mutableStateOf<Pair<Long, RegistrationPromptSession>?>(null) }
 
     DisposableEffect(Unit) {
         onDispose {
-            activePrompt?.second?.cancelAuthentication()
+            activePrompt?.second?.cancel()
             activePrompt = null
         }
     }
@@ -115,68 +101,45 @@ fun RegistrationPromptScreen(
                 is RegistrationEffect.NavigateToSuccess -> updatedOnSuccess(effect.credentialId)
                 is RegistrationEffect.CancelSystemPrompt -> {
                     if (activePrompt?.first == effect.promptId) {
-                        activePrompt?.second?.cancelAuthentication()
+                        activePrompt?.second?.cancel()
                         activePrompt = null
                     }
                 }
                 is RegistrationEffect.LaunchSystemPrompt -> {
-                    activity?.let { act ->
-                        val executor = ContextCompat.getMainExecutor(act)
-                        val promptInfo =
-                            BiometricPrompt.PromptInfo
-                                .Builder()
-                                .setTitle(effect.promptTitle)
-                                .setSubtitle(effect.promptSubtitle)
-                                .allowFidoUserVerification()
-                                .build()
-
-                        val biometricPrompt =
-                            BiometricPrompt(
-                                act,
-                                executor,
-                                object : BiometricPrompt.AuthenticationCallback() {
-                                    override fun onAuthenticationError(
+                    val session =
+                        promptLauncher.launch(
+                            context = context,
+                            title = effect.promptTitle,
+                            subtitle = effect.promptSubtitle,
+                            callbacks =
+                                object : RegistrationPromptResultCallbacks {
+                                    override fun onError(
                                         errorCode: Int,
-                                        errString: CharSequence,
+                                        message: String,
                                     ) {
-                                        super.onAuthenticationError(errorCode, errString)
-                                        // Only treat cancel as an explicit failure vs error
+                                        if (activePrompt?.first == effect.promptId) activePrompt = null
                                         val isCancel =
                                             errorCode == BiometricPrompt.ERROR_CANCELED ||
                                                 errorCode == BiometricPrompt.ERROR_USER_CANCELED
-                                        if (isCancel) {
-                                            if (activePrompt?.first == effect.promptId) activePrompt = null
-                                            viewModel.handleIntent(
-                                                RegistrationIntent.UserVerificationFailed(
-                                                    effect.promptId,
-                                                    "Verification cancelled by user",
-                                                ),
-                                            )
-                                        } else {
-                                            if (activePrompt?.first == effect.promptId) activePrompt = null
-                                            viewModel.handleIntent(
-                                                RegistrationIntent.UserVerificationFailed(
-                                                    effect.promptId,
-                                                    errString.toString(),
-                                                ),
-                                            )
-                                        }
+                                        viewModel.handleIntent(
+                                            RegistrationIntent.UserVerificationFailed(
+                                                effect.promptId,
+                                                if (isCancel) "Verification cancelled by user" else message,
+                                            ),
+                                        )
                                     }
 
-                                    override fun onAuthenticationSucceeded(
-                                        result: BiometricPrompt.AuthenticationResult,
-                                    ) {
-                                        super.onAuthenticationSucceeded(result)
+                                    override fun onSuccess() {
                                         if (activePrompt?.first == effect.promptId) activePrompt = null
                                         viewModel.handleIntent(
                                             RegistrationIntent.UserVerificationSuccess(effect.promptId),
                                         )
                                     }
                                 },
-                            )
-                        activePrompt = effect.promptId to biometricPrompt
-                        biometricPrompt.authenticate(promptInfo)
-                    } ?: run {
+                        )
+                    if (session != null) {
+                        activePrompt = effect.promptId to session
+                    } else {
                         viewModel.handleIntent(
                             RegistrationIntent.UserVerificationFailed(
                                 effect.promptId,
