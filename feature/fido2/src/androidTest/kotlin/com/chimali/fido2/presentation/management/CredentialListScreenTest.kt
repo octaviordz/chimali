@@ -1,6 +1,7 @@
 package com.chimali.fido2.presentation.management
 
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -21,6 +22,7 @@ import io.mockk.clearMocks
 import io.mockk.coEvery
 import io.mockk.mockk
 import java.security.PublicKey
+import java.util.concurrent.atomic.AtomicInteger
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -72,7 +74,11 @@ class CredentialListScreenTest {
             viewModelStore.put("credential-list-${viewModels.size}", viewModel)
         }
 
-    private fun createCredential(): PasskeyCredential {
+    private fun createCredential(
+        userName: String = "testuser",
+        displayName: String = "Test User",
+        rpId: String = "example.com",
+    ): PasskeyCredential {
         val credentialIdBytes = byteArrayOf(1, 2, 3)
         val idBytes = ByteArray(CredentialId.MIN_CREDENTIAL_ID_BYTES)
         val aaguid = ByteArray(16)
@@ -86,10 +92,10 @@ class CredentialListScreenTest {
         publicKeyFixtures += publicKey
         return PasskeyCredential(
             id = id,
-            rpId = RpId("example.com"),
+            rpId = RpId(rpId),
             userId = UserId("test_user_id"),
-            userName = "testuser",
-            userDisplayName = "Test User",
+            userName = userName,
+            userDisplayName = displayName,
             publicKey = publicKey,
             signCount = 0L,
             createdAt = TimeProvider().now(),
@@ -98,6 +104,17 @@ class CredentialListScreenTest {
             credentialId = credentialIdBytes,
             derivationProfile = CredentialKeyDescriptor.P256_PROFILE,
         ).also(credentialFixtures::add)
+    }
+
+    private fun assertSensitiveTextCleared(credential: PasskeyCredential) {
+        listOf(credential.rpId, credential.userId, credential.userName, credential.userDisplayName).forEach { owner ->
+            val chars = owner.copyCharacters()
+            try {
+                assertTrue(chars.all { it == '\u0000' })
+            } finally {
+                chars.fill('\u0000')
+            }
+        }
     }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
@@ -138,6 +155,77 @@ class CredentialListScreenTest {
 
         composeTestRule.onNodeWithText("testuser").assertIsDisplayed()
         composeTestRule.onNodeWithText("example.com").assertIsDisplayed()
+    }
+
+    @Test
+    fun credentialReplacementAndCompositionDisposalUpdateAccessibleContent() {
+        val previous = createCredential(userName = "previous-user", rpId = "previous.example")
+        val replacement =
+            createCredential(
+                userName = "replacement-user",
+                displayName = "Replacement User",
+                rpId = "replacement.example",
+            )
+        val loadCount = AtomicInteger()
+        val screenVisible = mutableStateOf(true)
+        coEvery { getAllCredentialsUseCase(any(), any()) } coAnswers {
+            if (loadCount.getAndIncrement() == 0) {
+                Outcome.Success(listOf(previous))
+            } else {
+                Outcome.Success(listOf(replacement))
+            }
+        }
+
+        val viewModel = setupViewModel()
+
+        composeTestRule.setContent {
+            if (screenVisible.value) {
+                CredentialListScreen(viewModel = viewModel, onNavigateUp = {})
+            }
+        }
+
+        composeTestRule.waitUntil(timeoutMillis = 10_000) {
+            composeTestRule
+                .onAllNodesWithText("previous-user")
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        composeTestRule.onNodeWithText("previous.example").assertIsDisplayed()
+
+        viewModel.onIntent(CredentialManagementIntent.RefreshCredentials)
+
+        composeTestRule.waitUntil(timeoutMillis = 10_000) {
+            composeTestRule
+                .onAllNodesWithText("replacement-user")
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        composeTestRule.onNodeWithText("previous-user").assertDoesNotExist()
+        composeTestRule.onNodeWithText("previous.example").assertDoesNotExist()
+        assertSensitiveTextCleared(previous)
+
+        viewModel.onIntent(CredentialManagementIntent.SelectCredential(replacement))
+        composeTestRule.onNodeWithText("User Name: replacement-user").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Display Name: Replacement User").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Relying Party: replacement.example").assertIsDisplayed()
+
+        viewModel.onIntent(CredentialManagementIntent.DismissDialog)
+        composeTestRule.waitUntil(timeoutMillis = 5_000) {
+            composeTestRule
+                .onAllNodesWithText("User Name: replacement-user")
+                .fetchSemanticsNodes()
+                .isEmpty()
+        }
+        composeTestRule.onNodeWithText("replacement-user").assertIsDisplayed()
+
+        composeTestRule.runOnUiThread { screenVisible.value = false }
+        composeTestRule.waitUntil(timeoutMillis = 5_000) {
+            composeTestRule
+                .onAllNodesWithText("replacement-user")
+                .fetchSemanticsNodes()
+                .isEmpty()
+        }
+        assertSensitiveTextCleared(replacement)
     }
 
     /** @see NFR-SEC-041 and TR-AUTH-031 */
