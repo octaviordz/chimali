@@ -87,42 +87,45 @@ class FidoBlePhysicalCorpusClientDeviceTest {
                 uiAutomation.adoptShellPermissionIdentity(Manifest.permission.BLUETOOTH_PRIVILEGED)
             }
             try {
-                val initial =
-                    connectWithRetry(
-                        context,
-                        gattContext,
-                        remote.address,
-                        "initial corpus connection",
-                        connectionAttempts,
-                    )
                 try {
-                    initial.sendMessage(vectors.makeCredentialRequest)
-                    initial.assertResponse(vectors.makeCredentialResponse, "MakeCredential")
-                    initial.sendMessage(vectors.getAssertionRequest)
-                    initial.assertResponse(vectors.getAssertionResponse, "GetAssertion")
-                    initial.sendMessage(vectors.getAssertionRequest)
-                    initial.awaitProcessingKeepalive()
-                } finally {
-                    initial.disconnect()
-                }
-
-                repeat(CLIENT_CYCLE_COUNT) { index ->
-                    val cycle = index + 1
-                    // Wait for Mi to resume its advertisement after the server-side disconnect callback.
-                    val successor =
+                    val initial =
                         connectWithRetry(
                             context,
                             gattContext,
                             remote.address,
-                            "successor cycle $cycle",
+                            "initial corpus connection",
                             connectionAttempts,
                         )
                     try {
-                        successor.sendMessage(vectors.getInfoRequest)
-                        successor.assertResponse(vectors.getInfoResponse, "Post-interruption GetInfo cycle $cycle")
+                        initial.sendMessage(vectors.makeCredentialRequest)
+                        initial.assertResponse(vectors.makeCredentialResponse, "MakeCredential")
+                        initial.sendMessage(vectors.getAssertionRequest)
+                        initial.assertResponse(vectors.getAssertionResponse, "GetAssertion")
+                        initial.sendMessage(vectors.getAssertionRequest)
+                        initial.awaitProcessingKeepalive()
                     } finally {
-                        successor.disconnect()
+                        initial.disconnect()
                     }
+                    repeat(CLIENT_CYCLE_COUNT) { index ->
+                        val cycle = index + 1
+                        // Wait for Mi to resume its advertisement after the server-side disconnect callback.
+                        val successor =
+                            connectWithRetry(
+                                context,
+                                gattContext,
+                                remote.address,
+                                "successor cycle $cycle",
+                                connectionAttempts,
+                            )
+                        try {
+                            successor.sendMessage(vectors.getInfoRequest)
+                            successor.assertResponse(vectors.getInfoResponse, "Post-interruption GetInfo cycle $cycle")
+                        } finally {
+                            successor.disconnect()
+                        }
+                    }
+                } finally {
+                    vectors.clear()
                 }
             } finally {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
@@ -178,10 +181,8 @@ class FidoBlePhysicalCorpusClientDeviceTest {
         private val disconnected: CountDownLatch,
     ) {
         fun sendMessage(request: ByteArray) {
-            FidoBleFraming.fragmentResponse(BleGattTransport.CMD_MSG, request, writeCapacity).forEachIndexed {
-                index,
-                frame,
-                ->
+            val frames = FidoBleFraming.fragmentResponse(BleGattTransport.CMD_MSG, request, writeCapacity)
+            forEachAndClear(frames) { index, frame ->
                 try {
                     writeStatuses.clear()
                     @Suppress("DEPRECATION")
@@ -199,7 +200,6 @@ class FidoBlePhysicalCorpusClientDeviceTest {
                         writeStatuses.poll(CLIENT_OPERATION_TIMEOUT_SECONDS, TimeUnit.SECONDS),
                     )
                 } finally {
-                    frame.fill(0)
                     @Suppress("DEPRECATION")
                     run { controlPoint.value = null }
                     writeStatuses.clear()
@@ -211,32 +211,40 @@ class FidoBlePhysicalCorpusClientDeviceTest {
             response: ByteArray,
             description: String,
         ) {
-            FidoBleFraming
-                .fragmentResponse(BleGattTransport.CMD_MSG, response, notificationCapacity)
-                .forEachIndexed { index, expected ->
+            val expectedFrames =
+                FidoBleFraming.fragmentResponse(BleGattTransport.CMD_MSG, response, notificationCapacity)
+            try {
+                forEachAndClear(expectedFrames) { index, expected ->
+                    var actual: ByteArray? = null
                     try {
-                        var actual =
+                        actual =
                             notifications.poll(CLIENT_RESPONSE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                                 ?: throw AssertionError("$description timed out at response fragment ${index + 1}")
-                        while (actual.firstOrNull() == FidoBleFraming.CMD_KEEPALIVE) {
-                            actual.fill(0)
-                            actual =
-                                notifications.poll(CLIENT_RESPONSE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-                                    ?: throw AssertionError(
-                                        "$description timed out at response fragment ${index + 1}",
-                                    )
+                        while (requireNotNull(actual).firstOrNull() == FidoBleFraming.CMD_KEEPALIVE) {
+                            requireNotNull(actual).fill(0)
+                            actual = notifications.poll(CLIENT_RESPONSE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                                ?: throw AssertionError("$description timed out at response fragment ${index + 1}")
                         }
-                        val matches = expected.contentEquals(actual)
-                        val actualSize = actual.size
-                        actual.fill(0)
+                        val received = requireNotNull(actual)
+                        val matches = expected.contentEquals(received)
+                        val actualSize = received.size
                         assertTrue(
                             "$description physical fragment ${index + 1} differed (received $actualSize bytes)",
                             matches,
                         )
                     } finally {
-                        expected.fill(0)
+                        actual?.fill(0)
                     }
                 }
+            } finally {
+                clearQueuedNotifications()
+            }
+        }
+
+        private fun clearQueuedNotifications() {
+            while (true) {
+                (notifications.poll() ?: break).fill(0)
+            }
         }
 
         fun awaitProcessingKeepalive() {
@@ -259,10 +267,12 @@ class FidoBlePhysicalCorpusClientDeviceTest {
                     disconnected.await(CLIENT_CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS),
                 )
             } finally {
-                gatt.close()
-                notifications.forEach { it.fill(0) }
-                notifications.clear()
-                writeStatuses.clear()
+                try {
+                    gatt.close()
+                } finally {
+                    clearQueuedNotifications()
+                    writeStatuses.clear()
+                }
             }
         }
 

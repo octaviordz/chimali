@@ -380,9 +380,52 @@ class FidoBleLifecycleTest {
 
             val error = assertIs<Fido2ConnectionState.Error>(transport.connectionState.value)
             assertEquals("Bluetooth connection or pairing failed", error.message)
+            assertFalse(error.toString().contains(STALE_BOND_HOST_ADDRESS))
             assertEquals(null, sessionOwner.activeDeviceAddress)
             assertFalse(fakeAdvertiser.isAdvertising)
             transport.disconnect()
+        }
+
+    @Test
+    @Req("FR-BLE-080", "TR-BLE-010", "TR-BLE-040")
+    fun `Bluetooth unavailable clears current host and does not expose callback details`() =
+        runTest {
+            val diagnostics = CapturedDiagnostics()
+            val gattHost = FakeGattServerHost()
+            val host = mockk<BluetoothDevice>()
+            every { host.address } returns STALE_BOND_HOST_ADDRESS
+            transport =
+                BleGattTransport(
+                    rawCtapOperation = rawCtapOperation,
+                    sessionOwner = sessionOwner,
+                    advertiserController = fakeAdvertiser,
+                    responseSender = fakeSender,
+                    coroutineScope = this,
+                    gattServerHost = gattHost,
+                )
+
+            try {
+                assertTrue(transport.connect().isSuccess)
+                assertTrue(sessionOwner.connectHost(host.address))
+                gattHost.reportConnectionState(host, BluetoothGatt.GATT_SUCCESS, BluetoothProfile.STATE_CONNECTED)
+                assertEquals(Fido2ConnectionState.Connected(host), transport.connectionState.value)
+
+                transport.onBluetoothUnavailable(
+                    IllegalStateException("$STALE_BOND_HOST_ADDRESS $SYNTHETIC_BLE_ERROR_MARKER"),
+                )
+
+                assertEquals(null, sessionOwner.activeDeviceAddress)
+                val error = assertIs<Fido2ConnectionState.Error>(transport.connectionState.value)
+                assertEquals("Bluetooth is off; restore Bluetooth and retry", error.message)
+                assertFalse(error.toString().contains(STALE_BOND_HOST_ADDRESS))
+                assertFalse(error.toString().contains(SYNTHETIC_BLE_ERROR_MARKER))
+                assertTrue(diagnostics.size > 0, "The bounded Bluetooth-unavailable diagnostic should be captured")
+                assertTrue(diagnostics.containsMessage("Bluetooth became unavailable"))
+                diagnostics.assertNoSensitiveValues(STALE_BOND_HOST_ADDRESS, SYNTHETIC_BLE_ERROR_MARKER)
+            } finally {
+                diagnostics.close()
+                transport.disconnect()
+            }
         }
 
     @Test
@@ -549,6 +592,12 @@ class FidoBleLifecycleTest {
             )
             runCurrent()
             assertTrue(fakeAdvertiser.isAdvertising)
+            assertEquals(Fido2ConnectionState.Advertising, transport.connectionState.value)
+            assertFalse(
+                transport.connectionState.value
+                    .toString()
+                    .contains(STALE_BOND_HOST_ADDRESS),
+            )
 
             assertTrue(sessionOwner.connectHost(successorHost.address))
             gattHost.reportConnectionState(successorHost, BluetoothGatt.GATT_SUCCESS, BluetoothProfile.STATE_CONNECTED)
@@ -565,6 +614,11 @@ class FidoBleLifecycleTest {
             runCurrent()
 
             assertEquals(Fido2ConnectionState.Connected(successorHost), transport.connectionState.value)
+            assertFalse(
+                transport.connectionState.value
+                    .toString()
+                    .contains(STALE_BOND_HOST_ADDRESS),
+            )
             assertEquals(successorHost.address, sessionOwner.activeDeviceAddress)
             assertFalse(fakeAdvertiser.isAdvertising)
             transport.disconnect()
@@ -746,5 +800,6 @@ class FidoBleLifecycleTest {
     private companion object {
         const val STALE_BOND_HOST_ADDRESS = "11:22:33:44:55:66"
         const val SUCCESSOR_HOST_ADDRESS = "AA:BB:CC:DD:EE:FF"
+        const val SYNTHETIC_BLE_ERROR_MARKER = "SEC065_BLE_SYNTHETIC_ERROR_MARKER"
     }
 }

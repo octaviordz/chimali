@@ -122,7 +122,7 @@ class PostQuantumCryptoTest {
             val publicKey = privateKey.getPublicKey() as MLDSAPublicKey
 
             assertContentEquals(seed, own(privateKey.seed))
-            assertEquals(FIXTURE_PUBLIC_KEY_SHA256, sha256Hex(publicKey.publicData))
+            assertEquals(FIXTURE_PUBLIC_KEY_SHA256, publicKeySha256AndClear(publicKey))
         } finally {
             seed.fill(0)
         }
@@ -140,7 +140,7 @@ class PostQuantumCryptoTest {
             val publicKey = privateKey.getPublicKey() as MLDSAPublicKey
 
             assertContentEquals(seed, own(privateKey.seed))
-            assertEquals(NIST_ACVP_PUBLIC_KEY_SHA256, sha256Hex(publicKey.publicData))
+            assertEquals(NIST_ACVP_PUBLIC_KEY_SHA256, publicKeySha256AndClear(publicKey))
         } finally {
             seed.fill(0)
         }
@@ -155,7 +155,7 @@ class PostQuantumCryptoTest {
             assertNotNull(keyPair)
             val publicKey = keyPair!!.public as MLDSAPublicKey
 
-            assertEquals(FIXTURE_PUBLIC_KEY_SHA256, sha256Hex(publicKey.publicData))
+            assertEquals(FIXTURE_PUBLIC_KEY_SHA256, publicKeySha256AndClear(publicKey))
             assertContentEquals(FIXTURE_SEED.hexToBytes(), seed, "The seed is borrowed and must remain unchanged")
 
             val message = own("synthetic ML-DSA signature fixture".toByteArray(Charsets.US_ASCII))
@@ -177,47 +177,130 @@ class PostQuantumCryptoTest {
             requireNotNull(javaClass.getResourceAsStream("/hdk/mldsa65-cross-engine-v1.json")) {
                 "Independent ML-DSA-65 reference signature fixture is missing"
             }.bufferedReader().use { it.readText() }
-        val fixture = Json.parseToJsonElement(fixtureJson).jsonObject
-        val seed =
-            fixture
-                .getValue("seed")
-                .jsonPrimitive.content
-                .hexToBytes()
-        val message =
-            fixture
-                .getValue("message")
-                .jsonPrimitive.content
-                .hexToBytes()
-        val signature =
-            fixture
-                .getValue("signature")
-                .jsonPrimitive.content
-                .hexToBytes()
+        verifyCrossEngineFixture(fixtureJson)
+    }
+
+    @Test
+    fun `cross-engine fixture clears earlier decoded arrays when a later decode fails`() {
+        val fixtureJson =
+            requireNotNull(javaClass.getResourceAsStream("/hdk/mldsa65-cross-engine-v1.json")) {
+                "Independent ML-DSA-65 reference signature fixture is missing"
+            }.bufferedReader().use { it.readText() }
+        var decodeCount = 0
+        var firstDecoded: ByteArray? = null
+
+        assertFailsWith<IllegalArgumentException> {
+            verifyCrossEngineFixture(fixtureJson) {
+                decodeCount++
+                if (decodeCount == 1) {
+                    ByteArray(8) { 0x5A.toByte() }.also { firstDecoded = it }
+                } else {
+                    throw IllegalArgumentException("synthetic later-field decode failure")
+                }
+            }
+        }
+
+        assertEquals(2, decodeCount)
+        assertNotNull(firstDecoded)
+        assertTrue(firstDecoded!!.all { it == 0.toByte() })
+    }
+
+    @Test
+    fun `changed-message temporary is cleared when verification throws`() {
+        val originalMessage = byteArrayOf(0x31, 0x32, 0x33)
+        var changedMessage: ByteArray? = null
+
+        assertFailsWith<IllegalStateException> {
+            rejectsChangedMessage(originalMessage) { candidate ->
+                changedMessage = candidate
+                throw IllegalStateException("synthetic verifier failure")
+            }
+        }
+
+        assertNotNull(changedMessage)
+        assertTrue(changedMessage!!.all { it == 0.toByte() })
+        assertContentEquals(byteArrayOf(0x31, 0x32, 0x33), originalMessage)
+    }
+
+    @Test
+    fun `public data copy is cleared when digesting throws`() {
+        val seed = FIXTURE_SEED.hexToBytes()
+        var publicDataCopy: ByteArray? = null
         try {
-            val keyPair = requireNotNull(pqCrypto.generateMlDsaKeyPair(seed))
+            val publicKey = requireNotNull(pqCrypto.generateMlDsaKeyPair(seed)).public as MLDSAPublicKey
+            assertFailsWith<IllegalStateException> {
+                publicKeySha256AndClear(publicKey) { copy ->
+                    publicDataCopy = copy
+                    throw IllegalStateException("synthetic digest failure")
+                }
+            }
+        } finally {
+            seed.fill(0)
+        }
+
+        assertNotNull(publicDataCopy)
+        assertTrue(requireNotNull(publicDataCopy).all { it == 0.toByte() })
+    }
+
+    private fun verifyCrossEngineFixture(
+        fixtureJson: String,
+        decodeHex: (String) -> ByteArray = { it.hexToBytes() },
+    ) {
+        val fixture = Json.parseToJsonElement(fixtureJson).jsonObject
+        var seed: ByteArray? = null
+        var message: ByteArray? = null
+        var signature: ByteArray? = null
+        try {
+            seed = decodeHex(fixture.getValue("seed").jsonPrimitive.content)
+            message = decodeHex(fixture.getValue("message").jsonPrimitive.content)
+            signature = decodeHex(fixture.getValue("signature").jsonPrimitive.content)
+            val seedBytes = requireNotNull(seed)
+            val messageBytes = requireNotNull(message)
+            val signatureBytes = requireNotNull(signature)
+
+            val keyPair = requireNotNull(pqCrypto.generateMlDsaKeyPair(seedBytes))
             val publicKey = keyPair.public as MLDSAPublicKey
-            assertEquals(fixture.getValue("public_key_sha256").jsonPrimitive.content, sha256Hex(publicKey.publicData))
+            assertEquals(
+                fixture.getValue("public_key_sha256").jsonPrimitive.content,
+                publicKeySha256AndClear(publicKey),
+            )
             assertTrue(
-                pqCrypto.verify(publicKey, message, signature),
+                pqCrypto.verify(publicKey, messageBytes, signatureBytes),
                 "BC must accept the pinned independent signature",
             )
             assertTrue(
-                !pqCrypto.verify(publicKey, message + byteArrayOf(0), signature),
+                rejectsChangedMessage(messageBytes) { changed ->
+                    pqCrypto.verify(publicKey, changed, signatureBytes)
+                },
                 "The independent signature must reject a changed message",
             )
-            val alteredSignature = signature.copyOf().also { it[0] = (it[0].toInt() xor 1).toByte() }
+            val alteredSignature = signatureBytes.copyOf().also { it[0] = (it[0].toInt() xor 1).toByte() }
             try {
                 assertTrue(
-                    !pqCrypto.verify(publicKey, message, alteredSignature),
+                    !pqCrypto.verify(publicKey, messageBytes, alteredSignature),
                     "The cross-engine fixture must reject an altered expected signature",
                 )
             } finally {
                 alteredSignature.fill(0)
             }
         } finally {
-            seed.fill(0)
-            message.fill(0)
-            signature.fill(0)
+            seed?.fill(0)
+            message?.fill(0)
+            signature?.fill(0)
+        }
+    }
+
+    private fun rejectsChangedMessage(
+        message: ByteArray,
+        verify: (ByteArray) -> Boolean,
+    ): Boolean {
+        val changedMessage = ByteArray(message.size + 1)
+        return try {
+            message.copyInto(changedMessage)
+            changedMessage[message.size] = 0
+            !verify(changedMessage)
+        } finally {
+            changedMessage.fill(0)
         }
     }
 
@@ -276,6 +359,18 @@ class PostQuantumCryptoTest {
             digest.joinToString("") { "%02x".format(it) }
         } finally {
             digest.fill(0)
+        }
+    }
+
+    private fun publicKeySha256AndClear(
+        publicKey: MLDSAPublicKey,
+        digest: (ByteArray) -> String = ::sha256Hex,
+    ): String {
+        val publicDataCopy = publicKey.publicData
+        return try {
+            digest(publicDataCopy)
+        } finally {
+            publicDataCopy.fill(0)
         }
     }
 }
