@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.presentation.navigation.PendingRequestNavigationTrackerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-17T23:27:47.113Z" hostname="LOQ15IRX10-3" time="0.038">
+  <properties/>
+  <testcase name="obsolete completion cannot release a replacement request claim()" classname="com.chimali.fido2.presentation.navigation.PendingRequestNavigationTrackerTest" time="0.022"/>
+  <testcase name="authentication remains unclaimed while registration is pending()" classname="com.chimali.fido2.presentation.navigation.PendingRequestNavigationTrackerTest" time="0.0"/>
+  <testcase name="same pending registration is claimed once across lifecycle redelivery()" classname="com.chimali.fido2.presentation.navigation.PendingRequestNavigationTrackerTest" time="0.001"/>
+  <testcase name="expired request cannot acquire a navigation claim()" classname="com.chimali.fido2.presentation.navigation.PendingRequestNavigationTrackerTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
