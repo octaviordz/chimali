@@ -104,6 +104,7 @@ class ClipboardTargetMinifiedLifecycleTest {
         mode: String = MODE_OBSERVE,
     ): JSONObject {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val target = instrumentation.targetContext
         val observer = "${context.packageName}/com.chimali.security.ClipboardObserverActivity"
         val output =
             executeShell(
@@ -113,13 +114,14 @@ class ClipboardTargetMinifiedLifecycleTest {
                     "--es $EXTRA_RUN_ID $runId",
                     "--es $EXTRA_MODE $mode",
                     "--es $EXTRA_EXPECTED_TOKEN $expectedToken",
+                    "--es ${ClipboardObserverActivity.EXTRA_RESULT_PACKAGE} ${target.packageName}",
                 ).joinToString(" "),
             )
         assertTrue(
             "Clipboard observer failed to launch: $output",
             !output.contains("Error:") && !output.contains("Error type"),
         )
-        return awaitJson(context, "$OBSERVER_RESULT_PREFIX$runId.json")
+        return awaitJson(target, "$OBSERVER_RESULT_PREFIX$runId.json")
     }
 
     private fun executeShell(

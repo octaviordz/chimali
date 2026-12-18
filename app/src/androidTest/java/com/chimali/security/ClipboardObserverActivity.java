@@ -30,6 +30,7 @@ public final class ClipboardObserverActivity extends Activity {
     public static final String EXTRA_RUN_ID = "com.chimali.security.extra.RUN_ID";
     public static final String EXTRA_MODE = "com.chimali.security.extra.MODE";
     public static final String EXTRA_EXPECTED_TOKEN = "com.chimali.security.extra.EXPECTED_TOKEN";
+    public static final String EXTRA_RESULT_PACKAGE = "com.chimali.security.extra.RESULT_PACKAGE";
     public static final String MODE_OBSERVE = "observe";
     public static final String MODE_CONTROL_MATCH = "control-match";
     public static final String MODE_CONTROL_MISMATCH = "control-mismatch";
@@ -156,8 +157,12 @@ public final class ClipboardObserverActivity extends Activity {
             record.put("capabilityControlOwnershipTokenPresent", controlSnapshot == null || controlSnapshot.ownershipTokenPresent == null
                     ? JSONObject.NULL : controlSnapshot.ownershipTokenPresent);
             record.put("cleanupOutcome", cleanupOutcome);
+            String resultPackage = getIntent().getStringExtra(EXTRA_RESULT_PACKAGE);
+            Context resultContext = resultPackage == null || resultPackage.isEmpty()
+                    ? this
+                    : createPackageContext(resultPackage, Context.CONTEXT_IGNORE_SECURITY);
             try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(
-                    openFileOutput(RESULT_PREFIX + runId + ".json", Context.MODE_PRIVATE)))) {
+                    resultContext.openFileOutput(RESULT_PREFIX + runId + ".json", Context.MODE_PRIVATE)))) {
                 writer.write(record.toString());
             }
         } catch (Exception ignored) {
