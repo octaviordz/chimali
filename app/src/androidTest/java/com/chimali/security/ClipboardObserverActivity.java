@@ -31,6 +31,7 @@ public final class ClipboardObserverActivity extends Activity {
     public static final String EXTRA_MODE = "com.chimali.security.extra.MODE";
     public static final String EXTRA_EXPECTED_TOKEN = "com.chimali.security.extra.EXPECTED_TOKEN";
     public static final String EXTRA_RESULT_TRANSPORT = "com.chimali.security.extra.RESULT_TRANSPORT";
+    public static final String EXTRA_RESULT_PACKAGE = "com.chimali.security.extra.RESULT_PACKAGE";
     public static final String RESULT_TRANSPORT_BROADCAST = "broadcast";
     public static final String ACTION_OBSERVER_RESULT = "com.chimali.security.action.OBSERVER_RESULT";
     public static final String EXTRA_RESULT_JSON = "com.chimali.security.extra.RESULT_JSON";
@@ -162,7 +163,8 @@ public final class ClipboardObserverActivity extends Activity {
             record.put("cleanupOutcome", cleanupOutcome);
             if (RESULT_TRANSPORT_BROADCAST.equals(getIntent().getStringExtra(EXTRA_RESULT_TRANSPORT))) {
                 Intent resultIntent = new Intent(ACTION_OBSERVER_RESULT);
-                resultIntent.setPackage(getPackageName());
+                String resultPackage = getIntent().getStringExtra(EXTRA_RESULT_PACKAGE);
+                resultIntent.setPackage(resultPackage == null || resultPackage.isEmpty() ? getPackageName() : resultPackage);
                 resultIntent.putExtra(EXTRA_RESULT_JSON, record.toString());
                 sendBroadcast(resultIntent);
             } else {

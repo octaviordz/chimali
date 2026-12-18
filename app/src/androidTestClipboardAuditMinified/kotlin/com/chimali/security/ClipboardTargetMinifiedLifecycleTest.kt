@@ -110,6 +110,7 @@ class ClipboardTargetMinifiedLifecycleTest {
         mode: String = MODE_OBSERVE,
     ): JSONObject {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val receiverContext = instrumentation.targetContext
         val result = AtomicReference<JSONObject?>()
         val latch = CountDownLatch(1)
         val receiver =
@@ -126,7 +127,7 @@ class ClipboardTargetMinifiedLifecycleTest {
                     }
                 }
             }
-        context.registerReceiver(
+        receiverContext.registerReceiver(
             receiver,
             IntentFilter(ClipboardObserverActivity.ACTION_OBSERVER_RESULT),
             Context.RECEIVER_NOT_EXPORTED,
@@ -143,6 +144,7 @@ class ClipboardTargetMinifiedLifecycleTest {
                         "--es $EXTRA_EXPECTED_TOKEN $expectedToken",
                         "--es ${ClipboardObserverActivity.EXTRA_RESULT_TRANSPORT} " +
                             ClipboardObserverActivity.RESULT_TRANSPORT_BROADCAST,
+                        "--es ${ClipboardObserverActivity.EXTRA_RESULT_PACKAGE} " + receiverContext.packageName,
                     ).joinToString(" "),
                 )
             assertTrue(
@@ -155,7 +157,7 @@ class ClipboardTargetMinifiedLifecycleTest {
             )
             return requireNotNull(result.get())
         } finally {
-            context.unregisterReceiver(receiver)
+            receiverContext.unregisterReceiver(receiver)
         }
     }
 
