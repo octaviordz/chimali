@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.StateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -96,10 +97,16 @@ class Fido2HomeEventObserverLifecycleTest {
         assertEquals(1, registrations.get())
         assertEquals(0, authentications.get())
 
-        registrationDeferred.complete(Outcome.Success(mockk(relaxed = true)))
+        assertTrue(
+            "registration request should complete normally",
+            registrationDeferred.complete(Outcome.Success(mockk(relaxed = true))),
+        )
         composeRule.runOnIdle { registrationSource.value = null }
         composeRule.waitUntil(OBSERVER_TIMEOUT_MS) { authentications.get() == 1 }
-        authenticationDeferred.complete(Outcome.Success(mockk(relaxed = true)))
+        assertTrue(
+            "authentication request should complete normally",
+            authenticationDeferred.complete(Outcome.Success(mockk(relaxed = true))),
+        )
 
         val authenticationEmissionsBeforeCompletedReplay = pendingAuthentication.emittedValues.get()
         composeRule.runOnIdle { lifecycleOwner.registry.currentState = Lifecycle.State.CREATED }
@@ -161,7 +168,15 @@ class Fido2HomeEventObserverLifecycleTest {
         assertSame(originalDeferred, claimedHandles[0])
         assertSame(replacementDeferred, claimedHandles[1])
 
-        originalDeferred.complete(Outcome.Success(mockk(relaxed = true)))
+        assertTrue(
+            "original registration request should complete normally",
+            originalDeferred.complete(Outcome.Success(mockk(relaxed = true))),
+        )
+        assertTrue(replacementDeferred.isActive)
+        assertFalse(
+            "old completion must preserve the replacement claim",
+            tracker.claimRegistration(replacementDeferred),
+        )
         val emissionsBeforeReplacementReplayCheck = pendingRegistration.emittedValues.get()
         composeRule.runOnIdle { lifecycleOwner.registry.currentState = Lifecycle.State.CREATED }
         composeRule.waitUntil(OBSERVER_TIMEOUT_MS) { pendingRegistration.activeCollectors.get() == 0 }
@@ -173,7 +188,10 @@ class Fido2HomeEventObserverLifecycleTest {
         assertEquals("old completion must not release the replacement claim", 2, registrations.get())
         assertSame(replacementDeferred, claimedHandles.last())
 
-        replacementDeferred.complete(Outcome.Success(mockk(relaxed = true)))
+        assertTrue(
+            "replacement registration request should complete normally",
+            replacementDeferred.complete(Outcome.Success(mockk(relaxed = true))),
+        )
         val emissionsBeforeCompletedReplay = pendingRegistration.emittedValues.get()
         composeRule.runOnIdle { lifecycleOwner.registry.currentState = Lifecycle.State.CREATED }
         composeRule.waitUntil(OBSERVER_TIMEOUT_MS) { pendingRegistration.activeCollectors.get() == 0 }
