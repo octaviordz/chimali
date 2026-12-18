@@ -4,6 +4,22 @@ function Get-ClipboardExecutionMode {
     return 'device'
 }
 
+function Test-ClipboardEmptyClipboardPreflight {
+    [CmdletBinding()]
+    param(
+        [AllowNull()][object]$Record,
+        [Parameter(Mandatory)][string]$ExpectedRunId
+    )
+    return $null -ne $Record -and
+        $Record.observerRunId -eq $ExpectedRunId -and
+        $Record.classification -eq 'absent' -and
+        $Record.windowFocused -eq $true -and
+        $Record.deviceLocked -eq $false -and
+        $Record.cleanupOutcome -eq 'not-requested' -and
+        $Record.capabilityControl -eq 'not-run' -and
+        $Record.noClipboardMutation -eq $true
+}
+
 function Get-ClipboardDeviceKind {
     param(
         [AllowNull()][string]$Fingerprint,

@@ -9,7 +9,8 @@ param(
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$OutputDirectory,
     [string]$SyntheticInputPath,
     [ValidateRange(0, 120)][int]$ManualUnlockTimeoutSeconds = 0,
-    [switch]$WaitPastScheduledDeadline
+    [switch]$WaitPastScheduledDeadline,
+    [switch]$RequireEmptyClipboardPreflight
 )
 
 . (Join-Path $PSScriptRoot 'clipboard-observation-classification.ps1')
@@ -19,6 +20,9 @@ Assert-ClipboardObservationTimingCases
 $syntheticScenario = if ($SyntheticInputPath) { Get-Content -LiteralPath $SyntheticInputPath -Raw | ConvertFrom-Json -AsHashtable -ErrorAction Stop } else { $null }
 if ($WaitPastScheduledDeadline -and $Case -notin @('process-death', 'process-termination')) {
     throw 'WaitPastScheduledDeadline is valid only for process-death or process-termination cases.'
+}
+if ($RequireEmptyClipboardPreflight -and ($Case -notin @('process-death', 'process-termination') -or -not $WaitPastScheduledDeadline)) {
+    throw 'RequireEmptyClipboardPreflight is reserved for post-deadline process-death or process-termination cases.'
 }
 $executionMode = Get-ClipboardExecutionMode -SyntheticInput ($null -ne $syntheticScenario)
 $deviceKind = if ($null -ne $syntheticScenario) { 'simulated' } else { 'unknown' }
@@ -76,6 +80,8 @@ $sleptDuringDeadline = $false
 $secureKeyguardObservedAfterWake = $false
 $manualUnlockObserved = $false
 $scheduledDeadlineObserved = $false
+$emptyClipboardPreflight = $null
+$preflightObserverRecordConsumed = $false
 
 if ($TargetPackage -eq $TestPackage) { throw 'Target and observer must be separate packages.' }
 if ($ObserverActivity -notmatch '^com\.chimali\.security\.ClipboardObserverActivity$') {
@@ -168,6 +174,10 @@ function Get-PackagePid {
 function Start-Observer {
     param([string]$Mode, [AllowNull()][string]$ExpectedToken = $null)
     if ($null -ne $syntheticScenario) {
+        if ($Mode -eq 'observe' -and $RequireEmptyClipboardPreflight -and -not $script:preflightObserverRecordConsumed) {
+            $script:preflightObserverRecordConsumed = $true
+            return [pscustomobject]$syntheticScenario.PreflightRecord
+        }
         $controlSensitiveFlag = if ($syntheticScenario.ContainsKey('ControlSensitiveFlag')) { $syntheticScenario.ControlSensitiveFlag } else { $null }
         if ($Mode -eq 'control-match') { return [pscustomobject]@{capabilityControl='marker-match'; capabilityControlSensitiveFlag=$controlSensitiveFlag} }
         if ($Mode -eq 'control-mismatch') { return [pscustomobject]@{capabilityControl='replaced'; capabilityControlSensitiveFlag=$controlSensitiveFlag} }
@@ -254,6 +264,33 @@ try {
     foreach ($package in @($TargetPackage, $TestPackage)) {
         $identity = Invoke-DeviceShell -Command @('run-as', $package, 'id')
         if ($identity.ExitCode -ne 0) { throw 'Required package does not permit controlled run-as access.' }
+    }
+
+    if ($RequireEmptyClipboardPreflight) {
+        $script:activeStage = 'empty-clipboard-preflight'
+        $preflightBytes = [Security.Cryptography.RandomNumberGenerator]::GetBytes(32)
+        $preflightToken = [Convert]::ToHexString($preflightBytes).ToLowerInvariant()
+        [Array]::Clear($preflightBytes, 0, $preflightBytes.Length)
+        $preflight = Start-Observer -Mode 'observe' -ExpectedToken $preflightToken
+        $emptyClipboardPreflight = [ordered]@{
+            schemaVersion = 2
+            runId = $RunId
+            observerRunId = $preflight.runId
+            cleanupOutcome = $preflight.cleanupOutcome
+            capabilityControl = $preflight.capabilityControl
+            elapsedRealtimeMs = $preflight.elapsedRealtimeMs
+            classification = $preflight.classification
+            sensitiveFlag = $preflight.sensitiveFlag
+            sensitiveFlagPresent = $preflight.sensitiveFlagPresent
+            ownershipTokenPresent = $preflight.ownershipTokenPresent
+            windowFocused = $preflight.windowFocused
+            deviceLocked = $preflight.deviceLocked
+            noClipboardMutation = $preflight.cleanupOutcome -eq 'not-requested' -and $preflight.capabilityControl -eq 'not-run'
+        }
+        $preflightToken = $null
+        if (-not (Test-ClipboardEmptyClipboardPreflight -Record $emptyClipboardPreflight -ExpectedRunId $RunId)) {
+            throw 'Empty-clipboard preflight requires a same-run absent clip, focused observer, unlocked device, no cleanup request and no capability control execution.'
+        }
     }
 
     $script:activeStage = 'private-token-handoff'
@@ -717,6 +754,7 @@ try {
         matchControl = $controlMatch
         mismatchControl = $controlMismatch
         observation = if ($null -ne $auditDisposition) { $auditDisposition.observation } else { $observation }
+        emptyClipboardPreflight = $emptyClipboardPreflight
         testCleanup = $testCleanup
         syntheticMarkerCleanupStatus = $syntheticMarkerCleanupStatus
         targetForceStopped = $targetWasStopped
@@ -805,6 +843,7 @@ try {
         supersededOutcome = $supersededOutcome
         timingVerification = if ($null -ne $auditDisposition) { $auditDisposition.timingVerification } else { $timingVerification }
         observation = if ($null -ne $auditDisposition) { $auditDisposition.observation } else { $observation }
+        emptyClipboardPreflight = $emptyClipboardPreflight
         testCleanup = $testCleanup
         syntheticMarkerCleanupStatus = $syntheticMarkerCleanupStatus
         observationFailure = if ($null -ne $auditDisposition) { $auditDisposition.observationFailure } elseif ($failureCode -like 'Observer*') { $failureCode } else { $null }

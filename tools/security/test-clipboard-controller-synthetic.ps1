@@ -5,6 +5,28 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $runner = Join-Path $PSScriptRoot 'run-clipboard-observation.ps1'
 . (Join-Path $PSScriptRoot 'clipboard-observation-classification.ps1')
 Assert-ClipboardPostTerminationWaitCases
+if (-not (Test-ClipboardEmptyClipboardPreflight -ExpectedRunId 'preflight-valid' -Record ([pscustomobject]@{
+    observerRunId='preflight-valid';classification='absent';windowFocused=$true;deviceLocked=$false;
+    cleanupOutcome='not-requested';capabilityControl='not-run';noClipboardMutation=$true
+}))) {
+    throw 'An absent, focused and unlocked clipboard preflight must be accepted.'
+}
+foreach ($invalidPreflight in @(
+    [pscustomobject]@{observerRunId='preflight-valid';classification='marker-match';windowFocused=$true;deviceLocked=$false;cleanupOutcome='not-requested';capabilityControl='not-run';noClipboardMutation=$true},
+    [pscustomobject]@{observerRunId='preflight-valid';classification='inaccessible';windowFocused=$true;deviceLocked=$false;cleanupOutcome='not-requested';capabilityControl='not-run';noClipboardMutation=$true},
+    [pscustomobject]@{observerRunId='preflight-valid';classification='absent';windowFocused=$false;deviceLocked=$false;cleanupOutcome='not-requested';capabilityControl='not-run';noClipboardMutation=$true},
+    [pscustomobject]@{observerRunId='preflight-valid';classification='absent';windowFocused=$true;deviceLocked=$true;cleanupOutcome='not-requested';capabilityControl='not-run';noClipboardMutation=$true},
+    [pscustomobject]@{observerRunId='other-run';classification='absent';windowFocused=$true;deviceLocked=$false;cleanupOutcome='not-requested';capabilityControl='not-run';noClipboardMutation=$true},
+    [pscustomobject]@{observerRunId='preflight-valid';classification='absent';windowFocused=$true;deviceLocked=$false;cleanupOutcome='clear-request-submitted';capabilityControl='not-run';noClipboardMutation=$false},
+    [pscustomobject]@{observerRunId='preflight-valid';classification='absent';windowFocused=$true;deviceLocked=$false;cleanupOutcome='not-requested';capabilityControl='passed';noClipboardMutation=$false},
+    [pscustomobject]@{observerRunId='preflight-valid';classification='absent';windowFocused=$true;deviceLocked=$false;cleanupOutcome='not-requested';noClipboardMutation=$true},
+    $null
+)) {
+    if (Test-ClipboardEmptyClipboardPreflight -ExpectedRunId 'preflight-valid' -Record $invalidPreflight) {
+        throw 'Non-empty, inaccessible, unfocused, locked, cross-run, mutating, or incomplete preflight evidence must fail closed.'
+    }
+}
+'PASS Empty-clipboard preflight fails closed without requiring clipboard mutation'
 if ((Get-ClipboardExecutionMode -SyntheticInput $true) -ne 'simulated' -or
     (Get-ClipboardExecutionMode -SyntheticInput $false) -ne 'device') { throw 'Clipboard execution mode classification failed.' }
 if ((Get-ClipboardDeviceKind -Fingerprint 'Android/sdk_slim_x86_64/emu64x:userdebug/test-keys' -Model 'Android ATD built for x86_64' -Characteristics 'emulator' -Hardware 'ranchu') -ne 'emulator') {
@@ -50,10 +72,14 @@ try {
         ,@{ Name='marker-cleanup-inconsistent-outcome'; Case='scheduled-attempt'; Outcome='ClearRejected'; Clip='marker-match'; TestCleanupOutcome='skipped-replaced-or-absent'; CleanupClip='marker-match'; CleanupStatus='unverified'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Observed' }
         ,@{ Name='marker-cleanup-observer-failure'; Case='scheduled-attempt'; Outcome='ClearRejected'; Clip='marker-match'; TestCleanupFailureCode='ObserverResultUnavailable'; CleanupStatus='unverified'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Unverified' }
         ,@{ Name='process-termination-confirmed'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Observed'; ExpectedStatus='Observed (ordinary process terminated; clipboard independently observed as marker-match before scheduled deadline)'; ExpectedTiming='unavailable'; TargetBackgroundConfirmed=$true; TargetPidAfterKill=$null }
-        ,@{ Name='process-termination-after-deadline-marker-retained'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Observed'; ExpectedStatus='Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)'; ExpectedTiming='Verified'; ObserverElapsedMs=31001; WaitPastScheduledDeadline=$true; ExpectedDeadlineObserved=$true; TargetBackgroundConfirmed=$true; TargetPidAfterKill=$null }
+        ,@{ Name='process-termination-after-deadline-marker-retained'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Observed'; ExpectedStatus='Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)'; ExpectedTiming='Verified'; ObserverElapsedMs=31001; WaitPastScheduledDeadline=$true; RequireEmptyClipboardPreflight=$true; ExpectedDeadlineObserved=$true; TargetBackgroundConfirmed=$true; TargetPidAfterKill=$null }
         ,@{ Name='process-termination-before-deadline'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; TestCleanupOutcome='clear-request-submitted'; CleanupClip='absent'; CleanupStatus='verified-absent-after-clear-request'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Unverified'; ExpectedStatus='Unverified (scheduled cleanup deadline not reached at observation)'; ExpectedTiming='Unavailable'; ObserverElapsedMs=30000; WaitPastScheduledDeadline=$true; ExpectedDeadlineObserved=$false; TargetBackgroundConfirmed=$true; TargetPidAfterKill=$null }
         ,@{ Name='process-termination-unconfirmed'; Case='process-termination'; Outcome='Interrupted'; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred=$null; Expected='Unverified'; TargetBackgroundConfirmed=$true; TargetPidAfterKill=1234 }
-        ,@{ Name='process-death-after-deadline-marker-retained'; Case='process-death'; Outcome=$null; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred=$null; AttemptObserved=$false; Expected='Unverified'; ExpectedStatus='Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)'; ExpectedTiming='Verified'; ObserverElapsedMs=31002; WaitPastScheduledDeadline=$true; ExpectedDeadlineObserved=$true; TargetPidAfterKill=$null }
+        ,@{ Name='process-death-after-deadline-marker-retained'; Case='process-death'; Outcome=$null; Clip='marker-match'; Failure=$null; Cleanup=$true; Pred=$null; AttemptObserved=$false; Expected='Unverified'; ExpectedStatus='Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)'; ExpectedTiming='Verified'; ObserverElapsedMs=31002; WaitPastScheduledDeadline=$true; RequireEmptyClipboardPreflight=$true; ExpectedDeadlineObserved=$true; TargetPidAfterKill=$null }
+        ,@{ Name='preflight-mutation-rejected'; Case='process-termination'; Outcome=$null; Clip=$null; Failure=$null; Cleanup=$true; Pred=$null; WaitPastScheduledDeadline=$true; RequireEmptyClipboardPreflight=$true; ExpectedPreflightFailureCode='ObserverPreflightFailed'; ExpectedNoClipboardMutation=$false; PreflightRecord=[ordered]@{runId='preflight-mutation-rejected';classification='absent';windowFocused=$true;deviceLocked=$false;cleanupOutcome='clear-request-submitted';capabilityControl='not-run'} }
+        ,@{ Name='preflight-control-rejected'; Case='process-termination'; Outcome=$null; Clip=$null; Failure=$null; Cleanup=$true; Pred=$null; WaitPastScheduledDeadline=$true; RequireEmptyClipboardPreflight=$true; ExpectedPreflightFailureCode='ObserverPreflightFailed'; ExpectedNoClipboardMutation=$false; PreflightRecord=[ordered]@{runId='preflight-control-rejected';classification='absent';windowFocused=$true;deviceLocked=$false;cleanupOutcome='not-requested';capabilityControl='passed'} }
+        ,@{ Name='preflight-cross-run-rejected'; Case='process-termination'; Outcome=$null; Clip=$null; Failure=$null; Cleanup=$true; Pred=$null; WaitPastScheduledDeadline=$true; RequireEmptyClipboardPreflight=$true; ExpectedPreflightFailureCode='ObserverPreflightFailed'; ExpectedNoClipboardMutation=$true; PreflightRecord=[ordered]@{runId='stale-run';classification='absent';windowFocused=$true;deviceLocked=$false;cleanupOutcome='not-requested';capabilityControl='not-run'} }
+        ,@{ Name='preflight-incomplete-rejected'; Case='process-termination'; Outcome=$null; Clip=$null; Failure=$null; Cleanup=$true; Pred=$null; WaitPastScheduledDeadline=$true; RequireEmptyClipboardPreflight=$true; ExpectedPreflightFailureCode='ObserverPreflightFailed'; ExpectedNoClipboardMutation=$false; PreflightRecord=[ordered]@{runId='preflight-incomplete-rejected';classification='absent';windowFocused=$true;deviceLocked=$false;capabilityControl='not-run'} }
     )
     foreach ($case in $cases) {
         $gen = if ($case.Case -eq 'repeat-copy') { 11 } else { 10 }
@@ -65,19 +91,40 @@ try {
         if ($case.Name -in @('predecessor-missing','predecessor-unreadable')) { $receipt.callbackElapsedMs = 2 }
         $predecessor = if ($case.Pred) { [ordered]@{ runId=$case.Name; generation=10; scheduledElapsedMs=30001; outcome=$case.Pred } } else { $null }
         $observerElapsedMs = if ($case.ContainsKey('ObserverElapsedMs')) { [long]$case.ObserverElapsedMs } elseif ($case.Case -eq 'process-termination') { 3660L } else { 31000L }
-        $observer = if ($case.Clip) { [ordered]@{ runId=$case.Name; classification=$case.Clip; elapsedRealtimeMs=$observerElapsedMs; observedElapsedMs=$observerElapsedMs; capabilityControl='passed'; cleanupOutcome='not-requested'; observerPid=4231 } } else { $null }
+        $observer = if ($case.Clip) { [ordered]@{ runId=$case.Name; classification=$case.Clip; elapsedRealtimeMs=$observerElapsedMs; observedElapsedMs=$observerElapsedMs; capabilityControl='not-run'; cleanupOutcome='not-requested'; observerPid=4231 } } else { $null }
+        $preflightRecord = if ($case.RequireEmptyClipboardPreflight) {
+            if ($case.ContainsKey('PreflightRecord')) { $case.PreflightRecord } else {
+                [ordered]@{ runId=$case.Name; classification='absent'; elapsedRealtimeMs=10; sensitiveFlag=$false; sensitiveFlagPresent=$false; ownershipTokenPresent=$false; windowFocused=$true; deviceLocked=$false; capabilityControl='not-run'; cleanupOutcome='not-requested' }
+            }
+        } else { $null }
         $cleanupRecord = if ($case.TestCleanupOutcome) { [ordered]@{runId=$case.Name; classification=$case.CleanupClip; cleanupOutcome=$case.TestCleanupOutcome; observerPid=4231} } else { [ordered]@{runId=$case.Name; classification=$case.Clip; cleanupOutcome='skipped-ownership-unavailable'; observerPid=4231} }
         $attemptObserved = if ($case.ContainsKey('AttemptObserved')) { [bool]$case.AttemptObserved } else { $true }
-        $input = [ordered]@{ RunId=$case.Name; Case=$case.Case; TargetReady=$ready; TargetReadyRepeat=$readyRepeat; TargetReceipt=$receipt; PredecessorReceipt=$predecessor; PredecessorReadFailure=$case.ReadFailure; ObserverRecord=$observer; TestCleanupRecord=$cleanupRecord; TestCleanupFailureCode=$case.TestCleanupFailureCode; InjectedFailureCode=$case.Failure; TargetBackgroundConfirmed=$case.TargetBackgroundConfirmed; TargetPidAfterKill=$case.TargetPidAfterKill; AttemptObserved=$attemptObserved; CleanupSucceeded=$case.Cleanup; ControlSensitiveFlag=$true }
+        $input = [ordered]@{ RunId=$case.Name; Case=$case.Case; TargetReady=$ready; TargetReadyRepeat=$readyRepeat; TargetReceipt=$receipt; PredecessorReceipt=$predecessor; PredecessorReadFailure=$case.ReadFailure; ObserverRecord=$observer; PreflightRecord=$preflightRecord; TestCleanupRecord=$cleanupRecord; TestCleanupFailureCode=$case.TestCleanupFailureCode; InjectedFailureCode=$case.Failure; TargetBackgroundConfirmed=$case.TargetBackgroundConfirmed; TargetPidAfterKill=$case.TargetPidAfterKill; AttemptObserved=$attemptObserved; CleanupSucceeded=$case.Cleanup; ControlSensitiveFlag=$true }
         $inputPath = Join-Path $testRoot ($case.Name + '.input.json')
         $outputDir = Join-Path $testRoot $case.Name
         [IO.File]::WriteAllText($inputPath,($input|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
-        $resultText = & pwsh -NoProfile -File $runner -Serial synthetic -TargetPackage com.chimali.synthetic -TestPackage com.chimali.syntheticobserver -ObserverActivity com.chimali.security.ClipboardObserverActivity -RunId $case.Name -Case $case.Case -OutputDirectory $outputDir -SyntheticInputPath $inputPath -WaitPastScheduledDeadline:$([bool]$case.WaitPastScheduledDeadline)
+        $resultText = & pwsh -NoProfile -File $runner -Serial synthetic -TargetPackage com.chimali.synthetic -TestPackage com.chimali.syntheticobserver -ObserverActivity com.chimali.security.ClipboardObserverActivity -RunId $case.Name -Case $case.Case -OutputDirectory $outputDir -SyntheticInputPath $inputPath -WaitPastScheduledDeadline:$([bool]$case.WaitPastScheduledDeadline) -RequireEmptyClipboardPreflight:$([bool]$case.RequireEmptyClipboardPreflight)
         if ($LASTEXITCODE -ne 0) { throw "Controller runner failed for $($case.Name): $resultText" }
         $result = $resultText | ConvertFrom-Json
         $record = Get-Content -LiteralPath $result.artifact -Raw | ConvertFrom-Json
         $expectedMode = 'simulated'
         if ($record.executionMode -ne $expectedMode) { throw "Execution mode mismatch for $($case.Name): $($record.executionMode)" }
+        if ($case.ExpectedPreflightFailureCode) {
+            if ($record.failedAt -ne 'empty-clipboard-preflight' -or $record.failureCode -ne $case.ExpectedPreflightFailureCode -or
+                -not $record.emptyClipboardPreflight -or $record.emptyClipboardPreflight.noClipboardMutation -ne [bool]$case.ExpectedNoClipboardMutation) {
+                throw "Invalid empty-clipboard preflight did not fail closed with an accurate receipt for $($case.Name)."
+            }
+            "PASS rejected invalid empty-clipboard preflight ($($case.Name))"
+            continue
+        }
+        if ($case.RequireEmptyClipboardPreflight) {
+            if ($record.emptyClipboardPreflight.runId -ne $case.Name -or $record.emptyClipboardPreflight.observerRunId -ne $case.Name -or -not $record.emptyClipboardPreflight.noClipboardMutation -or
+                $record.emptyClipboardPreflight.cleanupOutcome -ne 'not-requested' -or $record.emptyClipboardPreflight.capabilityControl -ne 'not-run') {
+                throw "Empty-clipboard preflight receipt is missing or inconsistent for $($case.Name)."
+            }
+        } elseif ($null -ne $record.emptyClipboardPreflight) {
+            throw "Unexpected empty-clipboard preflight receipt for $($case.Name)."
+        }
         if ($case.CleanupStatus -and $record.syntheticMarkerCleanupStatus -ne $case.CleanupStatus) { throw "Synthetic marker cleanup mismatch for $($case.Name): $($record.syntheticMarkerCleanupStatus)" }
         $expectedStatus = switch ($case.Name) {
             'replacement-background-ownership-unavailable' { 'Passed (replacement independently observed; automatic cleanup safely skipped because ownership was unavailable)' }
