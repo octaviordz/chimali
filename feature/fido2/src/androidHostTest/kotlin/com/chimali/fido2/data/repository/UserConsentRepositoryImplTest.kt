@@ -23,6 +23,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 
 class UserConsentRepositoryImplTest {
@@ -62,10 +63,73 @@ class UserConsentRepositoryImplTest {
                 )
 
             assertTrue(repository.recordConsent(consent).isSuccess)
+            assertTrue(consent.rpIdText.contentEquals("https://example.com"))
             assertTrue(repository.deleteConsentRecordsByRpId(RpId("https://example.com")).isSuccess)
             verify(exactly = 1) { dao.insertConsent(consent) }
             verify(exactly = 1) { dao.deleteConsentByRpId(RpId("https://example.com")) }
             consent.eraseSensitiveText()
+        }
+
+    @Test
+    fun `failed consent persistence leaves the borrowed input owner with its caller`() =
+        runTest {
+            val dao = mockk<UserConsentRecordDao>()
+            every { dao.insertConsent(any()) } throws IllegalStateException("synthetic persistence failure")
+            val repository = UserConsentRepositoryImpl(dao)
+            val consent =
+                UserConsentRecord.fromText(
+                    id = "consent-borrowed-failure",
+                    operationType = ConsentOperationType.REGISTRATION,
+                    rpId = "https://borrowed.example",
+                )
+            val originalOwner = consent.rpIdText
+
+            try {
+                assertTrue(repository.recordConsent(consent).isFailure)
+                assertSame(consent.rpIdText, originalOwner)
+                assertTrue(originalOwner.contentEquals("https://borrowed.example"))
+            } finally {
+                consent.eraseSensitiveText()
+            }
+        }
+
+    @Test
+    fun `query emissions transfer independent caller-owned consent records`() =
+        runTest {
+            val firstRp = "https://first.example".encodeToByteArray()
+            val firstIndex = byteArrayOf(1, 2, 3)
+            val secondRp = "https://second.example".encodeToByteArray()
+            val secondIndex = byteArrayOf(4, 5, 6)
+            val rows =
+                listOf(
+                    consentRow("first-emission", firstRp, firstIndex),
+                    consentRow("second-emission", secondRp, secondIndex),
+                )
+            val dao = mockk<UserConsentRecordDao>()
+            every { dao.getRecentConsent(null, any()) } returns flowOf(listOf(rows[0]), listOf(rows[1]))
+            val repository = UserConsentRepositoryImpl(dao)
+            val batches = repository.getAllConsentRecords().toList()
+            val records = batches.map { it.single() }
+            val first = records[0]
+            val second = records[1]
+
+            try {
+                assertTrue(first !== second)
+                assertTrue(first.rpIdText !== second.rpIdText)
+                assertTrue(first.rpIdText.contentEquals("https://first.example"))
+                assertTrue(second.rpIdText.contentEquals("https://second.example"))
+
+                first.eraseSensitiveText()
+
+                assertTrue(first.rpIdText.all { it == '\u0000' })
+                assertTrue(second.rpIdText.contentEquals("https://second.example"))
+                assertTrue(firstRp.all { it == 0.toByte() })
+                assertTrue(firstIndex.all { it == 0.toByte() })
+                assertTrue(secondRp.all { it == 0.toByte() })
+                assertTrue(secondIndex.all { it == 0.toByte() })
+            } finally {
+                records.forEach(UserConsentRecord::eraseSensitiveText)
+            }
         }
 
     @Test
