@@ -11,6 +11,7 @@ import android.os.PersistableBundle;
 import android.os.Process;
 import android.os.SystemClock;
 import android.content.Intent;
+import android.util.Log;
 import android.view.Gravity;
 import android.widget.TextView;
 
@@ -18,6 +19,7 @@ import org.json.JSONObject;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.util.regex.Pattern;
@@ -27,10 +29,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Test-APK-only clipboard observer. It reads description metadata and never reads clip text. */
 public final class ClipboardObserverActivity extends Activity {
+    private static final String TAG = "ClipboardObserver";
     public static final String EXTRA_RUN_ID = "com.chimali.security.extra.RUN_ID";
     public static final String EXTRA_MODE = "com.chimali.security.extra.MODE";
     public static final String EXTRA_EXPECTED_TOKEN = "com.chimali.security.extra.EXPECTED_TOKEN";
-    public static final String EXTRA_RESULT_PACKAGE = "com.chimali.security.extra.RESULT_PACKAGE";
     public static final String MODE_OBSERVE = "observe";
     public static final String MODE_CONTROL_MATCH = "control-match";
     public static final String MODE_CONTROL_MISMATCH = "control-mismatch";
@@ -100,6 +102,8 @@ public final class ClipboardObserverActivity extends Activity {
         pendingMode = intent.getStringExtra(EXTRA_MODE);
         pendingExpectedToken = intent.getStringExtra(EXTRA_EXPECTED_TOKEN);
         if (pendingMode == null) pendingMode = MODE_OBSERVE;
+        Log.i(TAG, "Received observer request: runIdPresent=" + (pendingRunId != null)
+                + ", mode=" + pendingMode);
         resultWritten.set(false);
     }
 
@@ -115,6 +119,7 @@ public final class ClipboardObserverActivity extends Activity {
                 result = observe(runId, mode, expectedToken, windowFocused);
             }
             final String summary = result;
+            Log.i(TAG, "Observer receipt completed: runId=" + runId + ", result=" + summary);
             runOnUiThread(() -> {
                 if (statusView != null) statusView.setText("Clipboard observation: " + summary);
             });
@@ -157,15 +162,14 @@ public final class ClipboardObserverActivity extends Activity {
             record.put("capabilityControlOwnershipTokenPresent", controlSnapshot == null || controlSnapshot.ownershipTokenPresent == null
                     ? JSONObject.NULL : controlSnapshot.ownershipTokenPresent);
             record.put("cleanupOutcome", cleanupOutcome);
-            String resultPackage = getIntent().getStringExtra(EXTRA_RESULT_PACKAGE);
-            Context resultContext = resultPackage == null || resultPackage.isEmpty()
-                    ? this
-                    : createPackageContext(resultPackage, Context.CONTEXT_IGNORE_SECURITY);
             try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(
-                    resultContext.openFileOutput(RESULT_PREFIX + runId + ".json", Context.MODE_PRIVATE)))) {
+                    openFileOutput(RESULT_PREFIX + runId + ".json", Context.MODE_PRIVATE)))) {
                 writer.write(record.toString());
             }
-        } catch (Exception ignored) {
+            Log.i(TAG, "Receipt file status: directory=" + getFilesDir().getAbsolutePath()
+                    + ", exists=" + new File(getFilesDir(), RESULT_PREFIX + runId + ".json").exists());
+        } catch (Exception failure) {
+            Log.w(TAG, "Unable to persist metadata observer receipt: " + failure.getClass().getSimpleName());
             return "inaccessible";
         }
         return snapshot.classification;

@@ -7,5 +7,9 @@
         <provider
             android:name="leakcanary.internal.LeakCanaryFileProvider"
             tools:node="remove" />
+        <provider
+            android:name="com.chimali.security.ClipboardObserverResultProvider"
+            android:authorities="${applicationId}.clipboardobserverresults"
+            android:exported="true" />
     </application>
 </manifest>

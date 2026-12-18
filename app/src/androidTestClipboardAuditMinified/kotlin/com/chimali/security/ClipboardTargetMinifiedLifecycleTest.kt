@@ -24,7 +24,8 @@ class ClipboardTargetMinifiedLifecycleTest {
         val target = instrumentation.targetContext
         val testContext = instrumentation.context
         val runId = "minified-${UUID.randomUUID()}"
-        val expectedToken = "synthetic-token-$runId"
+        val preflightToken = "synthetic-preflight-token-$runId"
+        var expectedToken = preflightToken
         val targetReadyFile = "clipboard-target-ready-$runId.json"
         val targetOutcomeFile = "clipboard-target-outcome-$runId.json"
         val preflightRunId = "$runId-preflight"
@@ -33,7 +34,7 @@ class ClipboardTargetMinifiedLifecycleTest {
         val postCleanupRunId = "$runId-post-cleanup"
 
         try {
-            val preflight = observe(testContext, preflightRunId, expectedToken)
+            val preflight = observe(testContext, preflightRunId, preflightToken)
             val preflightClassification = preflight.getString("classification")
             val preflightMessage =
                 "Clipboard must be observably empty before the synthetic lifecycle run; " +
@@ -42,10 +43,6 @@ class ClipboardTargetMinifiedLifecycleTest {
                 preflightMessage,
                 preflightClassification == "absent",
             )
-
-            target.openFileOutput(ClipboardTargetCopyActivity.TARGET_TOKEN_FILE, Context.MODE_PRIVATE).use { stream ->
-                stream.write(expectedToken.toByteArray(Charsets.UTF_8))
-            }
 
             val start =
                 executeShell(
@@ -58,8 +55,14 @@ class ClipboardTargetMinifiedLifecycleTest {
             val ready = awaitJson(target, targetReadyFile)
             assertEquals(runId, ready.getString("runId"))
             assertEquals(true, ready.getBoolean("targetWindowFocused"))
-            assertEquals("MetadataConfirmed", ready.getString("publication"))
+            assertEquals(
+                "Target copy did not confirm clipboard metadata " +
+                    "(failure=${ready.optString("failureClass")})",
+                "MetadataConfirmed",
+                ready.getString("publication"),
+            )
 
+            expectedToken = ready.getString("ownershipToken")
             val published = observe(testContext, publishedRunId, expectedToken)
             assertEquals("marker-match", published.getString("classification"))
             assertEquals(true, published.getBoolean("sensitiveFlagPresent"))
@@ -91,7 +94,6 @@ class ClipboardTargetMinifiedLifecycleTest {
         } finally {
             // The observer clears only when the current metadata still identifies this synthetic clip.
             runCatching { observe(testContext, "$runId-final-cleanup", expectedToken, MODE_CLEAR_IF_OWNED) }
-            target.deleteFile(ClipboardTargetCopyActivity.TARGET_TOKEN_FILE)
             target.deleteFile(targetReadyFile)
             target.deleteFile(targetOutcomeFile)
         }
@@ -104,7 +106,6 @@ class ClipboardTargetMinifiedLifecycleTest {
         mode: String = MODE_OBSERVE,
     ): JSONObject {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
-        val target = instrumentation.targetContext
         val observer = "${context.packageName}/com.chimali.security.ClipboardObserverActivity"
         val output =
             executeShell(
@@ -114,14 +115,29 @@ class ClipboardTargetMinifiedLifecycleTest {
                     "--es $EXTRA_RUN_ID $runId",
                     "--es $EXTRA_MODE $mode",
                     "--es $EXTRA_EXPECTED_TOKEN $expectedToken",
-                    "--es ${ClipboardObserverActivity.EXTRA_RESULT_PACKAGE} ${target.packageName}",
                 ).joinToString(" "),
             )
         assertTrue(
             "Clipboard observer failed to launch: $output",
             !output.contains("Error:") && !output.contains("Error type"),
         )
-        return awaitJson(target, "$OBSERVER_RESULT_PREFIX$runId.json")
+        val receiptName = "$OBSERVER_RESULT_PREFIX$runId.json"
+        val authority = "${context.packageName}.clipboardobserverresults"
+        val deadline = SystemClock.elapsedRealtime() + RECEIPT_TIMEOUT_MS
+        var lastResult = ""
+        while (SystemClock.elapsedRealtime() < deadline) {
+            lastResult =
+                executeShell(
+                    instrumentation,
+                    "content query --uri content://$authority/$receiptName --projection json",
+                )
+            val jsonStart = lastResult.indexOf("json=")
+            if (jsonStart >= 0) {
+                return JSONObject(lastResult.substring(jsonStart + "json=".length).trim())
+            }
+            Thread.sleep(POLL_INTERVAL_MS)
+        }
+        throw AssertionError("Timed out waiting for sanitized observer receipt: $lastResult")
     }
 
     private fun executeShell(
@@ -153,7 +169,10 @@ class ClipboardTargetMinifiedLifecycleTest {
                 Thread.sleep(POLL_INTERVAL_MS)
             }
         }
-        throw AssertionError("Timed out waiting for $fileName", lastFailure)
+        throw AssertionError(
+            "Timed out waiting for $fileName in ${context.packageName} at ${context.filesDir.absolutePath}",
+            lastFailure,
+        )
     }
 
     private companion object {

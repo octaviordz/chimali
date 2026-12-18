@@ -1,6 +1,8 @@
 package com.chimali.security
 
 import android.app.Activity
+import android.content.ClipDescription
+import android.content.ClipboardManager
 import android.content.Context
 import android.os.Bundle
 import android.os.SystemClock
@@ -43,27 +45,20 @@ class ClipboardTargetCopyActivity : Activity() {
         }
 
         try {
-            val tokenFile = getFileStreamPath(TARGET_TOKEN_FILE)
-            val expectedToken = tokenFile.inputStream().bufferedReader().use { it.readText() }
-            check(expectedToken.isNotBlank())
-            check(tokenFile.delete())
-
             val service = GlobalContext.get().get<AndroidClipboardManagerService>()
-            val tokenSource = service.javaClass.getDeclaredField("ownershipTokenSource").apply { isAccessible = true }
-            val productionSource = tokenSource.get(service)
             val copyCallStartedElapsedMs = SystemClock.elapsedRealtime()
+            val syntheticPassword = "synthetic-observer-password-$runId".toCharArray()
             val receipt =
                 try {
-                    tokenSource.set(service, { expectedToken })
-                    val syntheticPassword = "synthetic-observer-password-$runId".toCharArray()
-                    try {
-                        service.copySensitiveData("synthetic test", syntheticPassword).getOrThrow()
-                    } finally {
-                        syntheticPassword.fill('\u0000')
-                    }
+                    service.copySensitiveData("synthetic test", syntheticPassword).getOrThrow()
                 } finally {
-                    tokenSource.set(service, productionSource)
+                    syntheticPassword.fill('\u0000')
                 }
+            val description =
+                (getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.primaryClipDescription
+            val ownershipToken = description?.extras?.getString(OWNERSHIP_TOKEN_KEY)
+            check(description?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE, false) == true)
+            check(!ownershipToken.isNullOrBlank())
             val copyCallReturnedElapsedMs = SystemClock.elapsedRealtime()
             val publicationElapsedMs = receipt.scheduledElapsedMs - CLIPBOARD_CLEANUP_DELAY_MS
             ClipboardAuditCleanupRecorder.observe(
@@ -81,11 +76,16 @@ class ClipboardTargetCopyActivity : Activity() {
                 publicationElapsedMs = publicationElapsedMs,
                 copyCallStartedElapsedMs = copyCallStartedElapsedMs,
                 copyCallReturnedElapsedMs = copyCallReturnedElapsedMs,
+                ownershipToken = ownershipToken,
             )
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: Exception) {
-            writeReceipt(runId, "CopyUnavailable", failureClass = failure.javaClass.simpleName)
+            writeReceipt(
+                runId,
+                "CopyUnavailable",
+                failureClass = failure.javaClass.simpleName,
+            )
         }
     }
 
@@ -98,6 +98,7 @@ class ClipboardTargetCopyActivity : Activity() {
         copyCallStartedElapsedMs: Long? = null,
         copyCallReturnedElapsedMs: Long? = null,
         failureClass: String? = null,
+        ownershipToken: String? = null,
     ) {
         val receipt =
             JSONObject()
@@ -110,6 +111,7 @@ class ClipboardTargetCopyActivity : Activity() {
         copyCallStartedElapsedMs?.let { receipt.put("copyCallStartedElapsedMs", it) }
         copyCallReturnedElapsedMs?.let { receipt.put("copyCallReturnedElapsedMs", it) }
         failureClass?.let { receipt.put("failureClass", it) }
+        ownershipToken?.let { receipt.put("ownershipToken", it) }
         getFileStreamPath("clipboard-target-ready-$runId.json").writeText(receipt.toString())
     }
 
@@ -120,7 +122,7 @@ class ClipboardTargetCopyActivity : Activity() {
 
     companion object {
         const val EXTRA_RUN_ID = "com.chimali.security.extra.RUN_ID"
-        const val TARGET_TOKEN_FILE = "clipboard-target.expected"
+        private const val OWNERSHIP_TOKEN_KEY = "com.chimali.clipboard.OWNERSHIP_TOKEN"
         private val RUN_ID_PATTERN = Regex("[A-Za-z0-9_-]{1,64}")
     }
 }
