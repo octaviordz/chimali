@@ -560,14 +560,22 @@ class FidoBleReconnectStressDeviceTest {
             assertTrue("Cycle $cycle connected but did not discover the FIDO GATT service", fidoServiceFound.get())
             assertEquals("Cycle $cycle reported a GATT error", null, callbackFailure.get())
         } finally {
-            gatt?.disconnect()
-            if (gatt != null && connected.count == 0L) {
-                assertTrue(
-                    "Cycle $cycle did not disconnect within $DISCONNECT_TIMEOUT_SECONDS seconds",
-                    disconnected.await(DISCONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS),
-                )
+            try {
+                gatt?.disconnect()
+                if (gatt != null && connected.count == 0L) {
+                    assertTrue(
+                        "Cycle $cycle did not disconnect within $DISCONNECT_TIMEOUT_SECONDS seconds",
+                        disconnected.await(DISCONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS),
+                    )
+                    assertEquals(
+                        "Cycle $cycle reported a GATT error during disconnect",
+                        null,
+                        callbackFailure.get(),
+                    )
+                }
+            } finally {
+                gatt?.close()
             }
-            gatt?.close()
         }
     }
 

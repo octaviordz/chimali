@@ -72,6 +72,7 @@ class FidoBleReconnectPeerDeviceTest {
 
             val connectedCount = AtomicInteger()
             val disconnectedCount = AtomicInteger()
+            val failedStatusCount = AtomicInteger()
             val serviceAdded = CountDownLatch(1)
             val serviceStatus = AtomicReference<Int?>()
             val serverCallback =
@@ -91,7 +92,10 @@ class FidoBleReconnectPeerDeviceTest {
                         status: Int,
                         newState: Int,
                     ) {
-                        if (status != BluetoothGatt.GATT_SUCCESS) return
+                        if (status != BluetoothGatt.GATT_SUCCESS) {
+                            failedStatusCount.incrementAndGet()
+                            return
+                        }
                         when (newState) {
                             BluetoothProfile.STATE_CONNECTED -> connectedCount.incrementAndGet()
                             BluetoothProfile.STATE_DISCONNECTED -> disconnectedCount.incrementAndGet()
@@ -132,8 +136,9 @@ class FidoBleReconnectPeerDeviceTest {
                 server.close()
                 scope.cancel()
                 Logger.i {
-                    "$LOG_MARKER STOPPED acceptedConnections=${connectedCount.get()} " +
-                        "disconnectCallbacks=${disconnectedCount.get()}"
+                    "$LOG_MARKER STOPPED successfulConnections=${connectedCount.get()} " +
+                        "successfulDisconnectCallbacks=${disconnectedCount.get()} " +
+                        "failedStatusCallbacks=${failedStatusCount.get()}"
                 }
             }
         }
