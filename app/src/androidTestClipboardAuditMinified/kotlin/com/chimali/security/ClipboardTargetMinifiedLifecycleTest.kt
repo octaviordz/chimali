@@ -1,18 +1,12 @@
 package com.chimali.security
 
-import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.IOException
 import java.util.UUID
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicReference
 import org.json.JSONException
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -110,55 +104,22 @@ class ClipboardTargetMinifiedLifecycleTest {
         mode: String = MODE_OBSERVE,
     ): JSONObject {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
-        val receiverContext = instrumentation.targetContext
-        val result = AtomicReference<JSONObject?>()
-        val latch = CountDownLatch(1)
-        val receiver =
-            object : BroadcastReceiver() {
-                override fun onReceive(
-                    receiverContext: Context,
-                    intent: Intent,
-                ) {
-                    val json = intent.getStringExtra(ClipboardObserverActivity.EXTRA_RESULT_JSON) ?: return
-                    val record = runCatching { JSONObject(json) }.getOrNull() ?: return
-                    if (record.optString("runId") == runId) {
-                        result.set(record)
-                        latch.countDown()
-                    }
-                }
-            }
-        receiverContext.registerReceiver(
-            receiver,
-            IntentFilter(ClipboardObserverActivity.ACTION_OBSERVER_RESULT),
-            Context.RECEIVER_NOT_EXPORTED,
+        val observer = "${context.packageName}/com.chimali.security.ClipboardObserverActivity"
+        val output =
+            executeShell(
+                instrumentation,
+                listOf(
+                    "am start -n $observer",
+                    "--es $EXTRA_RUN_ID $runId",
+                    "--es $EXTRA_MODE $mode",
+                    "--es $EXTRA_EXPECTED_TOKEN $expectedToken",
+                ).joinToString(" "),
+            )
+        assertTrue(
+            "Clipboard observer failed to launch: $output",
+            !output.contains("Error:") && !output.contains("Error type"),
         )
-        try {
-            val observer = "${context.packageName}/com.chimali.security.ClipboardObserverActivity"
-            val output =
-                executeShell(
-                    instrumentation,
-                    listOf(
-                        "am start -n $observer",
-                        "--es $EXTRA_RUN_ID $runId",
-                        "--es $EXTRA_MODE $mode",
-                        "--es $EXTRA_EXPECTED_TOKEN $expectedToken",
-                        "--es ${ClipboardObserverActivity.EXTRA_RESULT_TRANSPORT} " +
-                            ClipboardObserverActivity.RESULT_TRANSPORT_BROADCAST,
-                        "--es ${ClipboardObserverActivity.EXTRA_RESULT_PACKAGE} " + receiverContext.packageName,
-                    ).joinToString(" "),
-                )
-            assertTrue(
-                "Clipboard observer failed to launch: $output",
-                !output.contains("Error:") && !output.contains("Error type"),
-            )
-            assertTrue(
-                "Timed out waiting for metadata-only observer broadcast",
-                latch.await(RECEIPT_TIMEOUT_MS, TimeUnit.MILLISECONDS),
-            )
-            return requireNotNull(result.get())
-        } finally {
-            receiverContext.unregisterReceiver(receiver)
-        }
+        return awaitJson(context, "$OBSERVER_RESULT_PREFIX$runId.json")
     }
 
     private fun executeShell(
@@ -197,6 +158,7 @@ class ClipboardTargetMinifiedLifecycleTest {
         const val EXTRA_RUN_ID = "com.chimali.security.extra.RUN_ID"
         const val EXTRA_MODE = "com.chimali.security.extra.MODE"
         const val EXTRA_EXPECTED_TOKEN = "com.chimali.security.extra.EXPECTED_TOKEN"
+        const val OBSERVER_RESULT_PREFIX = "clipboard-observer-result-"
         const val MODE_OBSERVE = "observe"
         const val MODE_CLEAR_IF_OWNED = "clear-if-owned"
         const val RECEIPT_TIMEOUT_MS = 10_000L

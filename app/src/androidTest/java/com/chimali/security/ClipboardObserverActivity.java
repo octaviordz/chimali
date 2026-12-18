@@ -30,11 +30,6 @@ public final class ClipboardObserverActivity extends Activity {
     public static final String EXTRA_RUN_ID = "com.chimali.security.extra.RUN_ID";
     public static final String EXTRA_MODE = "com.chimali.security.extra.MODE";
     public static final String EXTRA_EXPECTED_TOKEN = "com.chimali.security.extra.EXPECTED_TOKEN";
-    public static final String EXTRA_RESULT_TRANSPORT = "com.chimali.security.extra.RESULT_TRANSPORT";
-    public static final String EXTRA_RESULT_PACKAGE = "com.chimali.security.extra.RESULT_PACKAGE";
-    public static final String RESULT_TRANSPORT_BROADCAST = "broadcast";
-    public static final String ACTION_OBSERVER_RESULT = "com.chimali.security.action.OBSERVER_RESULT";
-    public static final String EXTRA_RESULT_JSON = "com.chimali.security.extra.RESULT_JSON";
     public static final String MODE_OBSERVE = "observe";
     public static final String MODE_CONTROL_MATCH = "control-match";
     public static final String MODE_CONTROL_MISMATCH = "control-mismatch";
@@ -161,17 +156,9 @@ public final class ClipboardObserverActivity extends Activity {
             record.put("capabilityControlOwnershipTokenPresent", controlSnapshot == null || controlSnapshot.ownershipTokenPresent == null
                     ? JSONObject.NULL : controlSnapshot.ownershipTokenPresent);
             record.put("cleanupOutcome", cleanupOutcome);
-            if (RESULT_TRANSPORT_BROADCAST.equals(getIntent().getStringExtra(EXTRA_RESULT_TRANSPORT))) {
-                Intent resultIntent = new Intent(ACTION_OBSERVER_RESULT);
-                String resultPackage = getIntent().getStringExtra(EXTRA_RESULT_PACKAGE);
-                resultIntent.setPackage(resultPackage == null || resultPackage.isEmpty() ? getPackageName() : resultPackage);
-                resultIntent.putExtra(EXTRA_RESULT_JSON, record.toString());
-                sendBroadcast(resultIntent);
-            } else {
-                try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(
-                        openFileOutput(RESULT_PREFIX + runId + ".json", Context.MODE_PRIVATE)))) {
-                    writer.write(record.toString());
-                }
+            try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(
+                    openFileOutput(RESULT_PREFIX + runId + ".json", Context.MODE_PRIVATE)))) {
+                writer.write(record.toString());
             }
         } catch (Exception ignored) {
             return "inaccessible";
