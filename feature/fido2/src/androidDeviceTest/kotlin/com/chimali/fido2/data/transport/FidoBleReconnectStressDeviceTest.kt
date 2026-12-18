@@ -47,6 +47,7 @@ private const val CONNECT_TIMEOUT_SECONDS = 8L
 private const val SERVICE_DISCOVERY_TIMEOUT_SECONDS = 8L
 private const val DISCONNECT_TIMEOUT_SECONDS = 8L
 private const val RECONNECT_CYCLE_COUNT = 50
+private const val REDACTED_BLUETOOTH_ADDRESS = "02:00:00:00:00:00"
 private const val PHYSICAL_RECONNECT_BATCH_COUNT = 5
 private const val PHYSICAL_SUCCESSOR_CYCLE_COUNT = RECONNECT_CYCLE_COUNT * PHYSICAL_RECONNECT_BATCH_COUNT
 private const val MEMORY_QUIESCENCE_DELAY_MILLIS = 1_000L
@@ -84,7 +85,10 @@ class FidoBleReconnectStressDeviceTest {
                 "Bluetooth adapter is unavailable"
             }
         val scanner = requireNotNull(adapter.bluetoothLeScanner) { "Bluetooth LE scanner is unavailable" }
-        val localName = adapter.name
+        // The advertiser intentionally omits its Bluetooth name. Use the local adapter address
+        // to exclude self-results when the platform exposes it; do not require a remote name.
+        val localAddress =
+            adapter.address.takeUnless { it.isBlank() || it == REDACTED_BLUETOOTH_ADDRESS }
         val remoteDevice = AtomicReference<BluetoothDevice?>()
         val foundRemote = CountDownLatch(1)
         val scanCallback =
@@ -95,8 +99,7 @@ class FidoBleReconnectStressDeviceTest {
                 ) {
                     val scanRecord = result.scanRecord ?: return
                     if (ParcelUuid(FidoBleFraming.FIDO_SERVICE_UUID) !in scanRecord.serviceUuids.orEmpty()) return
-                    val name = scanRecord.deviceName ?: result.device.name
-                    if (name == null || name == localName) return
+                    if (localAddress != null && result.device.address.equals(localAddress, ignoreCase = true)) return
                     remoteDevice.compareAndSet(null, result.device)
                     foundRemote.countDown()
                 }
