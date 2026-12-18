@@ -9,6 +9,39 @@ import org.junit.jupiter.api.Test
 
 class OwnedResourceCleanupTest {
     @Test
+    fun `permission setup failure clears all six original physical corpus arrays`() {
+        PhysicalCorpusVectors.reset()
+        val originalArrays =
+            listOf(
+                PhysicalCorpusVectors.makeCredentialRequest,
+                PhysicalCorpusVectors.makeCredentialResponse,
+                PhysicalCorpusVectors.getAssertionRequest,
+                PhysicalCorpusVectors.getAssertionResponse,
+                PhysicalCorpusVectors.getInfoRequest,
+                PhysicalCorpusVectors.getInfoResponse,
+            )
+        originalArrays.forEach { original -> assertTrue(original.any { it != 0.toByte() }) }
+
+        try {
+            val failure =
+                assertThrows(IllegalStateException::class.java) {
+                    withOwnedResource(
+                        acquire = { PhysicalCorpusVectors },
+                        setup = { error("synthetic shell permission adoption failure") },
+                        releaseSetup = {},
+                        clear = { it.clear() },
+                        action = { error("action must not run when setup fails") },
+                    )
+                }
+
+            assertEquals("synthetic shell permission adoption failure", failure.message)
+            originalArrays.forEach { original -> assertTrue(original.all { it == 0.toByte() }) }
+        } finally {
+            PhysicalCorpusVectors.reset()
+        }
+    }
+
+    @Test
     fun `permission setup failure releases setup and clears all original corpus arrays`() {
         val originals = List(6) { index -> ByteArray(4) { (index + 1).toByte() } }
         var setupAttempted = false

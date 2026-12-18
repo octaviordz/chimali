@@ -80,9 +80,10 @@ class FidoBlePhysicalCorpusClientDeviceTest {
             val gattContext = instrumentation.context
             val uiAutomation = instrumentation.uiAutomation
             val connectionAttempts = AtomicInteger()
+            PhysicalCorpusVectors.reset()
             var permissionAdoptionAttempted = false
             withOwnedResource(
-                acquire = { FidoBleReconnectStressDeviceTest.PhysicalCorpusVectors },
+                acquire = { PhysicalCorpusVectors },
                 setup = {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
                         // ASUS Android 15 requires this permission for local GATT notification registration.
