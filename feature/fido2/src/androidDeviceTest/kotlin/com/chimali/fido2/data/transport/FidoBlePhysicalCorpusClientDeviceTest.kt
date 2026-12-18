@@ -77,17 +77,25 @@ class FidoBlePhysicalCorpusClientDeviceTest {
                 remote.bondState,
             )
 
-            val vectors = FidoBleReconnectStressDeviceTest.PhysicalCorpusVectors
             val gattContext = instrumentation.context
             val uiAutomation = instrumentation.uiAutomation
             val connectionAttempts = AtomicInteger()
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-                // ASUS Android 15 requires this system permission for local GATT notification registration.
-                // Adopt it only for this physical test; the peer still enforces its authenticated BLE link.
-                uiAutomation.adoptShellPermissionIdentity(Manifest.permission.BLUETOOTH_PRIVILEGED)
-            }
-            try {
-                try {
+            var permissionAdoptionAttempted = false
+            withOwnedResource(
+                acquire = { FidoBleReconnectStressDeviceTest.PhysicalCorpusVectors },
+                setup = {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                        // ASUS Android 15 requires this permission for local GATT notification registration.
+                        // Mark the attempt first so cleanup also runs if adoption throws.
+                        permissionAdoptionAttempted = true
+                        uiAutomation.adoptShellPermissionIdentity(Manifest.permission.BLUETOOTH_PRIVILEGED)
+                    }
+                },
+                releaseSetup = {
+                    if (permissionAdoptionAttempted) uiAutomation.dropShellPermissionIdentity()
+                },
+                clear = { it.clear() },
+                action = { vectors ->
                     val initial =
                         connectWithRetry(
                             context,
@@ -124,14 +132,8 @@ class FidoBlePhysicalCorpusClientDeviceTest {
                             successor.disconnect()
                         }
                     }
-                } finally {
-                    vectors.clear()
-                }
-            } finally {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-                    uiAutomation.dropShellPermissionIdentity()
-                }
-            }
+                },
+            )
             Logger.i {
                 "Authenticated physical FIDO BLE corpus passed: makeCredential=true getAssertion=true " +
                     "interruptedRequest=true successorGetInfoCycles=$CLIENT_CYCLE_COUNT reconnectBatches=5 " +
