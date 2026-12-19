@@ -44,23 +44,31 @@ class ClipboardTargetCopyActivity : Activity() {
             return
         }
 
+        var failureStage = "resolve_clipboard_service"
         try {
             val service = GlobalContext.get().get<AndroidClipboardManagerService>()
             val copyCallStartedElapsedMs = SystemClock.elapsedRealtime()
             val syntheticPassword = "synthetic-observer-password-$runId".toCharArray()
             val receipt =
                 try {
-                    service.copySensitiveData("synthetic test", syntheticPassword).getOrThrow()
+                    failureStage = "submit_synthetic_clip"
+                    val copyResult = service.copySensitiveData("synthetic test", syntheticPassword)
+                    failureStage = "read_copy_result"
+                    copyResult.getOrThrow()
                 } finally {
                     syntheticPassword.fill('\u0000')
                 }
+            failureStage = "read_primary_clip_description"
             val description =
                 (getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.primaryClipDescription
-            val ownershipToken = description?.extras?.getString(OWNERSHIP_TOKEN_KEY)
+            failureStage = "verify_sensitive_metadata"
             check(description?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE, false) == true)
+            failureStage = "verify_ownership_metadata"
+            val ownershipToken = description?.extras?.getString(OWNERSHIP_TOKEN_KEY)
             check(!ownershipToken.isNullOrBlank())
             val copyCallReturnedElapsedMs = SystemClock.elapsedRealtime()
             val publicationElapsedMs = receipt.scheduledElapsedMs - CLIPBOARD_CLEANUP_DELAY_MS
+            failureStage = "register_cleanup_observer"
             ClipboardAuditCleanupRecorder.observe(
                 applicationContext,
                 service,
@@ -68,6 +76,7 @@ class ClipboardTargetCopyActivity : Activity() {
                 receipt.generation,
                 receipt.scheduledElapsedMs,
             )
+            failureStage = "write_success_receipt"
             writeReceipt(
                 runId,
                 receipt.publication.name,
@@ -85,6 +94,7 @@ class ClipboardTargetCopyActivity : Activity() {
                 runId,
                 "CopyUnavailable",
                 failureClass = failure.javaClass.simpleName,
+                failureStage = failureStage,
             )
         }
     }
@@ -98,6 +108,7 @@ class ClipboardTargetCopyActivity : Activity() {
         copyCallStartedElapsedMs: Long? = null,
         copyCallReturnedElapsedMs: Long? = null,
         failureClass: String? = null,
+        failureStage: String? = null,
         ownershipToken: String? = null,
     ) {
         val receipt =
@@ -111,6 +122,7 @@ class ClipboardTargetCopyActivity : Activity() {
         copyCallStartedElapsedMs?.let { receipt.put("copyCallStartedElapsedMs", it) }
         copyCallReturnedElapsedMs?.let { receipt.put("copyCallReturnedElapsedMs", it) }
         failureClass?.let { receipt.put("failureClass", it) }
+        failureStage?.let { receipt.put("failureStage", it) }
         ownershipToken?.let { receipt.put("ownershipToken", it) }
         getFileStreamPath("clipboard-target-ready-$runId.json").writeText(receipt.toString())
     }

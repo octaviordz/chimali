@@ -57,7 +57,8 @@ class ClipboardTargetMinifiedLifecycleTest {
             assertEquals(true, ready.getBoolean("targetWindowFocused"))
             assertEquals(
                 "Target copy did not confirm clipboard metadata " +
-                    "(failure=${ready.optString("failureClass")})",
+                    "(stage=${ready.optString("failureStage")}, " +
+                    "failure=${ready.optString("failureClass")})",
                 "MetadataConfirmed",
                 ready.getString("publication"),
             )
