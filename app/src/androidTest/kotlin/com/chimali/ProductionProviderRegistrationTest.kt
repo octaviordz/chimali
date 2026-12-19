@@ -13,105 +13,47 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
+private const val BC_PROVIDER_NAME = "BC"
+
 /** Exercises production BC replacement and provider-name lookup with synthetic data. */
 @RunWith(AndroidJUnit4::class)
 class ProductionProviderRegistrationTest {
-    private var originalProvider: Provider? = null
-    private var originalPosition: Int? = null
-    private var providerBeforeProductionLoader: Provider? = null
+    private var originalState: ProviderStateSnapshot? = null
 
     @Before
-    fun preservePriorProviderState() {
-        PROVIDER_REGISTRATION_LOCK.lock()
-        originalProvider = Security.getProvider(BouncyCastleProvider.PROVIDER_NAME)
-        originalPosition =
-            originalProvider?.let { provider ->
-                Security.getProviders().indexOfFirst { it === provider } + 1
-            }
-
-        val targetLoader = InstrumentationRegistry.getInstrumentation().targetContext.classLoader
-        val registered = Security.getProvider(BouncyCastleProvider.PROVIDER_NAME)
-        val targetProviderClass = targetLoader.loadClass(BouncyCastleProvider::class.java.name)
-        if (registered == null || registered.javaClass === targetProviderClass) {
-            Security.removeProvider(BouncyCastleProvider.PROVIDER_NAME)
-            val sentinel = RegistrationTestProvider()
-            val insertedPosition = Security.insertProviderAt(sentinel, 1)
-            assertTrue("Synthetic existing provider must be registered", insertedPosition > 0)
-            assertSame(sentinel, Security.getProvider(BouncyCastleProvider.PROVIDER_NAME))
-        }
-
-        providerBeforeProductionLoader = Security.getProvider(BouncyCastleProvider.PROVIDER_NAME)
-        assertNotNull("Test must start with a pre-existing BC provider", providerBeforeProductionLoader)
+    fun capturePriorProviderState() {
+        originalState = ProviderStateSnapshot.captureWhileLocked(SecurityProviderRegistry, PROVIDER_REGISTRATION_LOCK)
     }
 
     @After
     fun restorePriorProviderState() {
-        var restorationFailure: Throwable? = null
-        try {
-            try {
-                Security.removeProvider(BouncyCastleProvider.PROVIDER_NAME)
-            } catch (failure: Throwable) {
-                restorationFailure = failure
-            }
-
-            try {
-                val prior = originalProvider
-                if (prior == null) {
-                    assertNull(
-                        "BC registration must be absent after cleanup when it was initially absent",
-                        Security.getProvider(BouncyCastleProvider.PROVIDER_NAME),
-                    )
-                } else {
-                    val expectedPosition = requireNotNull(originalPosition)
-                    val insertedPosition = Security.insertProviderAt(prior, expectedPosition)
-                    assertEquals(
-                        "Prior provider must be inserted at its captured position",
-                        expectedPosition,
-                        insertedPosition,
-                    )
-                    assertSame(
-                        "Prior provider object must be restored",
-                        prior,
-                        Security.getProvider(BouncyCastleProvider.PROVIDER_NAME),
-                    )
-                    assertEquals(
-                        "Prior provider position must be restored",
-                        expectedPosition,
-                        Security.getProviders().indexOfFirst { it === prior } + 1,
-                    )
-                }
-            } catch (failure: Throwable) {
-                restorationFailure?.addSuppressed(failure) ?: run { restorationFailure = failure }
-            }
-        } finally {
-            if (PROVIDER_REGISTRATION_LOCK.isHeldByCurrentThread) {
-                PROVIDER_REGISTRATION_LOCK.unlock()
-            }
-        }
-
-        restorationFailure?.let { failure ->
-            throw AssertionError("Failed to restore original global BC provider state", failure)
-        }
+        ProviderStateSnapshot.restoreWhileLocked(originalState, SecurityProviderRegistry, PROVIDER_REGISTRATION_LOCK)
     }
 
     @Test
     fun productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa() {
-        val existing = requireNotNull(providerBeforeProductionLoader)
-        assertSame("No concurrent test may replace BC before this assertion", existing, Security.getProvider("BC"))
-
-        val provider = BouncyCastleLoader.ensureRegistered()
         val targetLoader = InstrumentationRegistry.getInstrumentation().targetContext.classLoader
         val targetProviderClass = targetLoader.loadClass(BouncyCastleProvider::class.java.name)
+        val registered = Security.getProvider(BC_PROVIDER_NAME)
+        if (registered == null || registered.javaClass === targetProviderClass) {
+            Security.removeProvider(BC_PROVIDER_NAME)
+            val sentinel = RegistrationTestProvider()
+            val insertedPosition = Security.insertProviderAt(sentinel, 1)
+            assertTrue("Synthetic pre-existing provider must be registered", insertedPosition > 0)
+            assertSame(sentinel, Security.getProvider(BC_PROVIDER_NAME))
+        }
+        val preexistingProvider = requireNotNull(Security.getProvider(BC_PROVIDER_NAME))
 
-        assertNotSame("Production loader must replace a non-bundled provider", existing, provider)
-        assertSame("Loader result must be globally registered", provider, Security.getProvider("BC"))
+        val provider = BouncyCastleLoader.ensureRegistered()
+
+        assertNotSame("Production loader must replace a non-bundled provider", preexistingProvider, provider)
+        assertSame("Loader result must be globally registered", provider, Security.getProvider(BC_PROVIDER_NAME))
         assertEquals("Bundled BC must take priority", 1, Security.getProviders().indexOf(provider) + 1)
         assertSame("Provider must use the target APK class", targetProviderClass, provider.javaClass)
         assertSame("Provider must come from the target APK", targetLoader, provider.javaClass.classLoader)
@@ -138,7 +80,7 @@ class ProductionProviderRegistrationTest {
             assertSame(
                 "Production crypto must keep using the registered provider",
                 provider,
-                Security.getProvider("BC"),
+                Security.getProvider(BC_PROVIDER_NAME),
             )
             assertTrue("Production provider-name ML-DSA capability lookup must succeed", crypto.isMlDsaSupported())
             val keyPair = requireNotNull(crypto.generateMlDsaKeyPair(syntheticSeed))
@@ -164,10 +106,222 @@ class ProductionProviderRegistrationTest {
         }
     }
 
+    @Test
+    fun incompleteSnapshotDoesNotMutateRegistryAndReleasesItsLock() {
+        val before = Security.getProviders()
+        val lock = ReentrantLock(true)
+        var snapshotFailure: Throwable? = null
+
+        try {
+            ProviderStateSnapshot.captureWhileLocked(SecurityProviderRegistry, lock) {
+                error("injected failure after provider object capture")
+            }
+        } catch (failure: IllegalStateException) {
+            snapshotFailure = failure
+        }
+
+        assertNotNull("Injected incomplete-snapshot failure must propagate", snapshotFailure)
+        assertFalse("Lock must be released when snapshot capture fails", lock.isLocked)
+        assertSameProviderList(
+            "Registry must remain unchanged when the snapshot is incomplete",
+            before,
+            Security.getProviders(),
+        )
+    }
+
+    @Test
+    fun unknownSnapshotCleanupDoesNotChangeRegistryAndReleasesItsLock() {
+        val before = Security.getProviders()
+        val lock = ReentrantLock(true)
+        lock.lock()
+
+        ProviderStateSnapshot.restoreWhileLocked(null, SecurityProviderRegistry, lock)
+
+        assertFalse("Lock must be released when no complete snapshot exists", lock.isLocked)
+        assertSameProviderList(
+            "Unknown initial state must not trigger registry mutation",
+            before,
+            Security.getProviders(),
+        )
+    }
+
+    @Test
+    fun restorationFailureRemainsVisibleAndReleasesItsLock() {
+        val provider = RegistrationTestProvider()
+        val registry = FailingProviderRegistry(provider)
+        val snapshot = ProviderStateSnapshot.capture(registry)
+        val lock = ReentrantLock(true)
+        lock.lock()
+        var restorationFailure: AssertionError? = null
+
+        try {
+            ProviderStateSnapshot.restoreWhileLocked(snapshot, registry, lock)
+        } catch (failure: AssertionError) {
+            restorationFailure = failure
+        }
+
+        assertNotNull("Failed removal/restoration must not be reported as success", restorationFailure)
+        assertEquals("Removal failure must be attempted", 1, registry.removeAttempts)
+        assertEquals("Restoration must still be attempted after removal failure", 1, registry.insertAttempts)
+        assertFalse("Lock must be released after restoration failure", lock.isLocked)
+    }
+
     private class RegistrationTestProvider :
-        Provider(BouncyCastleProvider.PROVIDER_NAME, 1.0, "synthetic provider used only to test replacement")
+        Provider(BC_PROVIDER_NAME, 1.0, "synthetic provider used only to test replacement")
+
+    private class FailingProviderRegistry(
+        private val existing: Provider,
+    ) : ProviderRegistry {
+        var removeAttempts = 0
+        var insertAttempts = 0
+
+        override fun getProvider(name: String): Provider? = existing.takeIf { it.name == name }
+
+        override fun getProviders(): Array<Provider> = arrayOf(existing)
+
+        override fun removeProvider(name: String) {
+            removeAttempts += 1
+            error("injected removal failure")
+        }
+
+        override fun insertProviderAt(
+            provider: Provider,
+            position: Int,
+        ): Int {
+            insertAttempts += 1
+            return -1
+        }
+    }
+
+    private fun assertSameProviderList(
+        message: String,
+        expected: Array<Provider>,
+        actual: Array<Provider>,
+    ) {
+        assertEquals(message, expected.size, actual.size)
+        expected.indices.forEach { index -> assertSame(message, expected[index], actual[index]) }
+    }
 
     private companion object {
         val PROVIDER_REGISTRATION_LOCK = ReentrantLock(true)
+    }
+}
+
+/** A read/write seam used only by snapshot capture and fault-injection assertions. */
+private interface ProviderRegistry {
+    fun getProvider(name: String): Provider?
+
+    fun getProviders(): Array<Provider>
+
+    fun removeProvider(name: String)
+
+    fun insertProviderAt(
+        provider: Provider,
+        position: Int,
+    ): Int
+}
+
+private object SecurityProviderRegistry : ProviderRegistry {
+    override fun getProvider(name: String): Provider? = Security.getProvider(name)
+
+    override fun getProviders(): Array<Provider> = Security.getProviders()
+
+    override fun removeProvider(name: String) {
+        Security.removeProvider(name)
+    }
+
+    override fun insertProviderAt(
+        provider: Provider,
+        position: Int,
+    ): Int = Security.insertProviderAt(provider, position)
+}
+
+/** Restores global provider state only after a complete, internally consistent snapshot exists. */
+private class ProviderStateSnapshot private constructor(
+    val provider: Provider?,
+    val position: Int?,
+) {
+    fun restore(registry: ProviderRegistry) {
+        var failure: Throwable? = null
+        try {
+            registry.removeProvider(BC_PROVIDER_NAME)
+        } catch (removeFailure: Throwable) {
+            failure = removeFailure
+        }
+
+        try {
+            if (provider == null) {
+                check(
+                    registry.getProvider(BC_PROVIDER_NAME) == null,
+                ) { "BC provider remained registered after removal" }
+            } else {
+                val expectedPosition = requireNotNull(position)
+                val insertedPosition = registry.insertProviderAt(provider, expectedPosition)
+                check(insertedPosition == expectedPosition) {
+                    "Prior BC provider insert returned $insertedPosition; expected $expectedPosition"
+                }
+                check(
+                    registry.getProvider(BC_PROVIDER_NAME) === provider,
+                ) { "Prior BC provider object was not restored" }
+                val actualPosition = registry.getProviders().indexOfFirst { it === provider } + 1
+                check(actualPosition == expectedPosition) {
+                    "Prior BC provider position is $actualPosition; expected $expectedPosition"
+                }
+            }
+        } catch (restoreFailure: Throwable) {
+            failure?.addSuppressed(restoreFailure) ?: run { failure = restoreFailure }
+        }
+
+        failure?.let { throw AssertionError("Failed to restore captured BC provider state", it) }
+    }
+
+    companion object {
+        fun capture(
+            registry: ProviderRegistry,
+            afterProviderRead: () -> Unit = {},
+        ): ProviderStateSnapshot {
+            val providerList = registry.getProviders()
+            val provider = registry.getProvider(BC_PROVIDER_NAME)
+            afterProviderRead()
+            val position = provider?.let { providerList.indexOfFirst { it === provider } + 1 }
+            check(provider == null || position != null && position > 0) {
+                "BC provider was not present in the captured provider list"
+            }
+            check(registry.getProvider(BC_PROVIDER_NAME) === provider) { "BC provider changed during state capture" }
+            val currentProviders = registry.getProviders()
+            check(sameProviderList(providerList, currentProviders)) { "Provider list changed during state capture" }
+            return ProviderStateSnapshot(provider, position)
+        }
+
+        fun captureWhileLocked(
+            registry: ProviderRegistry,
+            lock: ReentrantLock,
+            afterProviderRead: () -> Unit = {},
+        ): ProviderStateSnapshot {
+            lock.lock()
+            return try {
+                capture(registry, afterProviderRead)
+            } catch (failure: Throwable) {
+                if (lock.isHeldByCurrentThread) lock.unlock()
+                throw failure
+            }
+        }
+
+        fun restoreWhileLocked(
+            snapshot: ProviderStateSnapshot?,
+            registry: ProviderRegistry,
+            lock: ReentrantLock,
+        ) {
+            try {
+                snapshot?.restore(registry)
+            } finally {
+                if (lock.isHeldByCurrentThread) lock.unlock()
+            }
+        }
+
+        private fun sameProviderList(
+            first: Array<Provider>,
+            second: Array<Provider>,
+        ): Boolean = first.size == second.size && first.indices.all { first[it] === second[it] }
     }
 }
