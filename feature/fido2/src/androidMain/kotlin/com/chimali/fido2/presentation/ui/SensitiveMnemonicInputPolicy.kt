@@ -32,16 +32,8 @@ internal fun SensitiveMnemonicInputPolicy(content: @Composable () -> Unit) {
                     @Req("NFR-SEC-041", "TR-AUTH-031")
                     override fun createInputConnection(outAttributes: EditorInfo): InputConnection {
                         val connection = request.createInputConnection(outAttributes)
-                        outAttributes.imeOptions =
-                            outAttributes.imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or
-                            EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_FULLSCREEN
-                        if (outAttributes.inputType and InputType.TYPE_MASK_CLASS == InputType.TYPE_CLASS_TEXT) {
-                            val suggestionFlags =
-                                InputType.TYPE_TEXT_FLAG_AUTO_CORRECT or InputType.TYPE_TEXT_FLAG_AUTO_COMPLETE
-                            outAttributes.inputType =
-                                outAttributes.inputType and suggestionFlags.inv() or
-                                InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-                        }
+                        outAttributes.imeOptions = protectedMnemonicImeOptions(outAttributes.imeOptions)
+                        outAttributes.inputType = protectedMnemonicInputType(outAttributes.inputType)
                         EditorInfoCompat.setInitialSurroundingText(outAttributes, "")
                         return connection
                     }
@@ -51,3 +43,15 @@ internal fun SensitiveMnemonicInputPolicy(content: @Composable () -> Unit) {
         content = content,
     )
 }
+
+internal fun protectedMnemonicImeOptions(options: Int): Int =
+    options or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or
+        EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_FULLSCREEN
+
+internal fun protectedMnemonicInputType(type: Int): Int =
+    if (type and InputType.TYPE_MASK_CLASS == InputType.TYPE_CLASS_TEXT) {
+        val suggestionFlags = InputType.TYPE_TEXT_FLAG_AUTO_CORRECT or InputType.TYPE_TEXT_FLAG_AUTO_COMPLETE
+        type and suggestionFlags.inv() or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+    } else {
+        type
+    }
