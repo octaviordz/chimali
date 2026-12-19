@@ -41,14 +41,33 @@ class ProductionProviderRegistrationTest {
         val targetLoader = InstrumentationRegistry.getInstrumentation().targetContext.classLoader
         val targetProviderClass = targetLoader.loadClass(BouncyCastleProvider::class.java.name)
         val registered = Security.getProvider(BC_PROVIDER_NAME)
-        if (registered == null || registered.javaClass === targetProviderClass) {
-            Security.removeProvider(BC_PROVIDER_NAME)
-            val sentinel = RegistrationTestProvider()
-            val insertedPosition = Security.insertProviderAt(sentinel, 1)
-            assertTrue("Synthetic pre-existing provider must be registered", insertedPosition > 0)
-            assertSame(sentinel, Security.getProvider(BC_PROVIDER_NAME))
-        }
+        val providerBranch =
+            when {
+                registered == null -> {
+                    Security.removeProvider(BC_PROVIDER_NAME)
+                    val sentinel = RegistrationTestProvider()
+                    val insertedPosition = Security.insertProviderAt(sentinel, 1)
+                    assertTrue("Synthetic pre-existing provider must be registered", insertedPosition > 0)
+                    assertSame(sentinel, Security.getProvider(BC_PROVIDER_NAME))
+                    "synthetic-sentinel:bc-absent"
+                }
+
+                registered.javaClass === targetProviderClass -> {
+                    Security.removeProvider(BC_PROVIDER_NAME)
+                    val sentinel = RegistrationTestProvider()
+                    val insertedPosition = Security.insertProviderAt(sentinel, 1)
+                    assertTrue("Synthetic pre-existing provider must be registered", insertedPosition > 0)
+                    assertSame(sentinel, Security.getProvider(BC_PROVIDER_NAME))
+                    "synthetic-sentinel:target-provider-preinstalled"
+                }
+
+                else -> "existing-provider:${registered.javaClass.name}"
+            }
         val preexistingProvider = requireNotNull(Security.getProvider(BC_PROVIDER_NAME))
+        println(
+            "T260_PROVIDER_STATE PRE_LOADER_BC_BRANCH=$providerBranch " +
+                "PRE_LOADER_BC_CLASS=${preexistingProvider.javaClass.name}",
+        )
 
         val provider = BouncyCastleLoader.ensureRegistered()
 
