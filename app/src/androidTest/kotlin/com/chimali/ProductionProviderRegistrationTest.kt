@@ -289,18 +289,17 @@ class ProductionProviderRegistrationTest {
     /** Calls the exact candidate's R8-rewritten production loader without relying on removed Kotlin object fields. */
     private fun invokeReleaseMappedLoader(targetLoader: ClassLoader): Provider {
         val loaderClass = targetLoader.loadClass("mv")
+        val singletonField = loaderClass.getDeclaredField("a")
+        singletonField.isAccessible = true
+        val singleton = requireNotNull(singletonField.get(null))
         val method = loaderClass.getDeclaredMethod("a")
         method.isAccessible = true
         assertTrue(
             "R8 release loader registration method must remain synchronized",
             Modifier.isSynchronized(method.modifiers),
         )
-        val provider = method.invoke(null)
-        assertTrue(
-            "R8-mapped release loader must be static",
-            java.lang.reflect.Modifier
-                .isStatic(method.modifiers),
-        )
+        assertFalse("R8 release loader must synchronize on its singleton instance", Modifier.isStatic(method.modifiers))
+        val provider = method.invoke(singleton)
         return provider as Provider
     }
 
