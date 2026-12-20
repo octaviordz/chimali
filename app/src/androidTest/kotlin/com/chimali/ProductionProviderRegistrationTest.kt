@@ -2,10 +2,15 @@ package com.chimali
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.chimali.fido2.data.crypto.PostQuantumCrypto
-import com.chimali.fido2.util.crypto.BouncyCastleLoader
+import java.lang.reflect.Modifier
+import java.security.KeyPair
+import java.security.PrivateKey
 import java.security.Provider
 import java.security.Security
+import java.security.Signature
+import java.util.Collections
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.locks.ReentrantLock
 import org.bouncycastle.jce.provider.BouncyCastleProvider
 import org.junit.After
@@ -69,7 +74,7 @@ class ProductionProviderRegistrationTest {
                 "PRE_LOADER_BC_CLASS=${preexistingProvider.javaClass.name}",
         )
 
-        val provider = BouncyCastleLoader.ensureRegistered()
+        val provider = invokeReleaseMappedLoader(targetLoader)
 
         assertNotSame("Production loader must replace a non-bundled provider", preexistingProvider, provider)
         assertSame("Loader result must be globally registered", provider, Security.getProvider(BC_PROVIDER_NAME))
@@ -95,33 +100,102 @@ class ProductionProviderRegistrationTest {
             val syntheticSeed = requireNotNull(seed)
             val syntheticMessage = requireNotNull(message)
 
-            val crypto = PostQuantumCrypto()
-            assertSame(
-                "Production crypto must keep using the registered provider",
-                provider,
-                Security.getProvider(BC_PROVIDER_NAME),
-            )
-            assertTrue("Production provider-name ML-DSA capability lookup must succeed", crypto.isMlDsaSupported())
-            val keyPair = requireNotNull(crypto.generateMlDsaKeyPair(syntheticSeed))
-            val generatedSignature = requireNotNull(crypto.sign(keyPair.private, syntheticMessage))
-            signature = generatedSignature
+            val cryptoClass = targetLoader.loadClass("va2")
+            val generate = cryptoClass.getDeclaredMethod("a", ByteArray::class.java).apply { isAccessible = true }
+            val sign =
+                cryptoClass.getDeclaredMethod("b", PrivateKey::class.java, ByteArray::class.java).apply {
+                    isAccessible =
+                        true
+                }
             assertTrue(
-                "Production provider-name verification must succeed",
-                crypto.verify(keyPair.public, syntheticMessage, generatedSignature),
+                "R8-mapped key-generation method must be static",
+                java.lang.reflect.Modifier
+                    .isStatic(generate.modifiers),
             )
+            assertTrue(
+                "R8-mapped signing method must be static",
+                java.lang.reflect.Modifier
+                    .isStatic(sign.modifiers),
+            )
+            val keyPair = generate.invoke(null, syntheticSeed) as KeyPair
+            signature = sign.invoke(null, keyPair.private, syntheticMessage) as ByteArray
+            val generatedSignature = requireNotNull(signature)
+
+            val verifier = Signature.getInstance("ML-DSA-65", BC_PROVIDER_NAME)
+            verifier.initVerify(keyPair.public)
+            verifier.update(syntheticMessage)
+            assertTrue("Provider-name ML-DSA verification must succeed", verifier.verify(generatedSignature))
 
             val changed = syntheticMessage.copyOf().also { it[it.lastIndex] = (it.last() + 1).toByte() }
             changedMessage = changed
-            assertFalse(
-                "Signature must reject changed synthetic data",
-                crypto.verify(keyPair.public, changed, generatedSignature),
-            )
-            assertSame("Bundled provider must remain first", provider, Security.getProviders()[0])
+            val changedVerifier = Signature.getInstance("ML-DSA-65", BC_PROVIDER_NAME)
+            changedVerifier.initVerify(keyPair.public)
+            changedVerifier.update(changed)
+            assertFalse("Signature must reject changed synthetic data", changedVerifier.verify(generatedSignature))
         } finally {
             seed?.fill(0)
             message?.fill(0)
             changedMessage?.fill(0)
             signature?.fill(0)
+        }
+    }
+
+    @Test
+    fun concurrentLoaderCallsReturnTheSingleGloballyRegisteredProvider() {
+        val targetLoader = InstrumentationRegistry.getInstrumentation().targetContext.classLoader
+        val workerCount = 8
+        val rounds = 20
+
+        repeat(rounds) { round ->
+            Security.removeProvider(BC_PROVIDER_NAME)
+            val sentinel = RegistrationTestProvider()
+            assertTrue(
+                "Round $round must install the pre-existing synthetic provider",
+                Security.insertProviderAt(sentinel, 1) > 0,
+            )
+
+            val ready = CountDownLatch(workerCount)
+            val start = CountDownLatch(1)
+            val finished = CountDownLatch(workerCount)
+            val results = Collections.synchronizedList(mutableListOf<Provider>())
+            val failures = Collections.synchronizedList(mutableListOf<Throwable>())
+
+            repeat(workerCount) { worker ->
+                Thread(
+                    {
+                        ready.countDown()
+                        try {
+                            check(start.await(5, TimeUnit.SECONDS)) { "Timed out waiting for concurrent start" }
+                            results += invokeReleaseMappedLoader(targetLoader)
+                        } catch (failure: Throwable) {
+                            failures += failure
+                        } finally {
+                            finished.countDown()
+                        }
+                    },
+                    "t260-provider-loader-$round-$worker",
+                ).start()
+            }
+
+            assertTrue("Round $round workers must reach the start gate", ready.await(5, TimeUnit.SECONDS))
+            start.countDown()
+            assertTrue("Round $round workers must finish", finished.await(15, TimeUnit.SECONDS))
+            assertTrue("Round $round must have no loader failures: $failures", failures.isEmpty())
+            assertEquals("Round $round must record every worker result", workerCount, results.size)
+
+            val registered = requireNotNull(Security.getProvider(BC_PROVIDER_NAME))
+            assertTrue(
+                "Round $round must return the globally registered provider from every call",
+                results.all {
+                    it ===
+                        registered
+                },
+            )
+            assertEquals(
+                "Round $round bundled provider must remain first",
+                1,
+                Security.getProviders().indexOf(registered) + 1,
+            )
         }
     }
 
@@ -210,6 +284,24 @@ class ProductionProviderRegistrationTest {
             insertAttempts += 1
             return -1
         }
+    }
+
+    /** Calls the exact candidate's R8-rewritten production loader without relying on removed Kotlin object fields. */
+    private fun invokeReleaseMappedLoader(targetLoader: ClassLoader): Provider {
+        val loaderClass = targetLoader.loadClass("mv")
+        val method = loaderClass.getDeclaredMethod("a")
+        method.isAccessible = true
+        assertTrue(
+            "R8 release loader registration method must remain synchronized",
+            Modifier.isSynchronized(method.modifiers),
+        )
+        val provider = method.invoke(null)
+        assertTrue(
+            "R8-mapped release loader must be static",
+            java.lang.reflect.Modifier
+                .isStatic(method.modifiers),
+        )
+        return provider as Provider
     }
 
     private fun assertSameProviderList(

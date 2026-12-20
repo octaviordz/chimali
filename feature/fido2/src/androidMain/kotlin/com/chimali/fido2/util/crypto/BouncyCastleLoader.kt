@@ -12,6 +12,7 @@ object BouncyCastleLoader {
      * Ensures that the bundled BouncyCastle provider is registered and takes precedence
      * over the system "BC" provider, which is often crippled on modern Android versions.
      */
+    @Synchronized
     fun ensureRegistered(): BouncyCastleProvider {
         val existing = Security.getProvider(BouncyCastleProvider.PROVIDER_NAME)
 
