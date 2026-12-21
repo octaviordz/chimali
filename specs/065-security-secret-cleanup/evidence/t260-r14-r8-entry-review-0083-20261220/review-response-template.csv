@@ -1,0 +1,2 @@
+scope_id,candidate_commit,candidate_tree,reviewer_name,reviewer_role,review_date,independence_and_conflict_disclosure,integrity_and_provenance_result,disposition,rationale,accepted_scope,limitations,effect_on_full_T181_row,effect_on_T207_underlying_row,effect_on_T260,external_gates_preserved,reviewer_response_sha256_manifest_path
+U-FIDO-PROGUARD-SECURITY-RELEASE-001,0083f39dbed8e97ce46216a518c3b9829a1fa10d,8c2c7f96c1785a25970fbe778199ecb56476cfd0,,,,,,,,,,,,,,

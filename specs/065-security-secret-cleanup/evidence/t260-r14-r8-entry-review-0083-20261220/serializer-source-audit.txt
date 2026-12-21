@@ -1,0 +1,6 @@
+Candidate: 0083f39dbed8e97ce46216a518c3b9829a1fa10d
+Scope: app/src and feature/fido2/src
+Command: git -C D:\octav\source\repos\.worktrees\chimali\sec065-t176-c90dcff6 grep -n -E '@Serializable|@kotlinx\.serialization\.Serializable' 0083f39dbed8e97ce46216a518c3b9829a1fa10d -- app/src feature/fido2/src
+Git exit: 1
+Result: no matching serializable declarations
+Output:
