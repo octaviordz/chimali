@@ -1,0 +1,6 @@
+review_id,review_question,reviewer,role,review_date,independence_statement,candidate_commit,candidate_tree,disposition,rationale,evidence_references,limitations,required_followup
+T260-INTERIM-01,Exact 17-name descriptor set reconciliation,,,,,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,,,,,
+T260-INTERIM-02,Original verifier error handling and causal limits,,,,,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,,,,,
+T260-INTERIM-03,Specificity of proposed approved baksmali cross-check,,,,,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,,,,,
+T260-INTERIM-04,Accuracy of T181/T207 and runtime limitations,,,,,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,,,,,
+T260-INTERIM-05,Remaining evidence and closure prerequisites,,,,,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,,,,,

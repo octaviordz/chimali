@@ -1,0 +1,2 @@
+review_item_id,task,candidate_commit,candidate_tree,reviewer,role,independence_statement,review_date,disposition,rationale,accepted_limitations
+U-FIDO-CAPTURED-DIAGNOSTICS-HELPER-001,T181,eaef3145d3669d46f1f9dfdfabd866c7f7e96f25,3a9c1b2789fab5910175abe74391f801182b7ace,T. A.,Independent security reviewer,See TA.txt,2026-12-16,Accepted with limitations,CapturedDiagnosticsOwnershipTest confirms record removal and logger restoration,References only. T188 unchanged

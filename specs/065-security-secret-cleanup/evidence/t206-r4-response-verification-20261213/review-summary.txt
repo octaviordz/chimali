@@ -1,0 +1,2 @@
+R4 review for candidate c90dcff66996510ae0f74a2b2fbf94654fe0fc55 / fac6ddcd75d9f2b6b84023a50e7e010af0a956e2
+12 rows: 8 accepted with limitations, 4 unresolved. No confirmed product defects identified in this scope. External release gates remain open. Test sources are uncommitted and installed APK digests unknown. T200 test does not assert private-key destruction; T196 test does not assert all retained fields.

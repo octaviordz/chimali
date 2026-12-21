@@ -1,0 +1,6 @@
+T. A. | Independent security reviewer | 2026-12-16
+I authored prior reassessments but neither these implementations nor the original T188 response. I rely on owner-confirmed cross-session independence. I cannot audit other sessions.
+R5-F01 accepts an exception only. The verifier changed. Earlier bytes and change history remain unavailable. No workload credit.
+Diagnostics cleared message and throwable text references and restored writer list and severity. Prior T188 unchanged. No string erasure or concurrent logger guarantee.
+CTAP retained serialized bytes cleared on success. The same status payload cleared after return and synthetic rejection. Borrowed body intact. No separate serialization failure test.
+Synthetic JVM evidence only for code rows. No caller-wide cleanup, physical erasure, device, provider/native/OS, R8/signing, production, release, integration, publication, promotion or task closure.

@@ -1,0 +1,5 @@
+T. A. | Independent security reviewer | 2026-12-16
+I authored the prior R5 review, not these implementations or the original T188 response. I rely on owner confirmation for cross-session independence and cannot audit other sessions. If that confirmation does not cover these candidates, use as supplemental only.
+Host evidence only. No clean build or process-to-commit attestation. No Android, R8, signing, production, release, hosted integration, publication, promotion or T181/T188/T207 closure.
+Original R5 verifier expected 18b641fd1c7f669c9ce124a42c1a34ee6caeaa80ec907f1b0a4dd76d05e1f576
+Original R5 verifier observed d45e5c2fad5a59c4c8e5983e93895b2f833e75bcccb3d0272ca1687db7026388

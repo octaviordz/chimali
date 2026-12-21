@@ -1,0 +1,7 @@
+# T181/T188 R5 response preservation and additive overlay
+
+This folder preserves the reviewer response pasted by the project owner and its row-specific additive disposition overlay. The pasted response SHA-256 is recorded in `SHA256SUMS.txt`; the source response states reviewer T. A., Independent Security Reviewer, date 2026-12-16.
+
+The response confirms three R5 packet scopes as Accepted with limitations: snapshot cleanup (separate T181 and T188 records), disabled-tracing harness behavior (T181), and the bounded VaultCommand owner contract (T181). The snapshot is already Accepted with limitations in T188 R3 and the three T181 rows already have that disposition in the T181 R4 effective view. Thus this confirmation changes provenance/reviewer metadata, not the effective disposition counts: T181 remains 47 Accepted with limitations / 36 Unresolved of 83; T188 remains 46 Accepted with limitations / 50 Unresolved of 96. No duplicate row counting is applied. The VaultCommand ID is not synthesized into the 96-row T188 register.
+
+The reviewer relies on the project owner's prior cross-session independence confirmation and cannot independently audit authorship in other sessions. This caveat is preserved verbatim in the overlay. The startup-order addendum is explicitly excluded from the response and remains pending its separate review. R5-01 SHA-256 metadata erratum remains pending bounded reviewer verification. No task closure, release, production, hosted-integration, publication or promotion acceptance is inferred.

@@ -1,0 +1,20 @@
+{
+  "tracking_files": [
+    {
+      "path": "specs/065-security-secret-cleanup/tasks.md",
+      "sha256": "1012b882533c983dbdaf3a60292221cccd0bbae46bdc8867f15b42bfb7c67bdd"
+    },
+    {
+      "path": "specs/065-security-secret-cleanup/handoff.md",
+      "sha256": "e161ccea0a6426c20e531495464b048781ce205470762b2dc745c1630ec2f57c"
+    },
+    {
+      "path": "specs/065-security-secret-cleanup/evidence/index.md",
+      "sha256": "63002ff5d479792746f417e753b963e9581ddc8b2ebd9341904cc1e826c25530"
+    },
+    {
+      "path": "docs/backlog/security-secret-cleanup-audit.md",
+      "sha256": "135a257c4c2cada3575a3b59447c1f363757f33ec72580449fefc102b1e40084"
+    }
+  ]
+}

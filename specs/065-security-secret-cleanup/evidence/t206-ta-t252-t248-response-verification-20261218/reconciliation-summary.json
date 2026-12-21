@@ -1,0 +1,24 @@
+{
+  "reviewer": "T. A.",
+  "review_date": "2026-12-18",
+  "eligibility": "eligible subject to intake verification; owner cross-session confirmation recorded; prior relevant participation disclosed; no implementation/test authorship or known conflict stated",
+  "source_archive_sha256": "fef99a52a1ae0518a6b728fd53b0b2936be6741ee1af4e0913a9c5c695f6ee72",
+  "source_manifest_sha256": "30387f5620549e517414266d3d5dda72966d3ef4c74916e6b5c13c2db5988bfa",
+  "candidate_review_overlay_rows": 3,
+  "verified_R10_manifest_entries": 28,
+  "verified_R15_manifest_entries": 7,
+  "T181_R11": {
+    "Accepted with limitations": 66,
+    "Unresolved": 17
+  },
+  "T207_R11": {
+    "Accepted with limitations": 93,
+    "Unresolved": 43
+  },
+  "T188_R16": {
+    "Accepted with limitations": 86,
+    "Unresolved": 10
+  },
+  "historical_R10_and_R15_preserved": true,
+  "scope": "candidate-specific review dispositions only; not overall task closure, production, release, hosted integration, publication or promotion"
+}

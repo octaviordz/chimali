@@ -1,0 +1,94 @@
+{
+  "reviewer": "T. A.",
+  "review_date": "2026-12-16",
+  "review_archive": "TA-R1.zip",
+  "main_decision_count": 29,
+  "main_decisions_by_scope": {
+    "T181": 14,
+    "T188": 11,
+    "T207": 4
+  },
+  "separate_t234_rerun_addendum_count": 3,
+  "duplicate_handling": {
+    "R4.csv": "12-row mirror of T231-T235 decisions; excluded from additional decision count",
+    "T224-reference-only.csv": "two search-use-case references already represented in T225; excluded from additional decision count",
+    "T234-addendum-only.csv": "three separate candidate-I decisions, preserved as an additive candidate overlay; not included in the 29 main decisions or unique-row tally"
+  },
+  "ledgers": {
+    "T181": {
+      "base_file": "specs/065-security-secret-cleanup/evidence/t181-t188-search-staging-admission-review-response-r9-20261216/t181-83-row-current-view-r9.csv",
+      "base_status_field": "effective_disposition_after_r9",
+      "rows": 83,
+      "before": {
+        "Accepted with limitations": 55,
+        "Unresolved": 28
+      },
+      "after": {
+        "Accepted with limitations": 65,
+        "Unresolved": 18
+      },
+      "newly_accepted_rows": [
+        "USAGE-U-FIDO-BIOMETRIC-PROMPT-IDENTITY-BOUNDARY-001",
+        "USAGE-U-FIDO-BT-TRANSPORT-PAIRED-EVENT-001",
+        "USAGE-U-FIDO-DB-SCHEMA-001",
+        "USAGE-U-FIDO-HMAC-PROCESSOR-OWNER-001",
+        "USAGE-U-FIDO-LEGACY-SERVICE-IMPL-OWNER-001",
+        "USAGE-U-FIDO-LOOKUP-TRACE-SINK-001",
+        "USAGE-U-FIDO-MLDSA-CROSS-ENGINE-RESOURCE-001",
+        "USAGE-U-FIDO-PAIRED-HOST-MODEL-001",
+        "USAGE-U-FIDO-RESET-HANDLER-OWNER-001",
+        "USAGE-U-FIDO-USER-CONSENT-REPOSITORY-API-001"
+      ],
+      "overlay_rows": 14,
+      "separate_t234_candidate_i_rows": 1,
+      "output": "t181-ledger-r10.csv"
+    },
+    "T188": {
+      "base_file": "specs/065-security-secret-cleanup/evidence/t181-t188-search-staging-admission-review-response-r9-20261216/t188-96-row-current-view-r9.csv",
+      "base_status_field": "effective_disposition_after_r9",
+      "rows": 96,
+      "before": {
+        "Accepted with limitations": 52,
+        "Unresolved": 44
+      },
+      "after": {
+        "Accepted with limitations": 60,
+        "Unresolved": 36
+      },
+      "newly_accepted_rows": [
+        "USAGE-U-FIDO-BIOMETRIC-PROMPT-IDENTITY-BOUNDARY-001",
+        "USAGE-U-FIDO-DB-SCHEMA-001",
+        "USAGE-U-FIDO-HMAC-PROCESSOR-OWNER-001",
+        "USAGE-U-FIDO-LEGACY-SERVICE-IMPL-OWNER-001",
+        "USAGE-U-FIDO-MLDSA-CROSS-ENGINE-RESOURCE-001",
+        "USAGE-U-FIDO-RESET-HANDLER-OWNER-001",
+        "USAGE-U-FIDO-TEST-CREDENTIAL-ID-BUFFER-CLEANUP-001",
+        "USAGE-U-FIDO-USER-CONSENT-REPOSITORY-API-001"
+      ],
+      "overlay_rows": 11,
+      "separate_t234_candidate_i_rows": 1,
+      "output": "t188-ledger-r10.csv"
+    },
+    "T207": {
+      "base_file": "specs/065-security-secret-cleanup/evidence/t181-t188-search-staging-admission-review-response-r9-20261216/t207-136id-ledger-r9-unchanged.csv",
+      "base_status_field": "effective_disposition_after_r8",
+      "rows": 136,
+      "before": {
+        "Accepted with limitations": 89,
+        "Unresolved": 47
+      },
+      "after": {
+        "Accepted with limitations": 92,
+        "Unresolved": 44
+      },
+      "newly_accepted_rows": [
+        "USAGE-U-FIDO-BIOMETRIC-PROMPT-IDENTITY-BOUNDARY-001",
+        "USAGE-U-FIDO-BT-TRANSPORT-PAIRED-EVENT-001",
+        "USAGE-U-FIDO-LOOKUP-TRACE-SINK-001"
+      ],
+      "overlay_rows": 4,
+      "separate_t234_candidate_i_rows": 1,
+      "output": "t207-ledger-r10.csv"
+    }
+  }
+}

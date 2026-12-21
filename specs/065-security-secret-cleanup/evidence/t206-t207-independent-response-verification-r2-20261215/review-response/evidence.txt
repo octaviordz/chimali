@@ -1,0 +1,25 @@
+Commit, tree and parent followed by archive member SHA-256 and path
+f5c86b1db57df8926b6a335992ea84c9892f01bf 303f346161f123c3e049d6f963188371db17a76b c90dcff66996510ae0f74a2b2fbf94654fe0fc55
+f5c86b1d 6406871c36da058364e7fa608d72a34b24cd7149b2812b322686c1f737a68c7c  source-remediation-r4/source-diff-from-c90dcff6.patch
+f5c86b1d dbf66abdb80f67d6bb4c4bf101c11708736cac158530d248dcdc2b393db72eab  source-remediation-r4/source-snapshot/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceDeviceTest.kt
+f5c86b1d 53448eb4a4105dc1db96146c313a6072751b7069dd5dce09dfa326357fc67744  source-remediation-r4/source-snapshot/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/Fido2RepositoryImplRegistrationTest.kt
+f5c86b1d be7c351bebc39ba062704f2e6f22771ee868e8a73bb04181bcddc9591af07cd2  source-remediation-r4/source-snapshot/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImplTest.kt
+f5c86b1d 8a50da5bc1f572d05cc5244b79ad3f9ddaea15c203ced663da487ebe59ca809f  source-remediation-r4/source-snapshot/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationConsentPersistenceTest.kt
+f5c86b1d 89345bf5c6fa25a5a8337ebe061077fbd6fb7af3726141c0c331243d1772324a  source-remediation-r4/source-snapshot/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceCacheTest.kt
+f5c86b1d acf16090aa4b9b84ad1e203c67da929af762888e9c24ab55edae77fa16365d6e  source-remediation-r4/source-snapshot/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/UserConsentRecordDao.kt
+f5c86b1d 7401eeaea42159d7eb0f06a4f33d2ba4b73fcabacaa061804120cac550c75f94  source-remediation-r4/source-snapshot/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/Fido2RepositoryImpl.kt
+f5c86b1d 08c2f489ee40f9438b4ddd8d3755ba5da9cf2f35642ba0a25fb90edb5c6e5424  source-remediation-r4/source-snapshot/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImpl.kt
+f5c86b1d 2baf07911fdda85a90cb4b929853338635b264e063793069ce1b1b5312b88d1a  source-remediation-r4/source-snapshot/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceImpl.kt
+f5c86b1d c3eba8153c8ce1e292ba7e37f881c7a6d928d5cd938dd4ee1d04897e9f3cb334  source-remediation-r4/validation/test-results/TEST-com.chimali.fido2.data.repository.Fido2RepositoryImplRegistrationTest.xml | {'tests': '1', 'failures': '0', 'errors': '0', 'skipped': '0'}
+f5c86b1d 129802c57c9461e725d04ccdc3a7fcdd16c07c7417b74780a10715646a0078a4  source-remediation-r4/validation/test-results/TEST-com.chimali.fido2.data.repository.UserConsentRepositoryImplTest.xml | {'tests': '4', 'failures': '0', 'errors': '0', 'skipped': '0'}
+f5c86b1d 98b538144e32c54c22648c2ab02ffb550159138432bd727550465937f986374a  source-remediation-r4/validation/test-results/TEST-com.chimali.fido2.domain.service.impl.UserVerificationConsentPersistenceTest.xml | {'tests': '4', 'failures': '0', 'errors': '0', 'skipped': '0'}
+f5c86b1d 4f265d2920879e173446dc8c6608677e078df3b266d1ddb8ee80ac42fe005bbf  source-remediation-r4/validation/test-results/TEST-com.chimali.fido2.domain.usecase.RegisterCredentialUseCaseTest$SuccessfulRegistrationTests.xml | {'tests': '12', 'failures': '0', 'errors': '0', 'skipped': '0'}
+f5c86b1d 45a2ed6f178b6585c3f37d7edef3ab5142b60fdc6f0a5b5db6aa7ef5a1d242fc  source-remediation-r4/validation/test-results/TEST-com.chimali.fido2.integration.RegistrationOwnerIntegrationTest.xml | {'tests': '26', 'failures': '0', 'errors': '0', 'skipped': '0'}
+31c85c6703367285f39c4d0c93dfd53e84bb108a aa60b810c5e9afb0b97c52bf96edec5a90528631 f5c86b1db57df8926b6a335992ea84c9892f01bf
+31c85c6 d48e5f8c0bc83c65ed1b35ac04321d0482255eb30d0007f2a0dd4ef3e616c428  t189-consent-projection-test-followup-31c85c6-20261214/candidate-test-delta.patch
+31c85c6 d34a6ccc51a47673af6ef8b6ed82c026574017f9390a4cee9da09f809741d94d  t189-consent-projection-test-followup-31c85c6-20261214/TEST-UserConsentRepositoryImplTest.xml | {'tests': '6', 'failures': '0', 'errors': '0', 'skipped': '0'}
+31c85c6 cdc359782a4e5220df450c6650e3b1cb6318debd343dd3864767e729045e55e6  t189-consent-projection-test-followup-31c85c6-20261214/UserConsentRepositoryImplTest.kt
+b19dc8bab7120d6be3da09a39215165a838c274e b5bd5dd162f6aa2d3c17ebe9d325dbdf7eddb5d1 31c85c6703367285f39c4d0c93dfd53e84bb108a
+b19dc8b 1992bf95ee1972ef6e8d43525b089ca1bd43d98f275c8c4967ad2ef528a7c4db  t189-projected-owner-cleanup-followup-b19dc8b-20261214/test-delta-from-31c85c6.patch
+b19dc8b 72f06a6c00b4bb18ba635c216fd7f9748763e495a93eccf03535f480e052afa7  t189-projected-owner-cleanup-followup-b19dc8b-20261214/TEST-UserConsentRepositoryImplTest.xml | {'tests': '6', 'failures': '0', 'errors': '0', 'skipped': '0'}
+b19dc8b 81fde1636ebd72601273cac20a320c931c574d4a1fccd967ccaa2b4214183336  t189-projected-owner-cleanup-followup-b19dc8b-20261214/UserConsentRepositoryImplTest.kt

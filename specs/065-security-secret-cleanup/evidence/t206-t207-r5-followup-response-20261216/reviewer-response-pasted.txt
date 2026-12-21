@@ -1,0 +1,608 @@
+Copy and paste the following directly to the implementation agent.
+
+---
+
+# Independent Security Review — T181/T188 R5 Follow-ups and Credential-ID Cleanup
+
+**Reviewer:** T. A.  
+**Role:** Independent security reviewer  
+**Review date:** 2026-12-16  
+**Overall disposition:** Four accepted with limitations, one unresolved.
+
+## 1. Reviewer independence
+
+I authored the preceding R5 independent review. I did not author the implementations under this review or the original T188 response.
+
+I rely on the project owner's previous confirmation of cross-session independence. I cannot independently audit authorship across other sessions. If that confirmation does not extend to these candidates, classify this response as supplemental pending confirmation of reviewer eligibility.
+
+## 2. Executive disposition
+
+| Review item | Task | Disposition |
+|---|---|---|
+| R5-01 source SHA-256 erratum | T181 | **Unresolved** |
+| APP-FIDO-LOG-ORDER | T188 | Accepted with limitations |
+| FIDO-INITIALIZER-WRITER-CONFIG | T188 | Accepted with limitations |
+| FIDO-BOUNCY-CASTLE-LOADER-DIAGNOSTIC-OWNER | T188 | Accepted with limitations |
+| FIDO-TEST-CREDENTIAL-ID-BUFFER-CLEANUP | T181 | Accepted with limitations |
+
+**The principal finding is an evidence-preservation discrepancy.** The original R5 device-test verifier has changed since my preceding review, despite the original evidence directory being described as unchanged.
+
+The corrected source digest is valid. The preservation requirement remains unresolved.
+
+## 3. Independent verification performed
+
+### Packet 1 — R5 follow-ups
+
+**Archive**
+
+```text
+t181-t188-r5-followup-review-handoff-r2-20261216.zip
+```
+
+**Verified SHA-256**
+
+```text
+a0e0da63322b17573f65f622152f94286ba029cdbb33750f37d515977846c7b4
+```
+
+### Packet 2 — Credential-ID failure cleanup
+
+**Archive**
+
+```text
+t181-test-credential-id-buffer-failure-review-eaef314-20261216.zip
+```
+
+**Verified SHA-256**
+
+```text
+a85dacfe97e829d5243bbe5fbbf3b57c6c37679afa7dcc89aab9ed356bfa7e8f
+```
+
+Both archive digests matched the supplied values.
+
+| Verification | Result |
+|---|---|
+| Outer R5 bundle verifier, 31 files | PASS |
+| R5-01 erratum manifest, 5 files | PASS |
+| Original device evidence manifest, 14 files | PASS |
+| R5-01 erratum verifier | PASS |
+| R5-01 positive regression test | PASS |
+| R5-01 negative regression test | PASS |
+| Startup configuration manifest, 10 files | PASS |
+| Startup candidate and source verifier | PASS |
+| Bouncy Castle manifest, 9 files | PASS |
+| Bouncy Castle candidate and source verifier | PASS |
+| Credential-ID manifest, 14 files | PASS |
+| Credential-ID candidate and source verifier | PASS |
+| Original R5 verifier preservation | **FAIL** |
+
+I inspected the supplied Kotlin implementation and test sources, candidate bindings, JUnit XML reports, relevant retained Gradle output and verifier logic.
+
+The Python verification and regression tests were executed during this review. The underlying Kotlin/Gradle tests were assessed using retained evidence without an independent rebuild or rerun.
+
+The supplied packet inputs were preserved.
+
+---
+
+# 4. R5-01 — Source SHA-256 erratum
+
+**Review item:** `R5-01-SOURCE-SHA256-ERRATUM`
+
+**Candidate commit**
+
+```text
+217156ca121b3e4453176502ba7ab36fdfa233d7
+```
+
+**Candidate tree**
+
+```text
+f2d27c92e637c0dc9a54c7c5af27572bf7f6f5d2
+```
+
+**Disposition: Unresolved — evidence preservation discrepancy.**
+
+## 4.1 Corrected metadata
+
+The corrected values are valid.
+
+**Git blob**
+
+```text
+5c60dc35a62edc4db22c30ad94e1051ddce0f40a
+```
+
+**Source SHA-256**
+
+```text
+d96fa3d2ada100c060c364fbba86eb3de6a210bec269dbb070927b67c596fdca
+```
+
+The erratum correctly distinguishes the Git blob identifier from the independently calculated SHA-256 digest.
+
+The revised verification logic validates the digest formats, expected blob value, candidate source bytes and expected source digest.
+
+Both regression tests passed.
+
+The technical correction requested in the preceding R5 review is satisfactory.
+
+## 4.2 New finding R5-F01 — Original sealed verifier modified
+
+**Classification:** Evidence integrity and preservation defect.
+
+**Priority:** Required before accepting R5-01.
+
+The original R5 request independently pinned the SHA-256 of the original device-test `verify_packet.py`.
+
+During my original R5 review, I verified that digest successfully.
+
+**Previously verified SHA-256**
+
+```text
+18b641fd1c7f669c9ce124a42c1a34ee6caeaa80ec907f1b0a4dd76d05e1f576
+```
+
+**Currently observed SHA-256**
+
+```text
+d45e5c2fad5a59c4c8e5983e93895b2f833e75bcccb3d0272ca1687db7026388
+```
+
+The two digests differ.
+
+The original verifier checked the repository's checkout `HEAD`. The currently observed verifier resolves the named candidate commit and reads source bytes from that Git object.
+
+This change permits verification from another checkout state. Its functionality may be reasonable, but the modification breaks the assertion that the original sealed packet was preserved unchanged.
+
+The original evidence manifest remains unchanged.
+
+**Original manifest SHA-256, independently reconfirmed**
+
+```text
+bd06735046d720796e33393dfd047af65aabc7304f387f40002517a40c67cb90
+```
+
+All 14 manifest-covered evidence files remain valid.
+
+The discrepancy escaped verification because the original verifier is excluded from its own evidence manifest and its independently pinned digest is not enforced by the erratum verifier.
+
+The erratum verifier therefore reports successful preservation despite the changed verifier.
+
+### Security assessment
+
+This finding does not establish tampering with runtime results, malicious intent or failure of the corrected source binding.
+
+It establishes that the original packet is no longer byte-for-byte identical to the independently reviewed packet and that the current preservation check is incomplete.
+
+## 4.3 Required remediation
+
+Create or update a follow-up task for `R5-F01`.
+
+1. Preserve the currently observed verifier and record its SHA-256 before making any further changes.
+2. Identify when and why the original verifier was modified.
+3. Locate an authentic copy of the previously reviewed verifier matching:
+
+```text
+18b641fd1c7f669c9ce124a42c1a34ee6caeaa80ec907f1b0a4dd76d05e1f576
+```
+
+4. Document the relationship between the original and modified verifier versions.
+5. Preserve the modified commit-object verifier as a separately versioned artifact.
+6. If the original verifier is recoverable, reconstruct a separately identified original packet from verified bytes and document its recovery. Do not silently overwrite the current evidence.
+7. If the original verifier is unavailable, explicitly record the preservation exception and submit a superseding evidence packet for independent reassessment.
+8. Extend the erratum verifier to check both the original manifest digest and the independently pinned original verifier digest.
+9. Add negative regression tests for a modified verifier and a modified original manifest.
+10. Ensure that verifier integrity is checked before invoking the original verifier.
+11. Generate fresh manifests and transfer digests for the revised erratum.
+12. Return the revised evidence for bounded reassessment.
+
+Do not change the expected original verifier digest merely to match the currently observed file.
+
+### Prior T181 disposition
+
+The previous acceptance of the trace-disabled assumption behavior remains unchanged.
+
+Continue recording:
+
+- One API 35 assumption skip.
+- Zero successful trace-enabled workload executions.
+- No API 29 rerun credit.
+- No clean-checkout APK provenance claim.
+
+A new Android execution is unnecessary solely to resolve the verifier-preservation discrepancy.
+
+---
+
+# 5. T188 — FIDO application logging startup order
+
+**Review item:** `USAGE-U-APP-FIDO-LOG-ORDER-001`
+
+**Candidate commit**
+
+```text
+bf38c92d2334794ebfe8b35cb7928a8059fb7a12
+```
+
+**Candidate tree**
+
+```text
+14a7b3a6185a2110c688961b3fb506b38933fe0e
+```
+
+**Disposition: Accepted with limitations.**
+
+## Rationale
+
+The production initializer constructs its configured writers and delegates startup sequencing to `runFido2StartupSequence`.
+
+The reviewed sequence executes:
+
+1. Installation of log writers.
+2. Stale authentication notification cleanup.
+3. Provider warm-up initiation.
+
+The production installation callback calls `Logger.setLogWriters(writers)` before the initialization diagnostic and before subsequent startup callbacks.
+
+The focused test records the actual callback invocation order and compares it with the expected complete sequence.
+
+The retained host report records three passing tests, zero failures, zero errors and zero skips across both startup review scopes.
+
+The source and test adequately establish the local startup ordering contract.
+
+## Accepted limitations
+
+This evidence does not establish:
+
+- Complete application startup ordering across all initializers.
+- Absence of diagnostics before entry into `Fido2Initializer.init`.
+- Behavior of writer constructors or other initialization paths.
+- Android runtime execution.
+- Successful completion of asynchronous provider warm-up.
+- Runtime logging-sink confidentiality.
+- Production R8, release or signing behavior.
+
+The shared checkout contained unrelated changes. The retained evidence supports the bounded source-level and host-test conclusion without establishing a clean exact-commit execution.
+
+## Implementation instruction
+
+Record this T188 row as **Accepted with limitations**.
+
+No further implementation change or clean-checkout rerun is required for the narrowly reviewed callback-ordering claim.
+
+---
+
+# 6. T188 — FIDO initializer writer configuration
+
+**Review item:** `USAGE-U-FIDO-INITIALIZER-WRITER-CONFIG-001`
+
+**Candidate commit**
+
+```text
+bf38c92d2334794ebfe8b35cb7928a8059fb7a12
+```
+
+**Candidate tree**
+
+```text
+14a7b3a6185a2110c688961b3fb506b38933fe0e
+```
+
+**Disposition: Accepted with limitations.**
+
+## Rationale
+
+The implementation of `buildFido2LogWriters` conditionally constructs a debug writer wrapped in `PrivacyScrubbingLogWriter`, followed by the local writer.
+
+The debug test verifies:
+
+- Invocation of the debug factory before the local factory.
+- Exactly two configured writers.
+- A `PrivacyScrubbingLogWriter` in the first position.
+- The original local writer instance in the second position.
+
+The release test verifies:
+
+- Only the local writer factory is invoked.
+- The debug writer factory is never invoked.
+- The returned collection contains exactly the local writer instance.
+
+The release assertion is particularly relevant because it establishes lazy omission of debug writer construction.
+
+The evidence adequately supports the local configuration-selection contract.
+
+## Accepted limitations
+
+This review does not independently establish:
+
+- Correctness or completeness of privacy scrubbing.
+- Absence of sensitive values in actual emitted messages.
+- Security of local crash-reporting storage.
+- Correct resolution of the production debug flag.
+- Absence of alternative logging sinks.
+- Optimization, minification or signing behavior.
+- End-to-end release startup behavior.
+
+## Implementation instruction
+
+Record this T188 row as **Accepted with limitations**.
+
+Preserve any separately tracked runtime logging, diagnostic privacy and release configuration obligations.
+
+---
+
+# 7. T188 — Bouncy Castle loader diagnostic owner
+
+**Review item:** `USAGE-U-FIDO-BOUNCY-CASTLE-LOADER-DIAGNOSTIC-OWNER-001`
+
+**Candidate commit**
+
+```text
+0479fb546f3c739feb53e029f31bb8d0eb3ec728
+```
+
+**Candidate tree**
+
+```text
+0856f5ea749b4e05e479deb2ec9aa50e002e64df
+```
+
+**Disposition: Accepted with limitations.**
+
+## Rationale
+
+The production loader returns the existing provider directly when it is already an instance of the bundled `BouncyCastleProvider`.
+
+When no provider is present, it emits the bounded registration diagnostic and installs a bundled provider.
+
+The focused tests establish the following synthetic JVM behaviors.
+
+| Scenario | Verified behavior |
+|---|---|
+| Bundled provider already registered | Same provider instance returned, zero captured diagnostics |
+| Provider absent | Returned provider matches registered instance, exactly one captured diagnostic with the expected message |
+
+The retained JUnit report records two tests, zero failures, zero errors and zero skips.
+
+The candidate implementation and test sources are bound to the named Git objects.
+
+The retained local report is adequate for this bounded assessment despite the disclosed process-to-commit limitation.
+
+**A clean exact-commit rerun is not required for this narrow disposition.**
+
+## Accepted limitations
+
+The evidence does not establish:
+
+- Replacement of a different provider registered under the same name.
+- The diagnostic branch where `existing != null` evaluates to true for a foreign provider.
+- Concurrent provider registration behavior.
+- Registration failure handling.
+- Android security-provider behavior.
+- Broader cryptographic correctness.
+- Production R8, signing or release behavior.
+- Clean-checkout or independently attested process-to-commit execution.
+
+## Advisory R5-F02 — JVM provider test isolation
+
+The test fixture captures the original provider and reinstalls it at position one during teardown.
+
+If the original provider occupied another position, teardown may change subsequent JVM provider selection.
+
+This is a non-blocking test-isolation improvement.
+
+Consider preserving and restoring the original provider position and ensuring isolation from concurrently executing tests that manipulate the same global security-provider registry.
+
+A foreign-provider replacement test would also be useful if broader diagnostic branch coverage is subsequently claimed.
+
+These improvements do not block the present bounded acceptance.
+
+## Implementation instruction
+
+Record this T188 row as **Accepted with limitations**.
+
+Do not extend its scope to Android provider behavior or comprehensive provider replacement coverage.
+
+---
+
+# 8. T181 — Credential-ID helper failure cleanup
+
+**Review item:** `U-FIDO-TEST-CREDENTIAL-ID-BUFFER-CLEANUP-001`
+
+**Candidate commit**
+
+```text
+eaef3145d3669d46f1f9dfdfabd866c7f7e96f25
+```
+
+**Candidate tree**
+
+```text
+3a9c1b2789fab5910175abe74391f801182b7ace
+```
+
+**Disposition: Accepted with limitations.**
+
+## Rationale
+
+The reviewed test helper constructs two temporary arrays:
+
+- `labelBytes`, containing the UTF-8 encoding of the supplied label.
+- `credentialBytes`, containing the copied or padded credential identifier bytes.
+
+The implementation invokes the credential factory inside a `try` block and clears both arrays in `finally`.
+
+The observation callback receives the helper's actual local array references after both clearing operations.
+
+The new exceptional-path test:
+
+1. Constructs synthetic expected input bytes.
+2. Confirms the credential factory receives the expected contents.
+3. Forces an `IllegalStateException` during credential construction.
+4. Captures both post-cleanup array references.
+5. Verifies that the observed arrays contain only zero bytes of their expected lengths.
+6. Performs its own teardown cleanup after those assertions.
+
+The retained JUnit report records:
+
+- Successful normal construction and cleanup.
+- Successful exceptional factory-failure cleanup.
+- Two tests, zero failures, zero errors and zero skips.
+
+The focused Gradle execution reports `BUILD SUCCESSFUL`.
+
+### Assessment of original-array identity
+
+The source establishes that the callback receives the original `labelBytes` and `credentialBytes` local variables directly.
+
+The test confirms the post-failure contents of those references.
+
+The test does not independently enforce reference identity with `assertSame` between the factory argument and the post-cleanup credential buffer. Therefore, the original-array conclusion depends on inspection of the bound helper implementation as well as the runtime assertions.
+
+Together, the evidence adequately establishes cleanup of both original helper-owned temporary arrays for the reviewed failure path.
+
+## Accepted limitations
+
+This disposition does not establish:
+
+- Production credential-processing cleanup.
+- Cleanup of independent copies made by the credential factory.
+- Erasure of the immutable input label.
+- Cleanup when allocation or encoding fails before entry into the `try` block.
+- Native, provider or operating-system memory erasure.
+- Android runtime behavior.
+- Clean-checkout execution.
+- Production release, R8 or signing behavior.
+
+## Advisory R5-F03 — Strengthen reference-identity regression protection
+
+As a non-blocking improvement, retain the factory's original input reference in the failure-path test and explicitly assert that it is the same instance observed through the post-cleanup callback.
+
+This would strengthen protection against future changes that accidentally expose a sanitized copy while leaving an original buffer uncleared.
+
+Avoid introducing additional production-facing observation mechanisms solely to satisfy this advisory.
+
+## Effect on prior T188 assessment
+
+**The prior T188 disposition remains Accepted with limitations.**
+
+The supplemental test strengthens the T181 exceptional-path evidence. It does not broaden, revoke or supersede the prior T188 acceptance.
+
+## Implementation instruction
+
+Record the T181 row as **Accepted with limitations**.
+
+Preserve the existing T188 disposition and link this supplement as additional supporting evidence.
+
+---
+
+# 9. Required implementation tasks
+
+Use the next available task identifiers or update equivalent existing tasks.
+
+| Finding | Priority | Required action |
+|---|---|---|
+| R5-F01 | Required | Reconcile original device-test verifier modification and strengthen preservation checks |
+| R5-F02 | Advisory | Restore original JVM provider ordering and improve test isolation |
+| R5-F03 | Advisory | Strengthen credential factory input reference-identity assertions |
+
+Avoid duplicate backlog or implementation tasks.
+
+Only R5-F01 blocks acceptance of its corresponding review scope.
+
+R5-F02 and R5-F03 must not be treated as new mandatory acceptance gates for the four accepted rows.
+
+# 10. Completed reviewer response artifacts
+
+Materialize the following three response files in a new independent-review response directory. Preserve all supplied input packets.
+
+Use UTF-8 without BOM, LF line endings and exactly one final newline per file. The hashes in Section 11 were calculated using those conventions.
+
+## File 1 — `TA.txt`
+
+```text
+T. A. | Independent security reviewer | 2026-12-16
+I authored the prior R5 review, not these implementations or the original T188 response. I rely on owner confirmation for cross-session independence and cannot audit other sessions. If that confirmation does not cover these candidates, use as supplemental only.
+Host evidence only. No clean build or process-to-commit attestation. No Android, R8, signing, production, release, hosted integration, publication, promotion or T181/T188/T207 closure.
+Original R5 verifier expected 18b641fd1c7f669c9ce124a42c1a34ee6caeaa80ec907f1b0a4dd76d05e1f576
+Original R5 verifier observed d45e5c2fad5a59c4c8e5983e93895b2f833e75bcccb3d0272ca1687db7026388
+```
+
+## File 2 — `r5-followup-response.csv`
+
+```csv
+review_item_id,candidate_commit,candidate_tree,reviewer,role,authorship_independence_statement,disposition,rationale,accepted_limitations,response_artifact_sha256
+R5-01-SOURCE-SHA256-ERRATUM,217156ca121b3e4453176502ba7ab36fdfa233d7,f2d27c92e637c0dc9a54c7c5af27572bf7f6f5d2,T. A.,Independent security reviewer,See TA.txt,Unresolved,Correct hashes and two checks pass but original verifier changed,14 payloads intact. No workload credit,0c8a6a654310647eff037fb60004391e8339111b317e10787d029ce31aee8f72
+USAGE-U-APP-FIDO-LOG-ORDER-001,bf38c92d2334794ebfe8b35cb7928a8059fb7a12,14a7b3a6185a2110c688961b3fb506b38933fe0e,T. A.,Independent security reviewer,See TA.txt,Accepted with limitations,Writer installation precedes cleanup then warmup launch,Local callbacks only,0c8a6a654310647eff037fb60004391e8339111b317e10787d029ce31aee8f72
+USAGE-U-FIDO-INITIALIZER-WRITER-CONFIG-001,bf38c92d2334794ebfe8b35cb7928a8059fb7a12,14a7b3a6185a2110c688961b3fb506b38933fe0e,T. A.,Independent security reviewer,See TA.txt,Accepted with limitations,Debug selects scrubber then local. Release skips debug factory,No sink or redaction guarantee,0c8a6a654310647eff037fb60004391e8339111b317e10787d029ce31aee8f72
+USAGE-U-FIDO-BOUNCY-CASTLE-LOADER-DIAGNOSTIC-OWNER-001,0479fb546f3c739feb53e029f31bb8d0eb3ec728,0856f5ea749b4e05e479deb2ec9aa50e002e64df,T. A.,Independent security reviewer,See TA.txt,Accepted with limitations,Bundled instance silent. Absent provider registered with one diagnostic,Synthetic JVM only. Foreign replacement untested,0c8a6a654310647eff037fb60004391e8339111b317e10787d029ce31aee8f72
+```
+
+## File 3 — `credential-id-response.csv`
+
+```csv
+review_item_id,task,candidate_commit,candidate_tree,reviewer,role,independence_statement,review_date,disposition,rationale,accepted_limitations
+U-FIDO-TEST-CREDENTIAL-ID-BUFFER-CLEANUP-001,T181,eaef3145d3669d46f1f9dfdfabd866c7f7e96f25,3a9c1b2789fab5910175abe74391f801182b7ace,T. A.,Independent security reviewer,See TA.txt,2026-12-16,Accepted with limitations,Factory throws and finally exposes both original arrays zeroed before teardown,Helper only. Identity by source. Prior T188 unchanged
+```
+
+# 11. Reviewer SHA-256 manifest
+
+## File 4 — `SHA256SUMS.txt`
+
+```text
+0c8a6a654310647eff037fb60004391e8339111b317e10787d029ce31aee8f72  TA.txt
+d308e48918b2bcf3fe9449cdf14dd5e6b1b03023bdefdc1324b0fb330b0e6ec6  r5-followup-response.csv
+bbc0e33aed81f11ea496af82aa22098096e5637b7484e188c8b88a309de784b0  credential-id-response.csv
+```
+
+These are reviewer-calculated hashes for the three canonical response artifacts above.
+
+Preserve this complete narrative review separately alongside the response artifacts. Generate a separate local manifest for any additional narrative or tracking files.
+
+If a transferred artifact fails its expected digest, investigate encoding, line endings and transcription before importing it. Do not silently replace the reviewer-supplied expected digest.
+
+# 12. Ledger and acceptance instructions
+
+1. Import the five individual dispositions using their exact candidate bindings.
+2. Preserve all previous reviewer responses and historical dispositions.
+3. Keep R5-01 unresolved pending evidence-preservation reassessment.
+4. Record the corrected source SHA-256 as technically verified.
+5. Preserve the previous trace-disabled assumption classification.
+6. Preserve the prior T188 credential-ID assessment.
+7. Record the four accepted rows with their respective limitations.
+8. Recalculate outstanding review counts from the actual ledger without double counting.
+9. Preserve all unrelated unresolved findings and external gates.
+10. Maintain existing comparison-only and promotion-ineligible restrictions.
+
+This response does not grant:
+
+- T181 closure.
+- T188 closure.
+- T207 closure.
+- Production or release acceptance.
+- Signing or R8 acceptance.
+- Hosted-integration acceptance.
+- Publication.
+- Promotion.
+
+# 13. Requested implementation-agent response
+
+After processing this review, return:
+
+1. Confirmation that all three reviewer response artifact hashes match.
+2. Updated review ledger and outstanding disposition counts.
+3. Assigned or existing follow-up task identifiers.
+4. An explanation of the original device-test verifier modification.
+5. The recovered original verifier or documented preservation exception.
+6. The revised R5-01 verification packet and negative regression results.
+7. Confirmation that no other sealed evidence was modified.
+8. A summary of remaining independent-review and external gates.
+
+Only the unresolved R5-01 evidence-integrity scope requires another independent review from these five dispositions, unless subsequent implementation changes invalidate the reviewed candidate bindings.
+
+---
+
+**Signed:** T. A.  
+**Role:** Independent security reviewer  
+**Date:** 2026-12-16  
+**Final disposition:** Four accepted with limitations. One unresolved pending evidence-preservation remediation.

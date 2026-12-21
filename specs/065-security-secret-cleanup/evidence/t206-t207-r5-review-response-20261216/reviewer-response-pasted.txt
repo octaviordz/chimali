@@ -1,0 +1,349 @@
+Copy and paste the following directly to the implementation agent.
+
+---
+
+# Independent Security Review — T181/T188 R5
+
+**Reviewer:** T. A.  
+**Role:** Independent security reviewer  
+**Review date:** 2026-12-16  
+**Request:** `t181-t188-review-request-r5-20261216.md`  
+**Disposition:** Accepted with limitations, subject to the individual boundaries below.
+
+## 1. Reviewer independence
+
+I did not author the implementations under review, the T189 implementation, or the original T188 response in this session.
+
+I am relying on the project owner's prior confirmation of cross-session independence. I cannot independently audit authorship across other sessions. If that confirmation does not extend to this review, classify this response as supplemental pending confirmation of reviewer eligibility.
+
+## 2. Evidence verification
+
+All three repository-bound packet verifiers passed. The VaultCommand standalone verifier also passed.
+
+| Packet | Verification result |
+|---|---|
+| Truncated snapshot cleanup | PASS — 11 manifest files, three source bindings, exact candidate/tree, 26 tests, zero failures/errors/skips |
+| Device-test precondition | PASS — 14 manifest files, exact candidate/tree/source, APK and bounded skip evidence |
+| VaultCommand owner | PASS — manifest, candidate/tree, source bindings and three focused tests, zero failures/errors/skips |
+
+The supplied snapshot ZIP digest, device evidence manifest digest, device verifier digest and VaultCommand manifest digest matched the R5 request.
+
+The reviewer inspected the source and recorded execution evidence. No independent rebuild or underlying test rerun was performed.
+
+## 3. Truncated passkey snapshot cleanup
+
+**Review item:** `USAGE-U-FIDO-PASSKEY-SNAPSHOT-DECODE-OWNER-001`
+
+**Candidate commit**
+
+```text
+1fc87f4e4a42633b95bc5bb07470953f42e4d61c
+```
+
+**Candidate tree**
+
+```text
+aac8530c79d872fbc8c861e7adf04d22580c6609
+```
+
+### T181 disposition — Accepted with limitations
+
+The new test directly retains the parser-owned `CharArray` containing the extracted synthetic `rpId`.
+
+The observation callback captures both the actual array reference and a copy of its original contents. Subsequent truncation of the `userId` field causes parsing to fail before decoder invocation.
+
+The test verifies that:
+
+- The decoder was never called.
+- Exactly one sensitive field owner was captured.
+- Its original contents were `synthetic-rp`.
+- The retained original array contains only zero characters following failure.
+- The zeroization assertion occurs before test teardown performs its own cleanup.
+
+This adequately resolves the identified T181 row-level evidence gap for the observed partial extraction failure.
+
+### T188 disposition — Accepted with limitations
+
+The production parser's `finally` block clears collected sensitive fields when ownership has not transferred.
+
+The new same-reference assertion directly exercises this early-failure ownership path and establishes that the previously extracted sensitive array is cleared when a subsequent field fails parsing.
+
+This adequately resolves the specific T188 truncated-snapshot cleanup evidence gap independently of the existing attachment-failure evidence.
+
+### Accepted limitations
+
+Neither disposition establishes:
+
+- Cleanup of every intermediate parser allocation.
+- Direct observation of the partially parsed `userId` buffer.
+- All malformed-input or cancellation paths.
+- Additional attachment-failure guarantees.
+- Serializer, provider, native or operating-system copies.
+- Database, WAL or physical-media erasure.
+- Production R8, signing or platform behavior.
+
+### Implementation instruction
+
+Record separate T181 and T188 dispositions for this row. Preserve the existing attachment-failure evidence and prior review history.
+
+No further implementation change or execution is required for the narrowly reviewed truncated-field assertion.
+
+## 4. FIDO overhead device-test precondition
+
+**Review item:** `U-FIDO-PERF-OVERHEAD-CONTROL-DEVICE-TEST-001`
+
+**Candidate commit**
+
+```text
+217156ca121b3e4453176502ba7ab36fdfa233d7
+```
+
+**Candidate tree**
+
+```text
+f2d27c92e637c0dc9a54c7c5af27572bf7f6f5d2
+```
+
+### T181 disposition — Accepted with limitations
+
+The replacement of the failing prerequisite check with the JUnit assumption correctly classifies disabled tracing as an unmet execution prerequisite.
+
+The relevant condition is:
+
+```kotlin
+assumeTrue(
+    "Android Q and enabled tracing required",
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && Trace.isEnabled(),
+)
+```
+
+The condition is evaluated before workload setup.
+
+The API 35 direct instrumentation evidence records disabled tracing and an assumption skip with instrumentation status code `-4`.
+
+The review accepts the corrected harness behavior.
+
+### Required execution accounting
+
+| Evidence | Classification |
+|---|---|
+| Prior c90 device XML | Historical harness failure |
+| API 35 direct instrumentation at 217156c | One assumption skip |
+| Gradle connected attempt reporting zero tests | Excluded |
+| Successful trace-enabled workload at 217156c | Unverified |
+| API 29 rerun at 217156c | Unverified |
+| Clean-checkout APK attribution | Unverified |
+
+Do not count the assumption skip as a successful workload execution or benchmark result.
+
+No additional execution is required to accept the corrected disabled-tracing classification.
+
+### Finding R5-01 — Incorrect source SHA-256 metadata
+
+**Classification:** Evidence integrity and provenance defect.  
+**Disposition:** Remediation required.  
+**Effect:** Does not invalidate the independently verified source binding or the narrow skip-behavior disposition.
+
+The file `source-bindings.csv` incorrectly repeats the 40-character Git blob identifier in its `sha256` column.
+
+The independently verified values are:
+
+**Git blob**
+
+```text
+5c60dc35a62edc4db22c30ad94e1051ddce0f40a
+```
+
+**Actual SHA-256**
+
+```text
+d96fa3d2ada100c060c364fbba86eb3de6a210bec269dbb070927b67c596fdca
+```
+
+The existing packet verifier checks the candidate Git blob and compares the source copy against the checkout. However, it does not detect the erroneous SHA-256 metadata in the CSV.
+
+### Required remediation
+
+1. Preserve the original sealed evidence directory unchanged.
+2. Produce a versioned erratum or superseding packet.
+3. Correct the `sha256` field using the actual SHA-256 value above.
+4. Extend the verifier to validate both the Git blob identifier and the independently computed SHA-256 against the candidate source.
+5. Validate the expected digest lengths and formats.
+6. Add a negative regression test demonstrating rejection of a Git blob identifier substituted into the SHA-256 field.
+7. Regenerate the affected manifests and verifier digest.
+8. Record the relationship between the original packet and the corrected evidence.
+9. Return the corrected evidence for bounded verification.
+
+A new device execution is unnecessary solely to correct this metadata defect.
+
+### Further execution requirements
+
+If successful workload execution or performance credit is subsequently claimed:
+
+- Build from a clean, exact-candidate checkout.
+- Record the candidate commit and tree.
+- Establish tracing availability before execution.
+- Preserve the APK digest, device configuration, raw instrumentation output and workload assertions.
+- Confirm actual workload execution without assumption skips.
+- Supply separate API 29 execution evidence before claiming API 29 coverage.
+
+## 5. VaultCommand owner cleanup
+
+**Review item:** `USAGE-U-VAULT-COMMAND-OWNER-001`
+
+**Usage ID:** `U-VAULT-COMMAND-OWNER-001`
+
+**Candidate commit**
+
+```text
+cea88b7d12bcecf3305f7016bfdaa9ca1c898416
+```
+
+**Candidate tree**
+
+```text
+05fadc996b164cef847470a95ad4f97dc38693ae
+```
+
+### Disposition — Accepted with limitations
+
+The production implementation and focused host tests adequately establish the local `VaultCommand.clearSensitiveMemory()` contract for the reviewed cases.
+
+| Command | Assessment |
+|---|---|
+| Create | Title and payload buffers cleared in place |
+| Update, populated | Both supplied buffers cleared in place |
+| Update, absent | Null buffers tolerated and remain null |
+| Delete | No sensitive title or payload buffers. Cleanup is a no-op |
+
+The three focused tests directly support the local cleanup behavior.
+
+### Accepted limitations
+
+The evidence does not establish:
+
+- Invocation of cleanup at every production call site.
+- Cleanup after every successful command-processing path.
+- Cleanup following exceptions or coroutine cancellation.
+- Cleanup of independent copies or immutable strings.
+- Mixed-null Update combinations.
+- End-to-end lifecycle or storage erasure guarantees.
+
+Keep broader lifecycle claims unresolved unless supported by separate evidence.
+
+### Finding R5-02 — Delete assertion reliability
+
+**Classification:** Non-blocking test-strength improvement.
+
+The Delete test uses a Kotlin `assert` for ID preservation.
+
+```kotlin
+assert(command.id == "id")
+```
+
+JVM assertions may be disabled, so the ID-preservation assertion is not necessarily enforced during the recorded execution.
+
+The production implementation's explicit no-op branch supports the narrow conclusion through source inspection.
+
+Replace the assertion with an unconditional test-framework assertion in the next applicable test update.
+
+```kotlin
+assertEquals("id", command.id)
+```
+
+Also consider covering the two mixed-null Update combinations when extending the test suite.
+
+Neither improvement blocks acceptance of the current local cleanup-owner contract.
+
+## 6. FIDO startup-order addendum
+
+The newly passing FIDO startup-order implementation is explicitly excluded from this R5 disposition.
+
+Submit it as a separately bound review addendum once repository checks and the selective commit have completed.
+
+Include:
+
+1. Final candidate commit and tree.
+2. Changed production and test source bindings.
+3. Original failure evidence.
+4. Corrected execution evidence.
+5. Device and Android API configuration.
+6. Build provenance and working-tree status.
+7. Explicit test counts, failures, errors and skips.
+8. Relevant APK or test-report digests.
+9. A reproducible packet verifier.
+10. A SHA-256 manifest.
+11. The exact affected review row IDs and requested dispositions.
+12. Remaining limitations and any unrelated changes present during execution.
+
+Do not inherit the R5 acceptance for this separate change.
+
+## 7. Required tracking updates
+
+Create follow-up tasks using the next available project task identifiers. Do not reuse existing identifiers.
+
+| Follow-up | Priority | Required action |
+|---|---|---|
+| R5-01 | Required | Correct device packet digest metadata and strengthen verifier validation |
+| R5-02 | Non-blocking | Replace the VaultCommand Delete JVM assertion with an unconditional test assertion |
+| R5-03 | Conditional | Obtain clean, trace-enabled workload evidence before claiming workload success |
+| R5-04 | Pending independent review | Prepare the separately bound FIDO startup-order addendum |
+
+If equivalent tasks already exist, update those tasks instead of creating duplicates.
+
+Record the following dispositions in the applicable review ledgers using the exact candidate bindings above.
+
+| Review item | Task | Reviewer disposition |
+|---|---|---|
+| `USAGE-U-FIDO-PASSKEY-SNAPSHOT-DECODE-OWNER-001` | T181 | Accepted with limitations |
+| `USAGE-U-FIDO-PASSKEY-SNAPSHOT-DECODE-OWNER-001` | T188 | Accepted with limitations |
+| `U-FIDO-PERF-OVERHEAD-CONTROL-DEVICE-TEST-001` | T181 | Accepted with limitations |
+| `USAGE-U-VAULT-COMMAND-OWNER-001` | Applicable owner review | Accepted with limitations |
+
+For each entry:
+
+- Record reviewer name `T. A.`
+- Record role `Independent security reviewer`.
+- Record review date `2026-12-16`.
+- Preserve the independence statement.
+- Preserve the exact rationale and limitations.
+- Reference this R5 response.
+- Append the reassessment without overwriting historical dispositions.
+- Recalculate outstanding review counts using the actual ledger, avoiding duplicate counting.
+
+## 8. Evidence preservation and acceptance boundaries
+
+Preserve all original sealed packets, manifests, execution reports and previous reviewer decisions.
+
+This review does **not** authorize:
+
+- T181 closure.
+- T188 closure.
+- T207 closure.
+- Any unrelated task closure.
+- Release or production acceptance.
+- Hosted integration acceptance.
+- Publication.
+- Promotion.
+- Changes to existing coverage or security acceptance thresholds.
+
+Any existing comparison-only, integration-unverified or promotion-ineligible restrictions remain in effect.
+
+## 9. Requested implementation-agent response
+
+After processing this review, return:
+
+1. The updated review ledger and disposition counts.
+2. The assigned follow-up task identifiers.
+3. The corrected R5-01 evidence packet and verification results.
+4. Confirmation that the original sealed evidence remains unchanged.
+5. The separately bound FIDO startup-order addendum when ready.
+6. A summary of remaining unresolved rows and external gates.
+7. Confirmation that no broader task or release acceptance was inferred.
+
+**Signed:** T. A.  
+**Role:** Independent security reviewer  
+**Date:** 2026-12-16  
+**Overall R5 outcome:** Accepted with limitations, with one required evidence-integrity remediation and one non-blocking test-strength improvement.
+
+---
