@@ -1,0 +1,13 @@
+5ccdbaebc91b09a974dd8c51c580e7bcfb180007f42971a21550973d75868d8d  r14-followup-r8-and-gradle-diagnostic-20261220.md
+595a144bb6491cf4e8a348314390f333a663958515738e6465e9836c39b8eea9  r14-fixed-label-source-binding.csv
+1e5d383f3b78bf9db59dd334a493c5b65c423ff854495d4805659b0786c8dbbb  r14-host-report-source-equivalence.csv
+44500feb6eec47c318f05560aeb9cc90bcd44a346ae6c0c597ed3c3e47e182b0  r14-host-report-source-equivalence.md
+2127cb9020a439909a575cfea188801f27f4eb687b83a81cb38378f183310050  r14-host-report-source-equivalence.SHA256SUMS.txt
+545aecb671e26a8e1fa9b8f5a30ff527b8baab6a60ca42f80f8cdaae6f6c1d81  r14-gradle-version-startup-diagnostic.txt
+48b8f9ed21baeba741066d5911a70d9a8606f5bb6fdf5cbe05bf264f8dc29a66  r14-gradle-version-startup-stacktrace.txt
+2f1abf363efaac682568e684430820971676517f6f0d98340f4f1fd00b9ce699  r14-gradle-version-c-user-home-diagnostic.txt
+ab1dc08b0d49082ff8f973654688726d928ce76a975c9dc57f18e91335fd181c  r14-gradle-version-c-user-home-stacktrace.txt
+d6d369ec0bd460108326a542ae898b8596a3a750b5dc4e14364a3d376241dd31  ../t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/runtime/release-r8-loader-mapping-excerpt.txt
+fff7568130098aa4acef2c20ef42a71d129ebba03e0acc81519a545689d6f1fe  ../t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/source/ProductionProviderRegistrationTest.kt
+330d4d25b807a6bb09fe8713f641168a9f5efd5f6acaca342d9ffefdef306a4d  t260-t181-t207-remaining-criteria-map-r14-20261220.md
+a9c7bf2eccad1d015440b0b20e7d80a4215a21601ab9540329ab2fd491b86405  t260-t181-t207-remaining-criteria-map-r14-20261220.md.sha256

@@ -1,0 +1,19 @@
+command: & "C:\Users\octav\.gradle\wrapper\dists\gradle-9.6.0-bin\42k10rwplmzkhuboz9kdazi7s\gradle-9.6.0\bin\gradle.bat" --version --offline
+timestamp-local: 2026-12-19T23:14:07.4749753-06:00
+TEMP=C:\Users\octav\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{cc2053ad-66fa-4934-949a-c79ca1bc9284}\Temp
+GRADLE_USER_HOME=D:\packages\gradle
+--- output ---
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Gradle could not start your build.
+> Could not initialize native services.
+   > Failed to load native library 'native-platform.dll' for Windows 11 amd64.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+exit=1
