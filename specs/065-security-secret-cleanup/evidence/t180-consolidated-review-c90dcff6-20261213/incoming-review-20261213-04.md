@@ -1,0 +1,3 @@
+The v3 package closes the portability issues I found. The zip hash matches the supplied SHA-256, the package verifier passes **791 files**, and the T180 packet verifier passes **21 files**. The benchmark verifier now passes with all five API 29 traces included and still reports the API 35 failure as an execution limitation.
+
+I also confirmed the package includes 125 candidate source snapshots and seven files that had already been removed, matching the manifest’s stated scope. T168 remains open pending the full 136-row independent response; the package update itself does not provide those row decisions.

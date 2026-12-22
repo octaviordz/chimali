@@ -1,0 +1,22 @@
+{
+ "candidate": "c90dcff66996510ae0f74a2b2fbf94654fe0fc55",
+ "tree": "fac6ddcd75d9f2b6b84023a50e7e010af0a956e2",
+ "parent": "8183b9d82ccbdf10c6b9038c3122b7ab11a9538c",
+ "parent_tree": "67efb19350ce8e2a4756e737172fd591515b3507",
+ "commit_subject": "refactor(app): extract routing projection helpers and extend ownership tests",
+ "delta_files": 9,
+ "delta_summary": "436 insertions, 66 deletions across 9 files; production sources changed: app/src/main/kotlin/com/chimali/navigation/AppNavGraph.kt and AppRoutingState.kt only; all other changed files are test sources",
+ "successful_run": "2f69a7b6-cbea-4474-8517-26c08c0059a8",
+ "device": "emulator-5554 API 35 x86_64 ATD; emulator clipboard sharing Off for the capture",
+ "comparison_target_run": "5826020c-430c-4dc2-82cd-3bee8014a5ae",
+ "accepted_baseline_index": "D:/temp/t168-accepted-baseline-5826020/baselines/current.json",
+ "assessment_manifest_digest": "bd53eeff252d30a7fba09c4d4bab0136437eec796b7da703f2e21e7eb1c8f1fc",
+ "decision_type": "TransformedTargetComparisonOnly",
+ "promotion_eligible": false,
+ "publication": "Pending",
+ "integration": "Unverified",
+ "removed_module": ":core:bluetooth RemovedFromCandidate (proof in removed-module-proof.json and successful-run/removed-module-proof.json)",
+ "worktree_equivalence": "source-equivalence/source-equivalence.json classifies each of the 9 committed files against the T175 worktree snapshots: 4 byte-identical, 5 formatting-only (whitespace/line-wrap/semicolon-vs-newline/trailing-comma/import-order; normalized bodies and import sets identical)",
+ "exact_c90dcff6_runtime_evidence": "canonical capture host+device suites only; no exact-c90dcff6 heap, clipboard-runtime lifecycle, IME/renderer, iOS, BLE, or production R8/signing evidence exists",
+ "predecessor": "T175 consolidated review of 8183b9d in prior-t175-consolidated/ and reviewer response in prior-t175-response/ (5 Accepted with limitations / 5 Unresolved)"
+}

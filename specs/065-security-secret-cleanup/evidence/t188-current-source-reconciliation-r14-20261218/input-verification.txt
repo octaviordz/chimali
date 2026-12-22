@@ -1,0 +1,9 @@
+Reverified input receipts:
+T.A. response batch: PASS: ZIP bytes/CRC and manifests; response files match consolidated decisions; 18 candidate-bound decisions (17 T188, 1 T181)
+T.A. eligibility addendum: PASS: ZIP bytes/CRC and manifests; response files match consolidated decisions; 18 candidate-bound decisions (17 T188, 1 T181)
+PASS: addendum ZIP/CRC/manifest; preserved original response; 18 exact row/candidate bindings; 17 eligible (16 T188, 1 T181); A5/T242 supplemental
+R.B. R6 response: PASS: response archive/CRC, 4/4 manifest files, five exact rows, candidate bindings, immutable named fields and dispositions
+Note: T249/T250 source templates contain a trailing unnamed empty CSV column; normalized without dropping any named field.
+R13 SHA-256: 61117753e8422b2cc9708083b1f1ed672b2af9b7604b79e2516c452a900f300b
+Current HEAD: 8c8dddd564f032ef61031989234a6e0c58d6c09c
+Current tree: 391f12006850df34403c5d6e980af4f2251a96dc

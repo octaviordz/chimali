@@ -1,0 +1,15 @@
+# Incoming reviewer response — 2026-12-13 (verbatim)
+
+**Disposition: review incomplete; do not close T168 or grant release security acceptance.** I verified the packet's listed checksums and candidate identity, and reviewed selected evidence and the production-source delta. I did **not** complete the required independent assessment of all 136 rows, so I cannot provide authoritative row dispositions or a completed response CSV.
+
+The most significant findings from the review so far are:
+
+1. **The proposed transfer packet is not self-contained.** Its 18-file manifest covers the template and evidence maps, but the underlying reports and supplements cited by those maps reside in sibling directories. An external reviewer receiving only the T180 directory cannot independently inspect those reports. The T180 verifier also does not verify those external files. A transfer package needs the cited evidence and a manifest covering it, with paths that resolve inside the package.
+2. **Clipboard retention after process termination is an observed security limitation.** The candidate-bound API 29 test receipts record the synthetic marker still present after the 30-second deadline following both ordinary process termination and force-stop. The observer subsequently cleared it; no app cleanup outcome was observed. FR-006 defines cleanup as best effort and requires interrupted outcomes to be recorded, so this observation alone does **not** establish a violation of that requirement. It does mean that a 30-second removal guarantee would be unsupported.
+3. **Candidate identity is verified, but the capture has limited scope.** Git confirms commit `c90dcff66996510ae0f74a2b2fbf94654fe0fc55`, tree `fac6ddcd75d9f2b6b84023a50e7e010af0a956e2`, and parent `8183b9d82ccbdf10c6b9038c3122b7ab11a9538c`. The stated canonical capture is comparison-only and cannot establish release, signing, R8, hosted integration, or production acceptance. I also found no obvious behavioral change in the two production navigation files in the inspected parent-to-candidate diff; that narrow observation is not a review of the full feature.
+
+The packet's own declared gaps include candidate-bound heap evidence, several diagnostic and clipboard variants, iOS and macrobenchmark execution, and physical or platform-specific behavior. These are **missing evidence**, not confirmed failures. I have not independently assessed every cited report or established a complete count of defects, missing-evidence rows, accepted limitations, or external gates.
+
+There is also a small response-format inconsistency: the instructions say **seven** `reviewer_*` columns, while the CSV contains the **six named columns**. The column order should be preserved when preparing the response.
+
+I have not produced a completed CSV or response manifest: doing so without the row-by-row evidence review would misrepresent the scope of the work. A transfer zip of the T180 directory alone would not resolve the evidence issue; it should include the referenced sibling artifacts and their verification material.

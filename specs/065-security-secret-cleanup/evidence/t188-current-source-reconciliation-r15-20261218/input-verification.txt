@@ -1,0 +1,12 @@
+T188 R15 additive current-source reconciliation
+R14 input SHA-256: 0878fa4223bd3bf2cb66bb04213601dd2b97262b7b291a1c8acdb89f8facb431
+R14 source bytes preserved: 0878fa4223bd3bf2cb66bb04213601dd2b97262b7b291a1c8acdb89f8facb431
+Current candidate: 8c8dddd564f032ef61031989234a6e0c58d6c09c
+Current tree: 391f12006850df34403c5d6e980af4f2251a96dc
+Reviewed candidate/tree: 440009e7017e68c83875e20f07355ad34b4d4b1b / a24825adf4232d35f269575484993177be9f0d91
+Reviewed/current source blob: fcc6b7cdd30591f84ec5e55e9af8bd035b389bfa
+T206 combined verification: PASS: ZIP bytes/CRC and manifests; response files match consolidated decisions; 18 candidate-bound decisions (17 T188, 1 T181)
+PASS: ZIP bytes/CRC and manifests; response files match consolidated decisions; 18 candidate-bound decisions (17 T188, 1 T181)
+PASS: addendum ZIP/CRC/manifest; preserved original response; 18 exact row/candidate bindings; 17 eligible (16 T188, 1 T181); A5/T242 supplemental
+Review row: USAGE-U-FIDO-PAIRED-HOST-SCHEMA-001; T188; T. A.; 2026-12-17; Accepted with limitations; eligible after intake verification.
+Current binary/test execution equivalence is not claimed.

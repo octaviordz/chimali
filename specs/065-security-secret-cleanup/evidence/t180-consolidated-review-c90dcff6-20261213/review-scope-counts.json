@@ -1,0 +1,32 @@
+{
+  "candidate_commit": "c90dcff66996510ae0f74a2b2fbf94654fe0fc55",
+  "candidate_tree": "fac6ddcd75d9f2b6b84023a50e7e010af0a956e2",
+  "usage_owner_decision_rows": 105,
+  "inventory_decision_rows": 31,
+  "total_template_rows": 136,
+  "usage_effective_dispositions": {
+    "Unresolved": 92,
+    "Pending source reassessment": 11,
+    "Accepted with limitations": 2
+  },
+  "inventory_record_types": {
+    "addition": 25,
+    "removal": 6
+  },
+  "flagged_mapping_discrepancies": [
+    "U-APP-DIAGNOSTIC-VAULT-R8-001",
+    "U-CLIP-OBSERVER-TEST-MANIFEST-001",
+    "U-FIDO-CREDENTIAL-LIST-MACROBENCHMARK-RENDER-BOUNDARY-001",
+    "U-FIDO-HMAC-PROCESSOR-OWNER-001"
+  ],
+  "flagged_changed_sources": 10,
+  "rows_with_c90_map_evidence": 105,
+  "reviewer_fields": [
+    "reviewer_disposition",
+    "reviewer_assertion_adequacy",
+    "reviewer_runtime_applicability_and_evidence",
+    "reviewer_heap_applicability_and_evidence",
+    "reviewer_limitations",
+    "reviewer_rationale"
+  ]
+}

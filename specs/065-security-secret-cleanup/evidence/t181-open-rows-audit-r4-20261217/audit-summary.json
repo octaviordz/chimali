@@ -1,0 +1,15 @@
+{
+  "source": "evidence/t206-t207-v7-review-verification-r4-20261216/t207-t181-83-row-current-view-r4.csv",
+  "source_sha256": "af0ee710221f9770bf39e88ac5c6cc4e118bf0a728f78d6b4ab185f44bac3a8a",
+  "total_rows": 83,
+  "effective_unresolved_rows": 36,
+  "effective_accepted_with_limitations_rows": 47,
+  "gap_category_counts": {
+    "external_gate_ios": 2,
+    "external_gate_physical_peer": 1,
+    "platform_limit_provider_os_ime": 1,
+    "requires_clipboardaudit_variant_run": 1,
+    "requires_row_specific_devicetest_run": 2,
+    "row_specific_runtime_path_unproven": 29
+  }
+}
