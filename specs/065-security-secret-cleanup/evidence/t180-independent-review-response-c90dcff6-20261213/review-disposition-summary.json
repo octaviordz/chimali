@@ -1,0 +1,20 @@
+{
+  "candidate": "c90dcff66996510ae0f74a2b2fbf94654fe0fc55",
+  "tree": "fac6ddcd75d9f2b6b84023a50e7e010af0a956e2",
+  "rows": 136,
+  "disposition_counts": {
+    "Unresolved": 83,
+    "Accepted with limitations": 53
+  },
+  "confirmed_defects": 0,
+  "missing_evidence_rows": 83,
+  "external_release_gates": [
+    "release/signing/R8 acceptance",
+    "hosted integration/publication",
+    "production device/provider/OS/IME applicability",
+    "physical BLE/HID interoperability",
+    "iOS execution",
+    "candidate-wide heap coverage"
+  ],
+  "note": "Conservative review response; unresolved rows represent insufficient/missing evidence, not confirmed defects. Accepted rows are limited to mapped claims."
+}

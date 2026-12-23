@@ -1,0 +1,13 @@
+usage_id,followup_task,evidence_path,supported_claim,remains_unverified
+U-APP-DIAGNOSTIC-VAULT-R8-001,T190,r8-variant/,"diagnosticRelease mapping identity + dex descriptors for vault seam (VaultRepositoryImpl, VaultService, VaultItem, Outcome$Success, MasterSeedProvider)",test-only diagnostic seam; not production release retention
+U-APP-PROGUARD-DIAG-WRITER-055-001,T191,r8-variant/ + variant-runs/instrument-clipboardAuditMinified.txt,keep rules -> identity mappings -> dex descriptors + method name in both minified APKs; minified dispatch OK(1),writer classes only; other keep rules unexamined
+U-CLIP-OBSERVER-TEST-MANIFEST-001,T192,clipboard-runs/,merged manifest provider absent + dumpsys 0 providers + isolation test OK(1),clipboardAudit debuggable variant only
+U-CLIP-TARGET-AUDIT-MINIFIED-ACTIVITY-001,T193,clipboard-runs/,scheduled-attempt Unverified (run-as contract); postfix manifest/dumpsys 0 providers; isolation fails at run-as boundary,minified scheduled-attempt structurally impossible; no pass claimed
+U-CORE-CREDENTIAL-ID-HEX-001,T194,host-runs/CredentialIdRepresentationPrivacyTest.kt + XML,toString/descriptor/errors redact encoded credential id (2/2),host JVM only; no device rendering of hex path
+U-FIDO-CREDENTIAL-LIST-MACROBENCHMARK-RENDER-BOUNDARY-001,T195,device-runs/CredentialListRenderBoundaryDeviceTest.kt + XML + txt,"120-credential LazyColumn render workload, 6 gestures, 288 frames OK(1) API35",emulator only; frame count not a perf threshold
+U-PAIRED-DEVICE-SCHEMA-001,T196,host-runs/PairedDeviceSchemaCleanupTest.kt + XML,real SQLite delete removes only targeted row; Flow agrees (1/1),in-memory schema; no migration-from-old-version case
+U-VAULT-SAVE-ERROR-TEXT-001,T197,vault-render/,render test OK(1) x2 devices + PNG screenshot; literal marker incl markup,moto API33 lockscreen-blocked; single marker string
+U-FIDO-BT-TRANSPORT-PAIRED-EVENT-001,T198,device-runs/paired-event-3devices/,"InteractionSuccessful published on GetAssertion success, OK(1) x3 devices",synthetic host via forced connection state; no physical peer
+U-FIDO-LOOKUP-TRACE-SINK-001,T199,device-runs/LookupTraceSinkPrivacyDeviceTest.kt + logcat + instrument txt,"20 sink lines, 0 secret-pattern violations under Perfetto",pattern-scan only; field-level decode not performed
+U-FIDO-SIMULATED-ASSESSMENT-CREDENTIAL-OWNER-001,T200,host-runs/SimulatedAssessmentFixtureDisposeOwnershipTest.kt + XML,"dispose() zeroes encodings/ids/key bytes, destroys private key",host JVM; interruption path not separately exercised
+U-FIDO-UV-TYPES-OWNER-001,T201,host-runs/UserVerificationTypesOwnershipTest.kt + XML,7/7 ownership/contract assertions for UserVerificationTypes,host JVM only
