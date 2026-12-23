@@ -1,0 +1,2 @@
+task,review_item_id,candidate_commit,candidate_tree,reviewer_disposition,reviewer,review_date,eligibility,historical_r10_candidate_disposition,r10_transfer
+T181,USAGE-U-FIDO-LOG-DIRECTORY-CONTRACT-OWNER-001,c3116e95f388b7ce0d68b2e5bf601cec8b851841,9b1c1572dc87918a393752a127b42145f4f147df,Accepted with limitations,T. A.,2026-12-17,Eligible after intake verification,Unresolved,No transfer: R10 is historical c90 candidate view; preserve separately
