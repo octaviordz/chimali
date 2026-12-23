@@ -1,0 +1,3 @@
+# Superseded T188 reviewer transfer
+
+The transfer `t188-candidate-review-transfer-20261217.zip` (SHA-256 `2e00d054f56956debe3d069953a14a545a2c817050390e17925f77269a58ad6b`) was assembled but withdrawn before use. T.A.'s verified eligibility addendum already contains exact candidate-bound Accepted-with-limitations dispositions for T244, T245, T246 and all six T247 rows. Do not send the duplicate packet or request duplicate dispositions. The original sealed packets remain preserved in their original locations. See `t206-eligibility-addendum-ta-20261217/T206-VERIFICATION-AND-RECONCILIATION.md` and the T244–T247 entries in `tasks.md`.
