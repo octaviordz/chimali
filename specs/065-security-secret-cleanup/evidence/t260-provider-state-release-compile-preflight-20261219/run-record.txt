@@ -1,0 +1,19 @@
+Candidate: d882912acb6f17c1087a077d70295b99257259bc
+Tree: f11f6c41f553c0c8b466cca0477d0a065eac9ad8
+Parent: db78f38c470f980d2fb9a05aa513238a7538cb5b
+Task source blob: 854501bc6cd513473623a7c116e4781c689eeedd
+Command: .\gradlew.bat --offline --no-daemon --no-configuration-cache --console=plain -PchimaliTestBuildType=release :app:compileReleaseAndroidTestKotlin
+JAVA_HOME: D:\packages\gradle\jdks\jetbrains_s_r_o_-21-amd64-windows.2
+GRADLE_USER_HOME: D:\octav\source\repos\.worktrees\chimali\t260-gradle-home
+GRADLE_RO_DEP_CACHE: D:\packages\gradle\caches
+Build scope: compile-only; no APK packaging/install or instrumentation
+Exit code: 0
+AGP: 9.5.1
+Kotlin: 2.3.21
+Android compile SDK: 37
+Android build-tools installed: 36.0.0, 36.1.0, 37.0.0
+Compile log created UTC: 2026-12-19T15:35:27Z
+Compile log last written UTC: 2026-12-19T15:35:59Z
+Post-compile Git status porcelain: empty (0 lines)
+Production signing variables present: no (process/user/machine presence checks; no values read)
+Prior exact-candidate build outputs existed; this was not a clean-cache build.

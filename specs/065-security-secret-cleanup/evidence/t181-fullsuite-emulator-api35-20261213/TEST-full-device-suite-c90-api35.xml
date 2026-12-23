@@ -1,0 +1,593 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="99" failures="4" errors="0" skipped="7" time="0.000" timestamp="2026-12-13T20:56:29" hostname="localhost">
+  <testsuite name="com.chimali.fido2.Fido2SettingsMigrationTest" tests="1" failures="0" errors="0" skipped="0" time="0.420" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="testMigrationFromEncryptedSharedPreferencesToDataStore" classname="com.chimali.fido2.Fido2SettingsMigrationTest" time="0.420" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.CredentialPersistenceCeremonyTest" tests="2" failures="0" errors="0" skipped="0" time="3.028" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="persistentCeremoniesRecoverForEverySupportedSignatureAlgorithm" classname="com.chimali.fido2.data.crypto.CredentialPersistenceCeremonyTest" time="2.646" />
+    <testcase name="p256RegistrationAndAssertionRecoverFromEncryptedEventAndProjectionStores" classname="com.chimali.fido2.data.crypto.CredentialPersistenceCeremonyTest" time="0.382" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.CredentialProcessRestartTest" tests="3" failures="0" errors="0" skipped="0" time="0.006" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="cleanSyntheticRestartFixture" classname="com.chimali.fido2.data.crypto.CredentialProcessRestartTest" time="0.002" />
+    <testcase name="recoverAndSignAfterOperatingSystemProcessRestart" classname="com.chimali.fido2.data.crypto.CredentialProcessRestartTest" time="0.002" />
+    <testcase name="prepareSyntheticCredentialForRestartRecovery" classname="com.chimali.fido2.data.crypto.CredentialProcessRestartTest" time="0.002" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.EncryptionWrapperAliasIsolationTest" tests="2" failures="0" errors="0" skipped="0" time="0.016" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="isolatedEncryptionFactoryRejectsProductionAndUnscopedAliases" classname="com.chimali.fido2.data.crypto.EncryptionWrapperAliasIsolationTest" time="0.002" />
+    <testcase name="preExistingDeviceTestAliasIsNotReusedOrDeleted" classname="com.chimali.fido2.data.crypto.EncryptionWrapperAliasIsolationTest" time="0.014" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" tests="7" failures="0" errors="0" skipped="0" time="1.108" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="foregroundOwnerCanEndWhileAuthenticatorOwnerKeepsWalletSessionAlive" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.078" />
+    <testcase name="replacingEncryptedWalletFencesAdmittedAndroidProviderOwner" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.104" />
+    <testcase name="androidProvidersGenerateAndVerifyAllSupportedCredentialSignatures" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.395" />
+    <testcase name="encryptedProjectionReplacementRollsBackEarlierDeletionWhenInsertFails" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.157" />
+    <testcase name="severeMemoryTrimLevelsFenceWalletOwnersAndPermitEncryptedReconstruction" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.162" />
+    <testcase name="emptyEncryptedRecoveryStoreInitializesAndReconstructsTheSameWalletAndDatabase" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.166" />
+    <testcase name="generationFenceDiscardsSynchronousP256DerivationResult" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.046" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.WalletRecoveryPreferenceMigrationTest" tests="1" failures="0" errors="0" skipped="0" time="0.039" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="legacyBase64RecoveryPayloadMigratesToMutableBytesAndClearsString" classname="com.chimali.fido2.data.crypto.WalletRecoveryPreferenceMigrationTest" time="0.039" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" tests="6" failures="0" errors="0" skipped="0" time="0.542" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="legacyValueTakesPrecedenceAndMigrationPreservesUnrelatedPreferences" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.079" />
+    <testcase name="concurrentCurrentValueLookupsReturnTheStoredValue" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.096" />
+    <testcase name="concurrentLegacyMigrationPreservesTheValueAndRemovesTheLegacyKey" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.119" />
+    <testcase name="unavailableLegacyPreferencesFallBackToTheCurrentDataStoreValue" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.074" />
+    <testcase name="defaultAndCurrentValuesRemainStableAcrossRepositoryInstances" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.101" />
+    <testcase name="failedMigrationWriteLeavesLegacyValueAvailableForRetry" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.073" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.BluetoothHidTransportDisconnectDeviceTest" tests="1" failures="0" errors="0" skipped="0" time="0.088" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="hidDisconnectCancelsPendingAuthenticationAndErasesTheProductionWalletOwner" classname="com.chimali.fido2.data.transport.BluetoothHidTransportDisconnectDeviceTest" time="0.088" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest" tests="1" failures="1" errors="0" skipped="0" time="0.036" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="activeAuthenticatorAdvertisesTheFidoServiceUuid" classname="com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest" time="0.036">
+      <failure>java.lang.IllegalArgumentException: Bluetooth LE scanner is unavailable
+	at com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest.activeAuthenticatorAdvertisesTheFidoServiceUuid(FidoBleAdvertiserDiscoveryDeviceTest.kt:64)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.FidoBlePhysicalCorpusClientDeviceTest" tests="1" failures="0" errors="0" skipped="1" time="0.012" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="authenticatedAsusCentralComparesPhysicalCorpusAndTwoHundredFiftySuccessors" classname="com.chimali.fido2.data.transport.FidoBlePhysicalCorpusClientDeviceTest" time="0.012">
+      <skipped>org.junit.AssumptionViolatedException: Set runFidoBlePhysicalCorpusClient=true only on the separate Android GATT central.
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.data.transport.FidoBlePhysicalCorpusClientDeviceTest$authenticatedAsusCentralComparesPhysicalCorpusAndTwoHundredFiftySuccessors$1.invokeSuspend(FidoBlePhysicalCorpusClientDeviceTest.kt:57)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.data.transport.FidoBlePhysicalCorpusClientDeviceTest.authenticatedAsusCentralComparesPhysicalCorpusAndTwoHundredFiftySuccessors(FidoBlePhysicalCorpusClientDeviceTest.kt:56)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:299)
+	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:293)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.lang.Thread.run(Thread.java:1012)
+</skipped>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest" tests="2" failures="0" errors="0" skipped="2" time="0.012" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="authenticatedRemoteGattLinkTransportsCorpusAndInterruptedRequestRecovery" classname="com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest" time="0.008">
+      <skipped>org.junit.AssumptionViolatedException: Set runFidoBlePhysicalCorpusServer=true only on the ASUS FIDO BLE test endpoint.
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest$authenticatedRemoteGattLinkTransportsCorpusAndInterruptedRequestRecovery$1.invokeSuspend(FidoBleReconnectStressDeviceTest.kt:146)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest.authenticatedRemoteGattLinkTransportsCorpusAndInterruptedRequestRecovery(FidoBleReconnectStressDeviceTest.kt:145)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:299)
+	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:293)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.lang.Thread.run(Thread.java:1012)
+</skipped>
+    </testcase>
+    <testcase name="remoteFidoGattServiceSupportsFiftyDiscoverDisconnectReconnectCycles" classname="com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest" time="0.004">
+      <skipped>org.junit.AssumptionViolatedException: Set runFidoBleReconnectStress=true when running this test on one selected phone with a separate FIDO BLE advertiser; the regular connected suite should not initiate this multi-device stress run.
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest.remoteFidoGattServiceSupportsFiftyDiscoverDisconnectReconnectCycles(FidoBleReconnectStressDeviceTest.kt:81)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:299)
+	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:293)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.lang.Thread.run(Thread.java:1012)
+</skipped>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" tests="4" failures="1" errors="0" skipped="0" time="1.354" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="controlPointAndNotificationConfigurationRequireMitmEncryption" classname="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" time="0.007" />
+    <testcase name="androidGattHostRegistersBothServicesBeforeReportingReady" classname="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" time="0.013">
+      <failure>java.lang.AssertionError: GATT host failed to register its required services: java.lang.IllegalStateException: Android did not provide a Bluetooth GATT server
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest$androidGattHostRegistersBothServicesBeforeReportingReady$1.invokeSuspend(FidoBleSecurityDeviceTest.kt:108)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest.androidGattHostRegistersBothServicesBeforeReportingReady(FidoBleSecurityDeviceTest.kt:88)
+</failure>
+    </testcase>
+    <testcase name="deviceInformationServiceExposesGenericReadableProductCharacteristics" classname="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" time="0.002" />
+    <testcase name="pairingFailureRejectsControlPointWriteBeforePacketAdmission" classname="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" time="1.332" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.NordicBleLegacyAdvertisingDeviceTest" tests="1" failures="1" errors="0" skipped="0" time="0.032" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="connectableLegacyAdvertisingStartsOnApi28Plus" classname="com.chimali.fido2.data.transport.NordicBleLegacyAdvertisingDeviceTest" time="0.032">
+      <failure>java.lang.AssertionError: Nordic legacy advertiser failed to start: java.lang.NullPointerException: getValue(...) must not be null
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.chimali.fido2.data.transport.NordicBleLegacyAdvertisingDeviceTest$connectableLegacyAdvertisingStartsOnApi28Plus$1.invokeSuspend(NordicBleLegacyAdvertisingDeviceTest.kt:44)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.internal.ScopeCoroutine.afterResume(Scopes.kt:35)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:101)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.data.transport.NordicBleLegacyAdvertisingDeviceTest.connectableLegacyAdvertisingStartsOnApi28Plus(NordicBleLegacyAdvertisingDeviceTest.kt:25)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.domain.service.impl.UserVerificationServiceDeviceTest" tests="2" failures="0" errors="0" skipped="0" time="0.015" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="fidoPromptConfigurationBuildsForThisAndroidVersion" classname="com.chimali.fido2.domain.service.impl.UserVerificationServiceDeviceTest" time="0.003" />
+    <testcase name="deviceCredentialAvailabilityMatchesAndroidPlatformSupport" classname="com.chimali.fido2.domain.service.impl.UserVerificationServiceDeviceTest" time="0.012" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.performance.AndroidMeasurementReportTest" tests="5" failures="0" errors="0" skipped="0" time="0.039" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="performanceFailureAndIncompleteEvidenceRemainVisibleTogether" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.014" />
+    <testcase name="thresholdEqualityIsDeviceFailAndRetainsMeasurements" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.008" />
+    <testcase name="orphanedOperationAssessmentMakesReportIncomplete" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.003" />
+    <testcase name="missingContinuityEvidenceRemainsIncomplete" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.006" />
+    <testcase name="deviceReportPassesOnlyWhenEveryOccurrenceIsBelowBudget" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.008" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.performance.AndroidSimulatedLatencyAssessmentTest" tests="1" failures="0" errors="0" skipped="0" time="7.083" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="runAndroidSimulatedAssessmentAndPersistSyntheticEvidence" classname="com.chimali.fido2.performance.AndroidSimulatedLatencyAssessmentTest" time="7.083" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.performance.AndroidTimingAssessmentTest" tests="4" failures="0" errors="0" skipped="0" time="0.008" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="realPrimaryAndElapsedRealtimeClocksProduceRetainedDeltas" classname="com.chimali.fido2.performance.AndroidTimingAssessmentTest" time="0.003" />
+    <testcase name="overlappingExclusionsAreSubtractedOnlyOnce" classname="com.chimali.fido2.performance.AndroidTimingAssessmentTest" time="0.002" />
+    <testcase name="boundaryDivergenceIsValidAndUnavailableSourceIsIncomplete" classname="com.chimali.fido2.performance.AndroidTimingAssessmentTest" time="0.002" />
+    <testcase name="divergenceBeyondFiveMillisecondsIsIncompleteInEitherDirection" classname="com.chimali.fido2.performance.AndroidTimingAssessmentTest" time="0.001" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest" tests="4" failures="0" errors="0" skipped="0" time="7.045" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="fullFlow_consentToProcessingShowsProgressIndicator" classname="com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest" time="3.077" />
+    <testcase name="cancelFlow_dismissesAndCallsOnCancel" classname="com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest" time="1.641" />
+    <testcase name="errorRetryFlow_showsRetryButtonAndErrorsAreRecoverable" classname="com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest" time="1.592" />
+    <testcase name="successStateDisplaysPasskeyCreatedMessage" classname="com.chimali.fido2.presentation.integration.RegistrationFlowIntegrationTest" time="0.735" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.management.CredentialListScreenTest" tests="3" failures="0" errors="0" skipped="0" time="3.625" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="screen_displaysEmptyState_whenNoCredentials" classname="com.chimali.fido2.presentation.management.CredentialListScreenTest" time="1.178" />
+    <testcase name="screen_displaysCredentials_whenAvailable" classname="com.chimali.fido2.presentation.management.CredentialListScreenTest" time="1.255" />
+    <testcase name="screen_showsDeleteDialog_whenDeleteIconClicked" classname="com.chimali.fido2.presentation.management.CredentialListScreenTest" time="1.192" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" tests="7" failures="0" errors="0" skipped="0" time="5.181" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="awaitingBiometric_showsVerifyingIdentity" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.689" />
+    <testcase name="awaitingUserConsent_displaysRpIdAndConfirmButton" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.769" />
+    <testcase name="processingState_showsProgressIndicator" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.710" />
+    <testcase name="awaitingUserConsent_showsMultiplePasskeysHint" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.733" />
+    <testcase name="successState_showsSignedInMessage" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.780" />
+    <testcase name="errorState_showsErrorMessageAndRetryButton" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.791" />
+    <testcase name="nonRetryableError_hidesRetryButton" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.709" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" tests="9" failures="0" errors="0" skipped="0" time="14.586" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="pairedDeviceWithoutAliasUsesFallbackNameAndIconClass" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.829" />
+    <testcase name="transportButtonUsesStartAndStopLabelsAndInvokesToggle" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="3.639" />
+    <testcase name="emptyPairedDeviceListHidesTheDevicesHeading" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.687" />
+    <testcase name="pairedDeviceRowsRenderNamesAndInvokeEditAndConnectActions" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="2.650" />
+    <testcase name="pairingRecoveryDialogExposesBluetoothSettingsAndRetryActions" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="2.635" />
+    <testcase name="pairedDeviceIconFallbackAndWearableClassesAreRendered" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.803" />
+    <testcase name="statusIndicatorRendersEveryConnectionStateAndAdvertisingMode" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="1.101" />
+    <testcase name="pairingHelpButtonInvokesItsAccessibleAction" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="1.608" />
+    <testcase name="pairingHelpIsAvailableWhenBleIsIdleAdvertisingOrErrored" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.634" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.CredentialDisplayNameTest" tests="2" failures="0" errors="0" skipped="0" time="1.430" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="displayName_64ByteAscii_rendersWithoutTruncation" classname="com.chimali.fido2.presentation.ui.CredentialDisplayNameTest" time="0.703" />
+    <testcase name="twoCredentials_differingAfterPosition32_areDisplayedDistinctly" classname="com.chimali.fido2.presentation.ui.CredentialDisplayNameTest" time="0.727" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" tests="6" failures="0" errors="0" skipped="0" time="23.396" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="seedQrExportIsDisabledAndClearRemainsAvailable" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="2.853" />
+    <testcase name="masterSeedScreenRevealsAfterAuthenticationAndErasesOnDisposal" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="1.836" />
+    <testcase name="manualRecoveryDisablesImeLearningAutofillAndExtractedText" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="2.430" />
+    <testcase name="mnemonicGridItemsHaveMergedDescendants" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="0.769" />
+    <testcase name="devToolsTitlesHaveHeadingRole" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="0.721" />
+    <testcase name="manualRecoveryTransfersOneMutablePhraseBuffer" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="14.787" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.EditPairedDeviceScreenLifecycleTest" tests="1" failures="0" errors="0" skipped="0" time="3.334" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="clearsUnsubmittedAliasDraftWhenStoppedAndRestoresPersistedAliasOnResume" classname="com.chimali.fido2.presentation.ui.EditPairedDeviceScreenLifecycleTest" time="3.334" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.LifecycleClearedStateTest" tests="1" failures="0" errors="0" skipped="0" time="2.778" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="stopsDisplayingAndReleasesLastStateValueWhenLifecycleStops" classname="com.chimali.fido2.presentation.ui.LifecycleClearedStateTest" time="2.778" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.PairedDevicesSectionLifecycleTest" tests="1" failures="0" errors="0" skipped="0" time="2.789" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="stoppingScreenCancelsRemovalSnackbarAndRestoresDevice" classname="com.chimali.fido2.presentation.ui.PairedDevicesSectionLifecycleTest" time="2.789" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" tests="8" failures="0" errors="0" skipped="0" time="7.570" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="showsRpNameAndUserNameInConsentState" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.756" />
+    <testcase name="showsErrorMessageInErrorState" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.751" />
+    <testcase name="showsCreatePasskeyButtonAndCancelButtonInConsentState" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.714" />
+    <testcase name="rpAndUserCardsHaveMergedDescendantsForTalkBack" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.719" />
+    <testcase name="hidesRetryButtonForNonRetryableErrors" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.695" />
+    <testcase name="cancelButtonClickTriggersOnCancelCallback" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="1.610" />
+    <testcase name="confirmButtonClickTriggersOnConfirmCallback" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="1.587" />
+    <testcase name="showsProgressIndicatorInProcessingState" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.738" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.TransportSettingsDuringCeremonyTest" tests="2" failures="0" errors="0" skipped="0" time="3.253" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="registrationConsentOpensTransportSettingsWithoutConfirmingOrCancelling" classname="com.chimali.fido2.presentation.ui.TransportSettingsDuringCeremonyTest" time="1.620" />
+    <testcase name="authenticationConsentOpensTransportSettingsWithoutConfirmingOrCancelling" classname="com.chimali.fido2.presentation.ui.TransportSettingsDuringCeremonyTest" time="1.633" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest" tests="2" failures="0" errors="0" skipped="0" time="0.033" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="cleanupRemovesSyntheticAuthenticationNotificationFromAndroidManager" classname="com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest" time="0.022" />
+    <testcase name="authenticationNotificationUsesRedactedPublicVersion" classname="com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest" time="0.011" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.service.FidoBleLifecycleDeviceTest" tests="4" failures="0" errors="0" skipped="0" time="0.366" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="serviceIsPrivateAndDeclaresConnectedDeviceForegroundType" classname="com.chimali.fido2.service.FidoBleLifecycleDeviceTest" time="0.011" />
+    <testcase name="repeatedStartKeepsForegroundNotificationAndStopCleansTransport" classname="com.chimali.fido2.service.FidoBleLifecycleDeviceTest" time="0.296" />
+    <testcase name="retryAfterFailedStartupConnectsAgainAndRestoresForegroundNotification" classname="com.chimali.fido2.service.FidoBleLifecycleDeviceTest" time="0.034" />
+    <testcase name="actionlessServiceStartReactivatesSelectedTransportForStickyRecovery" classname="com.chimali.fido2.service.FidoBleLifecycleDeviceTest" time="0.025" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.util.performance.EmpiricalCalibrationDeviceTest" tests="1" failures="0" errors="0" skipped="1" time="0.005" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="collectOneIndependentStatisticalHoldoutSession" classname="com.chimali.fido2.util.performance.EmpiricalCalibrationDeviceTest" time="0.005">
+      <skipped>org.junit.AssumptionViolatedException: Start Perfetto with com.chimali.fido2.test in atrace_apps
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.util.performance.EmpiricalCalibrationDeviceTest$collectOneIndependentStatisticalHoldoutSession$1.invokeSuspend(EmpiricalCalibrationDeviceTest.kt:31)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.util.performance.EmpiricalCalibrationDeviceTest.collectOneIndependentStatisticalHoldoutSession(EmpiricalCalibrationDeviceTest.kt:26)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+</skipped>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.util.performance.FilteredMeasurementPilotDeviceTest" tests="1" failures="0" errors="0" skipped="1" time="0.004" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="collectOnePilotSession" classname="com.chimali.fido2.util.performance.FilteredMeasurementPilotDeviceTest" time="0.004">
+      <skipped>org.junit.AssumptionViolatedException: Android Q and enabled tracing required
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.util.performance.FilteredMeasurementPilotDeviceTest$collectOnePilotSession$1.invokeSuspend(FilteredMeasurementPilotDeviceTest.kt:25)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.util.performance.FilteredMeasurementPilotDeviceTest.collectOnePilotSession(FilteredMeasurementPilotDeviceTest.kt:24)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+</skipped>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.util.performance.LowerOverheadControlExplorationDeviceTest" tests="1" failures="1" errors="0" skipped="0" time="0.005" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="collectMatchedControls" classname="com.chimali.fido2.util.performance.LowerOverheadControlExplorationDeviceTest" time="0.005">
+      <failure>java.lang.IllegalStateException: Android Q and enabled tracing required
+	at com.chimali.fido2.util.performance.LowerOverheadControlExplorationDeviceTest$collectMatchedControls$1.invokeSuspend(LowerOverheadControlExplorationDeviceTest.kt:28)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.util.performance.LowerOverheadControlExplorationDeviceTest.collectMatchedControls(LowerOverheadControlExplorationDeviceTest.kt:27)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.util.performance.PerformanceTraceDeviceTest" tests="1" failures="0" errors="0" skipped="1" time="0.005" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="syntheticLookupEmitsAndPairsAndroidTraceLifecycleWhenTracingIsEnabled" classname="com.chimali.fido2.util.performance.PerformanceTraceDeviceTest" time="0.005">
+      <skipped>org.junit.AssumptionViolatedException: Start Perfetto with this test app in atrace_apps
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.util.performance.PerformanceTraceDeviceTest$syntheticLookupEmitsAndPairsAndroidTraceLifecycleWhenTracingIsEnabled$1.invokeSuspend(PerformanceTraceDeviceTest.kt:26)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.util.performance.PerformanceTraceDeviceTest.syntheticLookupEmitsAndPairsAndroidTraceLifecycleWhenTracingIsEnabled(PerformanceTraceDeviceTest.kt:21)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+</skipped>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.util.performance.TraceOverheadExplorationDeviceTest" tests="1" failures="0" errors="0" skipped="1" time="0.005" timestamp="2026-12-13T20:56:29" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="collectMatchedControls" classname="com.chimali.fido2.util.performance.TraceOverheadExplorationDeviceTest" time="0.005">
+      <skipped>org.junit.AssumptionViolatedException: Android Q and enabled tracing required
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.chimali.fido2.util.performance.TraceOverheadExplorationDeviceTest$collectMatchedControls$1.invokeSuspend(TraceOverheadExplorationDeviceTest.kt:25)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.util.performance.TraceOverheadExplorationDeviceTest.collectMatchedControls(TraceOverheadExplorationDeviceTest.kt:24)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+</skipped>
+    </testcase>
+  </testsuite>
+</testsuites>
