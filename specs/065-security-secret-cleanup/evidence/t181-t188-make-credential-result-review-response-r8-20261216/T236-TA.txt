@@ -1,0 +1,9 @@
+T236 | T. A. | Independent security reviewer | 2026-12-16
+I authored earlier reassessments, neither the original T188 response nor this remediation. Eligibility relies on owner attestation across sessions.
+USAGE-U-FIDO-MAKE-CREDENTIAL-RESULT-OWNER-001
+Commit 266def6be7a1f282a2e6343c93b9c1fbfc8b1982
+Tree a2369b7443c6e3cc43c2e6e26d56372637eec62b
+ZIP 353b48335995e8025d869487d69ca0a3d3f54cf0bfe477890b06faaa1deea713
+T181 | Accepted with limitations | MakeCredentialResultOwnershipTest verifies original credential text and ID bytes, client challenge and origin, authenticator arrays and identical exception on synthetic copy failure.
+T188 | Accepted with limitations | RegistrationPromptViewModel calls the guarded copy before handoff. Result cleanup complements staged-copy rollback. No combined execution demonstrated.
+Both | 13 hashes, 7 Git snapshots, retained host XML 2 passed. Partial-copy tests reviewed as source only. No clean build, real allocation failure, populated statement buffers, all credential fields, transport completion, device, physical erasure, release or task approval. Preserve prior decisions. No further evidence for these bounded decisions.

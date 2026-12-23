@@ -1,0 +1,11 @@
+T237 | T. A. | Independent security reviewer | 2026-12-16
+Both rows: I authored neither this implementation nor the original T188 response. Eligibility relies on owner-confirmed cross-session independence.
+Commit 5e507937a283201fee633315f16d2c404b560532
+Tree 0fc587b4a1ce6de7786d2c006e65fd9486d57307
+Parent b4833602b5d07acc32c54354382514eb3eba4432
+ZIP 4abb16247e6c499972dc8025fdba922e33b8297025fcb148f98c7fe29650b88d
+T181 | U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001 | Accepted with limitations
+CredentialOwnership and CredentialRepositoryImplTest: throwing admission clears the candidate and preserves exception identity. Rejection and cancellation clear four text owners, credential ID bytes and five row arrays.
+T188 | USAGE-U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001 | Accepted with limitations
+CredentialRepositoryReadOperations and CredentialManagementViewModel: transfer follows normal emit return. Guarded admission and finally blocks cover failed transfer. Collector rejection checks type and message. Cancellation checks identity.
+Both: 14 hashes, four sources, patch and three retained XML reports, 94 passed. Synthetic JVM in dirty checkout. Owner references retained, no exhaustive array identity proof. Cancellation inside collector only. No clean-run, device, heap, provider/native/OS, physical erasure, production, release, integration, publication, promotion or task approval. No carry-forward or T207 decision.
