@@ -1,0 +1,28 @@
+# Selected records only. Paths relative to evidence/. Original packet instructions may reference omitted files.
+# Excludes workspace patches, raw device identifiers, APKs and full logs. No new execution or review disposition.
+3af2ae7f8f569f5fd50df635cd95b5c39e45769782872166b0d4fb9546a0b8da  t181-user-consent-repository-api-followup-8c8dddd-20261218/candidate.json
+68c93c66623e1067de46aeeebabd68ae2d38e95ecd1a3e349e06420fcdb473b2  t181-user-consent-repository-api-followup-8c8dddd-20261218/README.md
+985237894d220b557f3a47e44ed8655ca71793876223234e1d8211818baffa83  t181-user-consent-repository-api-followup-8c8dddd-20261218/source-bindings.csv
+301aa95ad7d70ff90cb3b0ca2c198f91bf4d132e47d2861143c40ece2bdcf98f  t181-user-consent-repository-api-followup-8c8dddd-20261218/test-result.xml
+9e2cb9d6c149372167bc8e2578729e29549a0c2e379e91991b2842ad5f19d731  t181-user-consent-repository-api-source-followup-099d315-20261218/candidate.json
+aa0475b73907fa6a8268cd26a49adac2668384924bed113a74c20e2d36eca5a0  t181-user-consent-repository-api-source-followup-099d315-20261218/README.md
+dc4535bbc89cfbb0c18b7293e587a2e5f16910c083184ef8ac85adebe7e28326  t181-user-consent-repository-api-source-followup-099d315-20261218/source-bindings.csv
+42f91f893f551698d9e7394c564a316810964b54dd240634b45b9dc681cf418e  t188-ble-discovery-peer-897239a-20261218/advertiser-motorola-api33.txt
+c66aff617146293c0447a3069d24a240a7108938f375e9216d3606cff87353af  t188-ble-discovery-peer-897239a-20261218/attempt-history.md
+bbbffe7a4fb98907e7adb8f1b7dd93f3968b5337380fb35a93435f1a0f917000  t188-ble-discovery-peer-897239a-20261218/candidate.json
+cc123c8f492d6aac3b84c1ce9701866a5dfa2ec5824a4c1617fc2534d0dea05e  t188-ble-discovery-peer-897239a-20261218/README.md
+a968da63a8e1f862b1e33a13196f09858015e5cef99915128f0c778bb295f7e5  t188-ble-discovery-peer-897239a-20261218/scanner-nokia-api31.txt
+2419c2e24ec8bff29d32105953893a84c84917f936dcf16ae6b18c90c883ecaf  t188-ble-discovery-peer-897239a-20261218/source-bindings.csv
+74dee85fc6846d347d9576a0dade44c281fbf42068e6d346f4d35bf31e8fc1ae  t188-reconnect-04afa4c-20261218/apk-provenance-summary.md
+3fd0633bb4d00ea86c19a667673ab618df58bde38a35b923d58c371eb0ed280c  t188-reconnect-04afa4c-20261218/attempt-history.md
+79377eef5933a511d2d2edcc90c74cb02b683e05b58bcac3e10e63700ba6eb6e  t188-reconnect-04afa4c-20261218/candidate.json
+407f4f24037d699fdace985494d4f031aed10a641a4df4e9146db8c58305f696  t188-reconnect-04afa4c-20261218/peer-motorola-api33.txt
+3fd6925cb7886d861309ea97095e7595bce515329303e797777b6f9e2a268048  t188-reconnect-04afa4c-20261218/README.md
+a6f3e738af9f452b69a13851360d52ee9708f93e3fcc3d5e9da65888136dad34  t188-reconnect-04afa4c-20261218/scanner-nokia-api31.txt
+9593d8a17f10921e9fbb2f9e205da0326cbd419d2ea9c4abbfefff6678e96337  t188-reconnect-04afa4c-20261218/source-bindings.csv
+f7da03630149a28b4b21fd0950eda669aec0b3b404a65ddf5b75642a22ed19b6  t188-reconnect-0b13944-20261218/peer-motorola-api33.txt
+1ac698a4388786483cb3a727188b0accb1edf504863462c96bf92d679026d0a0  t188-reconnect-0b13944-20261218/README.md
+39264541a2295869a6389ca851d63dd9df6f16e4afa006b860b17fc3e24ca322  t188-reconnect-0b13944-20261218/scanner-nokia-api31.txt
+51a04b8790bda4098bebdbaffddd3c4b2867a52ebf9d79b97c4da2bacf8fa770  t188-reconnect-0b13944-20261218/source-bindings.csv
+960e575bed7bd81f8f2cca437e9c530e7517957ed9d43853af3ba9528ddb7294  t188-startup-log-proguard-followup-8c8dddd-20261218/r8-retention-excerpt.txt
+af8a01eb0c67e9904236607104c6560cd2f2ab3bc3c55da16621598c23a1db78  t188-startup-log-proguard-followup-8c8dddd-20261218/source-bindings.csv

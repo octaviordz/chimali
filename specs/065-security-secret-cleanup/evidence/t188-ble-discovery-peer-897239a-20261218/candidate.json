@@ -1,0 +1,22 @@
+{
+  "register": "T188",
+  "row_id": "USAGE-U-FIDO-BLE-DISCOVERY-TEST-STATE-001",
+  "commit": "897239ae0506e24270d73831433656299e7b2a46",
+  "tree": "9a963dd28b52e6f5d1ca1aad656bb681686474c1",
+  "parent": "195fbf758018774aa666f191879e8d61d6b97a9d",
+  "source_path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleAdvertiserDiscoveryDeviceTest.kt",
+  "source_blob": "3a1dbc54f1e1d1fbc67061435b17136ada1eeaa3",
+  "test_peer_source_path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleDiscoveryPeerDeviceTest.kt",
+  "test_peer_source_blob": "9a453353b3b8e19f97bec09568b5c3da55e43d49",
+  "apk_sha256": "402885cc84396976ad224e23d48df85b5e6acffe09cfc27f65278b0ec889a3c5",
+  "apk_bytes": 163336396,
+  "device_roles": {
+    "advertiser": "Motorola Moto G Stylus 5G (2022), Android 13/API 33",
+    "scanner": "Nokia 5.4, Android 12/API 31"
+  },
+  "final_results": {
+    "advertiser_test": "1 passed, 0 failed, 0 errors, 0 skipped",
+    "scanner_test": "1 passed, 0 failed, 0 errors, 0 skipped"
+  },
+  "overall_disposition": "Pending independent T188 row review"
+}

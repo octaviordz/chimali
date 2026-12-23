@@ -1,0 +1,26 @@
+{
+  "register": "T188",
+  "row_id": "USAGE-U-FIDO-BLE-RECONNECT-STRESS-DEVICE-TEST-OWNER-001",
+  "commit": "04afa4ca0975e0b218744989d800b4b2d386498a",
+  "tree": "072af7bc4a921aa6e0df1a59bbb48a2b6781f1c2",
+  "parent": "993bed845622831f87957235aec2cec60060f92e",
+  "predecessor_commit": "993bed845622831f87957235aec2cec60060f92e",
+  "predecessor_tree": "b2461cc45a662ac767e3ea98d977095cbcab81fc",
+  "apk_sha256": "bc895b6997c82cafa656dd7ccebeb6ddda310353c5ecb04dda934e9ff04f7549",
+  "apk_bytes": 163352780,
+  "devices": {
+    "peer": "Motorola Moto G Stylus 5G (2022), Android 13/API 33",
+    "scanner": "Nokia 5.4, Android 12/API 31"
+  },
+  "peer_test": "FidoBleReconnectPeerDeviceTest#servesFidoGattForReconnectStressWhenExplicitlyEnabled",
+  "stress_test": "FidoBleReconnectStressDeviceTest#remoteFidoGattServiceSupportsFiftyDiscoverDisconnectReconnectCycles",
+  "final_results": {
+    "peer": "1 passed, 0 failed, 0 skipped",
+    "peer_server_callbacks": "1 accepted connection, 1 successful disconnect callback",
+    "stress": "1 passed, 0 failed, 0 skipped",
+    "client_asserted_cycles": 50,
+    "server_callback_count_reconciled_to_client_cycles": false
+  },
+  "scope": "Physical BLE scan, GATT connection, FIDO UUID service discovery and client-side disconnect assertions across 50 successive cycles with a synthetic test peer; the peer recorded only one connection/disconnection callback pair, so server-side confirmation of all client cycles is not established",
+  "overall_disposition": "Pending independent T188 row review"
+}

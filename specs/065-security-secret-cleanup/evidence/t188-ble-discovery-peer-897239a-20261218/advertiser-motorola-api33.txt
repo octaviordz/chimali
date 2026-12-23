@@ -1,0 +1,8 @@
+
+com.chimali.fido2.data.transport.FidoBleDiscoveryPeerDeviceTest:.
+
+Time: 20.14
+
+OK (1 test)
+
+

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.repository.UserConsentRepositoryImplTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-18T09:16:42.655Z" hostname="LOQ15IRX10-3" time="1.656">
+  <properties/>
+  <testcase name="all consent query does not silently cap results at the presentation default()" classname="com.chimali.fido2.data.repository.UserConsentRepositoryImplTest" time="1.199"/>
+  <testcase name="SQLDelight consent persistence query and RP deletion work end to end()" classname="com.chimali.fido2.data.repository.UserConsentRepositoryImplTest" time="0.23"/>
+  <testcase name="failed consent persistence leaves the borrowed input owner with its caller()" classname="com.chimali.fido2.data.repository.UserConsentRepositoryImplTest" time="0.024"/>
+  <testcase name="record and delete delegate to persistent DAO()" classname="com.chimali.fido2.data.repository.UserConsentRepositoryImplTest" time="0.025"/>
+  <testcase name="recent consent rows are projected to domain records and RP byte owners are erased()" classname="com.chimali.fido2.data.repository.UserConsentRepositoryImplTest" time="0.008"/>
+  <testcase name="consent query and deletion propagate cancellation()" classname="com.chimali.fido2.data.repository.UserConsentRepositoryImplTest" time="0.009"/>
+  <testcase name="malformed UTF-8 fails projection and erases every DAO-owned RP buffer()" classname="com.chimali.fido2.data.repository.UserConsentRepositoryImplTest" time="0.005"/>
+  <testcase name="later row projection failure erases earlier DAO buffers and rejects partial batch()" classname="com.chimali.fido2.data.repository.UserConsentRepositoryImplTest" time="0.131"/>
+  <testcase name="query emissions transfer independent caller-owned consent records()" classname="com.chimali.fido2.data.repository.UserConsentRepositoryImplTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

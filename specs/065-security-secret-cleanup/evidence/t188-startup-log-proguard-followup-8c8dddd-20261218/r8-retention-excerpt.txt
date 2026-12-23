@@ -1,0 +1,15 @@
+Candidate: 8c8dddd564f032ef61031989234a6e0c58d6c09c
+Variant: diagnosticRelease (R8 enabled; diagnostic-only signing/configuration)
+
+Source rule from candidate-source/app/proguard-rules.pro:
+-keep class com.chimali.MainActivityKt {
+    public static void logDeniedStartupPermissions(java.util.Map, kotlin.jvm.functions.Function2);
+}
+
+Relevant line from R8 mapping.txt:
+com.chimali.MainActivityKt -> com.chimali.MainActivityKt:
+    7:12:void logDeniedStartupPermissions(java.util.Map,kotlin.jvm.functions.Function2):96:96 -> logDeniedStartupPermissions
+
+The method name is retained by this diagnostic R8 run. The test output separately demonstrates that the method emitted the fixed warning to Android Logcat and did not emit the synthetic permission marker in the captured segment.
+
+Full local output fingerprints are in apk-provenance.txt. The full mapping and usage files are not copied into this packet.
