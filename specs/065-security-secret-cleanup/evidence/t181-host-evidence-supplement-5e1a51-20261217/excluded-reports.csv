@@ -1,0 +1,2 @@
+﻿report,tests,failures,errors,skipped,sha256,reason
+TEST-com.chimali.fido2.data.database.CredentialAuditSchemaTest.xml,1,0,0,0,70ba1e89fcafc28f9918308418569b2bfe2636023a4a1d4c6e5245f104686bf2,The schema audit-time test does not assert the T181 schema row’s persistence/deletion or secret-row cleanup claim; retained only for complete run accounting.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandlerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-17T12:49:32.659Z" hostname="LOQ15IRX10-3" time="1.165">
+  <properties/>
+  <testcase name="cancellation propagates from the repository()" classname="com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandlerTest" time="0.348"/>
+  <testcase name="success and repository failure map to CTAP status bytes()" classname="com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandlerTest" time="0.012"/>
+  <system-out><![CDATA[Debug: Handling authenticatorReset
+Debug: Handling authenticatorReset
+Debug: Handling authenticatorReset
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

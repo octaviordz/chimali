@@ -1,0 +1,14 @@
+{
+  "candidate_commit": "5e1a51dcc3f596cfb893f6177d5b914079ed129f",
+  "candidate_tree": "74bd66f8195204095968b0484127be29b6643e24",
+  "worktree_dirty": true,
+  "unrelated_or_additional_worktree_paths": 332,
+  "relevant_source_and_build_inputs_match_candidate_commit": true,
+  "test_task": ":feature:fido2:testAndroidHostTest",
+  "host_tests_total": 18,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "device_run": false,
+  "claim_boundary": "host test evidence only; decisions remain reviewer-dependent"
+}

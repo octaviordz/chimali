@@ -1,0 +1,74 @@
+[
+  {
+    "review_item_id": "U-FIDO-CTAP-RESPONSE-BUILDER-OWNER-001",
+    "role": "owner_source",
+    "repo_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2ResponseBuilder.kt",
+    "git_blob": "dbfdf9dc2e4e2174641a833eace8974486ceca01",
+    "worktree_blob": "dbfdf9dc2e4e2174641a833eace8974486ceca01",
+    "sha256": "364da6844113f16661373b0ec64db0b406ceec47b07299af8e1e52d6d215632f"
+  },
+  {
+    "review_item_id": "U-FIDO-CTAP-RESPONSE-BUILDER-OWNER-001",
+    "role": "test_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2ProtocolTest.kt",
+    "git_blob": "b9c63b6e463df7923b01e6b8d568a434f1165eeb",
+    "worktree_blob": "b9c63b6e463df7923b01e6b8d568a434f1165eeb",
+    "sha256": "46e52cdc74c77fa4b9a8903996a4ea72e0e0fb44738d68e172cfe3019c610048"
+  },
+  {
+    "review_item_id": "U-FIDO-TEST-CREDENTIAL-ID-BUFFER-CLEANUP-001",
+    "role": "owner_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/TestCredentialIds.kt",
+    "git_blob": "39e1353f8348369cb07a3336b5d179b3dd24704d",
+    "worktree_blob": "39e1353f8348369cb07a3336b5d179b3dd24704d",
+    "sha256": "ad074a34e5096e68e70118eda5617c46d12edb2dce27319fb260694e8b19562f"
+  },
+  {
+    "review_item_id": "U-FIDO-TEST-CREDENTIAL-ID-BUFFER-CLEANUP-001",
+    "role": "test_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/TestCredentialIdsOwnershipTest.kt",
+    "git_blob": "1484ce9d43d478c63939941551a68f548633edbf",
+    "worktree_blob": "1484ce9d43d478c63939941551a68f548633edbf",
+    "sha256": "93bcd4c110614a7b1e6db7e32ba2b506d141803c81319dc4a724e843dc898158"
+  },
+  {
+    "review_item_id": "U-FIDO-LOG-DIRECTORY-CONTRACT-OWNER-001",
+    "role": "owner_source",
+    "repo_path": "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/util/logging/LogDirectoryProvider.kt",
+    "git_blob": "8f4ed8d627b7c8557ceac518a76112524c5e414a",
+    "worktree_blob": "8f4ed8d627b7c8557ceac518a76112524c5e414a",
+    "sha256": "ad49c7a925685b6d4f699ba8099b7f2cf68cb967c8a78b808c9615a5e155beee"
+  },
+  {
+    "review_item_id": "U-FIDO-LOG-DIRECTORY-CONTRACT-OWNER-001",
+    "role": "implementation_source",
+    "repo_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/logging/LocalCrashReportingLogWriter.kt",
+    "git_blob": "8d25043ffa3a0a3ab982193317819ea8a558dbef",
+    "worktree_blob": "8d25043ffa3a0a3ab982193317819ea8a558dbef",
+    "sha256": "ac8bb158f7ade974f93937006a50b839830be530e11a0ef8b547af3e43c32036"
+  },
+  {
+    "review_item_id": "U-FIDO-LOG-DIRECTORY-CONTRACT-OWNER-001",
+    "role": "test_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/logging/LocalCrashReportingLogWriterTest.kt",
+    "git_blob": "bb5b18170c0da93f01ead8724164926e1b0e04f2",
+    "worktree_blob": "bb5b18170c0da93f01ead8724164926e1b0e04f2",
+    "sha256": "19c839d71d5d8718c8ce249222e2b7dc1c768e3a811a49901864b8566ac88df9"
+  },
+  {
+    "review_item_id": "U-FIDO-MLDSA-CROSS-ENGINE-RESOURCE-001",
+    "role": "fixture_source",
+    "repo_path": "feature/fido2/src/androidHostTest/resources/hdk/mldsa65-cross-engine-v1.json",
+    "git_blob": "d55f330d340a8d8b3605458d87739a5e54335ef5",
+    "worktree_blob": "d55f330d340a8d8b3605458d87739a5e54335ef5",
+    "sha256": "0c9b0a202ac28f0253abacbeedcabcabd54fc264d907e0f3d89ccef8354ae044"
+  },
+  {
+    "review_item_id": "U-FIDO-MLDSA-CROSS-ENGINE-RESOURCE-001",
+    "role": "test_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PostQuantumCryptoTest.kt",
+    "git_blob": "b50559cc42e0c7bb42899021fdd62da1f48a269d",
+    "worktree_blob": "b50559cc42e0c7bb42899021fdd62da1f48a269d",
+    "sha256": "a4ecb3d50037bd81babe4b7ea2f517facf92a30088a35a2f53c0d77230c2d4ff"
+  }
+]

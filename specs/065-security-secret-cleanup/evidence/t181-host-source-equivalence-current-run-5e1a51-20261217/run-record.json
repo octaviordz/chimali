@@ -1,0 +1,88 @@
+{
+  "candidate_commit": "5e1a51dcc3f596cfb893f6177d5b914079ed129f",
+  "candidate_tree": "74bd66f8195204095968b0484127be29b6643e24",
+  "capture_id": "t181-host-source-equivalence-current-run-5e1a51-20261217",
+  "run_id": null,
+  "run_id_note": "Local Gradle run; no external CI identifier. Correlate with console digest and JUnit report timestamps/hashes.",
+  "started_utc": "2026-12-17T13:32:18.9145016Z",
+  "task": ":feature:fido2:testAndroidHostTest",
+  "filters": [
+    "com.chimali.fido2.data.repository.Fido2RepositoryImplFlowOwnershipTest",
+    "com.chimali.fido2.data.database.DatabaseSchemaTest",
+    "com.chimali.fido2.domain.service.impl.Fido2ServiceImplCredentialFlowOwnershipTest"
+  ],
+  "flags": [
+    "--offline",
+    "--no-daemon",
+    "--rerun-tasks",
+    "--console=plain"
+  ],
+  "gradle_version": "9.6.0 (wrapper distribution)",
+  "result": "BUILD SUCCESSFUL; 56 actionable tasks executed",
+  "worktree": "Dirty with unrelated changes. All 14 selected source files and all tracked Gradle/wrapper configuration snapshots match candidate Git blobs and working-tree bytes; no clean-checkout claim.",
+  "scope": "Android host/JVM tests only; no device or release variant.",
+  "reports": [
+    {
+      "report": "reports/TEST-com.chimali.fido2.data.repository.Fido2RepositoryImplFlowOwnershipTest.xml",
+      "sha256": "5372d1186ef4311129e9eea0c05fe8d4f3c902b1fd44db259b03845743a21c3c",
+      "row_ids": [
+        "USAGE-U-FIDO-LEGACY-REPOSITORY-API-OWNER-001"
+      ],
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "timestamp": "2026-12-17T13:33:31.413Z",
+      "tests": [
+        "an empty delegated flow remains empty()",
+        "legacy repository transfers the emitted owner and propagates collector cancellation()",
+        "legacy repository returns the delegated flow instance unchanged()"
+      ]
+    },
+    {
+      "report": "reports/TEST-com.chimali.fido2.data.database.DatabaseSchemaTest.xml",
+      "sha256": "17cb18793fd068f4616aab01dfe986b2ba6c177979528b82890ca8b414392da1",
+      "row_ids": [
+        "U-FIDO-DB-SCHEMA-001"
+      ],
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "timestamp": "2026-12-17T13:33:31.222Z",
+      "tests": [
+        "deleting relying party cascades its consent rows()",
+        "truncate all removes every persisted table including paired devices()",
+        "schema creates expected tables sensitive blob columns indexes and views()"
+      ]
+    },
+    {
+      "report": "reports/TEST-com.chimali.fido2.domain.service.impl.Fido2ServiceImplCredentialFlowOwnershipTest.xml",
+      "sha256": "e242df2036400af1d70ab805c9043562f15964c28e103c762403d2eea4faedbf",
+      "row_ids": [
+        "USAGE-U-FIDO-LEGACY-SERVICE-API-OWNER-001"
+      ],
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "timestamp": "2026-12-17T13:33:32.486Z",
+      "tests": [
+        "legacy adapters transfer emitted owner and propagate collector cancellation()"
+      ]
+    }
+  ],
+  "gradle_console_sha256": "d7ebd59a3c46a751272055ffb6593512a1b31cb1c670ad63bd379271215786a2",
+  "limitations": [
+    "Repository ownership tests use synthetic host/JVM flows and do not prove every production consumer clears transferred owners.",
+    "Database schema tests use host/JDBC/in-memory SQLite; no Android SQLite driver, migration runtime, WAL/page/durable-media erase claim.",
+    "No heap/native/provider/OS/IME/Compose renderer erasure or byte-level zeroization claim.",
+    "No production R8/signing, device/OEM behavior, hosted integration, release readiness, or task closure."
+  ]
+}

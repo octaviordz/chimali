@@ -1,0 +1,122 @@
+[
+  {
+    "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/database/DatabaseSchemaTest.kt",
+    "row_ids": [
+      "U-FIDO-DB-SCHEMA-001"
+    ],
+    "git_blob": "c0f02bbf722a77803c74b5a2410758063e640e0d",
+    "sha256": "ee1308361957abafe9ef482acc2fc6d9d2c18fcf671650e42133e9ef12939ac6",
+    "snapshot": "candidate-source/00-DatabaseSchemaTest.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/Fido2RepositoryImplFlowOwnershipTest.kt",
+    "row_ids": [
+      "USAGE-U-FIDO-LEGACY-REPOSITORY-API-OWNER-001"
+    ],
+    "git_blob": "c64c4b3d7a3f68edd393149d94f6a7b2534a2ba0",
+    "sha256": "da694d0a86157174d2774fbf4abfb3cc2cb37fa6e29d7cd509d1f42345f5d35a",
+    "snapshot": "candidate-source/01-Fido2RepositoryImplFlowOwnershipTest.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/Fido2ServiceImplCredentialFlowOwnershipTest.kt",
+    "row_ids": [
+      "USAGE-U-FIDO-LEGACY-SERVICE-API-OWNER-001"
+    ],
+    "git_blob": "be1309ae1b24ebd7bb53dcaeae7d3a4aacd8a78d",
+    "sha256": "95fe7da698411fa803ddd7df46f0aa31e1b6f61aa9b987da6b68366ceb1c90e2",
+    "snapshot": "candidate-source/02-Fido2ServiceImplCredentialFlowOwnershipTest.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/RelyingPartyDao.kt",
+    "row_ids": [
+      "U-FIDO-DB-SCHEMA-001"
+    ],
+    "git_blob": "e2568bf6398243b5a870563e1989a0df3bf0b486",
+    "sha256": "ccea72f52f4ca05fc3e18ee38c8d4afbbc8de0d9bb7d51e80471eebfa0529152",
+    "snapshot": "candidate-source/03-RelyingPartyDao.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImpl.kt",
+    "row_ids": [
+      "USAGE-U-FIDO-LEGACY-REPOSITORY-API-OWNER-001",
+      "U-FIDO-DB-SCHEMA-001"
+    ],
+    "git_blob": "bb7a63fe08d66d5f1e8cd8daccc314b4aaeb50c0",
+    "sha256": "789b70cb0e5a6573bdf6cf5fdb14d2af9a76b0b7836502f6b3a4a102fe4a627c",
+    "snapshot": "candidate-source/04-CredentialRepositoryImpl.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/Fido2RepositoryImpl.kt",
+    "row_ids": [
+      "USAGE-U-FIDO-LEGACY-REPOSITORY-API-OWNER-001",
+      "USAGE-U-FIDO-LEGACY-SERVICE-API-OWNER-001"
+    ],
+    "git_blob": "1ddc02e393364f83293b07d396f382346b572968",
+    "sha256": "7401eeaea42159d7eb0f06a4f33d2ba4b73fcabacaa061804120cac550c75f94",
+    "snapshot": "candidate-source/05-Fido2RepositoryImpl.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PasskeyCredential.kt",
+    "row_ids": [
+      "USAGE-U-FIDO-LEGACY-REPOSITORY-API-OWNER-001"
+    ],
+    "git_blob": "41fc8920a7d84074e885117942133846596065ef",
+    "sha256": "c8cf4143c5dd1a97a81af05128f6ca791b648759a58eeddde218fe19f1bb94e2",
+    "snapshot": "candidate-source/06-PasskeyCredential.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/repository/CredentialRepository.kt",
+    "row_ids": [
+      "USAGE-U-FIDO-LEGACY-REPOSITORY-API-OWNER-001"
+    ],
+    "git_blob": "c70de6388d01298771f77de6dcb2a323f9c31ae8",
+    "sha256": "b677c6952929a495ba91f514f76e0248f27c769485d149be53cbfac6109d3e73",
+    "snapshot": "candidate-source/07-CredentialRepository.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/repository/Fido2Repository.kt",
+    "row_ids": [
+      "USAGE-U-FIDO-LEGACY-REPOSITORY-API-OWNER-001",
+      "USAGE-U-FIDO-LEGACY-SERVICE-API-OWNER-001"
+    ],
+    "git_blob": "4facdb0a4d62e0f1f43da7c93f23310123146c7b",
+    "sha256": "e8027f93c19e5518f1cffd13d3fdc498b56a34304bcb5bc22b00b39057b97286",
+    "snapshot": "candidate-source/08-Fido2Repository.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/Fido2Service.kt",
+    "row_ids": [
+      "USAGE-U-FIDO-LEGACY-SERVICE-API-OWNER-001"
+    ],
+    "git_blob": "b9d91cc953be34496abc952bab7874cc5b2d9055",
+    "sha256": "6dbcd1c82b2a650a88b80ad8dc4f63d835f52ae514b1b199974fd11445cfef54",
+    "snapshot": "candidate-source/09-Fido2Service.kt"
+  },
+  {
+    "path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/impl/Fido2ServiceImpl.kt",
+    "row_ids": [
+      "USAGE-U-FIDO-LEGACY-SERVICE-API-OWNER-001"
+    ],
+    "git_blob": "a7fd193997f4dead2f3cb65a9a48239a58c065cc",
+    "sha256": "ffee49e5eea6f497ba834c0d783836e20ef0dd9b1adb95b0972275dfeb9a368d",
+    "snapshot": "candidate-source/10-Fido2ServiceImpl.kt"
+  },
+  {
+    "path": "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/data/database/Fido2DatabaseCleanup.kt",
+    "row_ids": [
+      "U-FIDO-DB-SCHEMA-001"
+    ],
+    "git_blob": "be6c947bfd4456892e6868fe4c52f8af66a1c0dd",
+    "sha256": "c37d9b3f2c9f85afaa83dde388b5810fc3af6b4a25ba98e3b2040d990e65f4fe",
+    "snapshot": "candidate-source/11-Fido2DatabaseCleanup.kt"
+  },
+  {
+    "path": "feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/Fido2Database.sq",
+    "row_ids": [
+      "U-FIDO-DB-SCHEMA-001"
+    ],
+    "git_blob": "e45f89ea52375ddb53665cd01af0e46f4f4e0e8e",
+    "sha256": "dad757e894683e3a3c553275ac979100fc5c59aaf60563730d9f43bd50955e46",
+    "snapshot": "candidate-source/12-Fido2Database.sq"
+  }
+]

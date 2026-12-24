@@ -1,0 +1,39 @@
+# Selected T181 host evidence for 5e1a51dcc3f596cfb893f6177d5b914079ed129f
+# Paths are relative to evidence/. These are extracts from three historical dirty-worktree runs.
+# The row-evidence and evidence-supplement runs share the identical build-input-bindings.json
+# retained under t181-host-evidence-supplement-5e1a51-20261217/.
+# 45 + 18 + 7 executions include one excluded CredentialAuditSchemaTest for accounting only.
+# Repeated test names represent separate runs. No new workload or disposition.
+# Full consoles and copied source trees are omitted. Resolve source via the recorded Git blobs.
+138e799f6ae920463a0be55aac1d09f9cc83ea26b4e198add6dd2c2153fd4879  t181-host-evidence-supplement-5e1a51-20261217/build-input-bindings.json
+bdbfe0822f926181df819634a2e909ee0ca5393a61746495088a208a0c123d38  t181-host-evidence-supplement-5e1a51-20261217/candidate-binding.json
+1ce136b85616263a048ede7b223d68ab7b0298237512541481957f4cdfa1cc8c  t181-host-evidence-supplement-5e1a51-20261217/excluded-reports.csv
+407af0bb04d3bfd9f630845ff06b3167af705f6fbe090278a8311bc5b35f56b8  t181-host-evidence-supplement-5e1a51-20261217/README.md
+31f3f178c7bfcb801d51d121a72bd502bd4eda90234d67ffa7bc12916cc4bfe6  t181-host-evidence-supplement-5e1a51-20261217/reports/TEST-com.chimali.fido2.ctap2.Ctap2ProtocolTest.xml
+25ac77e839731162101eadfb48ca3cca2314b9620b5b56ea1015bbf9c53c1b47  t181-host-evidence-supplement-5e1a51-20261217/reports/TEST-com.chimali.fido2.data.crypto.PostQuantumCryptoTest.xml
+735552bb4fa7a9b08fe2234c9ca96747d2fc3ac793271de8f6f28431c8bc11ed  t181-host-evidence-supplement-5e1a51-20261217/reports/TEST-com.chimali.fido2.testing.TestCredentialIdsOwnershipTest.xml
+d1495cc3d67a387c91a48e657850f8611af225c9acd75cec64741d9d77ebe73c  t181-host-evidence-supplement-5e1a51-20261217/reports/TEST-com.chimali.fido2.util.logging.LocalCrashReportingLogWriterTest$T012WriteContract.xml
+83d71a6da404a00821ab9af92f0eab38d0c5232fccccf866681af74f13316f91  t181-host-evidence-supplement-5e1a51-20261217/reports/TEST-com.chimali.fido2.util.logging.LocalCrashReportingLogWriterTest$T013LogBurstAndRotation.xml
+70ba1e89fcafc28f9918308418569b2bfe2636023a4a1d4c6e5245f104686bf2  t181-host-evidence-supplement-5e1a51-20261217/reports-excluded/TEST-com.chimali.fido2.data.database.CredentialAuditSchemaTest.xml
+1174b0c39a2ded10ce9ace2cb279cf912d7e0de25a3babf4785acc73c908856a  t181-host-evidence-supplement-5e1a51-20261217/row-report-crosswalk.csv
+ec736be36ea9f37bb03f5187a42bd33fc817128e6e32498555089ebc64d5e256  t181-host-evidence-supplement-5e1a51-20261217/RUN.md
+ad0a43e8994b04636c6ab055a8d77d375f1cdd11df16fc1c536ca8805f85cc1f  t181-host-evidence-supplement-5e1a51-20261217/source-bindings.json
+45b5706bbc8d9c82e1c5fb03d0dc858c31dc8b8428641126b97ba5121c5be9f9  t181-host-row-evidence-5e1a51-20261217/candidate-binding.json
+e27e6e2920e6d0f67389a14f9c3d0db4098f5d7508fd9f2b529672f287996b6c  t181-host-row-evidence-5e1a51-20261217/reports/TEST-com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandlerTest.xml
+400eb8bc0c7b5c49817d37ed16e235af98e84836a7833dfb7b7a912e2f52c045  t181-host-row-evidence-5e1a51-20261217/reports/TEST-com.chimali.fido2.data.repository.UserConsentRepositoryImplTest.xml
+759877bf0d3cf51a98c39edb48e2ed008b9dc229a0db6602e1e5c34471adfcf8  t181-host-row-evidence-5e1a51-20261217/reports/TEST-com.chimali.fido2.domain.model.MakeCredentialResultOwnershipTest.xml
+ac2c44637ac5aff897b29fc21fe1d07ce4b8f6e1242008e99fd938f5d9b015cd  t181-host-row-evidence-5e1a51-20261217/reports/TEST-com.chimali.fido2.domain.model.PairedDeviceModelPrivacyTest.xml
+e5cf91dc3c4d9936ccdb494e8487106a83011c0dad43a38dd4527c65e1b7082a  t181-host-row-evidence-5e1a51-20261217/reports/TEST-com.chimali.fido2.domain.service.impl.Fido2ServiceImplCredentialFlowOwnershipTest.xml
+14a41b6949ccc9d4e7790c0f3f79e7edd8da8329366172e50bdad79dac6e0e0d  t181-host-row-evidence-5e1a51-20261217/reports/TEST-com.chimali.fido2.domain.usecase.SearchCredentialsUseCaseOwnershipTest.xml
+70a3bca53e53fd257d5d79b428f8d324118da394a36604c68cb1f269c709290a  t181-host-row-evidence-5e1a51-20261217/reports/TEST-com.chimali.fido2.testing.CapturedDiagnosticsOwnershipTest.xml
+4d4852d3548e3610b735a205017d64de34142d488442edfb6766616f3ba3ce08  t181-host-row-evidence-5e1a51-20261217/reports/TEST-com.chimali.fido2.util.crypto.BouncyCastleLoaderDiagnosticsTest.xml
+9a5fc933198b0e18e8af6d5c072b1974aaf64594dc7fc37ed452d4d8faf02a73  t181-host-row-evidence-5e1a51-20261217/row-report-crosswalk.csv
+3ee183c923db156cac957b0cd0af9291a17e5ea2ace87e7d274ff26f5409828e  t181-host-row-evidence-5e1a51-20261217/RUN.md
+5f84cb52ed2c075dc4fa9a2e682017b5410a5b51def3615a608dbc730b5ebd3b  t181-host-row-evidence-5e1a51-20261217/source-bindings.json
+d74f5d6075ac06cd11b3b9be1fbe61072b7954531d2fe2bbf13360844a0a3879  t181-host-source-equivalence-current-run-5e1a51-20261217/build-input-bindings.json
+f8848a1046caef5761a966284b8d566d00e1ee224973aebba9eede32aba39b94  t181-host-source-equivalence-current-run-5e1a51-20261217/README.md
+17cb18793fd068f4616aab01dfe986b2ba6c177979528b82890ca8b414392da1  t181-host-source-equivalence-current-run-5e1a51-20261217/reports/TEST-com.chimali.fido2.data.database.DatabaseSchemaTest.xml
+5372d1186ef4311129e9eea0c05fe8d4f3c902b1fd44db259b03845743a21c3c  t181-host-source-equivalence-current-run-5e1a51-20261217/reports/TEST-com.chimali.fido2.data.repository.Fido2RepositoryImplFlowOwnershipTest.xml
+e242df2036400af1d70ab805c9043562f15964c28e103c762403d2eea4faedbf  t181-host-source-equivalence-current-run-5e1a51-20261217/reports/TEST-com.chimali.fido2.domain.service.impl.Fido2ServiceImplCredentialFlowOwnershipTest.xml
+09716f61a0beb21dcc3a74da97c3102ed34d64156f3a9d2472eb0b53f7e657c6  t181-host-source-equivalence-current-run-5e1a51-20261217/run-record.json
+f1a95ed60ce4e4e22588669c3c29086eedf294d179a2269a093568cfac1ddcf3  t181-host-source-equivalence-current-run-5e1a51-20261217/source-bindings.json

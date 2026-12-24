@@ -1,0 +1,38 @@
+[
+  {
+    "repo_path": "settings.gradle.kts",
+    "git_blob": "fb32ccfdfb2533e4d4f2f10af5c1240323b01824",
+    "worktree_blob": "fb32ccfdfb2533e4d4f2f10af5c1240323b01824",
+    "sha256": "4a7a9ee96e927179258aad3e1dd9603fc96d37f7dcbd26f14763fd315f290ad7"
+  },
+  {
+    "repo_path": "build.gradle.kts",
+    "git_blob": "e00c0f64579dbafb08116b20d9963ebcd5619647",
+    "worktree_blob": "e00c0f64579dbafb08116b20d9963ebcd5619647",
+    "sha256": "ca8cd59117dae61a67bbd6e1a1a443e94d056536996b309217573fd59e071655"
+  },
+  {
+    "repo_path": "feature/fido2/build.gradle.kts",
+    "git_blob": "0fdcf52fcd380bcbe7033ee323ad4c60dbf168ab",
+    "worktree_blob": "0fdcf52fcd380bcbe7033ee323ad4c60dbf168ab",
+    "sha256": "4ae8e19d1b8e9d38dff81a134660513700d4d892502ebc216ef9ca26a7245eef"
+  },
+  {
+    "repo_path": "gradle/gradle-daemon-jvm.properties",
+    "git_blob": "500e90918c481dd6ad35dc038bb9fe54e3c08f3d",
+    "worktree_blob": "500e90918c481dd6ad35dc038bb9fe54e3c08f3d",
+    "sha256": "79e740c9425ee46476ae432a61894c8be526c9062cadeea02949b57ee6690d3b"
+  },
+  {
+    "repo_path": "gradle/wrapper/gradle-wrapper.properties",
+    "git_blob": "7e7d24f6f29f0b86e10a92b8660106d628b9c3aa",
+    "worktree_blob": "7e7d24f6f29f0b86e10a92b8660106d628b9c3aa",
+    "sha256": "10af740d6d50f4c4294ae3e3c2e593dbf9b5a03bf25ed0a955155ade7a1bc387"
+  },
+  {
+    "repo_path": "gradle/libs.versions.toml",
+    "git_blob": "10240d8a1186a85ab936786bbc5149a1d6cabb39",
+    "worktree_blob": "10240d8a1186a85ab936786bbc5149a1d6cabb39",
+    "sha256": "2e3a654f37e04fcb54d5b3640ca924436005306b3a504303b9df7eddb5f33d34"
+  }
+]

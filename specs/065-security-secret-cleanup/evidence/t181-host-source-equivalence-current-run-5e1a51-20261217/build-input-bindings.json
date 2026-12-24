@@ -1,0 +1,158 @@
+[
+  {
+    "path": "app/build.gradle.kts",
+    "git_blob": "3439ce5c33b589e2bf507a8ea55721aecc56782c",
+    "sha256": "bb0e58bee05b836e5cc0182e8d1a0ceb927cd7ee6fa2aa937053e2cbd28cfb64",
+    "snapshot": "build-inputs/000-build.gradle.kts"
+  },
+  {
+    "path": "build.gradle.kts",
+    "git_blob": "e00c0f64579dbafb08116b20d9963ebcd5619647",
+    "sha256": "ca8cd59117dae61a67bbd6e1a1a443e94d056536996b309217573fd59e071655",
+    "snapshot": "build-inputs/001-build.gradle.kts"
+  },
+  {
+    "path": "core/common/build.gradle.kts",
+    "git_blob": "40f5603a54b000491fc9b9d25baefef158c43c28",
+    "sha256": "1519a5179dce9093fd7d49ebd865213432848927a6f8f9d0243430d4063c629a",
+    "snapshot": "build-inputs/002-build.gradle.kts"
+  },
+  {
+    "path": "core/crdt/build.gradle.kts",
+    "git_blob": "90c3a1c921a382cf723ff3afe58338c049c8f31a",
+    "sha256": "181c00e11f4e08e92c0eba08fd0be290cb59b07e262cc5652deda15d975396e3",
+    "snapshot": "build-inputs/003-build.gradle.kts"
+  },
+  {
+    "path": "core/data/build.gradle.kts",
+    "git_blob": "310197f530e1128cdc3d9bcb36f4d4b2413a19d8",
+    "sha256": "880223d159ed2f91a9d31f8513ea59b4f9ee48be3637cb91f522fd08da70c36a",
+    "snapshot": "build-inputs/004-build.gradle.kts"
+  },
+  {
+    "path": "core/database/build.gradle.kts",
+    "git_blob": "83e0a721c3c1e5107f9e4d8ddcaa3a6f46501f4c",
+    "sha256": "7fb68ac8ec43245d9f00748f51dbc8fe23d5e379c8185e0c8be9100cbffd1cde",
+    "snapshot": "build-inputs/005-build.gradle.kts"
+  },
+  {
+    "path": "core/domain/build.gradle.kts",
+    "git_blob": "6bd0bfc83e75add0393b981980c5d5696ccd782c",
+    "sha256": "63b14e59008ca61ce28cd9241d0d402363ab47a8d05205a700e9eb9189510265",
+    "snapshot": "build-inputs/006-build.gradle.kts"
+  },
+  {
+    "path": "core/security/build.gradle.kts",
+    "git_blob": "1a1356a56d06a3ec9a4538a22bd806bf7acab15a",
+    "sha256": "ca2794bd92f09dc3b1d7e2564e4e960fe5c98e956a87bf4083417b805f800f7d",
+    "snapshot": "build-inputs/007-build.gradle.kts"
+  },
+  {
+    "path": "core/ui/build.gradle.kts",
+    "git_blob": "c094e3dbd0f90abc9b8515952eb74d0ef16c5bcf",
+    "sha256": "9b6fb3e4f281a80359f46e2ec8a41dc98ac1536f0ba6e2cd3c55dc6f827c01c3",
+    "snapshot": "build-inputs/008-build.gradle.kts"
+  },
+  {
+    "path": "feature/authenticator/build.gradle.kts",
+    "git_blob": "fb54b0223b867daba67c2cbe418b98e4271a6cfd",
+    "sha256": "1aeaff3d1eb655bb4114be88772d5f6fd489f7f33c03b8d753b8029b3614351e",
+    "snapshot": "build-inputs/009-build.gradle.kts"
+  },
+  {
+    "path": "feature/editor/build.gradle.kts",
+    "git_blob": "0c2f13119c0a026f78f64972174850bc0e4abbe5",
+    "sha256": "3dcf653eb81666435db6ae4e9f59249b532ff26a9c8fea43adeeb318b074a9b1",
+    "snapshot": "build-inputs/010-build.gradle.kts"
+  },
+  {
+    "path": "feature/fido2/build.gradle.kts",
+    "git_blob": "0fdcf52fcd380bcbe7033ee323ad4c60dbf168ab",
+    "sha256": "4ae8e19d1b8e9d38dff81a134660513700d4d892502ebc216ef9ca26a7245eef",
+    "snapshot": "build-inputs/011-build.gradle.kts"
+  },
+  {
+    "path": "feature/onboarding/build.gradle.kts",
+    "git_blob": "977c8a03a124e1cf37381be8e6a09e8c1db4285e",
+    "sha256": "5e8ffe940a720f504b60ad33b862297ef3d4deda3aad239c8b15455c66630a3a",
+    "snapshot": "build-inputs/012-build.gradle.kts"
+  },
+  {
+    "path": "feature/settings/build.gradle.kts",
+    "git_blob": "12e497b394e61b73b06f10567bf762bffe5ae57b",
+    "sha256": "9925fefd667e1c6bf7580bb86c60ec9e07f472f919a0fcc30a1e04906c2c496a",
+    "snapshot": "build-inputs/013-build.gradle.kts"
+  },
+  {
+    "path": "feature/vault/build.gradle.kts",
+    "git_blob": "2722f7664d1495af957b227f38a3fbe0f75325c2",
+    "sha256": "9f1edb06aeea45d300f8aec505ca21ece39cc02c860d618a3820d659547d4249",
+    "snapshot": "build-inputs/014-build.gradle.kts"
+  },
+  {
+    "path": "gradle.properties",
+    "git_blob": "5b794a45d7f5c980989fc1d87a6a21fb881a38d3",
+    "sha256": "b15230ebedc935e3e880763cd3982498f20f1fb60b329e2f3c008285e1fa30de",
+    "snapshot": "build-inputs/015-gradle.properties"
+  },
+  {
+    "path": "gradle/libs.versions.toml",
+    "git_blob": "10240d8a1186a85ab936786bbc5149a1d6cabb39",
+    "sha256": "2e3a654f37e04fcb54d5b3640ca924436005306b3a504303b9df7eddb5f33d34",
+    "snapshot": "build-inputs/016-libs.versions.toml"
+  },
+  {
+    "path": "gradle/wrapper/gradle-wrapper.jar",
+    "git_blob": "e6441136f3d4ba8a0da8d277868979cfbc8ad796",
+    "sha256": "cb0da6751c2b753a16ac168bb354870ebb1e162e9083f116729cec9c781156b8",
+    "snapshot": "build-inputs/017-gradle-wrapper.jar"
+  },
+  {
+    "path": "gradle/wrapper/gradle-wrapper.properties",
+    "git_blob": "7e7d24f6f29f0b86e10a92b8660106d628b9c3aa",
+    "sha256": "10af740d6d50f4c4294ae3e3c2e593dbf9b5a03bf25ed0a955155ade7a1bc387",
+    "snapshot": "build-inputs/018-gradle-wrapper.properties"
+  },
+  {
+    "path": "gradlew.bat",
+    "git_blob": "d5cb3de86c45c2b5bb0b44a16a476e765dae3224",
+    "sha256": "8de3d046c4b52251fd9d6d04205bd30a644c59757abd3106800efc781726db2c",
+    "snapshot": "build-inputs/019-gradlew.bat"
+  },
+  {
+    "path": "macrobenchmark/build.gradle.kts",
+    "git_blob": "df0b881c55599f82eec7325c88ce12d1ac8eb125",
+    "sha256": "a50fb5d3ad04fbe007f43c290262397dd13ac482d323a2548ed78741c97d7fdc",
+    "snapshot": "build-inputs/020-build.gradle.kts"
+  },
+  {
+    "path": "settings.gradle.kts",
+    "git_blob": "fb32ccfdfb2533e4d4f2f10af5c1240323b01824",
+    "sha256": "4a7a9ee96e927179258aad3e1dd9603fc96d37f7dcbd26f14763fd315f290ad7",
+    "snapshot": "build-inputs/021-settings.gradle.kts"
+  },
+  {
+    "path": "tools/hdk-coverage.init.gradle",
+    "git_blob": "9c97d82bf9599eceabcd1a05a62ccee903c4cd81",
+    "sha256": "81212dabcecf2b50fb1adc687fa0dd3b0d13c4e5fccd46420aa0d820a3bc5844",
+    "snapshot": "build-inputs/022-hdk-coverage.init.gradle"
+  },
+  {
+    "path": "tools/t003-baseline/evidence-2026-10-15/coverage/hdk-coverage.init.gradle",
+    "git_blob": "b7e5a929dbd46c4f670459d0ef811eaf5586f203",
+    "sha256": "5dd819cc2a316efdc4652ebebca1a55b18b893cdb1ae98f862b4a0f1edc10ecf",
+    "snapshot": "build-inputs/023-hdk-coverage.init.gradle"
+  },
+  {
+    "path": "tools/vault-managed-device.init.gradle",
+    "git_blob": "45ee6000cf81e557a40db9198b86125f05225385",
+    "sha256": "8fba634138ec3aad3c0f238ac905534bf9d23b00981a23befaf4ca0de0a7c07d",
+    "snapshot": "build-inputs/024-vault-managed-device.init.gradle"
+  },
+  {
+    "path": "tools/vault-memory-coverage.init.gradle",
+    "git_blob": "966f72fc67963a33295d2b3936c7699208434471",
+    "sha256": "bf912e1411abb88bbbde789edcf16277701d8f5d6f67f14f0219decb170c88b7",
+    "snapshot": "build-inputs/025-vault-memory-coverage.init.gradle"
+  }
+]

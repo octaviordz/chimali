@@ -1,0 +1,155 @@
+[
+  {
+    "review_item_id": "U-FIDO-CAPTURED-DIAGNOSTICS-HELPER-001",
+    "role": "owner_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/CapturedDiagnostics.kt",
+    "git_blob": "cd58540d4d36dc7179e5158b9240dd6f39341405",
+    "worktree_blob": "cd58540d4d36dc7179e5158b9240dd6f39341405",
+    "sha256": "dc2ee59331f9d775ee1597f0316d89e6a7c77d2dcaa6bbb4a0a4c3cbdd943cb3",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-CAPTURED-DIAGNOSTICS-HELPER-001",
+    "role": "test_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/CapturedDiagnosticsOwnershipTest.kt",
+    "git_blob": "bf38bd8cdd609108198a251c58edd57bb3a81c78",
+    "worktree_blob": "bf38bd8cdd609108198a251c58edd57bb3a81c78",
+    "sha256": "87d369a9683d71692957b2b92e6c7953f7556a23a79485607bdb9d1e6e510268",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-BOUNCY-CASTLE-LOADER-DIAGNOSTIC-OWNER-001",
+    "role": "owner_source",
+    "repo_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoader.kt",
+    "git_blob": "9e8c440977f1a694453e457d66a966248cebf908",
+    "worktree_blob": "9e8c440977f1a694453e457d66a966248cebf908",
+    "sha256": "fc24d454dc6132fbf62900b5c90880826d2005ad0dec736de41730edca8a17f8",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-BOUNCY-CASTLE-LOADER-DIAGNOSTIC-OWNER-001",
+    "role": "test_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoaderDiagnosticsTest.kt",
+    "git_blob": "07b8eb81e8e84919f5293ec12e25106820dbbfa7",
+    "worktree_blob": "07b8eb81e8e84919f5293ec12e25106820dbbfa7",
+    "sha256": "6f23cebd78fefae35554e0f2d8ccda5415b55ff232e916687c2afc17bda36023",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-PAIRED-HOST-MODEL-001",
+    "role": "owner_source",
+    "repo_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PairedDevice.kt",
+    "git_blob": "76eb42fb9cad73c22808a6342ce8dcab3905d443",
+    "worktree_blob": "76eb42fb9cad73c22808a6342ce8dcab3905d443",
+    "sha256": "ae8c511e186dd385986a0d6a93241c59a64ed662735d0604b488ffaaa0c148c4",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-PAIRED-HOST-MODEL-001",
+    "role": "test_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/PairedDeviceModelPrivacyTest.kt",
+    "git_blob": "f38caa6a6c28d085ae197e8df4f1ba7d534d5a54",
+    "worktree_blob": "f38caa6a6c28d085ae197e8df4f1ba7d534d5a54",
+    "sha256": "8086a1b89fb40dea70f5681f4072c0c66fc880c0c0ce5e23b2b6b476054e8eab",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001",
+    "role": "owner_source",
+    "repo_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/SearchCredentialsUseCase.kt",
+    "git_blob": "04af85f0efb96f044f93727d03dbbc184e5e2d62",
+    "worktree_blob": "04af85f0efb96f044f93727d03dbbc184e5e2d62",
+    "sha256": "e340a5edbbe25755cb30fd63b97f9ad67780f8fad5bae31530d8ca137e0ad5ca",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001",
+    "role": "test_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/SearchCredentialsUseCaseOwnershipTest.kt",
+    "git_blob": "98a3e721f6f0a2d1d84d4f73337c14011ff8b269",
+    "worktree_blob": "98a3e721f6f0a2d1d84d4f73337c14011ff8b269",
+    "sha256": "ca4035715ea1efa3505de217296c6e911a989542e1da3b0387473be0d8eba9a5",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-LEGACY-SERVICE-IMPL-OWNER-001",
+    "role": "owner_source",
+    "repo_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/impl/Fido2ServiceImpl.kt",
+    "git_blob": "a7fd193997f4dead2f3cb65a9a48239a58c065cc",
+    "worktree_blob": "a7fd193997f4dead2f3cb65a9a48239a58c065cc",
+    "sha256": "ffee49e5eea6f497ba834c0d783836e20ef0dd9b1adb95b0972275dfeb9a368d",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-LEGACY-SERVICE-IMPL-OWNER-001",
+    "role": "test_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/Fido2ServiceImplCredentialFlowOwnershipTest.kt",
+    "git_blob": "be1309ae1b24ebd7bb53dcaeae7d3a4aacd8a78d",
+    "worktree_blob": "be1309ae1b24ebd7bb53dcaeae7d3a4aacd8a78d",
+    "sha256": "95fe7da698411fa803ddd7df46f0aa31e1b6f61aa9b987da6b68366ceb1c90e2",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-MAKE-CREDENTIAL-RESULT-OWNER-001",
+    "role": "owner_source",
+    "repo_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/MakeCredentialResult.kt",
+    "git_blob": "90d95a28fc8fbe06d26e8599d7c3b61d9bc01f52",
+    "worktree_blob": "90d95a28fc8fbe06d26e8599d7c3b61d9bc01f52",
+    "sha256": "d781b050d239fa8767105a140f66cf9066efb5e062662d6c51d833276b5bd5f3",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-MAKE-CREDENTIAL-RESULT-OWNER-001",
+    "role": "test_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/MakeCredentialResultOwnershipTest.kt",
+    "git_blob": "d12fd03539edc7265aa768b8ae2c03afa510edf3",
+    "worktree_blob": "d12fd03539edc7265aa768b8ae2c03afa510edf3",
+    "sha256": "3f3855373cf858649352ac70b8ea2f979aba7806b9bc6a7ae877a8b06ed6ecd8",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-USER-CONSENT-REPOSITORY-API-001",
+    "role": "owner_source",
+    "repo_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/repository/UserConsentRepository.kt",
+    "git_blob": "f5069a3f0b2d76581b3554f09b7d5e4a01f349d0",
+    "worktree_blob": "f5069a3f0b2d76581b3554f09b7d5e4a01f349d0",
+    "sha256": "b6a5593240c17ef3058ced09672d8fd9fc2e45e3615f34d53b68ba42c7fbcdcf",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-USER-CONSENT-REPOSITORY-API-001",
+    "role": "test_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImplTest.kt",
+    "git_blob": "009fd17fc9dd36a154086910dec5c4b75ac45d30",
+    "worktree_blob": "009fd17fc9dd36a154086910dec5c4b75ac45d30",
+    "sha256": "02692d9cded3bddac2541938aa0d49a3730882956bd02df6378ce98426f1b01a",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-RESET-HANDLER-OWNER-001",
+    "role": "owner_source",
+    "repo_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2ResetAuthenticatorHandler.kt",
+    "git_blob": "1e3d03bdb4506a50b9e2036c75f16e839c56ca1e",
+    "worktree_blob": "1e3d03bdb4506a50b9e2036c75f16e839c56ca1e",
+    "sha256": "e28f5881b3b4feaff7eba24a7f2aff60e6823f16c391f1b3bb6691961c2b0b30",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-RESET-HANDLER-OWNER-001",
+    "role": "test_source",
+    "repo_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2ResetAuthenticatorHandlerTest.kt",
+    "git_blob": "dac1b3bc5ec2d3c453cfb46f39e84231ad7b03a8",
+    "worktree_blob": "dac1b3bc5ec2d3c453cfb46f39e84231ad7b03a8",
+    "sha256": "e67f2ab72e29d06a49ee93548971f68caf2b52e74de782cb0fbc7063f3c467d9",
+    "worktree_matches_candidate_commit": true
+  },
+  {
+    "review_item_id": "U-FIDO-USER-CONSENT-REPOSITORY-API-001",
+    "role": "repository_implementation_source",
+    "repo_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImpl.kt",
+    "git_blob": "1053b59b247601fed7cdfba7773131d6984214c2",
+    "worktree_blob": "1053b59b247601fed7cdfba7773131d6984214c2",
+    "sha256": "08c2f489ee40f9438b4ddd8d3755ba5da9cf2f35642ba0a25fb90edb5c6e5424",
+    "worktree_matches_candidate_commit": true
+  }
+]
