@@ -1,0 +1,16 @@
+Purpose: Validate the corrected device-test precondition behavior for U-FIDO-PERF-OVERHEAD-CONTROL-DEVICE-TEST-001.
+Candidate commit: 217156ca121b3e4453176502ba7ab36fdfa233d7
+Candidate tree: f2d27c92e637c0dc9a54c7c5af27572bf7f6f5d2
+Changed source: feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/util/performance/LowerOverheadControlExplorationDeviceTest.kt
+Source blob: 5c60dc35a62edc4db22c30ad94e1051ddce0f40a
+Gradle compile: :feature:fido2:compileAndroidDeviceTest --no-daemon --console=plain; BUILD SUCCESSFUL.
+Device: emulator-5554; AVD sec065_candidate3b_aosp35; API 35; x86_64; Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys.
+ADB server: port 5038.
+Trace precondition: debug.atrace.tags.enableflags=0.
+Manual instrumentation: com.chimali.fido2.test/androidx.test.runner.AndroidJUnitRunner, class com.chimali.fido2.util.performance.LowerOverheadControlExplorationDeviceTest.
+Manual result: one test reported as an assumption skip (-4); instrumentation returned OK (1 test).
+APK: apk/fido2-androidTest.apk; SHA-256 6deec7dc582014ff0e3f0691ad8a502050bf12af59762ccd64c9bdf5659c1f1c; 163254476 bytes.
+Excluded attempt: Gradle connected test produced a report with tests=0; it is not counted as a test execution.
+Prior failure comparison: prior-c90-device-report.xml; SHA-256 1c7279151944a3f45499a6b9f8eeea0bba779e2f18c1314f9f8a263e6627c721.
+Checkout limitation: the build checkout contained unrelated untracked device-test files. No clean checkout claim is made. The target source is from the exact committed blob; the APK digest and raw instrumentation output are preserved.
+Scope limitation: no trace-enabled overhead workload was rerun at this candidate, no API 29 rerun occurred, and no row disposition or T181 closure is implied.

@@ -1,0 +1,67 @@
+{
+  "row_id": "U-FIDO-DB-SCHEMA-001",
+  "register": "T181",
+  "review_scope": "schema and logical SQL cleanup only; separate from T188 disposition",
+  "current_candidate": {
+    "commit": "5e1a51dcc3f596cfb893f6177d5b914079ed129f",
+    "tree": "74bd66f8195204095968b0484127be29b6643e24"
+  },
+  "prior_execution_candidate": {
+    "commit": "4d986988520e32b9449e62c502d2fe5ec13336da",
+    "tree": "33199987dce0c0ec628e3951a9b1bf161c1fcc7e",
+    "parent": "b557e3fb77d94e067648b0b6f5aa756ca71a7229"
+  },
+  "prior_test": "DatabaseSchemaTest",
+  "prior_report": "reports/DatabaseSchemaTest-4d986988.xml",
+  "prior_report_sha256": "c3b8cd7d543e1b88dbc433ae32cf25cc87dd76de30e44b6fb6b0e742aea0cc17",
+  "prior_report_accounting": "3 passed, 0 failures/errors/skips at prior candidate only; no current candidate test run claimed",
+  "source_bindings": [
+    {
+      "repository_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImpl.kt",
+      "candidate_git_blob": "bb7a63fe08d66d5f1e8cd8daccc314b4aaeb50c0",
+      "prior_candidate_git_blob": "bb7a63fe08d66d5f1e8cd8daccc314b4aaeb50c0",
+      "sha256": "789b70cb0e5a6573bdf6cf5fdb14d2af9a76b0b7836502f6b3a4a102fe4a627c",
+      "identical_at_both_candidates": true,
+      "snapshot": "candidate-source/CredentialRepositoryImpl.kt"
+    },
+    {
+      "repository_path": "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/database/DatabaseSchemaTest.kt",
+      "candidate_git_blob": "c0f02bbf722a77803c74b5a2410758063e640e0d",
+      "prior_candidate_git_blob": "c0f02bbf722a77803c74b5a2410758063e640e0d",
+      "sha256": "ee1308361957abafe9ef482acc2fc6d9d2c18fcf671650e42133e9ef12939ac6",
+      "identical_at_both_candidates": true,
+      "snapshot": "candidate-source/DatabaseSchemaTest.kt"
+    },
+    {
+      "repository_path": "feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/Fido2Database.sq",
+      "candidate_git_blob": "e45f89ea52375ddb53665cd01af0e46f4f4e0e8e",
+      "prior_candidate_git_blob": "e45f89ea52375ddb53665cd01af0e46f4f4e0e8e",
+      "sha256": "dad757e894683e3a3c553275ac979100fc5c59aaf60563730d9f43bd50955e46",
+      "identical_at_both_candidates": true,
+      "snapshot": "candidate-source/Fido2Database.sq"
+    },
+    {
+      "repository_path": "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/data/database/Fido2DatabaseCleanup.kt",
+      "candidate_git_blob": "be6c947bfd4456892e6868fe4c52f8af66a1c0dd",
+      "prior_candidate_git_blob": "be6c947bfd4456892e6868fe4c52f8af66a1c0dd",
+      "sha256": "c37d9b3f2c9f85afaa83dde388b5810fc3af6b4a25ba98e3b2040d990e65f4fe",
+      "identical_at_both_candidates": true,
+      "snapshot": "candidate-source/Fido2DatabaseCleanup.kt"
+    },
+    {
+      "repository_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/RelyingPartyDao.kt",
+      "candidate_git_blob": "e2568bf6398243b5a870563e1989a0df3bf0b486",
+      "prior_candidate_git_blob": "e2568bf6398243b5a870563e1989a0df3bf0b486",
+      "sha256": "ccea72f52f4ca05fc3e18ee38c8d4afbbc8de0d9bb7d51e80471eebfa0529152",
+      "identical_at_both_candidates": true,
+      "snapshot": "candidate-source/RelyingPartyDao.kt"
+    }
+  ],
+  "gradle_build_configuration_diff_paths": [],
+  "limitations": [
+    "The prior host/JDBC test run is bound to 4d986988, not the current 5e1a51 candidate.",
+    "Tracked SQL/helper/test/repository/DAO sources and tracked Gradle build/config paths were compared across candidate commits.",
+    "The tested clearAllData helper has no production call site; reset-path behavior is not established by this helper test.",
+    "No Android SQLite driver, migration runtime, WAL/page/durable-media erasure, heap/native/provider/OS, production R8/signing, release, hosted integration, or overall T181 closure is claimed."
+  ]
+}

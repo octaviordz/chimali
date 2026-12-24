@@ -1,0 +1,2 @@
+task_id,row_id,prior_r4_disposition,prior_r4_status,new_candidate,evidence_summary,review_state,canonical_status
+T181,U-FIDO-PERF-OVERHEAD-CONTROL-DEVICE-TEST-001,Unresolved,open_pending_reassessment,217156ca121b3e4453176502ba7ab36fdfa233d7,"Trace-disabled API 35 execution correctly reports JUnit assumption skip; trace-enabled overhead workload not rerun; Gradle zero-test attempt excluded",Pending independent review,Unresolved

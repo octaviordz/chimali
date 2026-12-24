@@ -1,0 +1,15 @@
+# Paths relative to evidence/. Selected records from three historical T181 packets.
+# Schema source snapshots are identified by Git blob and the earlier XML by SHA-256.
+# The harness packet source-bindings.csv repeats the Git blob ID in the SHA-256 column.
+# Verified harness source SHA-256 from Git blob 5c60dc35a62edc4db22c30ad94e1051ddce0f40a: d96fa3d2ada100c060c364fbba86eb3de6a210bec269dbb070927b67c596fdca
+# Harness execution verified an assumption skip. The zero-test Gradle XML is excluded from test credit.
+1e0389fc0864b04a93f5f1e622f480beb306432d4a721d534c323580b62f455e  t181-db-schema-source-equivalence-5e1a51-20261217/candidate-equivalence.json
+b80ed78b8c6bc8624b0c5369bd53d98ff4d5b25d1af17b15300aea8af79278af  t181-db-schema-source-equivalence-5e1a51-20261217/README.md
+75793659922a66709c9053bff8210a760623361b2ba6b057fceb7ce5f53c8a6f  t181-device-test-harness-assumption-217156c-20261216/candidate-and-run.txt
+106781f366acaa5e070432f5048ed71b2530bacd08f8e9c1c2a3e22a734d3514  t181-device-test-harness-assumption-217156c-20261216/excluded-gradle-connected-zero-tests.xml
+ae6ee7f358467cbab1531d9976b53936a133c2a5298b44ab4664244347dc3b74  t181-device-test-harness-assumption-217156c-20261216/instrumentation-raw.txt
+e9d9037ab432b41e45391e417cd26ba7e8cf7b24f09b0883eb00ea7b774858aa  t181-device-test-harness-assumption-217156c-20261216/README.md
+2b12874b4c35a6638ed7157dca346ae8176d3776411f34055fd5e563c38e289c  t181-device-test-harness-assumption-217156c-20261216/tracking-delta.csv
+253f8be3f98602457ca8a96f6736426af91dab4b683eca68fb45cb5cf5226f04  t181-legacy-fido-api-review-supplement-20261217/README.md
+7ff47e9b0b4abd9456497ba698d3bccb051920ed351f971c508cdc4394859404  t181-legacy-fido-api-review-supplement-20261217/review-response-template.csv
+7c14e95b7abb9463f9b137d68bc8e8075bd2e97bea28ef438f738ca81635b664  t181-legacy-fido-api-review-supplement-20261217/reviewer-instructions.md
