@@ -1,0 +1,8 @@
+kind,original,packet_file,sha256
+Git blob,feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/Fido2Database/3.sqm,inputs/3.sqm,418415d73b76ee5091ebc9906fdaf24d0f80784773143def04da6a2a3b503c3e
+Git blob,feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/Fido2Database/2.sqm,inputs/2.sqm,d3660d090fcb1da96ba598d44e882485f15973e4edba5a2fdea6f44c307ef9ae
+Git blob,feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/PairedDevice.sq,inputs/PairedDevice.sq,c51f503dd9dcf5e3438be96621390a7d5a53be4275ca02acca36a654521711b0
+R5 candidate JUnit,coverage-refresh/candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.database.Fido2DatabaseCredentialMigrationTest.xml,inputs/TEST-com.chimali.fido2.data.database.Fido2DatabaseCredentialMigrationTest.xml,07369f74adaa18c61575cebbaa3bdea595ab7985ff78ff42942497e1dc8df8fb
+Git blob,feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/database/Fido2DatabaseCredentialMigrationTest.kt,inputs/Fido2DatabaseCredentialMigrationTest.kt,9a90bf30fee91afec149e6d774c60b0f8d36601eae2683ccc3e713529d4389f4
+R5 candidate JUnit,coverage-refresh/candidate-run/reports/tests/feature/fido2/build/test-results/testAndroidHostTest/TEST-com.chimali.fido2.data.eventsourcing.PasskeyAggregateSnapshotValidationTest.xml,inputs/TEST-com.chimali.fido2.data.eventsourcing.PasskeyAggregateSnapshotValidationTest.xml,42bcebaf62e175e0ecf44a13db243e21a297c2f9257c3804756c4c8a7d5e1e26
+Git blob,feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyAggregateSnapshotValidationTest.kt,inputs/PasskeyAggregateSnapshotValidationTest.kt,df8901e9ba210870ed039b3365cde1f9ae68eb17c81c80edb2b0db08b9693eb1

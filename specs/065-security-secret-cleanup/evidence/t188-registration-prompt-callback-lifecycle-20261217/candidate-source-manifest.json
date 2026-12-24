@@ -1,0 +1,22 @@
+{
+  "candidate_commit": "28333ff9f72fa0e5cb839a1de6109ad767693555",
+  "candidate_tree": "95b9fc11ba797cc69f66d5317f2ec7223230533f",
+  "parent_commit": "437352f6b99408f3aed3d9c5258127a096e7502a",
+  "sources": [
+    {
+      "repository_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/RegistrationPromptScreen.kt",
+      "snapshot_path": "candidate-sources/RegistrationPromptScreen.kt",
+      "git_blob_sha1": "3f97d0841fa3843ac0f56cd6e879cd9c1667cc1c"
+    },
+    {
+      "repository_path": "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/RegistrationPromptLauncher.kt",
+      "snapshot_path": "candidate-sources/RegistrationPromptLauncher.kt",
+      "git_blob_sha1": "f214414ecefeb6a0670dcda3065930b449cb94e7"
+    },
+    {
+      "repository_path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/RegistrationPromptSystemCallbackDeviceTest.kt",
+      "snapshot_path": "candidate-sources/RegistrationPromptSystemCallbackDeviceTest.kt",
+      "git_blob_sha1": "04076890185d618caa0e04b9d62f982332883abe"
+    }
+  ]
+}

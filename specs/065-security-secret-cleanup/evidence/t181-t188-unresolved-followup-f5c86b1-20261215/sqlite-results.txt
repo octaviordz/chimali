@@ -1,0 +1,3 @@
+SQLite 3.50.4
+PASS consent context null and credential/RP retained after reopen
+PASS paired address lookup after reopen, target deletion survives another reopen, control retained
