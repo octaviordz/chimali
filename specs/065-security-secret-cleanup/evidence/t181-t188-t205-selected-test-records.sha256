@@ -1,0 +1,17 @@
+# Paths relative to evidence/. Selected historical records from three verified manifests.
+# The formatted rerun used uncommitted tests and other worktree changes.
+# Source snapshots already preserved in Git and the nested biometric archive are omitted.
+64aa2d4d42dedf789342d0562c92d34e7356e1b641f0cad57d8aad0ac382f470  t181-t188-biometric-prompt-identity-boundary-rerun-0be6f33c-20261216/api35-device-test-result.xml
+1aa8fc564f536bb70a90060b3fbcdbe5595c244ead77c8ec0f8e103e7d79ccf2  t181-t188-biometric-prompt-identity-boundary-rerun-0be6f33c-20261216/README.md
+eafef856d7a30dfbd7f5c72fe1e15fcce0d070274df195afd7eaf73769707875  t181-t188-formatted-host-rerun-20261215/PasskeyEventStorageOwnershipTest.kt
+a20bcdf69a147808ab178b6da089264b0b4b919119acd3cb473276f9b5c2ace0  t181-t188-formatted-host-rerun-20261215/README.md
+e919c2a0ffc738800500b28acddd93e7493d4ffd19a49da01dee030c62369fab  t181-t188-formatted-host-rerun-20261215/TEST-com.chimali.fido2.ctap2.Ctap2ProtocolTest.xml
+16c2cc0ad77b4a2b0eb135dfb68b7889f013621c50270c7ae16f272c8efa6de1  t181-t188-formatted-host-rerun-20261215/TEST-com.chimali.fido2.ctap2.Ctap2ResetAuthenticatorHandlerTest.xml
+6b6278e11ebd2aa334cbd990d3a9fe93182db8c1e3dddd0db3ac0f64bb78ccef  t181-t188-formatted-host-rerun-20261215/TEST-com.chimali.fido2.data.eventsourcing.PasskeyEventStorageOwnershipTest.xml
+309a2e93d833dfd53f213f1a17ad68f16a7c9874c417e511f370ec69cd6ec69f  t181-t188-formatted-host-rerun-20261215/TEST-com.chimali.fido2.data.repository.CredentialRepositoryDestructiveBatchTest.xml
+6f15e2c02f1313d0ff35a9b63477a2c2c8c0a24811198834f83726e3ff945a27  t181-t188-formatted-host-rerun-20261215/TEST-com.chimali.fido2.data.repository.UserConsentRepositoryImplTest.xml
+b4d2d715086807ded527109ba877d33903d879ad84aedc57c6dc1362fe3e7dd7  t181-t188-formatted-host-rerun-20261215/TEST-com.chimali.fido2.domain.model.MakeCredentialResultOwnershipTest.xml
+9a9356a378f010d7c74f8fc6a9791eae838cc4ab282ec8a9e85022b699fae49f  t181-t188-formatted-host-rerun-20261215/TEST-com.chimali.fido2.domain.service.impl.UserVerificationConsentPersistenceTest.xml
+76e2f600faddb241c219e14b6df4db5ea6e6e96ced5cc45f73d755ba873ea28e  t205-evidence-answers-20261213/TEST-com.chimali.feature.vault.internal.VaultViewModelTest.xml
+388731e9f189a6e3fa4956a7552a60aca492e074bad4d0971f888776851ebe4b  t205-evidence-answers-20261213/TEST-com.chimali.fido2.data.database.Fido2DatabaseCredentialMigrationTest.xml
+ac1d41eca3aed65bbc546136c51da92a11fd0162b4c534daddcd5324547f96e7  t205-evidence-answers-20261213/TEST-com.chimali.fido2.data.database.PairedDeviceSchemaCleanupTest.xml
