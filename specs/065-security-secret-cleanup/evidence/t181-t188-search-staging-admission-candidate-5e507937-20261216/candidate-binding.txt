@@ -1,0 +1,17 @@
+candidate_commit=5e507937a283201fee633315f16d2c404b560532
+candidate_tree=0fc587b4a1ce6de7786d2c006e65fd9486d57307
+immediate_parent=b4833602b5d07acc32c54354382514eb3eba4432
+change_base=266def6be7a1f282a2e6343c93b9c1fbfc8b1982
+branch=codex/t189-consent-registration-fix
+feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/CredentialOwnership.kt
+  git_blob=fcd23b31ca2ebd8547bc88d4c6e66fb1e819d562
+  sha256=e21cbf410c91a53d523900f6b9e909433dc74d0db711300ad5da07c0bb3ffc86
+feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryReadOperations.kt
+  git_blob=caf66a1bcbd15dd101e9a9baee92309eaa3d332b
+  sha256=aab8599e555ccf2e669f75629d6326f70313f6c4cb68f8f7c90f132b27399b02
+feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModel.kt
+  git_blob=0864b91e23c158bb971ee5c5b203d97ab29e65b6
+  sha256=6893e3e9b3fc59ad49a6e5c364f8b118a43f5af1d956da8d4f0ec1df7d0688ae
+feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImplTest.kt
+  git_blob=2ac69af19293ea9a13fd1127f492a7b767fbd5e2
+  sha256=2aa00dbebce0be70cbc858d58ea9dddeff7a7e693eb5808295213cfd3637158d
