@@ -1,0 +1,11 @@
+# Paths relative to evidence/. Selected historical records from verified packet manifests.
+# Historical test failures and worktree provenance limits remain applicable.
+f5fb020a0bef83cac97473a79c4c92b610ec10c843ded6672dbec2b7b4f96b86  t181-t188-make-result-worktree-20261215/result.xml
+e300f9345be0730a1491544345b61fef2032b47f0dfceb2d50a44479ad277641  t181-t188-make-result-worktree-20261215/reviewer-instructions.md
+3035dbac0ad0921433c715d23b455022ebf15e6d09f24829d6740843d5ca7b83  t181-t188-search-ownership-f5-existing-20261215/reviewer-instructions.md
+ac96f8d7f05b51cb4100f50ed08a248c080147b26d8afd2fc45a9ef1bb4f7417  t181-t188-search-viewmodel-f5-existing-20261215/reviewer-instructions.md
+f06b497d7d7f0ea8473173410ea40236e61e2e9db2de5b19689aa4f0bf45708a  t188-f5-review-response-verification-20261217/README.md
+6ae90f29ebeedc3ba0fb8bd652539fa79ef42c160ed41ea1d0df4709b000a469  t188-f5-review-response-verification-20261217/verification-results.json
+3fdf10bbb59b6c771c9166e786d54ff29269943f1d9c99c79e99f624b2df27a5  t188-reviewer-handoff-c90dcff6-20261213/README.md
+a8b6886260d1d781b21cf6dfcf220e51c1e45e82cb94e8b928a0e05bebe2b778  t188-reviewer-handoff-c90dcff6-20261213/review-scope-counts.json
+8878b3ba55aa7d57c06b7f58248a048a5c4cc20d84ad049cc95ca65a2b6a7181  t188-reviewer-handoff-c90dcff6-20261213/reviewer-instructions.md

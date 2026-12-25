@@ -1,0 +1,3 @@
+# Search ownership evidence review
+
+Assess USAGE-U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001 against f5c86b1db57df8926b6a335992ea84c9892f01bf / 303f346161f123c3e049d6f963188371db17a76b. Verify SHA256SUMS.txt and Git source. The included R5 candidate run 089dd2ef-5681-423b-846d-09e39dfdde68 report has 45 passing cases. Inspect the named downstream rejection, database-shaped downstream failure and concurrent cold-collector cancellation cases. The use case directly delegates to the repository. Decide what the tests prove and identify missing evidence for superseded UI search and failure after partial materialization. Return reviewer identity, independence, disposition, rationale, limitations and SHA-256 response manifest.

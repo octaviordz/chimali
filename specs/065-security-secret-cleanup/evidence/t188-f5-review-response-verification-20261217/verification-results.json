@@ -1,0 +1,23 @@
+{
+  "candidate": "f5c86b1db57df8926b6a335992ea84c9892f01bf",
+  "tree": "303f346161f123c3e049d6f963188371db17a76b",
+  "review_count": 96,
+  "review_tally": {
+    "Accepted with limitations": 59,
+    "Unresolved": 37,
+    "Rejected": 0
+  },
+  "candidate_aware_current_tally": {
+    "Accepted with limitations": 69,
+    "Unresolved": 27,
+    "Rejected": 0
+  },
+  "disagreement_count": 19,
+  "source_state_counts": {
+    "HEAD changed since f5": 11,
+    "absent / removal": 6,
+    "same as f5": 79
+  },
+  "current_checkout_head": "c3116e95f388b7ce0d68b2e5bf601cec8b851841",
+  "captured_diagnostics_packet_verification": "PASS: candidate/tree, prior T188 row, two source blobs/SHA-256 copies, JUnit 1/0/0/0, toolchain and manifest"
+}

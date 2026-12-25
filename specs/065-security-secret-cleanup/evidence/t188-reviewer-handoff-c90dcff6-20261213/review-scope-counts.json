@@ -1,0 +1,25 @@
+{
+  "candidate_commit": "c90dcff66996510ae0f74a2b2fbf94654fe0fc55",
+  "candidate_tree": "fac6ddcd75d9f2b6b84023a50e7e010af0a956e2",
+  "total_review_items": 96,
+  "scope": {
+    "accepted_owner": 22,
+    "accepted_inventory": 31,
+    "precondition_gap": 39,
+    "external_gate": 4
+  },
+  "inventory_record_types": {
+    "addition": 25,
+    "removal": 6
+  },
+  "reviewer_fields": [
+    "reviewer_disposition",
+    "reviewer_assertion_adequacy",
+    "reviewer_runtime_applicability_and_evidence",
+    "reviewer_heap_applicability_and_evidence",
+    "reviewer_limitations",
+    "reviewer_rationale"
+  ],
+  "unique_review_item_ids": 96,
+  "usage_id_may_repeat_for_distinct_review_items": true
+}
