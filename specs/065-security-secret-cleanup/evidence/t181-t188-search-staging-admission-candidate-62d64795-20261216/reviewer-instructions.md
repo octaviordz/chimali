@@ -1,0 +1,9 @@
+# Independent review instructions — search-flow staged credential admission
+
+Review candidate `62d647952426cc55d1d36e779df730d18f60b301` (tree `84baf177af72bb16e30deffe5516ef07205a6ff5`), whose parent is `266def6be7a1f282a2e6343c93b9c1fbfc8b1982`. Begin by running `python verify.py --repository <candidate-checkout>` and checking every entry in `FILE-SHA256SUMS.txt`. The verifier confirms candidate/tree/parent identity, four committed source blob IDs, the committed patch, exact report totals, and packet hashes.
+
+Please provide **two separate decisions** for the exact candidate and row: (1) T181 row `U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001`; and (2) T188 row `USAGE-U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001`. Preserve each task's own prior disposition history and state whether this evidence changes that task's effective row status. Do not combine the decisions or infer T181/T188/T207 closure.
+
+Review whether moving `admitCredential` to the domain model and invoking it while `CredentialManagementViewModel` stages search emissions adequately establishes cleanup when ownership admission throws. The test asserts the original RP ID, user ID, username and display-name buffers are zeroed, the credential ID byte array is zeroed, the independent fixture remains intact, and the exact thrown exception propagates. Assess this alongside existing search-flow cancellation/replacement/failure-after-emission tests, but distinguish code-path coverage from platform memory erasure.
+
+Return reviewer identity/role, independence statement, review date, exact candidate/tree, both dispositions, rationale, accepted limits, evidence references, and a SHA-256 manifest. The checkout used for recorded validation was not clean; this limitation is explicit in `validation.md`. No release, production, device/heap, hosted integration, publication or promotion acceptance is requested.

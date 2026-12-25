@@ -1,0 +1,3 @@
+review_scope,register,row_id,candidate_commit,candidate_tree,review_disposition,reviewer_rationale,accepted_limitations
+technical,T181,USAGE-U-FIDO-CREDENTIAL-COMPONENTS-IDENTITY-RENDER-001,099d315f36e85ce55b224a3b1ffa3fe527c065b9,5c0af14c44650e96a485fffaed195b3f8bb08163,,,
+evidence_mapping,T207,USAGE-U-FIDO-CREDENTIAL-COMPONENTS-IDENTITY-RENDER-001,099d315f36e85ce55b224a3b1ffa3fe527c065b9,5c0af14c44650e96a485fffaed195b3f8bb08163,,,

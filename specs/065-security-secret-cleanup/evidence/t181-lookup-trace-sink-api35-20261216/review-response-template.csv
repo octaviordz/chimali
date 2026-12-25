@@ -1,0 +1,3 @@
+review_item_id,task,candidate_commit,candidate_tree,reviewer,reviewer_role,independence_statement,disposition,rationale,limitations
+U-FIDO-LOOKUP-TRACE-SINK-001,T181,b557e3fb77d94e067648b0b6f5aa756ca71a7229,78e59f6867df76c68f38dca2b4c0459b5277ba8e,,,,,,
+U-FIDO-LOOKUP-TRACE-SINK-001,T207,b557e3fb77d94e067648b0b6f5aa756ca71a7229,78e59f6867df76c68f38dca2b4c0459b5277ba8e,,,,,,

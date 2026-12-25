@@ -1,0 +1,2 @@
+review_item_id,candidate_commit,candidate_tree,reviewer_name,reviewer_role,review_date,independence_statement,reviewer_disposition,reviewer_rationale,reviewer_runtime_applicability_and_evidence,accepted_limitations,required_follow_up
+USAGE-U-FIDO-REGISTRATION-PROMPT-SCREEN-UI-OWNER-001,28333ff9f72fa0e5cb839a1de6109ad767693555,95b9fc11ba797cc69f66d5317f2ec7223230533f,,,,,,,,,

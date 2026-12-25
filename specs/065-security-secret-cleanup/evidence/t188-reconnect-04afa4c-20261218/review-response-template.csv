@@ -1,0 +1,2 @@
+register,row_id,candidate_commit,candidate_tree,reviewer,role,review_date,eligibility_statement,disposition,rationale,accepted_limitations,remaining_evidence
+T188,USAGE-U-FIDO-BLE-RECONNECT-STRESS-DEVICE-TEST-OWNER-001,04afa4ca0975e0b218744989d800b4b2d386498a,072af7bc4a921aa6e0df1a59bbb48a2b6781f1c2,,,,,,,,

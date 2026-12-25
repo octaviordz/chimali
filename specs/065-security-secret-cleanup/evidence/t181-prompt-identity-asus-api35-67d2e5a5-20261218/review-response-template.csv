@@ -1,0 +1,5 @@
+review_scope,register,row_id,candidate_commit,candidate_tree,review_disposition,reviewer_rationale,accepted_limitations
+technical,T181,USAGE-U-FIDO-BIOMETRIC-PROMPT-IDENTITY-BOUNDARY-001,67d2e5a5715bb80428eff323efe4e35eacfb5057,d7f6e6fb0963a7fd7ee65bb1c7c9727dfbd378c1,,,
+evidence_mapping,T207,USAGE-U-FIDO-BIOMETRIC-PROMPT-IDENTITY-BOUNDARY-001,67d2e5a5715bb80428eff323efe4e35eacfb5057,d7f6e6fb0963a7fd7ee65bb1c7c9727dfbd378c1,,,
+technical,T181,USAGE-U-FIDO-REGISTRATION-PROMPT-SCREEN-UI-OWNER-001,67d2e5a5715bb80428eff323efe4e35eacfb5057,d7f6e6fb0963a7fd7ee65bb1c7c9727dfbd378c1,,,
+evidence_mapping,T207,USAGE-U-FIDO-REGISTRATION-PROMPT-SCREEN-UI-OWNER-001,67d2e5a5715bb80428eff323efe4e35eacfb5057,d7f6e6fb0963a7fd7ee65bb1c7c9727dfbd378c1,,,

@@ -1,0 +1,4 @@
+register,review_item_id,candidate_commit,candidate_tree,reviewer,reviewer_role,review_date,independence_statement,disposition,assertion_adequacy,runtime_applicability_and_evidence,heap_applicability_and_evidence,rationale_and_limitations
+T181,USAGE-U-FIDO-LEGACY-REPOSITORY-API-OWNER-001,5e1a51dcc3f596cfb893f6177d5b914079ed129f,74bd66f8195204095968b0484127be29b6643e24,,,,,,,,,
+T181,U-FIDO-DB-SCHEMA-001,5e1a51dcc3f596cfb893f6177d5b914079ed129f,74bd66f8195204095968b0484127be29b6643e24,,,,,,,,,
+T181,USAGE-U-FIDO-LEGACY-SERVICE-API-OWNER-001,5e1a51dcc3f596cfb893f6177d5b914079ed129f,74bd66f8195204095968b0484127be29b6643e24,,,,,,,,,
