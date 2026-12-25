@@ -1,0 +1,12 @@
+capturedAt=2026-12-18T23:45:39.1205732-06:00
+adbServerPort=5038
+serial=emulator-5556
+api=35
+abi=x86_64
+fingerprint=Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+targetLocal=F6E72D6AC402BEBA9AB66EA7C27DE1FB57570A2DA65492B3D144DEB9FC4C09C4
+targetInstalled=f6e72d6ac402beba9ab66ea7c27de1fb57570a2da65492b3d144deb9fc4c09c4  /data/app/~~_SDnhlHEiQ3Os_X9X2v1zg==/com.chimali.clipboardaudit.minified-ma85CVpF4Ps3Dvp5EuI_AA==/base.apk
+testLocal=DDB1DA480006F06DB504F31CB2B0621529BB7A823667CCB6B6039891F4DBA702
+testInstalled=ddb1da480006f06db504f31cb2b0621529bb7a823667ccb6b6039891f4dba702  /data/app/~~O9wf4mY9_TRQ5R5--gA05w==/com.chimali.clipboardaudit.minified.test-OnNt0qadjGulY6jCkErfGQ==/base.apk
+candidate=6bc58586fa92ef65ca798495268f2421deab24a5
+tree=eee83212ac76b1727cfa003a169216c8b679cfe0

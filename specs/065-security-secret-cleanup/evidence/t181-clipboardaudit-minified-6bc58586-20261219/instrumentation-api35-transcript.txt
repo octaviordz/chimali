@@ -1,0 +1,44 @@
+INSTRUMENTATION_STATUS: class=com.chimali.security.ClipboardTargetMinifiedLifecycleTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.chimali.security.ClipboardTargetMinifiedLifecycleTest:
+INSTRUMENTATION_STATUS: test=minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.chimali.security.ClipboardTargetMinifiedLifecycleTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Timed out waiting for clipboard-observer-result-minified-2c3e2106-95b5-432b-9d3a-2ad5c01c2e3b-preflight.json; last observer output: 
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.awaitObserverJson(r8-map-id-d1af65e100c650e9292ebfb472faa046f327254cc676221129c1a102ac0da1d0:120)
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.observe(r8-map-id-d1af65e100c650e9292ebfb472faa046f327254cc676221129c1a102ac0da1d0:110)
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.observe$default(r8-map-id-d1af65e100c650e9292ebfb472faa046f327254cc676221129c1a102ac0da1d0:7)
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome(r8-map-id-d1af65e100c650e9292ebfb472faa046f327254cc676221129c1a102ac0da1d0:13)
+
+INSTRUMENTATION_STATUS: stream=
+Error in minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome(com.chimali.security.ClipboardTargetMinifiedLifecycleTest):
+java.lang.AssertionError: Timed out waiting for clipboard-observer-result-minified-2c3e2106-95b5-432b-9d3a-2ad5c01c2e3b-preflight.json; last observer output: 
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.awaitObserverJson(r8-map-id-d1af65e100c650e9292ebfb472faa046f327254cc676221129c1a102ac0da1d0:120)
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.observe(r8-map-id-d1af65e100c650e9292ebfb472faa046f327254cc676221129c1a102ac0da1d0:110)
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.observe$default(r8-map-id-d1af65e100c650e9292ebfb472faa046f327254cc676221129c1a102ac0da1d0:7)
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome(r8-map-id-d1af65e100c650e9292ebfb472faa046f327254cc676221129c1a102ac0da1d0:13)
+
+INSTRUMENTATION_STATUS: test=minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 20.199
+There was 1 failure:
+1) minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome(com.chimali.security.ClipboardTargetMinifiedLifecycleTest)
+java.lang.AssertionError: Timed out waiting for clipboard-observer-result-minified-2c3e2106-95b5-432b-9d3a-2ad5c01c2e3b-preflight.json; last observer output: 
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.awaitObserverJson(r8-map-id-d1af65e100c650e9292ebfb472faa046f327254cc676221129c1a102ac0da1d0:120)
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.observe(r8-map-id-d1af65e100c650e9292ebfb472faa046f327254cc676221129c1a102ac0da1d0:110)
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.observe$default(r8-map-id-d1af65e100c650e9292ebfb472faa046f327254cc676221129c1a102ac0da1d0:7)
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome(r8-map-id-d1af65e100c650e9292ebfb472faa046f327254cc676221129c1a102ac0da1d0:13)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

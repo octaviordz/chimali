@@ -1,0 +1,11 @@
+capturedAt=2026-12-18T23:43:15.8412029-06:00
+adbServerPort=5038
+serial=emulator-5556
+api=35
+abi=x86_64
+targetLocal=F6E72D6AC402BEBA9AB66EA7C27DE1FB57570A2DA65492B3D144DEB9FC4C09C4
+targetInstalled=6e4a3e9b20463a500bb744196943c100cfba1853eac1c2cdb3134fbc6612ce52  /data/app/~~gryzLeD-ulcvKmk3VqbVIA==/com.chimali.clipboardaudit.minified-xIJ_eS40RfmCXh919moQWg==/base.apk
+testLocal=DDB1DA480006F06DB504F31CB2B0621529BB7A823667CCB6B6039891F4DBA702
+testInstalled=ddb1da480006f06db504f31cb2b0621529bb7a823667ccb6b6039891f4dba702  /data/app/~~O9wf4mY9_TRQ5R5--gA05w==/com.chimali.clipboardaudit.minified.test-OnNt0qadjGulY6jCkErfGQ==/base.apk
+candidate=6bc58586fa92ef65ca798495268f2421deab24a5
+tree=eee83212ac76b1727cfa003a169216c8b679cfe0

@@ -1,0 +1,38 @@
+INSTRUMENTATION_STATUS: class=com.chimali.security.ClipboardTargetMinifiedLifecycleTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.chimali.security.ClipboardTargetMinifiedLifecycleTest:
+INSTRUMENTATION_STATUS: test=minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.chimali.security.ClipboardTargetMinifiedLifecycleTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=org.junit.ComparisonFailure: Target copy did not confirm clipboard metadata (failure=FileNotFoundException) expected:<[MetadataConfirmed]> but was:<[CopyUnavailable]>
+	at org.junit.Assert.assertEquals(r8-map-id-f9239873cbb37ea32c86e78d3d6e705d7caaf6231d864ab40c18c5edacb4d2e0:26)
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome(r8-map-id-f9239873cbb37ea32c86e78d3d6e705d7caaf6231d864ab40c18c5edacb4d2e0:320)
+
+INSTRUMENTATION_STATUS: stream=
+Error in minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome(com.chimali.security.ClipboardTargetMinifiedLifecycleTest):
+org.junit.ComparisonFailure: Target copy did not confirm clipboard metadata (failure=FileNotFoundException) expected:<[MetadataConfirmed]> but was:<[CopyUnavailable]>
+	at org.junit.Assert.assertEquals(r8-map-id-f9239873cbb37ea32c86e78d3d6e705d7caaf6231d864ab40c18c5edacb4d2e0:26)
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome(r8-map-id-f9239873cbb37ea32c86e78d3d6e705d7caaf6231d864ab40c18c5edacb4d2e0:320)
+
+INSTRUMENTATION_STATUS: test=minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 2.455
+There was 1 failure:
+1) minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome(com.chimali.security.ClipboardTargetMinifiedLifecycleTest)
+org.junit.ComparisonFailure: Target copy did not confirm clipboard metadata (failure=FileNotFoundException) expected:<[MetadataConfirmed]> but was:<[CopyUnavailable]>
+	at org.junit.Assert.assertEquals(r8-map-id-f9239873cbb37ea32c86e78d3d6e705d7caaf6231d864ab40c18c5edacb4d2e0:26)
+	at com.chimali.security.ClipboardTargetMinifiedLifecycleTest.minifiedTargetPublishesSensitiveClipAndRecordsScheduledCleanupOutcome(r8-map-id-f9239873cbb37ea32c86e78d3d6e705d7caaf6231d864ab40c18c5edacb4d2e0:320)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

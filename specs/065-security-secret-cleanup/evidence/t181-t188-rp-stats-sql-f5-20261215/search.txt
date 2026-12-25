@@ -1,0 +1,4 @@
+f5c86b1d:feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/dao/RelyingPartyConsentOwnershipTest.kt:34:            RelyingPartyDao::class.java.methods.any { method -> method.name == "getRelyingPartyStatistics" },
+f5c86b1d:feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/RelyingParty.sq:53:delete_stats:
+f5c86b1d:feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/RelyingParty.sq:56:get_stats:
+f5c86b1d:feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/RelyingParty.sq:59:get_all_stats:

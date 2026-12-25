@@ -1,0 +1,3 @@
+# RP statistics source review
+
+Assess USAGE-U-FIDO-RP-STATISTICS-REMOVAL-001 against f5c86b1db57df8926b6a335992ea84c9892f01bf / 303f346161f123c3e049d6f963188371db17a76b. Verify SHA256SUMS.txt and compare included files with Git. Inspect the SQL view and query declarations, DAO and source search, and evaluate whether the generated query access and deletion behavior affect the row disposition. The SQLite reproduction uses a minimal in-memory fixture and host SQLite, and worktree generated code is not bound to the candidate capture. Return identity, independence, disposition, rationale, limits and a response SHA-256 manifest.
