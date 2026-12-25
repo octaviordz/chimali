@@ -1,0 +1,22 @@
+Post-run checkout provenance receipt captured at 2026-12-19T16:21:55Z
+
+Full checkout path: D:\octav\source\repos\.worktrees\chimali\t260-run-d882
+Commit: cdddfe926577fe0027f9d8242f6049f04d7947cb
+Tree: 76686a20bda3eb7b5bf9c4fd191da9f29c9085bf
+Parent: d882912acb6f17c1087a077d70295b99257259bc
+Source path: app/src/androidTest/kotlin/com/chimali/ProductionProviderRegistrationTest.kt
+Source Git blob: eaa7a6b9b79bcca4a049d4dd459289b00e6a935f
+Source SHA-256: 79abafa8640bff1359b0e141bd223c66a6276c86a7f5f20b3d029220b530c177
+
+Post-run git status --porcelain=v1 --untracked-files=normal:
+<empty>
+
+Submodule configuration: No .gitmodules file; repository does not configure Git submodules.
+
+Current tool-version observation:
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Microsoft-16142610 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+
+
+Limitation: this is a post-run receipt captured during packet assembly, not a contemporaneous before-build receipt. The session notes say the tracked worktree was clean before the post-commit run, but the requested timestamped pre-build status and submodule receipts were not saved with the original run transcript. This receipt must not be represented as a pre-run proof. A clean fresh checkout and rerun remains the strongest way to close that provenance gap.

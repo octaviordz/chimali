@@ -1,0 +1,20 @@
+T260 release APK provenance (exact committed candidate cdddfe926577fe0027f9d8242f6049f04d7947cb)
+Candidate tree: 76686a20bda3eb7b5bf9c4fd191da9f29c9085bf
+
+App release APK
+Path: D:\octav\source\repos\.worktrees\chimali\t260-run-d882\app\build\outputs\apk\release\app-release.apk
+Bytes: 62876240
+SHA-256: A420DEC4A83A24F903E18CF4282399D895BF54BD1DA08397F2AE8D478D7055B2
+Apksigner verification: PASS; V2 signer certificate SHA-256 aacf23dab14cfcb36511e086a154a58945374a126837d8a997e969ba0436457f
+
+Release Android-test APK
+Path: D:\octav\source\repos\.worktrees\chimali\t260-run-d882\app\build\outputs\apk\androidTest\release\app-release-androidTest.apk
+Bytes: 3197120
+SHA-256: 0F7B8D3DD89AEC6FBC9CE861A39F953277E0E301BEBDFC65E0A192D6731AA5C6
+Apksigner verification: PASS; V2 signer certificate SHA-256 aacf23dab14cfcb36511e086a154a58945374a126837d8a997e969ba0436457f
+
+Public certificate file: signer-public-certificate.cer
+Public certificate SHA-256: AACF23DAB14CFCB36511E086A154A58945374A126837D8A997E969BA0436457F
+Certificate subject observed by apksigner: CN=Chimali Android Release, O=Chimali
+Signing key/password are not present in this evidence packet.
+

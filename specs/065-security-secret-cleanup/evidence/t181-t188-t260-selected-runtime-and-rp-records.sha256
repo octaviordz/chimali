@@ -1,0 +1,12 @@
+# Paths relative to evidence/. Original packet manifests verified before selection.
+# API 31 XML redacts the handset serial. The original XML SHA-256 is 6916d485d15cdf1059e5087feb4a5848c689f22935638494539e3949142a3d39.
+# cdddfe92 is recorded by the historical packet. Its commit object was unavailable in this checkout.
+# The historical release-configured run used a local test signer and lacks a pre-build checkout receipt.
+# The RP entity XML is already preserved in an archive.
+034bb567138c7184268eaa6ef027328b649ef7a95ff3a236ea82c54492d03861  t181-t188-rp-entity-f5-existing-evidence-20261215/reviewer-instructions.md
+396627c96c0d22f9ab7adb3ab0ed15af3b90c7fe51f1741aa1892cd36ed0136d  t260-provider-state-runtime-cdddfe92-20261219-r2/apk-provenance.txt
+4fba90fbc71b22c0725aed04399d484d195be09be30cadca7fcb50e7d89dda87  t260-provider-state-runtime-cdddfe92-20261219-r2/post-run-checkout-provenance.txt
+4149be3819f8c2953402ffc713598c481bbeb8ffa839d83d431b81b74b4a73f7  t260-provider-state-runtime-cdddfe92-20261219-r2/reports/api31-release-instrumentation.redacted.xml
+57054d42a31139af71bff7cd3a8761e09a084f596c8a14230ae00163bbf17c47  t260-provider-state-runtime-cdddfe92-20261219-r2/reports/host-regression-tests.xml
+bf7aad5dd8a399083dd191d5199df925bd34c69a3699cc420c60d933b8a5ca10  t260-provider-state-runtime-cdddfe92-20261219-r2/rerun-prerequisite.md
+aacf23dab14cfcb36511e086a154a58945374a126837d8a997e969ba0436457f  t260-provider-state-runtime-cdddfe92-20261219-r2/signer-public-certificate.cer

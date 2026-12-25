@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.util.crypto.BouncyCastleLoaderDiagnosticsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-19T16:08:58.092Z" hostname="LOQ15IRX10-3" time="0.38">
+  <properties/>
+  <testcase name="concurrent registrations return the one globally registered provider()" classname="com.chimali.fido2.util.crypto.BouncyCastleLoaderDiagnosticsTest" time="0.318"/>
+  <testcase name="bundled provider already registered returns it without replacement diagnostic()" classname="com.chimali.fido2.util.crypto.BouncyCastleLoaderDiagnosticsTest" time="0.013"/>
+  <testcase name="non bundled provider is replaced without logging provider details()" classname="com.chimali.fido2.util.crypto.BouncyCastleLoaderDiagnosticsTest" time="0.022"/>
+  <testcase name="absent provider registers bundled provider and emits bounded diagnostic()" classname="com.chimali.fido2.util.crypto.BouncyCastleLoaderDiagnosticsTest" time="0.01"/>
+  <system-out><![CDATA[Info: Registering bundled BouncyCastle provider (replacing existing: true)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
