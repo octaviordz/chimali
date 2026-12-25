@@ -1,0 +1,70 @@
+{
+  "captured_at_utc": "2026-12-19T13:55:56Z",
+  "phase": "pre-build checkout and environment preflight",
+  "build_or_test_executed": false,
+  "checkout": {
+    "path": "D:\\octav\\source\\repos\\.worktrees\\chimali\\t260-run-d882",
+    "method": "standalone Git repository populated from the source repository object database and refs; no candidate files changed",
+    "commit": "d882912acb6f17c1087a077d70295b99257259bc",
+    "tree": "f11f6c41f553c0c8b466cca0477d0a065eac9ad8",
+    "parent": "db78f38c470f980d2fb9a05aa513238a7538cb5b",
+    "test_source": "app/src/androidTest/kotlin/com/chimali/ProductionProviderRegistrationTest.kt",
+    "test_source_git_blob": "854501bc6cd513473623a7c116e4781c689eeedd",
+    "test_source_sha256": "e3f5759d5643385de15b3459e24d50314f865f123bcc235d48b2894f5eb7476f",
+    "git_status_porcelain_v1": "",
+    "git_status_empty": true,
+    "git_core_longpaths": true,
+    "git_object_alternates_configured": false,
+    "git_lfs_files_total": 3456,
+    "git_lfs_files_under_app_core_feature_gradle_tools": 0,
+    "submodules_declared": false
+  },
+  "toolchain": {
+    "gradle_wrapper": "9.6.0",
+    "gradle_runtime_observed": null,
+    "gradle_runtime_blocker": "Wrapper could not open the configured D:\\packages\\gradle lock file (Access denied); no Gradle task ran.",
+    "java_vendor": "Microsoft OpenJDK",
+    "java_version": "25.0.5.1",
+    "agp_declared": "9.5.1",
+    "android_sdk_platforms": ["android-36.1", "android-37.0"],
+    "android_build_tools": ["36.0.0", "36.1.0", "37.0.0"]
+  },
+  "release_signing": {
+    "required_variables_present": false,
+    "missing_variable_names": [
+      "CHIMALI_RELEASE_STORE_FILE",
+      "CHIMALI_RELEASE_STORE_PASSWORD",
+      "CHIMALI_RELEASE_KEY_ALIAS",
+      "CHIMALI_RELEASE_KEY_PASSWORD"
+    ],
+    "keystore_or_secret_values_recorded": false,
+    "certificate_sha256": null
+  },
+  "device": {
+    "adb_server_port": 5039,
+    "adb_server_started": true,
+    "devices_listed": 0,
+    "device_identity": null
+  },
+  "emulator_preflight": {
+    "avd": "sec065-t260-provider-api35",
+    "avd_path": "D:\\octav\\source\\repos\\.worktrees\\chimali\\t260-avd-home\\sec065-t260-provider-api35.avd",
+    "image": "AOSP ATD API 35 x86_64",
+    "installed_system_images": [
+      "android-33/aosp_atd/x86_64",
+      "android-33/google_apis/x86_64",
+      "android-35/aosp_atd/x86_64"
+    ],
+    "arm64_software_emulation_image_available": false,
+    "emulator_version": "37.3.10.0",
+    "exit_status": 1,
+    "failure": "x86_64 emulation requires hardware acceleration; Windows Hypervisor Platform was reported disabled/unavailable.",
+    "running_emulator_process": false
+  },
+  "scope": {
+    "dex_tool_run": false,
+    "apk_installed": false,
+    "user_data_cleared": false,
+    "runtime_result": "Unavailable; no test executed."
+  }
+}

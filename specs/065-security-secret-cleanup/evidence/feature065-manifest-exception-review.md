@@ -42,8 +42,8 @@ Original manifests retain their recorded paths and digests. This lookup records 
 - `no-references-c90dcff6.md` matches `specs/065-security-secret-cleanup/evidence/t181-unresolved-review-triage-20261213/no-references-c90dcff6.md`.
 - `t181-unresolved-triage.csv` matches `specs/065-security-secret-cleanup/evidence/t181-unresolved-review-triage-20261213/t181-unresolved-triage.csv`.
 - `t181-tracking.csv` has no verified matching input.
-- `review-response-completed.csv` has no verified matching input.
-- `review-disposition-summary.json` has no verified matching input.
+- `review-response-completed.csv` matches `t180-independent-review-response-c90dcff6-20261213/review-response-completed.csv`.
+- `review-disposition-summary.json` matches `t180-independent-review-response-c90dcff6-20261213/review-disposition-summary.json`.
 
 ## t190-t201-followup-evidence-20261013/r8-variant/SHA256SUMS.txt
 
@@ -123,8 +123,10 @@ Original manifests retain their recorded paths and digests. This lookup records 
 
 ## t260-provider-state-runtime-preflight-d882912a-20261219/gradle-dist-SHA256SUMS.txt
 
-The 701 Gradle distribution files were unavailable at the checked locations. The inventory remains unverified.
+All 701 digests match the installed Gradle 9.6.0 wrapper distribution under `D:/packages/gradle/wrapper/dists/gradle-9.6.0-bin/`.
 
 ## Historical compile record
 
 The retained `47361726` record describes compilation. Its commit object is unavailable locally. The packet digest and recorded source identity are preserved for later verification.
+
+The d882912a preflight source Git blob matches the recorded blob ID. Converting the Git blob from LF to CRLF reproduces the recorded checkout SHA-256.

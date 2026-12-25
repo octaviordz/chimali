@@ -1,0 +1,28 @@
+{
+  "captured_at_utc": "2026-12-19T13:59:35Z",
+  "purpose": "resolve the wrapper distribution lock-path issue without changing the project or source candidate",
+  "distribution": {
+    "version": "9.6.0",
+    "source": "D:\\packages\\gradle\\wrapper\\dists\\gradle-9.6.0-bin\\42k10rwplmzkhuboz9kdazi7s\\gradle-9.6.0",
+    "isolated_copy": "D:\\octav\\source\\repos\\.worktrees\\chimali\\t260-gradle-home\\wrapper\\dists\\gradle-9.6.0-bin\\42k10rwplmzkhuboz9kdazi7s\\gradle-9.6.0",
+    "files": 701,
+    "bytes": 156460525,
+    "per_file_sha256_comparison": "all files match; see gradle-dist-SHA256SUMS.txt"
+  },
+  "wrapper_check": {
+    "command": "gradlew.bat --version",
+    "exit_code": 0,
+    "gradle_version": "9.6.0",
+    "gradle_user_home": "D:\\octav\\source\\repos\\.worktrees\\chimali\\t260-gradle-home",
+    "launcher_java": "JetBrains Runtime 21.0.10+1-b1163.105",
+    "launcher_java_executable_sha256": "d191a44d8888c3308ad76d6a3406f78936f177c80227d2f840bc1af0dc2dfe3c",
+    "captured_output": "gradle-version-jbr21.txt",
+    "captured_output_sha256": "eeea9f4263510970c8b14573fbc567c7b9a8c9f78464891e808a39eab1684650"
+  },
+  "scope": {
+    "project_configuration_or_task_executed": false,
+    "dependency_resolution_validated": false,
+    "instrumentation_or_dex_executed": false,
+    "runtime_gate_status": "Unresolved; signing and device prerequisites remain unavailable."
+  }
+}
