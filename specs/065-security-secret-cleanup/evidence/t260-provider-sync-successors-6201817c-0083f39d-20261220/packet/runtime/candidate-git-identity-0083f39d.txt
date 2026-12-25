@@ -1,0 +1,4 @@
+commit=0083f39dbed8e97ce46216a518c3b9829a1fa10d
+parent=6201817c2950f59df38e83a050bf1ce14d77731a
+tree=8c2c7f96c1785a25970fbe778199ecb56476cfd0
+subject=test(fido2): invoke synchronized loader instance

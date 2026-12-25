@@ -1,0 +1,12 @@
+# Selected historical runtime receipts. Paths relative to this directory.
+# Local and installed APK files matched their recorded hashes before selection.
+# Binary artifacts, raw logs and duplicate snapshots are omitted.
+1ed608f60bc21a5556e1622047706a5d00c6b043a8215fec28ccfbc18a141cef  candidate-and-artifact-binding.md
+8593b5932a3967bdba612c935c1d2ebd3aa75d6cf7a816e1fcc6aa96ae536faf  owner-decision.md
+b171c4730516753adc92efc6ea3719b77976c9bf36d4a540106f2d88e3801913  README.md
+e169deb2b3929e249241670192cc664006d4f38670fc305e0eb52f25d3d83e7c  runtime/apk-identity-and-signatures-0083f39d.txt
+c01060a03146d17a21e35dece7f2995fbf45738f455c633061fc7199c2ca6ebc  runtime/candidate-git-identity-0083f39d.txt
+c51d8e93a25bb9571c4ce430599b3f46d904519e471170aba6be560a8dcd7870  runtime/device-instrumentation-output-0083f39d.txt
+f3e99a7980e71f217915d2a814adef3713502ec4e04964eda343e6858f5ee0b6  runtime/installed-hash-comparison-0083f39d.txt
+91893442e8b777c00c2dc015aab78974861f36aa1d9d57d0a8351d08c1e66177  runtime/provider-branch-marker-0083f39d.txt
+d6d369ec0bd460108326a542ae898b8596a3a750b5dc4e14364a3d376241dd31  runtime/release-r8-loader-mapping-excerpt.txt

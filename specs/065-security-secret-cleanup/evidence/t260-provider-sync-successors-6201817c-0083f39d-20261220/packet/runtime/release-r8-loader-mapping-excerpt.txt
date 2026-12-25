@@ -1,0 +1,19 @@
+com.chimali.fido2.util.crypto.BouncyCastleLoader -> mv:
+# {"id":"sourceFile","fileName":"BouncyCastleLoader.kt"}
+    com.chimali.fido2.util.crypto.BouncyCastleLoader INSTANCE -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lmv;"}
+    3:5:void <init>():10:10 -> <clinit>
+    3:5:void <clinit>():0 -> <clinit>
+    6:8:void <clinit>():0:0 -> <clinit>
+    4:9:org.bouncycastle.jce.provider.BouncyCastleProvider ensureRegistered():17:17 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Lrv;"}
+    10:13:org.bouncycastle.jce.provider.BouncyCastleProvider ensureRegistered():21:21 -> a
+    14:17:org.bouncycastle.jce.provider.BouncyCastleProvider ensureRegistered():22:22 -> a
+    18:19:org.bouncycastle.jce.provider.BouncyCastleProvider ensureRegistered():25:25 -> a
+    20:23:org.bouncycastle.jce.provider.BouncyCastleProvider ensureRegistered():35:35 -> a
+    24:25:org.bouncycastle.jce.provider.BouncyCastleProvider ensureRegistered():36:36 -> a
+    26:45:org.bouncycastle.jce.provider.BouncyCastleProvider ensureRegistered():37:37 -> a
+    46:63:org.bouncycastle.jce.provider.BouncyCastleProvider ensureRegistered():25:25 -> a
+    64:66:org.bouncycastle.jce.provider.BouncyCastleProvider ensureRegistered():38:38 -> a
+    67:71:org.bouncycastle.jce.provider.BouncyCastleProvider ensureRegistered():27:27 -> a
+    72:76:org.bouncycastle.jce.provider.BouncyCastleProvider ensureRegistered():28:28 -> a

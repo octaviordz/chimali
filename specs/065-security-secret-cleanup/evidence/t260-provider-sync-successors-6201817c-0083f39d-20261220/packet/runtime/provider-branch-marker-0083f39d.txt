@@ -1,0 +1,1 @@
+12-19 21:45:53.497  1298  1330 I System.out: T260_PROVIDER_STATE PRE_LOADER_BC_BRANCH=synthetic-sentinel:bc-absent PRE_LOADER_BC_CLASS=com.chimali.ProductionProviderRegistrationTest$RegistrationTestProvider

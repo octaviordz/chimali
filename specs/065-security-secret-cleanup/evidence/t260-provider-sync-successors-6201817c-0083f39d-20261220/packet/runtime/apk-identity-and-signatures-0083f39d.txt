@@ -1,0 +1,25 @@
+candidate=0083f39dbed8e97ce46216a518c3b9829a1fa10d
+tree=8c2c7f96c1785a25970fbe778199ecb56476cfd0
+app sha256=EAEA1D88F1C50E33CE707D085DB7FDA6487B69779C635BC21A9DABDFFFA5F76F size=62875984
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/C:/Users/octav/AppData/Local/Android/Sdk/build-tools/36.1.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Signer #1 certificate DN: CN=Chimali local review test, O=Chimali
+Signer #1 certificate SHA-256 digest: 2920f63fc75149da9b70b4d94a97e558c66ec4e4be09354c4dc2f8e56dd08f3e
+Signer #1 certificate SHA-1 digest: 37ce51b0c0566080ba9f50697535ae81b4a7af98
+Signer #1 certificate MD5 digest: 4a9740096e53ccfafe87b0e1ed43062a
+test sha256=53E54A0C8386B3BF632187F565FC2AC1A79D957DD390BE603E914556912E9463 size=3199172
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/C:/Users/octav/AppData/Local/Android/Sdk/build-tools/36.1.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Signer #1 certificate DN: CN=Chimali local review test, O=Chimali
+Signer #1 certificate SHA-256 digest: 2920f63fc75149da9b70b4d94a97e558c66ec4e4be09354c4dc2f8e56dd08f3e
+Signer #1 certificate SHA-1 digest: 37ce51b0c0566080ba9f50697535ae81b4a7af98
+Signer #1 certificate MD5 digest: 4a9740096e53ccfafe87b0e1ed43062a
+E: instrumentation (line=9)
+A: android:name(0x01010003)="androidx.test.runner.AndroidJUnitRunner" (Raw: "androidx.test.runner.AndroidJUnitRunner")
+A: android:targetPackage(0x01010021)="com.chimali" (Raw: "com.chimali")
