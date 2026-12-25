@@ -1,0 +1,3 @@
+# Consent repository cancellation review
+
+Assess USAGE-U-FIDO-USER-CONSENT-REPOSITORY-API-001. Verify SHA256SUMS.txt and inspect source, patch and result. The host test passed on worktree HEAD b19dc8bab7120d6be3da09a39215165a838c274e with uncommitted test changes and other uncommitted work. Production source matches HEAD. Mock DAO cancellation in the upstream query flow and deletion is propagated as the same exception. Assess bounded scope and missing evidence for cancellation after projection and emission, actual DAO, returned-owner lifecycle and clean candidate execution. Return identity, independence, disposition, rationale, limits and a SHA-256 response manifest.

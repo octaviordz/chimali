@@ -1,0 +1,21 @@
+# Paths relative to evidence/. Historical focused worktree runs.
+# These reports retain worktree-input limitations and grant no candidate execution credit.
+c64b7ecaed2c793c745bc0d8d705c14cfc4c8e0c2edeb48bcc4485569db9ea32  t181-t188-consent-cancel-worktree-20261215/result.xml
+db6757c33f1964e36d0ce1e040d36590c7c0baab45b7aaf110c08b330f3b7800  t181-t188-consent-cancel-worktree-20261215/reviewer-instructions.md
+a0b43cf7f54e83e5068ffe41266e9a3c8fc62f0a4b8f4404a6dc9203b2dcd449  t181-t188-consent-cancel-worktree-20261215/test-source.kt
+f005550bcd759f90552afd9c7e02b804ccd29c778bab97472f64746a43874117  t181-t188-consent-emission-worktree-20261215/result.xml
+6a4929b838ac6bfe1c237374ff7e4d7653788d0fd7524d48e1a6837647bb223f  t181-t188-consent-emission-worktree-20261215/reviewer-instructions.md
+83b8b864c0b97244878e2bf8cb495ae23d83d66abd189e4b21f8cae471daac83  t181-t188-consent-emission-worktree-20261215/test-source.kt
+d5d420b0e259eeb8389d4ba1a9d489f637bcb990b17bef8080590cb6b6c867b5  t181-t188-ctap-encoding-failure-worktree-20261215/result.xml
+38bbe6ffac669494aec5d6ebb2f4e3a2b3a5c10d10a635e6eee455f4696fe24d  t181-t188-ctap-encoding-failure-worktree-20261215/reviewer-instructions.md
+f626f79cd0b71b5b3b33503a58b178c1abe32aa9d2ce7bd7b597ebd301b6a973  t181-t188-make-result-real-owner-worktree-20261215/MakeCredentialResultOwnershipTest.kt
+016204671ce502b920a78a7f9b16c591834cb0d34c265bdab9b7b0a1add76a2d  t181-t188-make-result-real-owner-worktree-20261215/result.xml
+1f75463027a4aa2a7e7388f5c9ab49a5d400a47a7b045398d76abad75d131f2e  t181-t188-make-result-real-owner-worktree-20261215/reviewer-instructions.md
+4b14ed6967986445c873080ca2e618c108f7cb91edc37c04e5df30f853c70da2  t181-t188-reset-handler-worktree-20261215/Ctap2ResetAuthenticatorHandlerTest.kt
+6cd4c9b72a1288818ce165b14ca6c67bba53f1e9310a58bea46501b2dd0ca612  t181-t188-reset-handler-worktree-20261215/result.xml
+6334d50e6d5ee9b62388ae46eb767b29ffc9ba86b00b3dc8e045de18501f5200  t181-t188-reset-handler-worktree-20261215/reviewer-instructions.md
+7c377f8ceb98b0b044ecd68304d7b78887a885d9f65aa631b86399af19fc64c7  t181-t188-reset-readback-worktree-20261215/result.xml
+a8b6a2e72f7ef3957e4c74e2ee97ce3a5aac444c36497aa8fc9942d3c0a95e4c  t181-t188-reset-readback-worktree-20261215/reviewer-instructions.md
+6653287dd7bd07f837ddab18f0078468043b3747b5c74ca1420347260cc019ae  t181-t188-snapshot-review-worktree-20261215/README.md
+8c01f9186f28caf9f689aa8c0f5be366432472a7e928da79a93d73f381b66f9d  t181-t188-snapshot-review-worktree-20261215/result.xml
+2daf6f6ee5a721705dbed533b2a2510657894287e27511a72c495ecebbc632d0  t181-t188-snapshot-review-worktree-20261215/reviewer-instructions.md

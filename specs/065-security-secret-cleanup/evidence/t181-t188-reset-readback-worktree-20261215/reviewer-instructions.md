@@ -1,0 +1,3 @@
+# Reset read-back review
+
+Assess USAGE-U-FIDO-RELYING-PARTY-RESET-CLEANUP-001. Verify SHA256SUMS.txt. One host test passed on worktree HEAD b19dc8bab7120d6be3da09a39215165a838c274e with uncommitted test changes and other worktree modifications. Included production source matches HEAD. In-memory JDBC SQLite uses a synthetic trigger to fail RP deletion during repository reset, then reads RP and consent rows after rollback. The test removes the trigger, repeats reset, and reads both stores as empty. Assess the actual exception behavior and limits for Android SQLite, other stores, physical erasure and clean candidate execution. Return identity, independence, disposition, rationale, limitations and a SHA-256 response manifest.

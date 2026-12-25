@@ -1,0 +1,3 @@
+# CTAP encoding failure review
+
+Assess USAGE-U-FIDO-CTAP-RESPONSE-BUILDER-OWNER-001. Verify SHA256SUMS.txt. The focused host test passed on worktree HEAD b19dc8bab7120d6be3da09a39215165a838c274e with uncommitted test changes and other modifications. The included production source matches HEAD. The test injects an exception inside the HID encoding callback and observes the temporary status payload zeroed while the borrowed encoded body stays intact. Assess this bounded helper result, successful send, ownership of framed packets, actual transport rejection and clean candidate execution separately. Return identity, independence, disposition, rationale, limits and a SHA-256 response manifest.
