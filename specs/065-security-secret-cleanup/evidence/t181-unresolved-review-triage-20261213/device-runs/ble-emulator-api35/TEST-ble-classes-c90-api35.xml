@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="11" failures="3" errors="0" skipped="0" time="0.000" timestamp="2026-12-13T19:22:41" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest" tests="1" failures="1" errors="0" skipped="0" time="0.078" timestamp="2026-12-13T19:22:41" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="activeAuthenticatorAdvertisesTheFidoServiceUuid" classname="com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest" time="0.078">
+      <failure>java.lang.IllegalArgumentException: Bluetooth LE scanner is unavailable
+	at com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest.activeAuthenticatorAdvertisesTheFidoServiceUuid(FidoBleAdvertiserDiscoveryDeviceTest.kt:64)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" tests="4" failures="1" errors="0" skipped="0" time="1.534" timestamp="2026-12-13T19:22:41" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="controlPointAndNotificationConfigurationRequireMitmEncryption" classname="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" time="0.011" />
+    <testcase name="androidGattHostRegistersBothServicesBeforeReportingReady" classname="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" time="0.047">
+      <failure>java.lang.AssertionError: GATT host failed to register its required services: java.lang.IllegalStateException: Android did not provide a Bluetooth GATT server
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest$androidGattHostRegistersBothServicesBeforeReportingReady$1.invokeSuspend(FidoBleSecurityDeviceTest.kt:108)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest.androidGattHostRegistersBothServicesBeforeReportingReady(FidoBleSecurityDeviceTest.kt:88)
+</failure>
+    </testcase>
+    <testcase name="deviceInformationServiceExposesGenericReadableProductCharacteristics" classname="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" time="0.007" />
+    <testcase name="pairingFailureRejectsControlPointWriteBeforePacketAdmission" classname="com.chimali.fido2.data.transport.FidoBleSecurityDeviceTest" time="1.469" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.NordicBleLegacyAdvertisingDeviceTest" tests="1" failures="1" errors="0" skipped="0" time="0.051" timestamp="2026-12-13T19:22:41" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="connectableLegacyAdvertisingStartsOnApi28Plus" classname="com.chimali.fido2.data.transport.NordicBleLegacyAdvertisingDeviceTest" time="0.051">
+      <failure>java.lang.AssertionError: Nordic legacy advertiser failed to start: java.lang.NullPointerException: getValue(...) must not be null
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.chimali.fido2.data.transport.NordicBleLegacyAdvertisingDeviceTest$connectableLegacyAdvertisingStartsOnApi28Plus$1.invokeSuspend(NordicBleLegacyAdvertisingDeviceTest.kt:44)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.internal.ScopeCoroutine.afterResume(Scopes.kt:35)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:101)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.chimali.fido2.data.transport.NordicBleLegacyAdvertisingDeviceTest.connectableLegacyAdvertisingStartsOnApi28Plus(NordicBleLegacyAdvertisingDeviceTest.kt:25)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.transport.BluetoothHidTransportDisconnectDeviceTest" tests="1" failures="0" errors="0" skipped="0" time="1.374" timestamp="2026-12-13T19:22:41" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="hidDisconnectCancelsPendingAuthenticationAndErasesTheProductionWalletOwner" classname="com.chimali.fido2.data.transport.BluetoothHidTransportDisconnectDeviceTest" time="1.374" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.service.FidoBleLifecycleDeviceTest" tests="4" failures="0" errors="0" skipped="0" time="0.397" timestamp="2026-12-13T19:22:41" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="serviceIsPrivateAndDeclaresConnectedDeviceForegroundType" classname="com.chimali.fido2.service.FidoBleLifecycleDeviceTest" time="0.007" />
+    <testcase name="repeatedStartKeepsForegroundNotificationAndStopCleansTransport" classname="com.chimali.fido2.service.FidoBleLifecycleDeviceTest" time="0.330" />
+    <testcase name="retryAfterFailedStartupConnectsAgainAndRestoresForegroundNotification" classname="com.chimali.fido2.service.FidoBleLifecycleDeviceTest" time="0.035" />
+    <testcase name="actionlessServiceStartReactivatesSelectedTransportForStickyRecovery" classname="com.chimali.fido2.service.FidoBleLifecycleDeviceTest" time="0.025" />
+  </testsuite>
+</testsuites>

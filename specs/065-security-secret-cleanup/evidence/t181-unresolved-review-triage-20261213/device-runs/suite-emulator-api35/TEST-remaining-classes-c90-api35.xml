@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="55" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-13T19:24:53" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.crypto.CredentialPersistenceCeremonyTest" tests="2" failures="0" errors="0" skipped="0" time="3.422" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="persistentCeremoniesRecoverForEverySupportedSignatureAlgorithm" classname="com.chimali.fido2.data.crypto.CredentialPersistenceCeremonyTest" time="3.069" />
+    <testcase name="p256RegistrationAndAssertionRecoverFromEncryptedEventAndProjectionStores" classname="com.chimali.fido2.data.crypto.CredentialPersistenceCeremonyTest" time="0.353" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.CredentialProcessRestartTest" tests="3" failures="0" errors="0" skipped="0" time="0.006" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="cleanSyntheticRestartFixture" classname="com.chimali.fido2.data.crypto.CredentialProcessRestartTest" time="0.003" />
+    <testcase name="recoverAndSignAfterOperatingSystemProcessRestart" classname="com.chimali.fido2.data.crypto.CredentialProcessRestartTest" time="0.001" />
+    <testcase name="prepareSyntheticCredentialForRestartRecovery" classname="com.chimali.fido2.data.crypto.CredentialProcessRestartTest" time="0.002" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.EncryptionWrapperAliasIsolationTest" tests="2" failures="0" errors="0" skipped="0" time="0.015" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="isolatedEncryptionFactoryRejectsProductionAndUnscopedAliases" classname="com.chimali.fido2.data.crypto.EncryptionWrapperAliasIsolationTest" time="0.002" />
+    <testcase name="preExistingDeviceTestAliasIsNotReusedOrDeleted" classname="com.chimali.fido2.data.crypto.EncryptionWrapperAliasIsolationTest" time="0.013" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" tests="7" failures="0" errors="0" skipped="0" time="1.140" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="foregroundOwnerCanEndWhileAuthenticatorOwnerKeepsWalletSessionAlive" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.087" />
+    <testcase name="replacingEncryptedWalletFencesAdmittedAndroidProviderOwner" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.111" />
+    <testcase name="androidProvidersGenerateAndVerifyAllSupportedCredentialSignatures" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.369" />
+    <testcase name="encryptedProjectionReplacementRollsBackEarlierDeletionWhenInsertFails" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.176" />
+    <testcase name="severeMemoryTrimLevelsFenceWalletOwnersAndPermitEncryptedReconstruction" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.180" />
+    <testcase name="emptyEncryptedRecoveryStoreInitializesAndReconstructsTheSameWalletAndDatabase" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.169" />
+    <testcase name="generationFenceDiscardsSynchronousP256DerivationResult" classname="com.chimali.fido2.data.crypto.LocalProfileLifecycleTest" time="0.048" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.crypto.WalletRecoveryPreferenceMigrationTest" tests="1" failures="0" errors="0" skipped="0" time="0.045" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="legacyBase64RecoveryPayloadMigratesToMutableBytesAndClearsString" classname="com.chimali.fido2.data.crypto.WalletRecoveryPreferenceMigrationTest" time="0.045" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" tests="6" failures="0" errors="0" skipped="0" time="0.808" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="legacyValueTakesPrecedenceAndMigrationPreservesUnrelatedPreferences" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.235" />
+    <testcase name="concurrentCurrentValueLookupsReturnTheStoredValue" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.148" />
+    <testcase name="concurrentLegacyMigrationPreservesTheValueAndRemovesTheLegacyKey" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.125" />
+    <testcase name="unavailableLegacyPreferencesFallBackToTheCurrentDataStoreValue" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.082" />
+    <testcase name="defaultAndCurrentValuesRemainStableAcrossRepositoryInstances" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.122" />
+    <testcase name="failedMigrationWriteLeavesLegacyValueAvailableForRetry" classname="com.chimali.fido2.data.repository.Fido2SettingsRepositoryTest" time="0.096" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.domain.service.impl.UserVerificationServiceDeviceTest" tests="2" failures="0" errors="0" skipped="0" time="0.014" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="fidoPromptConfigurationBuildsForThisAndroidVersion" classname="com.chimali.fido2.domain.service.impl.UserVerificationServiceDeviceTest" time="0.003" />
+    <testcase name="deviceCredentialAvailabilityMatchesAndroidPlatformSupport" classname="com.chimali.fido2.domain.service.impl.UserVerificationServiceDeviceTest" time="0.011" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.performance.AndroidMeasurementReportTest" tests="5" failures="0" errors="0" skipped="0" time="0.026" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="performanceFailureAndIncompleteEvidenceRemainVisibleTogether" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.013" />
+    <testcase name="thresholdEqualityIsDeviceFailAndRetainsMeasurements" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.003" />
+    <testcase name="orphanedOperationAssessmentMakesReportIncomplete" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.002" />
+    <testcase name="missingContinuityEvidenceRemainsIncomplete" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.005" />
+    <testcase name="deviceReportPassesOnlyWhenEveryOccurrenceIsBelowBudget" classname="com.chimali.fido2.performance.AndroidMeasurementReportTest" time="0.003" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.performance.AndroidSimulatedLatencyAssessmentTest" tests="1" failures="0" errors="0" skipped="0" time="7.358" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="runAndroidSimulatedAssessmentAndPersistSyntheticEvidence" classname="com.chimali.fido2.performance.AndroidSimulatedLatencyAssessmentTest" time="7.358" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.performance.AndroidTimingAssessmentTest" tests="4" failures="0" errors="0" skipped="0" time="0.008" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="realPrimaryAndElapsedRealtimeClocksProduceRetainedDeltas" classname="com.chimali.fido2.performance.AndroidTimingAssessmentTest" time="0.003" />
+    <testcase name="overlappingExclusionsAreSubtractedOnlyOnce" classname="com.chimali.fido2.performance.AndroidTimingAssessmentTest" time="0.002" />
+    <testcase name="boundaryDivergenceIsValidAndUnavailableSourceIsIncomplete" classname="com.chimali.fido2.performance.AndroidTimingAssessmentTest" time="0.002" />
+    <testcase name="divergenceBeyondFiveMillisecondsIsIncompleteInEitherDirection" classname="com.chimali.fido2.performance.AndroidTimingAssessmentTest" time="0.001" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" tests="9" failures="0" errors="0" skipped="0" time="16.500" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="pairedDeviceWithoutAliasUsesFallbackNameAndIconClass" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="2.167" />
+    <testcase name="transportButtonUsesStartAndStopLabelsAndInvokesToggle" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="3.853" />
+    <testcase name="emptyPairedDeviceListHidesTheDevicesHeading" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.731" />
+    <testcase name="pairedDeviceRowsRenderNamesAndInvokeEditAndConnectActions" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="2.667" />
+    <testcase name="pairingRecoveryDialogExposesBluetoothSettingsAndRetryActions" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="2.737" />
+    <testcase name="pairedDeviceIconFallbackAndWearableClassesAreRendered" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.893" />
+    <testcase name="statusIndicatorRendersEveryConnectionStateAndAdvertisingMode" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="1.163" />
+    <testcase name="pairingHelpButtonInvokesItsAccessibleAction" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="1.615" />
+    <testcase name="pairingHelpIsAvailableWhenBleIsIdleAdvertisingOrErrored" classname="com.chimali.fido2.presentation.ui.AuthenticatorDashboardComponentsTest" time="0.674" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" tests="6" failures="0" errors="0" skipped="0" time="24.124" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="seedQrExportIsDisabledAndClearRemainsAvailable" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="3.063" />
+    <testcase name="masterSeedScreenRevealsAfterAuthenticationAndErasesOnDisposal" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="1.870" />
+    <testcase name="manualRecoveryDisablesImeLearningAutofillAndExtractedText" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="2.623" />
+    <testcase name="mnemonicGridItemsHaveMergedDescendants" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="0.827" />
+    <testcase name="devToolsTitlesHaveHeadingRole" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="0.772" />
+    <testcase name="manualRecoveryTransfersOneMutablePhraseBuffer" classname="com.chimali.fido2.presentation.ui.DevelopmentToolsScreenTest" time="14.969" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.EditPairedDeviceScreenLifecycleTest" tests="1" failures="0" errors="0" skipped="0" time="3.454" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="clearsUnsubmittedAliasDraftWhenStoppedAndRestoresPersistedAliasOnResume" classname="com.chimali.fido2.presentation.ui.EditPairedDeviceScreenLifecycleTest" time="3.454" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.LifecycleClearedStateTest" tests="1" failures="0" errors="0" skipped="0" time="2.801" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="stopsDisplayingAndReleasesLastStateValueWhenLifecycleStops" classname="com.chimali.fido2.presentation.ui.LifecycleClearedStateTest" time="2.801" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.PairedDevicesSectionLifecycleTest" tests="1" failures="0" errors="0" skipped="0" time="2.800" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="stoppingScreenCancelsRemovalSnackbarAndRestoresDevice" classname="com.chimali.fido2.presentation.ui.PairedDevicesSectionLifecycleTest" time="2.800" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.TransportSettingsDuringCeremonyTest" tests="2" failures="0" errors="0" skipped="0" time="3.295" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="registrationConsentOpensTransportSettingsWithoutConfirmingOrCancelling" classname="com.chimali.fido2.presentation.ui.TransportSettingsDuringCeremonyTest" time="1.652" />
+    <testcase name="authenticationConsentOpensTransportSettingsWithoutConfirmingOrCancelling" classname="com.chimali.fido2.presentation.ui.TransportSettingsDuringCeremonyTest" time="1.643" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest" tests="2" failures="0" errors="0" skipped="0" time="0.020" timestamp="2026-12-13T19:24:53" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="cleanupRemovesSyntheticAuthenticationNotificationFromAndroidManager" classname="com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest" time="0.009" />
+    <testcase name="authenticationNotificationUsesRedactedPublicVersion" classname="com.chimali.fido2.service.Fido2AuthNotificationPrivacyDeviceTest" time="0.011" />
+  </testsuite>
+</testsuites>

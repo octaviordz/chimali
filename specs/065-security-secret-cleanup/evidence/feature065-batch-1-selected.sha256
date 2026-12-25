@@ -1,0 +1,36 @@
+# Paths relative to evidence/. Selected historical records from verified packet manifests.
+# Historical test failures and worktree provenance limits remain applicable.
+0c5696c7fff6aa85e2936a94d710194779cd47682905b22bf4ecf8f0e6adbb8f  t181-unresolved-review-triage-20261213/benchmark-c90/README.md
+0e80410d77e04bb8b709b9b9b9d229956da0821bd9f3135e6ffa1d32c0a676b8  t181-unresolved-review-triage-20261213/benchmark-c90/com.chimali.macrobenchmark-benchmarkData.json
+9e6c60769f4ee09fe570e900d2954ca29e52f9b573283fb4849fbadcdd066341  t181-unresolved-review-triage-20261213/benchmark-c90/result.xml
+553371e626c03bc8fec960e350983302b1748a8fa5be521be783d07218adc971  t181-unresolved-review-triage-20261213/device-runs/README.md
+17d0d1372655a8e3eca21502c667adfce308b1e4fb8d095cd54f6230349a428b  t181-unresolved-review-triage-20261213/device-runs/TEST-Mi-A2-10-feature-vault-connectedDebugAndroidTest-c90-20261213.xml
+1c7279151944a3f45499a6b9f8eeea0bba779e2f18c1314f9f8a263e6627c721  t181-unresolved-review-triage-20261213/device-runs/TEST-Mi-A2-10-fido2-device-tests-c90-20261213.xml
+4332bd6b95707f5cbe6888541e4b1d8c5757cda68fc24fb20f2a4d0f62101cfa  t181-unresolved-review-triage-20261213/device-runs/TEST-com.chimali.core.domain.eventsourcing.vault.VaultCommandOwnershipTest.xml
+ccfc4190d2b064a2035ca6cf04ee103987c09351358f545c1fd04e3d7c9d62fd  t181-unresolved-review-triage-20261213/device-runs/ble-emulator-api35/PROVENANCE.md
+c455821a6c79bbb699780258c84cae94866c592842a8d8b11e381c37400117ce  t181-unresolved-review-triage-20261213/device-runs/ble-emulator-api35/TEST-ble-classes-c90-api35.xml
+ba4ad1583f23253e3f449fb52bf1ec15f820720eeb5d586d8c6a5508f72e6da5  t181-unresolved-review-triage-20261213/device-runs/perf-emulator-api35/PROVENANCE.md
+44b1d027cc21799b355599151959c69311b101dcf4aae44d9fe8e5d2d40475ca  t181-unresolved-review-triage-20261213/device-runs/suite-emulator-api35/PROVENANCE.md
+9d5e82a362f1f674c2fac945296eff443fd9fd39561affd11d0a42ce2b16932b  t181-unresolved-review-triage-20261213/device-runs/suite-emulator-api35/TEST-remaining-classes-c90-api35.xml
+38dd23dee2e35135f91e749dc64c54b2f04c20a1d1762713878d5b3749789cae  t181-unresolved-review-triage-20261213/host-runs/PROVENANCE.md
+b5e6a4ac5f72c636d7e01e657bfb34c819420ece0f978038f1fb455868a3893c  t181-unresolved-review-triage-20261213/host-runs/TEST-com.chimali.core.security.api.HdkTypesOwnershipTest.xml
+1f65ce4158eb2da10ae0ddcdb2c55f286d1d824db6827c9ac7ee626eed356714  t181-unresolved-review-triage-20261213/host-runs/TEST-com.chimali.core.security.hdkeys.HdkP256Test.xml
+39457d3c90225dad3b5fd84f00e39e41f316121fd4094b5cc9f30f77bedb14ad  t181-unresolved-review-triage-20261213/host-runs/TEST-com.chimali.core.security.impl.SecurityApiOwnershipContractTest.xml
+038f3e57de87a5bad8a27d0d6cb7f6ab2abeaa7e6b3a403a11bb5925ee115fb4  t181-unresolved-review-triage-20261213/variant-runs/PROVENANCE.md
+03996b9999038d9b32c12ca80830614406ea4e6571d57a68d0d73cadbe3d9d84  t181-unresolved-review-triage-20261213/variant-runs/README.md
+881f8bb3d8a897a3140e790426e7242a8969e7bb7ee557852f29be9012bd9e96  t181-unresolved-review-triage-20261213/variant-runs/clipboard-observation-c90_mia2_sched01-powershell51-failed.json
+36a310796da09a32f642bf36b41e90ec92df5246e511d552f25d6d4ba8b2e5e4  t181-unresolved-review-triage-20261213/variant-runs/clipboard-observation-c90_mia2_sched02-powershell51-failed.json
+b86d0c193945b6528f032b69e645f4b2b9a314fd30739e05eeeef04e17ca6fb7  t181-unresolved-review-triage-20261213/variant-runs/clipboard-observation-c90_mia2_sched03.json
+a2d9cddec382d3817f1db5fb1fff36d99387f0cbd67342e7870b6edf24ee481c  t190-t201-followup-evidence-20261013/clipboard-runs/README.md
+0a5b297a513e932639547e211cdde08a7bf540a736a8508e72472ae024672fbf  t190-t201-followup-evidence-20261013/clipboard-runs/clipboard-observation-c90_emu_min_sched01.json
+0c9ac4d73b792430f4e8bd9434d23f0579a2dba3f14f62a1a9f52b93ce9c7d75  t190-t201-followup-evidence-20261013/device-runs/paired-event-3devices/TEST-Mi A2 - 10.xml
+97f80249277b07991b06212dd8f133a279ad4bcbe68129f82b38306d5160a3ce  t190-t201-followup-evidence-20261013/device-runs/paired-event-3devices/TEST-moto g stylus 5G (2022) - 13.xml
+d3185c30fd1bf4ed11725b4bf223492c1418366568785009d5c4b79b51bac1c9  t190-t201-followup-evidence-20261013/device-runs/paired-event-3devices/TEST-sec065_candidate3b_aosp35(AVD) - 15.xml
+d6aed4cb09a52ec6e57910643532e473183a30971a8d4d3335f4b79cc60e40c5  t190-t201-followup-evidence-20261013/host-runs/TEST-com.chimali.fido2.data.database.PairedDeviceSchemaCleanupTest.xml
+c32e1f5ea318ed5b0e5a00e90e60255945f0c4451d8dab8feb71f604f548e029  t190-t201-followup-evidence-20261013/host-runs/TEST-com.chimali.fido2.domain.model.CredentialIdRepresentationPrivacyTest.xml
+2274e024105eaada3fc23dfaf762c84c88b1661ff17d3fbc543a7469e0fed1ce  t190-t201-followup-evidence-20261013/host-runs/TEST-com.chimali.fido2.domain.service.UserVerificationTypesOwnershipTest.xml
+561f8d298d279ace85fd2a793467fb4a7ddb2c22e57ac9e6f03a51941c766f7b  t190-t201-followup-evidence-20261013/host-runs/TEST-com.chimali.fido2.performance.SimulatedAssessmentFixtureDisposeOwnershipTest.xml
+060f7501484522e4f4c5076d393198a061d16794bd4cf409a5f7c9f5655b349e  t190-t201-followup-evidence-20261013/r8-variant/README.md
+89562c0224f32524812251f1e96ed13b5d887bb44e99e69e83722fc000795e97  t190-t201-followup-evidence-20261013/vault-render/TEST-Mi A2 - 10-entry-save-error.xml
+0d2a0e3ea48d393a08cf64957a56eaa8a3ef477b9f79b393cae85870e9ef8162  t190-t201-followup-evidence-20261013/vault-render/TEST-moto g stylus 5G (2022) - 13-entry-save-error.xml
+7a94fc637746ddc3a07024cba76c2802d05f78d765034d356fc0a2988dba1370  t190-t201-followup-evidence-20261013/vault-render/TEST-sec065_candidate3b_aosp35(AVD) - 15-entry-save-error.xml

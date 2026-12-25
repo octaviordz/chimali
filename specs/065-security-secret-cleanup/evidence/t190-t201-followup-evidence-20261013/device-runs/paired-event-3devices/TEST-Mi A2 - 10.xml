@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-13T21:18:26" hostname="localhost">
+  <testsuite name="com.chimali.fido2.data.transport.BluetoothHidTransportPairedEventDeviceTest" tests="1" failures="0" errors="0" skipped="0" time="2.525" timestamp="2026-12-13T21:18:26" hostname="localhost">
+    <properties>
+      <property name="device" value="2ac6876" />
+    </properties>
+    <testcase name="successfulAssertionPublishesInteractionSuccessfulForConnectedHost" classname="com.chimali.fido2.data.transport.BluetoothHidTransportPairedEventDeviceTest" time="2.525" />
+  </testsuite>
+</testsuites>
