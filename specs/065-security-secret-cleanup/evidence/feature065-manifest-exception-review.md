@@ -1,0 +1,130 @@
+# Feature 065 manifest exception review
+
+Original manifests retain their recorded paths and digests. This lookup records where matching bytes were found. It does not establish new execution or review credit.
+
+## t181-t188-03a8-eaef-carryforward-review-20261216/prior-reviewer-input-SHA256SUMS.txt
+
+- `03a8d834-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/03a8d834-response.csv`.
+- `1fc87f4e-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/1fc87f4e-response.csv`.
+- `36a1b0d9-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/36a1b0d9-response.csv`.
+- `57308f4c-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/57308f4c-response.csv`.
+- `6403a138-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/6403a138-response.csv`.
+- `92f9d8df-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/92f9d8df-response.csv`.
+- `9bb77de8-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/9bb77de8-response.csv`.
+- `a39d8801-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/a39d8801-response.csv`.
+- `cea88b7d-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/cea88b7d-response.csv`.
+- `d1c02b82-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/d1c02b82-response.csv`.
+- `e743a14c-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/e743a14c-response.csv`.
+- `f2bb17b0-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/f2bb17b0-response.csv`.
+- `implementation-agent.md` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/implementation-agent.md`.
+- `review.md` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/review.md`.
+
+## t181-t188-03a8-eaef-carryforward-review-20261216/prior-v7-round-SHA256SUMS.txt
+
+- `nested-packets/t181-t188-captured-diagnostics-disposal-review-36a1b0d-20261216.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/nested-packets/t181-t188-captured-diagnostics-disposal-review-36a1b0d-20261216.zip`.
+- `nested-packets/t181-t188-credential-id-privacy-review-a39d8801-20261216.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/nested-packets/t181-t188-credential-id-privacy-review-a39d8801-20261216.zip`.
+- `nested-packets/t181-t188-ctap-result-owner-review-03a8d834-20261216.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/nested-packets/t181-t188-ctap-result-owner-review-03a8d834-20261216.zip`.
+- `nested-packets/t181-t188-direct-fido-logcat-privacy-review-e743a14-20261216.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/nested-packets/t181-t188-direct-fido-logcat-privacy-review-e743a14-20261216.zip`.
+- `nested-packets/t181-t188-hdk-manager-api-review-6403a138-20261216.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/nested-packets/t181-t188-hdk-manager-api-review-6403a138-20261216.zip`.
+- `nested-packets/t181-t188-paired-device-row-deletion-review-f2bb17b-20261216.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/nested-packets/t181-t188-paired-device-row-deletion-review-f2bb17b-20261216.zip`.
+- `nested-packets/t181-t188-simulated-assessment-dispose-review-d1c02b8-20261216.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/nested-packets/t181-t188-simulated-assessment-dispose-review-d1c02b8-20261216.zip`.
+- `nested-packets/t181-t188-storage-result-review-57308f4-20261216.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/nested-packets/t181-t188-storage-result-review-57308f4-20261216.zip`.
+- `nested-packets/t181-t188-test-credential-buffer-review-9bb77de8-20261216.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/nested-packets/t181-t188-test-credential-buffer-review-9bb77de8-20261216.zip`.
+- `nested-packets/t181-t188-truncated-snapshot-review-1fc87f4e-20261216.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/t181-t188-independent-followups-r3-20261216/t181-t188-truncated-snapshot-review-1fc87f4e-20261216.zip`.
+- `nested-packets/t181-t188-user-verification-types-review-92f9d8df-20261216.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/nested-packets/t181-t188-user-verification-types-review-92f9d8df-20261216.zip`.
+- `nested-packets/t181-t188-vault-command-owner-review-cea88b7-20261216.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/nested-packets/t181-t188-vault-command-owner-review-cea88b7-20261216.zip`.
+- `README.md` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/README.md`.
+- `verify_review_round.py` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/verify_review_round.py`.
+
+## t181-unresolved-review-triage-20261213/reassessment-SHA256SUMS.txt
+
+- `reviewer-instructions.md` matches `specs/065-security-secret-cleanup/evidence/t181-unresolved-review-triage-20261213/reviewer-instructions.md`.
+- `no-references-c90dcff6.md` matches `specs/065-security-secret-cleanup/evidence/t181-unresolved-review-triage-20261213/no-references-c90dcff6.md`.
+- `t181-unresolved-triage.csv` matches `specs/065-security-secret-cleanup/evidence/t181-unresolved-review-triage-20261213/t181-unresolved-triage.csv`.
+- `t181-tracking.csv` has no verified matching input.
+- `review-response-completed.csv` has no verified matching input.
+- `review-disposition-summary.json` has no verified matching input.
+
+## t190-t201-followup-evidence-20261013/r8-variant/SHA256SUMS.txt
+
+- `*specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/README.md` matches `specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/README.md`.
+- `*specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/clipboardAuditMinified-writer-keep-mapping.txt` matches `specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/clipboardAuditMinified-writer-keep-mapping.txt`.
+- `*specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-dex-seam-descriptors.txt` matches `specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-dex-seam-descriptors.txt`.
+- `*specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-vault-seam-mapping.txt` matches `specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-vault-seam-mapping.txt`.
+- `*specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-writer-keep-mapping.txt` matches `specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-writer-keep-mapping.txt`.
+
+## t206-eligibility-addendum-ta-20261217/T206-ARTIFACTS-SHA256SUMS.txt
+
+- `t206-eligibility-addendum-ta-20261217/README.md` matches `specs/065-security-secret-cleanup/evidence/t206-eligibility-addendum-ta-20261217/README.md`.
+- `t206-eligibility-addendum-ta-20261217/verify_addendum.py` matches `specs/065-security-secret-cleanup/evidence/t206-eligibility-addendum-ta-20261217/verify_addendum.py`.
+- `t206-eligibility-addendum-ta-20261217/reconcile_eligibility.py` matches `specs/065-security-secret-cleanup/evidence/t206-eligibility-addendum-ta-20261217/reconcile_eligibility.py`.
+- `t206-eligibility-addendum-ta-20261217/reconcile_task_status.py` matches `specs/065-security-secret-cleanup/evidence/t206-eligibility-addendum-ta-20261217/reconcile_task_status.py`.
+- `t206-eligibility-addendum-ta-20261217/candidate-specific-eligibility-overlay.csv` matches `specs/065-security-secret-cleanup/evidence/t206-eligibility-addendum-ta-20261217/candidate-specific-eligibility-overlay.csv`.
+- `t206-eligibility-addendum-ta-20261217/t188-candidate-aware-effective-r12.csv` matches `specs/065-security-secret-cleanup/evidence/t206-eligibility-addendum-ta-20261217/t188-candidate-aware-effective-r12.csv`.
+- `t206-eligibility-addendum-ta-20261217/t181-candidate-specific-overlay-ta-20261217.csv` matches `specs/065-security-secret-cleanup/evidence/t206-eligibility-addendum-ta-20261217/t181-candidate-specific-overlay-ta-20261217.csv`.
+- `t206-eligibility-addendum-ta-20261217/task-review-reconciliation.csv` matches `specs/065-security-secret-cleanup/evidence/t206-eligibility-addendum-ta-20261217/task-review-reconciliation.csv`.
+- `t206-eligibility-addendum-ta-20261217/TASK-REVIEW-RECONCILIATION.md` matches `specs/065-security-secret-cleanup/evidence/t206-eligibility-addendum-ta-20261217/TASK-REVIEW-RECONCILIATION.md`.
+- `t206-eligibility-addendum-ta-20261217/T206-VERIFICATION-AND-RECONCILIATION.md` matches `specs/065-security-secret-cleanup/evidence/t206-eligibility-addendum-ta-20261217/T206-VERIFICATION-AND-RECONCILIATION.md`.
+- `t206-t242-independent-review-transfer-20261217/reviewer-instructions.md` matches `specs/065-security-secret-cleanup/evidence/t206-t242-independent-review-transfer-20261217/reviewer-instructions.md`.
+- `t206-t242-independent-review-transfer-20261217/t242-sealed-child-packet.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t242-independent-review-transfer-20261217/t242-sealed-child-packet.zip`.
+- `t206-t242-independent-review-transfer-20261217/verify_transfer.py` matches `specs/065-security-secret-cleanup/evidence/t206-t242-independent-review-transfer-20261217/verify_transfer.py`.
+- `t206-t242-independent-review-transfer-20261217/TRANSFER-SHA256SUMS.txt` matches `specs/065-security-secret-cleanup/evidence/t206-t242-independent-review-transfer-20261217/TRANSFER-SHA256SUMS.txt`.
+- `t206-t242-independent-review-transfer-20261217/t242-independent-review-transfer-20261217.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t242-independent-review-transfer-20261217/t242-independent-review-transfer-20261217.zip`.
+
+## t206-t207-v7-review-verification-r4-20261216/review-packet-r2/reviewer-input/T181-T188-v7-TA-r2-SHA256SUMS.txt
+
+- `03a8d834-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/03a8d834-response.csv`.
+- `1fc87f4e-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/1fc87f4e-response.csv`.
+- `36a1b0d9-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/36a1b0d9-response.csv`.
+- `57308f4c-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/57308f4c-response.csv`.
+- `6403a138-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/6403a138-response.csv`.
+- `92f9d8df-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/92f9d8df-response.csv`.
+- `9bb77de8-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/9bb77de8-response.csv`.
+- `a39d8801-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/a39d8801-response.csv`.
+- `cea88b7d-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/cea88b7d-response.csv`.
+- `d1c02b82-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/d1c02b82-response.csv`.
+- `e743a14c-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/e743a14c-response.csv`.
+- `f2bb17b0-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/f2bb17b0-response.csv`.
+- `implementation-agent.md` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/implementation-agent.md`.
+- `review.md` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/review.md`.
+
+## t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/SHA256SUMS.txt
+
+- `03a8d834-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/03a8d834-response.csv`.
+- `1fc87f4e-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/1fc87f4e-response.csv`.
+- `36a1b0d9-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/36a1b0d9-response.csv`.
+- `57308f4c-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/57308f4c-response.csv`.
+- `6403a138-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/6403a138-response.csv`.
+- `92f9d8df-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/92f9d8df-response.csv`.
+- `9bb77de8-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/9bb77de8-response.csv`.
+- `a39d8801-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/a39d8801-response.csv`.
+- `cea88b7d-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/cea88b7d-response.csv`.
+- `d1c02b82-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/d1c02b82-response.csv`.
+- `e743a14c-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/e743a14c-response.csv`.
+- `f2bb17b0-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/f2bb17b0-response.csv`.
+- `implementation-agent.md` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/implementation-agent.md`.
+- `review.md` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/review.md`.
+
+## t207-partition-audit-r2-20261215.SHA256SUMS.txt
+
+- `evidence/t207-partition-audit-r2-20261215.md` matches `specs/065-security-secret-cleanup/evidence/t207-partition-audit-r2-20261215.md`.
+
+## t260-provider-state-followup-20261219/SHA256SUMS.txt
+
+- `README.md` matches `t260-clean-compile-review-intake-20261219.zip!incoming-addendum/revision-3-review-packet.zip!sealed-review-packet-db78-20261219.zip!t260-provider-state-followup-20261219.zip!README.md`.
+- `ProductionProviderRegistrationTest.kt` matches `specs/065-security-secret-cleanup/evidence/t260-provider-state-followup-20261219/ProductionProviderRegistrationTest.kt`.
+- `build_followup_package.py` matches `specs/065-security-secret-cleanup/evidence/t260-provider-state-followup-20261219/build_followup_package.py`.
+- `compile-ec998e69-fresh.log` matches `specs/065-security-secret-cleanup/evidence/t260-provider-state-followup-20261219/compile-ec998e69-fresh.log`.
+- `prior-refresh-packet.zip` matches `specs/065-security-secret-cleanup/evidence/t260-provider-state-followup-20261219/prior-refresh-packet.zip`.
+- `reviewer-instructions.md` matches `specs/065-security-secret-cleanup/evidence/t260-provider-state-followup-20261219/reviewer-instructions.md`.
+- `reviewer-response-original.zip` matches `specs/065-security-secret-cleanup/evidence/t260-provider-state-followup-20261219/reviewer-response-original.zip`.
+- `verify_t260_provider_state_review.py` matches `specs/065-security-secret-cleanup/evidence/t260-provider-state-followup-20261219/verify_t260_provider_state_review.py`.
+- `version-2-correction-and-followup.md` matches `specs/065-security-secret-cleanup/evidence/t260-provider-state-followup-20261219/version-2-correction-and-followup.md`.
+
+## t260-provider-state-runtime-preflight-d882912a-20261219/gradle-dist-SHA256SUMS.txt
+
+The 701 Gradle distribution files were unavailable at the checked locations. The inventory remains unverified.
+
+## Historical compile record
+
+The retained `47361726` record describes compilation. Its commit object is unavailable locally. The packet digest and recorded source identity are preserved for later verification.

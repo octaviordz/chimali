@@ -1,0 +1,5 @@
+060f7501484522e4f4c5076d393198a061d16794bd4cf409a5f7c9f5655b349e *specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/README.md
+3a3664e09faa3ceb244e7159d856aac0c191843d08b50b439a4887565e6a5d3a *specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/clipboardAuditMinified-writer-keep-mapping.txt
+2fefa5faa182be298757852b5be79ca4789650f88398f89fc4098d23663d7c39 *specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-dex-seam-descriptors.txt
+7309d822307dce8d3abf9bac000c6e9cb5584c5fbcf7d8e1885ee682290429f5 *specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-vault-seam-mapping.txt
+4383f1a412b922658ddde675a7d58015c5b2e43ff50292ecd8cef0ac17385e2e *specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-writer-keep-mapping.txt

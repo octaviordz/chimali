@@ -1,0 +1,14 @@
+1382094:com.chimali.MainActivityKt -> com.chimali.MainActivityKt:
+1382096:    7:12:void logDeniedStartupPermissions(java.util.Map,kotlin.jvm.functions.Function2):96:96 -> logDeniedStartupPermissions
+1382097:    13:26:java.lang.Object kotlin.collections.CollectionsKt___CollectionsKt.find(java.lang.Iterable,kotlin.jvm.functions.Function1):1807:1807 -> logDeniedStartupPermissions
+1382098:    13:26:void logDeniedStartupPermissions(java.util.Map,kotlin.jvm.functions.Function2):96 -> logDeniedStartupPermissions
+1382099:    27:48:java.lang.Object kotlin.collections.CollectionsKt___CollectionsKt.find(java.lang.Iterable,kotlin.jvm.functions.Function1):1808:1808 -> logDeniedStartupPermissions
+1382100:    27:48:void logDeniedStartupPermissions(java.util.Map,kotlin.jvm.functions.Function2):96 -> logDeniedStartupPermissions
+1382101:    49:56:void logDeniedStartupPermissions(java.util.Map,kotlin.jvm.functions.Function2):97:97 -> logDeniedStartupPermissions
+1444230:com.chimali.fido2.util.logging.AndroidLogDirectoryProvider -> com.chimali.fido2.util.logging.AndroidLogDirectoryProvider:
+1444241:com.chimali.fido2.util.logging.LocalCrashReportingLogWriter -> com.chimali.fido2.util.logging.LocalCrashReportingLogWriter:
+1444367:com.chimali.fido2.util.logging.LogDirectoryProvider -> com.chimali.fido2.util.logging.LogDirectoryProvider:
+1555461:    55:61:void com.chimali.MainActivityKt.logDeniedStartupPermissions$default(java.util.Map,kotlin.jvm.functions.Function2,int,java.lang.Object):94:94 -> l
+1555463:    62:65:void com.chimali.MainActivityKt.logDeniedStartupPermissions$default(java.util.Map,kotlin.jvm.functions.Function2,int,java.lang.Object):92:92 -> l
+1687700:    421:426:kotlin.Unit com.chimali.MainActivityKt.logDeniedStartupPermissions$lambda$0(java.lang.String,java.lang.String):0:0 -> invoke
+1687702:    427:429:kotlin.Unit com.chimali.MainActivityKt.logDeniedStartupPermissions$lambda$0(java.lang.String,java.lang.String):94:94 -> invoke

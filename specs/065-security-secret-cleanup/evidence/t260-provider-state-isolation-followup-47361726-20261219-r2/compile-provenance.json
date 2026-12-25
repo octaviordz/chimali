@@ -1,0 +1,32 @@
+{
+  "candidate": {
+    "commit": "47361726af5c5f3a8b5e62345230e51420bfe098",
+    "tree": "57ba68760cbef5b95a8e397f9f53db5f11d2ff02",
+    "parent": "cdddfe926577fe0027f9d8242f6049f04d7947cb",
+    "testSourcePath": "app/src/androidTest/kotlin/com/chimali/ProductionProviderRegistrationTest.kt",
+    "testSourceGitBlob": "3e091f89c1146db1f7d517bf872f66067294280e",
+    "testSourceSha256": "e6fab4c06cd821e7629a52ecbe575320ca5f1c786d2b1a8e5f2ca5b6bf4fc77d"
+  },
+  "toolchain": {
+    "gradle": "9.6.0",
+    "jvm": "JetBrains Runtime 21.0.10+1-b1163.105",
+    "androidGradlePlugin": "9.5.1",
+    "kotlin": "2.3.21",
+    "readOnlyDependencyCache": "D:/packages/gradle/caches"
+  },
+  "execution": {
+    "task": ":app:compileReleaseAndroidTestKotlin",
+    "projectProperty": "chimaliTestBuildType=release",
+    "offline": true,
+    "rerunTasks": true,
+    "exitCode": 0,
+    "result": "BUILD SUCCESSFUL",
+    "actionableTasksExecuted": 156,
+    "log": "compile-release-android-test.log",
+    "logSha256": "883db3c9c5dd79794bb745ca3aa5d0d78c0da092737561d5cc9e2a6a1c439533",
+    "candidateWorktreeTrackedStatusAfter": "clean",
+    "instrumentationExecuted": false,
+    "apkPackagedOrInstalled": false,
+    "networkDependencyResolution": false
+  }
+}
