@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.domain.service.UserVerificationTypesOwnershipTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-14T01:35:33.140Z" hostname="LOQ15IRX10-3" time="0.002">
+  <properties/>
+  <testcase name="availability reports no method when all sources are unavailable()" classname="com.chimali.fido2.domain.service.UserVerificationTypesOwnershipTest" time="0.001"/>
+  <testcase name="pin configuration complexity requires letter and digit()" classname="com.chimali.fido2.domain.service.UserVerificationTypesOwnershipTest" time="0.0"/>
+  <testcase name="availability prefers biometric then pin then device lock()" classname="com.chimali.fido2.domain.service.UserVerificationTypesOwnershipTest" time="0.0"/>
+  <testcase name="biometric type parsing is case-insensitive and maps unknown to none()" classname="com.chimali.fido2.domain.service.UserVerificationTypesOwnershipTest" time="0.0"/>
+  <testcase name="verification state and context enums expose the expected contract surface()" classname="com.chimali.fido2.domain.service.UserVerificationTypesOwnershipTest" time="0.0"/>
+  <testcase name="enrollment status exposes strongest enrolled biometric type only when enrolled()" classname="com.chimali.fido2.domain.service.UserVerificationTypesOwnershipTest" time="0.0"/>
+  <testcase name="pin configuration enforces length bounds()" classname="com.chimali.fido2.domain.service.UserVerificationTypesOwnershipTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
