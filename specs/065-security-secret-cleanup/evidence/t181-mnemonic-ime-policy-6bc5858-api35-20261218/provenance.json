@@ -1,0 +1,60 @@
+{
+  "schema": "feature065-mnemonic-ime-review-evidence-v1",
+  "candidate": {
+    "commit": "6bc58586fa92ef65ca798495268f2421deab24a5",
+    "tree": "eee83212ac76b1727cfa003a169216c8b679cfe0",
+    "parent": "04afa4ca0975e0b218744989d800b4b2d386498a",
+    "source_worktree_was_clean": true,
+    "implementation_test_author": "Codex session agent; Git author metadata is the repository-configured identity, not an authorship attestation"
+  },
+  "scope": {
+    "row_id": "USAGE-U-FIDO-MNEMONIC-IME-POLICY-001",
+    "registers": ["T181", "T207"],
+    "register_decisions_are_separate": true
+  },
+  "toolchain": {
+    "gradle": "9.6.0",
+    "kotlin": "2.3.21",
+    "launcher_jvm": "Microsoft 25.0.5.1",
+    "daemon_jvm": "JetBrains 21.0.10",
+    "os": "Windows 11 amd64"
+  },
+  "host_test": {
+    "task": ":feature:fido2:testAndroidHostTest",
+    "test_class": "com.chimali.fido2.presentation.ui.SensitiveMnemonicInputPolicyTest",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "report": "results/host-junit.xml",
+    "report_sha256": "6b390421816586592b88c09617840d194c5de25ea7580c98839acac6ccc09a31"
+  },
+  "device_test": {
+    "runner": "AndroidJUnitRunner",
+    "class": "com.chimali.fido2.presentation.ui.SensitiveMnemonicInputPolicyDeviceTest",
+    "method": "editorMetadataIsRestrictedAndAutofillImportanceIsRestoredOnDisposal",
+    "tests": 1,
+    "result": "passed",
+    "api": 35,
+    "abi": "x86_64",
+    "device": "Android ATD built for x86_64",
+    "avd": "sec065_candidate3b_aosp35",
+    "serial": "emulator-5556",
+    "adb_server_port": 5038,
+    "fingerprint": "Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+    "preflight": "results/device-preflight.txt",
+    "instrumentation_output": "results/device-instrumentation.txt",
+    "instrumentation_output_sha256": "dbf4bc483f162a26ad0dc463d7406886a69027743faa6563c5a85d679e7aa8ba",
+    "apk_sha256": "8a09763769939b95881638f2c2f55efd9e0946e328e8815ce53b5c6f12bdb73c",
+    "apk_bytes": 163369164,
+    "apk_included": false,
+    "cleanup": "test APK uninstalled; pm path returned no package path"
+  },
+  "source_blobs": {
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicy.kt": "d48e2d9f81eef2a0dfe31ed686d6b850bcf6799f",
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicyTest.kt": "df70b5eac71687c56b2eaacb5388bba8c1c91735",
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicyDeviceTest.kt": "a728ee8337015296a5f105c0c3568099ffff458e"
+  },
+  "gradle_transcript": "results/gradle-verification.log",
+  "gradle_connected_task_note": "AGP connectedAndroidDeviceTest --serial failed before test execution with UnsupportedOperationException in getFilteredDevices; the class-filtered AndroidJUnitRunner run above used the candidate-built APK directly."
+}

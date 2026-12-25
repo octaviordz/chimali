@@ -1,0 +1,10 @@
+# Paths relative to evidence/. Selected historical mnemonic IME review records.
+# Source files are available from the candidate Git objects listed in provenance.json.
+7c98b77956ef05ef36834289ebe84990d0b3a0c74a8262421a88dbc01778ebd5  t181-mnemonic-ime-policy-6bc5858-api35-20261218/provenance.json
+fb88c477a31839d4f0078782c43e385f5e879fd9a82af1ff67098ea10a1045e9  t181-mnemonic-ime-policy-6bc5858-api35-20261218/README.md
+dbf4bc483f162a26ad0dc463d7406886a69027743faa6563c5a85d679e7aa8ba  t181-mnemonic-ime-policy-6bc5858-api35-20261218/results/device-instrumentation.txt
+6b390421816586592b88c09617840d194c5de25ea7580c98839acac6ccc09a31  t181-mnemonic-ime-policy-6bc5858-api35-20261218/results/host-junit.xml
+e6a815f8340cc1fd5edb527af54a6079ae4561aec49c6a9eccf592e01931c91c  t181-mnemonic-ime-policy-6bc5858-api35-20261218/review-instructions.md
+adbac5203618e62da6469f8e7040e403db557e030dc0c60b88f780246c4b5a03  t181-mnemonic-ime-policy-6bc5858-api35-20261218/review-response-template.csv
+63721312ff7a8a67ee162d42567a4b2736ea78cd7400899e17293656b42fb345  t181-mnemonic-ime-policy-6bc5858-api35-20261218/t181-row-context.csv
+dbc2616d6e2998f3678a920670df41aebabc03123c35c7d2ff89294bfd430882  t181-mnemonic-ime-policy-6bc5858-api35-20261218/t207-row-context.csv
