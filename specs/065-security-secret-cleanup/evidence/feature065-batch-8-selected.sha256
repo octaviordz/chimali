@@ -1,0 +1,10 @@
+# Historical manifests, reports and provenance. Paths relative to evidence/.
+1c7279151944a3f45499a6b9f8eeea0bba779e2f18c1314f9f8a263e6627c721  t181-device-test-harness-assumption-217156c-20261216/prior-c90-device-report.xml
+6c66786dff4dae096d4d8564d71f84894e2b0c026b990a7343bfaceed2205e14  t181-production-r8-evidence-6bc58586-20261219/r8-build-evidence.md
+4332bd6b95707f5cbe6888541e4b1d8c5757cda68fc24fb20f2a4d0f62101cfa  t181-unresolved-review-triage-20261213/host-runs/TEST-com.chimali.core.domain.eventsourcing.vault.VaultCommandOwnershipTest.xml
+02a0179a18037eaaa1cd87422e5dd4fd052ca499b558b9dee4be44298dfca612  t188-ble-discovery-peer-897239a-20261218/output-metadata.json
+11bb4524b75e5393094aff8035cbdcf7c2a68d9795b340bf760345c226b13698  t188-startup-log-proguard-followup-8c8dddd-20261218/reports/TEST-ASUS_AI2302 - 15.redacted.xml
+c0515c8e84f3907fd0ac0eea9049038fc080cc53ef3a4b95ec10e8a4890eb134  t190-t201-followup-evidence-20261013/clipboard-runs/merged-manifest-clipboardAuditMinifiedAndroidTest-postfix.xml
+9b5d3ba1d1908983032ec98c7bd7caffe70086f69f7c2b7000850830ed18416f  t190-t201-followup-evidence-20261013/clipboard-runs/merged-manifest-clipboardAuditMinifiedAndroidTest.xml
+8b547d92fb9137918acf83eadbecf987dc9071b7382f1cc15e2d15ba2e9ee590  t260-provider-state-clean-compile-d882912a-20261219/README.md
+f89940f3e4352d53208c19174d94ef5822b1edbc17696734c0d237544da6823d  t260-provider-state-followup-20261219/review-intake-db78f38c-20261219.md

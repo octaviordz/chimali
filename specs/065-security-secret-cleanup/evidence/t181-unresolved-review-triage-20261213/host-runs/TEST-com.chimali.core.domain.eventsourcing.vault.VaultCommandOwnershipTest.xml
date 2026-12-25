@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.core.domain.eventsourcing.vault.VaultCommandOwnershipTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-13T08:17:58.235Z" hostname="LOQ15IRX10-3" time="0.072">
+  <properties/>
+  <testcase name="update command clear sensitive memory erases present buffers and tolerates absent ones()" classname="com.chimali.core.domain.eventsourcing.vault.VaultCommandOwnershipTest" time="0.04"/>
+  <testcase name="delete command clear sensitive memory is a no-op()" classname="com.chimali.core.domain.eventsourcing.vault.VaultCommandOwnershipTest" time="0.013"/>
+  <testcase name="create command clear sensitive memory erases title and payload buffers()" classname="com.chimali.core.domain.eventsourcing.vault.VaultCommandOwnershipTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
