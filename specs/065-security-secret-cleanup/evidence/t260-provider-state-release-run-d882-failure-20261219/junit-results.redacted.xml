@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="4" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-12-19T15:47:20" hostname="localhost">
+  <testsuite name="com.chimali.ProductionProviderRegistrationTest" tests="4" failures="1" errors="0" skipped="0" time="0.004" timestamp="2026-12-19T15:47:20" hostname="localhost">
+    <properties>
+      <property name="device" value="[device serial redacted]" />
+    </properties>
+    <testcase name="productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa" classname="com.chimali.ProductionProviderRegistrationTest" time="0.001">
+      <failure>java.lang.NoSuchFieldError: No field INSTANCE of type Lmv; in class Lmv; or its superclasses (declaration of 'mv' appears in /data/app/~~SCyuGh49BwTLE79tsB_Frw==/com.chimali-1bYv1h3nBTcf-IOv487M0A==/base.apk!1)
+	at com.chimali.ProductionProviderRegistrationTest.productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa(r8-map-id-8c465f53f66bac2fa55c6b62e063ec73905e91a05f9054135d3d86fc29b79c77:158)
+</failure>
+    </testcase>
+    <testcase name="incompleteSnapshotDoesNotMutateRegistryAndReleasesItsLock" classname="com.chimali.ProductionProviderRegistrationTest" time="0.000" />
+    <testcase name="restorationFailureRemainsVisibleAndReleasesItsLock" classname="com.chimali.ProductionProviderRegistrationTest" time="0.000" />
+    <testcase name="unknownSnapshotCleanupDoesNotChangeRegistryAndReleasesItsLock" classname="com.chimali.ProductionProviderRegistrationTest" time="0.003" />
+  </testsuite>
+</testsuites>

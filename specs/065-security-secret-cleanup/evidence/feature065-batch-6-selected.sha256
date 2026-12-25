@@ -1,0 +1,15 @@
+# Historical evidence. Paths relative to evidence/.
+# The d882 API 31 report records one failure. The handset serial is redacted.
+# The DEX approval status describes the packet date. The owner later deferred approved DEX work to a future session.
+b9152a040e4ef0774bacf7b86658c4481c035e0515c13c5e2118432335f3b8fb  t260-provider-state-release-run-d882-failure-20261219/junit-results.redacted.xml
+0a36ccd4a173dcc441348c2601d93288b321543240c5f4b9b14f1a9292975bc6  t260-provider-state-release-run-d882-failure-20261219/README.redacted.md
+47204b2392cfdee5ca57eb79a6e591cf4989812c54c54bae92b1b801925e6eda  t181-unresolved-review-triage-20261213/device-runs/perf-emulator-api35/f062-asus35-calibration-01-quiet-001-holdout.csv
+d607a4df7f83ae6351e7f7a3343b0d70ac02ac2254ded3051db7baaca08fb6f2  t181-unresolved-review-triage-20261213/device-runs/perf-emulator-api35/f062-measure-pilot-01-quiet-001.csv
+a7354c3dfca3acfe3383401d59a84a8027d54266867bad58ca77c8dda6be22a6  t181-unresolved-review-triage-20261213/device-runs/perf-emulator-api35/f062-overhead-explore-01-quiet.csv
+055b59c9293c67be454d9aaaf635ac01d0af65b8a5abb14d91c0faa5a918bae6  t181-unresolved-review-triage-20261213/device-runs/perf-emulator-api35/f062-overhead-explore-07-quiet.csv
+b5f24120cdbb90b52eeeaa1d6a121c22550cfcb5e2fe949639789957a5086525  t181-unresolved-review-triage-20261213/variant-runs/merged-manifest-clipboardAuditMinified.xml
+5e40ab333b02c0781b53aa56d2a52a0183a98b7e08722741a773a8bea7e964de  t181-unresolved-review-triage-20261213/variant-runs/merged-manifest-diagnosticDebug.xml
+97d75fa5852072d8d59257a58183cd5b2aeaaad33bf99411e21ddc49baf2aa85  t181-unresolved-review-triage-20261213/variant-runs/merged-manifest-diagnosticRelease.xml
+b59eba6b21774772f74333670e8eee144b4c0f618bd84b4f19e8f262bb9a7543  t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/approval-status.md
+e3c7d75ccdb71c98e961992dfde2370a42d3538344ca39bfce00898daf1cf8b7  t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/review-response-template.csv
+71fca1856d859e1ac97e6cfb2218d6ca530c9220518f2ce702cf307586ab761f  t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/reviewer-instructions.md
