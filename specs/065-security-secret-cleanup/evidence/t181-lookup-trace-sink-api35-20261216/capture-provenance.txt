@@ -1,0 +1,12 @@
+device=emulator-5554
+sdk=35
+abi=x86_64
+fingerprint=Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+model=Android ATD built for x86_64
+installed_apk_path=/data/app/~~0Q4nHUAUy3AGsbhMrAn2Mw==/com.chimali.fido2.traceprivacy.test-k03AfGOXRvcf5Q6ra_1TvA==/base.apk
+installed_apk_sha256=ed79817d9bd504850eaf15ce3d40677aff3b764a0e69fcc63b667c49e6375146  /data/app/~~0Q4nHUAUy3AGsbhMrAn2Mw==/com.chimali.fido2.traceprivacy.test-k03AfGOXRvcf5Q6ra_1TvA==/base.apk
+local_apk_sha256=ed79817d9bd504850eaf15ce3d40677aff3b764a0e69fcc63b667c49e6375146
+candidate_commit=b557e3fb77d94e067648b0b6f5aa756ca71a7229
+candidate_tree=78e59f6867df76c68f38dca2b4c0459b5277ba8e
+production_sink_git_blob=d48cdbe113cb5656912c524e8d71352d9d337097
+device_test_source_sha256=b57911fbba2f2ff782db815681321f11f459faa5a661bc7230466dbb76b05370
