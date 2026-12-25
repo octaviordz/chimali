@@ -1,0 +1,17 @@
+# Paths relative to evidence/. Redacted copies omit the physical handset serial.
+# Original packet hashes were verified before redaction. No new tests were run.
+b0da73a9f1718eed5dbbc67343e8101a8111afc2cd888b8b636a8b7cd58ef4ad  t181-credential-component-render-asus-api35-67d2e5a5-20261218/README.redacted.md
+b84f656e4f249d1f4fff3e08dc3d8e15b8b237f6e3c54c6e64f737421d59c277  t181-credential-component-render-asus-api35-67d2e5a5-20261218/source-bindings.csv
+67d8935a96a1be43b25034fc9d149ecd4ef3965aa7f803bbcbf1bc8a9c2bf078  t181-credential-component-render-asus-api35-67d2e5a5-20261218/test-result.redacted.xml
+33f8bc2f0c01e54486610a06558392f5ad6a6f24c3719b10fca8c2b3cab46623  t181-credential-render-followup-099d315-asus-api35-20261218/candidate-commit.txt
+649c44cdec3507fb7f57a76c5f54bd1d28759b13afc981550a66af1766734817  t181-credential-render-followup-099d315-asus-api35-20261218/candidate-tree.txt
+fa2038c36436e2dc3cfe10edb8513e15ea80eade1a8f841dcc8e678757428ad5  t181-credential-render-followup-099d315-asus-api35-20261218/frame-count.txt
+8a83f9148e292d373fbef11964c094d432e4a851008f802af2282315e1fec969  t181-credential-render-followup-099d315-asus-api35-20261218/README.redacted.md
+78868197885e6ba51e331f62207507fb5ff6e1781a098e19c840735c38c83697  t181-credential-render-followup-099d315-asus-api35-20261218/source-bindings.csv
+b7d3c0ac9a72cbfd4dc55a932b80c177bb103f10a4602c69ce1c2bad98700c6e  t181-credential-render-followup-099d315-asus-api35-20261218/test-result.redacted.xml
+a46dfa909a1998f6029c8f68e687dca5221a39f8ddbc58cbb9ea2ad757435dcb  t181-lookup-trace-sink-asus-api35-67d2e5a5-20261218/README.redacted.md
+728df4f042c52b5f1043952af68d60d1882d52b80f1e570d8825b7d809cd20f5  t181-lookup-trace-sink-asus-api35-67d2e5a5-20261218/source-bindings.csv
+a5aaa926099d27261a6e727026f883f28feb8eb56c60732a41fec9d37bbbc498  t181-lookup-trace-sink-asus-api35-67d2e5a5-20261218/test-result.redacted.xml
+c5c8809918fc5233b2953722a9c3efd87f4f3e9a19f0135802f2a4cc3be33976  t181-prompt-identity-asus-api35-67d2e5a5-20261218/README.redacted.md
+649dd97e8614f1f0edb87994588fdd3becfa9803a54ae2beaf3bc9bb38b61c16  t181-prompt-identity-asus-api35-67d2e5a5-20261218/source-bindings.csv
+8e14a2fc895f6f39dbaa6b83a34648c3483a2395487f0e246fe739f212c7ef22  t181-prompt-identity-asus-api35-67d2e5a5-20261218/test-result.redacted.xml

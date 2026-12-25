@@ -1,0 +1,8 @@
+dataset_size=120
+scroll_gestures=6
+distinct_user_id=credential-id-000
+distinct_display_name=credential-display-000
+initial_credential=credential-username-000|rp-000.render.example
+scrolled_credential=credential-username-060|rp-060.render.example
+frames_during_scroll_traversal=312
+device=ASUS_AI2302 sdk=35

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-18T08:29:27" hostname="localhost">
+  <testsuite name="com.chimali.fido2.presentation.ui.BiometricPromptComponentIdentityBoundaryDeviceTest" tests="1" failures="0" errors="0" skipped="0" time="0.986" timestamp="2026-12-18T08:29:27" hostname="localhost">
+    <properties>
+      <property name="device" value="[device serial redacted]" />
+    </properties>
+    <testcase name="promptReceivesCurrentIdentityAndCancelsWhenIdentityChangesOrComponentDisposes" classname="com.chimali.fido2.presentation.ui.BiometricPromptComponentIdentityBoundaryDeviceTest" time="0.986" />
+  </testsuite>
+  <testsuite name="com.chimali.fido2.presentation.ui.RegistrationPromptSystemCallbackDeviceTest" tests="1" failures="0" errors="0" skipped="0" time="1.532" timestamp="2026-12-18T08:29:27" hostname="localhost">
+    <properties>
+      <property name="device" value="[device serial redacted]" />
+    </properties>
+    <testcase name="delayedCallbackFromCancelledPromptKeepsReplacementPromptOwnedAndCarriesOldId" classname="com.chimali.fido2.presentation.ui.RegistrationPromptSystemCallbackDeviceTest" time="1.532" />
+  </testsuite>
+</testsuites>

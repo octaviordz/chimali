@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-18T08:52:59" hostname="localhost">
+  <testsuite name="com.chimali.fido2.presentation.management.CredentialListRenderBoundaryDeviceTest" tests="1" failures="0" errors="0" skipped="0" time="21.516" timestamp="2026-12-18T08:52:59" hostname="localhost">
+    <properties>
+      <property name="device" value="[device serial redacted]" />
+    </properties>
+    <testcase name="credentialListRendersAndScrollsLargeDatasetOnDevice" classname="com.chimali.fido2.presentation.management.CredentialListRenderBoundaryDeviceTest" time="21.516" />
+  </testsuite>
+</testsuites>
