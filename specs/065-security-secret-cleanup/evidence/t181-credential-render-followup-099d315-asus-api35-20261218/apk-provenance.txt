@@ -1,0 +1,6 @@
+APK: feature/fido2/build/outputs/apk/androidTest/fido2-androidTest.apk
+Size bytes: 163663502
+Local SHA-256: 2a2eaff3d24b6654b2408ded2a65dd7da284241c1877144ed369652ce609f7ea
+Installed package: com.chimali.fido2.test
+Installed APK path: /data/app/~~WWpICiWTd47pJAF7v7DeNw==/com.chimali.fido2.test-v9keGhFDxPxEGB8LQlEo9A==/base.apk
+Installed base.apk SHA-256: 2a2eaff3d24b6654b2408ded2a65dd7da284241c1877144ed369652ce609f7ea

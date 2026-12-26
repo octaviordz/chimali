@@ -1,0 +1,3 @@
+PowerShell environment: ANDROID_SERIAL=[device serial redacted]
+Command: .\gradlew.bat :feature:fido2:connectedAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.chimali.fido2.presentation.management.CredentialListRenderBoundaryDeviceTest' --no-daemon
+The connected test output reports only ASUS_AI2302 - 15. The Nokia was not used.

@@ -1,0 +1,12 @@
+Candidate commit: 04afa4ca0975e0b218744989d800b4b2d386498a
+Candidate tree: 072af7bc4a921aa6e0df1a59bbb48a2b6781f1c2
+Parent: 993bed845622831f87957235aec2cec60060f92e
+Variant: androidDeviceTest
+Application ID: com.chimali.fido2.test
+APK: fido2-androidTest.apk
+APK SHA-256: bc895b6997c82cafa656dd7ccebeb6ddda310353c5ecb04dda934e9ff04f7549
+APK bytes: 163352780
+Installed Motorola APK: /data/app/~~WMMMYTdZTnYQ6-ztDPCnVQ==/com.chimali.fido2.test-lRzQO6I8QyMwYax_KT8XJQ==/base.apk
+Installed Motorola SHA-256: bc895b6997c82cafa656dd7ccebeb6ddda310353c5ecb04dda934e9ff04f7549  /data/app/~~WMMMYTdZTnYQ6-ztDPCnVQ==/com.chimali.fido2.test-lRzQO6I8QyMwYax_KT8XJQ==/base.apk
+Installed Nokia APK: /data/app/~~jhadWBYnfe8WfdT78fmQBg==/com.chimali.fido2.test-MoZogQS0YZbGAcivmvbKNQ==/base.apk
+Installed Nokia SHA-256: bc895b6997c82cafa656dd7ccebeb6ddda310353c5ecb04dda934e9ff04f7549  /data/app/~~jhadWBYnfe8WfdT78fmQBg==/com.chimali.fido2.test-MoZogQS0YZbGAcivmvbKNQ==/base.apk

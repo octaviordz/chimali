@@ -1,0 +1,9 @@
+Candidate commit: 897239ae0506e24270d73831433656299e7b2a46
+Candidate tree: 9a963dd28b52e6f5d1ca1aad656bb681686474c1
+Parent: 195fbf758018774aa666f191879e8d61d6b97a9d
+Variant: androidDeviceTest
+Application ID: com.chimali.fido2.test
+Artifact: fido2-androidTest.apk
+SHA-256: 402885cc84396976ad224e23d48df85b5e6acffe09cfc27f65278b0ec889a3c5
+Size: 163336396 bytes
+Installed base.apk SHA-256 queried on both devices matched the built APK.

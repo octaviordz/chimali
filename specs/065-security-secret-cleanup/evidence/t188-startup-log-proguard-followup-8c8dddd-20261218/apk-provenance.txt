@@ -1,0 +1,9 @@
+Variant: diagnosticRelease (non-debuggable; R8 enabled; devRelease signing; diagnostic R8 seam)
+R8 full rebuild: see r8-build.txt; --rerun-tasks; build successful.
+Focused connected instrumentation run after R8 rebuild: see gradle-run.txt; build successful.
+app/build/outputs/apk/diagnosticRelease/app-diagnosticRelease.apk | bytes=62925172 | sha256=cdcf5677f476c74ce1bf1e250f7f590c30b602d0e583707f3ac37804a33e4f96
+app/build/outputs/apk/androidTest/diagnosticRelease/app-diagnosticRelease-androidTest.apk | bytes=3187216 | sha256=ff96decf99ad4f13fdf2088fe703650fd5dddd08a10d95413525f305da8f76cb
+app/build/outputs/mapping/diagnosticRelease/mapping.txt | bytes=237325057 | sha256=46c7a24a41651623da3267eaadc24415d7f71f770379e7736d2defa998e91c66
+app/build/outputs/mapping/diagnosticRelease/usage.txt | bytes=4767168 | sha256=e52118215f9cbbf83a5a5f0a71e5a25b3c24e5f38be394d12849b408cf24faa4
+app/build/outputs/mapping/diagnosticRelease/configuration.txt | bytes=105128 | sha256=c00006d7b69ed21eadbc1f82abe08a5d50d572680ad0b278f607bd370d39043c
+Installed APK read-back hash: unavailable; Gradle removed target and test packages after successful run.

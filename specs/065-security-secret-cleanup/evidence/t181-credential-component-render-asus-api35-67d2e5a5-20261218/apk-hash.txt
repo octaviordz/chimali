@@ -1,0 +1,6 @@
+
+Algorithm : SHA256
+Hash      : E297B0BF1EA82B3B0A8F769E887C2EC79FF4133DF9F80C1047ED840CCBA5942B
+Path      : D:\octav\source\repos\.worktrees\chimali\sec065-t176-c90dcff6\feature\fido2\build\outputs\apk\androidTest\fido2-androidTest.apk
+
+
