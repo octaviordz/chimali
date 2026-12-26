@@ -1,0 +1,306 @@
+diff --git a/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceDeviceTest.kt b/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceDeviceTest.kt
+index 1f0cd0d7..a3d6eae1 100644
+--- a/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceDeviceTest.kt
++++ b/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceDeviceTest.kt
+@@ -9,6 +9,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
+ import androidx.test.platform.app.InstrumentationRegistry
+ import com.chimali.core.common.annotation.Req
+ import com.chimali.core.domain.time.TimeProvider
++import com.chimali.fido2.domain.repository.UserConsentRepository
++import io.mockk.mockk
+ import com.chimali.fido2.presentation.ui.allowFidoUserVerification
+ import kotlinx.coroutines.runBlocking
+ import org.junit.Assert.assertEquals
+@@ -26,7 +28,12 @@ class UserVerificationServiceDeviceTest {
+             val context = InstrumentationRegistry.getInstrumentation().targetContext
+             val biometricManager = BiometricManager.from(context)
+             val keyguardManager = context.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+-            val service = UserVerificationServiceImpl(biometricManager, keyguardManager, TimeProvider())
++            val service = UserVerificationServiceImpl(
++                biometricManager,
++                keyguardManager,
++                TimeProvider(),
++                mockk<UserConsentRepository>(relaxed = true),
++            )
+ 
+             val expected =
+                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+diff --git a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceCacheTest.kt b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceCacheTest.kt
+index dac9c8ef..4fef2e9f 100644
+--- a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceCacheTest.kt
++++ b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceCacheTest.kt
+@@ -3,6 +3,7 @@ package com.chimali.fido2.domain.service.impl
+ import android.app.KeyguardManager
+ import androidx.biometric.BiometricManager
+ import com.chimali.core.domain.time.TimeProvider
++import com.chimali.fido2.domain.repository.UserConsentRepository
+ import io.mockk.every
+ import io.mockk.mockk
+ import io.mockk.verify
+@@ -28,7 +29,7 @@ class UserVerificationServiceCacheTest {
+             every { timeProvider.epochMillis() } returnsMany listOf(100_000L, 0L, 1L)
+             var elapsedRealtimeMs = 1_000L
+             val service =
+-                UserVerificationServiceImpl(biometricManager, keyguardManager, timeProvider) {
++                UserVerificationServiceImpl(biometricManager, keyguardManager, timeProvider, mockk<UserConsentRepository>(relaxed = true)) {
+                     elapsedRealtimeMs
+                 }
+ 
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/UserConsentRecordDao.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/UserConsentRecordDao.kt
+index 279ac108..551c93fc 100644
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/UserConsentRecordDao.kt
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/UserConsentRecordDao.kt
+@@ -56,6 +56,17 @@ class UserConsentRecordDao(
+         }
+     }
+ 
++    /** Deletes all records for an RP using an operation-owned searchable token. */
++    @Req("NFR-SEC-041", "TR-AUTH-031")
++    fun deleteConsentByRpId(rpId: RpId) {
++        val rpIdIndex = metadataProtectionService.getRpIdIndex(rpId.value)
++        try {
++            database.userConsentRecordQueries.delete_by_rp_id(rpIdIndex)
++        } finally {
++            rpIdIndex.fill(0)
++        }
++    }
++
+     /**
+      * Returns recent consent rows, optionally filtered by RP ID. On filtered collection, the lookup token is
+      * created for the collection lifetime, borrowed by SQLDelight, and erased on completion, failure, or
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/Fido2RepositoryImpl.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/Fido2RepositoryImpl.kt
+index 678b796b..1ddc02e3 100644
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/Fido2RepositoryImpl.kt
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/Fido2RepositoryImpl.kt
+@@ -19,8 +19,11 @@ class Fido2RepositoryImpl(
+         userName: String,
+         userDisplayName: String,
+     ): Outcome<CredentialId, DomainError> {
+-        // DEFERRED(040): FIDO2 registration — pending CTAP2 ceremony implementation
+-        return Outcome.Success(CredentialId.fromEncoded("mock-credential-id"))
++        // The legacy endpoint lacks the MakeCredential challenge/options and cannot safely
++        // claim registration. Fail closed instead of returning a fabricated credential ID.
++        return Outcome.Error(
++            DomainError.ValidationError("Credential registration requires a complete MakeCredential request"),
++        )
+     }
+ 
+     override fun getAllCredentials(): Flow<PasskeyCredential> = credentialRepository.getAllCredentials()
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImpl.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImpl.kt
+index 4388663f..aa361f15 100644
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImpl.kt
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImpl.kt
+@@ -1,31 +1,106 @@
+ package com.chimali.fido2.data.repository
+ 
++import com.chimali.core.domain.model.ConsentOperationType
+ import com.chimali.core.domain.model.UserConsentRecord
++import com.chimali.core.domain.valueobject.CredentialId
+ import com.chimali.core.domain.valueobject.RpId
++import com.chimali.fido2.data.dao.UserConsentRecordDao
++import com.chimali.fido2.data.database.User_consent_record
+ import com.chimali.fido2.domain.repository.UserConsentRepository
++import java.nio.ByteBuffer
++import java.nio.CharBuffer
++import java.nio.charset.CodingErrorAction
++import java.nio.charset.StandardCharsets
+ import kotlinx.coroutines.flow.Flow
+-import kotlinx.coroutines.flow.flowOf
++import kotlinx.coroutines.flow.map
++import kotlinx.coroutines.CancellationException
++import kotlinx.datetime.Instant
+ import org.koin.core.annotation.Single
+ 
++/** SQLDelight-backed consent storage. Temporary RP plaintext buffers are erased after projection. */
+ @Single
+-class UserConsentRepositoryImpl : UserConsentRepository {
+-    override suspend fun recordConsent(consentRecord: UserConsentRecord): Result<Unit> {
+-        // DEFERRED(040): Consent persistence — pending schema design
+-        return Result.success(Unit)
++class UserConsentRepositoryImpl(
++    private val userConsentRecordDao: UserConsentRecordDao,
++) : UserConsentRepository {
++    override suspend fun recordConsent(consentRecord: UserConsentRecord): Result<Unit> =
++        persist { userConsentRecordDao.insertConsent(consentRecord) }
++
++    override fun getConsentRecordsByRpId(rpId: RpId): Flow<List<UserConsentRecord>> =
++        userConsentRecordDao.getRecentConsent(rpId, QUERY_LIMIT).map(::toDomainRecords)
++
++    override fun getAllConsentRecords(): Flow<List<UserConsentRecord>> =
++        userConsentRecordDao.getRecentConsent(null, QUERY_LIMIT).map(::toDomainRecords)
++
++    override suspend fun deleteConsentRecordsByRpId(rpId: RpId): Result<Unit> =
++        persist { userConsentRecordDao.deleteConsentByRpId(rpId) }
++
++    private fun toDomainRecords(rows: List<User_consent_record>): List<UserConsentRecord> {
++        val records = mutableListOf<UserConsentRecord>()
++        try {
++            rows.forEach { row ->
++                var chars: CharArray? = null
++                try {
++                    chars = decodeUtf8(row.rp_id)
++                    records +=
++                        UserConsentRecord.fromText(
++                            id = row.id,
++                            operationType = ConsentOperationType.valueOf(row.operation_type),
++                            rpId = CharBuffer.wrap(checkNotNull(chars)),
++                            credentialId = row.credential_id?.let(CredentialId::fromEncoded),
++                            timestamp = Instant.fromEpochMilliseconds(row.timestamp),
++                            isBiometricUsed = row.biometric_used != 0L,
++                            isPinUsed = row.pin_used != 0L,
++                        )
++                } finally {
++                    chars?.fill('\u0000')
++                }
++            }
++            return records
++        } catch (failure: Throwable) {
++            records.forEach(UserConsentRecord::eraseSensitiveText)
++            throw failure
++        } finally {
++            rows.forEach { row ->
++                row.rp_id.fill(0)
++                row.rp_id_index?.fill(0)
++            }
++        }
+     }
+ 
+-    override fun getConsentRecordsByRpId(rpId: RpId): Flow<List<UserConsentRecord>> {
+-        // DEFERRED(040): Consent persistence — pending schema design
+-        return flowOf(emptyList())
++    private suspend fun persist(operation: () -> Unit): Result<Unit> =
++        try {
++            operation()
++            Result.success(Unit)
++        } catch (cancelled: CancellationException) {
++            throw cancelled
++        } catch (_: Exception) {
++            Result.failure(IllegalStateException("Consent persistence failed"))
++        }
++
++    private fun decodeUtf8(bytes: ByteArray): CharArray {
++        val decoder =
++            StandardCharsets.UTF_8
++                .newDecoder()
++                .onMalformedInput(CodingErrorAction.REPORT)
++                .onUnmappableCharacter(CodingErrorAction.REPORT)
++        val output = CharBuffer.allocate(bytes.size)
++        try {
++            decoder.decode(ByteBuffer.wrap(bytes), output, true).throwOnError()
++            decoder.flush(output).throwOnError()
++            return output.array().copyOf(output.position())
++        } finally {
++            output.array().fill('\u0000')
++        }
+     }
+ 
+-    override fun getAllConsentRecords(): Flow<List<UserConsentRecord>> {
+-        // DEFERRED(040): Consent persistence — pending schema design
+-        return flowOf(emptyList())
++    private fun java.nio.charset.CoderResult.throwOnError() {
++        if (isError) throwException()
++        check(isUnderflow) { "Consent RP ID exceeded the bounded decoding buffer" }
+     }
+ 
+-    override suspend fun deleteConsentRecordsByRpId(rpId: RpId): Result<Unit> {
+-        // DEFERRED(040): Consent persistence — pending schema design
+-        return Result.success(Unit)
++    private companion object {
++        // Repository methods expose all matching rows; callers such as statistics and time-range queries
++        // intentionally request more than the service's usual 50-row presentation limit.
++        const val QUERY_LIMIT = Int.MAX_VALUE
+     }
+ }
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceImpl.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceImpl.kt
+index c369f759..659a177d 100644
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceImpl.kt
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceImpl.kt
+@@ -10,6 +10,7 @@ import com.chimali.core.common.result.Outcome
+ import com.chimali.core.domain.model.UserConsentRecord
+ import com.chimali.core.domain.time.TimeProvider
+ import com.chimali.core.domain.valueobject.RpId
++import com.chimali.fido2.domain.repository.UserConsentRepository
+ import com.chimali.fido2.domain.service.BiometricEnrollmentStatus
+ import com.chimali.fido2.domain.service.BiometricStrength
+ import com.chimali.fido2.domain.service.BiometricType
+@@ -19,7 +20,8 @@ import com.chimali.fido2.domain.service.UserVerificationRequirement
+ import com.chimali.fido2.domain.service.UserVerificationService
+ import com.chimali.fido2.domain.service.VerificationContext
+ import kotlinx.coroutines.flow.Flow
+-import kotlinx.coroutines.flow.flowOf
++import kotlinx.coroutines.flow.collect
++import kotlinx.coroutines.flow.flow
+ import org.koin.core.annotation.Single
+ 
+ @Single
+@@ -27,6 +29,7 @@ class UserVerificationServiceImpl(
+     private val biometricManager: BiometricManager,
+     private val keyguardManager: KeyguardManager,
+     private val timeProvider: TimeProvider,
++    private val userConsentRepository: UserConsentRepository,
+ ) : UserVerificationService {
+     private var elapsedRealtimeMs: () -> Long = SystemClock::elapsedRealtime
+ 
+@@ -35,8 +38,9 @@ class UserVerificationServiceImpl(
+         biometricManager: BiometricManager,
+         keyguardManager: KeyguardManager,
+         timeProvider: TimeProvider,
++        userConsentRepository: UserConsentRepository,
+         elapsedRealtimeMs: () -> Long,
+-    ) : this(biometricManager, keyguardManager, timeProvider) {
++    ) : this(biometricManager, keyguardManager, timeProvider, userConsentRepository) {
+         this.elapsedRealtimeMs = elapsedRealtimeMs
+     }
+ 
+@@ -178,16 +182,46 @@ class UserVerificationServiceImpl(
+         )
+ 
+     override suspend fun recordUserConsent(consent: UserConsentRecord): Outcome<Unit, DomainError> {
+-        // DEFERRED(040): Consent persistence — pending UserConsentRepository completion
+-        return Outcome.Success(Unit)
++        return userConsentRepository.recordConsent(consent).fold(
++            onSuccess = { Outcome.Success(Unit) },
++            onFailure = { Outcome.Error(DomainError.DatabaseError("Unable to persist user consent")) },
++        )
+     }
+ 
+     override fun getRecentConsentRecords(
+         rpId: RpId?,
+         limit: Int,
+-    ): Flow<UserConsentRecord> {
+-        // DEFERRED(040): Consent query — pending UserConsentRepository completion
+-        return flowOf()
++    ): Flow<UserConsentRecord> = flow {
++        if (limit <= 0) return@flow
++        var emitted = 0
++        val records = if (rpId == null) userConsentRepository.getAllConsentRecords() else userConsentRepository.getConsentRecordsByRpId(rpId)
++        val pendingOwners = mutableListOf<UserConsentRecord>()
++        try {
++            records.collect { batch ->
++                pendingOwners.addAll(batch)
++                while (pendingOwners.isNotEmpty()) {
++                    val record = pendingOwners.first()
++                    if (emitted >= limit) {
++                        record.eraseSensitiveText()
++                        pendingOwners.removeAt(0)
++                        continue
++                    }
++                    emitted++
++                    var transferred = false
++                    try {
++                        emit(record)
++                        transferred = true
++                    } finally {
++                        // Match repository batch ownership: downstream failure means ownership
++                        // did not transfer, so erase the current record before propagating.
++                        if (!transferred) record.eraseSensitiveText()
++                    }
++                    pendingOwners.removeAt(0)
++                }
++            }
++        } finally {
++            pendingOwners.forEach(UserConsentRecord::eraseSensitiveText)
++        }
+     }
+ 
+     /** Current verification policy borrows the RP only for this decision and retains no association. */

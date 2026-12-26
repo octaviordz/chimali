@@ -1,0 +1,47 @@
+diff --git a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationConsentPersistenceTest.kt b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationConsentPersistenceTest.kt
+index dab8a657..86b494fb 100644
+--- a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationConsentPersistenceTest.kt
++++ b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationConsentPersistenceTest.kt
+@@ -15,12 +15,42 @@ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertFailsWith
+ import kotlin.test.assertIs
++import kotlin.test.assertSame
+ import kotlin.test.assertTrue
++import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.flow.collect
+ import kotlinx.coroutines.flow.flowOf
+ import kotlinx.coroutines.test.runTest
+ 
+ class UserVerificationConsentPersistenceTest {
++    @Test
++    fun `cancellation after one transfer erases current and pending consent owners`() =
++        runTest {
++            val repository = mockk<UserConsentRepository>()
++            val records = listOf(consent("transferred"), consent("cancelled"), consent("pending"))
++            every { repository.getAllConsentRecords() } returns flowOf(records)
++            val cancellation = CancellationException("synthetic collector cancellation")
++            var transferred: UserConsentRecord? = null
++
++            try {
++                val failure = assertFailsWith<CancellationException> {
++                    service(repository).getRecentConsentRecords(rpId = null, limit = 3).collect { record ->
++                        if (transferred != null) throw cancellation
++                        transferred = record
++                    }
++                }
++
++                assertSame(cancellation, failure)
++                assertSame(records.first(), transferred)
++                assertTrue(records.first().rpIdText.any { it != '\u0000' })
++                records.drop(1).forEach { record ->
++                    assertTrue(record.rpIdText.all { it == '\u0000' }, record.id)
++                }
++            } finally {
++                records.forEach(UserConsentRecord::eraseSensitiveText)
++            }
++        }
++
+     @Test
+     fun `consent write is delegated to persistence and only reports success after it succeeds`() =
+         runTest {

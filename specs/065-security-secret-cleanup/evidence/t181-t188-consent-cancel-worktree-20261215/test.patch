@@ -1,0 +1,40 @@
+diff --git a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImplTest.kt b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImplTest.kt
+index 447e8462..b65b2f62 100644
+--- a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImplTest.kt
++++ b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImplTest.kt
+@@ -17,12 +17,35 @@ import java.nio.ByteBuffer
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertFailsWith
++import kotlin.test.assertSame
+ import kotlin.test.assertTrue
+ import kotlinx.coroutines.flow.first
++import kotlinx.coroutines.flow.flow
+ import kotlinx.coroutines.flow.flowOf
++import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.test.runTest
+ 
+ class UserConsentRepositoryImplTest {
++    @Test
++    fun `consent query and deletion propagate cancellation`() =
++        runTest {
++            val dao = mockk<UserConsentRecordDao>()
++            val queryCancellation = CancellationException("synthetic query cancellation")
++            val deleteCancellation = CancellationException("synthetic delete cancellation")
++            every { dao.getRecentConsent(any(), any()) } returns flow { throw queryCancellation }
++            every { dao.deleteConsentByRpId(any()) } throws deleteCancellation
++            val repository = UserConsentRepositoryImpl(dao)
++
++            val queryFailure = assertFailsWith<CancellationException> { repository.getAllConsentRecords().first() }
++            val deleteFailure = assertFailsWith<CancellationException> {
++                repository.deleteConsentRecordsByRpId(RpId("example.com"))
++            }
++
++            assertSame(queryCancellation, queryFailure)
++            assertSame(deleteCancellation, deleteFailure)
++            verify(exactly = 1) { dao.deleteConsentByRpId(RpId("example.com")) }
++        }
++
+     @Test
+     fun `record and delete delegate to persistent DAO`() =
+         runTest {
