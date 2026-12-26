@@ -1,0 +1,8 @@
+
+com.chimali.fido2.util.performance.EmpiricalCalibrationDeviceTest:.
+
+Time: 0.117
+
+OK (1 test)
+
+

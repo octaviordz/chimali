@@ -1,0 +1,8 @@
+
+com.chimali.fido2.util.performance.FilteredMeasurementPilotDeviceTest:.
+
+Time: 0.1
+
+OK (1 test)
+
+
