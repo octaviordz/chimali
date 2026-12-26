@@ -1,0 +1,6 @@
+T. A. review T252 response:
+- Original candidate `67d2e5a5715bb80428eff323efe4e35eacfb5057` / tree `d7f6e6fb0963a7fd7ee65bb1c7c9727dfbd378c1`.
+- T181 technical: Unresolved (TA-T252-01).
+- T207 evidence mapping: Accepted with limitations.
+- Original response archive preserved under `../t206-ta-t251-t252-response-20261218/T252.zip`.
+- No prior disposition is transferred to this successor candidate.

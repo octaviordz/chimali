@@ -1,0 +1,8 @@
+
+com.chimali.di.VaultPasskeyWiringTest:.....
+
+Time: 0.313
+
+OK (5 tests)
+
+

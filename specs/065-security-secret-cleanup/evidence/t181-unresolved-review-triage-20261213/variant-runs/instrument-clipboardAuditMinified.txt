@@ -1,0 +1,19 @@
+=== install clipboardAuditMinified 2026-12-13T19:04:48Z ===
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+=== package flags ===
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+=== instrument clipboardAuditMinified rotation/fallback ===
+
+com.chimali.security.ConfiguredFidoDiagnosticPrivacyTest:.
+
+Time: 0.098
+
+OK (1 test)
+
+
+=== uninstall ===
+Success
+Success

@@ -1,0 +1,17 @@
+=== install diagnosticDebug 2026-12-13T19:03:53Z ===
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+=== instrument diagnosticDebug ===
+
+com.chimali.security.DirectFidoPerformanceLogcatPrivacyTest:.
+
+Time: 0.233
+
+OK (1 test)
+
+
+=== uninstall diagnosticDebug ===
+Success
+Success

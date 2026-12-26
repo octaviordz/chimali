@@ -1,0 +1,3 @@
+Candidate commit and tree are recorded in candidate-commit.txt and candidate-tree.txt.
+Six tracked production/test source files match Git blobs at candidate HEAD. Two additional untracked device test sources were compiled as build inputs and are included under inputs/ with hashes. The tracked comment-only working-tree change to Fido2DatabaseCleanup.kt is preserved separately in workspace-source-delta.patch.
+This capture was not produced from a clean checkout. The APK binary is not embedded in the review ZIP; its local path/hash and matching installed base.apk hash are recorded in apk-provenance.txt.

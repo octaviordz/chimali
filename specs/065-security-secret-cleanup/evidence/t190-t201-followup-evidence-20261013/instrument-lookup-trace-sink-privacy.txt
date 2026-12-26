@@ -1,0 +1,8 @@
+
+com.chimali.fido2.util.performance.LookupTraceSinkPrivacyDeviceTest:.
+
+Time: 0.083
+
+OK (1 test)
+
+

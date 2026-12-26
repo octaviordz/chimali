@@ -1,0 +1,8 @@
+
+com.chimali.fido2.data.transport.BluetoothHidTransportPairedEventDeviceTest:.
+
+Time: 1.135
+
+OK (1 test)
+
+
