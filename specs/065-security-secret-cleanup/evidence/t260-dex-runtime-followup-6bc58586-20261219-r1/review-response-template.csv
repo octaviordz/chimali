@@ -1,0 +1,7 @@
+decision_id,task,register,row_id,candidate_commit,candidate_tree,review_scope,disposition,reviewer,role,review_date,independence_statement,prior_participation_and_conflicts,rationale,evidence_references,accepted_limitations,required_followup
+T260-DEX-COUNT,T260,T260,DEX-ALL-ANDROID-LOG-INVOCATIONS,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,All-DEX count reconciliation and approval blocker,,,,,,,,,,
+T260-PROVIDER-SUBSET,T260,T260,DEX-17-PROVIDER-SERVICE-SUBSET,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,Reported 17-class expected/observed set and subset count,,,,,,,,,,
+T260-TELEMETRY,T260,T260,VISUAL-STUDIO-TELEMETRY-ATTRIBUTION,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,Event-specific sender and payload attribution,,,,,,,,,,
+T260-RUNTIME,T260,T260,PRODUCTION-EQUIVALENT-PROVIDER-RUNTIME,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,Production-signing and authorized-target runtime readiness,,,,,,,,,,
+T181-ROW,T260,T181,USAGE-U-FIDO-PROGUARD-SECURITY-RELEASE-001,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,T181 technical disposition,,,,,,,,,,
+T207-ROW,T260,T207,USAGE-U-FIDO-PROGUARD-SECURITY-RELEASE-001,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,T207 evidence-mapping disposition,,,,,,,,,,
