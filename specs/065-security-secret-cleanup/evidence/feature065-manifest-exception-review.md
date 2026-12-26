@@ -41,7 +41,7 @@ Original manifests retain their recorded paths and digests. This lookup records 
 - `reviewer-instructions.md` matches `specs/065-security-secret-cleanup/evidence/t181-unresolved-review-triage-20261213/reviewer-instructions.md`.
 - `no-references-c90dcff6.md` matches `specs/065-security-secret-cleanup/evidence/t181-unresolved-review-triage-20261213/no-references-c90dcff6.md`.
 - `t181-unresolved-triage.csv` matches `specs/065-security-secret-cleanup/evidence/t181-unresolved-review-triage-20261213/t181-unresolved-triage.csv`.
-- `t181-tracking.csv` has no verified matching input.
+- `t181-tracking.csv` has no verified matching input. The committed CSV matches the packet manifest and both later reassessment manifests at SHA-256 `92d0ad1b6d6c78823c0f5e8b45f5df26ffd277cfd5205b762fa590200c2830ea`. The original digest is retained in the historical manifest.
 - `review-response-completed.csv` matches `t180-independent-review-response-c90dcff6-20261213/review-response-completed.csv`.
 - `review-disposition-summary.json` matches `t180-independent-review-response-c90dcff6-20261213/review-disposition-summary.json`.
 
