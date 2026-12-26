@@ -1,0 +1,5 @@
+Predecessor T237 candidate packet remains preserved at:
+evidence/t181-t188-search-staging-admission-candidate-62d64795-20261216.zip
+SHA-256: ae97e20f09c616d1e0d8a6e331c5fa0c28de710bbdaac96f6328260ad7af3d1a
+
+This packet supersedes that packet for the current T237 review request by adding a direct assertion that repository search cleanup zeros credentialId when downstream collection fails. It does not alter the predecessor packet or carry forward any reviewer disposition.
