@@ -1,0 +1,8 @@
+Gradle 9.6.0
+AGP 9.5.1
+Kotlin 2.3.21
+Gradle launcher JVM Microsoft JDK 25.0.5.1
+Gradle daemon JVM JetBrains Java 21 (project gradle-daemon-jvm.properties)
+Android SDK Build Tools 36.1.0
+Build command: :app:assembleRelease :app:assembleReleaseAndroidTest --offline --no-daemon --rerun-tasks --no-configuration-cache -PchimaliTestBuildType=release
+Build exit: 0; 418 actionable tasks executed

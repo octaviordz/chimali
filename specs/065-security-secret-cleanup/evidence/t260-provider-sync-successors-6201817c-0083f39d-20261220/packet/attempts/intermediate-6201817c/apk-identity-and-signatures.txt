@@ -1,0 +1,22 @@
+app sha256=7F621224DBE2013F65D0F99FA2F57D1B26657F4E956A38AEC10D61C2AB77F172 size=62875984
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/C:/Users/octav/AppData/Local/Android/Sdk/build-tools/36.1.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Signer #1 certificate DN: CN=Chimali local review test, O=Chimali
+Signer #1 certificate SHA-256 digest: 3866c09c2a7638dfea6837794328d22cdca51984e2ba35e9fe0bb2673fbe8d9e
+Signer #1 certificate SHA-1 digest: 5076c35e02a2ef759806d40851501cd511ec794a
+Signer #1 certificate MD5 digest: 5660995cb671ba2698d7187e72064f92
+package: name='com.chimali' versionCode='1' versionName='0.1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+test sha256=AE66F0D0D3224C393B8FB159F546046E1281A33D5EC0A3166B5FF4473BF05EF9 size=3199116
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/C:/Users/octav/AppData/Local/Android/Sdk/build-tools/36.1.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Signer #1 certificate DN: CN=Chimali local review test, O=Chimali
+Signer #1 certificate SHA-256 digest: 3866c09c2a7638dfea6837794328d22cdca51984e2ba35e9fe0bb2673fbe8d9e
+Signer #1 certificate SHA-1 digest: 5076c35e02a2ef759806d40851501cd511ec794a
+Signer #1 certificate MD5 digest: 5660995cb671ba2698d7187e72064f92
+package: name='com.chimali.test' versionCode='' versionName='' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'

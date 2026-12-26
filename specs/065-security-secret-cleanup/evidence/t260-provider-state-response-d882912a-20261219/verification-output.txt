@@ -1,0 +1,5 @@
+PASS: reviewer response ZIP SHA-256, CRC and manifest
+PASS: one candidate-bound T260 response row and required reviewer identity fields
+PASS: reviewer rationale sections for marker, preserved behavior, isolation and runtime
+PASS: exact candidate commit/tree/parent/source blob
+DISPOSITION: Unresolved pending production-equivalent instrumentation

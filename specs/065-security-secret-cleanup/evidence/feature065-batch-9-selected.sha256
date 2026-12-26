@@ -1,0 +1,16 @@
+# Historical T260 build, runtime and verification records. Paths relative to evidence/.
+# Files labeled redacted omit the handset serial. Original packet hashes verified before selection.
+bea0857633591599fef8e55f2869ea8798cd06e8331ff3ebef4504157414f9c5  t260-provider-state-clean-compile-d882912a-20261219/compile-clean-exact-d882912a.txt
+bb5f3a4d308cb33f7982f5b8e2f48bd9b368818d138b9fb246dad6ba3c5ab41d  t260-provider-state-isolation-followup-47361726-20261219-r2/validation-attempts.txt
+707184bb5f336c6cf38d0195d88fb665a40d496ffa2d4fea54e05e00aeb350c2  t260-provider-state-isolation-followup-47361726-20261219/validation-attempts.txt
+6f5901af732a6775e526640f52cb143de245e04204d2f7dbbf289658ecf0cd51  t260-provider-state-release-run-d882-failure-20261219/apk-provenance.txt
+ffc662a77b0c16a312fc1757c81070f871ceaa67d038e055d781a2e25df955f3  t260-provider-state-response-d882912a-20261219/verification-output.txt
+eeea9f4263510970c8b14573fbc567c7b9a8c9f78464891e808a39eab1684650  t260-provider-state-runtime-preflight-d882912a-20261219/gradle-version-jbr21.txt
+18c2a09acbd2d3cad191cd0862a532f6103f86d2b3e5065cd9f554b503342292  t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/attempts/intermediate-6201817c/apk-identity-and-signatures.txt
+3b76ef4cfd6da203958c8239087db5225e5fd9de4b23db0582e2a533378fbcb6  t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/attempts/intermediate-6201817c/device-instrumentation-output.txt
+97b21fad91164dc23088df839552841cc9a2ca7aa76ce582a1f169dfffece081  t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/attempts/intermediate-6201817c/installed-hash-comparison.txt
+31bc8dc48ff04cda137bd483966851ae8d4a6731750f869264366273e920dd91  t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/runtime-attempts.redacted.md
+aafcc7046179e0417bfe47ebecc344aa0247e20cb7589be013616973c418aef3  t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/runtime/apk-independent-inspection-20261220.txt
+0c99d8b2ff7b6d7b7d212689a3c2e401ba6f5d6a8b3a2e6d3d138b27702cc853  t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/runtime/device-cleanup-0083f39d.txt
+cebd8fa9611b23e541df2ea6a5a6d0390bf1d051656c14d7e4fb054e9482ab40  t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/runtime/provider-branch-logcat-0083f39d.txt
+bbd1ecc36e878fa1c970af1d6c3629a7305502f291ecda318b7ab9d44fbcf78c  t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/runtime/toolchain-and-build-command.txt

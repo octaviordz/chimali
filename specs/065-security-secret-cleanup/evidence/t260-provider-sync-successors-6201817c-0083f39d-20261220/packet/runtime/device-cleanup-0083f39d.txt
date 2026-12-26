@@ -1,0 +1,4 @@
+test-uninstall-exit=0
+app-uninstall-exit=0
+app-path-after-uninstall=
+test-path-after-uninstall=

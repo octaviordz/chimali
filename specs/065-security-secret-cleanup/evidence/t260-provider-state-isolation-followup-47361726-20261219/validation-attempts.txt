@@ -1,0 +1,27 @@
+2026-12-19 — validation attempts for candidate 47361726af5c5f3a8b5e62345230e51420bfe098
+
+Source hygiene
+- git diff --check before commit: exit 0.
+- Candidate checkout after commit: clean.
+
+Gradle wrapper compile attempt
+Command: .\gradlew.bat :app:compileReleaseAndroidTestKotlin --offline --no-daemon
+Result: stopped before Gradle startup; wrapper could not open
+D:\packages\gradle\wrapper\dists\gradle-9.6.0-bin\42k10rwplmzkhuboz9kdazi7s\gradle-9.6.0-bin.zip.lck
+(Access denied). No project task executed.
+
+Direct cached Gradle 9.6.0 compile attempt
+Command: D:\packages\gradle\wrapper\dists\gradle-9.6.0-bin\42k10rwplmzkhuboz9kdazi7s\gradle-9.6.0\bin\gradle.bat
+  :app:compileReleaseAndroidTestKotlin --offline --no-daemon
+Result: Gradle failed before project configuration because native services could not load
+native-platform.dll for Windows 11 amd64. The failure repeated with the installed JDK 21.
+A separate JDK 25 attempt using -Dorg.gradle.native=false also failed at native-service
+initialization. No project task executed.
+
+Default ADB check
+Command: adb devices -l
+Result: ADB failed to start at tcp:5037 ("could not read ok from ADB Server" /
+"cannot connect to daemon"). No device list was returned. No alternate ADB port was tried.
+
+No instrumentation tests, APK build/install, DEX inspection, or device mutation occurred for
+candidate 47361726. The prior cdddfe92 runtime packet is included only as predecessor evidence.

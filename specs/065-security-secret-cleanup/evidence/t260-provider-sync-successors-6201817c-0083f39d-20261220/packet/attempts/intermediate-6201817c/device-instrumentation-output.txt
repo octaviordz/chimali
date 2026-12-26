@@ -1,0 +1,113 @@
+INSTRUMENTATION_STATUS: class=com.chimali.ProductionProviderRegistrationTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+com.chimali.ProductionProviderRegistrationTest:
+INSTRUMENTATION_STATUS: test=concurrentLoaderCallsReturnTheSingleGloballyRegisteredProvider
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.chimali.ProductionProviderRegistrationTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Round 0 must have no loader failures: [java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver]
+	at org.junit.Assert.fail(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:11)
+	at org.junit.Assert.assertTrue(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:3)
+	at com.chimali.ProductionProviderRegistrationTest.concurrentLoaderCallsReturnTheSingleGloballyRegisteredProvider(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:219)
+
+INSTRUMENTATION_STATUS: stream=
+Error in concurrentLoaderCallsReturnTheSingleGloballyRegisteredProvider(com.chimali.ProductionProviderRegistrationTest):
+java.lang.AssertionError: Round 0 must have no loader failures: [java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver]
+	at org.junit.Assert.fail(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:11)
+	at org.junit.Assert.assertTrue(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:3)
+	at com.chimali.ProductionProviderRegistrationTest.concurrentLoaderCallsReturnTheSingleGloballyRegisteredProvider(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:219)
+
+INSTRUMENTATION_STATUS: test=concurrentLoaderCallsReturnTheSingleGloballyRegisteredProvider
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.chimali.ProductionProviderRegistrationTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.chimali.ProductionProviderRegistrationTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: null receiver
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.chimali.ProductionProviderRegistrationTest.invokeReleaseMappedLoader(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:31)
+	at com.chimali.ProductionProviderRegistrationTest.productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:158)
+
+INSTRUMENTATION_STATUS: stream=
+Error in productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa(com.chimali.ProductionProviderRegistrationTest):
+java.lang.NullPointerException: null receiver
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.chimali.ProductionProviderRegistrationTest.invokeReleaseMappedLoader(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:31)
+	at com.chimali.ProductionProviderRegistrationTest.productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:158)
+
+INSTRUMENTATION_STATUS: test=productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.chimali.ProductionProviderRegistrationTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=incompleteSnapshotDoesNotMutateRegistryAndReleasesItsLock
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.chimali.ProductionProviderRegistrationTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=incompleteSnapshotDoesNotMutateRegistryAndReleasesItsLock
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.chimali.ProductionProviderRegistrationTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=restorationFailureRemainsVisibleAndReleasesItsLock
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.chimali.ProductionProviderRegistrationTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=restorationFailureRemainsVisibleAndReleasesItsLock
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.chimali.ProductionProviderRegistrationTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownSnapshotCleanupDoesNotChangeRegistryAndReleasesItsLock
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.chimali.ProductionProviderRegistrationTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownSnapshotCleanupDoesNotChangeRegistryAndReleasesItsLock
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.081
+There were 2 failures:
+1) concurrentLoaderCallsReturnTheSingleGloballyRegisteredProvider(com.chimali.ProductionProviderRegistrationTest)
+java.lang.AssertionError: Round 0 must have no loader failures: [java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver, java.lang.NullPointerException: null receiver]
+	at org.junit.Assert.fail(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:11)
+	at org.junit.Assert.assertTrue(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:3)
+	at com.chimali.ProductionProviderRegistrationTest.concurrentLoaderCallsReturnTheSingleGloballyRegisteredProvider(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:219)
+2) productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa(com.chimali.ProductionProviderRegistrationTest)
+java.lang.NullPointerException: null receiver
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.chimali.ProductionProviderRegistrationTest.invokeReleaseMappedLoader(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:31)
+	at com.chimali.ProductionProviderRegistrationTest.productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa(r8-map-id-219f82d393bae76ab6706e23c85d5a855a7c6a3e3deae0f0e92798281ac2441d:158)
+
+FAILURES!!!
+Tests run: 5,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1
