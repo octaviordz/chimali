@@ -1,0 +1,181 @@
+diff --git a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImplTest.kt b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImplTest.kt
+index a49eb905..2ac69af1 100644
+--- a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImplTest.kt
++++ b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImplTest.kt
+@@ -23,6 +23,7 @@ import com.chimali.fido2.data.database.Relying_party
+ import com.chimali.fido2.data.service.CredentialMetadataProtectionService
+ import com.chimali.fido2.domain.model.PasskeyCredential
+ import com.chimali.fido2.domain.model.SensitiveCredentialText
++import com.chimali.fido2.domain.model.admitCredential
+ import com.chimali.fido2.domain.repository.CredentialRepository
+ import com.chimali.fido2.testing.CapturedDiagnostics
+ import com.chimali.fido2.testing.testCredentialIdFromLabel
+@@ -252,6 +253,32 @@ class CredentialRepositoryImplTest {
+         }
+     }
+ 
++    @Test
++    fun `throwing credential batch admission erases owner and propagates failure`() {
++        val candidate = testCredential.copy()
++        val callbackFailure = IllegalStateException("synthetic admission failure")
++        val originalCredentialId = candidate.credentialId.copyOf()
++
++        try {
++            assertTrue(candidate.rpId.contentEquals("https://example.com"))
++            val thrown =
++                assertFailsWith<IllegalStateException> {
++                    mutableListOf<PasskeyCredential>().admitCredential(candidate) { throw callbackFailure }
++                }
++
++            assertSame(callbackFailure, thrown)
++            assertTrue((0 until candidate.rpId.length).all { candidate.rpId[it] == '\u0000' })
++            assertTrue((0 until candidate.userId.length).all { candidate.userId[it] == '\u0000' })
++            assertTrue((0 until candidate.userName.length).all { candidate.userName[it] == '\u0000' })
++            assertTrue((0 until candidate.userDisplayName.length).all { candidate.userDisplayName[it] == '\u0000' })
++            assertContentEquals(ByteArray(originalCredentialId.size), candidate.credentialId)
++            assertTrue(testCredential.rpId.contentEquals("https://example.com"))
++        } finally {
++            originalCredentialId.fill(0)
++            candidate.eraseSensitiveText()
++        }
++    }
++
+     @Test
+     fun `rejected summary batch admission erases the untransferred summary`() {
+         val summary =
+@@ -731,6 +758,7 @@ class CredentialRepositoryImplTest {
+                         copy.fill('\u0000')
+                     }
+                 }
++                assertContentEquals(ByteArray(credential.credentialId.size), credential.credentialId)
+                 listOf(row.rp_id, row.rp_name, row.user_id, row.user_name, row.user_display_name).forEach { bytes ->
+                     assertContentEquals(ByteArray(bytes.size), bytes)
+                 }
+@@ -1069,6 +1097,50 @@ class CredentialRepositoryImplTest {
+                 }
+             }
+ 
++        /** @see NFR-SEC-041 and TR-AUTH-031 */
++        @Req("NFR-SEC-041", "TR-AUTH-031")
++        @Test
++        fun `search cancellation after emission erases credential and source row`() =
++            runTest {
++                val row = testEntity.copyCredentialRow()
++                coEvery { passkeyCredentialDao.getAllCredentials() } returns flowOf(listOf(row))
++                val query = SensitiveCredentialText.copyOf("test")
++                val cancellation = CancellationException("synthetic search collector cancellation")
++                var emitted: PasskeyCredential? = null
++
++                try {
++                    val thrown =
++                        assertFailsWith<CancellationException> {
++                            repository.searchCredentials(query).collect { credential ->
++                                emitted = credential
++                                throw cancellation
++                            }
++                        }
++                    assertSame(cancellation, thrown)
++                } finally {
++                    query.erase()
++                }
++
++                val credential = requireNotNull(emitted)
++                listOf(
++                    credential.rpId,
++                    credential.userId,
++                    credential.userName,
++                    credential.userDisplayName,
++                ).forEach { owner ->
++                    val copy = owner.copyCharacters()
++                    try {
++                        assertContentEquals(CharArray(copy.size), copy)
++                    } finally {
++                        copy.fill('\u0000')
++                    }
++                }
++                assertContentEquals(ByteArray(credential.credentialId.size), credential.credentialId)
++                listOf(row.rp_id, row.rp_name, row.user_id, row.user_name, row.user_display_name).forEach { bytes ->
++                    assertContentEquals(ByteArray(bytes.size), bytes)
++                }
++            }
++
+         /** @see NFR-SEC-041 and TR-AUTH-031 */
+         @Req("NFR-SEC-041", "TR-AUTH-031")
+         @Test
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryReadOperations.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryReadOperations.kt
+index beb9acff..caf66a1b 100644
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryReadOperations.kt
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryReadOperations.kt
+@@ -21,6 +21,7 @@ import com.chimali.fido2.data.mapper.toDomainModel
+ import com.chimali.fido2.data.service.CredentialMetadataProtectionService
+ import com.chimali.fido2.domain.model.PasskeyCredential
+ import com.chimali.fido2.domain.model.SensitiveCredentialText
++import com.chimali.fido2.domain.model.admitCredential
+ import com.chimali.fido2.domain.util.matchesCredentialId
+ import kotlin.time.Duration.Companion.days
+ import kotlinx.coroutines.flow.Flow
+@@ -519,20 +520,6 @@ private fun PasskeyCredentialEntity.toCredentialSummary(rpId: CharSequence): Cre
+     )
+ }
+ 
+-/** Retains a newly hydrated credential only after the local result batch accepts it. */
+-internal fun MutableList<PasskeyCredential>.admitCredential(
+-    credential: PasskeyCredential,
+-    admit: () -> Boolean = { add(credential) },
+-) {
+-    var admitted = false
+-    try {
+-        check(admit()) { "Credential batch admission failed" }
+-        admitted = true
+-    } finally {
+-        if (!admitted) credential.eraseSensitiveText()
+-    }
+-}
+-
+ /** Retains a newly hydrated summary only after the local result batch accepts it. */
+ internal fun MutableList<CredentialSummary>.admitCredentialSummary(
+     summary: CredentialSummary,
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/CredentialOwnership.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/CredentialOwnership.kt
+new file mode 100644
+index 00000000..fcd23b31
+--- /dev/null
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/CredentialOwnership.kt
+@@ -0,0 +1,15 @@
++package com.chimali.fido2.domain.model
++
++/** Retains a credential only after the destination batch accepts ownership. */
++internal fun MutableList<PasskeyCredential>.admitCredential(
++    credential: PasskeyCredential,
++    admit: () -> Boolean = { add(credential) },
++) {
++    var admitted = false
++    try {
++        check(admit()) { "Credential batch admission failed" }
++        admitted = true
++    } finally {
++        if (!admitted) credential.eraseSensitiveText()
++    }
++}
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModel.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModel.kt
+index f2e3ad03..0864b91e 100644
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModel.kt
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModel.kt
+@@ -10,6 +10,7 @@ import com.chimali.core.common.result.onSuccess
+ import com.chimali.core.domain.valueobject.CredentialId
+ import com.chimali.fido2.domain.model.PasskeyCredential
+ import com.chimali.fido2.domain.model.SensitiveCredentialText
++import com.chimali.fido2.domain.model.admitCredential
+ import com.chimali.fido2.domain.usecase.DeleteAllCredentialsUseCase
+ import com.chimali.fido2.domain.usecase.DeleteCredentialUseCase
+ import com.chimali.fido2.domain.usecase.GetAllCredentialsUseCase
+@@ -198,7 +199,9 @@ class CredentialManagementViewModel(
+                         val stagedResults = mutableListOf<PasskeyCredential>()
+                         var transferred = false
+                         try {
+-                            searchCredentialsUseCase(operationQuery).collect(stagedResults::add)
++                            searchCredentialsUseCase(operationQuery).collect { credential ->
++                                stagedResults.admitCredential(credential)
++                            }
+                             if (generation != requestGeneration) return@collectLatest
+                             val replaced = fullCredentialList
+                             fullCredentialList = stagedResults.toList()
