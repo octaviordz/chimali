@@ -1,0 +1,225 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/D:/packages/gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Reusing configuration cache.
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :core:database:preBuild UP-TO-DATE
+> Task :feature:fido2:generateAndroidDeviceTestAssets UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :core:ui:generateReleaseAssets UP-TO-DATE
+> Task :core:database:generateReleaseAssets UP-TO-DATE
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainAssets UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidDeviceTestBuild UP-TO-DATE
+> Task :core:ui:preReleaseBuild UP-TO-DATE
+> Task :core:database:preReleaseBuild UP-TO-DATE
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :feature:fido2:convertXmlValueResourcesForAndroidDeviceTest NO-SOURCE
+> Task :feature:fido2:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidDeviceTest NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidDeviceTest NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :core:common:kmpPartiallyResolvedDependenciesChecker
+> Task :core:domain:kmpPartiallyResolvedDependenciesChecker
+> Task :core:security:kmpPartiallyResolvedDependenciesChecker
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:kmpPartiallyResolvedDependenciesChecker
+> Task :feature:fido2:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :feature:fido2:generateResourceAccessorsForCommonMain SKIPPED
+> Task :feature:fido2:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :feature:fido2:copyAndroidDeviceTestComposeResourcesToAndroidAssets
+> Task :feature:fido2:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :feature:fido2:processAndroidDeviceTestNavigationResources
+> Task :core:database:processReleaseNavigationResources
+> Task :core:ui:processReleaseNavigationResources
+> Task :feature:fido2:generateComposeResClass SKIPPED
+> Task :feature:fido2:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :feature:fido2:generateAndroidMainEmptyResourceFiles
+> Task :feature:fido2:generateAndroidDeviceTestResources
+> Task :feature:fido2:desugarAndroidDeviceTestFileDependencies
+> Task :core:ui:generateReleaseResources
+> Task :feature:fido2:generateResourceAccessorsForAndroidDeviceTest SKIPPED
+> Task :feature:fido2:generateAndroidDeviceTestJacocoPropertiesFile
+> Task :core:database:generateReleaseResources
+> Task :core:database:mapReleaseSourceSetPaths
+> Task :feature:fido2:androidJar
+> Task :core:ui:mapReleaseSourceSetPaths
+> Task :core:database:javaPreCompileRelease
+> Task :core:ui:javaPreCompileRelease
+> Task :feature:fido2:mergeAndroidMainAssets
+> Task :core:ui:mergeReleaseAssets
+> Task :core:database:mergeReleaseAssets
+> Task :feature:fido2:packageAndroidDeviceTestResources
+> Task :core:database:packageReleaseResources
+> Task :core:domain:writeAndroidMainAarMetadata
+> Task :core:ui:writeReleaseAarMetadata
+> Task :feature:fido2:compressAndroidDeviceTestJavaRes
+> Task :core:common:writeAndroidMainAarMetadata
+> Task :feature:fido2:mapAndroidDeviceTestSourceSetPaths
+> Task :feature:fido2:mapAndroidMainSourceSetPaths
+> Task :core:database:writeReleaseAarMetadata
+> Task :core:security:writeAndroidMainAarMetadata
+> Task :core:common:generateAndroidMainEmptyResourceFiles
+> Task :core:domain:generateAndroidMainEmptyResourceFiles
+> Task :feature:fido2:writeAndroidMainAarMetadata
+> Task :core:database:extractDeepLinksRelease
+> Task :core:ui:packageReleaseResources
+> Task :feature:fido2:compileAndroidDeviceTestNavigationResources
+> Task :core:security:generateAndroidMainEmptyResourceFiles
+> Task :core:database:compileReleaseLibraryResources
+> Task :core:ui:extractDeepLinksRelease
+> Task :feature:fido2:packageAndroidMainResources
+> Task :feature:fido2:parseAndroidDeviceTestLocalResources
+> Task :core:database:parseReleaseLocalResources
+> Task :core:ui:parseReleaseLocalResources
+> Task :feature:fido2:parseAndroidMainLocalResources
+> Task :core:database:processReleaseManifest
+> Task :core:common:processAndroidMainManifest
+> Task :core:security:processAndroidMainManifest
+> Task :feature:fido2:compileAndroidMainLibraryResources
+> Task :core:common:mergeAndroidMainJniLibFolders
+> Task :core:domain:processAndroidMainManifest
+> Task :core:database:generateReleaseRFile
+> Task :feature:fido2:generateAndroidDeviceTestRFile
+> Task :core:common:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:database:mergeReleaseJniLibFolders
+> Task :core:security:mergeAndroidMainJniLibFolders
+> Task :core:ui:processReleaseManifest
+> Task :core:database:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:fido2:generateAndroidMainRFile
+> Task :core:security:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:domain:mergeAndroidMainJniLibFolders
+> Task :core:ui:mergeReleaseJniLibFolders
+> Task :core:ui:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:domain:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:security:copyAndroidMainJniLibsProjectOnly
+> Task :core:database:copyReleaseJniLibsProjectOnly
+> Task :core:common:copyAndroidMainJniLibsProjectOnly
+> Task :core:ui:copyReleaseJniLibsProjectOnly
+> Task :feature:fido2:mergeAndroidDeviceTestJniLibFolders
+> Task :feature:fido2:processAndroidMainManifest
+> Task :core:ui:generateReleaseRFile
+> Task :core:ui:compileReleaseLibraryResources
+> Task :feature:fido2:mergeAndroidMainJniLibFolders
+> Task :core:domain:copyAndroidMainJniLibsProjectOnly
+> Task :feature:fido2:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :feature:fido2:copyAndroidMainJniLibsProjectOnly
+> Task :feature:fido2:writeAndroidDeviceTestSigningConfigVersions
+> Task :feature:fido2:validateSigningAndroidDeviceTest
+> Task :feature:fido2:checkAndroidDeviceTestDuplicateClasses
+> Task :feature:fido2:mergeAndroidDeviceTestAssets
+> Task :feature:fido2:checkAndroidDeviceTestAarMetadata
+> Task :feature:fido2:compressAndroidDeviceTestAssets
+> Task :feature:fido2:mergeAndroidDeviceTestNativeLibs
+
+> Task :feature:fido2:mergeAndroidDeviceTestManifest
+D:\temp\t188-reconnect-callback-assertions\feature\fido2\src\androidDeviceTest\AndroidManifest.xml:4:5-6:48 Warning:
+	uses-permission#android.permission.ACCESS_FINE_LOCATION@android:maxSdkVersion was tagged at AndroidManifest.xml:4 to remove other declarations but no other declaration present
+[io.mockk:mockk-android:1.13.8] D:\packages\gradle\caches\9.6.0\transforms\6e93d11aef0ba3a86ffdff43f81bc23a\transformed\mockk-android-1.13.8\AndroidManifest.xml Warning:
+	Namespace 'io.mockk' is used in multiple modules and/or libraries: io.mockk:mockk-android:1.13.8, io.mockk:mockk-agent-android:1.13.8. Please ensure that all modules and libraries have a unique namespace. For more information, See https://developer.android.com/studio/build/configure-app-module#set-namespace
+
+> Task :feature:fido2:processAndroidDeviceTestManifest
+
+> Task :feature:fido2:stripAndroidDeviceTestDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libmockkjvmtiagent.so, libsqlitejdbc.so, libsurface_util_jni.so. Run with --info option to learn more.
+
+> Task :feature:fido2:mergeAndroidDeviceTestResources
+> Task :core:database:generateReleaseVaultDatabaseInterface
+> Task :feature:fido2:generateCommonMainFido2DatabaseInterface
+> Task :feature:fido2:processAndroidDeviceTestResources
+> Task :core:common:kspAndroidMain
+> Task :feature:fido2:mergeExtDexAndroidDeviceTest
+> Task :core:common:compileAndroidMain
+> Task :core:common:compressAndroidMainJavaRes
+> Task :core:common:bundleAndroidMainClassesToCompileJar
+> Task :core:common:bundleLibRuntimeToDirAndroidMain
+> Task :core:ui:compileReleaseKotlin
+> Task :core:ui:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:ui:compressReleaseJavaRes
+> Task :core:ui:bundleLibCompileToJarRelease
+> Task :core:ui:bundleLibRuntimeToDirRelease
+> Task :core:domain:kspAndroidMain
+> Task :core:security:kspAndroidMain
+> Task :core:security:compileAndroidMain
+> Task :core:security:compressAndroidMainJavaRes
+> Task :core:security:bundleAndroidMainClassesToCompileJar
+> Task :core:security:bundleLibRuntimeToDirAndroidMain
+
+> Task :core:domain:compileAndroidMain
+w: file:///D:/temp/t188-reconnect-callback-assertions/core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultState.kt:56:58 Redundant call of conversion method.
+
+> Task :core:domain:compressAndroidMainJavaRes
+> Task :core:domain:bundleAndroidMainClassesToCompileJar
+> Task :core:domain:bundleLibRuntimeToDirAndroidMain
+> Task :core:database:compileReleaseKotlin
+> Task :core:database:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:database:compressReleaseJavaRes
+> Task :core:database:bundleLibCompileToJarRelease
+> Task :core:database:bundleLibRuntimeToDirRelease
+> Task :feature:fido2:kspAndroidMain
+
+> Task :feature:fido2:compileAndroidMain
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletSessionMemoryPressure.kt:22:42 'static field TRIM_MEMORY_RUNNING_CRITICAL: Int' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletSessionMemoryPressure.kt:24:42 'static field TRIM_MEMORY_MODERATE: Int' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/BleGattTransport.kt:59:18 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/FidoBleGattServer.kt:168:29 'fun setValue(p0: ByteArray!): Boolean' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/ProcessTransportSelection.kt:66:40 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialListScreen.kt:311:9 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/PairedDevicesSection.kt:166:9 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/PairedDevicesSection.kt:269:83 'val Icons.Filled.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Label.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/UserVerificationPromptInfo.kt:17:13 'fun setDeviceCredentialAllowed(p0: Boolean): BiometricPrompt.PromptInfo.Builder' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/components/StandardButtons.kt:56:44 'val outlinedButtonBorder: BorderStroke' is deprecated. Please use the version that takes an `enabled` param to get the `BorderStroke` with the correct opacity.
+
+> Task :feature:fido2:compressAndroidMainJavaRes
+> Task :feature:fido2:bundleAndroidMainClassesToCompileJar
+> Task :feature:fido2:kspAndroidDeviceTest SKIPPED
+> Task :feature:fido2:mergeAndroidDeviceTestJavaResource
+> Task :feature:fido2:bundleLibRuntimeToDirAndroidMain
+
+> Task :feature:fido2:compileAndroidDeviceTest
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBlePhysicalCorpusClientDeviceTest.kt:350:38 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBlePhysicalCorpusClientDeviceTest.kt:359:38 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBlePhysicalCorpusClientDeviceTest.kt:368:43 'fun connectGatt(p0: Context!, p1: Boolean, p2: BluetoothGattCallback!, p3: Int): BluetoothGatt!' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleReconnectStressDeviceTest.kt:549:27 'fun connectGatt(p0: Context!, p1: Boolean, p2: BluetoothGattCallback!, p3: Int): BluetoothGatt!' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/AuthenticatorDashboardComponentsTest.kt:34:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/AuthenticatorDashboardComponentsTest.kt:62:55 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/DevelopmentToolsScreenTest.kt:61:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/EditPairedDeviceScreenLifecycleTest.kt:26:23 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/Fido2HomeEventObserverLifecycleTest.kt:42:23 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/LifecycleClearedStateTest.kt:25:23 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/PairedDevicesSectionLifecycleTest.kt:24:23 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/TransportSettingsDuringCeremonyTest.kt:23:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/integration/RegistrationFlowIntegrationTest.kt:29:23 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/management/CredentialListRenderBoundaryDeviceTest.kt:43:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/management/CredentialListScreenTest.kt:33:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/ui/AuthenticationPromptScreenTest.kt:29:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/ui/CredentialDisplayNameTest.kt:23:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/ui/Fido2HomeHostIdentityRenderingTest.kt:25:23 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/temp/t188-reconnect-callback-assertions/feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/ui/RegistrationPromptScreenTest.kt:33:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+
+> Task :feature:fido2:dexBuilderAndroidDeviceTest
+> Task :feature:fido2:mergeProjectDexAndroidDeviceTest
+> Task :feature:fido2:mergeLibDexAndroidDeviceTest
+> Task :feature:fido2:packageAndroidDeviceTest
+> Task :feature:fido2:assembleAndroidDeviceTest
+> Task :feature:fido2:createAndroidDeviceTestApkListingFileRedirect
+
+BUILD SUCCESSFUL in 1m 17s
+122 actionable tasks: 122 executed
+Configuration cache entry reused.
