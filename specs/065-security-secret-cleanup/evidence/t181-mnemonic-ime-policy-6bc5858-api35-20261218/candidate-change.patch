@@ -1,0 +1,236 @@
+commit 6bc58586fa92ef65ca798495268f2421deab24a5
+Author:     Octavio Rodríguez-Castañeda <octavio.rdz@outlook.com>
+AuthorDate: Fri Dec 18 22:23:32 2026 -0600
+Commit:     Octavio Rodríguez-Castañeda <octavio.rdz@outlook.com>
+CommitDate: Fri Dec 18 22:23:32 2026 -0600
+
+    test(fido2): cover mnemonic IME metadata policy
+
+diff --git a/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicyDeviceTest.kt b/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicyDeviceTest.kt
+new file mode 100644
+index 00000000..a728ee83
+--- /dev/null
++++ b/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicyDeviceTest.kt
+@@ -0,0 +1,142 @@
++package com.chimali.fido2.presentation.ui
++
++import android.app.KeyguardManager
++import android.view.View
++import android.view.ViewGroup
++import android.view.inputmethod.EditorInfo
++import androidx.activity.ComponentActivity
++import androidx.compose.foundation.text.BasicTextField
++import androidx.compose.ui.platform.AbstractComposeView
++import androidx.compose.ui.test.hasSetTextAction
++import androidx.compose.ui.test.junit4.createAndroidComposeRule
++import androidx.compose.ui.test.performClick
++import androidx.compose.ui.test.performTextReplacement
++import androidx.core.view.inputmethod.EditorInfoCompat
++import org.junit.After
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertNotNull
++import org.junit.Assume.assumeFalse
++import org.junit.Rule
++import org.junit.Test
++
++/** Checks metadata at the Compose-to-Android input boundary; it does not assess third-party IME behavior. */
++class SensitiveMnemonicInputPolicyDeviceTest {
++    private companion object {
++        const val SURROUNDING_TEXT_LENGTH = 100
++    }
++
++    private var contentInstalled = false
++    private var compositionDisposed = false
++    private var previousAutofillImportance = View.IMPORTANT_FOR_AUTOFILL_AUTO
++
++    @get:Rule
++    val compose = createAndroidComposeRule<ComponentActivity>()
++
++    @After
++    @Suppress("TooGenericExceptionCaught") // Cleanup must attempt disposal after assertion or framework failures.
++    fun clearSyntheticInputAndRestoreAutofillState() {
++        if (!contentInstalled) return
++
++        var cleanupFailure: Throwable? = null
++
++        fun recordFailure(failure: Throwable) {
++            val firstFailure = cleanupFailure
++            if (firstFailure == null) {
++                cleanupFailure = failure
++            } else {
++                firstFailure.addSuppressed(failure)
++            }
++        }
++
++        if (!compositionDisposed) {
++            try {
++                val editableFields = compose.onAllNodes(hasSetTextAction())
++                val fieldCount = editableFields.fetchSemanticsNodes().size
++                repeat(fieldCount) { index ->
++                    editableFields[index].performTextReplacement("")
++                }
++            } catch (failure: Throwable) {
++                recordFailure(failure)
++            }
++
++            try {
++                compose.runOnUiThread {
++                    val contentRoot = compose.activity.findViewById<ViewGroup>(android.R.id.content)
++                    val composeView = contentRoot?.getChildAt(0) as? AbstractComposeView
++                    checkNotNull(composeView) { "Synthetic editor ComposeView was not attached to the activity." }
++                    composeView.disposeComposition()
++                    compositionDisposed = true
++                }
++            } catch (failure: Throwable) {
++                recordFailure(failure)
++            }
++        }
++
++        cleanupFailure?.let { throw it }
++    }
++
++    @Test
++    fun editorMetadataIsRestrictedAndAutofillImportanceIsRestoredOnDisposal() {
++        val keyguardManager = requireNotNull(compose.activity.getSystemService(KeyguardManager::class.java))
++        assumeFalse(
++            "This Compose boundary test requires an unlocked, interactive device",
++            keyguardManager.isKeyguardLocked,
++        )
++
++        compose.runOnUiThread {
++            previousAutofillImportance = compose.activity.window.decorView.importantForAutofill
++        }
++        val mnemonic = androidx.compose.runtime.mutableStateOf("")
++        compose.setContent {
++            SensitiveMnemonicInputPolicy {
++                BasicTextField(value = mnemonic.value, onValueChange = { mnemonic.value = it })
++            }
++        }
++        contentInstalled = true
++
++        val editor = compose.onNode(hasSetTextAction())
++        editor.performTextReplacement("synthetic-mnemonic-words")
++        editor.performClick()
++        compose.runOnIdle {
++            val root = compose.activity.window.decorView.rootView
++            assertEquals(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS, root.importantForAutofill)
++
++            val info = EditorInfo()
++            val connection = compose.activity.currentFocus?.onCreateInputConnection(info)
++            assertNotNull("Editor must expose its configured Android input connection", connection)
++
++            val requiredFlags =
++                EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or
++                    EditorInfo.IME_FLAG_NO_EXTRACT_UI or
++                    EditorInfo.IME_FLAG_NO_FULLSCREEN
++            assertEquals(requiredFlags, info.imeOptions and requiredFlags)
++            assertEquals(0, info.inputType and android.text.InputType.TYPE_TEXT_FLAG_AUTO_CORRECT)
++            assertEquals(0, info.inputType and android.text.InputType.TYPE_TEXT_FLAG_AUTO_COMPLETE)
++            assertTrueNoSuggestions(info.inputType)
++            assertEquals(
++                "",
++                EditorInfoCompat.getInitialTextBeforeCursor(info, SURROUNDING_TEXT_LENGTH, 0)?.toString().orEmpty(),
++            )
++            assertEquals(
++                "",
++                EditorInfoCompat.getInitialTextAfterCursor(info, SURROUNDING_TEXT_LENGTH, 0)?.toString().orEmpty(),
++            )
++        }
++
++        editor.performTextReplacement("")
++        compose.runOnUiThread {
++            val contentRoot = compose.activity.findViewById<ViewGroup>(android.R.id.content)
++            val composeView = contentRoot?.getChildAt(0) as? AbstractComposeView
++            checkNotNull(composeView) { "Synthetic editor ComposeView was not attached to the activity." }
++            composeView.disposeComposition()
++            compositionDisposed = true
++            assertEquals(previousAutofillImportance, compose.activity.window.decorView.rootView.importantForAutofill)
++        }
++    }
++
++    private fun assertTrueNoSuggestions(inputType: Int) {
++        org.junit.Assert.assertTrue(
++            inputType and android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS != 0,
++        )
++    }
++}
+diff --git a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicyTest.kt b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicyTest.kt
+new file mode 100644
+index 00000000..df70b5ea
+--- /dev/null
++++ b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicyTest.kt
+@@ -0,0 +1,35 @@
++package com.chimali.fido2.presentation.ui
++
++import android.text.InputType
++import android.view.inputmethod.EditorInfo
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertTrue
++
++/** Verifies the retention and suggestion flags requested for manually entered recovery words. */
++class SensitiveMnemonicInputPolicyTest {
++    @Test
++    fun imePolicyPreservesActionAndAddsRetentionRestrictions() {
++        val options = protectedMnemonicImeOptions(EditorInfo.IME_ACTION_DONE)
++
++        assertEquals(EditorInfo.IME_ACTION_DONE, options and EditorInfo.IME_MASK_ACTION)
++        assertTrue(options and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0)
++        assertTrue(options and EditorInfo.IME_FLAG_NO_EXTRACT_UI != 0)
++        assertTrue(options and EditorInfo.IME_FLAG_NO_FULLSCREEN != 0)
++    }
++
++    @Test
++    fun textPolicyDisablesSuggestionsWithoutChangingOtherInputClasses() {
++        val textType =
++            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_AUTO_CORRECT or
++                InputType.TYPE_TEXT_FLAG_AUTO_COMPLETE or InputType.TYPE_TEXT_FLAG_MULTI_LINE
++
++        val protected = protectedMnemonicInputType(textType)
++
++        assertEquals(0, protected and InputType.TYPE_TEXT_FLAG_AUTO_CORRECT)
++        assertEquals(0, protected and InputType.TYPE_TEXT_FLAG_AUTO_COMPLETE)
++        assertTrue(protected and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS != 0)
++        assertTrue(protected and InputType.TYPE_TEXT_FLAG_MULTI_LINE != 0)
++        assertEquals(InputType.TYPE_CLASS_NUMBER, protectedMnemonicInputType(InputType.TYPE_CLASS_NUMBER))
++    }
++}
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicy.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicy.kt
+index c115f3b8..d48e2d9f 100644
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicy.kt
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicy.kt
+@@ -32,16 +32,8 @@ internal fun SensitiveMnemonicInputPolicy(content: @Composable () -> Unit) {
+                     @Req("NFR-SEC-041", "TR-AUTH-031")
+                     override fun createInputConnection(outAttributes: EditorInfo): InputConnection {
+                         val connection = request.createInputConnection(outAttributes)
+-                        outAttributes.imeOptions =
+-                            outAttributes.imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or
+-                            EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_FULLSCREEN
+-                        if (outAttributes.inputType and InputType.TYPE_MASK_CLASS == InputType.TYPE_CLASS_TEXT) {
+-                            val suggestionFlags =
+-                                InputType.TYPE_TEXT_FLAG_AUTO_CORRECT or InputType.TYPE_TEXT_FLAG_AUTO_COMPLETE
+-                            outAttributes.inputType =
+-                                outAttributes.inputType and suggestionFlags.inv() or
+-                                InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+-                        }
++                        outAttributes.imeOptions = protectedMnemonicImeOptions(outAttributes.imeOptions)
++                        outAttributes.inputType = protectedMnemonicInputType(outAttributes.inputType)
+                         EditorInfoCompat.setInitialSurroundingText(outAttributes, "")
+                         return connection
+                     }
+@@ -51,3 +43,15 @@ internal fun SensitiveMnemonicInputPolicy(content: @Composable () -> Unit) {
+         content = content,
+     )
+ }
++
++internal fun protectedMnemonicImeOptions(options: Int): Int =
++    options or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or
++        EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_FULLSCREEN
++
++internal fun protectedMnemonicInputType(type: Int): Int =
++    if (type and InputType.TYPE_MASK_CLASS == InputType.TYPE_CLASS_TEXT) {
++        val suggestionFlags = InputType.TYPE_TEXT_FLAG_AUTO_CORRECT or InputType.TYPE_TEXT_FLAG_AUTO_COMPLETE
++        type and suggestionFlags.inv() or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
++    } else {
++        type
++    }

@@ -1,0 +1,70 @@
+diff --git a/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleReconnectPeerDeviceTest.kt b/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleReconnectPeerDeviceTest.kt
+index 161cbc02..9bf6618c 100644
+--- a/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleReconnectPeerDeviceTest.kt
++++ b/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleReconnectPeerDeviceTest.kt
+@@ -72,6 +72,7 @@ class FidoBleReconnectPeerDeviceTest {
+ 
+             val connectedCount = AtomicInteger()
+             val disconnectedCount = AtomicInteger()
++            val failedStatusCount = AtomicInteger()
+             val serviceAdded = CountDownLatch(1)
+             val serviceStatus = AtomicReference<Int?>()
+             val serverCallback =
+@@ -91,7 +92,10 @@ class FidoBleReconnectPeerDeviceTest {
+                         status: Int,
+                         newState: Int,
+                     ) {
+-                        if (status != BluetoothGatt.GATT_SUCCESS) return
++                        if (status != BluetoothGatt.GATT_SUCCESS) {
++                            failedStatusCount.incrementAndGet()
++                            return
++                        }
+                         when (newState) {
+                             BluetoothProfile.STATE_CONNECTED -> connectedCount.incrementAndGet()
+                             BluetoothProfile.STATE_DISCONNECTED -> disconnectedCount.incrementAndGet()
+@@ -132,8 +136,9 @@ class FidoBleReconnectPeerDeviceTest {
+                 server.close()
+                 scope.cancel()
+                 Logger.i {
+-                    "$LOG_MARKER STOPPED acceptedConnections=${connectedCount.get()} " +
+-                        "disconnectCallbacks=${disconnectedCount.get()}"
++                    "$LOG_MARKER STOPPED successfulConnections=${connectedCount.get()} " +
++                        "successfulDisconnectCallbacks=${disconnectedCount.get()} " +
++                        "failedStatusCallbacks=${failedStatusCount.get()}"
+                 }
+             }
+         }
+diff --git a/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleReconnectStressDeviceTest.kt b/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleReconnectStressDeviceTest.kt
+index 77b990c3..c251bbac 100644
+--- a/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleReconnectStressDeviceTest.kt
++++ b/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleReconnectStressDeviceTest.kt
+@@ -560,14 +560,22 @@ class FidoBleReconnectStressDeviceTest {
+             assertTrue("Cycle $cycle connected but did not discover the FIDO GATT service", fidoServiceFound.get())
+             assertEquals("Cycle $cycle reported a GATT error", null, callbackFailure.get())
+         } finally {
+-            gatt?.disconnect()
+-            if (gatt != null && connected.count == 0L) {
+-                assertTrue(
+-                    "Cycle $cycle did not disconnect within $DISCONNECT_TIMEOUT_SECONDS seconds",
+-                    disconnected.await(DISCONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS),
+-                )
++            try {
++                gatt?.disconnect()
++                if (gatt != null && connected.count == 0L) {
++                    assertTrue(
++                        "Cycle $cycle did not disconnect within $DISCONNECT_TIMEOUT_SECONDS seconds",
++                        disconnected.await(DISCONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS),
++                    )
++                    assertEquals(
++                        "Cycle $cycle reported a GATT error during disconnect",
++                        null,
++                        callbackFailure.get(),
++                    )
++                }
++            } finally {
++                gatt?.close()
+             }
+-            gatt?.close()
+         }
+     }
+ 
