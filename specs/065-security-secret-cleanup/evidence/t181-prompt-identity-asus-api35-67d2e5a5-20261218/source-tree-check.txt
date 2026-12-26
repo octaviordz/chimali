@@ -1,0 +1,5 @@
+Candidate checkout identity captured at packet assembly:
+HEAD commit: 67d2e5a5715bb80428eff323efe4e35eacfb5057
+HEAD tree: d7f6e6fb0963a7fd7ee65bb1c7c9727dfbd378c1
+Tracked production and test paths are represented by git blob IDs in source-bindings.csv. Inputs marked "untracked build input" were present in the dirty checkout and have no Git blob at HEAD.
+The source snapshots are copied under inputs/ and content-hashed in source-bindings.csv. The unrelated tracked comment-only difference is included in workspace-source-delta.patch. This packet does not claim that a clean checkout was built or that the installed APK was independently read back.

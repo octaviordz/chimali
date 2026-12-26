@@ -1,0 +1,6 @@
+Gradle wrapper: 9.6.0
+Kotlin Gradle Plugin: 2.3.21
+Launcher JVM: Microsoft OpenJDK 25.0.5.1+2-LTS
+Task: :feature:fido2:testAndroidHostTest
+Filter: com.chimali.fido2.data.repository.UserConsentRepositoryImplTest
+Flags: --no-configuration-cache --no-daemon --console=plain
