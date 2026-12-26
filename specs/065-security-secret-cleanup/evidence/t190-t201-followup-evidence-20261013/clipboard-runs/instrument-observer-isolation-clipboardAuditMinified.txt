@@ -1,0 +1,21 @@
+
+com.chimali.security.ClipboardObserverIsolationTest:
+Error in observerUsesSeparateProcessAndMetadataOnlyControls(com.chimali.security.ClipboardObserverIsolationTest):
+java.lang.AssertionError: Observer did not emit a result record: 
+	at com.chimali.security.ClipboardObserverIsolationTest.launchAndRead(r8-map-id-a11aaf6a5ca433686df21b8b54ac6fc249581bb69860c5ae3790d516b0a1ccdf:256)
+	at com.chimali.security.ClipboardObserverIsolationTest.clearSyntheticClipIfStillOwned(r8-map-id-a11aaf6a5ca433686df21b8b54ac6fc249581bb69860c5ae3790d516b0a1ccdf:47)
+	at com.chimali.security.ClipboardObserverIsolationTest.observerUsesSeparateProcessAndMetadataOnlyControls(r8-map-id-a11aaf6a5ca433686df21b8b54ac6fc249581bb69860c5ae3790d516b0a1ccdf:399)
+
+
+Time: 120.2
+There was 1 failure:
+1) observerUsesSeparateProcessAndMetadataOnlyControls(com.chimali.security.ClipboardObserverIsolationTest)
+java.lang.AssertionError: Observer did not emit a result record: 
+	at com.chimali.security.ClipboardObserverIsolationTest.launchAndRead(r8-map-id-a11aaf6a5ca433686df21b8b54ac6fc249581bb69860c5ae3790d516b0a1ccdf:256)
+	at com.chimali.security.ClipboardObserverIsolationTest.clearSyntheticClipIfStillOwned(r8-map-id-a11aaf6a5ca433686df21b8b54ac6fc249581bb69860c5ae3790d516b0a1ccdf:47)
+	at com.chimali.security.ClipboardObserverIsolationTest.observerUsesSeparateProcessAndMetadataOnlyControls(r8-map-id-a11aaf6a5ca433686df21b8b54ac6fc249581bb69860c5ae3790d516b0a1ccdf:399)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

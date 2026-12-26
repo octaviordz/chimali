@@ -1,0 +1,202 @@
+Activity Resolver Table:
+  Full MIME Types:
+      */*:
+        f8ff8d2 com.chimali.clipboardaudit.minified.test/leakcanary.internal.activity.LeakActivity filter 2891da3
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "file"
+          Scheme: "content"
+          Authority: "": -1 WILD
+          Path: "PatternMatcher{GLOB: .*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\..*\..*\.hprof}"
+          StaticType: "*"
+          mPriority=0, mOrder=0, mHasStaticPartialTypes=true, mHasDynamicPartialTypes=false
+
+  Wild MIME Types:
+      *:
+        f8ff8d2 com.chimali.clipboardaudit.minified.test/leakcanary.internal.activity.LeakActivity filter 2891da3
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "file"
+          Scheme: "content"
+          Authority: "": -1 WILD
+          Path: "PatternMatcher{GLOB: .*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\..*\..*\.hprof}"
+          StaticType: "*"
+          mPriority=0, mOrder=0, mHasStaticPartialTypes=true, mHasDynamicPartialTypes=false
+
+  Schemes:
+      file:
+        f8ff8d2 com.chimali.clipboardaudit.minified.test/leakcanary.internal.activity.LeakActivity filter 2891da3
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "file"
+          Scheme: "content"
+          Authority: "": -1 WILD
+          Path: "PatternMatcher{GLOB: .*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\..*\..*\.hprof}"
+          StaticType: "*"
+          mPriority=0, mOrder=0, mHasStaticPartialTypes=true, mHasDynamicPartialTypes=false
+      content:
+        f8ff8d2 com.chimali.clipboardaudit.minified.test/leakcanary.internal.activity.LeakActivity filter 2891da3
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "file"
+          Scheme: "content"
+          Authority: "": -1 WILD
+          Path: "PatternMatcher{GLOB: .*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\..*\..*\.hprof}"
+          StaticType: "*"
+          mPriority=0, mOrder=0, mHasStaticPartialTypes=true, mHasDynamicPartialTypes=false
+
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        a7b78a0 com.chimali.clipboardaudit.minified.test/leakcanary.internal.activity.LeakLauncherActivity filter 1134c59
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+          Category: "android.intent.category.LEANBACK_LAUNCHER"
+
+  MIME Typed Actions:
+      android.intent.action.VIEW:
+        f8ff8d2 com.chimali.clipboardaudit.minified.test/leakcanary.internal.activity.LeakActivity filter 2891da3
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "file"
+          Scheme: "content"
+          Authority: "": -1 WILD
+          Path: "PatternMatcher{GLOB: .*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\..*\.hprof}"
+          Path: "PatternMatcher{GLOB: .*\..*\..*\..*\..*\..*\..*\.hprof}"
+          StaticType: "*"
+          mPriority=0, mOrder=0, mHasStaticPartialTypes=true, mHasDynamicPartialTypes=false
+
+Domain verification status:
+
+Registered ContentProviders:
+  com.chimali.clipboardaudit.minified.test/leakcanary.internal.LeakCanaryFileProvider:
+    Provider{b57f59a com.chimali.clipboardaudit.minified.test/leakcanary.internal.LeakCanaryFileProvider}
+
+ContentProvider Authorities:
+  [com.squareup.leakcanary.fileprovider.com.chimali.clipboardaudit.minified.test]:
+    Provider{b57f59a com.chimali.clipboardaudit.minified.test/leakcanary.internal.LeakCanaryFileProvider}
+      applicationInfo=ApplicationInfo{2e81cfd com.chimali.clipboardaudit.minified.test}
+
+Key Set Manager:
+  [com.chimali.clipboardaudit.minified.test]
+      Signing KeySets: 131
+
+Packages:
+  Package [com.chimali.clipboardaudit.minified.test] (42276a8):
+    appId=10159
+    pkg=Package{c3e5c1 com.chimali.clipboardaudit.minified.test}
+    codePath=/data/app/~~8JfUpZ4GjOwwHNzt5Ec35g==/com.chimali.clipboardaudit.minified.test-VLwGNGTe3qTipJ0Hpl63JA==
+    resourcePath=/data/app/~~8JfUpZ4GjOwwHNzt5Ec35g==/com.chimali.clipboardaudit.minified.test-VLwGNGTe3qTipJ0Hpl63JA==
+    legacyNativeLibraryDir=/data/app/~~8JfUpZ4GjOwwHNzt5Ec35g==/com.chimali.clipboardaudit.minified.test-VLwGNGTe3qTipJ0Hpl63JA==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=0 minSdk=28 targetSdk=35
+    minExtensionVersions=[]
+    versionName=null
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesPackages=[androidx.test.orchestrator, androidx.test.services, com.google.android.apps.common.testing.services]
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-12-13 15:15:17
+    lastUpdateTime=2026-12-13 15:15:17
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{7afd166 version:2, signatures:[5b95837e], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    requested permissions:
+      android.permission.POST_NOTIFICATIONS
+      android.permission.REORDER_TASKS
+      android.permission.READ_EXTERNAL_STORAGE
+      android.permission.WRITE_EXTERNAL_STORAGE
+    install permissions:
+      android.permission.REORDER_TASKS: granted=true
+    User 0: ceDataInode=352409 deDataInode=106575 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/com.chimali.clipboardaudit.minified.test
+      firstInstallTime=2026-12-13 15:15:17
+      uninstallReason=0
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+    com.chimali.clipboardaudit.minified:
+      com.chimali.clipboardaudit.minified.test
+    com.chimali.clipboardaudit.minified.test:
+      com.chimali.clipboardaudit.minified
+  queries via component:
+    com.android.settings.intelligence:
+      com.chimali.clipboardaudit.minified.test
+    com.android.contacts:
+      com.chimali.clipboardaudit.minified.test
+  queryable via interaction:
+    User 0:
+      [com.android.localtransport,com.android.providers.settings,com.android.location.fused,com.android.dynsystem,com.android.DeviceAsWebcam,android,com.android.keychain,com.android.emulator.multidisplay,com.android.inputdevices,com.android.server.telecom]:
+        com.chimali.clipboardaudit.minified.test
+      com.android.inputmethod.latin:
+        com.chimali.clipboardaudit.minified.test
+  queryable via uses-library:
+
+Dexopt state:
+  [com.chimali.clipboardaudit.minified.test]
+    path: /data/app/~~8JfUpZ4GjOwwHNzt5Ec35g==/com.chimali.clipboardaudit.minified.test-VLwGNGTe3qTipJ0Hpl63JA==/base.apk
+      x86_64: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~8JfUpZ4GjOwwHNzt5Ec35g==/com.chimali.clipboardaudit.minified.test-VLwGNGTe3qTipJ0Hpl63JA==/oat/x86_64/base.odex]
+      used by other apps: [com.chimali.clipboardaudit.minified (isa=x86_64)]
+
+Compiler stats:
+  [com.chimali.clipboardaudit.minified.test]
+     base.apk - 265

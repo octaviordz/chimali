@@ -1,0 +1,11 @@
+bb0e58bee05b836e5cc0182e8d1a0ceb927cd7ee6fa2aa937053e2cbd28cfb64  12171  inputs/app-build.gradle.kts
+344c8faa9b8dd40b8b714341434e2e2e3b0c1a313e5873b10be14159057ca766  4705  inputs/app-proguard-rules.pro
+4ae8e19d1b8e9d38dff81a134660513700d4d892502ebc216ef9ca26a7245eef  9438  inputs/fido2-build.gradle.kts
+55f5e6542c7bf6058256deb52dc33c7860983bbb5155b3d55aa725e774c05234  4886  inputs/fido2-proguard-rules.pro
+805b95ffc0f4c71c70e1ef99241c45ee83927d1a426d63d4f8a727901bf82088  103339  app/build/outputs/mapping/release/configuration.txt
+e2aabaf55b974c23298ce67ed79f0a7838677505592e1130816e4dd2722937ea  4780966  app/build/outputs/mapping/release/usage.txt
+7450f6811dac72d86c7f506a2260022abfc4dcc09e30a4996524031ef06b9803  18696114  app/build/outputs/mapping/release/seeds.txt
+7473107b33980b51f98dba04219bdf364edb31850a1c35ad1eb0108151ffb193  236559689  app/build/intermediates/mapping/release/minifyReleaseWithR8/mapping.txt
+61c8c64ffc6fbc359517cf7dda984b3faec1fa0328d40486cd0449c9c7650fe9  21152320  app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+d106ddfd5b7933a23d6442b8b2466cbafa2d32f2c2bb9ae60f535b8a2872a3c0  10840824  app/build/intermediates/dex/release/minifyReleaseWithR8/classes2.dex
+0a5ce57a79e16ff668204cbe6252d174338575286e744c6480a58e53a9ee5b56  1341192  app/build/intermediates/dex/release/minifyReleaseWithR8/classes3.dex
