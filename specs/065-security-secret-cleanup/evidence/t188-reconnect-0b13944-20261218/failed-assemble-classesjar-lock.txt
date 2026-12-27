@@ -1,0 +1,181 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/D:/packages/gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: :feature:fido2:assembleAndroidDeviceTest
+
+> Configure project :app
+WARNING: BuildType 'shrunkDebug' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+Add android.sync.suppressAgpWarnings=DEBUGGABLE_AND_MINIFIED_ENABLED to the gradle.properties file to suppress this warning.
+
+> Task :core:ui:generateReleaseAssets UP-TO-DATE
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :core:database:preBuild UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :feature:fido2:generateAndroidDeviceTestAssets UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainAssets UP-TO-DATE
+> Task :core:database:generateReleaseAssets UP-TO-DATE
+> Task :core:ui:preReleaseBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :core:database:preReleaseBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidDeviceTestBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :feature:fido2:convertXmlValueResourcesForAndroidDeviceTest NO-SOURCE
+> Task :feature:fido2:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidDeviceTest NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:security:kmpPartiallyResolvedDependenciesChecker
+> Task :feature:fido2:kmpPartiallyResolvedDependenciesChecker
+> Task :core:domain:kmpPartiallyResolvedDependenciesChecker
+> Task :core:common:kmpPartiallyResolvedDependenciesChecker
+> Task :core:security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidDeviceTest NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :feature:fido2:generateResourceAccessorsForCommonMain SKIPPED
+> Task :feature:fido2:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :feature:fido2:generateAndroidMainEmptyResourceFiles
+> Task :feature:fido2:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :core:ui:generateReleaseResources
+> Task :feature:fido2:generateAndroidDeviceTestResources
+> Task :feature:fido2:copyAndroidDeviceTestComposeResourcesToAndroidAssets
+> Task :core:database:generateReleaseResources
+> Task :core:database:processReleaseNavigationResources
+> Task :feature:fido2:processAndroidDeviceTestNavigationResources
+> Task :core:ui:processReleaseNavigationResources
+> Task :core:database:javaPreCompileRelease
+> Task :feature:fido2:generateComposeResClass SKIPPED
+> Task :core:ui:javaPreCompileRelease
+> Task :feature:fido2:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :feature:fido2:generateResourceAccessorsForAndroidDeviceTest SKIPPED
+> Task :feature:fido2:generateAndroidDeviceTestJacocoPropertiesFile
+> Task :feature:fido2:desugarAndroidDeviceTestFileDependencies
+> Task :core:ui:mapReleaseSourceSetPaths
+> Task :core:database:mapReleaseSourceSetPaths
+> Task :core:domain:writeAndroidMainAarMetadata
+> Task :core:database:writeReleaseAarMetadata
+> Task :core:database:mergeReleaseAssets
+> Task :feature:fido2:mergeAndroidMainAssets
+> Task :core:ui:mergeReleaseAssets
+> Task :core:security:writeAndroidMainAarMetadata
+> Task :feature:fido2:mapAndroidDeviceTestSourceSetPaths
+> Task :core:common:writeAndroidMainAarMetadata
+> Task :core:ui:writeReleaseAarMetadata
+> Task :feature:fido2:mapAndroidMainSourceSetPaths
+> Task :core:common:generateAndroidMainEmptyResourceFiles
+> Task :core:domain:generateAndroidMainEmptyResourceFiles
+> Task :core:security:generateAndroidMainEmptyResourceFiles
+> Task :core:database:extractDeepLinksRelease
+> Task :feature:fido2:packageAndroidDeviceTestResources
+> Task :core:database:packageReleaseResources
+> Task :feature:fido2:writeAndroidMainAarMetadata
+> Task :feature:fido2:compileAndroidDeviceTestNavigationResources
+> Task :feature:fido2:androidJar
+> Task :core:database:compileReleaseLibraryResources
+> Task :core:ui:extractDeepLinksRelease
+> Task :feature:fido2:packageAndroidMainResources
+> Task :feature:fido2:compressAndroidDeviceTestJavaRes
+> Task :feature:fido2:compileAndroidMainLibraryResources
+> Task :core:ui:packageReleaseResources
+> Task :feature:fido2:parseAndroidDeviceTestLocalResources
+> Task :core:database:parseReleaseLocalResources
+> Task :feature:fido2:processAndroidMainManifest
+> Task :core:security:processAndroidMainManifest
+> Task :core:database:processReleaseManifest
+> Task :core:domain:processAndroidMainManifest
+> Task :core:common:processAndroidMainManifest
+> Task :core:ui:processReleaseManifest
+> Task :core:common:mergeAndroidMainJniLibFolders
+> Task :core:common:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :feature:fido2:parseAndroidMainLocalResources
+> Task :core:database:mergeReleaseJniLibFolders
+> Task :core:database:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:domain:mergeAndroidMainJniLibFolders
+> Task :core:domain:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:common:copyAndroidMainJniLibsProjectOnly
+> Task :core:ui:parseReleaseLocalResources
+> Task :core:domain:copyAndroidMainJniLibsProjectOnly
+> Task :core:database:copyReleaseJniLibsProjectOnly
+> Task :core:security:mergeAndroidMainJniLibFolders
+> Task :core:ui:mergeReleaseJniLibFolders
+> Task :feature:fido2:mergeAndroidMainJniLibFolders
+> Task :core:security:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:ui:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:fido2:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:ui:copyReleaseJniLibsProjectOnly
+> Task :feature:fido2:generateAndroidMainRFile
+> Task :core:database:generateReleaseRFile
+> Task :feature:fido2:generateAndroidDeviceTestRFile
+> Task :core:security:copyAndroidMainJniLibsProjectOnly
+> Task :feature:fido2:writeAndroidDeviceTestSigningConfigVersions
+> Task :feature:fido2:copyAndroidMainJniLibsProjectOnly
+> Task :feature:fido2:validateSigningAndroidDeviceTest
+> Task :feature:fido2:mergeAndroidDeviceTestJniLibFolders
+> Task :core:ui:compileReleaseLibraryResources
+> Task :core:ui:generateReleaseRFile
+> Task :feature:fido2:checkAndroidDeviceTestDuplicateClasses
+> Task :feature:fido2:mergeAndroidDeviceTestAssets
+> Task :feature:fido2:checkAndroidDeviceTestAarMetadata
+> Task :feature:fido2:compressAndroidDeviceTestAssets
+
+> Task :feature:fido2:mergeAndroidDeviceTestManifest
+D:\temp\t188-reconnect-callback-assertions\feature\fido2\src\androidDeviceTest\AndroidManifest.xml:4:5-6:48 Warning:
+	uses-permission#android.permission.ACCESS_FINE_LOCATION@android:maxSdkVersion was tagged at AndroidManifest.xml:4 to remove other declarations but no other declaration present
+[io.mockk:mockk-android:1.13.8] D:\packages\gradle\caches\9.6.0\transforms\6e93d11aef0ba3a86ffdff43f81bc23a\transformed\mockk-android-1.13.8\AndroidManifest.xml Warning:
+	Namespace 'io.mockk' is used in multiple modules and/or libraries: io.mockk:mockk-android:1.13.8, io.mockk:mockk-agent-android:1.13.8. Please ensure that all modules and libraries have a unique namespace. For more information, See https://developer.android.com/studio/build/configure-app-module#set-namespace
+
+> Task :feature:fido2:processAndroidDeviceTestManifest
+> Task :feature:fido2:mergeAndroidDeviceTestNativeLibs
+
+> Task :feature:fido2:stripAndroidDeviceTestDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libmockkjvmtiagent.so, libsqlitejdbc.so, libsurface_util_jni.so. Run with --info option to learn more.
+
+> Task :feature:fido2:mergeAndroidDeviceTestResources
+> Task :core:database:generateReleaseVaultDatabaseInterface
+> Task :feature:fido2:processAndroidDeviceTestResources
+> Task :feature:fido2:generateCommonMainFido2DatabaseInterface
+> Task :core:common:kspAndroidMain
+> Task :core:common:compileAndroidMain
+> Task :core:common:bundleAndroidMainClassesToCompileJar FAILED
+> Task :core:common:compressAndroidMainJavaRes
+> Task :core:common:bundleLibRuntimeToDirAndroidMain
+> Task :feature:fido2:mergeExtDexAndroidDeviceTest
+
+
+[Incubating] Problems report is available at: file:///D:/temp/t188-reconnect-callback-assertions/build/reports/problems/problems-report.html
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:common:bundleAndroidMainClassesToCompileJar' (registered by plugin 'com.android.internal.kotlin.multiplatform.library').
+> java.nio.file.FileSystemException: D:\temp\t188-reconnect-callback-assertions\core\common\build\intermediates\compile_library_classes_jar\androidMain\bundleAndroidMainClassesToCompileJar\classes.jar: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+BUILD FAILED in 30s
+92 actionable tasks: 92 executed
+Configuration cache entry stored.
