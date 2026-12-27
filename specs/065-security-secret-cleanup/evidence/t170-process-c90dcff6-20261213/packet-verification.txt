@@ -1,0 +1,2 @@
+PASS: candidate, build inputs/APK hashes, empty preflights, both post-deadline receipts and safe teardown verified
+{"buildReceiptSha256": "a370aae44e71662f4ce4a9dd6c90498c197f24db5091bd455a65c91ddfd72f3c", "candidateCommit": "c90dcff66996510ae0f74a2b2fbf94654fe0fc55", "candidateTree": "fac6ddcd75d9f2b6b84023a50e7e010af0a956e2", "observerApkSha256": "69da4bb1c2c960fe97b0f3bac0f5a4ee00e3945b1867879fef2d66adfe9030b8", "runCount": 2, "targetApkSha256": "1952fb9778f6aac0944a2132968596691d68dddac890a1c112ab9c4c1f20a9bd"}

@@ -1,0 +1,14 @@
+test_accepts_exact_build_and_two_post_deadline_observations (__main__.T170ProcessEvidenceVerifierTests.test_accepts_exact_build_and_two_post_deadline_observations) ... ok
+test_rejects_candidate_source_drift (__main__.T170ProcessEvidenceVerifierTests.test_rejects_candidate_source_drift) ... ok
+test_rejects_missing_build_receipt (__main__.T170ProcessEvidenceVerifierTests.test_rejects_missing_build_receipt) ... ok
+test_rejects_missing_empty_clipboard_preflight (__main__.T170ProcessEvidenceVerifierTests.test_rejects_missing_empty_clipboard_preflight) ... ok
+test_rejects_pre_deadline_observation (__main__.T170ProcessEvidenceVerifierTests.test_rejects_pre_deadline_observation) ... ok
+test_rejects_stale_or_mismatched_apk (__main__.T170ProcessEvidenceVerifierTests.test_rejects_stale_or_mismatched_apk) ... ok
+test_rejects_trailing_reviewer_template_field (__main__.T170ProcessEvidenceVerifierTests.test_rejects_trailing_reviewer_template_field) ... ok
+test_rejects_wrong_cleanup_deadline (__main__.T170ProcessEvidenceVerifierTests.test_rejects_wrong_cleanup_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.181s
+
+OK
+PASS: existing tools/security/test-clipboard-controller-synthetic.ps1 regression run completed with all cases passing.
