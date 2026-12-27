@@ -75,6 +75,8 @@ All five digests match when the original manifest is evaluated relative to the r
 - `t206-t242-independent-review-transfer-20261217/TRANSFER-SHA256SUMS.txt` matches `specs/065-security-secret-cleanup/evidence/t206-t242-independent-review-transfer-20261217/TRANSFER-SHA256SUMS.txt`.
 - `t206-t242-independent-review-transfer-20261217/t242-independent-review-transfer-20261217.zip` matches `specs/065-security-secret-cleanup/evidence/t206-t242-independent-review-transfer-20261217/t242-independent-review-transfer-20261217.zip`.
 
+All 15 artifact entries match committed evidence. Resolve paths from the feature evidence directory. For the sealed T242 child, recover the original bytes from the committed transfer ZIP at the path listed above.
+
 ## t206-t207-v7-review-verification-r4-20261216/review-packet-r2/reviewer-input/T181-T188-v7-TA-r2-SHA256SUMS.txt
 
 - `03a8d834-response.csv` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-response-files/03a8d834-response.csv`.
@@ -114,6 +116,8 @@ Both v7 reviewer manifests are recoverable from the committed `t206-t207-v7-revi
 ## t207-partition-audit-r2-20261215.SHA256SUMS.txt
 
 - `evidence/t207-partition-audit-r2-20261215.md` matches `specs/065-security-secret-cleanup/evidence/t207-partition-audit-r2-20261215.md`.
+
+The partition-audit entry matches the committed report when its path is resolved from the feature spec directory.
 
 ## t260-provider-state-followup-20261219/SHA256SUMS.txt
 
