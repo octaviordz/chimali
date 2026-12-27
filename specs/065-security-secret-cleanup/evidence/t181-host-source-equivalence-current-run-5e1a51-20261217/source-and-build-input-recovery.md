@@ -43,3 +43,13 @@ All 39 source and build input snapshots match Git commit `5e1a51dcc3f596cfb893f6
 | `tools/t003-baseline/evidence-2026-10-15/coverage/hdk-coverage.init.gradle` | `build-inputs/023-hdk-coverage.init.gradle` |
 | `tools/vault-managed-device.init.gradle` | `build-inputs/024-vault-managed-device.init.gradle` |
 | `tools/vault-memory-coverage.init.gradle` | `build-inputs/025-vault-memory-coverage.init.gradle` |
+
+## Git recovery verification
+
+All 13 source entries and 26 build-input entries resolve at candidate
+`5e1a51dcc3f596cfb893f6177d5b914079ed129f` (tree
+`74bd66f8195204095968b0484127be29b6643e24`). For each entry, the blob at
+the recorded candidate path matches the binding table, and the raw Git
+blob reproduces the recorded SHA-256. The 39 snapshots can therefore be
+recovered without storing a second copy. This check verifies source and
+build-input recovery only. It does not rerun the tests.
