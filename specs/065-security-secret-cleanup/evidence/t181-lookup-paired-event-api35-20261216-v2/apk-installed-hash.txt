@@ -1,0 +1,3 @@
+apk_sha256_local=e5e5c02b3ede0add445e9c8d4f51d14f8499f7dddd8e39baa3ac5659d248144a
+apk_sha256_installed=e5e5c02b3ede0add445e9c8d4f51d14f8499f7dddd8e39baa3ac5659d248144a
+installed_path=/data/app/~~MOFEkzladyqY6ffozI5EPA==/com.chimali.fido2.traceprivacy.test-GK2SGf9GI2-8ouPYM3oKig==/base.apk
