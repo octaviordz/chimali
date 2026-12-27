@@ -36,6 +36,8 @@ Original manifests retain their recorded paths and digests. This lookup records 
 - `README.md` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/README.md`.
 - `verify_review_round.py` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/v7-round/verify_review_round.py`.
 
+The two carry-forward manifests above were recovered from the committed original carry-forward ZIP. All 28 manifest entries match the listed paths inside the committed R4 verification ZIP. Both archive CRC checks passed. The mapped members are sufficient for byte recovery without adding loose copies.
+
 ## t181-unresolved-review-triage-20261213/reassessment-SHA256SUMS.txt
 
 - `reviewer-instructions.md` matches `specs/065-security-secret-cleanup/evidence/t181-unresolved-review-triage-20261213/reviewer-instructions.md`.
