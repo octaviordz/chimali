@@ -1,0 +1,201 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+
+> Configure project :app
+WARNING: BuildType 'shrunkDebug' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+Add android.sync.suppressAgpWarnings=DEBUGGABLE_AND_MINIFIED_ENABLED to the gradle.properties file to suppress this warning.
+
+> Task :core:common:kmpPartiallyResolvedDependenciesChecker
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:common:kspAndroidMain UP-TO-DATE
+> Task :core:common:compileAndroidMain UP-TO-DATE
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :core:common:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :core:common:compressAndroidMainJavaRes UP-TO-DATE
+> Task :core:common:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:database:preBuild UP-TO-DATE
+> Task :core:database:preReleaseBuild UP-TO-DATE
+> Task :core:database:generateReleaseResources UP-TO-DATE
+> Task :core:database:packageReleaseResources UP-TO-DATE
+> Task :core:database:processReleaseNavigationResources UP-TO-DATE
+> Task :core:database:parseReleaseLocalResources UP-TO-DATE
+> Task :core:database:generateReleaseRFile UP-TO-DATE
+> Task :core:database:generateReleaseVaultDatabaseInterface UP-TO-DATE
+> Task :core:security:kmpPartiallyResolvedDependenciesChecker
+> Task :core:security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:security:kspAndroidMain UP-TO-DATE
+> Task :core:security:compileAndroidMain UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :core:security:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:database:compileReleaseKotlin UP-TO-DATE
+> Task :core:database:javaPreCompileRelease UP-TO-DATE
+> Task :core:database:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:database:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :core:database:compressReleaseJavaRes UP-TO-DATE
+> Task :core:domain:kmpPartiallyResolvedDependenciesChecker
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:domain:kspAndroidMain UP-TO-DATE
+> Task :core:domain:compileAndroidMain UP-TO-DATE
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :core:domain:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :core:domain:compressAndroidMainJavaRes UP-TO-DATE
+> Task :core:security:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :core:security:compressAndroidMainJavaRes UP-TO-DATE
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :core:ui:preReleaseBuild UP-TO-DATE
+> Task :core:ui:generateReleaseResources UP-TO-DATE
+> Task :core:ui:packageReleaseResources UP-TO-DATE
+> Task :core:ui:processReleaseNavigationResources UP-TO-DATE
+> Task :core:ui:parseReleaseLocalResources UP-TO-DATE
+> Task :core:ui:generateReleaseRFile UP-TO-DATE
+> Task :core:ui:compileReleaseKotlin UP-TO-DATE
+> Task :core:ui:javaPreCompileRelease UP-TO-DATE
+> Task :core:ui:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:ui:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :core:ui:compressReleaseJavaRes UP-TO-DATE
+> Task :core:database:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :core:domain:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :core:ui:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:fido2:kmpPartiallyResolvedDependenciesChecker
+> Task :feature:fido2:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForCommonMain SKIPPED
+> Task :feature:fido2:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :feature:fido2:copyAndroidMainComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :feature:fido2:packageAndroidMainResources UP-TO-DATE
+> Task :feature:fido2:parseAndroidMainLocalResources UP-TO-DATE
+> Task :feature:fido2:generateAndroidMainRFile UP-TO-DATE
+> Task :feature:fido2:generateCommonMainFido2DatabaseInterface UP-TO-DATE
+> Task :feature:fido2:generateComposeResClass SKIPPED
+> Task :feature:fido2:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :feature:fido2:kspAndroidMain UP-TO-DATE
+> Task :feature:fido2:compileAndroidMain UP-TO-DATE
+> Task :feature:fido2:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+> Task :feature:fido2:androidJar
+> Task :feature:fido2:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :feature:fido2:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForCommonTest SKIPPED
+> Task :feature:fido2:kspAndroidHostTest SKIPPED
+> Task :feature:fido2:compressAndroidMainJavaRes UP-TO-DATE
+> Task :feature:fido2:preAndroidHostTestBuild UP-TO-DATE
+> Task :feature:fido2:compressAndroidHostTestJavaRes
+> Task :feature:fido2:extractAndroidHostTestJavaRes
+> Task :feature:fido2:compileAndroidHostTest
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2WindowsCompatibilityTest.kt:130:49 Unnecessary non-null assertion (!!) on a non-null receiver of type 'CtapHidMessage'.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PostQuantumCryptoTest.kt:162:69 Unnecessary non-null assertion (!!) on a non-null receiver of type 'KeyPair'.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/database/CredentialAuditSchemaTest.kt:322:34 Unnecessary safe call on a non-null receiver of type 'ByteArray'.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventReplayOwnershipTest.kt:199:54 No cast needed.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventReplayOwnershipTest.kt:223:60 No cast needed.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:620:21 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:734:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:743:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:799:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:804:21 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:812:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:861:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:867:43 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:868:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:869:43 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:913:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:947:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:967:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:978:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:984:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:994:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1007:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1012:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1021:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1023:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1039:21 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1041:21 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1044:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1046:21 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1048:21 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1087:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1088:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1089:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1098:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1103:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1104:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1105:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1111:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1163:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1222:36 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1226:36 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1240:21 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1240:67 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1241:21 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1244:21 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1249:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1250:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1251:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1270:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1293:36 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1296:36 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1300:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1301:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1302:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1305:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1309:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1320:21 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1320:67 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1321:21 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1323:21 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1328:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1329:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1330:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1355:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1395:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt:1396:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:80:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:82:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:88:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:89:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:95:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:108:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:110:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:119:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:134:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:136:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:153:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:154:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:163:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:171:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt:176:25 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/FidoBleGattContractTest.kt:224:44 'fun setValue(p0: ByteArray!): Boolean' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/CredentialIdRepresentationPrivacyTest.kt:44:20 Unnecessary safe call on a non-null receiver of type 'IllegalArgumentException'.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModelTest.kt:722:56 No cast needed.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModelTest.kt:843:61 No cast needed.
+
+> Task :feature:fido2:testAndroidHostTest
+
+[Incubating] Problems report is available at: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 59s
+56 actionable tasks: 9 executed, 47 up-to-date
