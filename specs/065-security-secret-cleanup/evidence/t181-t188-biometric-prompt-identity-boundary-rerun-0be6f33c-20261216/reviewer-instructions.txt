@@ -1,0 +1,11 @@
+T234 biometric prompt identity-boundary API 35 rerun
+
+Candidate commit: 0be6f33caa257dce4947f9464c13d3e8f3302b5b
+Candidate tree: 17bce5c8deded8e50fbaebe7bd5aa743b3a1053d
+Result: 1 test, 0 failures, 0 errors, 0 skips.
+Device: Android Test ATD API 35, x86_64, connected as localhost:5555 through ADB server port 5037.
+Task: :feature:fido2:connectedAndroidDeviceTest with class filter BiometricPromptComponentIdentityBoundaryDeviceTest.
+
+Reviewer: return separate T181, T188 and T207 dispositions for this exact candidate and explain accepted scope/limitations. Do not infer production, release, integration, publication, promotion or task closure.
+
+Included material: the original `3e25fec8` source/test packet is bundled as `original-zero-test-review-packet-3e25fec8.zip` (SHA-256 `a1e5ba350e73590170616412ea2b4fc55076ea409cb04503e2f2234b1653d965`). Verify that archive and its manifest as well as this addendum. The original archive outside this addendum is unchanged.
