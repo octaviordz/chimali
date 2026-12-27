@@ -55,6 +55,8 @@ The two carry-forward manifests above were recovered from the committed original
 - `*specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-vault-seam-mapping.txt` matches `specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-vault-seam-mapping.txt`.
 - `*specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-writer-keep-mapping.txt` matches `specs/065-security-secret-cleanup/evidence/t190-t201-followup-evidence-20261013/r8-variant/diagnosticRelease-writer-keep-mapping.txt`.
 
+All five digests match when the original manifest is evaluated relative to the repository root and its binary-mode marker is stripped. The final missing descriptor transcript is now retained alongside the other four inputs. It is an original historical report. No DEX inspection was repeated.
+
 ## t206-eligibility-addendum-ta-20261217/T206-ARTIFACTS-SHA256SUMS.txt
 
 - `t206-eligibility-addendum-ta-20261217/README.md` matches `specs/065-security-secret-cleanup/evidence/t206-eligibility-addendum-ta-20261217/README.md`.
