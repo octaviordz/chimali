@@ -1,0 +1,4 @@
+task_id,row_id,reviewer_identity,role,review_date,independence_statement,disposition,rationale,limitations,missing_evidence
+T181,USAGE-U-FIDO-MLDSA-CROSS-ENGINE-RESOURCE-001,,,,,,,,
+T188,USAGE-U-FIDO-BLE-PHYSICAL-CORPUS-CLIENT-PRIVACY-001,,,,,,,,
+T188,USAGE-U-FIDO-CONNECTED-HOST-TRANSPORT-001,,,,,,,,
