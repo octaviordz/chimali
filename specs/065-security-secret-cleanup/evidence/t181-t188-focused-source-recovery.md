@@ -89,3 +89,7 @@ These three snapshots match the packet manifest. The packet records them as untr
 | `source/untracked/BluetoothHidTransportPairedEventDeviceTest.kt` | `specs/065-security-secret-cleanup/evidence/t181-paired-event-transport-67d2e5a5-20261218/source/untracked/BluetoothHidTransportPairedEventDeviceTest.kt` |
 | `source/untracked/LookupTraceSinkPrivacyDeviceTest.kt` | `specs/065-security-secret-cleanup/evidence/t181-paired-event-transport-67d2e5a5-20261218/source/untracked/LookupTraceSinkPrivacyDeviceTest.kt` |
 | `source/untracked/CredentialListRenderBoundaryDeviceTest.kt` | `specs/065-security-secret-cleanup/evidence/t181-paired-event-transport-67d2e5a5-20261218/source/untracked/CredentialListRenderBoundaryDeviceTest.kt` |
+
+## Flow ownership and search cancellation packet replay
+
+The committed `t181-t188-flow-ownership-review-3bd71ccc-20261216.zip` and `t181-t188-search-credentials-cancellation-review-3bd71ccc-20261216.zip` both passed their embedded verifiers after isolated extraction. Run each extracted `verify_packet.py --repository <checkout>` with the candidate Git objects available and leave the archive beside the extracted directory for the flow verifier. The checks covered manifests, candidate trees and source bindings, retained JUnit and Gradle records, and the nested T224 archive. No workloads were rerun.
