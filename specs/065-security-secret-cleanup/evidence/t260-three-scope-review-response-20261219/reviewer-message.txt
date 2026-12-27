@@ -1,0 +1,168 @@
+From T. A. — Independent security reviewer
+Review date 2026-12-19
+
+T260 THREE-SCOPE REVIEW
+
+RESPONSE PACKAGE
+
+D:\temp\TA260-three-1219\TA-response.zip
+
+ZIP SHA-256
+
+74b9cb6f94aabe07486c20f007786eaf1169d195aa78f06ccace4d83ee061154
+
+Manifest SHA-256
+
+a4192bd2b433740a8602c144ab84c09b6f9abe550721c8757518707e16375029
+
+The archive contains three candidate-bound response records,
+a review note and SHA256SUMS.txt.
+
+REVIEWER ELIGIBILITY
+
+I did not author the relevant implementation, tests or parser.
+I previously reviewed related T260 source, runtime
+prerequisites, DEX and telemetry evidence.
+
+The owner confirmed cross-session independence. No other
+known conflict exists. Eligibility is subject to intake
+verification.
+
+INTEGRITY
+
+PASS — All three supplied ZIP SHA-256 values and CRCs.
+PASS — All 14, 19 and 10 embedded manifest entries.
+PASS — Nested source-packet ZIP CRCs and manifests.
+PASS — Candidate commit/tree/parent and test Git blob.
+PASS — Four production source bindings.
+PASS — Three original DEX hashes against the saved report.
+PASS — Retained local target and test APK hashes.
+
+The provider-test candidate was unavailable in the original
+review checkout but was verified in a separate local checkout.
+
+The packaged Windows test snapshots use CRLF line endings.
+After Git normalization, both match the candidate blob.
+
+A. PROVIDER-STATE SOURCE, ISOLATION AND COMPILE
+
+Candidate
+
+47361726af5c5f3a8b5e62345230e51420bfe098
+
+Tree
+
+57ba68760cbef5b95a8e397f9f53db5f11d2ff02
+
+Disposition: Accepted with limitations.
+
+The source places live provider snapshot, replacement,
+production loader invocation and restoration under the
+same Security::class.java monitor used by Chimali's
+asynchronous warm-up loader.
+
+The two live provider-list stability tests use the same
+monitor. This addresses the identified race among those
+cooperating paths.
+
+The forced release instrumentation-source compile reports
+156 executed tasks and success.
+
+Limitations:
+
+- Unrelated registry writers that do not acquire this
+  monitor are not serialized by the test.
+- Snapshot stability checks do not detect every possible
+  intervening mutation.
+- Packet A supplies compile evidence only.
+- The test uses the production loader and name-based JCA
+  operations directly; it does not execute the
+  PostQuantumCrypto application wrapper.
+
+B. PROVIDER-STATE RUNTIME
+
+Candidate and tree are the same as A.
+
+Disposition: Accepted with limitations for the recorded
+local-key release-variant runtime result.
+
+The raw AndroidJUnitRunner stream records all four named
+cases as passing, with OK (4 tests) and host exit code zero.
+The raw runner result is adequate for this bounded run even
+though no Gradle JUnit XML was produced.
+
+The Gradle connected-test attempt failed during configuration-
+cache storage. The first direct runner attempt failed because
+the target package was absent. Neither is counted as a pass.
+
+The successful run used a Nokia 5.4/API 31 and the marker:
+
+synthetic-sentinel:target-provider-preinstalled
+
+The target and instrumentation APKs use a temporary
+self-signed test certificate. Independently recalculated
+local APK hashes match the recorded installed readback hashes.
+The installed bytes were not personally read by the reviewer.
+
+The R8 task was reported UP-TO-DATE. This supports a bounded
+release-variant execution claim using retained artifact
+provenance; it does not establish publisher signing or a real
+platform-provider replacement branch.
+
+Keep the production-equivalent runtime gate open until the
+applicable signing and target requirements are satisfied.
+
+C. DEX RECONCILIATION AND TELEMETRY
+
+Candidate
+
+6bc58586fa92ef65ca798495268f2421deab24a5
+
+Tree
+
+eee83212ac76b1727cfa003a169216c8b679cfe0
+
+Disposition: Unresolved.
+
+The original report states zero direct Android Log invokes.
+The supplemental parser reports 26, distributed 3/23/0.
+
+The three DEX hashes match between the original archive
+and supplemental JSON. The 17 descriptor names match
+between the retained reports.
+
+The 26 decoded-call result, the zero-call result within
+the provider/service subset and the owner mappings remain
+provisional. In particular, merged owner hs is ambiguous.
+
+No DEX tool or parser was executed during this review.
+The prior verifier's suppressed stderr and unchecked native
+exit status are a process weakness, not a proven cause of
+the count discrepancy.
+
+The telemetry sender and payload remain Unverified.
+No event-specific evidence establishes their identity or
+contents.
+
+The pinned, network-denied verification proposal is a
+method proposal, not execution approval. Obtain applicable
+approval and demonstrate network denial before any DEX
+cross-check.
+
+RECONCILIATION ACTIONS
+
+1. Verify the response ZIP, manifest, payloads, reviewer
+   eligibility and exact candidate bindings.
+2. Record A and B only within their stated limitations.
+3. Keep C unresolved pending approved independent DEX
+   reconciliation.
+4. Keep the production-signing, platform-provider,
+   telemetry, T181/T207 and overall T260 gates separate.
+5. Preserve earlier packets and candidate decisions.
+
+No production, release, hosted-integration, publication,
+promotion or overall task closure is granted.
+
+T. A.
+AI security reviewer
+2026-12-19
