@@ -24,6 +24,8 @@ supplemental and grants no independent approval.
 | `candidate/manifest.json` | `coverage-refresh/candidate-run/manifest.json` |
 | `candidate/repository.xml` | `coverage-refresh/candidate-run/reports/repository.xml` |
 
+The local coverage-accounting transfer ZIP has SHA-256 `9231870ea18ea53bfd975e8795017c9376ceb64ac2c202c7dab343afd128d8d1`. All 17 members match the committed packet files or the archived R5 members byte for byte.
+
 ## T207 focused reassessment request
 
 For `t207-t188-defect-reassessment-request-20261215/SHA256SUMS.txt`, use the
