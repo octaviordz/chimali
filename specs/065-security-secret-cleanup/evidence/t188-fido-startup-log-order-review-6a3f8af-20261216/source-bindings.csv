@@ -1,0 +1,3 @@
+path,git_blob,sha256,role
+feature/fido2/src/androidMain/kotlin/com/chimali/fido2/Fido2Initializer.kt,9b5c1270b31cb21f7516b3daf179da8b9b6f649c,03cd48da56c7e29d7b28e8beb10c065c31345e6ab70c9acf02b861eedda10e49,production initializer and tested sequence helper
+feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/Fido2StartupSequenceTest.kt,ce8a48f4ebed344c6e7463f4893cbc37043a9872,6bba38ce4b63f2222c4408741859213b2f98e7d64d411fa49df199322f07f6d6,focused order assertion
