@@ -1,0 +1,8 @@
+Local verification of the historical d882912a clean compile packet.
+PASS: exact candidate commit/tree/parent/test blob and source SHA-256
+PASS: JBR 21.0.10 / offline Gradle 9.6 focused compile success, 156 tasks executed
+PASS: transcript is compile-only; no connected instrumentation result is claimed
+PASS: evidence-folder manifest, 18 files
+PASS: addendum ZIP SHA-256, CRC and eight payloads
+PASS: exact candidate compile and source binding
+Full packet verification requires the original packet inputs.
