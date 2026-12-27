@@ -1,0 +1,10 @@
+12-18 08:11:42.073 17524 17540 I ChimaliT062: event=lookup_mapping process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 accepted=true
+12-18 08:11:42.074 17524 17540 I ChimaliT062: event=coroutine_resume process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=2 thread_id=17540 paired=true
+12-18 08:11:42.075 17524 17540 I ChimaliT062: event=coroutine_suspend process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=2 thread_id=17540 paired=true
+12-18 08:11:42.080 17524 17540 I ChimaliT062: event=coroutine_resume process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=3 thread_id=17540 paired=true
+12-18 08:11:42.082 17524 17540 I ChimaliT062: event=coroutine_suspend process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=3 thread_id=17540 paired=true
+12-18 08:11:42.084 17524 17543 I ChimaliT062: event=coroutine_resume process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=4 thread_id=17543 paired=true
+12-18 08:11:42.087 17524 17540 I ChimaliT062: event=coroutine_resume process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=5 thread_id=17540 paired=true
+12-18 08:11:42.087 17524 17540 I ChimaliT062: event=coroutine_suspend process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=5 thread_id=17540 paired=true
+12-18 08:11:42.087 17524 17543 I ChimaliT062: event=coroutine_suspend process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=4 thread_id=17543 paired=true
+12-18 08:11:42.088 17524 17543 I ChimaliT062: event=lookup_terminal process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 outcome=returned valid=true complete=true

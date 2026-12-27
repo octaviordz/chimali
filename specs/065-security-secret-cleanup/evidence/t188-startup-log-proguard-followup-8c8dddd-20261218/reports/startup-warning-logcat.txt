@@ -1,0 +1,29 @@
+12-18 09:51:32.452  9257  9272 I TestRunner: started: deniedPermissionWarningOmitsSyntheticKeyFromLogcat(com.chimali.security.MainActivityPermissionDiagnosticInstrumentedTest)
+12-18 09:51:32.453 31350 31355 I artd    : GetBestInfo: dm (/data/app/~~8fYtcrAaDsEJHFcfcXk36A==/com.android.chrome-07g-TWNBPDHDbXp6xxo-xQ==/split_dev_ui.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-18 09:51:32.455  9257  9272 I SEC065-PermissionAudit: SEC065_PERMISSION_BEGIN_1797587492455
+12-18 09:51:32.455  9257  9272 W Chimali:MainActivity: Some startup permissions were denied at startup.
+12-18 09:51:32.455  9257  9272 I SEC065-PermissionAudit: SEC065_PERMISSION_END_1797587492455
+12-18 09:51:32.455  9257  9272 I UiAutomation: Initialized for user 0 on display 0
+12-18 09:51:32.458  7132  9156 D GameUtils: addUserIdForPackage: pkgName: com.tencent.mm, inDb: true, userId: 0
+12-18 09:51:32.458 31350 31355 I artd    : GetBestInfo: dm (/data/app/~~8fYtcrAaDsEJHFcfcXk36A==/com.android.chrome-07g-TWNBPDHDbXp6xxo-xQ==/split_on_demand.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-18 09:51:32.459  7132  9156 D GameUtils: addUserIdForPackage: skip inDb userId
+12-18 09:51:32.460 31350 31355 I artd    : GetBestInfo: dm (/data/app/~~8fYtcrAaDsEJHFcfcXk36A==/com.android.chrome-07g-TWNBPDHDbXp6xxo-xQ==/split_stack_unwinder.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-18 09:51:32.475 16698 16698 I A11yMonitor: (REDACTED) Accessibility state change detected by AccessibilityStateChangeListener: %b
+12-18 09:51:32.478 16698  9070 I A11yMonitor: Updating accessibility services baseline [CONTEXT service_id=435 ]
+12-18 09:51:32.486 31350 31355 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~M0GFQNba4HlsvhPbx6kVXw==/com.facebook.services-cgn9Ej7sXq9658kUBsKZjg==/oat/arm64/base.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-18 09:51:32.486 31350 31355 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~M0GFQNba4HlsvhPbx6kVXw==/com.facebook.services-cgn9Ej7sXq9658kUBsKZjg==/oat/arm64/base.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-18 09:51:32.494 31350 31355 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~o4RgoHkfnSEbaat1wfez_w==/com.twofasapp.pass-lnPOZgYbFDAItVgEcDWgrw==/oat/arm64/base.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-18 09:51:32.494 31350 31355 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~o4RgoHkfnSEbaat1wfez_w==/com.twofasapp.pass-lnPOZgYbFDAItVgEcDWgrw==/oat/arm64/base.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-18 09:51:32.510 27342 27342 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.runtime' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-18 09:51:32.510  2791  3712 D WifiStaIfaceHidlImpl: getCachedScanData is not implemented by HIDL
+12-18 09:51:32.513  1477  4968 D vendor.qti.bluetooth@1.1-ibs_handler: SerialClockVote: vote for UART CLK OFF
+12-18 09:51:32.517 31350 31355 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~NC3H-vBMe80MuvoRSeZTKQ==/com.google.android.apps.subscriptions.red-H8PIELyFgOOav7Dgyx3-lA==/oat/arm64/base.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-18 09:51:32.517 31350 31355 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~NC3H-vBMe80MuvoRSeZTKQ==/com.google.android.apps.subscriptions.red-H8PIELyFgOOav7Dgyx3-lA==/oat/arm64/base.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-18 09:51:32.517  2791  3712 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+12-18 09:51:32.518  2791  3712 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+12-18 09:51:32.518  2791  3712 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+12-18 09:51:32.519  7132  9156 D GameUtils: addUserIdForPackage: pkgName: com.google.samples.apps.nowinandroid, inDb: true, userId: 0
+12-18 09:51:32.521  7132  9156 D GameUtils: addUserIdForPackage: skip inDb userId
+12-18 09:51:32.521 31350 31355 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~MOz4MIOS2AKWDOAtmjZPQw==/com.trugrid.authenticator-i8v0Flt_GZl2RRiPFVncpw==/oat/arm64/base.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-18 09:51:32.521 31350 31355 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~MOz4MIOS2AKWDOAtmjZPQw==/com.trugrid.authenticator-i8v0Flt_GZl2RRiPFVncpw==/oat/arm64/base.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-18 09:51:32.522  9257  9272 I TestRunner: finished: deniedPermissionWarningOmitsSyntheticKeyFromLogcat(com.chimali.security.MainActivityPermissionDiagnosticInstrumentedTest)
