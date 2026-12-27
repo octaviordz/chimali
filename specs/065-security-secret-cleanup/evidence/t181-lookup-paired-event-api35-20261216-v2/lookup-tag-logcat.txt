@@ -1,0 +1,11 @@
+--------- beginning of main
+12-16 10:21:44.064  3766  3781 I ChimaliT062: event=lookup_mapping process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 accepted=true
+12-16 10:21:44.065  3766  3781 I ChimaliT062: event=coroutine_resume process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=2 thread_id=3781 paired=true
+12-16 10:21:44.066  3766  3781 I ChimaliT062: event=coroutine_suspend process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=2 thread_id=3781 paired=true
+12-16 10:21:44.072  3766  3781 I ChimaliT062: event=coroutine_resume process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=3 thread_id=3781 paired=true
+12-16 10:21:44.075  3766  3781 I ChimaliT062: event=coroutine_suspend process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=3 thread_id=3781 paired=true
+12-16 10:21:44.075  3766  3784 I ChimaliT062: event=coroutine_resume process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=4 thread_id=3784 paired=true
+12-16 10:21:44.076  3766  3781 I ChimaliT062: event=coroutine_resume process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=5 thread_id=3781 paired=true
+12-16 10:21:44.076  3766  3784 I ChimaliT062: event=coroutine_suspend process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=4 thread_id=3784 paired=true
+12-16 10:21:44.076  3766  3781 I ChimaliT062: event=coroutine_suspend process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 segment_cookie=5 thread_id=3781 paired=true
+12-16 10:21:44.077  3766  3781 I ChimaliT062: event=lookup_terminal process_session=synthetic-sink-privacy-probe operation_cookie=840199 lookup_trace_cookie=1 outcome=returned valid=true complete=true
