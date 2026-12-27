@@ -1,0 +1,1 @@
+I/        (11996): ChimaliBleDiscoveryPeer READY serviceUuid=0000fffd-0000-1000-8000-00805f9b34fb holdMs=20000

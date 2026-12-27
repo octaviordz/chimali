@@ -1,0 +1,3 @@
+12-18 05:59:26.898 15412 15432 I         : FIDO BLE reconnect stress completed cycles=50 javaHeapBeforeBytes=3697120 javaHeapAfterBytes=3225864 nativeHeapBeforeBytes=5732496 nativeHeapAfterBytes=5732160
+12-18 05:59:26.903 15412 15429 I TestRunner: finished: remoteFidoGattServiceSupportsFiftyDiscoverDisconnectReconnectCycles(com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest)
+12-18 05:59:26.913 15412 15429 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored

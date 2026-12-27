@@ -1,0 +1,4 @@
+12-18 05:34:03.865 I/adbd    ( 1149): adbd service requested 'shell,v2,TERM=dumb,raw:am instrument -w -e class com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest#activeAuthenticatorAdvertisesTheFidoServiceUuid com.chimali.fido2.test/androidx.test.runner.AndroidJUnitRunner'
+12-18 05:34:06.628 I/TestRunner(14437): started: activeAuthenticatorAdvertisesTheFidoServiceUuid(com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest)
+12-18 05:34:06.702 D/BluetoothLeScanner(14437): onScannerRegistered() - status=0 scannerId=7 mScannerId=0
+12-18 05:34:07.563 I/TestRunner(14437): finished: activeAuthenticatorAdvertisesTheFidoServiceUuid(com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest)

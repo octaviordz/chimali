@@ -1,0 +1,2 @@
+12-18 05:34:01.136 I/        (11996): ChimaliBleDiscoveryPeer READY serviceUuid=0000fffd-0000-1000-8000-00805f9b34fb holdMs=20000
+12-18 05:34:21.138 I/        (11996): ChimaliBleDiscoveryPeer STOPPING serviceUuid=0000fffd-0000-1000-8000-00805f9b34fb
