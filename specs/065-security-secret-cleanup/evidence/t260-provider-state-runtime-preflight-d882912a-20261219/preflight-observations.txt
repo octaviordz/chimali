@@ -1,0 +1,38 @@
+T260 runtime preflight observations (2026-12-19)
+
+ADB 5037:
+* daemon not running; starting now at tcp:5037
+could not read ok from ADB Server
+* failed to start daemon
+adb.exe: failed to check server version: cannot connect to daemon
+
+ADB 5038:
+* daemon not running; starting now at tcp:5038
+could not read ok from ADB Server
+* failed to start daemon
+adb.exe: failed to check server version: cannot connect to daemon
+
+ADB 5039:
+* daemon not running; starting now at tcp:5039
+* daemon started successfully
+List of devices attached
+
+Release signing environment variable presence only:
+CHIMALI_RELEASE_STORE_FILE=missing
+CHIMALI_RELEASE_STORE_PASSWORD=missing
+CHIMALI_RELEASE_KEY_ALIAS=missing
+CHIMALI_RELEASE_KEY_PASSWORD=missing
+
+Fresh D-backed API 35 AOSP ATD emulator:
+Emulator version 37.3.10.0; AVD target android-35, ABI x86_64.
+Exit status: 1.
+Error: x86_64 emulation currently requires hardware acceleration.
+Hyper-V was detected, but Windows Hypervisor Platform was reported unavailable/disabled.
+
+Installed system image inventory:
+android-33/aosp_atd/x86_64
+android-33/google_apis/x86_64
+android-35/aosp_atd/x86_64
+No ARM64 system image is installed for a software-emulation fallback.
+
+No runtime test, APK install, DEX tool, clipboard operation or app-data cleanup was performed.
