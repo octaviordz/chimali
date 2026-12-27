@@ -1,0 +1,5 @@
+Archive: t181-t188-consolidated-review-20261215-v2.zip
+SHA-256: 041fe604aa10a78f47b6985741d828fad0c4c12185a2c7b310b658b661a2b1b7
+ZIP CRC and all listed member digests verified. Retained files are the v2 reviewer instructions and response template.
+6b8053296e7a27f11a0b1d1c033bed64b5f9d2baeb4e6e06b8be4b997cd63769  reviewer-instructions.md
+c6f4b23f5f47509075f68c22e989465be72a83af4bb545f2c882f40a3292d2b1  response-template.csv
