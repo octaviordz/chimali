@@ -121,6 +121,8 @@ Original manifests retain their recorded paths and digests. This lookup records 
 - `verify_t260_provider_state_review.py` matches `specs/065-security-secret-cleanup/evidence/t260-provider-state-followup-20261219/verify_t260_provider_state_review.py`.
 - `version-2-correction-and-followup.md` matches `specs/065-security-secret-cleanup/evidence/t260-provider-state-followup-20261219/version-2-correction-and-followup.md`.
 
+The nested archive path above starts at a committed ZIP. Its ZIP CRC and all nine original manifest entries were reverified from Git. The archived README SHA-256 is `3a11acdb1fe51b8e1326de01477937a2f69bb71da282026117f4ed9514e7c99d`. The adjacent local README is a different revision. For the original packet, recover all nine entries from that nested ZIP and use its embedded manifest.
+
 ## t260-provider-state-runtime-preflight-d882912a-20261219/gradle-dist-SHA256SUMS.txt
 
 All 701 digests match the installed Gradle 9.6.0 wrapper distribution under `D:/packages/gradle/wrapper/dists/gradle-9.6.0-bin/`.
