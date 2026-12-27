@@ -1,0 +1,13 @@
+{
+  "register": "T188",
+  "row_id": "USAGE-U-FIDO-BLE-RECONNECT-STRESS-DEVICE-TEST-OWNER-001",
+  "commit": "3b03ea064874a7590ebf4e3e474d19a0d5812d4a",
+  "tree": "585385ab35d5a3371c98e9221d5c67c690112c8c",
+  "parent": "8c8dddd564f032ef61031989234a6e0c58d6c09c",
+  "current_head": "195fbf758018774aa666f191879e8d61d6b97a9d",
+  "current_tree": "8f34de5ded8dac7e1b58e751eca0859fff4bfdc1",
+  "source_path": "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleReconnectStressDeviceTest.kt",
+  "candidate_source_blob": "439cade9ce83a51d36db057c517baa6c463b619a",
+  "parent_source_blob": "c821ff372cab8b448fac69b6100807a8914a2e9a",
+  "related_t248_archive_sha256": "5ce5a2618b8fb87efd0a48925796a69327ccf1a724ff903ad3174718801bc3ba"
+}

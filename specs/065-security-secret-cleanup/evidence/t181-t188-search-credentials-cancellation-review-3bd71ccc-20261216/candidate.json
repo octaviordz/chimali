@@ -1,0 +1,14 @@
+{
+  "candidate_commit": "3bd71ccc3762bb93deb7cd1f6723ad8152c3a30e",
+  "candidate_tree": "8e1f905542279e8c45a269b9148d6c120b8dc8e1",
+  "run_id": "sec065-searchcancel-3bd71ccc-20261216",
+  "gradle": "9.6.0",
+  "java": "OpenJDK 25.0.5.1",
+  "scope": "focused Android host test; synthetic data; no device runtime",
+  "junit_suite": "com.chimali.fido2.domain.usecase.SearchCredentialsUseCaseOwnershipTest",
+  "junit_sha256": "83189b9c8c9156033761e72a689a6c518d47f41aab5dfc8dfbb7b68bd25a9261",
+  "tests": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

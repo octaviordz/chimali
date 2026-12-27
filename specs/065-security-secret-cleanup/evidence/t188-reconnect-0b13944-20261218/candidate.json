@@ -1,0 +1,49 @@
+{
+  "schema": "chimali.t188-reconnect-followup.v1",
+  "register": "T188",
+  "row_id": "USAGE-U-FIDO-BLE-RECONNECT-STRESS-DEVICE-TEST-OWNER-001",
+  "candidate_commit": "0b139441ec979d312f070d50bc5c48bc1b2038aa",
+  "candidate_tree": "99852c63a4aacb6b9f6d125a8f028a2142a23471",
+  "parent_commit": "04afa4ca0975e0b218744989d800b4b2d386498a",
+  "build": {
+    "gradle": "9.6.0",
+    "kotlin": "2.3.21",
+    "java": "Microsoft JDK 25.0.5.1",
+    "apk": "candidate-androidTest.apk",
+    "apk_sha256": "6f2333c69e5c015a8bae829746d82adc1e2abc972ef1ab6b0b00634d2a48e064",
+    "apk_bytes": 163352780
+  },
+  "client": {
+    "serial": "GZQL1849BAL52500036",
+    "model": "Nokia 5.4",
+    "api": 31,
+    "test": "FidoBleReconnectStressDeviceTest#remoteFidoGattServiceSupportsFiftyDiscoverDisconnectReconnectCycles",
+    "result": "PASS",
+    "tests": 1,
+    "failures": 0,
+    "cycles": 50,
+    "duration_seconds": 40.765,
+    "bluetooth_before": 0,
+    "bluetooth_after": 0
+  },
+  "peer": {
+    "serial": "ZY22G3FJSX",
+    "model": "Moto G Stylus 5G (2022)",
+    "api": 33,
+    "test": "FidoBleReconnectPeerDeviceTest#servesFidoGattForReconnectStressWhenExplicitlyEnabled",
+    "result": "PASS",
+    "tests": 1,
+    "failures": 0,
+    "advertising_window_seconds": 240.277,
+    "successful_connections": 1,
+    "successful_disconnect_callbacks": 1,
+    "failed_status_callbacks": 0
+  },
+  "cleanup": {
+    "test_package_removed_from_client": true,
+    "test_package_removed_from_peer": true,
+    "client_bluetooth_restored_to_original_off_state": true,
+    "peer_bluetooth_left_in_original_on_state": true
+  },
+  "assessment": "Unresolved pending reviewer judgment of the 50 client-side cycles versus 1/1 peer callback counts."
+}

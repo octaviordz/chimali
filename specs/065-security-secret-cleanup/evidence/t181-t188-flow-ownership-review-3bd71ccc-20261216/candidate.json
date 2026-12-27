@@ -1,0 +1,14 @@
+{
+  "candidate_commit": "3bd71ccc3762bb93deb7cd1f6723ad8152c3a30e",
+  "candidate_tree": "8e1f905542279e8c45a269b9148d6c120b8dc8e1",
+  "run_id": "sec065-flowownership-3bd71ccc-20261216",
+  "junit_suite": "com.chimali.fido2.domain.service.impl.Fido2ServiceImplCredentialFlowOwnershipTest",
+  "junit_sha256": "9f5a4fe2d8f78e0b30244628f0b06a111ec3b6b81b8934e53e4296603aa3a270",
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "gradle": "9.6.0",
+  "java": "OpenJDK 25.0.5.1",
+  "scope": "focused Android host/JVM test; synthetic data; no device"
+}
