@@ -3016,3 +3016,26 @@ R13 integrity sidecar: `evidence/t206-ta-t260-provider-successor-verification-r1
 2026-12-20 — Exact 0083 R8 configured-entry supplement: `evidence/t260-r14-r8-entry-review-0083-20261220.zip` (SHA-256 `799687e8e713be12fba33533cea3579f99c50e3afa242495d9f4abf2e91ce413`, outer CRC pass; 23-entry packet manifest verified by included `verify-r8-entry-packet.py`; release-test-signed APKs are in sibling `evidence/t260-r14-0083-release-test-signed-apks-20261220.zip` (SHA-256 `c56148a315ec9dd181081ee8f531eaaaa866f23e76d2dd32ad6dcabf3c51e3b0`) with its own manifest and CRC verified). The clean candidate build executed app and Android-test release R8 packaging with an owner-authorized ephemeral local test signer, no product-source edits, and no test execution. All 17 configured BC entries match the resolved BC 1.83 jar and are present in seeds/mapping under original names, not in usage. The configured serializer rule has no source declarations or matching R8 outputs; a clean exact-candidate compile-only reproduction regenerated both FIDO2 class JARs byte-identically to the R8-build input hashes, and their bytes and build log are included in `r8-class-inputs.zip` within the packet. Full result, candidate-bound response template and focused reviewer instructions: `evidence/t260-r14-r8-entry-review-0083-20261220/`. This does not resolve DEX call-count evidence or Android Log removal; keep those disputed/report-only. T181/T207/T260 remain open.
 
 2026-12-20 — T260 DEX approval-route recheck: `evidence/t260-dex-approval-route-recheck-20261220.md` (SHA-256 `1b2490b1e115e9a070bf8e852205219c4f1681202f1c9858336fb8c613cf3b8e`; sidecar present). A read-only, scoped search found no documented approval-only route in project process/tooling sources and no approval-only action in the current session tool inventory. The specific blockers remain: Codex automatic-approval/policy owner must identify an approval-only route; execution-environment owner must supply an approved isolated runner with demonstrated egress denial. No DEX tool, substitute parser or network probe was run. Historical DEX counts remain disputed/report-only; telemetry attribution remains Unverified.
+
+## Preserved batch evidence
+
+The batch commits contain selected evidence and verification records. Use the original packet manifests to identify other inputs required for full packet verification.
+
+
+- [Historical T189 source review and validation](t189-remediation-review-handoff-r3-20261214/README.md)
+- [Historical T189 coverage discrepancy and archive locations](t189-t207-historical-manifest-inputs.md)
+- [T181 and T188 consolidated v2 review scope](t181-t188-consolidated-review-20261215-v2/archive-provenance.txt)
+- [T260 exact-candidate clean compile verification](t260-provider-state-clean-compile-d882912a-20261219/historical-compile-verification.txt)
+- [T260 successor runtime receipts](t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/SELECTED-SHA256SUMS.txt)
+- [Feature 065 manifest exception review](feature065-manifest-exception-review.md)
+
+Selected batch manifests
+
+
+- [feature065-batch-1-selected.sha256](feature065-batch-1-selected.sha256)
+- [feature065-batch-2-selected.sha256](feature065-batch-2-selected.sha256)
+- [feature065-batch-5-selected.sha256](feature065-batch-5-selected.sha256)
+- [feature065-batch-6-selected.sha256](feature065-batch-6-selected.sha256)
+- [feature065-batch-7-selected.sha256](feature065-batch-7-selected.sha256)
+- [feature065-batch-8-selected.sha256](feature065-batch-8-selected.sha256)
+- [feature065-batch-9-selected.sha256](feature065-batch-9-selected.sha256)
