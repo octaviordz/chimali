@@ -1,0 +1,3 @@
+# Feature 065 reviewer eligibility history
+
+The [December 17 governance assessment](reviewer-independence-governance-assessment-20261217.md) records the initial packet rules and the reasoning considered before the owner decision. Its preserved SHA-256 is `4001f062c6b454141ad585072e8ad64e48837faeebe27c741643bdf4744d1db8`. For current R5 eligibility, use the [verified owner decision and reconciliation](t206-rb-r5-eligibility-reconciliation-20261217/verification-and-reconciliation.md). It records that prior assessment participation alone is no longer disqualifying and that independence from implementation and test authorship remains required. It also corrects the assessment: the earlier paired-host-schema decision at `440009e7` covered the same T188 row.
