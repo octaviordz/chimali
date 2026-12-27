@@ -1,0 +1,9 @@
+commit=3b03ea064874a7590ebf4e3e474d19a0d5812d4a
+tree=585385ab35d5a3371c98e9221d5c67c690112c8c
+parent=8c8dddd564f032ef61031989234a6e0c58d6c09c
+branch=codex/r5-fido-cleanup-followup
+clean_checkout=D:\temp\t248-clean-3b03ea0
+git_status=
+test=:feature:fido2:testAndroidHostTest --tests com.chimali.fido2.data.transport.OwnedResourceCleanupTest --rerun-tasks
+test_result=tests=3 failures=0 errors=0 skipped=0
+device_run=not performed; no physical BLE peer required for this focused host assertion

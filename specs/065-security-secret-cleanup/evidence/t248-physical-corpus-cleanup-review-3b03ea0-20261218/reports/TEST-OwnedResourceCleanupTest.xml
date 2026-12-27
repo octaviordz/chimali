@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.transport.OwnedResourceCleanupTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-18T10:22:32.183Z" hostname="LOQ15IRX10-3" time="0.117">
+  <properties/>
+  <testcase name="permission setup failure releases setup and clears all original corpus arrays()" classname="com.chimali.fido2.data.transport.OwnedResourceCleanupTest" time="0.019"/>
+  <testcase name="cleanup still clears ownership when setup release fails()" classname="com.chimali.fido2.data.transport.OwnedResourceCleanupTest" time="0.001"/>
+  <testcase name="permission setup failure clears all six original physical corpus arrays()" classname="com.chimali.fido2.data.transport.OwnedResourceCleanupTest" time="0.081"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

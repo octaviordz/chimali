@@ -1,0 +1,24 @@
+{
+  "candidate_commit": "f26bd683b16013a0422ab7e5f3fa9a56b03ce267",
+  "candidate_tree": "b0d5e09cf743e6ded3e528678730ae52a6cc0744",
+  "candidate_parent": "c3116e95f388b7ce0d68b2e5bf601cec8b851841",
+  "files": [
+    {
+      "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/model/LabelUiModel.kt",
+      "git_blob": "4effc3eeb4c9b0a8d76496cb49b1b1c751a98551",
+      "sha256": "68b048d1eae7b6e5a9600d8c3ab3eed323dd309d985ba1ec5b16bbf7c1ca51d4",
+      "snapshot_sha256": "68b048d1eae7b6e5a9600d8c3ab3eed323dd309d985ba1ec5b16bbf7c1ca51d4",
+      "matches_snapshot": true
+    },
+    {
+      "path": "feature/vault/src/test/java/com/chimali/feature/vault/ui/model/LabelUiModelPrivacyTest.kt",
+      "git_blob": "1f8c0a949b9d74dbd95e27f12c6d9a86c3b706e3",
+      "sha256": "93638b96bd5c73ec5af258b43ca92b7dd2bd2581174244dda1ae4bc72ed54c3c",
+      "snapshot_sha256": "93638b96bd5c73ec5af258b43ca92b7dd2bd2581174244dda1ae4bc72ed54c3c",
+      "matches_snapshot": true
+    }
+  ],
+  "junit_report_sha256": "3c0aab2f3e4346b9b42d5e7905c501ba91c8d49a2f04f7a7c1f2f6fa5a10b5d8",
+  "gradle_console_log_sha256": "af73a58ad57c06bbae1bdf42252cf28ba15c40bec5f6b09260bf2e3847e7340e",
+  "prior_f5_row_sha256": "f63690c3994cecfe41fec71b8b8a20a1316bb4a6aed35d623e59c661d2673c81"
+}
