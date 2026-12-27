@@ -1,0 +1,1 @@
+{"status":"Observed (ordinary process terminated; clipboard independently observed as marker-match after scheduled deadline)","artifact":"specs\\065-security-secret-cleanup\\evidence\\t170-process-c90dcff6-20261213\\process-evidence\\clipboard-observation-t176kill20261212.json","sha256":"383bb94ebedfc9e8ac19e9b2e4b3d641c04b0e2e16fcf3407934baee02c53c9b"}

@@ -1,0 +1,1 @@
+{"status":"Unverified (force-stop; no terminal cleanup outcome observed; clipboard independently observed as marker-match)","artifact":"specs\\065-security-secret-cleanup\\evidence\\t170-process-c90dcff6-20261213\\process-evidence\\clipboard-observation-t176force20261212.json","sha256":"93a03e67b4ca4b037baa43045c1dbd766fbe55ed2016e2bd82c62467f81c5bb1"}

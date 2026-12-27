@@ -1,0 +1,426 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: clean :app:assembleClipboardAudit :app:assembleClipboardAuditAndroidTest
+
+> Configure project :app
+WARNING: BuildType 'shrunkDebug' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+Add android.sync.suppressAgpWarnings=DEBUGGABLE_AND_MINIFIED_ENABLED to the gradle.properties file to suppress this warning.
+
+> Task :core:common:cleanTestAndroidHostTest UP-TO-DATE
+> Task :core:security:cleanTestAndroidHostTest UP-TO-DATE
+> Task :feature:fido2:cleanIosSimulatorArm64Test UP-TO-DATE
+> Task :core:domain:cleanIosSimulatorArm64Test UP-TO-DATE
+> Task :core:common:cleanIosSimulatorArm64Test UP-TO-DATE
+> Task :feature:fido2:cleanTestAndroidHostTest UP-TO-DATE
+> Task :feature:editor:clean UP-TO-DATE
+> Task :core:domain:cleanTestAndroidHostTest UP-TO-DATE
+> Task :core:security:cleanIosSimulatorArm64Test UP-TO-DATE
+> Task :macrobenchmark:clean UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :core:common:cleanAllTests UP-TO-DATE
+> Task :feature:fido2:cleanAllTests UP-TO-DATE
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :core:domain:cleanAllTests UP-TO-DATE
+> Task :core:database:preBuild UP-TO-DATE
+> Task :core:security:cleanAllTests UP-TO-DATE
+> Task :app:preClipboardAuditBuild UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :core:database:preDebugBuild UP-TO-DATE
+> Task :core:data:preDebugBuild UP-TO-DATE
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :feature:authenticator:clean
+> Task :core:ui:preDebugBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :feature:authenticator:preBuild UP-TO-DATE
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :feature:onboarding:preBuild UP-TO-DATE
+> Task :feature:authenticator:preDebugBuild UP-TO-DATE
+> Task :feature:onboarding:preDebugBuild UP-TO-DATE
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :feature:vault:preBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :feature:settings:preDebugBuild UP-TO-DATE
+> Task :feature:vault:preDebugBuild UP-TO-DATE
+> Task :core:common:kmpPartiallyResolvedDependenciesChecker
+> Task :core:security:kmpPartiallyResolvedDependenciesChecker
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:domain:kmpPartiallyResolvedDependenciesChecker
+> Task :core:security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:database:preReleaseBuild UP-TO-DATE
+> Task :core:ui:preReleaseBuild UP-TO-DATE
+> Task :feature:fido2:kmpPartiallyResolvedDependenciesChecker
+> Task :core:data:clean
+> Task :feature:fido2:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:settings:clean
+> Task :core:ui:clean
+> Task :core:security:clean
+> Task :core:common:clean
+> Task :core:security:generateAndroidMainEmptyResourceFiles
+> Task :feature:onboarding:clean
+> Task :feature:settings:processDebugNavigationResources
+> Task :core:data:processDebugNavigationResources
+> Task :feature:authenticator:generateDebugResources
+> Task :core:ui:processDebugNavigationResources
+> Task :feature:authenticator:processDebugNavigationResources
+> Task :core:data:generateDebugResources
+> Task :core:database:clean
+> Task :feature:onboarding:processDebugNavigationResources
+> Task :core:common:generateAndroidMainEmptyResourceFiles
+> Task :core:ui:processReleaseNavigationResources
+> Task :core:database:processDebugNavigationResources
+> Task :core:domain:clean
+> Task :core:ui:generateReleaseResources
+> Task :core:ui:generateDebugResources
+> Task :core:database:processReleaseNavigationResources
+> Task :core:domain:generateAndroidMainEmptyResourceFiles
+> Task :core:database:generateDebugResources
+> Task :feature:authenticator:javaPreCompileDebug
+> Task :core:data:javaPreCompileDebug
+> Task :core:ui:javaPreCompileDebug
+> Task :core:database:javaPreCompileDebug
+> Task :core:database:javaPreCompileRelease
+> Task :core:database:generateReleaseResources
+> Task :core:ui:javaPreCompileRelease
+> Task :feature:onboarding:javaPreCompileDebug
+> Task :app:generateClipboardAuditAssets UP-TO-DATE
+> Task :feature:settings:javaPreCompileDebug
+> Task :core:database:generateDebugAssets UP-TO-DATE
+> Task :core:data:generateDebugAssets UP-TO-DATE
+> Task :feature:onboarding:generateDebugResources
+> Task :feature:settings:generateDebugResources
+> Task :feature:vault:clean
+> Task :feature:vault:processDebugNavigationResources
+> Task :feature:vault:generateDebugResources
+> Task :core:database:mergeDebugAssets
+> Task :core:ui:generateDebugAssets UP-TO-DATE
+> Task :core:data:mergeDebugAssets
+> Task :feature:authenticator:generateDebugAssets UP-TO-DATE
+> Task :core:database:packageDebugResources
+> Task :feature:onboarding:packageDebugResources
+> Task :feature:authenticator:packageDebugResources
+> Task :feature:authenticator:mergeDebugAssets
+> Task :core:ui:mergeDebugAssets
+> Task :feature:fido2:generateAndroidMainAssets UP-TO-DATE
+> Task :feature:onboarding:generateDebugAssets UP-TO-DATE
+> Task :core:data:packageDebugResources
+> Task :feature:vault:javaPreCompileDebug
+> Task :feature:settings:generateDebugAssets UP-TO-DATE
+> Task :feature:onboarding:mergeDebugAssets
+> Task :feature:vault:generateDebugAssets UP-TO-DATE
+> Task :feature:vault:packageDebugResources
+> Task :core:database:packageReleaseResources
+> Task :feature:settings:mergeDebugAssets
+> Task :feature:vault:mergeDebugAssets
+> Task :core:ui:packageReleaseResources
+> Task :core:data:writeDebugAarMetadata
+> Task :core:common:writeAndroidMainAarMetadata
+> Task :core:database:writeDebugAarMetadata
+> Task :core:domain:writeAndroidMainAarMetadata
+> Task :core:security:writeAndroidMainAarMetadata
+> Task :core:ui:writeDebugAarMetadata
+> Task :feature:authenticator:writeDebugAarMetadata
+> Task :feature:onboarding:writeDebugAarMetadata
+> Task :feature:vault:writeDebugAarMetadata
+> Task :feature:settings:writeDebugAarMetadata
+> Task :core:ui:packageDebugResources
+> Task :core:data:extractDeepLinksDebug
+> Task :feature:vault:parseDebugLocalResources
+> Task :feature:onboarding:parseDebugLocalResources
+> Task :core:database:parseDebugLocalResources
+> Task :core:data:parseDebugLocalResources
+> Task :core:database:parseReleaseLocalResources
+> Task :feature:authenticator:parseDebugLocalResources
+> Task :feature:settings:packageDebugResources
+> Task :core:ui:parseDebugLocalResources
+> Task :feature:settings:parseDebugLocalResources
+> Task :core:ui:parseReleaseLocalResources
+> Task :feature:onboarding:generateDebugRFile
+> Task :core:database:generateReleaseRFile
+> Task :core:data:generateDebugRFile
+> Task :core:database:generateDebugRFile
+> Task :feature:authenticator:generateDebugRFile
+> Task :feature:vault:generateDebugRFile
+> Task :core:ui:extractDeepLinksDebug
+> Task :feature:authenticator:extractDeepLinksDebug
+> Task :core:database:extractDeepLinksDebug
+> Task :feature:settings:generateDebugRFile
+> Task :core:ui:generateReleaseRFile
+> Task :feature:settings:extractDeepLinksDebug
+> Task :core:ui:generateDebugRFile
+> Task :feature:onboarding:extractDeepLinksDebug
+> Task :feature:vault:extractDeepLinksDebug
+> Task :core:data:mapDebugSourceSetPaths
+> Task :core:data:processDebugManifest
+> Task :core:domain:processAndroidMainManifest
+> Task :core:database:mapDebugSourceSetPaths
+> Task :feature:vault:processDebugManifest
+> Task :core:security:processAndroidMainManifest
+> Task :core:ui:mapDebugSourceSetPaths
+> Task :core:ui:processDebugManifest
+> Task :feature:settings:processDebugManifest
+> Task :core:data:compileDebugLibraryResources
+> Task :feature:authenticator:mapDebugSourceSetPaths
+> Task :feature:onboarding:processDebugManifest
+> Task :core:database:compileDebugLibraryResources
+> Task :feature:settings:mapDebugSourceSetPaths
+> Task :feature:onboarding:mapDebugSourceSetPaths
+> Task :feature:authenticator:processDebugManifest
+> Task :core:common:processAndroidMainManifest
+> Task :core:common:mergeAndroidMainJniLibFolders
+> Task :feature:vault:mapDebugSourceSetPaths
+> Task :core:common:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :feature:authenticator:compileDebugLibraryResources
+> Task :core:data:mergeDebugJniLibFolders
+> Task :core:domain:mergeAndroidMainJniLibFolders
+> Task :feature:settings:compileDebugLibraryResources
+> Task :feature:onboarding:compileDebugLibraryResources
+> Task :core:database:processDebugManifest
+> Task :core:database:mergeDebugJniLibFolders
+> Task :core:domain:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:database:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:vault:compileDebugLibraryResources
+> Task :core:data:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:authenticator:mergeDebugJniLibFolders
+> Task :core:ui:mergeDebugJniLibFolders
+> Task :core:security:mergeAndroidMainJniLibFolders
+> Task :feature:authenticator:mergeDebugNativeLibs NO-SOURCE
+> Task :core:ui:mergeDebugNativeLibs NO-SOURCE
+> Task :core:security:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :feature:onboarding:mergeDebugJniLibFolders
+> Task :core:domain:copyAndroidMainJniLibsProjectOnly
+> Task :core:data:copyDebugJniLibsProjectOnly
+> Task :feature:authenticator:copyDebugJniLibsProjectOnly
+> Task :app:generateClipboardAuditAndroidTestAssets UP-TO-DATE
+> Task :feature:onboarding:mergeDebugNativeLibs NO-SOURCE
+> Task :core:common:copyAndroidMainJniLibsProjectOnly
+> Task :core:security:copyAndroidMainJniLibsProjectOnly
+> Task :core:database:copyDebugJniLibsProjectOnly
+> Task :feature:vault:mergeDebugJniLibFolders
+> Task :feature:settings:mergeDebugJniLibFolders
+> Task :core:ui:copyDebugJniLibsProjectOnly
+> Task :feature:vault:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:settings:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:onboarding:copyDebugJniLibsProjectOnly
+> Task :feature:vault:copyDebugJniLibsProjectOnly
+> Task :feature:settings:copyDebugJniLibsProjectOnly
+> Task :core:ui:compileDebugLibraryResources
+> Task :app:clean
+> Task :app:mergeClipboardAuditNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileClipboardAudit
+> Task :app:createClipboardAuditCompatibleScreenManifests
+> Task :app:writeClipboardAuditAppMetadata
+> Task :app:extractDeepLinksClipboardAudit
+> Task :app:preClipboardAuditAndroidTestBuild SKIPPED
+> Task :app:desugarClipboardAuditFileDependencies
+> Task :app:mapClipboardAuditSourceSetPaths
+> Task :app:mergeClipboardAuditJniLibFolders
+> Task :app:generateClipboardAuditResources
+> Task :app:processClipboardAuditAndroidTestNavigationResources
+> Task :app:desugarClipboardAuditAndroidTestFileDependencies
+> Task :app:generateClipboardAuditBuildConfig
+> Task :app:mapClipboardAuditAndroidTestSourceSetPaths
+> Task :app:generateClipboardAuditAndroidTestResources
+> Task :app:javaPreCompileClipboardAuditAndroidTest
+> Task :app:mergeClipboardAuditAndroidTestJniLibFolders
+> Task :app:writeClipboardAuditSigningConfigVersions
+> Task :app:writeClipboardAuditAndroidTestSigningConfigVersions
+> Task :app:compileClipboardAuditAndroidTestNavigationResources
+> Task :app:packageClipboardAuditAndroidTestResources
+> Task :app:validateSigningClipboardAudit
+> Task :app:validateSigningClipboardAuditAndroidTest
+> Task :app:parseClipboardAuditAndroidTestLocalResources
+> Task :app:packageClipboardAuditResources
+> Task :app:generateClipboardAuditAndroidTestRFile
+> Task :feature:fido2:clean
+> Task :app:checkClipboardAuditAndroidTestDuplicateClasses
+> Task :feature:fido2:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:generateAndroidMainEmptyResourceFiles
+> Task :feature:fido2:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :feature:fido2:generateResourceAccessorsForCommonMain SKIPPED
+> Task :feature:fido2:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :feature:fido2:generateComposeResClass SKIPPED
+> Task :feature:fido2:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :feature:fido2:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :feature:fido2:mapAndroidMainSourceSetPaths
+> Task :feature:fido2:mergeAndroidMainAssets
+> Task :feature:fido2:packageAndroidMainResources
+> Task :feature:fido2:processAndroidMainManifest
+> Task :feature:fido2:mergeAndroidMainJniLibFolders
+> Task :feature:fido2:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :feature:fido2:compileAndroidMainLibraryResources
+> Task :app:checkClipboardAuditDuplicateClasses
+> Task :feature:fido2:copyAndroidMainJniLibsProjectOnly
+> Task :app:processClipboardAuditNavigationResources
+> Task :feature:fido2:writeAndroidMainAarMetadata
+> Task :app:parseClipboardAuditLocalResources
+> Task :app:generateClipboardAuditRFile
+> Task :app:compileClipboardAuditNavigationResources
+> Task :feature:fido2:parseAndroidMainLocalResources
+> Task :app:mergeClipboardAuditAssets
+
+> Task :app:mergeClipboardAuditAndroidTestManifest
+D:\octav\source\repos\.worktrees\chimali\sec065-t176-c90dcff6\app\src\androidTestClipboardAudit\AndroidManifest.xml:6:9-8:35 Warning:
+	provider#leakcanary.internal.LeakCanaryFileProvider was tagged at AndroidManifest.xml:6 to remove other declarations but no other declaration present
+
+> Task :app:mergeClipboardAuditAndroidTestAssets
+> Task :app:compressClipboardAuditAndroidTestAssets
+> Task :app:processClipboardAuditAndroidTestManifest
+> Task :app:generateClipboardAuditAndroidTestBuildConfig
+> Task :feature:fido2:generateAndroidMainRFile
+> Task :app:checkClipboardAuditAarMetadata
+> Task :app:compressClipboardAuditAssets
+> Task :app:mergeClipboardAuditAndroidTestResources
+> Task :app:checkClipboardAuditAndroidTestAarMetadata
+> Task :app:processClipboardAuditMainManifest
+> Task :app:mergeClipboardAuditNativeLibs
+> Task :app:processClipboardAuditManifest
+> Task :app:mergeClipboardAuditAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripClipboardAuditAndroidTestDebugSymbols NO-SOURCE
+> Task :app:processClipboardAuditManifestForPackage
+> Task :app:processClipboardAuditAndroidTestResources
+
+> Task :app:stripClipboardAuditDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libsqlitejdbc.so, libsurface_util_jni.so. Run with --info option to learn more.
+
+> Task :app:generateClipboardAuditGlobalSynthetics
+> Task :app:generateClipboardAuditAndroidTestGlobalSynthetics
+> Task :app:mergeExtDexClipboardAuditAndroidTest
+> Task :core:database:generateReleaseVaultDatabaseInterface
+> Task :app:mergeClipboardAuditResources
+> Task :core:database:generateDebugVaultDatabaseInterface
+> Task :app:processClipboardAuditResources
+> Task :feature:fido2:generateCommonMainFido2DatabaseInterface
+> Task :app:mergeExtDexClipboardAudit
+> Task :core:common:kspAndroidMain
+> Task :core:common:compileAndroidMain
+> Task :core:common:compressAndroidMainJavaRes
+> Task :core:common:bundleAndroidMainClassesToCompileJar
+> Task :core:common:bundleLibRuntimeToDirAndroidMain
+> Task :core:ui:compileDebugKotlin
+> Task :core:ui:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:ui:compressDebugJavaRes
+> Task :core:ui:compileReleaseKotlin
+> Task :core:ui:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:ui:bundleLibCompileToJarDebug
+> Task :core:ui:bundleLibCompileToJarRelease
+> Task :core:ui:bundleLibRuntimeToDirDebug
+> Task :core:security:kspAndroidMain
+> Task :core:domain:kspAndroidMain
+
+> Task :feature:onboarding:compileDebugKotlin
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/onboarding/src/main/kotlin/com/chimali/feature/onboarding/di/OnboardingModule.kt:9:9 'fun <reified T : ViewModel> Module.viewModel(qualifier: Qualifier? = ..., noinline definition: Scope.(ParametersHolder) -> T): KoinDefinition<T>' is deprecated. Moved ViewModel DSL package. Remove old imports and use org.koin.core.module.dsl.*.
+
+> Task :feature:settings:compileDebugKotlin
+> Task :feature:settings:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:settings:compressDebugJavaRes
+> Task :feature:settings:bundleLibCompileToJarDebug
+> Task :feature:settings:bundleLibRuntimeToDirDebug
+> Task :feature:onboarding:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:onboarding:compressDebugJavaRes
+> Task :feature:onboarding:bundleLibCompileToJarDebug
+> Task :feature:onboarding:bundleLibRuntimeToDirDebug
+> Task :core:security:compileAndroidMain
+> Task :core:security:compressAndroidMainJavaRes
+> Task :core:security:bundleAndroidMainClassesToCompileJar
+> Task :core:security:bundleLibRuntimeToDirAndroidMain
+
+> Task :core:domain:compileAndroidMain
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultState.kt:56:58 Redundant call of conversion method.
+
+> Task :core:database:compileDebugKotlin
+> Task :core:database:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:database:compressDebugJavaRes
+> Task :core:database:compileReleaseKotlin
+> Task :core:database:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:database:bundleLibCompileToJarDebug
+> Task :core:database:bundleLibCompileToJarRelease
+> Task :core:domain:compressAndroidMainJavaRes
+> Task :core:domain:bundleAndroidMainClassesToCompileJar
+> Task :feature:authenticator:compileDebugKotlin NO-SOURCE
+> Task :feature:authenticator:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:authenticator:compressDebugJavaRes NO-SOURCE
+> Task :feature:authenticator:bundleLibRuntimeToDirDebug
+> Task :feature:authenticator:bundleLibCompileToJarDebug
+> Task :core:database:bundleLibRuntimeToDirDebug
+> Task :core:domain:bundleLibRuntimeToDirAndroidMain
+> Task :core:data:compileDebugKotlin
+> Task :core:data:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:data:compressDebugJavaRes
+> Task :core:data:bundleLibCompileToJarDebug
+> Task :core:data:bundleLibRuntimeToDirDebug
+> Task :feature:vault:kspDebugKotlin
+> Task :feature:fido2:kspAndroidMain
+
+> Task :feature:vault:compileDebugKotlin
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultModule.kt:17:9 'fun <reified T : ViewModel> Module.viewModel(qualifier: Qualifier? = ..., noinline definition: Scope.(ParametersHolder) -> T): KoinDefinition<T>' is deprecated. Moved ViewModel DSL package. Remove old imports and use org.koin.core.module.dsl.*.
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/vault/src/main/java/com/chimali/feature/vault/ui/VaultListScreen.kt:61:44 'val Icons.Filled.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Label.
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/vault/src/main/java/com/chimali/feature/vault/ui/VaultListScreen.kt:82:13 'fun ScrollableTabRow(selectedTabIndex: Int, modifier: Modifier = ..., containerColor: Color = ..., contentColor: Color = ..., edgePadding: Dp = ..., indicator: ComposableFunction1<List<TabPosition>, Unit> = ..., divider: ComposableFunction0<Unit> = ..., tabs: ComposableFunction0<Unit>): Unit' is deprecated. Replaced with PrimaryScrollableTabRow and SecondaryScrollableTabRow tab variants.
+
+> Task :feature:vault:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:vault:compressDebugJavaRes
+> Task :feature:vault:bundleLibCompileToJarDebug
+> Task :feature:vault:bundleLibRuntimeToDirDebug
+
+> Task :feature:fido2:compileAndroidMain
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletSessionMemoryPressure.kt:22:42 'static field TRIM_MEMORY_RUNNING_CRITICAL: Int' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletSessionMemoryPressure.kt:24:42 'static field TRIM_MEMORY_MODERATE: Int' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/BleGattTransport.kt:59:18 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/FidoBleGattServer.kt:168:29 'fun setValue(p0: ByteArray!): Boolean' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/ProcessTransportSelection.kt:66:40 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialListScreen.kt:311:9 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/PairedDevicesSection.kt:166:9 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/PairedDevicesSection.kt:269:83 'val Icons.Filled.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Label.
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/UserVerificationPromptInfo.kt:17:13 'fun setDeviceCredentialAllowed(p0: Boolean): BiometricPrompt.PromptInfo.Builder' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/components/StandardButtons.kt:56:44 'val outlinedButtonBorder: BorderStroke' is deprecated. Please use the version that takes an `enabled` param to get the `BorderStroke` with the correct opacity.
+
+> Task :feature:fido2:compressAndroidMainJavaRes
+> Task :feature:fido2:bundleAndroidMainClassesToCompileJar
+> Task :app:compileClipboardAuditKotlin
+> Task :app:compressClipboardAuditJavaRes
+> Task :app:mergeClipboardAuditJavaResource
+> Task :app:compileClipboardAuditJavaWithJavac
+> Task :app:bundleClipboardAuditClassesToCompileJar
+> Task :app:dexBuilderClipboardAudit
+> Task :app:mergeProjectDexClipboardAudit
+> Task :feature:fido2:bundleLibRuntimeToDirAndroidMain
+
+> Task :app:compileClipboardAuditAndroidTestKotlin
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/app/src/androidTest/kotlin/com/chimali/StartupTest.kt:16:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/app/src/androidTest/kotlin/com/chimali/navigation/AppShellWithOverlayTest.kt:26:23 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+
+> Task :app:compressClipboardAuditAndroidTestJavaRes
+> Task :app:mergeClipboardAuditAndroidTestJavaResource
+> Task :app:compileClipboardAuditAndroidTestJavaWithJavac
+> Task :app:dexBuilderClipboardAuditAndroidTest
+> Task :app:mergeProjectDexClipboardAuditAndroidTest
+> Task :app:mergeLibDexClipboardAuditAndroidTest
+> Task :app:mergeLibDexClipboardAudit
+> Task :app:packageClipboardAuditAndroidTest
+> Task :app:assembleClipboardAuditAndroidTest
+> Task :app:createClipboardAuditAndroidTestApkListingFileRedirect
+> Task :app:packageClipboardAudit
+> Task :app:assembleClipboardAudit
+> Task :app:createClipboardAuditApkListingFileRedirect
+
+[Incubating] Problems report is available at: file:///D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 31s
+288 actionable tasks: 278 executed, 10 up-to-date
+Configuration cache entry stored.
