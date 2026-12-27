@@ -105,6 +105,8 @@ Original manifests retain their recorded paths and digests. This lookup records 
 - `implementation-agent.md` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/implementation-agent.md`.
 - `review.md` matches `specs/065-security-secret-cleanup/evidence/t206-t207-v7-review-verification-r4-20261216/source-r3/reviewer-input/review.md`.
 
+Both v7 reviewer manifests are recoverable from the committed `t206-t207-v7-review-verification-r4-20261216.zip`. The ZIP CRC passed. All 14 entries in each manifest match the paths listed above inside that ZIP. The two manifests are preserved separately even where they identify the same response bytes.
+
 ## t207-partition-audit-r2-20261215.SHA256SUMS.txt
 
 - `evidence/t207-partition-audit-r2-20261215.md` matches `specs/065-security-secret-cleanup/evidence/t207-partition-audit-r2-20261215.md`.
