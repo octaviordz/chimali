@@ -41,7 +41,7 @@ Original manifests retain their recorded paths and digests. This lookup records 
 - `reviewer-instructions.md` matches `specs/065-security-secret-cleanup/evidence/t181-unresolved-review-triage-20261213/reviewer-instructions.md`.
 - `no-references-c90dcff6.md` matches `specs/065-security-secret-cleanup/evidence/t181-unresolved-review-triage-20261213/no-references-c90dcff6.md`.
 - `t181-unresolved-triage.csv` matches `specs/065-security-secret-cleanup/evidence/t181-unresolved-review-triage-20261213/t181-unresolved-triage.csv`.
-- `t181-tracking.csv` has no verified matching input. The committed CSV matches the packet manifest and both later reassessment manifests at SHA-256 `92d0ad1b6d6c78823c0f5e8b45f5df26ffd277cfd5205b762fa590200c2830ea`. The original digest is retained in the historical manifest.
+- `t181-tracking.csv` has no verified matching input. The committed CSV matches the packet manifest and both later reassessment manifests at SHA-256 `92d0ad1b6d6c78823c0f5e8b45f5df26ffd277cfd5205b762fa590200c2830ea`. The original digest is retained in the historical manifest. The two committed tracking revisions contain the same 83 review IDs and identical values for every column in the earlier committed CSV. The 20 R2 and 16 R3 response IDs are distinct and each is present in both revisions. This comparison establishes continuity between the committed revisions. The bytes named by the earliest manifest are unavailable.
 - `review-response-completed.csv` matches `t180-independent-review-response-c90dcff6-20261213/review-response-completed.csv`.
 - `review-disposition-summary.json` matches `t180-independent-review-response-c90dcff6-20261213/review-disposition-summary.json`.
 
