@@ -1,0 +1,21 @@
+
+com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest:
+Error in remoteFidoGattServiceSupportsFiftyDiscoverDisconnectReconnectCycles(com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest):
+java.lang.AssertionError: No distinct remote FIDO advertiser was discovered within 15 seconds
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest.remoteFidoGattServiceSupportsFiftyDiscoverDisconnectReconnectCycles(FidoBleReconnectStressDeviceTest.kt:112)
+
+
+Time: 15.231
+There was 1 failure:
+1) remoteFidoGattServiceSupportsFiftyDiscoverDisconnectReconnectCycles(com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest)
+java.lang.AssertionError: No distinct remote FIDO advertiser was discovered within 15 seconds
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.chimali.fido2.data.transport.FidoBleReconnectStressDeviceTest.remoteFidoGattServiceSupportsFiftyDiscoverDisconnectReconnectCycles(FidoBleReconnectStressDeviceTest.kt:112)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

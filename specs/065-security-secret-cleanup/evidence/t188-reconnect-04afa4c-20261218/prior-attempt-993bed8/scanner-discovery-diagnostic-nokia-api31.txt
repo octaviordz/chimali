@@ -1,0 +1,8 @@
+
+com.chimali.fido2.data.transport.FidoBleAdvertiserDiscoveryDeviceTest:.
+
+Time: 0.735
+
+OK (1 test)
+
+
