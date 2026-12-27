@@ -1,0 +1,6 @@
+{
+  "startedUtc": "2026-12-13T03:31:50.8937230Z",
+  "finishedUtc": "2026-12-13T03:33:22.6997755Z",
+  "exitCode": 0,
+  "command": "gradle --no-daemon --offline clean -PchimaliClipboardAudit=true :app:assembleClipboardAudit :app:assembleClipboardAuditAndroidTest"
+}

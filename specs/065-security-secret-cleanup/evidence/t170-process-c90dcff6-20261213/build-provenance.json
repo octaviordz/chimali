@@ -1,0 +1,3027 @@
+{
+  "androidSdk": {
+    "buildTools": "37.0.0",
+    "compileSdk": 37,
+    "sdkRoot": "C:\\Users\\octav\\AppData\\Local\\Android\\Sdk"
+  },
+  "artifacts": {
+    "observerApk": {
+      "bytes": 4219074,
+      "path": "app/build/outputs/apk/androidTest/clipboardAudit/app-clipboardAudit-androidTest.apk",
+      "sha256": "69da4bb1c2c960fe97b0f3bac0f5a4ee00e3945b1867879fef2d66adfe9030b8"
+    },
+    "targetApk": {
+      "bytes": 124549479,
+      "path": "app/build/outputs/apk/clipboardAudit/app-clipboardAudit.apk",
+      "sha256": "1952fb9778f6aac0944a2132968596691d68dddac890a1c112ab9c4c1f20a9bd"
+    }
+  },
+  "buildCommand": "gradle --no-daemon --offline clean -PchimaliClipboardAudit=true :app:assembleClipboardAudit :app:assembleClipboardAuditAndroidTest",
+  "buildExitCode": 0,
+  "buildFinishedUtc": "2026-12-13T03:33:22.6997755Z",
+  "buildLog": {
+    "path": "build-gradle.log",
+    "sha256": "b115c1c15cacf3bff3c3c4924cdb2cd9496a9d8144956b0e7f8253306daa1dfc"
+  },
+  "buildStartedUtc": "2026-12-13T03:31:50.8937230Z",
+  "candidateCommit": "c90dcff66996510ae0f74a2b2fbf94654fe0fc55",
+  "candidateProductInputsExact": true,
+  "candidateTree": "fac6ddcd75d9f2b6b84023a50e7e010af0a956e2",
+  "gradleVersion": "9.6.0",
+  "harnessInputs": {
+    "tools/security/clipboard-observation-classification.ps1": "da2f63d72551faa9823baa8a490fdd91698ce3ce652328c14637d70f1123f45d",
+    "tools/security/finalize_t170_process_run.py": "9fbedf9042432b2f84f163c865298dda7232cbf19e356ff4120295b1c359da4a",
+    "tools/security/record-t170-build-provenance.py": "6dd8842ffae6abd5af9331e73f06ec9b4bfcc337c18fe700e52d4afafa8e841f",
+    "tools/security/run-clipboard-observation.ps1": "f00fc604a8ffa085f9c216a3a37d1fa4051a94953d935ec15dcfd81d8926ca56",
+    "tools/security/test-clipboard-controller-synthetic.ps1": "d55989eda0d85b580ce2d0c0db8c41793af4f9f816858c1a5b8bb58fe13f99eb",
+    "tools/security/test_verify_t170_process_evidence.py": "e12c715cdc1d75716080ea545e804e6b403b4d47874ffcd8959153b062058c67",
+    "tools/security/verify_t170_process_evidence.py": "0984d05575bfdecf798dcb90ce2b1328ddbd9a7719035c0e48f5bf35d836bdaa"
+  },
+  "inputCount": 745,
+  "inputs": {
+    "app/build.gradle.kts": {
+      "gitBlob": "3439ce5c33b589e2bf507a8ea55721aecc56782c",
+      "sha256": "bb0e58bee05b836e5cc0182e8d1a0ceb927cd7ee6fa2aa937053e2cbd28cfb64"
+    },
+    "app/proguard-rules-diagnostic-probe.pro": {
+      "gitBlob": "43222bb6e072c56587cd394fdf43a17a529bd7a5",
+      "sha256": "a9c65913a980f263ceb835da89563402c0ddba85675bcbdc5a2c660d171d2721"
+    },
+    "app/proguard-rules-diagnostic-vault.pro": {
+      "gitBlob": "b8bcc1aa1c054736852c4c4fcc9c068e9f779a79",
+      "sha256": "b427fc93b51cdde16b039298f79296052e81c1eb359b2e604275fec94b629007"
+    },
+    "app/proguard-rules-leakcanary.pro": {
+      "gitBlob": "ee5702531459dedafc43f58e0079c384bbea755a",
+      "sha256": "b79eabecc04cfe7664bb917aa542b42bae319b15e3b7e157a14dbf8c3b0b8686"
+    },
+    "app/proguard-rules-test.pro": {
+      "gitBlob": "ee8c78a8e354de2164a13c4da97b89aafe4dab19",
+      "sha256": "e6946ca18c8676d38b00aa3909c641f49d255a5de7147c2453535ca4a4b4143c"
+    },
+    "app/proguard-rules.pro": {
+      "gitBlob": "a2165c082f9edf63def6cbc28ae5c2ad1af7ccc4",
+      "sha256": "344c8faa9b8dd40b8b714341434e2e2e3b0c1a313e5873b10be14159057ca766"
+    },
+    "app/src/androidTest/AndroidManifest.xml": {
+      "gitBlob": "ac34e366776ce758d7bb8b1793b3d5d4bce1ffeb",
+      "sha256": "37d953d80b67c431bbcde21f2159af7a9c70f8a5c44850b869ab4b7898d30202"
+    },
+    "app/src/androidTest/java/com/chimali/security/ClipboardObserverActivity.java": {
+      "gitBlob": "ee7e17bb51b1eff33bcf9890d7c693ee5ea1ef61",
+      "sha256": "bd6b9ea3a4aa82ff4a27b853d568cc788231d9d27ce054890834e423af230000"
+    },
+    "app/src/androidTest/kotlin/com/chimali/CredentialCryptoProviderTest.kt": {
+      "gitBlob": "3d081bcffc2985f4e6b220f14b908a3dc4768f6a",
+      "sha256": "af3e22dc9400b93ddb2ab57d1cc79b951a9b8329e74ce8c90c78efde7b5f10f7"
+    },
+    "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt": {
+      "gitBlob": "c69dc4ee984440add7b381ab12195c8823cf868e",
+      "sha256": "8f225b647c24c6e9f4a6b0707cd7e24434e27365592b668104cc1412c6c938dc"
+    },
+    "app/src/androidTest/kotlin/com/chimali/MainActivityForegroundOwnerLifecycleTest.kt": {
+      "gitBlob": "0549737521d105c592696cb5d8c94fc93d0a063d",
+      "sha256": "4a9a28d710826691d0def3ac70ef83c798d5df33643b06f83ef780943ff6c73d"
+    },
+    "app/src/androidTest/kotlin/com/chimali/ProductionAppProcessRestartTest.kt": {
+      "gitBlob": "4ed0013154a93f14edc65b6ac842f5397be8c025",
+      "sha256": "d25684eab73a2663894a04081db413af4f12f06c0aa7eb6fde530f9c760c1a15"
+    },
+    "app/src/androidTest/kotlin/com/chimali/StartupTest.kt": {
+      "gitBlob": "1f298937df3c8777cdcf53ab5d7ff839817cd210",
+      "sha256": "6675754124a4e721d089497a7973ee4762dc93cd52738872b0e0be3c7dc6e6bd"
+    },
+    "app/src/androidTest/kotlin/com/chimali/WalletSessionMemoryPressureCallbackTest.kt": {
+      "gitBlob": "b8f037f0e8d180549a5ae8aacf8dcfee0bcc4842",
+      "sha256": "e1b4fffc991f23ebd153939362b2ea9e5b559d1d9da720f98451001bf3f9cc68"
+    },
+    "app/src/androidTest/kotlin/com/chimali/coverage/RoutineCoverageExcluded.kt": {
+      "gitBlob": "6c4f5a66b34a3e1c2d96c270ab7c23118a226c97",
+      "sha256": "e14d3802d45312e37fb4e938fb3777425d3ecae6d27e8173b5555e1ad6f66cf0"
+    },
+    "app/src/androidTest/kotlin/com/chimali/di/VaultPasskeyWiringTest.kt": {
+      "gitBlob": "62dfa8d6546c798a74a8885ad2197d58b0122ad4",
+      "sha256": "796f80f1cb49ecba98a0d4d1a24c5b3861e40892bb910837fa7601b023a8ed02"
+    },
+    "app/src/androidTest/kotlin/com/chimali/navigation/AppShellWithOverlayTest.kt": {
+      "gitBlob": "2129d044c7e58c3a77c93340e6a57d5619f99572",
+      "sha256": "02ff13057c6b689e477d4e7c7cb4512af6d76a965b78905072e8874172e5d3b6"
+    },
+    "app/src/androidTest/kotlin/com/chimali/security/ClipboardObserverIsolationTest.kt": {
+      "gitBlob": "0022a3758c9db5ac372717fecc91989e45d0ea9a",
+      "sha256": "a5271f08a3c58239fb8a8d3de0947cb31113846533c940d1106625811866259b"
+    },
+    "app/src/androidTest/kotlin/com/chimali/security/ConfiguredFidoDiagnosticPrivacyTest.kt": {
+      "gitBlob": "8f1c84554e9c39421ecbb9a0c00a148b5c81cc37",
+      "sha256": "81f4aa4bcdb0545f26087bff89e3f92c1d6b45f91048736ab5a2d54bb2dd1d44"
+    },
+    "app/src/androidTest/kotlin/com/chimali/security/MainActivityForegroundSessionInstrumentedTest.kt": {
+      "gitBlob": "1894beb3be9ba8d52d072f153a0bd20b4a765ff1",
+      "sha256": "1b8fc618fc763a658f292ce9cf068e7aeac16d6de3622420ac053a3e585dcafa"
+    },
+    "app/src/androidTest/kotlin/com/chimali/security/MainActivityPermissionDiagnosticInstrumentedTest.kt": {
+      "gitBlob": "e24667cb3f570c69a6b8cb243e50e1228b36cfb3",
+      "sha256": "b86d92346c911e407c8f967bee16e69068ed65cdc3552b7f71f12d11094d3e65"
+    },
+    "app/src/androidTestClipboardAudit/AndroidManifest.xml": {
+      "gitBlob": "b1e3e1f0f5932deab2b8ef90bf33bf024ca15bcf",
+      "sha256": "d1b2b16bbfe977230f4a86f3e7546a6a2c07a5b17fe52cc5742ced6f15235a50"
+    },
+    "app/src/androidTestDiagnosticDebug/kotlin/com/chimali/security/DirectFidoPerformanceLogcatPrivacyTest.kt": {
+      "gitBlob": "b835984b1646ec5e551c99c90ac620ee03240c86",
+      "sha256": "908ed1cf86fef7bc1d25be268d7d55c124626cf60ef0f49112dfb030aa17b31f"
+    },
+    "app/src/androidTestDiagnosticRelease/kotlin/com/chimali/security/DirectFidoPerformanceLogcatPrivacyTest.kt": {
+      "gitBlob": "c2f71e5ee44142d7c8d3cb5e23df667b0d4a2811",
+      "sha256": "56a11542acb7513b96f22c8baa65877c135d8fb50b382b3417c3d7d153917d0e"
+    },
+    "app/src/androidTestHeapAudit/AndroidManifest.xml": {
+      "gitBlob": "5669196e30513aeb2f7a854b6661df13d660112f",
+      "sha256": "225451097de60a1bb96f0471f420ff62c902016d28f77dc413e09a128884e354"
+    },
+    "app/src/benchmark/AndroidManifest.xml": {
+      "gitBlob": "20c9668bf40e5b02f14e6c1b19402460b06b33ca",
+      "sha256": "c517c21dc4725c2eeb37c334e56c1768c304d22cb940ce297b47dfa3b08ceb1a"
+    },
+    "app/src/clipboardAudit/AndroidManifest.xml": {
+      "gitBlob": "0155b2b348ae4601dfa88d41fa3c31e78b115491",
+      "sha256": "2d8b803a2bea0f98c3f92cc5a2505683df655a3a9c960170ef170087c5bf47a0"
+    },
+    "app/src/clipboardAudit/java/com/chimali/security/ClipboardAuditApplication.kt": {
+      "gitBlob": "686f15e798280ba477eb30ad2234ce03fee5c4c1",
+      "sha256": "218598e07a80bfedf77eabd0db0f31537ae1efa73c3ae052e04e990f661a7cbe"
+    },
+    "app/src/clipboardAudit/java/com/chimali/security/ClipboardTargetCopyActivity.kt": {
+      "gitBlob": "d86ae3b271c836f5fd4aa2b2261d5f981c16c56a",
+      "sha256": "069d80cabe960d3d7c5db795bfd74e4138291169eb0231899c562ddb25d0ee66"
+    },
+    "app/src/clipboardAuditMinified/AndroidManifest.xml": {
+      "gitBlob": "0155b2b348ae4601dfa88d41fa3c31e78b115491",
+      "sha256": "2d8b803a2bea0f98c3f92cc5a2505683df655a3a9c960170ef170087c5bf47a0"
+    },
+    "app/src/clipboardAuditMinified/java/com/chimali/security/ClipboardAuditApplication.kt": {
+      "gitBlob": "686f15e798280ba477eb30ad2234ce03fee5c4c1",
+      "sha256": "218598e07a80bfedf77eabd0db0f31537ae1efa73c3ae052e04e990f661a7cbe"
+    },
+    "app/src/clipboardAuditMinified/java/com/chimali/security/ClipboardTargetCopyActivity.kt": {
+      "gitBlob": "cc7211db5e317618b0ac347004f6decf09627cba",
+      "sha256": "d3253a4795d9ff6ab06081badfab04a64a49e9a7c8c60ea97b8926a2c48a19fc"
+    },
+    "app/src/debug/AndroidManifest.xml": {
+      "gitBlob": "44467d17757b67fd2c980821a431f43ffe3cbefd",
+      "sha256": "62f1852626000d6fd41393fdf39ea368332a6a44200faf1f22b6945d66362fc9"
+    },
+    "app/src/heapAudit/AndroidManifest.xml": {
+      "gitBlob": "9665661a23cd690e710ac6d3fefcf44d6a43f073",
+      "sha256": "46569d94034c5f27a25ebd8ad6c79f191899fb7d46c332bb013282f435aa597c"
+    },
+    "app/src/heapAudit/java/com/chimali/security/HeapAuditApplication.kt": {
+      "gitBlob": "a61521e770005b936972c5e7a291fd61212e4a6c",
+      "sha256": "d1fd6f65a0f86e2f0415a6da713fb933a8c6aa474bb2631eb1260ec9f6f05dde"
+    },
+    "app/src/heapAudit/java/com/chimali/security/HeapAuditOwnerHostActivity.kt": {
+      "gitBlob": "dfde529fda4525f5aaedc6bf9a9784e2a6fe6022",
+      "sha256": "6b88c0daad92a3426422f113d1a2cd8f8ac26f5f2df91b3f1800ad99aff9eb51"
+    },
+    "app/src/heapAuditTest/kotlin/com/chimali/AuthenticationPromptHeapAuditTest.kt": {
+      "gitBlob": "fd114841b96aac48d916b2fae62763e53c2b1874",
+      "sha256": "4108a2f8e9d53825d7915d71683e2fdfafa48a037bfd04331eaaeecd6da496e1"
+    },
+    "app/src/main/AndroidManifest.xml": {
+      "gitBlob": "95890830b4aad04aa8890d0656b825648b19ea95",
+      "sha256": "7ab5e3c75d55c6b6081a053f531e7f2e0391892575120285cbf26694d2921f28"
+    },
+    "app/src/main/kotlin/com/chimali/ChimaliApplication.kt": {
+      "gitBlob": "a0984ecb6369a8b122ff1b686813927459269aef",
+      "sha256": "a84919b46fcd152dd2f7ed12e2391f51c25ec505ad93d6d39dd563d309612b4c"
+    },
+    "app/src/main/kotlin/com/chimali/MainActivity.kt": {
+      "gitBlob": "fb68266adcefcd18b7210537f3ee8611807d9fc8",
+      "sha256": "62059b98d1b86964d582004252c348fae220f7e60dca742e5296e8241a05ac9e"
+    },
+    "app/src/main/kotlin/com/chimali/navigation/AppDestinations.kt": {
+      "gitBlob": "e0b4aec932100c71c79dfe0f0f21be8df6b5ddee",
+      "sha256": "1bbd6be9ec060805d596896d567bac844d4d755f7760ad6294d6ea5e55c64f80"
+    },
+    "app/src/main/kotlin/com/chimali/navigation/AppNavGraph.kt": {
+      "gitBlob": "bb8eef73fe38c1f5b7a72f5c8434f5e5a71e9fc0",
+      "sha256": "09bec461991fac82bb6a8830a1e297ff01e5391fd34ef1e0fbfc1008c8425e4f"
+    },
+    "app/src/main/kotlin/com/chimali/navigation/AppRoutingState.kt": {
+      "gitBlob": "fa188aedb3ea38a665a7381c0b42657899a7326b",
+      "sha256": "732ee50fe06c2bf39fd4baec4ee462643ee0b4326e4c7db2ac8521888ed85f17"
+    },
+    "app/src/main/kotlin/com/chimali/navigation/AppShellWithOverlay.kt": {
+      "gitBlob": "1db31f75e24df30dd82664d02694729f2b5c257b",
+      "sha256": "a424e32af2bfac9a6e68cce7649a21bd68a5cddd6c866e209144933f4eb1de4d"
+    },
+    "app/src/main/res/drawable/ic_launcher_foreground.xml": {
+      "gitBlob": "797c02932b495829a09ad16c801c8a32a621057c",
+      "sha256": "b6d8a10e815f38d50275bcf679e15f913e1e1c5c0431a7106abd336b74196d48"
+    },
+    "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+      "gitBlob": "a8a8fa5518fcdb2db0385028800968b2667af71e",
+      "sha256": "32715ff646f6b9fef7c321138e4a14556c4a1f98a87b06070b56f41643dad718"
+    },
+    "app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml": {
+      "gitBlob": "a8a8fa5518fcdb2db0385028800968b2667af71e",
+      "sha256": "32715ff646f6b9fef7c321138e4a14556c4a1f98a87b06070b56f41643dad718"
+    },
+    "app/src/main/res/values/colors.xml": {
+      "gitBlob": "42a98474daff12924fa42b1b3b8c98dd7880d598",
+      "sha256": "773522eb88fa770e27ba6e8fd2bcb33c0e1a6058d893334723f1a49f349cf18c"
+    },
+    "app/src/main/res/values/strings.xml": {
+      "gitBlob": "6ed5ecc5697cdbde85fb641bb6361d39e93e9a41",
+      "sha256": "bb9a7817b3331980363e97ceab02ee93cee51cdebbc4558416c3d681934da76c"
+    },
+    "app/src/main/res/values/themes.xml": {
+      "gitBlob": "19724633379514182e859789d46c1dcfadc65e53",
+      "sha256": "448f1150f7e314627a7187dcf272e5b47e5ccfb951ad9347cbec784906032801"
+    },
+    "app/src/main/res/xml/backup_rules.xml": {
+      "gitBlob": "49fc980ef50bd21ce3d3f8ca5f1680f7760c7b55",
+      "sha256": "865cae97840e81b9950d70457a05c5c1125a68364b0a83f44cd3daa030bc7e96"
+    },
+    "app/src/main/res/xml/data_extraction_rules.xml": {
+      "gitBlob": "b853a8d2452fe340b2e07d1899f3437e49fb123b",
+      "sha256": "cb029b35db0e976c087100424e16e14a6256b46962398887520e51508c3b5842"
+    },
+    "app/src/release/AndroidManifest.xml": {
+      "gitBlob": "3a8d6131ac91d32fe8dad9d6c1335ea6cfa44d71",
+      "sha256": "66b6924bd6c2791c1db6dff4460ae4d907062849bae39658492dd51243f0b87d"
+    },
+    "app/src/test/kotlin/com/chimali/MainActivityPermissionDiagnosticTest.kt": {
+      "gitBlob": "48fef77f95350dc7301759eb7a88a2024516b16d",
+      "sha256": "4724d09b6a9f6a63f209819e12051778d0f52d4e9857c24508c4d236ee4cf692"
+    },
+    "app/src/test/kotlin/com/chimali/WalletSessionMemoryPressureTest.kt": {
+      "gitBlob": "f9a91acfd0c3da7c0ee3219672666008c5cabfb8",
+      "sha256": "59a9df36639f66dda06e67efa31f450722cf1d009bbd14ed8897a2bf8765a463"
+    },
+    "app/src/test/kotlin/com/chimali/navigation/AppRoutingTest.kt": {
+      "gitBlob": "4347188b2e05cd00efd05e804ce86f021c44e7bd",
+      "sha256": "a973d868606000b110390deb276b669a611bdc81ddb93f4a380e52d630fc868a"
+    },
+    "app/src/test/kotlin/com/chimali/security/AndroidManifestPermissionPolicyTest.kt": {
+      "gitBlob": "b5c10f6bf223395125180dc39c357cffa889f0ba",
+      "sha256": "2be48297a36541de1bd7f91308d7d5ca357e20de1ef064017304d5a24e780c3f"
+    },
+    "build.gradle.kts": {
+      "gitBlob": "e00c0f64579dbafb08116b20d9963ebcd5619647",
+      "sha256": "ca8cd59117dae61a67bbd6e1a1a443e94d056536996b309217573fd59e071655"
+    },
+    "core/common/build.gradle.kts": {
+      "gitBlob": "40f5603a54b000491fc9b9d25baefef158c43c28",
+      "sha256": "1519a5179dce9093fd7d49ebd865213432848927a6f8f9d0243430d4063c629a"
+    },
+    "core/common/src/androidDeviceTest/kotlin/com/chimali/core/common/datastore/EncryptionWrapperTest.kt": {
+      "gitBlob": "0ed5bd73374605db1aa70dc47f05b05d7695719d",
+      "sha256": "e9e7c2f6c290c7fa6cd9ba653aa1d540420541293961aff0cb2de6fbf2ccf492"
+    },
+    "core/common/src/androidHostTest/kotlin/com/chimali/core/clipboard/AndroidClipboardManagerServiceTest.kt": {
+      "gitBlob": "842d859260ea7c3f676f32ae79433387a4d3cd06",
+      "sha256": "8aad1729e17e9c4d52f8f6fbf438ced6bdd154a2f876eff8cc1e56b0549fe145"
+    },
+    "core/common/src/androidHostTest/kotlin/com/chimali/core/common/BuildVariantPrivacyTest.kt": {
+      "gitBlob": "cfdf8f07a15efcc3030b8300a939a2ec39a658f7",
+      "sha256": "39ffbf7efb63bea942740383973d0eb01628beeb1b34bc7d8d78c46f14e6859f"
+    },
+    "core/common/src/androidHostTest/kotlin/com/chimali/core/common/datastore/EncryptionWrapperOwnershipTest.kt": {
+      "gitBlob": "71bef28c4d3a0a294ee043f8e593f20aa08c6e0d",
+      "sha256": "5b1e10357f10d4959706bfa328e5d133c87f32a919de65b10e67583ca397baba"
+    },
+    "core/common/src/androidMain/AndroidManifest.xml": {
+      "gitBlob": "8bdb7e14b389ac727ace50011a73f8902a4b705a",
+      "sha256": "6dbf673c9f38bb6f1d4a798a226ac4c73c6fb7154754fa891016ba57ee272a01"
+    },
+    "core/common/src/androidMain/kotlin/com/chimali/core/clipboard/AndroidClipboardManagerService.kt": {
+      "gitBlob": "af3860072954f1b6c0b172e06e5df81a52b8fd47",
+      "sha256": "a58f979b49ce6596f56e517c629160f3dcd465f3e63249ab2c26b6de20849960"
+    },
+    "core/common/src/androidMain/kotlin/com/chimali/core/common/BuildVariant.kt": {
+      "gitBlob": "431e6d892002809f83e3c3e9f27dc20b5b283338",
+      "sha256": "1fce595afb70d1c765f916db5a296d3c3c79624304a0c2de952777f2bfdb0371"
+    },
+    "core/common/src/androidMain/kotlin/com/chimali/core/common/datastore/EncryptionWrapper.kt": {
+      "gitBlob": "92c310e115f7d60d27f65fc19aa0336a95276840",
+      "sha256": "55ff7209951e476205621bed6757dfc41b9a5ba90cad52b57cdba14903124d40"
+    },
+    "core/common/src/androidMain/kotlin/com/chimali/core/common/di/DataStoreModule.kt": {
+      "gitBlob": "4548700264a539b65c5f4a3bdf31324b09fef529",
+      "sha256": "e1019b85496d3747474396ea22a4708c06db1fac9350b82e7263d5586fdcb0ca"
+    },
+    "core/common/src/androidMain/kotlin/com/chimali/core/common/di/Dispatchers.android.kt": {
+      "gitBlob": "66fd7e1c8dd563e99fc704be74e43c03f0e5f7f0",
+      "sha256": "66ea3ecc0cee3bb8b258dec6bfe68d30b457574d31e039f8e1e0f97d042c63b5"
+    },
+    "core/common/src/androidTest/kotlin/com/chimali/core/common/datastore/EncryptionWrapperTest.kt": {
+      "gitBlob": "0c372c57fd26f2086c7cb996ad13d9a12b32d12d",
+      "sha256": "dc38d24b66102a06dafe130ae3aee28feb60dc066d2211a18acde20991c3793c"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/clipboard/ClipboardError.kt": {
+      "gitBlob": "4efe3b9e4adf1f7ed81955a37753f332e0b184b4",
+      "sha256": "2ab3f35db9d0c1d9218d42a6415445a42d4947ade4452a9da7ccc7d42fe08433"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/clipboard/ClipboardManagerService.kt": {
+      "gitBlob": "26d345cc59ac68495fc25e021bca4bb755bc3bc0",
+      "sha256": "53bae6eda82dabeb5f4792a35241797b46d95cf352718f7ef9c18834b55576a9"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/clipboard/di/ClipboardModule.kt": {
+      "gitBlob": "c280a3438f53a46f61c059838b07ecc5697d662d",
+      "sha256": "6c73163c1b3a6b74ef5a3206da4f64d0e276e685174a5780cfef2c57f698f647"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/BuildVariant.kt": {
+      "gitBlob": "6526b7eca19218410bac417a560db620d1cb39e7",
+      "sha256": "a4f3efea7ace05aefd18fca8c0546a2d0227f39ae1ea1b1dc295dc8f30a01962"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/annotation/Req.kt": {
+      "gitBlob": "847ceb69682965d5ec6159b28c843e9f1f5c36c0",
+      "sha256": "0fb8ad263ecf9e87ce87695a60be7663c0ea7c3fadf71e12d4243f4fe97c97d3"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferences.kt": {
+      "gitBlob": "15c922d9f9ae7694e36692559dc332577f1a71a6",
+      "sha256": "901d41ce82226792280c70e865cb6c1af3b14c81a465b6fe810b24dd737096e2"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesDataStore.kt": {
+      "gitBlob": "ab2fada10fe37a8c33b92e7d0187326bc1752d79",
+      "sha256": "478cb2114e92b0afbb52e8fbca1e3a007cbf800d1b7297eb2d3a517521df1764"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializer.kt": {
+      "gitBlob": "988d57e492b25ba21d816ae63d057a95eb25beff",
+      "sha256": "b9746dec26dfb8033eb3dd9f97fca5d543a39a148af1fcb82b6526372606abb9"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/di/DataStoreModule.kt": {
+      "gitBlob": "46c7e96adda6294a0fb7cc2342c04898f979b7b9",
+      "sha256": "8e8b87eb764b1feffd9f281de5c9dcecd995bce6adb1217761e180a8b634cca9"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/di/DispatcherQualifiers.kt": {
+      "gitBlob": "fbd60dcd39b451807940d4530b816f2acf2d7c88",
+      "sha256": "281844f816520c766466033fc64c3558cbe6c15b4d5852bdd94c6dd1ff44d06d"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/di/DispatchersModule.kt": {
+      "gitBlob": "c54dad9fe91127d7b71cfc4f2f398e046949dfac",
+      "sha256": "8873980692a14b68fa4264dc70f900a9fda90286185bc7b6a4dfd5dfb9893b1c"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/result/DomainError.kt": {
+      "gitBlob": "3d33fd39734d71749c6afd2e99df813855f67238",
+      "sha256": "b86537565938ee8cc5aabc60ecfbeb23ac02b88406926f0954a099394ac4db55"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/result/FunctionalCatching.kt": {
+      "gitBlob": "6a803650d1aa5a1f6d015b5b2b1fddc21e08753d",
+      "sha256": "d07732565c38cd50e547ffedae4662e239bac970ef488b43824972b12b4b9b2c"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/common/result/Outcome.kt": {
+      "gitBlob": "9d4f14750f6da65f6bd051568e9c737a7cdc9231",
+      "sha256": "2273660aae2960dd8deaabb68c24067d63f2613e190ece2b22966b7b1e83cca9"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/events/ClipboardEvent.kt": {
+      "gitBlob": "1c530c19f8d29fda1072aad4adb90945e2404bd4",
+      "sha256": "0263738dc9aa67aa5d210ba9f17856aaf718898b0b403b49ec9516b777f73615"
+    },
+    "core/common/src/commonMain/kotlin/com/chimali/core/events/Fido2EventBus.kt": {
+      "gitBlob": "672d248ec1dbb966f87ded5b7a8e7f3db4a4c836",
+      "sha256": "b3435b01da659ed7914f505734d92a8308bd26aba7634ce04846f17eb868a9be"
+    },
+    "core/common/src/commonTest/kotlin/com/chimali/core/clipboard/ClipboardErrorTest.kt": {
+      "gitBlob": "dfbcb5710f19a2876a4d603e9d6aebb485053ae6",
+      "sha256": "278cfec7127728e88f501bc8d9e20cd8dcce1016f9398c269d531053b7c6feed"
+    },
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/BuildVariantTest.kt": {
+      "gitBlob": "550c11848620dc4e96d96b989b2b47c5b8a8b654",
+      "sha256": "85558ea1ffc0d978b82cf02c0f75385f473986bf8888cfeed6db96b068f722c4"
+    },
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/CrossPlatformDataStoreTest.kt": {
+      "gitBlob": "43c7b6ec75dc676a60d6d269fc5e6d9446e8ade0",
+      "sha256": "3440d78c64e7361c1b2830cb79a12fbe48ffed063888ede5fbbb09b61cfb8b47"
+    },
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesDataStorePerformanceTest.kt": {
+      "gitBlob": "eaa5117b99e7111f86e09c3c5a253d9e39178b6f",
+      "sha256": "506811e1d31d3602c3b36bed7e71c31c8eeaba7ba1935ab2f7aed9ecf35af460"
+    },
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesDataStoreTest.kt": {
+      "gitBlob": "8aa7a7bfb95040966928f22b0a91e09869bd463c",
+      "sha256": "aa10ca024c765411c02640e42f8b45debaa8cfceaf34bec3111cb1588df8896d"
+    },
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/datastore/UserPreferencesSerializerTest.kt": {
+      "gitBlob": "4c307f1cf74ce490866801e84900ce9c0ce245dd",
+      "sha256": "c8c4e1511f8396218ed75b4dc3a1bedb4274a4452969b146c3eec4f1665a7799"
+    },
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/result/DomainErrorPrivacyTest.kt": {
+      "gitBlob": "a4cec7a6e19b18b64d965aae7892dd0e17f52721",
+      "sha256": "6b954ce47b470577d5768c8661ac262c78acd860121d6579e23b93bdf5f09b62"
+    },
+    "core/common/src/commonTest/kotlin/com/chimali/core/common/result/FunctionalCatchingPrivacyTest.kt": {
+      "gitBlob": "94504da5987b1dd8f622b12e37650bf6017ef353",
+      "sha256": "4117637c6ed1ba21a1eeabe9de9cb486c5304e4a2150fad053681fbafb69f8ec"
+    },
+    "core/common/src/iosMain/README.md": {
+      "gitBlob": "db386aaa5e4aff25bb15df65a4b3136fcc72458e",
+      "sha256": "e28b728e036b6a3b3971e7f636572c33d70ca4852595306c7dee9eb53d071eb0"
+    },
+    "core/common/src/iosMain/kotlin/com/chimali/core/clipboard/IosClipboardManagerService.kt": {
+      "gitBlob": "46e3009930289e6f104e41068e139c3029458dd7",
+      "sha256": "f045e0619abe0a4249da322270fdf83af5e38374a38db0387449217a25a05474"
+    },
+    "core/common/src/iosMain/kotlin/com/chimali/core/common/BuildVariant.kt": {
+      "gitBlob": "8f0b012a10a70f50d07d60e7634328d3cfb01924",
+      "sha256": "a207a7f10bebd7b9091f1b162ee300e1a8e3fac83b04160079dae1b4117d900f"
+    },
+    "core/common/src/iosMain/kotlin/com/chimali/core/common/di/.gitkeep": {
+      "gitBlob": "d20b3d2512744794b4197cc619021c63a19cacc2",
+      "sha256": "6b966633bb3bcaf4e49359fcce7f2ebc363e88311e01bc81e49cd6dfbe66cdc4"
+    },
+    "core/common/src/iosMain/kotlin/com/chimali/core/common/di/DataStoreModule.kt": {
+      "gitBlob": "e47d114aebe950c42d72e73676b7f26d279d7c73",
+      "sha256": "1d9f577271118e4fc1c430e998ee8f31ae9c28079ddf812833c7120612c52f07"
+    },
+    "core/common/src/iosMain/kotlin/com/chimali/core/common/di/Dispatchers.ios.kt": {
+      "gitBlob": "f858fb645944636baf418c68f6830e3fda6a4849",
+      "sha256": "9fcf712fb377b398bbc8291c1382fd4b4294beabd4f9192779f501ec95839322"
+    },
+    "core/common/src/iosMain/kotlin/com/chimali/core/common/platform/.gitkeep": {
+      "gitBlob": "f7cd94c4065b686ccc0143025e260dd1b3d1e22b",
+      "sha256": "28224107b9fccf76c4b520c88357d58d00d1d88ab87016688cd8e3fe997af30d"
+    },
+    "core/common/src/main/proto/user_preferences.proto": {
+      "gitBlob": "17ec681d12a6f31bd4f4805f270b73df53bfc030",
+      "sha256": "fa47ab6f0cfd4afb97f366ab84ef1eca6732b795172db55bac96c62ea6088ae6"
+    },
+    "core/crdt/build.gradle.kts": {
+      "gitBlob": "90c3a1c921a382cf723ff3afe58338c049c8f31a",
+      "sha256": "181c00e11f4e08e92c0eba08fd0be290cb59b07e262cc5652deda15d975396e3"
+    },
+    "core/crdt/rust/Cargo.toml": {
+      "gitBlob": "9ba11ba760b7a58056bab2f3f70da622d6c0ce89",
+      "sha256": "3e1e1968b0e928c83f2c2bd8ed89131f7e25de78ca1e011876de9b5aa6d0e802"
+    },
+    "core/crdt/rust/build.rs": {
+      "gitBlob": "3efca96e96901a6e51d6f8022ca619468775a574",
+      "sha256": "75e0002d47493ce49241838d3bdf7147eb22ef008201ee4640b0c962718529a4"
+    },
+    "core/crdt/rust/src/lib.rs": {
+      "gitBlob": "dae4a435e2bad5c2180159a274e92a0d9c9ec384",
+      "sha256": "bee7e0ccb08452034800d43f95f837e22858a5249ea1a74afadccae40ee6a795"
+    },
+    "core/data/build.gradle.kts": {
+      "gitBlob": "310197f530e1128cdc3d9bcb36f4d4b2413a19d8",
+      "sha256": "880223d159ed2f91a9d31f8513ea59b4f9ee48be3637cb91f522fd08da70c36a"
+    },
+    "core/data/src/iosMain/README.md": {
+      "gitBlob": "4b72c5aa6d9be720a2a5127ac94002ad4ad7f24b",
+      "sha256": "2715e43312d2563c4b188f0348fb530ca0fab3b81fb1759c06fb002226ee658a"
+    },
+    "core/data/src/main/kotlin/com/chimali/core/data/di/DataModule.kt": {
+      "gitBlob": "78ef84a09b7b9c9604eed0223a5f3095e5b8187e",
+      "sha256": "dc14d0d9faea350a06f9d7c38aac8f49f9ffb20f97a2f9f4f48a305b610840f6"
+    },
+    "core/data/src/main/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImpl.kt": {
+      "gitBlob": "56dd07f800085544369cd7458986e4ef3c3aa20c",
+      "sha256": "4a4d9c673347782081ebe9d1450b181189b09e31e5747bdfb9073bd4e3863642"
+    },
+    "core/data/src/main/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImpl.kt": {
+      "gitBlob": "6c7f6f303e8aebc0e34109b6f3030b4d1298f4a3",
+      "sha256": "3d6e6088b01dacc9a14d87c908605a32e118ea618e2a4ad01b2f762c305c00a8"
+    },
+    "core/data/src/main/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImpl.kt": {
+      "gitBlob": "bbce247630bbd28addf1fc5bbd03a4cbe22f83d3",
+      "sha256": "18d0a23726eb0792b1a951dc473db9411a1d16b55063605ecb359b28712b60ed"
+    },
+    "core/data/src/main/kotlin/com/chimali/core/data/eventsourcing/VaultMutableJsonCodec.kt": {
+      "gitBlob": "3a38b1070e30fc13f317e938b167d124867462f2",
+      "sha256": "7e33b58245bf73f2916c4805b717c45254cc6a9cd3879e7ae906fa07d77870da"
+    },
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/EventStorePartialDecodeOwnershipTest.kt": {
+      "gitBlob": "33feafb571d457ee2b93e36a12ae74e50246c4f4",
+      "sha256": "09627dbe77eedb9aef9aff287205656edd6563187eccd5eb58435c41d410032e"
+    },
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/EventStoreRepositoryImplTest.kt": {
+      "gitBlob": "847daaecab39ab8345c25652d4d91aa609e0d150",
+      "sha256": "285d70ba09d13cca9ed127d72edad02add972c247bf59d7277fd0ea865ff92c9"
+    },
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/SnapshotRepositoryImplTest.kt": {
+      "gitBlob": "e43fe1027313c1d2f79cada8ae07650b7ff5fcbc",
+      "sha256": "d56aa8384769f37e382db5a42151e6a05bf857497665dd23b522c8ae38736290"
+    },
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImplIntegrationTest.kt": {
+      "gitBlob": "5111710d7ee80672379eef58f6315e8b488c80d6",
+      "sha256": "fa59bc02af8b59df884cfd47fb21e07273666e6501e0c1027c6c00a0b58bd949"
+    },
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateServiceImplTest.kt": {
+      "gitBlob": "b2a677974cc7945a23a3c17be4ee19c97f2c4456",
+      "sha256": "f328311c98bf041b7d2670cdf2ae089d73860ca1cf7c4de6cb538e3ab751392f"
+    },
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultAggregateSnapshotReplayOwnershipTest.kt": {
+      "gitBlob": "cd0cea0006b40579a91c648b7da97ed02eff3f6d",
+      "sha256": "2272593ef4d2494c71580ad0b9f22d2793816a5332f0da09554c219bac874362"
+    },
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultMetadataBufferOwnershipTest.kt": {
+      "gitBlob": "51ab32a88cc913ad2fa401f4b35180205d9747e3",
+      "sha256": "0bc568d299d6db0162ec0765b29e046fccdbd91ad7066f150d0188c33c12ede5"
+    },
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultMetadataLegacyCompatibilityTest.kt": {
+      "gitBlob": "6efac239d82dc83ed403e3c8766d105a902ea905",
+      "sha256": "f80f4402f22412be587b252e2bbb2f107585950f0b181c23d867db8ec99f3f4d"
+    },
+    "core/data/src/test/kotlin/com/chimali/core/data/eventsourcing/VaultMutableJsonCodecTest.kt": {
+      "gitBlob": "398511a742e546c91dc57b74da0bac42078f96ce",
+      "sha256": "b653ae997ab271bc0b6b0f39e1a970c824a78affcc634e5be01a7efcb112c525"
+    },
+    "core/data/src/test/resources/vault-legacy-metadata-v1/README.md": {
+      "gitBlob": "2283130f533862875fe985fe06d919268f7a512b",
+      "sha256": "10c99f403efc4345fc3ce44818c0bd7299194a739540c9d559575a8a434c2e92"
+    },
+    "core/data/src/test/resources/vault-legacy-metadata-v1/created.json": {
+      "gitBlob": "0a5d5a9b858317fbfcedad733422227f7e78978a",
+      "sha256": "776364113f7f74a2e44214936ebb2a674e7100536982bc06d47069d720ade44a"
+    },
+    "core/data/src/test/resources/vault-legacy-metadata-v1/snapshot.json": {
+      "gitBlob": "b2fb241487abd900c9e7fb30ea1f93f669557855",
+      "sha256": "99f4140aa5f959e951c0c5561965a412e4fb1340c121e5e12f3cce69b35b06cb"
+    },
+    "core/data/src/test/resources/vault-legacy-metadata-v1/updated-null.json": {
+      "gitBlob": "f5a640b6dbafcf553067264e08da15d431268675",
+      "sha256": "0c3211e10dc4bea2a020f0e9824d87d8d957e1cd554b0ba7ca9b261dab6c7118"
+    },
+    "core/data/src/test/resources/vault-legacy-metadata-v1/updated.json": {
+      "gitBlob": "503bb19572d18fb09b05b572621a870f25933251",
+      "sha256": "33c6cae3ee38136473da60cae5a80048f53b9f40eac22740275b74508ad343e9"
+    },
+    "core/database/build.gradle.kts": {
+      "gitBlob": "83e0a721c3c1e5107f9e4d8ddcaa3a6f46501f4c",
+      "sha256": "7fb68ac8ec43245d9f00748f51dbc8fe23d5e379c8185e0c8be9100cbffd1cde"
+    },
+    "core/database/src/iosMain/README.md": {
+      "gitBlob": "4b72c5aa6d9be720a2a5127ac94002ad4ad7f24b",
+      "sha256": "2715e43312d2563c4b188f0348fb530ca0fab3b81fb1759c06fb002226ee658a"
+    },
+    "core/database/src/main/java/com/chimali/core/database/EncryptedDriverFactory.kt": {
+      "gitBlob": "f495c5dbd2ddc9d457ff7c0780d7d9de136a7a6c",
+      "sha256": "9fa562c3a46af21c4a382958024c3147c213d0e4f535e7d9f6448a2c38a7bf93"
+    },
+    "core/database/src/main/java/com/chimali/core/database/di/DatabaseModule.kt": {
+      "gitBlob": "2aba40a25f30751b4150666a82b4282740ec3fd4",
+      "sha256": "f16f9e3b21d78903b4041357c8f68934a480a2858e045301812a1469bc2613fd"
+    },
+    "core/database/src/main/sqldelight/com/chimali/core/database/Vault.sq": {
+      "gitBlob": "5828a13d01dee7e33cbff5b3b0a83998991553ff",
+      "sha256": "9708f32516d48c5364b7cb3387fe5cbb0cdf79dea9524dc9aee51ec5602877b8"
+    },
+    "core/database/src/main/sqldelight/com/chimali/core/database/VaultDatabase/2.sqm": {
+      "gitBlob": "8e14d0277039e3b58acd3893d1fc83789ce01de2",
+      "sha256": "e2c92e133efe9787c35b2020b1bb55b1433ee935324c0c7cffe8912a7c2f2c22"
+    },
+    "core/database/src/main/sqldelight/com/chimali/core/database/VaultDatabase/3.sqm": {
+      "gitBlob": "208d214b302a6a2dc4ba2592da63d4ac1455724a",
+      "sha256": "1b0cde81a0a188fe417750cb17f794962c6c74b52e95eb81d9c559a764deebe1"
+    },
+    "core/database/src/main/sqldelight/com/chimali/core/database/VaultDatabase/4.sqm": {
+      "gitBlob": "c59020fb27b87c809ea2338b06826ef782ca790e",
+      "sha256": "5a995647dc4e1e2eb85ed0eb0f1f5dfd593ab97e589426668cdb0a75d303a734"
+    },
+    "core/database/src/main/sqldelight/com/chimali/core/database/VaultDatabase/5.sqm": {
+      "gitBlob": "af69d87f36a63777d74f555a062878a8ca9d77d5",
+      "sha256": "a9edcc5716a0d4f0da03fb330113c659d1ee44fa525502936983ec48a0f28804"
+    },
+    "core/database/src/test/java/com/chimali/core/database/EncryptedDriverFactoryTest.kt": {
+      "gitBlob": "5304148024547f86246de6edc1a7194a256a6f66",
+      "sha256": "34609d781d5c6837f813491ae42aad7d07da177c38638e552b351c5c4df9757c"
+    },
+    "core/database/src/test/java/com/chimali/core/database/SQLiteMCDriverIntegrationTest.kt": {
+      "gitBlob": "c5c0a30b91e8eb15e931267e9eb035eb406a1c34",
+      "sha256": "cc7b53ab7d519525ab55f33686c9a99964e2df737f8bb922754bf491da0cfb51"
+    },
+    "core/domain/README.md": {
+      "gitBlob": "2bb4baa65a30a7c1c34ee032089bcd0f1b6a5812",
+      "sha256": "e69b02deb5bd3ac9ad34a1d6d7f3f46364b11962691a7772e8fd09ba41cd6685"
+    },
+    "core/domain/build.gradle.kts": {
+      "gitBlob": "6bd0bfc83e75add0393b981980c5d5696ccd782c",
+      "sha256": "63b14e59008ca61ce28cd9241d0d402363ab47a8d05205a700e9eb9189510265"
+    },
+    "core/domain/src/androidHostTest/kotlin/com/chimali/core/domain/model/CredentialSummaryApiPrivacyTest.kt": {
+      "gitBlob": "6812f0fa58a5c33f584babf0c92033fdcbb34f79",
+      "sha256": "e418c1cc7ebf23a6bdcf3ab33c73a87cfa2c03a7301b7ab4fa2d8b61cc383dcc"
+    },
+    "core/domain/src/androidMain/kotlin/com/chimali/core/domain/valueobject/SecureRandom.android.kt": {
+      "gitBlob": "ef767f801808641b3d0d2529e75a8addb6042db4",
+      "sha256": "5b5bff112daa01d24290c9b9e47e6b0250bf1a474cdfd0b3a6c5f435068a96e2"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/di/DomainModule.kt": {
+      "gitBlob": "666654dc747297b759fde569344e091124733f9f",
+      "sha256": "6529032ccf95f19d6ece2661a0611a666eb0bc1f01b99d1098001df889a81a7c"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/AggregateService.kt": {
+      "gitBlob": "a12cc41ca0c87de6d8a4b93eeba76b40bde94119",
+      "sha256": "e52c8df7a79aca5ada50652de3d492aa80bda9e7dd3a84a12da74f216564bfba"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/Decider.kt": {
+      "gitBlob": "cdd5a593f4ee7689ff484b305af23b325822f0e3",
+      "sha256": "887e3678dbc69273cb018f2e6dd4f64ab3502b90eb9cc5ec041af00e8d8be7d1"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/DomainEvent.kt": {
+      "gitBlob": "260306fb2d707c00f75a7e05ac5aa6d64aba21a5",
+      "sha256": "a444b08fd4efe78f43e404617b5af635f096cde6d331aa22003f69bf48ef80b1"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/EventKind.kt": {
+      "gitBlob": "33dc5bee52303598951a2901e2b548b1740340a8",
+      "sha256": "1df80c77e09702a1c24c79523769eb99813ea127f273ed67dabbcb9a144726a2"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/OptimisticConcurrencyException.kt": {
+      "gitBlob": "1e9ba6e11f053946d525004eb1df2c590fbc28c8",
+      "sha256": "94aa97b41a3d9aa45665de59fef1a36eb949d6869da4a85f8cab13623a66fe65"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/Snapshot.kt": {
+      "gitBlob": "b5d084dc0b36414a72230f7c4a0738865146c780",
+      "sha256": "b4e310c65a41f0a38c639aac1a1ea2e347f6bdccc83fe78087b90267f650e211"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/TraceEntry.kt": {
+      "gitBlob": "ee76453e026c6e5f08e0c13e5c32efd50236803f",
+      "sha256": "f293b78c66b6608720f6ec7758b3b07b61351f23f02da163d5a467856b7a21a9"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/passkey/PasskeyCommand.kt": {
+      "gitBlob": "91900e56a63a1bdfca053a1d6f0cfcb3c036b8e0",
+      "sha256": "1da4605472efcb8421110febfe1045a9c72b89ef34a3c26d6e252894c3e1b41b"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/passkey/PasskeyDecider.kt": {
+      "gitBlob": "fb4dad27e24fd2d1fac0bbe5357c5f9b2d0b2d8c",
+      "sha256": "5c0041ce4169cdec940ba96d36e5f3917984902af539af3fa53709484b69f475"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/passkey/PasskeyEvent.kt": {
+      "gitBlob": "d4557bb97c3fcd46a948d3b43ae66c9e622d1cf1",
+      "sha256": "38fc517506c802a0844c7b6d35bffd9779a050208921b8c6c7a65c523d945324"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/passkey/PasskeyState.kt": {
+      "gitBlob": "936b6d18d301531c794c7cb13154cacdfdfafb4c",
+      "sha256": "20b5d7855601747970f8341fb8ebbf0006f6bc95a9d33e9322e5a7f8a5a54b6f"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/SensitiveCharArraySerializer.kt": {
+      "gitBlob": "2f926999c4e85468dc7c999973eef0d1e2a61e0f",
+      "sha256": "779782369931d5f436a837580c098c60d90353e3769438b1f3e38b4537355d19"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultCommand.kt": {
+      "gitBlob": "9512e19f8b4a479caa7678b5e6c92be55a9a2874",
+      "sha256": "a9cceed735228498e3db337b27b0739c6c3a5240ffafacfdc1b58a13e92f719b"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultDecider.kt": {
+      "gitBlob": "69a9e281a08f279077c3be8a0850bebcc8758c5f",
+      "sha256": "c3e7f8e881b7925be5a7072c1d148af1572e086201b24e833e19d10ff3add26f"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultEvent.kt": {
+      "gitBlob": "10906717e6eabfde860a42a42885e09ba79de67c",
+      "sha256": "8206205f7b1b9ebb9c1187d4d280d3bc5e94d942fa2e27e431926d5066e97fa9"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultState.kt": {
+      "gitBlob": "d5b0abee89323df57fb6c14627cf8960e7fe4188",
+      "sha256": "29315df34f228a61707c0f1ae5bcd11c411416be7d209d626531b8a5e2e88d34"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/exception/DomainException.kt": {
+      "gitBlob": "d277a00813e740b79c80093b54c9db5ab0314e94",
+      "sha256": "a7ffad679fa6e52871f739fb08d904b320f57e9298bfb76a872cea803a718724"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/Credential.kt": {
+      "gitBlob": "f4fed3e669e726dbff7efa3df0784c10348991bb",
+      "sha256": "2eadfa22db9689dbdfae607ec6b47f7d75db1e48f0c173639c7bb3f3189310af"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/CredentialKeyDescriptor.kt": {
+      "gitBlob": "28dcd62f773f90d08ee0dc134205b173c8d381e1",
+      "sha256": "45159797b5063d31e3b4b7e99d6e529c7bd6653ca94ab74367ab1053145a6bf4"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/CredentialProtectionPolicy.kt": {
+      "gitBlob": "b709e383508d276799a1e84bc1c3c17081bb50d8",
+      "sha256": "22af4783e462a661eec4b6ca3242a8741201c2346eb04e25fbe128561d806124"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/CredentialSummary.kt": {
+      "gitBlob": "4fba1f90074b025e9eeb550ebaecaea7e498b2ed",
+      "sha256": "a972ac4299f60e7480ac1ab6442b0aeaaad15e174eb5d8aaeb9cec99083f9a28"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/DomainModel.kt": {
+      "gitBlob": "4eee359e558758a804351f83f7426215d40e86d5",
+      "sha256": "939a8c8ceda20ccb73c5000676ae3967b3f7d56eadef09b6071b38f0ee1a8fe9"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/RelyingParty.kt": {
+      "gitBlob": "b0fb92b0239c2f286ab96ee153ca740225a55ff4",
+      "sha256": "df1494b85acab0862b6485911880cd8bcaec16fb622f0d41cab0ad219cf9cb76"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/SensitiveText.kt": {
+      "gitBlob": "01e22fbf334b45cbe43d2f7375c791f5381137f2",
+      "sha256": "1866fc402119e6cdceec600cb35ab3906f04efa733db69c43f3f7d95b8b8739f"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/model/UserConsentRecord.kt": {
+      "gitBlob": "98a8a28c2f05f37f060fe5b3b1e6e7d4a1a27aa8",
+      "sha256": "373c094b1c13134687bb9fc26d15ec7c05185137f4136b9b4279aa65a40e7f8a"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/CredentialRepository.kt": {
+      "gitBlob": "86479a286b4d3908f7bd97bc4ccd0857075b92ef",
+      "sha256": "abc565be6e34ef3eb9cbcb0f538c0de562ee7b1ef0a837ac2d28d9519c69e89f"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/EventStoreRepository.kt": {
+      "gitBlob": "8ce74f29f2ce8dbebf9097d84f7220511abb3ac9",
+      "sha256": "7404ac53611d9427595674d8ba2c03bad1889208fd870c05d41f7501a372b96d"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/repository/SnapshotRepository.kt": {
+      "gitBlob": "ae730a0fa471766ca8413c0fc45b13fb165c04df",
+      "sha256": "4ba326f0b8f9683a047c63616667995c09d03bb11be11921d25abf6ff7edf225"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/time/TimeProvider.kt": {
+      "gitBlob": "60ebf6d4cd58378b82aaa6784c45bde154092ecb",
+      "sha256": "89a3afb03951509556080730a4e1b26d23c25cb9b8b764bd5da7faf4e4eccf1e"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/usecase/BaseUseCase.kt": {
+      "gitBlob": "688e28148e7b46e62d6c04e258555c0a551fcfb5",
+      "sha256": "51aa4349cca4fd2e6269b3cb26d5bcfb7e5894be13ec45b0e386a45466e57dca"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/usecase/UseCase.kt": {
+      "gitBlob": "fe1f093cfab2d214837a59a09500555ada1b10d7",
+      "sha256": "58cee377ac33a3724f1f674135828d74d5f7bbc5707d30b645f7033d43a0ea7f"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/usecase/credential/CredentialUseCases.kt": {
+      "gitBlob": "d2f5628e497282b5fac6c4170f4e4627db183ac1",
+      "sha256": "ceb1ed7d446735ae24665f332ec6babff2a358b6bbac7eea5dc6e583dd134a38"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/validation/Validator.kt": {
+      "gitBlob": "f4fcec724967c8d6bb9766588d86e817b9c44a2a",
+      "sha256": "7bed2e96187bc0601d549b37090e5a1fbced9702fd0f21842a4fa1041accaa0d"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/valueobject/CredentialId.kt": {
+      "gitBlob": "d4c80bcd3a9b9349be49bd2e3e3a8d85b508a131",
+      "sha256": "4023035b764e4e1241d775585da5b950cc1ee9fc8506f213c73600326d54cc8f"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/valueobject/RpId.kt": {
+      "gitBlob": "8e7c4f8586865a5b0066fb55ccc808631d276c0e",
+      "sha256": "caa48f45e38eeda28cbb91adda6a9d5e72836ec6bc85a2c12ff5ddd6815512ab"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/valueobject/SecureRandomStatus.kt": {
+      "gitBlob": "b083c130c59fc33e5984b92ebde2ff847dca3ad7",
+      "sha256": "8b36345ed77de4db9967a8e137fc68a52f2cc472ccf542b7835077799340dda8"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/valueobject/UserId.kt": {
+      "gitBlob": "a44a36346b7df2d9969835409ad61bfedb08f2c7",
+      "sha256": "23da78b17d72089684df8933ee1e42cbb91f2796157d4b51b1901e28f22a58be"
+    },
+    "core/domain/src/commonMain/kotlin/com/chimali/core/domain/valueobject/ValueObjects.kt": {
+      "gitBlob": "dc064f3cfb9a3770e6a2a2cb05ba5bf34feb62da",
+      "sha256": "0727ed48d4928968e4bd84efa60d7f3f885fdaa58745fc291ee83b7f60ac8d8c"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/eventsourcing/OptimisticConcurrencyExceptionPrivacyTest.kt": {
+      "gitBlob": "e33ae9bfa33f4cbbfc6083bba9c500de4b6c1b4d",
+      "sha256": "5252a071632d7cd987f1d45912283fb3a38c3e81d58e3bc086c43cd6bc035195"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/eventsourcing/SnapshotPrivacyTest.kt": {
+      "gitBlob": "21d0753fe305a3641a396aeee4958b9109e9544e",
+      "sha256": "070b546d46d9df98016e0c36b8b47dae765dca305cfea6b930dfb11fe67684f4"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/eventsourcing/TraceEntryPrivacyTest.kt": {
+      "gitBlob": "cc9d7af75aa46c764dd33a7fcea0903b273dde29",
+      "sha256": "0d5ba1cb2878c1c6369830a4a5640bb3ce799c70a17ef1f51ecfeda57862f26f"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/eventsourcing/passkey/PasskeyDeciderTest.kt": {
+      "gitBlob": "7b8ab72dd84a7c66aace3e63286d13404af87c2f",
+      "sha256": "ed05de0f9decd01c76b61331877bdbb78c4cd8b92eaa3ac907862b52cc8d6604"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/eventsourcing/passkey/PasskeyEventPrivacyTest.kt": {
+      "gitBlob": "ebbf5a908bf9d011bf36be71aee6dabe902b65ce",
+      "sha256": "4047bd77e592f728b3858deea176a8ef30f265731c4ebb69f0248f682aabbbde"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultDeciderTest.kt": {
+      "gitBlob": "968b46afd643c3f938db6230e2f991d0cb382ae0",
+      "sha256": "3df96873ea0615bc0bfe4d8fdebaf1b330448d6a9470efd7e4f7ee9f9e34e2cd"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultEventPrivacyTest.kt": {
+      "gitBlob": "45f3993b698d13640d42c3a04730645e4f2a47f9",
+      "sha256": "d2f5c0ec5f7ceb589efa045e3e872d7358494ce7fbd39e1a2609b23ff7c71a40"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultStateOwnershipTest.kt": {
+      "gitBlob": "d2b8eddd0e6af4f64eab9e504140f8e9e023b070",
+      "sha256": "cfee1cadd86b3ece06698101d59f8a6f2d566ea2df71da33376e14410dfcb3cd"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/exception/DomainExceptionPrivacyTest.kt": {
+      "gitBlob": "cc6a4762aacd3aa256a94a803ad02d96928f53b3",
+      "sha256": "6a1ba18ece886a1872af42332cc36bd993d14f701294cde4b7750c5a258233cf"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/model/ConsentSummaryOwnershipTest.kt": {
+      "gitBlob": "90d177853e5f23a43c081ebbfb27e428919934fd",
+      "sha256": "91ca3cd508dc7c5d67c44aa8444297b3550a7206e88e6ffca71c993096808e83"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/model/CredentialDiagnosticPrivacyTest.kt": {
+      "gitBlob": "2f72fd295731a2b00cad27b140006fd92fb420bf",
+      "sha256": "6db39c8daabaee7ea58f4bc4c77a1a639cce7f3eceb25df8175ca48a7b57384c"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/model/CredentialKeyDescriptorTest.kt": {
+      "gitBlob": "17a92ddb2d49aef4fce9599e2872aabac95e1d45",
+      "sha256": "8e1e73ea0485b7f89e23b63b7c35771300c37bdf8598b2fb4f3acda0013c7627"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/model/CredentialProtectionPolicyTest.kt": {
+      "gitBlob": "427ab4fda999ed3ed7a6fbadc8668044aa5fcb9c",
+      "sha256": "fdfdff0aa1ea7bf2df6358fca90a994f788271e874e38ba6800932ead0881a81"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/model/RelyingPartyOwnershipTest.kt": {
+      "gitBlob": "c6048b00b9ab873e5f201c515b99301ff792e544",
+      "sha256": "421695a4794897c6b1690d1fcb2b05d7d11e91f4f7f3f410f3cb09876e4bea85"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/model/RelyingPartyTest.kt": {
+      "gitBlob": "bdff7349196863ad811d5579ed5a6a9d2dbd44e2",
+      "sha256": "b74de94fece0f2cbdc0077a03c1fe61e1be305fabb41064d6d69686639ecb436"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/model/SensitiveTextTest.kt": {
+      "gitBlob": "1b0c9e6a5849e1a41d67b44b00eefe140e206e17",
+      "sha256": "e53a4d99ed59e9a3b19cfdfc088310cd78a60217c8c02a68bde92638f422f189"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/model/UserConsentRecordBehaviorTest.kt": {
+      "gitBlob": "6ab2ef7989938ffdc7afeef4acb44e58a45e264c",
+      "sha256": "1b88435682d1aede8577c7d24f7e2ad876bddac3f6b1ecbd70ea0d0b3c51e665"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/repository/CredentialRepositoryTest.kt": {
+      "gitBlob": "59973bfb35f6a7d7b26fcdc544bf6e311b920aba",
+      "sha256": "d36e22f983ae09dcad42c1e80887d12f9eea542c5823bed1f4310d269cb66faa"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/repository/FakeCredentialRepository.kt": {
+      "gitBlob": "a5cc192e8ad41f72f7c603500b6321dcd3a710de",
+      "sha256": "e7025af43a3d28146ed16779056b4d247101f5defb47115e343653b2a87630e5"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/util/TestDataFactory.kt": {
+      "gitBlob": "67d69d2d4825bbd37072b10ab66eba654e3cce4c",
+      "sha256": "f6dd0d0476caeda56c60ff6e8eea22a7a80d27d98a2857a5b2b554a4fc3f04c9"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/valueobject/CredentialIdTest.kt": {
+      "gitBlob": "488132450d05c008dd4aa0a87b6cb0262c21ba7f",
+      "sha256": "29cf29d10cd0dac8730920f3c07df7b6f9ed3aaa17b0a8570fe06f0278f36f77"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/valueobject/RpIdPrivacyTest.kt": {
+      "gitBlob": "22b73caa045770e9a45bdd5ce96cd3879f7222e8",
+      "sha256": "d70577185bff357cb5e9c0c709b3e35fefb97110c8a7f478ce151e3913daed2e"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/valueobject/SecureRandomStatusTest.kt": {
+      "gitBlob": "2880e7daf31edb9d905b6925c4500409129cf5ea",
+      "sha256": "a0add0f1be634f9b2cade574b4313802dd4703a32dc850d30c8b2c29cf8e5f0c"
+    },
+    "core/domain/src/commonTest/kotlin/com/chimali/core/domain/valueobject/UserIdPrivacyTest.kt": {
+      "gitBlob": "1840f01360b5266e796a816d5da9bbf64cef2445",
+      "sha256": "211c166a09f2deb482deff81df569ab6ce1dcbee5b7c34150512f1055c42c913"
+    },
+    "core/domain/src/iosMain/README.md": {
+      "gitBlob": "4b72c5aa6d9be720a2a5127ac94002ad4ad7f24b",
+      "sha256": "2715e43312d2563c4b188f0348fb530ca0fab3b81fb1759c06fb002226ee658a"
+    },
+    "core/domain/src/iosMain/kotlin/com/chimali/core/domain/valueobject/SecureRandom.ios.kt": {
+      "gitBlob": "61d870c3f20e86cef72969723ca1fa2e53f8307a",
+      "sha256": "3dcaa65e8a6ce57a87e8b312f56f39e5bfa540f459906336c0c40fb4fbd200e3"
+    },
+    "core/security/build.gradle.kts": {
+      "gitBlob": "1a1356a56d06a3ec9a4538a22bd806bf7acab15a",
+      "sha256": "ca2794bd92f09dc3b1d7e2564e4e960fe5c98e956a87bf4083417b805f800f7d"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/api/HdkTypesOwnershipTest.kt": {
+      "gitBlob": "9994d31c136cdaba5a1c44b27eb9a344b28ea5bf",
+      "sha256": "243f8f4ce14a6bc74bdfe3c4610c92642e58ccc001a0eb76f908142865292a2f"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/biometrics/UnusedPlatformUserVerificationApiTest.kt": {
+      "gitBlob": "9ec737d0cf7bb87e8ac588ce66ba963ab8a2e2f8",
+      "sha256": "2730a7b6337a7563c46ed1eb56b9919c12e4598bda90ccd2cc07a05b3483b365"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/di/SecurityModuleTest.kt": {
+      "gitBlob": "b42e8b954943e0581fde90ca77cd7376c8cf03fc",
+      "sha256": "03b6db3918b3d2e64f0cc90eec8e9693c4ff68b986cc1c3ec2f530e7bd3ca476"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/hdkeys/HdkP256Test.kt": {
+      "gitBlob": "f220568430ed2425352c457afce98a4f9a824393",
+      "sha256": "67be99092659ce6d988fe945cc3d697d03f128330bd6852fe3015af1f60f2d5f"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/hdkeys/HkdfSha256Test.kt": {
+      "gitBlob": "b902210d0ed84d1bf3461ee3db070d31815ca6a1",
+      "sha256": "b725a8c976ac446c8fcfdb54219cb61d59ec08ee833b4a4315c88320e9c03466"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/hdkeys/P256GroupTest.kt": {
+      "gitBlob": "ef3b177a062034b9a59e20ee2594903688ae3648",
+      "sha256": "554ae6f62e1e893ed4007ec1e589d73f58545cd880d99f25a322931a757c8a05"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/hdkeys/P256ParentKeyDerivationTest.kt": {
+      "gitBlob": "bc9a863f5adfdb89b531fb46557168540e36864b",
+      "sha256": "82016457448f3fa753a87393495d8f62654cd70fc6a11cb35589ebe90d415088"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGeneratorTest.kt": {
+      "gitBlob": "20dd55a2cdab8d73f924531bbf3bf23df54c0102",
+      "sha256": "891295692317bc5ddc7b093ba53d3ced762d74eac505200657987a111cad2a11"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/EventStoreKeyProviderImplTest.kt": {
+      "gitBlob": "efd863317d39e5836b4487a173eca87316878fd2",
+      "sha256": "159c4dfe15bcc96c93cb76c72d03108c60f3721a4126a596ae170e8cc4dace96"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/HmacMetadataLookupTokenServiceTest.kt": {
+      "gitBlob": "3389fcad2f2eda3f857cdf1f170071ba295f6d95",
+      "sha256": "8f34cc1a8d1754d314a1cbaf40755a1b0a3dc5fde3e1c4ddf64d982bff4b59e2"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/MasterSeedGeneratorContractTest.kt": {
+      "gitBlob": "838f598c7a1b2ab34a0af57a7cfed22f57a99026",
+      "sha256": "8dc719bb64c9b91500f97890f089fdddb5a5f2b44ea4a9a656f616a7c0c00699"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/impl/SecurityApiOwnershipContractTest.kt": {
+      "gitBlob": "bb288ea4d120ca7bdd15b9ed1f6fc226b8c2b26b",
+      "sha256": "4af1ce479f37677472f97c2da224db23e8b31a45045304378118f6489c5874c2"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/memory/ErasableCharBufferTest.kt": {
+      "gitBlob": "f1f594a6c224af067d8413649e9aa43131d3a98f",
+      "sha256": "8c75ab55b42d0fb68076a97f2345fe54c30bc8759fc298a69a771a3a6b04e9dd"
+    },
+    "core/security/src/androidHostTest/kotlin/com/chimali/core/security/platform/ResourceLoaderTest.kt": {
+      "gitBlob": "ef35f5f915473c84db8516b0d8535847ced18c43",
+      "sha256": "199a6a4288de58e44036b1d0e5a71c081b70501a03b3d45f0b400f4b163fe751"
+    },
+    "core/security/src/androidHostTest/resources/hdk/local-profile-v1.json": {
+      "gitBlob": "f4a732bcd6e42c865f2fa3e0f8abab5284ca9d95",
+      "sha256": "dad4e44e8501a0d093a1836652d18d4a94f1ccbfc7a2d4260f1327b137206f1d"
+    },
+    "core/security/src/androidMain/kotlin/com/chimali/core/security/di/SecurityModule.kt": {
+      "gitBlob": "dbcf1c4ecde45b0dfe2f448a5c6bab501d314093",
+      "sha256": "d0ce88defc46cadfee300f9b58843cdbf11806dc03be8f91ef4d0410434a5c87"
+    },
+    "core/security/src/androidMain/kotlin/com/chimali/core/security/hdkeys/HdkP256.kt": {
+      "gitBlob": "36a33f5506968ce0b2a6f9f3ac5b519d112c28e6",
+      "sha256": "a564606accd8cdf2a11cdabbfa6958655517d6b3f51c843a884a5eab7d303d70"
+    },
+    "core/security/src/androidMain/kotlin/com/chimali/core/security/hdkeys/HkdfSha256.kt": {
+      "gitBlob": "707b697dc784c188de4d4f112592525856179df5",
+      "sha256": "d95f283ca2fa7c053f675f2cd3ea2b6bf2a5669b1b65e0ae15d00c4e4710c4a7"
+    },
+    "core/security/src/androidMain/kotlin/com/chimali/core/security/hdkeys/P256Group.kt": {
+      "gitBlob": "3eb0d87600030c2eee8f6e912c5233e49b28f056",
+      "sha256": "cd8e3d667d986b1785336cb07fa19a191215515183a3b5d35854aa2be472da11"
+    },
+    "core/security/src/androidMain/kotlin/com/chimali/core/security/hdkeys/P256ParentKeyDerivation.kt": {
+      "gitBlob": "40079fb5993136750fa98124bb19c2c0b2c90ef3",
+      "sha256": "dfd03a0004eb7029c42712b94f0faf796149ea05b5bfb6d61d1dd600991f89dc"
+    },
+    "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/AesEncryptionManager.kt": {
+      "gitBlob": "332f3e2f10feb3654064f5a612bb909043257ad2",
+      "sha256": "0660c2dda3aa1cac8f5d044ddb10f1c19c93029a3850eb266230dffd4234eb79"
+    },
+    "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/AesGcmEncryptedMetadataService.kt": {
+      "gitBlob": "444b94045023642364e5a477533218582920217f",
+      "sha256": "93e5cc81c9575f8f31ada6e7558520389b8b4d35f0d293da7e73c53b687f2cec"
+    },
+    "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/Bip39MasterSeedGenerator.kt": {
+      "gitBlob": "1d0f0ae65b19d87b2349b433117d1a354303f6d7",
+      "sha256": "4aebf8c33c733086ffeb02b981f3ce82b1d66f22872bce9e6dab7a07e092e428"
+    },
+    "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/EventStoreKeyProviderImpl.kt": {
+      "gitBlob": "d490a979ec2a9b0255807eee12d8f78b28f6cc03",
+      "sha256": "aeddf974d2ef04ae7ebbf4bb84b8944ec54fe12e78ba37ecba3b3217082d02ae"
+    },
+    "core/security/src/androidMain/kotlin/com/chimali/core/security/impl/HmacMetadataLookupTokenService.kt": {
+      "gitBlob": "004499330fd343206a5b1eba92bc5897e1f41232",
+      "sha256": "9cc4b61855b8a0c891bd71aadaf98eb307f57cb3fc266ceb1a23be90ec56beae"
+    },
+    "core/security/src/androidMain/kotlin/com/chimali/core/security/memory/ErasableCharBuffer.kt": {
+      "gitBlob": "229e6159a1fe8c35e8c1204ed517326583ef54c5",
+      "sha256": "90b077a71ed232b714ec4ced201ef24600a2ae1718f5a8943892af6501ba2b5e"
+    },
+    "core/security/src/androidMain/kotlin/com/chimali/core/security/platform/ResourceLoader.android.kt": {
+      "gitBlob": "92b6edf6872acd8afb5cd225249cf403a581d2ff",
+      "sha256": "09f1b2c21b6a31eddbb3f9389bc723359bc6ac3f43c79b1bb3c1b43a5ae2a29c"
+    },
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/api/EncryptedMetadataService.kt": {
+      "gitBlob": "622996138745af234bf47945784325fe8a58e7c9",
+      "sha256": "43120c3e8c8ecfaeae2d1118c56b7dbfabccfe198dfe3cd61fe1b9044bd8f537"
+    },
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/api/EncryptionManager.kt": {
+      "gitBlob": "380dbcc31ea1d98e5300d42c7ad64ceff2fefe82",
+      "sha256": "0fc5a56779fa18877573150e93e9dbd54dcd388160e345a8a30915472a2844e7"
+    },
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/api/EventStoreKeyProvider.kt": {
+      "gitBlob": "9f3ae62d459db8af325fd3200b18d35e81526c08",
+      "sha256": "3ee6a0925b3c304e056277928d6e394e673576446a16c0fc36cc138e02e8d2fe"
+    },
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/api/HdkManager.kt": {
+      "gitBlob": "32e05e978898660b71608073ab3edfa681428222",
+      "sha256": "085a36ffcd412e9077b21c48c20972c10fa5a95ed41ff42b83fbbdc74fbad828"
+    },
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/api/HdkTypes.kt": {
+      "gitBlob": "f32785c5e2afc0e6b70082da3bf930c73a7be424",
+      "sha256": "04c07a7745e1a9fe5fd61d11ffa7bf8464159161f7b066d2163ff6b4070cd1b5"
+    },
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/api/KeyWrappingPolicy.kt": {
+      "gitBlob": "65ea4747299f8f38341b7b950535f6b65124885d",
+      "sha256": "11a472ff1a03fac40b3e35dd5e36e082b805d4eb1dd53a82b57db6590f0cc7e2"
+    },
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedGenerator.kt": {
+      "gitBlob": "acc3165aa7e799461ad99e11f2a4a10f1511f082",
+      "sha256": "ff4f83cb66309a5f6f569173a2e053c52b97f781de0517b0f69d89f1c04ed110"
+    },
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MasterSeedProvider.kt": {
+      "gitBlob": "9c66e5c3903527b866ee35c30af600928a7a505e",
+      "sha256": "c3b6ae058f7bc422820c3ac3208b41f95de79cb4a83d2b88c6349544830e96e7"
+    },
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/api/MetadataLookupTokenService.kt": {
+      "gitBlob": "4dd1627d13eb7ad07521265ba220710fe0af3237",
+      "sha256": "89406187bdd9b6bc3e31ae0ee2e0053888bb3226a7f1446bd4cdce1f95630f94"
+    },
+    "core/security/src/commonMain/kotlin/com/chimali/core/security/platform/ResourceLoader.kt": {
+      "gitBlob": "e2ef3a2963abca2d625d8f3914b024126c732c39",
+      "sha256": "4cfbe568c92a8d3e8ce08dd97bb89e3e37d2aef8c4655b6c323e4de57ba925aa"
+    },
+    "core/security/src/commonMain/resources/bip39_english.txt": {
+      "gitBlob": "942040ed50f7205cafc465496229128ba4f78e75",
+      "sha256": "2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda"
+    },
+    "core/security/src/iosMain/README.md": {
+      "gitBlob": "e350224addca1985b07797454b4c949f6a368463",
+      "sha256": "c1410e128e6c5cce34373c6693cb55a686c33c28e94d378d8ff6d2108198b48f"
+    },
+    "core/security/src/iosMain/kotlin/com/chimali/core/security/di/.gitkeep": {
+      "gitBlob": "dce017b4452fbdfcf11028e88115ddfc6fef7ab8",
+      "sha256": "fa6d7cc568ed6c1e708183ab1110b12051d9e703e98a99571e3b99380af8eec4"
+    },
+    "core/security/src/iosMain/kotlin/com/chimali/core/security/platform/.gitkeep": {
+      "gitBlob": "6156304a33198fbf4db0c2211b1fee06a68f430b",
+      "sha256": "7085b4dde8b22cd032811d97b3725e995bb6fdaaf56b7cfdae9b60284fce9012"
+    },
+    "core/security/src/iosMain/kotlin/com/chimali/core/security/platform/ResourceLoader.ios.kt": {
+      "gitBlob": "ad2aea2cc58203bacceb81515e6d7f5be4f9431a",
+      "sha256": "659ccbc234713e04faa93ab84a5ea0f73917acaddb15aecc55fd2ab2d81cb3b4"
+    },
+    "core/security/src/test/kotlin/com/chimali/core/security/impl/AesEncryptionManagerTest.kt": {
+      "gitBlob": "a18edc761d9960205967f96ad86398c248e0f4ed",
+      "sha256": "c3af6ae648c4feb0a989efd0cf234528995000fa3f85812568ef5b8de169d034"
+    },
+    "core/security/src/test/kotlin/com/chimali/core/security/impl/AesGcmEncryptedMetadataServiceTest.kt": {
+      "gitBlob": "6400c453ef73c1a8f0d55a8069273bb86d9ac44d",
+      "sha256": "dee49c4b835d8578bce8d4381366d66f7d3758d46a184afe90a1deaf658ca5cb"
+    },
+    "core/ui/build.gradle.kts": {
+      "gitBlob": "c094e3dbd0f90abc9b8515952eb74d0ef16c5bcf",
+      "sha256": "9b6fb3e4f281a80359f46e2ec8a41dc98ac1536f0ba6e2cd3c55dc6f827c01c3"
+    },
+    "core/ui/src/iosMain/README.md": {
+      "gitBlob": "4b72c5aa6d9be720a2a5127ac94002ad4ad7f24b",
+      "sha256": "2715e43312d2563c4b188f0348fb530ca0fab3b81fb1759c06fb002226ee658a"
+    },
+    "core/ui/src/main/kotlin/com/chimali/core/ui/theme/LegibilityType.kt": {
+      "gitBlob": "5ccd2b06c26c0d6ffaf5f4eb3de16b60fd854342",
+      "sha256": "1c074a6dfb9d6a2e800cfe17120f68d5be4eba226f347520e526e01f1f195dd3"
+    },
+    "core/ui/src/main/res/animator/body_tint.xml": {
+      "gitBlob": "ca6669edba00cf78516941987e0f2cc2e3d76cde",
+      "sha256": "61cee2f2b710e7035a16ec425adff06fc2076bcc9dba3066bef47ba3d8a063f3"
+    },
+    "core/ui/src/main/res/animator/lid_rotation.xml": {
+      "gitBlob": "5cf7eec672aa452efac02e3efc56879ca960c035",
+      "sha256": "626f72fb94fb9133026a29296c90e4bd11b2799bf3f62c2850fb8ed9d61d1f28"
+    },
+    "core/ui/src/main/res/drawable/avd_delete.xml": {
+      "gitBlob": "e7cc956e4bbd229ea179521c45cd39896c91bc9e",
+      "sha256": "cef059e4d4e50d1281661a03552c20360493a87a531883473108e88a0b91d1a1"
+    },
+    "core/ui/src/main/res/drawable/ic_delete_bin.xml": {
+      "gitBlob": "cd5605db28e367eb59d0cfc7bb8acefd6fae8ce2",
+      "sha256": "27510eea5ff0eda6ee270b87b9c9ff2903b51dfcfef2c25e4fa2e7273f07ea40"
+    },
+    "core/ui/src/main/res/drawable/passkey_24.xml": {
+      "gitBlob": "8c41cd3f8356eee4979315dcea6517c12e93094a",
+      "sha256": "e9986abbad4dab584a47e9b129ac32fae87abc8b529919918841d7a9ff46236a"
+    },
+    "core/ui/src/main/res/font/atkinson_hyperlegible.xml": {
+      "gitBlob": "3c68342566cb4d4cb35151c8fb80d5d960bc9b33",
+      "sha256": "066b0b4b94085674ff6b70b03f9fdc196c6b3e4af33a92dc3aefe413654eedaf"
+    },
+    "core/ui/src/main/res/font/atkinson_hyperlegible_regular.ttf": {
+      "gitBlob": "b3cc4200fcf09d600eac74002ab4ea65b404a536",
+      "sha256": "7fb917c89019896d0b52ee84b7cbb3304c18cb90b19a62f5e32712bd23e97669"
+    },
+    "core/ui/src/main/res/font/jetbrains_mono.xml": {
+      "gitBlob": "e8355771bc974a55d792efd47803f4134825e6ff",
+      "sha256": "783f04f82ec4fbba32430f0f19667d6ad469c02f08c8eb5001101075020adb33"
+    },
+    "core/ui/src/main/res/font/jetbrains_mono_regular.ttf": {
+      "gitBlob": "711830ede02a366f8b99f88e52f3148405e67eaf",
+      "sha256": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+    },
+    "core/ui/src/test/kotlin/com/chimali/core/ui/theme/LegibilityTypeTest.kt": {
+      "gitBlob": "02ba96a519e65376128689d289b55c31881e9188",
+      "sha256": "48f02d08e68a737f058c1e8879561e87a5d87eb18821e449ae18203b1ebc0d0c"
+    },
+    "feature/authenticator/build.gradle.kts": {
+      "gitBlob": "fb54b0223b867daba67c2cbe418b98e4271a6cfd",
+      "sha256": "1aeaff3d1eb655bb4114be88772d5f6fd489f7f33c03b8d753b8029b3614351e"
+    },
+    "feature/authenticator/src/iosMain/README.md": {
+      "gitBlob": "4b72c5aa6d9be720a2a5127ac94002ad4ad7f24b",
+      "sha256": "2715e43312d2563c4b188f0348fb530ca0fab3b81fb1759c06fb002226ee658a"
+    },
+    "feature/editor/build.gradle.kts": {
+      "gitBlob": "0c2f13119c0a026f78f64972174850bc0e4abbe5",
+      "sha256": "3dcf653eb81666435db6ae4e9f59249b532ff26a9c8fea43adeeb318b074a9b1"
+    },
+    "feature/editor/src/iosMain/README.md": {
+      "gitBlob": "4b72c5aa6d9be720a2a5127ac94002ad4ad7f24b",
+      "sha256": "2715e43312d2563c4b188f0348fb530ca0fab3b81fb1759c06fb002226ee658a"
+    },
+    "feature/editor/src/main/AndroidManifest.xml": {
+      "gitBlob": "8bdb7e14b389ac727ace50011a73f8902a4b705a",
+      "sha256": "6dbf673c9f38bb6f1d4a798a226ac4c73c6fb7154754fa891016ba57ee272a01"
+    },
+    "feature/fido2/build.gradle.kts": {
+      "gitBlob": "0fdcf52fcd380bcbe7033ee323ad4c60dbf168ab",
+      "sha256": "4ae8e19d1b8e9d38dff81a134660513700d4d892502ebc216ef9ca26a7245eef"
+    },
+    "feature/fido2/consumer-rules.pro": {
+      "gitBlob": "52f5a1564ee81279c933a077cdd9777f22d5524a",
+      "sha256": "a1c16d076a668db88f3ad024bfaaa616ad9356f4bbbfcb3c13b72ac9827758c4"
+    },
+    "feature/fido2/detekt-baseline.xml": {
+      "gitBlob": "cf0dff6743454f07e58a4f8569141d361c8dbfbe",
+      "sha256": "db36bb19df66acd7ac4390ebe342e90c34b3aa8021cabb674d0c4f92e8b40605"
+    },
+    "feature/fido2/proguard-rules.pro": {
+      "gitBlob": "5c8fca0f619e49328e0a6021c931e0b7ed4a909c",
+      "sha256": "55f5e6542c7bf6058256deb52dc33c7860983bbb5155b3d55aa725e774c05234"
+    },
+    "feature/fido2/src/androidDeviceTest/AndroidManifest.xml": {
+      "gitBlob": "91f6693197ba54c68391b3cd5397558b91283b02",
+      "sha256": "45f41bd928139472af5a3a8e8ed5c289cca49a829ba08f259a0c4256b6850b1d"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/CredentialPersistenceCeremonyTest.kt": {
+      "gitBlob": "1981ac82aabe3101b8728c30159b9c36dbd48cf3",
+      "sha256": "f3dc398dde13aedb567228ca4c0dbde66467b593c590e75049d589f485ce49e6"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/CredentialProcessRestartTest.kt": {
+      "gitBlob": "cf4e950364eb62db0027d66899187bca83656ba6",
+      "sha256": "5d3f650c1f31b962ee05b66e68ee029b2d476913bbd4317b8726d15b0fbec726"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/EncryptionWrapperAliasIsolationTest.kt": {
+      "gitBlob": "b8150c2df5e4ca351c9060cc3b99d7ba2f366937",
+      "sha256": "17070466e54bc5784126c18d6d3dc2c666654ae5b0cb094b93775768197b00d4"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/LocalProfileLifecycleTest.kt": {
+      "gitBlob": "8768dd7727c12f611f1750825d269fc01985325d",
+      "sha256": "d7f666b75c9062c7930809bc4825fd25fc0debcc07ffa43f1cbd8a7b1c82a660"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/crypto/WalletRecoveryPreferenceMigrationTest.kt": {
+      "gitBlob": "b05fcee58083994a9114c53d327144c0a4d41162",
+      "sha256": "643dde38acbf016a489eea6bc3ff0e876258807958b102ed01170c8fe2e6b2cf"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/repository/Fido2SettingsRepositoryTest.kt": {
+      "gitBlob": "a02836992dfe9aa62e840871d31638e1dca18d38",
+      "sha256": "65e599dfa0cfc3a76e9c734e1cc6c5da5b3b1eacce1ec7e1a667116242387623"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportDisconnectDeviceTest.kt": {
+      "gitBlob": "8f9047fb575b023877d0e798be569a63511fc563",
+      "sha256": "b0bc21f0b144d4cb253950e3f6de39b9adfa8c51b355e04748a2f7f4437ef7d0"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleAdvertiserDiscoveryDeviceTest.kt": {
+      "gitBlob": "3a1dbc54f1e1d1fbc67061435b17136ada1eeaa3",
+      "sha256": "fe8c163f9497bc3529abeb8eddc63cf50d8181346d89c6abea5175a21eb50e77"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBlePhysicalCorpusClientDeviceTest.kt": {
+      "gitBlob": "16d5895fe16ecfed3e81caffab967d795107f2a9",
+      "sha256": "93d1e45e13700ebeb11b251421b745312d8f439355fa4986b0b7965a0f7487c5"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleReconnectStressDeviceTest.kt": {
+      "gitBlob": "c821ff372cab8b448fac69b6100807a8914a2e9a",
+      "sha256": "37fde767542fd4cd082881c3c64d855fd9fc2a797bda129cd5a4b5b4eed1b605"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleSecurityDeviceTest.kt": {
+      "gitBlob": "5c9d9c8be03f3712b6556572e07012a104abd531",
+      "sha256": "b1f57a1827deb7d5c9232da61310f84bafa8da854daca8bed26f7a44ab4f1652"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/NordicBleLegacyAdvertisingDeviceTest.kt": {
+      "gitBlob": "b9d5ab87e5f34f1993a6e12df4a517d257b5b0ed",
+      "sha256": "d8a359ec9fc286b5d79393f68ff507fe3476a96d6adaf873910d6b86d06d7348"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceDeviceTest.kt": {
+      "gitBlob": "1f0cd0d725c43434c38390fcd87a18b115edcdad",
+      "sha256": "8f72d2f3128b9a7acb317e133dbc9b3432f7343375471b4fd76347e63be1857d"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/performance/AndroidMeasurementReportTest.kt": {
+      "gitBlob": "55a097c244abb85f630813cdeb35d0d6e758b222",
+      "sha256": "841d18e7cbdd9bf107a442827bef3e4477cd99679b3c4d26dba06efc68c80299"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/performance/AndroidSimulatedLatencyAssessmentTest.kt": {
+      "gitBlob": "487b473f8e0c648b50ae442961a97d3f574308ea",
+      "sha256": "474ca37ece32b67b613228482e0c8a479fdf5f372077836cab9e862769726c3d"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/performance/AndroidTimingAssessmentTest.kt": {
+      "gitBlob": "a247550a78562be2c2409aa8c8c36ff4c2cb3d7e",
+      "sha256": "bfb31f493c36524e27a33371918659ef12d97a783dc4ee08d36c585e8fc56593"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/performance/MonotonicMeasurement.kt": {
+      "gitBlob": "a5dcccd169a1994b01f1b264054343dbb47db22c",
+      "sha256": "4d04e12b444062d790f36f8d8c7fbf0bf71100d8e648ac825867254cffd09ff0"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/AuthenticatorDashboardComponentsTest.kt": {
+      "gitBlob": "9cb40c520ab0dc47dee50ad6426eceb2becfe3bc",
+      "sha256": "0464fc99652092c6241d9958af47d8deb6b7c7058460efb8070b3400c22716e1"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/DevelopmentToolsScreenTest.kt": {
+      "gitBlob": "cfc2cb388edd3dffb32e8f6888f0232ec6cdb5ff",
+      "sha256": "e32a5b262c42bea7ec865db0b24367448227d01c838ce2b839273555a99ae919"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/EditPairedDeviceScreenLifecycleTest.kt": {
+      "gitBlob": "1de56241d08874d7168f3910a8745c2b39d564f6",
+      "sha256": "dfadb0f56fd5f0f5b4e80c59f92326ec6a036fc467492c17bc70d872df5c203d"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/LifecycleClearedStateTest.kt": {
+      "gitBlob": "1df03e067c875e2c010e147759227756a0bc0501",
+      "sha256": "d00e8540be3f54e4ce3320cfe87f18d6a1b54a826473d493d5c11cf58e32633e"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/PairedDevicesSectionLifecycleTest.kt": {
+      "gitBlob": "f8eab08f108a6d60e8661dfaf482c19bcea8d56f",
+      "sha256": "5f8d480577bddd17a40d3910d36288b0de3d33d0f96e5abae31f833fdacf5bca"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/presentation/ui/TransportSettingsDuringCeremonyTest.kt": {
+      "gitBlob": "32765407a719ec0f31c41bd7fb2145f759e18c47",
+      "sha256": "da97180bccde5564917bc6f6bbaa7dfbc0b228ca27fda1c8ab24450eee36bf59"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/service/Fido2AuthNotificationPrivacyDeviceTest.kt": {
+      "gitBlob": "fa6a349e06dab4ad8337876404e69a648c3fb22c",
+      "sha256": "08e55545df625c3a6675d471db7ae1044a58c490f36d69dcac0dabd7b54cfc1b"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/service/FidoBleLifecycleDeviceTest.kt": {
+      "gitBlob": "6bc1bd796edae74dd0ede55d6fd2356f9f6a8459",
+      "sha256": "d0b2fb74bb717d498b1116d8789ebb89bc79862f6cf60e8cdf1cd09c43f34bd0"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/test/Fido2DeviceTestApplication.kt": {
+      "gitBlob": "f07207924b9070ec07aa68a43d65004c8986a8aa",
+      "sha256": "9b9c45a647249cdfe389374ff48f4a3d089928f1cb4842d020b9cbafd1f3729d"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/util/performance/EmpiricalCalibrationDeviceTest.kt": {
+      "gitBlob": "0aa1acefcaf5fcbdd3fe9f0afb65609a1b6119dd",
+      "sha256": "e2dca6f37a3055cdd0ec24a2256cc346c2a63b0051d1b75c9239e74f1b740acd"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/util/performance/FilteredMeasurementPilotDeviceTest.kt": {
+      "gitBlob": "b76da5ae3634bfb5e71a033f3867cef3197bfb24",
+      "sha256": "0e59b3293b85197b0cef3aad913af386b92bb74287042b0a5c78d6e02911efff"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/util/performance/LowerOverheadControlExplorationDeviceTest.kt": {
+      "gitBlob": "dc144ee0116f0cb10751b3de360a79c97949b333",
+      "sha256": "4a2e6148736a4b2e1768602f03915b4577b4f52e0a398dcb6817c59767d148b4"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/util/performance/PerformanceTraceDeviceTest.kt": {
+      "gitBlob": "769c2b6fa6984d9aae0a1c5d2e98f6768b23522e",
+      "sha256": "1a0bf8a1b82008f7975679db0a386781494ee761898f745fa7f450c23d914a79"
+    },
+    "feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/util/performance/TraceOverheadExplorationDeviceTest.kt": {
+      "gitBlob": "8fd3462c8cf089b7775907ffde18470f05069f01",
+      "sha256": "68c6f15bdbe4fdf9be8bd737f14112d176c3368cc63f6f4966a0e84c1d3bda8d"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/bluetooth/BluetoothHidCallbackCoordinatorTest.kt": {
+      "gitBlob": "fa329c0b3125b596e7e29afeea202db0de775e58",
+      "sha256": "1ed690d91cedd9046e97ca3d3c635730e3520e0452676421c4e41ade6c415edb"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/bluetooth/BluetoothHidConfigProviderPrivacyTest.kt": {
+      "gitBlob": "9abd13e9c72fcd3eac1b6ded0486bac7d2c41151",
+      "sha256": "74929fa58e3236f5dc3bc4a9e5386c58161a5656ede3db5f5315ac36bdb9a010"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/bluetooth/BluetoothHidDeviceWrapperIncomingReportTest.kt": {
+      "gitBlob": "b50f5642ad5d67f982201fed3135b863cbb6ad27",
+      "sha256": "a04150aa37b3c213f765bac1614f19fe1c216549c50380a2028cbb9d83a3764c"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/bluetooth/BluetoothHidDeviceWrapperPermissionFailureTest.kt": {
+      "gitBlob": "02126defe90de9347ffed85c2c0bd4f8db012582",
+      "sha256": "a5e35b62b2d10884158e0a48941aff77a9372020f533f1b92d8b8b67775de117"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/bluetooth/BluetoothHidReportSenderPrivacyTest.kt": {
+      "gitBlob": "bd679f8f03797568da9b0cb1c761ecf16c0ea040",
+      "sha256": "aa71f50cb6295c11ac330b022131fcfe6625cbe20bcbae7d4d8f69174f50e94e"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/bluetooth/BluetoothHidWarmRegistrationStressTest.kt": {
+      "gitBlob": "4dadd29a406c6fe06ab040849a75a68302f65de4",
+      "sha256": "184a5a9a765b54e8dadede4ae2387eb0ac2bb6d83872b4bcdded86b71d3a2cef"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/bluetooth/HidReportParserTest.kt": {
+      "gitBlob": "31603a67b976ab2c50442a7e44d4bbc615f510f4",
+      "sha256": "f3da1c222fe14ee3659d6a71ba7d6cca3c93800e6dcaab217750773847335b42"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2AttestationStatementTest.kt": {
+      "gitBlob": "2972f479d92a816097653efb3ab71dcea241b1be",
+      "sha256": "a5abc36d431a181d6de77c3c90c14438e672f5a1ea01447532154181e18d881d"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2Fido21FlagsTest.kt": {
+      "gitBlob": "f2cc882c0320c556ea1505c7e8207e34d0f46088",
+      "sha256": "983060758ac4179f327f45f7f661bb2e92f4f0da7265c7d9f72a7f666c17c422"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2GetAssertionHandlerTest.kt": {
+      "gitBlob": "f9198f1dd7050a5ffde300c6c1ec4f6680e06711",
+      "sha256": "1c4b8d26e7d9d1994a6bcfe3b69b5d2dd7b658d085ea3f581b8cea7e8d535772"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2GetAssertionHeadlessTest.kt": {
+      "gitBlob": "6d317f1efc38b40870366b2ec6fa376c9a3ad0c8",
+      "sha256": "d3307902d14a505254233c6a8bf629b449146d4d9f1810c89f9a045fdb632e09"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2GetAssertionLockTest.kt": {
+      "gitBlob": "c635c38e83d15bebc971381ebf5ee8fb41b31177",
+      "sha256": "a18e5e010125e1aea380d7af92f8638618ce095e93f17a664f44c8b27be5ef40"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2GetAssertionMalformedSelectorTest.kt": {
+      "gitBlob": "39b8f4aabb8b04a6d6bef9a6d3446d5cf4599ba0",
+      "sha256": "88219a9478d8d53459544768f078e1f48d99254fd5cab486bdc9aee73b17044c"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2MakeCredentialHandlerAlgorithmTest.kt": {
+      "gitBlob": "1760087a0829d24da531c2eea36156a93f91cd75",
+      "sha256": "2782763981f3ce2cad6ff8ff2d9bc410d65b4b230b2ae7a94c29ab95b235797b"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2MakeCredentialHandlerValidationTest.kt": {
+      "gitBlob": "8334583568b94956ba4f6d88fc09b958e3fd20eb",
+      "sha256": "665e7b1c0d8f6db4427b733b5bae5939a1ae93571760830e4e15e277b644903f"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2MakeCredentialPrfInputTest.kt": {
+      "gitBlob": "12d83a1771b5464e55086b01d936c44ad6d148f6",
+      "sha256": "527ad710b550ef60f531eadbab6e509f4fd70d55eff30024a4d8f2fc72745ec2"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2ProtocolTest.kt": {
+      "gitBlob": "44af041dac7178ad6728640292837089cdc4aebc",
+      "sha256": "6330c7804be1e523112c61ff666182ce9186b2a19405438da86e0eca01057e9e"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2TimeoutPropagationTest.kt": {
+      "gitBlob": "39b1fc6379fb15842ca9469362634fcd12d9f6e6",
+      "sha256": "549fab741eb7d2652afa4d774a03aea8e33fe1cb2af0a2ecaf9bfd2e73111a0e"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/Ctap2WindowsCompatibilityTest.kt": {
+      "gitBlob": "cdfc87b8302d5cb91480ebc4904d568bd674b4fa",
+      "sha256": "1e65895d11ad95f3902d2d74b8030a8d29317674cad3d6bc0638d79db553dfce"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/ctap2/PrfExtensionValueObjectTest.kt": {
+      "gitBlob": "371b643a4654f88290aae6be5f245bf12286a954",
+      "sha256": "075a26b4f9f155269bea90f0597580c7092ad783221309ee2af8c10fe9af7f4d"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/AssertionExtensionOutputProviderTest.kt": {
+      "gitBlob": "9fe49e2b6b56d7022f1a80c1fc4815d1f0711994",
+      "sha256": "7cbe6779b458539c55c8fb8cb6599ac5b75efb9638f0429594bf7a6c7d0974e9"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/CborCodecTest.kt": {
+      "gitBlob": "108303cc08ea64a0ff1cf7695a1414d06718fd12",
+      "sha256": "3b12a7fabd811478add00f2269f4ee9eee02d79b72babcd171bb762090e9de24"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/CredentialBoundHmacDeriverZeroingTest.kt": {
+      "gitBlob": "1670650ecde848ee467c11eb4b11e8f7e042ae3d",
+      "sha256": "a168c6174daa1f72659c430dce190f47e6411ef36d93775e365ab0aee24f9079"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/CryptoOperationsTest.kt": {
+      "gitBlob": "578319efccf05295451f491b80f910ed802b6b64",
+      "sha256": "600fc641eeeaac73f69b4e199889bc836dd15e8d5e6c08142ee07dfa2e1c3b6e"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/CryptoUtilsTest.kt": {
+      "gitBlob": "8146a6ab0a7770d1a0bc592b3c818f3c8563c4fb",
+      "sha256": "b87f3cd0005ba66233343ead4dde6deebe1c51a7b9cea420e7cdc943a67d070f"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/Fido2CryptoServiceTest.kt": {
+      "gitBlob": "38f847b2fad54d56a41c1afe472805fd3fcbc1b4",
+      "sha256": "545819327c969e6cb44e31ff7417be479912ff6ec84b61debadcab16d95050c3"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/HdkKeyPairCopyOwnershipTest.kt": {
+      "gitBlob": "8b8862dbe1ab70dd83d8963494515bc655f2ab65",
+      "sha256": "b48618874860ab104e497bcabbb55f6752af74ffa470ac12a3fc28309e1c5a56"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/MasterSeedProviderContractTest.kt": {
+      "gitBlob": "3206344145cde2b1e3af4d088553ace604eecfb3",
+      "sha256": "eff80cf5d493d569780ba7cd4a78516892e615bfccc2e873f3d3805225259740"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PostQuantumCryptoTest.kt": {
+      "gitBlob": "f0bfff48d00d1b1001208fd7bef39cc401e03932",
+      "sha256": "5caee30101fd9a27ed8e1e5bd15de444088e1d5d74cb05d7f96e3382313fa2f8"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PqcSigningTest.kt": {
+      "gitBlob": "a73b5b3e24331619fb765e0d4d3f729440789055",
+      "sha256": "80d7de4f08468ccce9242d79f8ec4806dc4e351c5116ae52a050347f17abb45d"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PrfKeyDerivationTest.kt": {
+      "gitBlob": "cece75ceb19e4ed98e6bd65ffc7744bf4f3c1e56",
+      "sha256": "66cca4fa8aeb6e4ced8897b0c805c0f3c277a95e7d06e0eda22340d5c16449f9"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PrfKeyDerivationZeroingTest.kt": {
+      "gitBlob": "6345687730a7f3d45d129dc3db8217b7dd9a1219",
+      "sha256": "3c5f532e7a13c96bd9d9142f375c258a8b2dec3993606cd47ac3b7d538be0467"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/PublicKeyDecoderTest.kt": {
+      "gitBlob": "0904dc9ec368b781083f5d313c5c360195ae5f2b",
+      "sha256": "9de44d3f00e89baef4df453689b6b59f4d36b948f3655e7944c4746ba111f032"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProviderTest.kt": {
+      "gitBlob": "6b99f0bbbf24b3eaf75f9095fdfab61600a57dce",
+      "sha256": "e7bdff9420eb1d71f22fe1ce2c8a3a3734e09ff6c3abb61a9a859f522b09a175"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/dao/PasskeyCredentialDaoTest.kt": {
+      "gitBlob": "362aed91ec841b9b50a0052ed8301784391cce16",
+      "sha256": "c41e467adc4d0f2cdcb4b70efa0d89ec0b4ccf47e9e3519deaa45d288c15afd1"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/dao/RelyingPartyConsentOwnershipTest.kt": {
+      "gitBlob": "f0eece4729d15c3f785efb6d971565417ddb9f0c",
+      "sha256": "c5f678e94a0b6aa3b770d2cc44a6f06e1dc048fa0570a1cc59a058b37d055616"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/dao/SearchableMetadataDaoTest.kt": {
+      "gitBlob": "7d25a82899a50dde5cdc3d5ed6688a0c0d794f08",
+      "sha256": "cb624134c71114885c48da45939395ff914eb07c1e7068c0800acc6a517e3476"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/database/CredentialAuditSchemaTest.kt": {
+      "gitBlob": "129ccecadfb958361b9847b90fe3b7d73d38986d",
+      "sha256": "a8345e751c97093ba7a825fe37bce3f898304833aae7f747e86b2bdd2697932e"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/database/DatabaseSchemaTest.kt": {
+      "gitBlob": "e244a8528ae3796f68c06cc4bbaa343091b44608",
+      "sha256": "20d003a77de9e8664d31226fa7b9c08a509b1f6f434ba5baffa912fd9165ecf7"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/database/Fido2DatabaseCredentialMigrationTest.kt": {
+      "gitBlob": "98f24de149edbe6ad9b5449a231f0c31b223486f",
+      "sha256": "9a90bf30fee91afec149e6d774c60b0f8d36601eae2683ccc3e713529d4389f4"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/database/RelyingPartyTimestampInvariantTest.kt": {
+      "gitBlob": "f2ab5ef36d8ee97d62d383466acc3d9d024b9909",
+      "sha256": "563f789352d87ca7892b6db4db36b8a8cd3c739130bdf66787a896efe073b193"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/database/SearchableMetadataMigrationTest.kt": {
+      "gitBlob": "7759bef13a58708dc943234cfba7f423e124e2dd",
+      "sha256": "feefde6da0af2c603e3b919b9c7780a80cf8823bcb88c75d8a869612970c3df5"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/database/SensitiveSqlDelightQueriesTest.kt": {
+      "gitBlob": "851e598536f3b857df6c0a0586a458f4f4c77a9b",
+      "sha256": "f66f56ec0d6bf13745565da5a2b39181abe96f47d59f05a197e5aea1523d61b7"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyAggregateServiceImplTest.kt": {
+      "gitBlob": "fcb9c254414340dc204aa28d32b6c88c0a44f8ad",
+      "sha256": "6b87fbc862739ebc00f1772a6bc43f4fef140e00f36be0d333c6fb219263e9aa"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyAggregateServiceLifecycleTest.kt": {
+      "gitBlob": "dba638268edbb7b2661b2f9acd01ff20b2e33fbb",
+      "sha256": "d57c86c38e249b2406205e0858bb9058e99795a377131e1c02569fd5f4582676"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyAggregateSnapshotValidationTest.kt": {
+      "gitBlob": "1c9d4b2513a6fc3a75986d238d3e2a4f104e4c09",
+      "sha256": "df8901e9ba210870ed039b3365cde1f9ae68eb17c81c80edb2b0db08b9693eb1"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventReplayOwnershipTest.kt": {
+      "gitBlob": "37fe91fea3ca59b69cb8eea5befc5b1486a0627e",
+      "sha256": "a70efc63e70c665edb2908b3f8b3b52d730c4a85ac54b726d8a7df536d2040e6"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventStorageOwnershipTest.kt": {
+      "gitBlob": "7fb4686d92b27c3060f4fbb14908b87b0eacbef9",
+      "sha256": "9d324c1799d4358cdb458e80460d1e5dd51a5b6c1da3300d2b87ab53491eb705"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyStateCopyOwnershipTest.kt": {
+      "gitBlob": "1a9bb3405b66ca8bd1ba529e56baf5b98bd54d43",
+      "sha256": "dbe4d6627959f33280b9c31cffbfcd212f3f34327cf2c4736552813371b2f497"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/mapper/AuditTimestampMappingTest.kt": {
+      "gitBlob": "cb0d71517392c6d81efee18bde9f07bbcab2953e",
+      "sha256": "9cd6503afd12d99379e2aae8623ec2758228edbccbcbab8028833763ee92b591"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/mapper/EntityMappersTest.kt": {
+      "gitBlob": "4bec7add0811f4b93c6f443d29e56b5ff1335e2b",
+      "sha256": "b575bb62c072a65ebea65ef346f8eac2bb644798f2393fa64e7753374dff1f92"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryConsentFlowOwnershipTest.kt": {
+      "gitBlob": "f5841a9ef2feb12c66a4d64eed23859b0f448bd0",
+      "sha256": "b4008b6042e7837cd43ecaf22ec182c23f9cdb5b95dec780502df7a6d728bc83"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryDestructiveBatchTest.kt": {
+      "gitBlob": "52e9704ceb37df9ba5ed06e9173ffba7399edc17",
+      "sha256": "02b600d1890414d79c9bb4d88d787147e1874e5d85381e7e2dd9f0c65fd41418"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImplTest.kt": {
+      "gitBlob": "a49eb905ee0747e4a2377defe9327ef8785159cf",
+      "sha256": "fdf2799edd4bc3df587afe30c21398f9127abacf5824c36b1eb71e8982e86eab"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/CredentialRepositorySearchableMetadataTest.kt": {
+      "gitBlob": "91f20590854c8b618e5d4f6564e09346f82e8d2f",
+      "sha256": "adf40ceeaa60e238e72e3c96b2f8a25f59a7d3d44fd43c09301cfb92a7e938ef"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/PairedDeviceRepositoryPrivacyTest.kt": {
+      "gitBlob": "62151ed1c94a028c86c00fe9b2b6d8ff7d65c9d7",
+      "sha256": "95e255de0be95f9a24f106560d369eb64f4bd0809dd91d7c7c78d9953f15168d"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/RelyingPartyRepositoryFlowOwnershipTest.kt": {
+      "gitBlob": "756d2bbd889a53e974ceec8ccf15da1b17e84128",
+      "sha256": "5786d0f757481ade5c144115cda6c558e7be9ddd3e6b8b912ad710d97bdbc255"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/repository/TransportPreferenceRepositoryTest.kt": {
+      "gitBlob": "4772cd9ab9b0df8d5a832afab876c3f91df15106",
+      "sha256": "1bf9288c724f4cc469066e58882c3efdc656ae8824ad8074397ff5f408569c66"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/service/CredentialMetadataProtectionServiceOwnershipTest.kt": {
+      "gitBlob": "1683cb5cec2a96e78b8ddc615ca47567b8bf2fc0",
+      "sha256": "7d1ea5f87672aa8ff1fc20dcfcf00bb77ee1bdb30593238f2b45aaf6b3fec9df"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/AndroidFidoBleGattServerHostPrivacyTest.kt": {
+      "gitBlob": "2fc3c6e909fa3f05531bcc6d9d7a496a91d2499f",
+      "sha256": "3afe9496ba6040e1351d6ad7d79af98bcb7553ee2ae77fecc328c80051302961"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BleNotificationWriterTest.kt": {
+      "gitBlob": "ba160f168ee2625e9f8bf59cd7076ba961e4ad32",
+      "sha256": "a37c5b7b8d6c07b8bf91af953b875d9622474fbaeafe57740ecdc11865be611d"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BleSessionOwnerTest.kt": {
+      "gitBlob": "ed89f74e00252035ed837009d864a732dcb98dbc",
+      "sha256": "f105d34d2c61777a360723c128d93af2d8a4876c7f2c1d51b17cf85aebf319f3"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportLifecycleTest.kt": {
+      "gitBlob": "46e70adc1eb694de58285136e4b2c04b8ee12581",
+      "sha256": "84f88d13d97f9aa74c9c50f6b5f5e5ec5a6675655b86e3fec46ef4c3e42fa153"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportSessionGenerationTest.kt": {
+      "gitBlob": "3a73359705514b7df52d042ec7b81fb2ee00ced7",
+      "sha256": "e7fd0748a4fde5869f2d71bd9bc375448eaeee2216550cafd2d1681267850c8e"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/CtapHidCommandDispatcherPrivacyTest.kt": {
+      "gitBlob": "021a36a8073994aa93ab4dcbee611bcd124eea50",
+      "sha256": "6404d451c3d296735bc9954065db107099f3e26352b636f76965a6f52aea24ff"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/CtapHidRequestOwnerTest.kt": {
+      "gitBlob": "7e0fad51ab6bc89cfda55f6793e4d4441c03e933",
+      "sha256": "63d2260ea96257043c107c239a45c4582065ba339a326c743eded17391d9417f"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/FidoBleAssertionTest.kt": {
+      "gitBlob": "7a8f4f5a822d8bcc9f27dcf9e2a12e679055a237",
+      "sha256": "8916093ab5e4678a3f23e8fb739b75ef468c66908f6299a1e7b24d613a4366a4"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/FidoBleCancellationTest.kt": {
+      "gitBlob": "94026fef65f074c2b4ed04e11efc5a5d9e4d0829",
+      "sha256": "91721fa16e3568bb6a2fdba06ebfa191d5e6ca460f4ca24be62924097b990851"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/FidoBleFramingTest.kt": {
+      "gitBlob": "57874141b20385b165ab1461abf56fc4b22e8e32",
+      "sha256": "810c831be67be8f7906241b78306a7629f961089537c65610c58332080701252"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/FidoBleGattContractTest.kt": {
+      "gitBlob": "60e1caeec84676bc038fdeacec28048e36acc6c0",
+      "sha256": "3ce541c142a2d88f8b87802464e42d9555e3f2d31eaf6421157479af0b4e0633"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/FidoBleLifecycleTest.kt": {
+      "gitBlob": "cdf54db8e1876cbba09bc76dcda66f419f47684e",
+      "sha256": "4c823c3dd0d848f99c23852b7dff72ca5adddfa32a41cf62a63b623c5cdb109e"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/FidoBleRecoveryTest.kt": {
+      "gitBlob": "2fac3a218e2d024d9859b3936741478dc4014317",
+      "sha256": "3b41dae5a23185756f6c299ff3e4df03e501043200ebf7dfa4a81d4687e02bbc"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/HidReportSenderTest.kt": {
+      "gitBlob": "b609c1449ebf23ead69a967993e053144a68cf95",
+      "sha256": "c110548b4895f5cc03d433fc270dccc1fbb5d0db067a250327f2b178159325a9"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/NeutralTransportContractTest.kt": {
+      "gitBlob": "37a4737a893073f6cf86529e44093d988cf23fce",
+      "sha256": "29bedf5ffdf576d5561ba15c16c7e232eebbb113282db604c3658efbf50f4cff"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/NordicBleAdvertiserControllerTest.kt": {
+      "gitBlob": "5e2b97b34a329d26fd5af67c7065214f09628879",
+      "sha256": "57d9d7308d09ee57a15474f903a72d3bfb05dd1f65389f89cb9395141d75ef47"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/ProcessTransportSelectionRecoveryTest.kt": {
+      "gitBlob": "0d91117b9bcfe60d2bc48f44387c3cf8c37e40d9",
+      "sha256": "2566d8f32e4c3c8672e86639db92e5598e6e420c5a6a7362dec05433696421a8"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/ProcessTransportSelectionTest.kt": {
+      "gitBlob": "46340dfcff17a2e75b90d40cf8b5629a7bdaa70e",
+      "sha256": "e96d7586777fdc273405952e741e4d23de41917c12ed4e8120b8d8a99626b069"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/RawCtapOperationTest.kt": {
+      "gitBlob": "a86cf3efb1e09e82fcbc3cee707bf1abceced6cc",
+      "sha256": "237965158449be6b8ca3c8f7205aa592ceed5d0feeadc52993c3f3418899c450"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/data/transport/TransportSelectionCeremonyTest.kt": {
+      "gitBlob": "1182189f4e7e9b173d408cfcd4961d4d63a6ac7c",
+      "sha256": "efc356c0823fd5a6e67f6ac628bd3e7ecc7f62c59a4c62f405a3d371d529a35b"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/coordinator/PairedDeviceEventCoordinatorTest.kt": {
+      "gitBlob": "f728f7e46e61849593bed9fcc49c1bcc5c81bc80",
+      "sha256": "59c00b78b3f75c80175cd79c6ad0ecf66aca0b12b6e48ad71737e2f7c3b9a9f9"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/exception/Fido2ExceptionPrivacyTest.kt": {
+      "gitBlob": "23737e5b6f4426322aa943dae2a32ceca19bcf81",
+      "sha256": "4126fdeedc7bb9b523c34bca1480198c5876cb337142301b0e0b9efec0f8d49d"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/AttestationObjectTest.kt": {
+      "gitBlob": "b3f7753037b6eeb91208cbfc27981d92f5f42965",
+      "sha256": "c367e23fbbe92008bc69541de2bc10fd8f7ecd99243f96796b9ad3f4b517b22f"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/AttestationStatementTest.kt": {
+      "gitBlob": "469f84199110fb7e8dbcc6f56d2053bb6f927ccc",
+      "sha256": "48ad27638d9ddf91a24dc6ceb494df16409c96241b012c8c69af469fa1d57d5f"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/AuthenticatorSelectionCriteriaSecurityTest.kt": {
+      "gitBlob": "952942306efc800afcbccdd8c8facebe8370981b",
+      "sha256": "e8daa2531f00aa54ec79358ead73849ceb0076420dd55f1772f5522e59c405c2"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/Fido2DomainModelsTest.kt": {
+      "gitBlob": "988882031a8bc0fef27e15eaca902fcfcba24cab",
+      "sha256": "95972f21f336d8e75d33a76ab62deefcd836099ab26ac9a27e3892e7fe24f91f"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/GetAssertionOptionsTest.kt": {
+      "gitBlob": "c2572f56a66f5a912ee67290df6cfa492c1ceacc",
+      "sha256": "90c96b0e2f7522e65a58973a4232c778883c84d312fd82ace1c98638c3a431da"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/MakeCredentialOptionsTest.kt": {
+      "gitBlob": "815eddef6d676683203358ea24ff01efdb6de603",
+      "sha256": "d9b4b639b087d031b32be4be7ba41ae83395b42bdd47d706b9bc78129750e535"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/PasskeyCredentialCopyOwnershipTest.kt": {
+      "gitBlob": "d0495e8080d069ea2ec8490c59dfe433215efffa",
+      "sha256": "9a5c8b985f1ba1f834b7dd5b3c86b751bb861371947c3815820446e64b117adf"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/PasskeyCredentialTest.kt": {
+      "gitBlob": "56ed76e35bee7856f70a68925679ed0a5263630d",
+      "sha256": "4a9527e5acee1972cead6ffbfdbb6f7f10fb560cdad3b3061192985cc03b04f7"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/PrfExtensionInputTest.kt": {
+      "gitBlob": "04a6e8e55624f58d073e028f8517f36145774229",
+      "sha256": "ce77adc3bb4404ce34e2f328fc5bc69a200bf8d76c6bc8df5f8b469cb36a2179"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/PublicKeyCredentialParametersTest.kt": {
+      "gitBlob": "fb75fadb932cc51ff83d2113da1bbb624c5de980",
+      "sha256": "c859f8414f429e5088f5284b98f2b8a704dc28351dd6f3b7d13bf875c1ce7492"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/RelyingPartyTest.kt": {
+      "gitBlob": "5fbe1d13c506ad3218056d5f2dd4ec7a187e2bcf",
+      "sha256": "4593bf47ee79719e8cffea6e2336d64ddf1e98f05fd3af228620b7b2d9992005"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/RequestEntityOwnershipFailureTest.kt": {
+      "gitBlob": "753504044b71820f70d2808c5e376966b90236bd",
+      "sha256": "7a33fb13805a0f030e65c1143ca9c54b54edc760c4041e2f643097064f329bd0"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/SensitiveCredentialTextTest.kt": {
+      "gitBlob": "3edb1bcd94a0e8ca9f4b7d53aa6c6c42b2b0d3b5",
+      "sha256": "9e389ffa5add27084205f49534726d583b9870c47d93e8a427e1aaac7b6c8b2c"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/model/UserConsentRecordTest.kt": {
+      "gitBlob": "9da62ad440e03a12fe15f6c24c59074662d97ee1",
+      "sha256": "cd1727e06a3db37514dcd615256fe0af88770c92c6f5bfccef85b4828a97458c"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/AuthenticatorInfoProviderTest.kt": {
+      "gitBlob": "40580073006a6a2cbd3b91952db1c3656431d67e",
+      "sha256": "94b4e5cf08857b4b3b1f4cfec9a6afc1662f4665e37258870921272e4cfcb238"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/UserVerificationUnusedResultApiTest.kt": {
+      "gitBlob": "191db7f433caed95618cc0a734bd7c6df8c07c92",
+      "sha256": "3329a90beb23c599308d91f572669cc1c9e8498577aeeb1c678defef61d15722"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceCacheTest.kt": {
+      "gitBlob": "dac9c8ef15a05839d37a7955cdda3bba36d8080d",
+      "sha256": "ccaff9a0fd4eb9d537bdf2a4a66edb70a0c8a8822cc81a1580483c7a574dd9a5"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/DeleteAllCredentialsUseCaseTest.kt": {
+      "gitBlob": "f54b67a3643ed9c8e1000c5f861569208a260fdb",
+      "sha256": "a77a60c26383b07981d1e64c1608774c3bc872f7ef5b7286591c6ee8fd0fc818"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/DeleteCredentialUseCaseTest.kt": {
+      "gitBlob": "66f4501961d74509de39afbe02ae02aed6423d60",
+      "sha256": "3c35b18752b654ee9ac24fcaa2978e1647c3ca99da1fbc710a0963f240fedf5a"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/GetAllCredentialsUseCaseTest.kt": {
+      "gitBlob": "b697d7c55897d31df8583e7a9efe52141aa45cfa",
+      "sha256": "94d49fdacd840de027582ed92320f8fc5e7d8fc971dde9dc3c322657a7c432d8"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/GetAssertionCandidateOwnershipTest.kt": {
+      "gitBlob": "480572ef54ecf6338cb9ceadc547d2013f277f5b",
+      "sha256": "4cf9c99e4568b742b2508a64fab49caacbcfbd55bce9cf0f67918051a2878dd3"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/GetAssertionCredentialMatchingTest.kt": {
+      "gitBlob": "78c69c6c1b08ffc15b75658c9d6de97e1911d012",
+      "sha256": "4756abab8590abf1e3601b1e8d5e614533300f6e3e73b07fc1d1fe60f07d8921"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/GetAssertionSignedAuthenticatorDataTest.kt": {
+      "gitBlob": "39f67590fb26083c462a403daaba878533e6ee7f",
+      "sha256": "400c730f49e5843c2ecaffdd1901e91a71577869e088a79d96d7f9c8a73476b7"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/GetAssertionUseCaseTest.kt": {
+      "gitBlob": "90c441c503efedbb6892dfc0c9165bcc0ca956c9",
+      "sha256": "9148fa038283560ece67876d7b1d9a9746ab1ea86ce5e398a78f6f9cbfedc407"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCaseTest.kt": {
+      "gitBlob": "44dbe9a95cd0716546402f60687a8d51da5320c1",
+      "sha256": "60d47940c75b6587d22c60b381a6896a6a912dc22783d5dfa4c6d4fdf34392a4"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/RegisterCredentialUseCaseTest.kt": {
+      "gitBlob": "236ea47a8cd81ee738f1f958ebce79bc8771d2c0",
+      "sha256": "a2ca3a39bf182b351aa941ab87fbd4a18d0a6c13805f3e34e18d6dc4d2f20018"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/ResetAuthenticatorUseCaseTest.kt": {
+      "gitBlob": "d64c0c41dabac11a34023f6125f50b980621d8c7",
+      "sha256": "ba28b93f506203fa4d4cdc3ef6d261a5c7f8f9412eefdfe5e2e7c6818e3b376f"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/usecase/SelectCredentialUseCaseTest.kt": {
+      "gitBlob": "a9cf576b7b66805fdc191be7364ed9bf15eb652c",
+      "sha256": "455a521ab35f6eb8a9bc853eba4b2937986928f97fef117e35e6d30dfcffc045"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/domain/util/CredentialIdComparisonTest.kt": {
+      "gitBlob": "3389008a2bd023f56c5354f8d80402bb3a58cbb3",
+      "sha256": "79a689f73a7ea38d8ae65e506a7b87d2bf957e703a8896b4758a7f0747221813"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationConsentStateOwnershipTest.kt": {
+      "gitBlob": "ce0be322f46ef16840cbfa2fb57aaf29b5bf29e2",
+      "sha256": "05f90ad928b083de862d4984413fb71afa69c211a4d8c0d78059ef01658e2f70"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/AuthenticationIntegrationTest.kt": {
+      "gitBlob": "6bef0fbca3dde44d352a403c5cfa8785635760b3",
+      "sha256": "7c05d0a6f8e3135e17db57bcc3e40ecfc1521ff574daaa5e77d1bf450f94246a"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/Fido2StressTest.kt": {
+      "gitBlob": "16e89ac6520325e5520aae6fd61f68075872a580",
+      "sha256": "230a065a2d607e31c8f41792680becccece3650937a752f4123e51b82e3c8257"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/ManagementIntegrationTest.kt": {
+      "gitBlob": "54e0af9d9aaff481bbe1864964fa431eb90c6489",
+      "sha256": "019d091a2050dbaf88c404e9c6025f9967406f7fdf9b2f313a4f383bea3f039c"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/MultiAlgorithmIntegrationTest.kt": {
+      "gitBlob": "ad87e201a0a0504f9607de8582d08a97d81e1fad",
+      "sha256": "220a47893c070bcdde05cbf1ec753a757d2718354f15bf905c75e9cb633a7f4e"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/RegistrationAuthenticationDataIntegrationTest.kt": {
+      "gitBlob": "6a6c4c2847972bc87c9a3b99eeba7cb4ae2dac7d",
+      "sha256": "926f69ee08780926b04da5bf4646357304bbb78eaad9ea20280907345ee5734f"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/RegistrationOwnerIntegrationTest.kt": {
+      "gitBlob": "30ba9817a0b5cdcbac779e7a9e50b84f5e582450",
+      "sha256": "b45f6a8791def5ac2a4c380cc07e96508c9d73fe7b4610702575da11c451e989"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/RequiredRegistrationVerificationIntegrationTest.kt": {
+      "gitBlob": "ef614d1cbaed297614692648b641c8b5f0672984",
+      "sha256": "f39de9abcc92306d2431fab13e228b7267baa8e46ccbf6d303566f5f93af7623"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/integration/SearchableMetadataPerformanceTest.kt": {
+      "gitBlob": "ac715dea5927feb64f7fc7730d3c473b8d92d0fc",
+      "sha256": "a0e517e2db5dc034118cd36346a85acf1de01da6486c7296a206b2e895cb0c32"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/GetInfoResponseValidationTest.kt": {
+      "gitBlob": "3e1f847e1147915a77e3c07b1012c5e393e48706",
+      "sha256": "f07dde7edf51da32ededd39d35248c88506137f2853f93161aa316717e81696e"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/MeasurementReportTest.kt": {
+      "gitBlob": "bccd50f9e20ba0320d6dae7854655b8763577679",
+      "sha256": "e60f25770eac07d84ab246810853a902c75faadcf5657effcb0b9494559b9f83"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/MonotonicMeasurement.kt": {
+      "gitBlob": "30a66105b7caf7d735afc5c871450ebadbcd531d",
+      "sha256": "9b9f6857345f98034ccc47e3386ac91b34d11d1c8d16134f895819970cef1eac"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/SimulatedCeremonyTest.kt": {
+      "gitBlob": "079d773c6dd7c2249ebd1569a9b8928108575fc5",
+      "sha256": "69c9db62d2a45b048558ee389e673e052e3744f533f04cbc4edead613e8b3377"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/SimulatedLatencyAssessmentTest.kt": {
+      "gitBlob": "17935e49008a445e4dc4d1f5b47ef403dcf0f6e0",
+      "sha256": "ef92f3be61f080ef45c668f1036cd30dec1265c3489eea8c35a256aa22f07247"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/SimulatedRegistrationIntegrationTest.kt": {
+      "gitBlob": "44cd676f2636d6979eacb876607d06aa5dab1f4b",
+      "sha256": "ff5972f6197af983c8171e512cbf887e7a893163e02bab190f9808f5860b9cd2"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/SimulatedRelyingPartyTest.kt": {
+      "gitBlob": "51b6387149b870d11000e7f05036efd3b043c0b2",
+      "sha256": "34dd2852aeb2e0764711336081acf24c730e068159b60e37b11ff000b716176b"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/SimulatedUserVerificationTest.kt": {
+      "gitBlob": "41b3ae3ee6e1746e5758d2b96e6284a8fdb1c679",
+      "sha256": "0f36ce9716e2dc3bd1da1cdad86bcb57e91d09de51d0b517e16b7aa2ea30a74e"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/SimulatedWorkloadIntegrationTest.kt": {
+      "gitBlob": "77e0254a371bd526b2c1e7210a4520dff4a23890",
+      "sha256": "b2ede762a2fae3951a8530b0a81347ecd49f511f07612c42053cd91dfb19fcef"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/performance/TimingAssessmentTest.kt": {
+      "gitBlob": "a12d534d6d0bacf2a6fc9730e591b35311149372",
+      "sha256": "1c9bb14a7cd070aa63af12c6f8ed545f922cec06814c1f0d977ac1c6fabae9a7"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/error/Fido2ErrorHandlerTest.kt": {
+      "gitBlob": "bffe0ce7ef26a888889cff83b20f671901907d74",
+      "sha256": "7737ed6989dbbc910091cd61519f5696ecfdd1da362987d305662847aa32ac23"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModelTest.kt": {
+      "gitBlob": "20c0d807d6ebe698b66ee24bb6dd3d10c5aed93b",
+      "sha256": "4bd111a27882e4c7ef67d124db0b1a0d6d14a183f1a00ba3188317e02c8a78af"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/navigation/Fido2UiEventBusTest.kt": {
+      "gitBlob": "53d1301e038594408facce91d1c7999ec1d84661",
+      "sha256": "7487681d448b2cc73c28f84f3e7bc4ba7ac5de1504ab5148e133aad36b2cccd1"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/ui/DiagnosticEmissionPrivacyTest.kt": {
+      "gitBlob": "c5838bef9ac4773f268ed79e911e9d4f6e5bf249",
+      "sha256": "dad9a56f38c92221b924cbad38dd5235ee9724fee2734bae9279924f3804a37f"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/ui/MnemonicFrameLifecycleTest.kt": {
+      "gitBlob": "b1d9e7f3b9320f547d0e35c96b6ca4759a2a5e03",
+      "sha256": "93d79d6110b19f1bc5092f85d9ebb57dad7dfa1ff1b9522247b90dbfea88f00d"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/viewmodel/AuthenticationAssertionTransferCleanupTest.kt": {
+      "gitBlob": "15369681532185b223b2042c4f3487f49bd2d2ab",
+      "sha256": "52b792a22a69ceecf4b6aed458296dc1ac9910637dd540b7e5063285fef43e2c"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/viewmodel/DevToolsViewModelTest.kt": {
+      "gitBlob": "460392ec20d960fefec8493aeb4ea4c797499ec9",
+      "sha256": "750df093475a8cc18c92f72a4300cdb84474d476ed451c75df84e29797e50224"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/viewmodel/Fido2HomeViewModelTest.kt": {
+      "gitBlob": "5d63dd00cbedbe72161feb4b292b291c2b0cb8cb",
+      "sha256": "5a578c523ca31aa4b9db81b9f48aa38975613b6edcd71c4b0a90ba2ba8fdeffa"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/viewmodel/PairedDevicesViewModelOwnershipTest.kt": {
+      "gitBlob": "2c9301309b6c7813d1671cb6d7bbcc9f9f8f6321",
+      "sha256": "f9766c789944c87f3b91160f197227a7178bb57b0fbb380076cef930b25c7f0b"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/presentation/viewmodel/TransportSettingsViewModelTest.kt": {
+      "gitBlob": "5a9203af1ad8b59789bff76a832a1cbd4aabc00f",
+      "sha256": "6129c526025232a27eaa77cdc8db53f313b7209ca071f0c7f1ece713c5c6ca24"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/security/SecurityStorageIntegrityTest.kt": {
+      "gitBlob": "fb6913ff940ad119b79310b719d1b56a23b491f9",
+      "sha256": "f71d75978762288aa1b426caf8690997dcc3e8da08d4b70d5b09437490931646"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/service/Fido2TransportServiceForegroundPermissionTest.kt": {
+      "gitBlob": "3465197d033dec79bd6d1a23dbe516deff829e71",
+      "sha256": "d9b55e29409713b4146d5341d4bce35036d63b4997cbeb3d164619a64066952a"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/service/Fido2TransportServiceNotificationPrivacyTest.kt": {
+      "gitBlob": "9f6e2b387b7a6c1d1bf8b8549b4427092ecde7b7",
+      "sha256": "4785fea0059953a0adffda39ad2483845d19f2698e83886e4fe81c16f5ad68d3"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/CapturedDiagnostics.kt": {
+      "gitBlob": "cd58540d4d36dc7179e5158b9240dd6f39341405",
+      "sha256": "dc2ee59331f9d775ee1597f0316d89e6a7c77d2dcaa6bbb4a0a4c3cbdd943cb3"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/SensitiveCborCodecMock.kt": {
+      "gitBlob": "8f9f97b61f63b879d870392d92114268f5420618",
+      "sha256": "be1cd83d43eca66993ac99768694e0a750d15566f241651b5eb19d4ea99688a0"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/SensitiveCborCodecMockTest.kt": {
+      "gitBlob": "9b0b592b4861381db576a99e411fcbf3b2afa49c",
+      "sha256": "8f35d4f286282acb4ee012bbe999363066f3d7843a2251f77c26cd18982bc67a"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/testing/TestCredentialIds.kt": {
+      "gitBlob": "ee88bb00d4e43bb2a3f403e03ddc5174e5e66cf7",
+      "sha256": "df7f0ca76a99f75537456f7891a9eb8ee709d3da84a4e255fb02535d54801452"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/logging/LocalCrashReportingLogWriterTest.kt": {
+      "gitBlob": "bb5b18170c0da93f01ead8724164926e1b0e04f2",
+      "sha256": "19c839d71d5d8718c8ce249222e2b7dc1c768e3a811a49901864b8566ac88df9"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/logging/PlatformLockOwnershipTest.kt": {
+      "gitBlob": "172dcf16948f3aa963fe21a1ddc5ee32d8721b4c",
+      "sha256": "84287e5dce2dca3b99581f3fb80be66514383a42e3807096d4fb0ee2a40c7dbd"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/logging/PrivacyLogScrubberTest.kt": {
+      "gitBlob": "f56cbe54d988d3b65efdda8f287ebf231dfab897",
+      "sha256": "108c6cf53a5b89eedc805bbf9c91e4c27f2872dd0073478a3c3a53238977c548"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/performance/BaselineMeasurementsPrivacyTest.kt": {
+      "gitBlob": "37601cc9eefc0a2c348126610b89be7ea2484dda",
+      "sha256": "408c965f22e542294c0e345792217e6c1f4d17e4d39193d7558ff65bdb6979e6"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/performance/CoroutineTraceLifecycleTest.kt": {
+      "gitBlob": "4e16e161fd97551e98485e3f27ec08dd3ebc9c6f",
+      "sha256": "b9b7898baa783394db903d4d7e60ecc0d730ee71213a949209a206b95c26b529"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/performance/InternalOperationTimingTest.kt": {
+      "gitBlob": "bd5ce8ab026d3316548528485263933c0a359006",
+      "sha256": "2f82f8ffa170382c4114e8ee1b296adace867da1fe455e901359fad8b19eb73f"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/performance/LatencyProfilerUserWindowTest.kt": {
+      "gitBlob": "bd8d1a3379fb10efc5d0b0c195d534ac299d0446",
+      "sha256": "da0f237e7bdcae0107f40b9554ab7dbc629e7684a236b8e893f92b1a688d1a72"
+    },
+    "feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/performance/WarmUpHelperPrivacyTest.kt": {
+      "gitBlob": "f643fd370c0d331e0775339fb8b024790297e807",
+      "sha256": "e6d3d943788afb82c3a1428d4d816c52bffebb43c167d4ea35980476c03eac00"
+    },
+    "feature/fido2/src/androidHostTest/resources/hdk/mldsa65-cross-engine-v1.json": {
+      "gitBlob": "d55f330d340a8d8b3605458d87739a5e54335ef5",
+      "sha256": "0c9b0a202ac28f0253abacbeedcabcabd54fc264d907e0f3d89ccef8354ae044"
+    },
+    "feature/fido2/src/androidMain/AndroidManifest.xml": {
+      "gitBlob": "a249f401e6a3dc6c45e5a1d17ce68c596a0eac47",
+      "sha256": "22d70e8fcef939a42447aa02ae5d711beebcc3286e4c17f398de100c243ab474"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/Fido2Initializer.kt": {
+      "gitBlob": "8ddcaee468401aad0ba59f86cdae434fc50c3fc5",
+      "sha256": "8b352b6aaff0f3682e53336e8513b1b45de9e2810b6771a05335619c94e8c5db"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/TestDirection.kt": {
+      "gitBlob": "d16c74a013ccf1b84a9414d5569bf054dcc2b3c4",
+      "sha256": "da2e2409d66d64535d8c209fb6a0d66e2161577eb26e1c63707d4103331e3375"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothAdapterStateWaiter.kt": {
+      "gitBlob": "f418e7fb22574d1714ad6e4352c8ae07ef0700c7",
+      "sha256": "8bff2fc5eeb65ccd8a801714dc2c46a5bf427fc29af88a077802062cb179ba1a"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidCallbackCoordinator.kt": {
+      "gitBlob": "8d4bb5c4c524bb6240a14e340a700ec574fd6039",
+      "sha256": "0c72c0e9e6c8648daf5fece98d85208435c83664cce6e6e9544945a70bda91fc"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidConfig.kt": {
+      "gitBlob": "ae249c738e580be6b0fb345786679251e6604eb7",
+      "sha256": "1a67c6876011230359bccf5bbf293e6239a255515497908634cf00c9de04f9d5"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidConfigProvider.kt": {
+      "gitBlob": "5ee451001398429e9e38319d3a9f78321de3d2ff",
+      "sha256": "074c73cb958a5be7c3bfddf2f4b2a73c8912aa9d9706246b6057ba38c9fa4201"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidDeviceWrapper.kt": {
+      "gitBlob": "bb0aa408e233808d9ac1167456a8140e943c4f6b",
+      "sha256": "9de69cc7d7c3f6a9cd35b127bae0697a57419449c074109e3a0b343d8f5f7bbe"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/BluetoothHidReportSender.kt": {
+      "gitBlob": "f72bf66284497272e0ad799e5f306ad02e59e5eb",
+      "sha256": "c649136713b365ca23a536f1e365143edf662b9cf691548551e01d98c680bfae"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/bluetooth/HidReportParser.kt": {
+      "gitBlob": "727fb95b8c665a327dcbfcff5a690735ef09f941",
+      "sha256": "50e88e3f80dc00fd5c960fa522ad0814de220d07f50d0c22c13439240598eec0"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2GetAssertionHandler.kt": {
+      "gitBlob": "669fc7b9de84a797758583587a2f4a264c1bce89",
+      "sha256": "5732feb5f398a7811565c559c0f7fecb8a3f949b91b1b020d3debfd6fedb3fee"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2MakeCredentialHandler.kt": {
+      "gitBlob": "1eed9b529e2f483abe95bd0dc8b40742f8cea0e2",
+      "sha256": "c0df52db3df34eebdc53395e123848b1422e4d0380809ed7cd3ae258350172d0"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2ResetAuthenticatorHandler.kt": {
+      "gitBlob": "1e3d03bdb4506a50b9e2036c75f16e839c56ca1e",
+      "sha256": "e28f5881b3b4feaff7eba24a7f2aff60e6823f16c391f1b3bb6691961c2b0b30"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/ctap2/Ctap2ResponseBuilder.kt": {
+      "gitBlob": "dbfdf9dc2e4e2174641a833eace8974486ceca01",
+      "sha256": "364da6844113f16661373b0ec64db0b406ceec47b07299af8e1e52d6d215632f"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/AssertionExtensionOutputProvider.kt": {
+      "gitBlob": "ebfa5961ebafd747834d039fcd9f8707ece60a96",
+      "sha256": "657107fb3ad0b14099495d1e632d2a735e2900c4fad58840d03255cbb2caa2f0"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/CborCodec.kt": {
+      "gitBlob": "3a47c6de06190b499ffd8315aa17202959f351aa",
+      "sha256": "8d898485bec70351bbcc10c0de15a65f9e4193d4b7d8cfa90a74439679326e5a"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/CborEncodingEngine.kt": {
+      "gitBlob": "2fbd0273939a9a1dedbd857210428a7c35849240",
+      "sha256": "bcf3e8595389ebbff5ef3894557292ed8ef2df1c50e298b113ded24757e16e33"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/ClientDataHashService.kt": {
+      "gitBlob": "f9ccb50eba7a15bd09b19d2605b82cd83a0ccf75",
+      "sha256": "56559c17dcf69b05e109be8e481ae2d59923ca99cb9b5be1df6bc18822f69207"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/CredentialBoundHmacDeriver.kt": {
+      "gitBlob": "c68f8bb3bbfd88e9966b148d331f54cddef334d9",
+      "sha256": "46259c0aa9710bb5315208198e8e6b6bc08edfddc2c87fc21e0ac9d9223489a0"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/Fido2CryptoService.kt": {
+      "gitBlob": "93fca1e590ca6986608ee3f9eb0feb8a90b2e867",
+      "sha256": "23b22bced380fa7f131ec4608e2a155267ee2cd795dbabf14bfb50810952634f"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/PostQuantumCrypto.kt": {
+      "gitBlob": "77653962a23a99da026d424189ea28204084172e",
+      "sha256": "ee04f180563c91fd57ea20f0289d2cbddd7b26b241cd10bd9f50dff49674f189"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/PrfKeyDerivation.kt": {
+      "gitBlob": "f94050cfd0e6830c1ef80319c272cc7ef7452866",
+      "sha256": "bfaae268ac72e70fc9b80b6945878c4dabb3bfd987a27a75f01e0d84f07755d6"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/PublicKeyDecoder.kt": {
+      "gitBlob": "1b60a0cfdf61015f672ab92c7f87260c254bdcdd",
+      "sha256": "359f75ff93208d0ca4af060c70c072df4e0fb69f5d52310c3652de56c3e32dee"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletMasterSeedProvider.kt": {
+      "gitBlob": "231da01735e2d218a2ce09af897c0f1bb29fba24",
+      "sha256": "7ce8461d093874569763e6ffc2e5e1b3a731908b6b548c4476ecedd4d92c41cb"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletSessionMemoryPressure.kt": {
+      "gitBlob": "155f1382a99e19f3a17984111ec70cccefe38bbf",
+      "sha256": "6e18edde3c57258d3dd433a813fdc6d7dac5b4ea7712d930abde376f89d04ccb"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/PasskeyCredentialDao.kt": {
+      "gitBlob": "5f97aa0c5f6bac3b69090b803dff84a8d51fe369",
+      "sha256": "1b563f4b204595d07488999ead358cf4a3b538bba48704ba8b40d0f81d094183"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/RelyingPartyDao.kt": {
+      "gitBlob": "e2568bf6398243b5a870563e1989a0df3bf0b486",
+      "sha256": "ccea72f52f4ca05fc3e18ee38c8d4afbbc8de0d9bb7d51e80471eebfa0529152"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/dao/UserConsentRecordDao.kt": {
+      "gitBlob": "279ac108c246beb361f3d2ad7278546e406ff4e3",
+      "sha256": "6f32fa8ae89f5aa2c6e75cf018975bb5ebb9cc924ede848d12d94597464dd20b"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/database/SearchableMetadataMigrationState.kt": {
+      "gitBlob": "b8e67aeabe3c5de10678d42f076f943e3e2060f5",
+      "sha256": "1c9901beb1de34b590f46f27a2c09172d71ec8e4f2feb1458798269765a75781"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/eventsourcing/ErasableJsonBuffer.kt": {
+      "gitBlob": "c17c7fd4755d77a2348d45e246637d43648dcef0",
+      "sha256": "84615eb1d16862c9786b17ff3715294de1e5915a4aecaa8d786f909ec97d8cd7"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyEventStoreRepositoryImpl.kt": {
+      "gitBlob": "d1d91bc375bdb9048be1b7616c45342491ea0f38",
+      "sha256": "f091b88c19fa168f5af4a389e0257c5d37c97be481a88a3003c1dd95e5a2ec10"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/eventsourcing/PasskeySnapshotRepositoryImpl.kt": {
+      "gitBlob": "bcb70253ba74eba1ad089b908e27b9a496194dc4",
+      "sha256": "8b4ed61814c85a1faf3437b471b7ff163b42dc93c61f58905ef16787bdbd4c86"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/eventsourcing/SensitiveJsonFields.kt": {
+      "gitBlob": "7da747c4dd348c6a78d8382d5711e65dae9f2268",
+      "sha256": "79761acc1483f46d60733f42b0d03bfac9c77529176b91583f21eda3fe318446"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/eventsourcing/StorageResult.kt": {
+      "gitBlob": "e533cfea4a3df74b4e6b91ebfcc29322bd7b386a",
+      "sha256": "99c1846df745b016e98d99455ecb5c25172d6c54d854ad4f864dc75b7c26c255"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/mapper/EntityMappers.kt": {
+      "gitBlob": "3404b4dcb22165671d6f75086095fbea4c329ce9",
+      "sha256": "98452edac95774545a001a768ef9b29da5e7b541483bc24682472f4133b6673c"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryImpl.kt": {
+      "gitBlob": "bb7a63fe08d66d5f1e8cd8daccc314b4aaeb50c0",
+      "sha256": "789b70cb0e5a6573bdf6cf5fdb14d2af9a76b0b7836502f6b3a4a102fe4a627c"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/CredentialRepositoryReadOperations.kt": {
+      "gitBlob": "beb9acff9fe57c1bcafeebfed765cf9852945e46",
+      "sha256": "d4f240225514dd089943e1576431b54f824eae9a566f720b21e011d489d2553b"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/DestructiveCredentialBatchReader.kt": {
+      "gitBlob": "84b69ffab1902bc32222fee436d10aed1172ccaa",
+      "sha256": "e8fe5ce5c8950529178a7a5ae0865e3c0bf745150162bcbbc13b862b90523b92"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/Fido2RepositoryImpl.kt": {
+      "gitBlob": "678b796b29fec227659179d3184dbca1e4635e3b",
+      "sha256": "b40db4db8a7818422e0539bb52814fdd8588d699efb4cd93501857239bc34c87"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/Fido2SettingsRepositoryImpl.kt": {
+      "gitBlob": "bd77560b279897b29cf3d1635fe5772011dc3a62",
+      "sha256": "fb2672c1a31d3c980fecb2e049f4c9a279d8210fcdf5273d7487ba5da25bfbe7"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/PairedDeviceRepositoryImpl.kt": {
+      "gitBlob": "746f1da7790aa3e5c4c4fe2fe362718d91eb4a65",
+      "sha256": "d27c2893ceabac4b3d20f8f29a4664cb4e7ad9b4081c66f91ed1ac4a4ee5c196"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/RelyingPartyRepositoryImpl.kt": {
+      "gitBlob": "bc1f5d2fa14752c634f33d41dbae7e52103d22dc",
+      "sha256": "9746648b9bdb60496ed250cd4b11ca6284a615d82909495fe06954420e4ab7e0"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/repository/UserConsentRepositoryImpl.kt": {
+      "gitBlob": "4388663f0b20567240d75dec550747183ee5f7ba",
+      "sha256": "1143fb8c0b1a1c6e2c1f4e908c61ced040647ee4bbc554cf39bb2eca74e1654a"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/service/CredentialMetadataProtectionService.kt": {
+      "gitBlob": "7e8e0236423d695b08ffd74c2a70beb2a30d650e",
+      "sha256": "72a0e0ad3c8cef8e118d429490f1978778968cb3802a5df73c317a4ace5a1789"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/AndroidFidoBleGattServerHost.kt": {
+      "gitBlob": "015a95577ab774ea450e4a4ce5e650bb3701e572",
+      "sha256": "82a1315de4807646b48ebc0483f43414214a2fc02d835a0d910e0bb8a07050b3"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/BleGattTransport.kt": {
+      "gitBlob": "0086e435cdcfd759ac0f17ad297b5cbf7eee0f88",
+      "sha256": "5bad4400d3951551a121bf4b2841711927909294fd87d1e9da028553ba787039"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/BleNotificationWriter.kt": {
+      "gitBlob": "fdfa586ed882e51482e94f95638461bedcc424bd",
+      "sha256": "2f3b4c21cfa5c8675e12a700c128c0da99d3f4fe0ef2c5641695148ff79f5996"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/BleSessionOwner.kt": {
+      "gitBlob": "dc37cf8b6a8a1ba334869707ad5bcc2dfeb03dd3",
+      "sha256": "e1585a02b574cd033dc4cc5a4930cdb1c3c762520c3a3e5bddd3d190e5e61750"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/BluetoothHidTransportImpl.kt": {
+      "gitBlob": "79f7365f3a87fbda587e6c32838eb462eb3255ff",
+      "sha256": "ca80fd7ed6499831a90c44a4c9f50209766db7746fe533bdcfe77784a445e488"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/CtapHidCommandDispatcher.kt": {
+      "gitBlob": "bdb98c629e5f3b19897dd5bea68761f5c2e8c678",
+      "sha256": "f4e669716cd76faf4ca72ddf1e2ebd53731355c7a469098efb10c73c6175e997"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/CtapHidRequestOwner.kt": {
+      "gitBlob": "2c8d0808baf08454abea936409fda2d821045602",
+      "sha256": "6b2e0689ee25518f8d03baeb84a13afe9d98c2c7343e1ce9dd3ddb84589692b8"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/Fido2Transport.kt": {
+      "gitBlob": "20c27cc22bceeba206b80b400c445d268aa222b3",
+      "sha256": "6a25770a0a8843cafb1e145d7845856cc02ba85715c9de99c75f97a4aba17acd"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/FidoBleFraming.kt": {
+      "gitBlob": "85b5647fc4bd1e5a58c4ea20d17a4f01392693b4",
+      "sha256": "359f5f18c3b22906d39b993a8bcfd5569b112229558e2c1f15a111ad5ef56bbd"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/FidoBleGattServer.kt": {
+      "gitBlob": "130e7d76762e9709b6f8286ddd360b57eb87cf88",
+      "sha256": "d001f88c68f0e4c2e8db0398e18958557110a4ba7ac4dada2c6cbecc0c96b286"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/HidChannelRegistry.kt": {
+      "gitBlob": "c3ec4cbd1a7eb300670675b7d2edd3ee60e7f135",
+      "sha256": "4c8a0428ee8e48258eadab7e0ef9e5e3fc71ea190e24991342904e179b332393"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/HidReportSender.kt": {
+      "gitBlob": "55d13c8dac519e298b31ce5984a09b01496e13f7",
+      "sha256": "5cd0b00d1562499476aea397dc440d3e97d64b424dc82f53b24c03c43acc639b"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/NordicBleAdvertiserController.kt": {
+      "gitBlob": "2f079346301a54097703fafcc44fa252f94bb7af",
+      "sha256": "ae699a169b7a474d3b3e111bff898f7127e7c140d8473d8f75cc9c3c0e3f4377"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/ProcessTransportSelection.kt": {
+      "gitBlob": "a71f24041d9c33631bf9de1456610f60b57135cb",
+      "sha256": "aa75d75f3463e4b795e2162b7a4df305f0174d0fcb58deec6c99a837b3a574e5"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/RawCtapOperation.kt": {
+      "gitBlob": "f037d72c9fd7336399183b4b0fb3f4a3e8c24069",
+      "sha256": "b1a391de2388bd2c948cd25ee366fd0ba0efa992609e7f00531f5bf098e873dc"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/U2fApduCommandHandler.kt": {
+      "gitBlob": "d3d8d888c4927463d3b89e90fd4afca121f1cc68",
+      "sha256": "b1398deb49827e5a57f6cce1f66d77b7cd0d3a552ce8d41725a0e22f24f95df7"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/di/Fido2Module.kt": {
+      "gitBlob": "3591bd2e2907351d26337fdeeedaef4b9e5801a0",
+      "sha256": "c8def0421c56119642f7e39ff48fef6cc7a60b473a8c1fac00b746e6e58a25ce"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/coordinator/PairedDeviceEventCoordinator.kt": {
+      "gitBlob": "d6edfa6680497b31a2fc5b658402ae61a76444f4",
+      "sha256": "dfa43e0f6f29345518c9ea1a362c5c6e91f5a314fe1c69c352727c4afd3fe2ae"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/exception/Fido2Exception.kt": {
+      "gitBlob": "02571f2937c46707b01d90757b67d42030de498d",
+      "sha256": "80d0b78abde931233dc89821ef92f8dac953bb918e02fbd4f31650b99f791f8c"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/AssertionObject.kt": {
+      "gitBlob": "e6eee4238cafd8dd8ddf69c428ff206fe3884eda",
+      "sha256": "c54f8ff5ba7da50e75052f2fca8855da2dccb721d2d6842659f1be6c82751b57"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/AttestationConveyancePreference.kt": {
+      "gitBlob": "0e10445478b240f73becd637884a40fac9a8f7a1",
+      "sha256": "28478dbfb05ac6488139c0e76d3eec130545177555bd84c24918f1426d2d1c2e"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/AttestationObject.kt": {
+      "gitBlob": "bcd3884249876ccd2f37c44fc4465d2b18cc58fe",
+      "sha256": "3cacb3b78e865cb41e930333308e1335b1c4f4b387a2ef6ad1b0123490d78802"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/AuthenticatorSelectionCriteria.kt": {
+      "gitBlob": "f256c94bff718c699f39043ddf1445fae70e0e2d",
+      "sha256": "7459897d857b6796ab7d73c5cf4c4133f8a4ad03c0792ed1ca66ed3864c17e59"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/GetAssertionOptions.kt": {
+      "gitBlob": "ca90d966f133ab2374962293e4f562ac06d7335f",
+      "sha256": "a7cf345f5540af74ee3d507bd1ae0d8c66187e8e47a157228a634dda3b0d74e0"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/MakeCredentialOptions.kt": {
+      "gitBlob": "d579bb1196e4677b1d60f61dc335425718c7130b",
+      "sha256": "c0da18912cfd697b31adf7844db3062958abe75a962a6a51d68ed20a4f2ef7bb"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/MakeCredentialResult.kt": {
+      "gitBlob": "5147522ebdc729cac4729f786995fe5577a0fc8c",
+      "sha256": "9bc71d52c52853aa49a7011096fce91561a1e635ffc082f8b1b3b43fba72a427"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PairedDevice.kt": {
+      "gitBlob": "32706a14f607933987d213565ec9135146014d46",
+      "sha256": "a937cb411001d410282ee2469707e48c1e0f917a258f3f931d44b94197876c90"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PasskeyCredential.kt": {
+      "gitBlob": "41fc8920a7d84074e885117942133846596065ef",
+      "sha256": "c8cf4143c5dd1a97a81af05128f6ca791b648759a58eeddde218fe19f1bb94e2"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PrfExtensionInput.kt": {
+      "gitBlob": "58c2a7e712c94a2a0c9304103560d53ba4c7b23b",
+      "sha256": "6fc1365fea91dcecfedea14d09ca5a38b8dd1e7527e610274f88d352c750f0f5"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PublicKeyCredentialDescriptor.kt": {
+      "gitBlob": "eaab378a5792f9bf27aeaacf75328403cfdc8f52",
+      "sha256": "79292922986d1263cdd48ea40860070721e03b827cb4f0e70970cd50b7f33a96"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PublicKeyCredentialParameters.kt": {
+      "gitBlob": "f54d8c41beecb6d4fb9c17eef6238adb05e186d5",
+      "sha256": "95fa2a02c80fbdd4447a85a3b51429094e6ecbef064eaadcd80a6841bb0653e5"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PublicKeyCredentialRpEntity.kt": {
+      "gitBlob": "70017a1cb2de783c762c1b0874d75a92ae4dc2d4",
+      "sha256": "ca6d942c9ee79b86f727ded664fda3f265080af72792360d40e12d91c75caf31"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/PublicKeyCredentialUserEntity.kt": {
+      "gitBlob": "06aecde3d61130022aa9f671731181e29d3cc6c8",
+      "sha256": "b9e23bce8ac90be57d561271f86ee20f7860d6efea31f83e5c228c5682341b9d"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/SensitiveCredentialText.kt": {
+      "gitBlob": "c8ee7dc0a06dc35cbcd2ad5bea494642206df2c2",
+      "sha256": "e9971e192c8e004b6ed67cccda96742043d28e2a045c60cb92442a09323a714d"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/SensitiveTextEncodings.kt": {
+      "gitBlob": "1fd076ea2c34eac4ee5e47509b7ef5f9f936b4da",
+      "sha256": "41d372f733823c5728736446de3316d35efe3e5c508615c2235501e0fadf9842"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/model/UserVerificationResult.kt": {
+      "gitBlob": "620597db1c8cffd8b6c54d5c400c3afd1dcc4667",
+      "sha256": "95b2f23570b0aa18234eea52042b73d5cf14abb7703f9725e53ff0e75a4441bf"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/repository/CredentialRepository.kt": {
+      "gitBlob": "c70de6388d01298771f77de6dcb2a323f9c31ae8",
+      "sha256": "b677c6952929a495ba91f514f76e0248f27c769485d149be53cbfac6109d3e73"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/repository/Fido2Repository.kt": {
+      "gitBlob": "f94baf5970b6ee21a5c00fd3c0319f4c5ab8fc58",
+      "sha256": "edb54031368fe3f95e861aef736d0f8230662ec0c75b0ef7d6a8088f85d8c827"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/repository/Fido2SettingsRepository.kt": {
+      "gitBlob": "cb4f57b70b95d50df78742b7a1a159698f619ef2",
+      "sha256": "b8c34ed540fa744ecae64e025518c50d6bcb6e837a0ffcb16a034daa2de8d50d"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/repository/PairedDeviceRepository.kt": {
+      "gitBlob": "2c0316d343bbcbbc00625bed905c2dd527fc1203",
+      "sha256": "1ac8f5ba73c93ebc99094c726ed5ec0b21fa252eb1a7585430e776c1968c4563"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/repository/RelyingPartyRepository.kt": {
+      "gitBlob": "9c26860087eaa0bf5d8193044140ebf625ee54f7",
+      "sha256": "e83d995b4fcca699dcf141ae3abc073e26afa4aa263bbe9c27e5fc16f0b14eaf"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/repository/UserConsentRepository.kt": {
+      "gitBlob": "f5069a3f0b2d76581b3554f09b7d5e4a01f349d0",
+      "sha256": "b6a5593240c17ef3058ced09672d8fd9fc2e45e3615f34d53b68ba42c7fbcdcf"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/AuthenticatorInfoProvider.kt": {
+      "gitBlob": "b95c45e5a15b00bbcb565a90a4956d2f47ee176d",
+      "sha256": "ca3e17fce245fcda67c6cc1995d0515b0f03de982cb1f7e30de355c6992ceb5f"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/CeremonyLock.kt": {
+      "gitBlob": "1ecdfe8d9f4e52b7bc1662b4329f914826ba1836",
+      "sha256": "89436bf22a9fab4501c1e3115a8cb1dd4a3a3e1e1465991d35fb44dcac5853e1"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/Fido2Service.kt": {
+      "gitBlob": "a6001e4e7ecf78655a07375a806b7279cdf1596a",
+      "sha256": "06c14ffe67d4bc5d5c86b86a4d72eccd66c45046016a80d2362b319cec9a94ef"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/UserVerificationService.kt": {
+      "gitBlob": "d41acef700d91422f48db1525a278d0066519419",
+      "sha256": "eff219377f2e53ab40bbeb6a2a1b934127b31e50dbc3576f1c8f2f103bc5aa1f"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/UserVerificationTypes.kt": {
+      "gitBlob": "e0fff7a68c9d86b887ff199bb7b2234c19f30ccb",
+      "sha256": "ad563e34b90d40a56518409beebb1a73c7d5074012c6b5b9db271af8ded860b0"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/impl/Fido2ServiceImpl.kt": {
+      "gitBlob": "a7fd193997f4dead2f3cb65a9a48239a58c065cc",
+      "sha256": "ffee49e5eea6f497ba834c0d783836e20ef0dd9b1adb95b0972275dfeb9a368d"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/service/impl/UserVerificationServiceImpl.kt": {
+      "gitBlob": "c369f759493505b66d06a8df45223ce64bc75027",
+      "sha256": "ebc4ea4c72ef7e351ff2e6faae07f95e18fdc8b725828fc5b55bf31f49e68d86"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/DeleteAllCredentialsUseCase.kt": {
+      "gitBlob": "28e8af02b00fdcdde922c011f69987a45f3f57ab",
+      "sha256": "f54bf201e1356f1912c3901a5285160ef38e88c099f1022785b108c30cd920a1"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/DeleteCredentialUseCase.kt": {
+      "gitBlob": "0541b1203e8774f3a4d6a184404f6895e94fd757",
+      "sha256": "a46b328342eddc4a54f57d56574c13c053d504f80e39fe16e2b42f8c6a6d8fa8"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetAllCredentialsUseCase.kt": {
+      "gitBlob": "c141983964d412e278f0ddb9801438ffa1a0a0a7",
+      "sha256": "f16faff39c8e26d97997722c485533562782710418fe20f97dfaa32ee95414f3"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetAssertionUseCase.kt": {
+      "gitBlob": "7af46e45d3b9bebd859fdbf32195705447e996a5",
+      "sha256": "bb04ce99280bbd80d1b18d65e8762d1fcc0602645dc927278d21781d7d4754c2"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/GetUserConsentUseCase.kt": {
+      "gitBlob": "41ed7b52bd81e041e6f97dcd9ba58c6c14da359c",
+      "sha256": "1686f06acd037fbe3a3eeb29c8832b77aa800c485f6347b5eec73e4a80d1005f"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/RegisterCredentialUseCase.kt": {
+      "gitBlob": "ffe2770fa17a72facddcf19de95eb59d0aaf4c57",
+      "sha256": "a431b4e4b522fdd71364658750f5800a32c22309308b539bd4c7d4d15d714228"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/ResetAuthenticatorUseCase.kt": {
+      "gitBlob": "59acd567aec2380be8d20675e7a906844e853dcb",
+      "sha256": "d5db040487672239bd1dee925906f9748d93eaaab6d35c034b7fad09705b30b9"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/SavePairedDeviceUseCase.kt": {
+      "gitBlob": "6817fe9b69242e325d8cb099a8766d823cadf838",
+      "sha256": "0103d04ed21c68cd5b516ae18735516e5a332034a76509fce86cbe7f0599a526"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/SearchCredentialsUseCase.kt": {
+      "gitBlob": "04af85f0efb96f044f93727d03dbbc184e5e2d62",
+      "sha256": "e340a5edbbe25755cb30fd63b97f9ad67780f8fad5bae31530d8ca137e0ad5ca"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/SelectCredentialUseCase.kt": {
+      "gitBlob": "8c0371d70f2d9d1155e40e6874454620e1f9ac25",
+      "sha256": "65044c1a0f7b83eb6c61d29fd99151453a6e22d4ff4341b9572a3af558329e21"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/usecase/UpdateDeviceAliasUseCase.kt": {
+      "gitBlob": "defebc29906aac69410286afdecd34220703299d",
+      "sha256": "da8868c97d70eaf3825ee67059db020d7662c8d344c338c6eb540bf07b799878"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/domain/util/CredentialIdExtensions.kt": {
+      "gitBlob": "4acd6b4189c00004c6e7d83370465ea04178b2be",
+      "sha256": "14e2d4efa05cf5f5a7b0ab2501a085bfc4952e0c2d982f07e718e351d8abca14"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/platform/AndroidPlatformBluetoothHid.kt": {
+      "gitBlob": "edf77c5e25b175b447fe5e8a6fd234ea981811a6",
+      "sha256": "562d0e4e6f35b5d07d739244575fb12336b6d01bd33936d0a44ae612f6186855"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/error/Fido2ErrorHandler.kt": {
+      "gitBlob": "0e46107a344b32e0486abff5aebcfb946ee04ca7",
+      "sha256": "9e1f53612dffa352178467bec584e01753c5ec9b63aef41c809791a1ef96114f"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialComponents.kt": {
+      "gitBlob": "114007eb562b4c854e2b27a37722261a81fb7611",
+      "sha256": "625214c164161fe5b08ecf35187d774fa440f644e7fe8271bc2ee743fb089b59"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialListScreen.kt": {
+      "gitBlob": "57f1895ec31e3b0327c92e19bf73654d457d9175",
+      "sha256": "2d495c79c04ca5dead70afcbced0178b8c93cc2d8fc03d187419c1514695475b"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialManagementViewModel.kt": {
+      "gitBlob": "f2e3ad033770caec21026ba9670393d60b893c35",
+      "sha256": "819a8b68650ba10773ddc452fc654b9f693b7208091dd013f36561105a61aa4d"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/navigation/Fido2Destinations.kt": {
+      "gitBlob": "7f70d64218524db430fbd68f37eed15c672e5d10",
+      "sha256": "e8506ce52facd90ba2fb541e678daed410827532245890e08d73357374a54a79"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/navigation/Fido2RegistrationNavGraph.kt": {
+      "gitBlob": "afabd7fb05488d1070d74be0905b783a91d78b9e",
+      "sha256": "e743d9ff5e5a76dac8bf2ea72537591a5d96cce4160c21567874c49ccbf50290"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/navigation/Fido2UiEventBus.kt": {
+      "gitBlob": "6cbcbccc93ab4d43389db62ec1f1cbd3beded68b",
+      "sha256": "bd94903a7f5d7fef91626b34f1b088ab1f1acadd7a4e0c1791c7120a54317c18"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/AuthenticationPromptScreen.kt": {
+      "gitBlob": "49267b3eeecbcbcff2770f82071f4af73f994562",
+      "sha256": "fac21489f357e7677a39f04a5196af050d81079c35d6b6acb366d85eba9dea41"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/BiometricPromptComponent.kt": {
+      "gitBlob": "8c2dfbb712fef38a18e8e998df435a1695c2099a",
+      "sha256": "b9465711d1b3938406be61412f634c0cd4c4c47ede10b28fa554032670b62cf4"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/DevelopmentToolsScreen.kt": {
+      "gitBlob": "bff40ea4605940d89ac0adc8af64c7f17e4bd1bd",
+      "sha256": "f183db7b0144bbb6d70d775afaf824f597add6fc3098d9fe336dd4869a67cf74"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/EditPairedDeviceScreen.kt": {
+      "gitBlob": "ef119210a747971671642f14254f532e92dd1d0c",
+      "sha256": "d5abe09a1b3d22024a539ca6f42d376b275bbcfb881a2f0a63b670c40bc2db6b"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/Fido2HomeScreen.kt": {
+      "gitBlob": "bad0f53d1d33680fac125c164e88616f723cc15a",
+      "sha256": "a04885c00e2158b839fedd7d0c477088bbae08040d5cea4fe6593ca95089f915"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/LifecycleClearedState.kt": {
+      "gitBlob": "9c1d2554b7367d3c1cb5162cae8b63f440914528",
+      "sha256": "8b57a71a9d30361f1113f83ae517f321a9bfb5bd85327ac21e668e9cdf68cafb"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/MnemonicFrameLifecycle.kt": {
+      "gitBlob": "0f9eebdee7e9102e886fc28532b55f6b1e1b533f",
+      "sha256": "2d502a486871747a663b59af4c81204ffb617e62deb5d36d08018e93ce30eae5"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/MnemonicQrScanner.kt": {
+      "gitBlob": "c4f0b81136f6bf7a96935709df4f0830fa5aeb9d",
+      "sha256": "48dfd10d40cc0f23493e6229d3f3c5a0e3618d01060f29b8c02cd52067e07b3a"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/PairedDevicesSection.kt": {
+      "gitBlob": "58863826213cc336c50da33dd9db7c6439f53c1a",
+      "sha256": "50f1730516dd82b34c9e351239de2f0293d71347635c2ad7f3f49c9f606030ad"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/RegistrationProgressIndicator.kt": {
+      "gitBlob": "e6d24b74832e262cdfc650b87ca15c854f7a07c5",
+      "sha256": "3201ef1c3f6f3bafc05350d7d0b1eb9f4d980698a0c317c895d32ca65581826a"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/RegistrationPromptScreen.kt": {
+      "gitBlob": "97c149c40d2053675817ca496785f3bf1e73d989",
+      "sha256": "cc139d31ea58f825645b4998c42f3bf787b857c1ecf6aaba42a7e0e3253ce5f7"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/SensitiveMnemonicInputPolicy.kt": {
+      "gitBlob": "c115f3b82c95ebfafeca2edcbf2ebda6226d8396",
+      "sha256": "4fc304c7e34e687b280bfa3e7e58f7b570959f0441b17eeb525c633f74f21676"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/UserVerificationPromptInfo.kt": {
+      "gitBlob": "10da463649589f284d802c9ba8cf2fa48e9543af",
+      "sha256": "e449c9da56fe8dd250ff9a016327b36f669506fd66522ee2e77026084e7f57ac"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/components/StandardButtons.kt": {
+      "gitBlob": "180cd14c2538ece4e4587db19d3b0f4022f1ac88",
+      "sha256": "e091967a84d19d6717e76659158c1795cde76b86d6b4ec7a45d7bd1846edf102"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/AuthenticationPromptViewModel.kt": {
+      "gitBlob": "6e88ddd5ebafbba7b19579525461a43398ad81ba",
+      "sha256": "159faf9afcbb232357b167866a46da80a10e5a27f4784321dd66473b893014c8"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/DevToolsViewModel.kt": {
+      "gitBlob": "636428e9559f83112707f8118dc676c77ca1a265",
+      "sha256": "5ed3e95f58b399a9e0106037e38319c438c3c9446d46fba0b851fb5d7981dc9a"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/Fido2HomeViewModel.kt": {
+      "gitBlob": "a75085a8c4dcf6ccfc6ff90874892f17e93a97e2",
+      "sha256": "2fd52a003284e1c01e40af4ee8e9a0a753334b4e3a4915fb50c86cce0cdbbc57"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/PairedDevicesViewModel.kt": {
+      "gitBlob": "2695da520b55b40513a303c65dca80033166e472",
+      "sha256": "8994b5b3465713fc751a79e7ab08966dfa849c02feb7ca32babf719de4dd8dbe"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/RegistrationPromptViewModel.kt": {
+      "gitBlob": "0c69d32868b0c262f325292c036bfbe22ee90595",
+      "sha256": "bbd9fb5c7b7918d7bb51386101826cc0803ea9036a05900753cfd44bc8404d4d"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/viewmodel/TransportSettingsViewModel.kt": {
+      "gitBlob": "bf8e46a86b982b69e3ee686afe4f46948ec260fc",
+      "sha256": "76d06ad872a9f20578905a2d92ac7bbd97cd99d56c77b9b8ff0ae3664f086b30"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/service/Fido2TransportService.kt": {
+      "gitBlob": "fbcffe7ad15d21b45a53df373610d1f62ee73068",
+      "sha256": "49b53662bd1eb2af38236e1c6ce3ea68970e93172819bf4ebe4c6009a4481006"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoader.kt": {
+      "gitBlob": "9e8c440977f1a694453e457d66a966248cebf908",
+      "sha256": "fc24d454dc6132fbf62900b5c90880826d2005ad0dec736de41730edca8a17f8"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/logging/AndroidLogDirectoryProvider.kt": {
+      "gitBlob": "34b36265f0718b4ed5b37dd4e58c7a8ef6428568",
+      "sha256": "5b1fd37ad9892f21f0e5fca5ce330f721fd14bc39ad99301a678da4db9400d1a"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/logging/AndroidPlatformLock.kt": {
+      "gitBlob": "144f1669d2f67da47c698bf43572177d30d76fa8",
+      "sha256": "d660a0d83310fa10a13f154fa5356ec1fb8b0996c46fb7c6a7e03df120614757"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/logging/LocalCrashReportingLogWriter.kt": {
+      "gitBlob": "8d25043ffa3a0a3ab982193317819ea8a558dbef",
+      "sha256": "ac8bb158f7ade974f93937006a50b839830be530e11a0ef8b547af3e43c32036"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/logging/PrivacyScrubbingLogWriter.kt": {
+      "gitBlob": "92299631470b3710bdebf85e1beff8e1d70ae071",
+      "sha256": "a85df698762a984a2eaf5d76f25b4312dc7535b79c79e8f3c91d38e6839e8518"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/AndroidLookupTraceEventSink.kt": {
+      "gitBlob": "d48cdbe113cb5656912c524e8d71352d9d337097",
+      "sha256": "3c60b71de8a090fa92c2e2e79f583dbdc36400df126332fc95ec17a8c311c0b4"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/BaselineMeasurements.kt": {
+      "gitBlob": "987f0cdcc0863c0f9cfdd3a028886d8131b6311b",
+      "sha256": "9f56c17a105a83799f559909b90248981d87cc47a625a923343b1dd0f081f840"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/CoroutineTraceLifecycle.kt": {
+      "gitBlob": "75be5641ac31e0cb84d263ef91c5e04d71479de9",
+      "sha256": "e226b832b060e28e8fe281ff140d479408863ff2861edcb6a94a7e6ba4281249"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/Fido2OperationTraceContext.kt": {
+      "gitBlob": "7e5fdac785dfd7188f2b96e72b829d1ebf539e45",
+      "sha256": "01294f1d8091c59545bda6cae6efde5ae107f79ee455c62c81eae29197320227"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/LatencyProfiler.kt": {
+      "gitBlob": "466eb19728613685c27de3cd912135f949e208e3",
+      "sha256": "733d43ed13ed89579e820e73df23f5f95475660ed14568bf13f5e044c290be83"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/PerformanceTrace.kt": {
+      "gitBlob": "b84fb2bbd969da0ed3aa2b763df15932e8299177",
+      "sha256": "8965d7d712ca1de17336ec1448939719c0a0627c91cf986e312de657afbd6e26"
+    },
+    "feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/performance/WarmUpHelper.kt": {
+      "gitBlob": "2d3319030552e8397225d651df084e8eda971581",
+      "sha256": "85c179208b56b2b8986359970247af24836a76c506145a4ffdad956ec351221c"
+    },
+    "feature/fido2/src/androidMain/res/values/strings.xml": {
+      "gitBlob": "5c26dd996ee8be091db1c0d41e431388c726a069",
+      "sha256": "83e0e565a744d3c1f279a5bb307164a8d45fbddbeec088da1be94278720674bf"
+    },
+    "feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/GetInfoResponseValidation.kt": {
+      "gitBlob": "0975a17b58f17b3713581d35bbe7ede198e04b81",
+      "sha256": "7fc9cb0568549982133997be3c69fee32ceba4dd937f5787b6d0aba24284591a"
+    },
+    "feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/MeasurementReport.kt": {
+      "gitBlob": "6f58e9ea80d3eca977adc96381cafd1378531109",
+      "sha256": "0f4246caebd9268645dee80aa9095c666708d16f4bdd06067099a846e4c9d19d"
+    },
+    "feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/MeasurementReportJson.kt": {
+      "gitBlob": "8404b525bf41d062a60b7978446e954c3dcf19ea",
+      "sha256": "8630af56cba7b252894adf8e2e2c359ca67cf35a18b217b721a05b7ed1719f66"
+    },
+    "feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/SimulatedAssessmentFixture.kt": {
+      "gitBlob": "0b975250e7a0f25905e5579b9ae46080ab84d911",
+      "sha256": "cfb6e342120eaccfb4f3fde86cba87d7438223ae6d5a95537996833b6bf920bf"
+    },
+    "feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/SimulatedCeremony.kt": {
+      "gitBlob": "1fcc227a880ed9b036bf986cf63b022086308e10",
+      "sha256": "43a95eff03fcccdd257a1529a571d87f370eb43c64e40ed1e1b6cf103b244f17"
+    },
+    "feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/SimulatedRelyingParty.kt": {
+      "gitBlob": "1b73b5ded06df330f4262fa093a37fdf1503f019",
+      "sha256": "23447940ee770a9faa4df9323eac8bf15caad5ef8221a1558124dc46e2f207aa"
+    },
+    "feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/SimulatedUserVerification.kt": {
+      "gitBlob": "743f7de39a1c82877aac7eab9ca8ce3efc5a0dcd",
+      "sha256": "f42da25aa3d1217f1886072c61f0774eaa27f082187541605bba3a72370d3ee7"
+    },
+    "feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/SimulatedWorkload.kt": {
+      "gitBlob": "e0bd89ee430c5643532884eaa574f349ee46f16b",
+      "sha256": "39969734806980fcb53a9a12e8af61c0177d825b24f486365eba43026d01aed2"
+    },
+    "feature/fido2/src/androidSharedTest/kotlin/com/chimali/fido2/performance/TimingAssessment.kt": {
+      "gitBlob": "63dde37063e99fc6518ade1bd0a27b04cb214345",
+      "sha256": "702df3a235d2f69f12eade5146c9f624f06c3cb3bac457c318cd429477dd69ac"
+    },
+    "feature/fido2/src/androidTest/kotlin/com/chimali/fido2/Fido2SettingsMigrationTest.kt": {
+      "gitBlob": "78f29cee1ddfb5c3e184e9762a9bd846c9f749f2",
+      "sha256": "53d2943b7c516cd67fb15e3ff1cd9f8699acfeedfe069ea7bc679383ba08cccc"
+    },
+    "feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/integration/RegistrationFlowIntegrationTest.kt": {
+      "gitBlob": "832b13e93d3ee03a0724fd7dfd8e01c26d56dc7e",
+      "sha256": "5cb188b4bade4b478391632e68a1cfca83a0f0d42475df2c0a1d0f333f58ed40"
+    },
+    "feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/management/CredentialListScreenTest.kt": {
+      "gitBlob": "bb409ac7b7a19feb81231f0f3f06e7b61340a2cc",
+      "sha256": "e64a2002da823fdd790fd4aef3687eceb5c8690c04fcf4551f4c3d8690923ced"
+    },
+    "feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/ui/AuthenticationPromptScreenTest.kt": {
+      "gitBlob": "dd9923abcb2bee2b3e0a836e052c58724b818701",
+      "sha256": "992d1532f4badf06261d23b63bf723671b31b13d8670b5f9e3a9fe4e125dfaba"
+    },
+    "feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/ui/CredentialDisplayNameTest.kt": {
+      "gitBlob": "eacf79c50a60f8363b697fb6c225a170a4fd9cfe",
+      "sha256": "e3c8c8e6e11a28a8e429c2f4e8ba3a5bc6d1f963f13d1c1191fd4ab0fbd4f23f"
+    },
+    "feature/fido2/src/androidTest/kotlin/com/chimali/fido2/presentation/ui/RegistrationPromptScreenTest.kt": {
+      "gitBlob": "5edc4c586ba426b9ad2c2027e71a958f848ed848",
+      "sha256": "1dc9c7ee5f985aeed1fe104e8b2ff46316372c80a796d96d56c13542c9e3d532"
+    },
+    "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/data/eventsourcing/PasskeyAggregateServiceImpl.kt": {
+      "gitBlob": "347cd5af1d22d825ab6da26a5e6d46ba06648f3b",
+      "sha256": "9ad56d3db5ccec1ce73d9214b71910841ad459d1ca4e4a3c80f29b9fe5a93fdf"
+    },
+    "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/platform/PlatformBluetoothHid.kt": {
+      "gitBlob": "5217446a4d307e0ba33f8f4826ec7c617160fe9b",
+      "sha256": "fb2921cb34c990665023bb76cbe12375d7667e158960434a76d0233ac7c2b009"
+    },
+    "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/util/logging/LogDirectoryProvider.kt": {
+      "gitBlob": "8f4ed8d627b7c8557ceac518a76112524c5e414a",
+      "sha256": "ad49c7a925685b6d4f699ba8099b7f2cf68cb967c8a78b808c9615a5e155beee"
+    },
+    "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/util/logging/PlatformLock.kt": {
+      "gitBlob": "d60de13cfbe3d9e275051e3e816e27abe6d976bf",
+      "sha256": "806d89e7b670031c4116fa8f76bdefc08c83ec10b468163fdafa545f77dd9ed9"
+    },
+    "feature/fido2/src/commonMain/kotlin/com/chimali/fido2/util/logging/PrivacyLogScrubber.kt": {
+      "gitBlob": "67e3dc4b7352fbbbac960bafd0c842a19880f620",
+      "sha256": "b5105885eca0fcde0109fe8cfdc44f118837a25a888ca2f6720a5ef6059f7e48"
+    },
+    "feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/Fido2Database.sq": {
+      "gitBlob": "2911766db7c316f42e24f729f1937988a5f95ed0",
+      "sha256": "df6a7035a8748f76f93b88212e76481752a51d91dc7c78961e493c4c2d3ddeff"
+    },
+    "feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/Fido2Database/2.sqm": {
+      "gitBlob": "af23f9d72f0afe024eef9e59f6c45ec02333280d",
+      "sha256": "d3660d090fcb1da96ba598d44e882485f15973e4edba5a2fdea6f44c307ef9ae"
+    },
+    "feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/Fido2Database/3.sqm": {
+      "gitBlob": "83fd2d0a45a28484c9ff5d6445f413d0f9a2dd6f",
+      "sha256": "418415d73b76ee5091ebc9906fdaf24d0f80784773143def04da6a2a3b503c3e"
+    },
+    "feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/PairedDevice.sq": {
+      "gitBlob": "fcc6b7cdd30591f84ec5e55e9af8bd035b389bfa",
+      "sha256": "c51f503dd9dcf5e3438be96621390a7d5a53be4275ca02acca36a654521711b0"
+    },
+    "feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/PasskeyCredential.sq": {
+      "gitBlob": "e678db3fcbe013bb68ef23e80c560da9e00b43bf",
+      "sha256": "fd7c7ff6fd359a3f25a7169a76e6946787111b987a1f3f3f2b304dd252f6b328"
+    },
+    "feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/RelyingParty.sq": {
+      "gitBlob": "76ba8e2bc08e172928651e710403eeff1c3e7123",
+      "sha256": "beda0d47cece3d3e6478dd6876cb1547a99b911b68ebc3ba616e79d002ef27a0"
+    },
+    "feature/fido2/src/commonMain/sqldelight/com/chimali/fido2/data/database/UserConsentRecord.sq": {
+      "gitBlob": "52b9aa643bd4d575d87ed81c713c1bccd5a4a41e",
+      "sha256": "9506f96a61b3be05e5dba6457b3f43fd73ca622890928301ea7112188317fe22"
+    },
+    "feature/fido2/src/iosMain/kotlin/com/chimali/fido2/di/.gitkeep": {
+      "gitBlob": "d05672b5f9b46f228271e47bf5ea76e77f40e40f",
+      "sha256": "4145890cd4de1993cd58ff387b0ada440f41dc564d92893ffb93404b3175fea9"
+    },
+    "feature/fido2/src/iosMain/kotlin/com/chimali/fido2/platform/.gitkeep": {
+      "gitBlob": "a364ac639b0c500526c172d58596ffa267d12636",
+      "sha256": "e40aec60cb4272468d1d0e4c546d37a575a4815e5aa75daf5c21c26c835bc999"
+    },
+    "feature/fido2/src/iosMain/kotlin/com/chimali/fido2/platform/IosPlatformBluetoothHid.kt": {
+      "gitBlob": "6df42d893557d1d4cd5c8cb8afd5dc3b34218872",
+      "sha256": "00615d97159d4aa4acf22f4f19fcebe7a1ea0b3dedc88a1df96be5eabd9f7b4f"
+    },
+    "feature/fido2/src/iosMain/kotlin/com/chimali/fido2/util/logging/IosLogDirectoryProvider.kt": {
+      "gitBlob": "bfd074a416c8f3187178c213042fba6e28e4437d",
+      "sha256": "a6a191f8a4ad680ba2ec104f1dc675d39715a1e41ddf7a2a7a1179559b4163d1"
+    },
+    "feature/fido2/src/iosMain/kotlin/com/chimali/fido2/util/logging/IosPlatformLock.kt": {
+      "gitBlob": "e42d9bf7f98e41163f265bdb47efbb8ae84e909e",
+      "sha256": "d24cf9c07377ca6498f4ba4ada05ee02351c460268351408556ce5c4080e13bf"
+    },
+    "feature/onboarding/build.gradle.kts": {
+      "gitBlob": "977c8a03a124e1cf37381be8e6a09e8c1db4285e",
+      "sha256": "5e8ffe940a720f504b60ad33b862297ef3d4deda3aad239c8b15455c66630a3a"
+    },
+    "feature/onboarding/src/main/AndroidManifest.xml": {
+      "gitBlob": "0fd6dadeb8db4089190fa222bd8e82e5ba8f55af",
+      "sha256": "cba879f740245c76ab09f2664d7ebb3bc37845dce24eba0112cb8441e8bc8744"
+    },
+    "feature/onboarding/src/main/kotlin/com/chimali/feature/onboarding/di/OnboardingModule.kt": {
+      "gitBlob": "49e36bfa2a3a90d82e7e4d5d9b56bf79a039689a",
+      "sha256": "253c0b2bfbf042f49d302ca56b93763980efd4b3a5e91986d3f1ca21b008f8cd"
+    },
+    "feature/onboarding/src/main/kotlin/com/chimali/feature/onboarding/presentation/model/OnboardingUiState.kt": {
+      "gitBlob": "952690ec888ba81d70cc380866f8736a038fea0c",
+      "sha256": "2de11ca3209e66346eda756274be2963c4bc578a0e946b533d4d19841b983336"
+    },
+    "feature/onboarding/src/main/kotlin/com/chimali/feature/onboarding/presentation/navigation/OnboardingDestinations.kt": {
+      "gitBlob": "45ec84de33ee49a09d5441d5a3ec9dff27507db5",
+      "sha256": "b794638a97d15109c9513d166bbe54caaa59cb70c31cae8f5fb104dd70eb4d4d"
+    },
+    "feature/onboarding/src/main/kotlin/com/chimali/feature/onboarding/presentation/navigation/OnboardingNavGraph.kt": {
+      "gitBlob": "41ac138540b8214b55ed2749424d24531ec2dd2f",
+      "sha256": "bcc50b7c73a2fe03cd3202ab387dd2ce37b80361ce3867a5debdc7953cda6486"
+    },
+    "feature/onboarding/src/main/kotlin/com/chimali/feature/onboarding/presentation/ui/FeatureSelectionScreen.kt": {
+      "gitBlob": "2918fd8c80adedeb9dddba527bd3783bde8bda4b",
+      "sha256": "a828b5324c6cfd6835e8835a2e89284dc36615d0648e1d3bafe1e54f04d94cf7"
+    },
+    "feature/onboarding/src/main/kotlin/com/chimali/feature/onboarding/presentation/ui/IntroScreen.kt": {
+      "gitBlob": "5de7e45e68d48ce3bee848879a7759ed382650a9",
+      "sha256": "a02383b0b02b3a56a35ab798541661a539b6d9e34c6ae5c4b647feff8ea02dea"
+    },
+    "feature/onboarding/src/main/kotlin/com/chimali/feature/onboarding/presentation/viewmodel/OnboardingViewModel.kt": {
+      "gitBlob": "1fd7225af54d75103fed80e634aca44880012a4d",
+      "sha256": "cdaadd6268c825e485e0dda182c5dfcf67c37d80ff65892b129594ca73c0cbcb"
+    },
+    "feature/onboarding/src/test/kotlin/com/chimali/feature/onboarding/presentation/viewmodel/OnboardingViewModelTest.kt": {
+      "gitBlob": "330127545d126eeb27c0065e409da616d30a31da",
+      "sha256": "8f7c3bbb84aa3ed481ab80f77f54413a4c04497bb8edf1bcf36702f173cbf9c7"
+    },
+    "feature/settings/build.gradle.kts": {
+      "gitBlob": "12e497b394e61b73b06f10567bf762bffe5ae57b",
+      "sha256": "9925fefd667e1c6bf7580bb86c60ec9e07f472f919a0fcc30a1e04906c2c496a"
+    },
+    "feature/settings/src/androidTest/kotlin/com/chimali/feature/settings/ui/SettingsScreenTest.kt": {
+      "gitBlob": "f4fcab4241714679526cb58ab5a77c2115249a6e",
+      "sha256": "fc92cd00b6df7fbed8c9488b67abd16caecf16cff4ecd3785a95f568a8e2884f"
+    },
+    "feature/settings/src/main/AndroidManifest.xml": {
+      "gitBlob": "0fd6dadeb8db4089190fa222bd8e82e5ba8f55af",
+      "sha256": "cba879f740245c76ab09f2664d7ebb3bc37845dce24eba0112cb8441e8bc8744"
+    },
+    "feature/settings/src/main/kotlin/com/chimali/feature/settings/di/SettingsModule.kt": {
+      "gitBlob": "e215cef804eb017ca944bc16b0387cd9a4c8e0e9",
+      "sha256": "32841a94549d39f8ee7ea80c476dde92a77d6292babb4cbc5a5bc270e78f98d6"
+    },
+    "feature/settings/src/main/kotlin/com/chimali/feature/settings/ui/BluetoothTransportSettingsUiState.kt": {
+      "gitBlob": "011baf8bf6dfad99b071209ba24e1016aba5bfa8",
+      "sha256": "3998e522b823d8206e4fd2ee1f79c7bb13c89142ccc99b7a8a941beb4ff78b11"
+    },
+    "feature/settings/src/main/kotlin/com/chimali/feature/settings/ui/SettingsScreen.kt": {
+      "gitBlob": "e891f5560906a52f8baf77ef35737102312e6a1b",
+      "sha256": "e03fd8b26c8501f28f991aa2e45ba0abd7851006627f9f933cc594b5d22db97d"
+    },
+    "feature/settings/src/main/kotlin/com/chimali/feature/settings/ui/SettingsSelectionLabels.kt": {
+      "gitBlob": "45797830c821285a937fe220207ff99e422144d6",
+      "sha256": "f49189275f8ca47b457dc717b97aa4bfc6858dea133cd9d1b232a45911ad7168"
+    },
+    "feature/settings/src/main/res/values/transport_strings.xml": {
+      "gitBlob": "10e87e0513478d62026b62e55c8a2d518fa60244",
+      "sha256": "3e5be9ddcb0210ef317c973cc4ffca8606314835bb524ac2fbe1d56a0b4b8bce"
+    },
+    "feature/settings/src/test/kotlin/com/chimali/feature/settings/ui/SettingsSelectionLabelsTest.kt": {
+      "gitBlob": "a42d803e72796019223fd381abac46490df55d57",
+      "sha256": "de520b5f6859afaad4819d5819699ea3d77bcbf2523a6dc7a885fa6a6b2a45e9"
+    },
+    "feature/vault/README.md": {
+      "gitBlob": "f473aab7642e1d048c7870485ff2909b5a93e92a",
+      "sha256": "44a79b1a084eaa8567a42a872cdd2f9716d13447c731e20b70be3781cddac8c9"
+    },
+    "feature/vault/build.gradle.kts": {
+      "gitBlob": "2722f7664d1495af957b227f38a3fbe0f75325c2",
+      "sha256": "9f1edb06aeea45d300f8aec505ca21ece39cc02c860d618a3820d659547d4249"
+    },
+    "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/LabelManagerLifecycleCleanupTest.kt": {
+      "gitBlob": "405060ad762be7a73a24ffc891397940a24e5f3e",
+      "sha256": "c3d8ad47f83f49ac25b9fb9e821397ac74e46cddaac709073c9507c04e47b4fa"
+    },
+    "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/SensitiveDetailScreenDisposalTest.kt": {
+      "gitBlob": "1883b72c924b74871be8d80fdfa2cff609ff8992",
+      "sha256": "8cbb2cb04f91c7a291bf1eef7439d6546c29c6e2349e90a0de57f08a82b9df73"
+    },
+    "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/VaultInputPolicyInstrumentationTest.kt": {
+      "gitBlob": "f30a3c56f7fa86a248c500e1a72c40a7d0f05c64",
+      "sha256": "2338272b9799fb8a3dd8a0a25e3d873a34960ed650fc125c0e2b56cd089f5fbe"
+    },
+    "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/VaultListScreenTest.kt": {
+      "gitBlob": "1b8df70a20bc80ecc7dd4f173bd5a2c5a3288776",
+      "sha256": "1077b9719c730925f7315d2abd785ca673bead6062b6395832a285342b372506"
+    },
+    "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/navigation/VaultNavigationInstrumentationTest.kt": {
+      "gitBlob": "46c0888911152dceab6a54f5373f73e2ced4c515",
+      "sha256": "88192927145cc3e8687815558e003db7506f3d6fa7d10f811eab9423332fffc4"
+    },
+    "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/navigation/VaultOwnershipNavigationTest.kt": {
+      "gitBlob": "55f64e0e7ff60ef4daebfc2cfe798a839522ea27",
+      "sha256": "e7db1c2180a8168e0f2271b50f72db3e12edcdb0df99e38d24cf70be19308bb4"
+    },
+    "feature/vault/src/debug/AndroidManifest.xml": {
+      "gitBlob": "0e00a9c314cb9b9b404ef177d7c42afdbe759aee",
+      "sha256": "6c7829d480e818f099c72b254245c67cf607d9d21e4eecfba3a2f76028bd472a"
+    },
+    "feature/vault/src/iosMain/README.md": {
+      "gitBlob": "4b72c5aa6d9be720a2a5127ac94002ad4ad7f24b",
+      "sha256": "2715e43312d2563c4b188f0348fb530ca0fab3b81fb1759c06fb002226ee658a"
+    },
+    "feature/vault/src/main/AndroidManifest.xml": {
+      "gitBlob": "8bdb7e14b389ac727ace50011a73f8902a4b705a",
+      "sha256": "6dbf673c9f38bb6f1d4a798a226ac4c73c6fb7154754fa891016ba57ee272a01"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/api/VaultMvi.kt": {
+      "gitBlob": "e9a9539d3b1f29a0d44bfe70d402e1724605a213",
+      "sha256": "5ada25303d4ea8635b4c4cfca8698eaf8d05cb8a89f98f0ce601eacbe1fc4252"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/api/VaultService.kt": {
+      "gitBlob": "803e389206b350bf1c802ac6c0c7ce3f5764bd66",
+      "sha256": "54cd40e02fd9d16e2813d1580dbe463cd0c3d97c2d365fbf1aa496881a935136"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultModule.kt": {
+      "gitBlob": "c4e81fb8cc018c5a3075e238fc4ee3969f821ee7",
+      "sha256": "d56e1697b48b11ecac3a4ae160c17198e1733daff78dc99a0bbd0ef6828bb644"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultRepositoryImpl.kt": {
+      "gitBlob": "30589e08fca4478740dddf38e5c907a49b2e29cf",
+      "sha256": "8043fb50609ea22f41a03c9a61c1cd7cfa4dd0acc7050aa12b1b48b737e313f8"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultViewModel.kt": {
+      "gitBlob": "91c70d59e3748088e49f7bf5eb7b0689c1843f60",
+      "sha256": "347207cebc3c83fee5e763b214ada9c5c9186db9abbc3acebd21d1275c675a8f"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/internal/crypto/VaultCryptoService.kt": {
+      "gitBlob": "24672ed58bcd81ff353a76fc65a40f1ee8d3e56d",
+      "sha256": "7338b2d2e079e925552b247cb7401ce3e89a8272b88bf9c1126c12eb07226eb2"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/internal/crypto/VaultCryptoServiceImpl.kt": {
+      "gitBlob": "018a7864e10b8f384e1fca07cb4aa24f05df820e",
+      "sha256": "82725ca4faf65e113e584b30b7eba6f5daf9296af3f2dfa4f5e055eba1f2782d"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/internal/crypto/VaultPayloadCodec.kt": {
+      "gitBlob": "6d6bb354a7096eca7e07545b26c3ced5b114ab0f",
+      "sha256": "92a6da39401dca1e4320505bac245287d34569a3a2a9e3b07e5368d2d21df740"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/internal/payload/CreditCardPayload.kt": {
+      "gitBlob": "98ba8e862f969effd92afa204af3d6719acc0439",
+      "sha256": "6e0db35cbc6dbc65a5381d19149b93bc04c7e581cc5e7c5a3603c4e0957f9b8c"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/internal/payload/CustomField.kt": {
+      "gitBlob": "a08978c32daf88679676aa454f48710f3efd6793",
+      "sha256": "50d2718a8c736d461f6f979d55fb787811e5547059dd05dce27407311312badc"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/internal/payload/PasswordPayload.kt": {
+      "gitBlob": "1289ebb45f50f96c3adf7c9a88c3e771d0e8fb68",
+      "sha256": "561e013658e73a4c6696aaebc94916f8e323cbc8bc9b47ca1a7efd6bc5f4f33a"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/internal/payload/SecureNotePayload.kt": {
+      "gitBlob": "1925d8bf82588e592239ed8694b0fe33d5aa9bfc",
+      "sha256": "55a889e179e972353ef4a634937b0981679fd8a4d62a6b656fc1a1ae750e4bc0"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/internal/payload/SensitivePayload.kt": {
+      "gitBlob": "5b17778b889e5cfe4d9ad86f1c3789a788c3fccb",
+      "sha256": "af7fa9041d4778d8bcc0edaa07d0e274512f7e720b398f65ade466cb8c465a8a"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/model/CustomField.kt": {
+      "gitBlob": "fbffee5a1471842ce6dff7de9a9efffdd51185db",
+      "sha256": "d227170273c51dcb2d30b25a5853c0108ad9208692a39da58a97e4ebe099320c"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/CreditCardDetailScreen.kt": {
+      "gitBlob": "86301a33d99c9952bc4bc025648d48f7b0a5c921",
+      "sha256": "8eefa7715f32dc0fb1b615bcfe54e2f96ecfcc0730cc128cc68e0b5e731aae1d"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/CreditCardDraft.kt": {
+      "gitBlob": "b50ec41660b9f778ea8bd88c2b5f5f52302dfc64",
+      "sha256": "24cdd8e7d975e45601b0600d00643a9cabacc8c023833fb11587c78ec3271e1a"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/CreditCardEntryScreen.kt": {
+      "gitBlob": "dbf5bb21ca1e0af425dfac4b39a4c9bf5eb9920d",
+      "sha256": "24382e7d5373e399d7fe3fcfae1ad848602c83da8662d976572f76c2b261c27c"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/DraftText.kt": {
+      "gitBlob": "119d19df1e6a7c60900fa1cca8d136fe0ff8041b",
+      "sha256": "53e76210d522c0ce43a4a4ed43577b3bacfeb8b586d84d3b79522f3d81f628f2"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/EntrySaveError.kt": {
+      "gitBlob": "f4866ed13fa1ecbe5c5d7ba0fde84d3f8abc5159",
+      "sha256": "195111749be275d766c0a1c1216eab67b7501ac31d5a99f99bf9a750ff19b61e"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/LabelManagerScreen.kt": {
+      "gitBlob": "f7cccfe85db700ca0b333b2e53d5e47597854e15",
+      "sha256": "403cc2c008fef320e6a31376fb075a1700a0c0d7d31894869725f990e5e704ba"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/LabelSelection.kt": {
+      "gitBlob": "7c1908e345bb498613113a52d3a27c81225a1a15",
+      "sha256": "c352eca6e4c7cb84c73957170a890e12673f29edf8d1df60ec5a55f8ad931c35"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/MutableDraftField.kt": {
+      "gitBlob": "0436312e6dff96b61d6d3e783bc59e0d7a038925",
+      "sha256": "1aa4f3fdd4001708373001f18fa283218954388e5ec40e34c9fab096fcb7e7ab"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/PasswordDetailScreen.kt": {
+      "gitBlob": "8c5d4e299fb03dfa1f092458b63b6c828ddb26d9",
+      "sha256": "e165c782aaf1b881df7fb16b964f77a5abb7a5d0923ce7694f90bb0a29c77e60"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/PasswordDraft.kt": {
+      "gitBlob": "a7f21457de90c793be9b523a2fa27265293b606e",
+      "sha256": "051cde221ee093457c7964554e442023690708255bfa5f708e12d282123265e8"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/PasswordEntryScreen.kt": {
+      "gitBlob": "6f92d029e1c96a0a6487183ae4f5e57a0db77eb1",
+      "sha256": "e2f2650039b46a4fa31808d568b59f6827d1fb65a3f7eed7a00e2399a43872e3"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/SecureNoteDetailScreen.kt": {
+      "gitBlob": "b2455eb697bfef44d1bf91a423be49ec875d6c58",
+      "sha256": "202c9c644ce1eef9d8cf92b63ec24785584d316e0c56e92206ddcaec338092fa"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/SecureNoteDraft.kt": {
+      "gitBlob": "60677ab3f5e68342b63c9b924a79bd9f56e23c6c",
+      "sha256": "5cffb773386126f89ea6541629c4e5fa758ccfdfe92597e5797a05dc3408dfa8"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/SecureNoteEntryScreen.kt": {
+      "gitBlob": "7ce2bbba2e37f8c709181cda23ae565317342085",
+      "sha256": "1b898af8e25f3167ad8fcd8e695b2815041faa4916137619eb72c0fcdea667b5"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/SubmissionOwnership.kt": {
+      "gitBlob": "c0801e4a3868bd35e9d78a223da269bb34fac9fd",
+      "sha256": "42a992d7ba9a562454e0ca04ecfed7ff55eddde623dc26e3003f08ea70a1339b"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/VaultInputPolicy.kt": {
+      "gitBlob": "87a3e94ac97236a731343509f9b55efd02f71612",
+      "sha256": "0952d5ed50c9f20d75082f74156a116c2d1b0a585aec07808ff37f1224049386"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/VaultListScreen.kt": {
+      "gitBlob": "4c607bf242e0ff13ae29b19320df7f6dc142b163",
+      "sha256": "01e9cceda7724eba84161571f22d9833734dc2cb7aff4c2b52f9250e522f70e6"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/components/LegibleSecretText.kt": {
+      "gitBlob": "f753a130336ed7691073f074d62ba7e4f052540f",
+      "sha256": "452c2182a8e44cac3a19333f36376f1c13d87c60cd33e6a27950acab52217d27"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/model/LabelUiModel.kt": {
+      "gitBlob": "5a5c74f8d379e674a01e3ac29f40e4659567940c",
+      "sha256": "8bce981960712698192aa9255dfb85d2b8fa2198c1edfa1cddef83a2a0127ae4"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/model/LegibilitySettings.kt": {
+      "gitBlob": "807bbad116150511b0354d8162e5b1eb80154dfe",
+      "sha256": "4859f065e13e15295a0df7aa073766598ff1e9ae93821688845b9aeab1bb05b4"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/navigation/VaultDestinations.kt": {
+      "gitBlob": "0514da06188f1e7961e1a7840e45a04b1379cfc2",
+      "sha256": "d7c0bc73262c9024a7c8ec1e01109343d2d838db934ad4a72e3f07828f3adf01"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/navigation/VaultEditingPayloadCleanup.kt": {
+      "gitBlob": "4a6b0dcc52f0be24360275460b33925ea979bdbf",
+      "sha256": "9360aa78f9ce981a94d5684037ccb34bba9a44d25287ced568f2a92d2e7d828f"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/navigation/VaultNavGraph.kt": {
+      "gitBlob": "acd25be25ead5e1618c0135820bf45525bc7ba0f",
+      "sha256": "3f5a58bb156f543bcf2e9225186c089e7bdab1f434f2abcd661788b1e8343535"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/theme/LegibilityColors.kt": {
+      "gitBlob": "2403d48b828562a3c9e10a7c0cd519b9feff7978",
+      "sha256": "b510a74ce77f053cbdcced47b98c17d6c549d185c622071d59e949d5dc164b04"
+    },
+    "feature/vault/src/main/java/com/chimali/feature/vault/ui/theme/Type.kt": {
+      "gitBlob": "17be4b2b0ee9ef60821514850cbe50f62d8f17ec",
+      "sha256": "ffe37c867b54df5651eff17b8e0ffda3fb10b0ddf27787afa63c74a89f65b997"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/api/VaultItemMemoryTest.kt": {
+      "gitBlob": "8dcf17df251c0292ae9305eb400c5c8082ff3309",
+      "sha256": "0a4c9ed2e5c5a0900d8ee7737814edfce8b2f8b1fe2bc582d1787f909dc17937"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/VaultClipboardOwnershipTest.kt": {
+      "gitBlob": "56713a552c063f91f9825e9978944d6e888b968b",
+      "sha256": "dda657323cf4c48b4ae70936330493f43a0d0e51c00a55d374def9e978336b17"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/VaultDetailOwnershipTest.kt": {
+      "gitBlob": "8f7dda13bd8ba1e3d268fd4e3e0598fa7477724b",
+      "sha256": "33ee77f6aeb8002fadcbfc354e665fa340848a61ec8e6e40e5bef8991501962c"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/VaultRepositoryDiagnosticsPrivacyTest.kt": {
+      "gitBlob": "00738896aa4047131a8197051ede6ffbfb4ca55d",
+      "sha256": "b5cee3ca4c7ad2d472d4764eb1283de51ea2f9f681800b9812aa722887cc1832"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/VaultRepositoryImplIntegrationTest.kt": {
+      "gitBlob": "6551136f3f208de9bd3ca01382298218cf0e1715",
+      "sha256": "ced2010a234c6ec0903ff57e7309422092ee1d1918668b7ee3697a95afaab8a6"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/VaultSubmissionOwnershipTest.kt": {
+      "gitBlob": "b212f7baee969e9dbeaa20ed64bc2cdf03ba3fda",
+      "sha256": "c47a8e5ef67d5bf578d46bedf93a584b1e7fdb4f8fad7eed57eb9ba2b8eb3deb"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/VaultViewModelTest.kt": {
+      "gitBlob": "81b8e44da2beccb62950dd8c5420a1e609f743f4",
+      "sha256": "a594d646fbb9ece8f554501bd6ea9b2bfb79b94fd06371124daca719ecc440a4"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/crypto/CreditCardCryptoTest.kt": {
+      "gitBlob": "14619ffd8555245a6be2c540f85e674ba60eb422",
+      "sha256": "f40da9de7bc808bef309325d32148f61da019e36a3ba64d6346f5e772d19cfe6"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/crypto/PasswordCryptoTest.kt": {
+      "gitBlob": "a8ebbdabb3dccc002a2789572b03d4519f525d84",
+      "sha256": "a81c10d3bed20ac48f39fcb919ed6a0cd50da0cc4dca1bd47baf2d20a4898d77"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/crypto/SecureNoteCryptoTest.kt": {
+      "gitBlob": "242f091ae917b7c13ea1fd82e71ae11208fde3ed",
+      "sha256": "ef3134a3ee266df2962c08b5d3ed9bc4ccfdd10fe5feeea7a420511f896a774d"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/crypto/VaultCancellationCleanupTest.kt": {
+      "gitBlob": "92feb007f70098ff8307edbfbfbc4abd541a79aa",
+      "sha256": "1c5494c05064fca0cb8d2b48431a45d9cf80574e0cf5b035da88c3c280af981c"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/crypto/VaultCryptoOwnershipTest.kt": {
+      "gitBlob": "b21ec786a1d7c08e60a8f0b7081550342ed6314d",
+      "sha256": "5df6e09fcd7cadaebf924663da4b1ba5b032ce33a0456bd48b5be315e2d354b5"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/crypto/VaultCryptoServiceTest.kt": {
+      "gitBlob": "14215a59d5fbc00ccb59207989d103aa63a762f6",
+      "sha256": "25a0cdc69d2544ae4f6ae6caafa15bc6f9b9c7e6e2fc0c268e82232ecd673955"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/crypto/VaultPayloadCodecTest.kt": {
+      "gitBlob": "da58852a35b9fd2e0ddffc2bb3f56accf0e835ed",
+      "sha256": "10a335434b7cc3d10c585062a0879c10da198460f97a72fee5b5adbb588e12fd"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/internal/payload/PayloadCopyOwnershipTest.kt": {
+      "gitBlob": "109476c3377faa5089c888723012f6a612cf1533",
+      "sha256": "d44a9e000300ba3eba37d5f56619be005fccb12363b6bce32ca1539b16310986"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/model/CustomFieldPrivacyTest.kt": {
+      "gitBlob": "bc6f2b8fa1ce7261f0ac92a3c786ef4f337ae67d",
+      "sha256": "62c57178938cd1b1dfeda2940c71250e9f0aa8f66a6a29ae87fe6a5455e0be3c"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/ui/ComposeSecretRetentionTest.kt": {
+      "gitBlob": "61e3171fb6c307110d374c877bba95070aafb55b",
+      "sha256": "922fe5b90dbe76702c850fce22a58d9f87b593d4394aeb450798634d7e1a2a48"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/ui/DraftOwnershipTest.kt": {
+      "gitBlob": "723b3b82f8e6c4ea5e7abe8890bbb492d084bd17",
+      "sha256": "e86cd7fff2dc41b894b857cde04ac6d2048f4ba3b30f381014ed0077cc9f0440"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/ui/MutableDraftFieldTest.kt": {
+      "gitBlob": "6198cd77f705bd55a8323c115edf745a5a1000fe",
+      "sha256": "aa5e668de46867c03147843d73115f3a4dd6c51bf5d2ef78230af02bdd7dcd44"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/ui/SecretRenderingAdapterTest.kt": {
+      "gitBlob": "de5556aadac0e433ceccf5de58d15198bada7309",
+      "sha256": "752e2fd8ef032d5dbc52392a2e7c857f5863fa5e21511079a0b9910879e83ce9"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/ui/VaultInputPolicyTest.kt": {
+      "gitBlob": "4276901f5c33aa97fc5df022d22682810b6ea8c7",
+      "sha256": "50eed594eee4cfc6a680405a9bd27526d0c8d314c9cfd3a19b5c0a2b8b67c29f"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/ui/navigation/VaultDestinationsTest.kt": {
+      "gitBlob": "e06995e9e885626ff2ea6273bec5de40dce79307",
+      "sha256": "f6f63edc9d0de2111a18ee97ad1dde8d503d2b4037bf4e95de592a63976bba0c"
+    },
+    "feature/vault/src/test/java/com/chimali/feature/vault/ui/navigation/VaultEditingPayloadCleanupTest.kt": {
+      "gitBlob": "cf1bae46fd2aa63d76816b49c2cb7d502db60e70",
+      "sha256": "708d34126809d8fc69a9dabf57f81de92d36c5fb7ab3da294da7c24a3ace58ca"
+    },
+    "feature/vault/src/test/resources/vault-legacy-v1/README.md": {
+      "gitBlob": "e5cb79b1975cd7639bca1e471038e07681a85f7a",
+      "sha256": "54978e062df4266d13beb7c1b7b7d57929010f87be4c8d29887c676593158ac7"
+    },
+    "feature/vault/src/test/resources/vault-legacy-v1/card.aes.base64": {
+      "gitBlob": "59331e52bf823e2ccc21ab95a8015c22603fbdb5",
+      "sha256": "bf376aeeb29e4bf9d40b2771bb2efe97de512e497358b10e2654e7d4611bc215"
+    },
+    "feature/vault/src/test/resources/vault-legacy-v1/card.json": {
+      "gitBlob": "250a22c5ca6cf6a04434d68a075bff784cd73aee",
+      "sha256": "0fffa5b7eef97a0d6ab17e45021f2af5984d4f2f2644f9edad15298db316054d"
+    },
+    "feature/vault/src/test/resources/vault-legacy-v1/note.aes.base64": {
+      "gitBlob": "d4dce4be24cbd4223ddf03ca684fdc86f45153e2",
+      "sha256": "e3769f309c39bcb709f79029ce0d7ab44a4570b9164b7ca69c83a6488b3d0e9e"
+    },
+    "feature/vault/src/test/resources/vault-legacy-v1/note.json": {
+      "gitBlob": "79f54f4ee66e820e1d19fa76b1774bdff518a8eb",
+      "sha256": "c72a66d56efdf3b0f6ced8771355a6a2fa96c6689ec887c0256750550016118d"
+    },
+    "feature/vault/src/test/resources/vault-legacy-v1/password.aes.base64": {
+      "gitBlob": "94a42ba68ce44203190ec3e000128f64f0d704a2",
+      "sha256": "7a10b87ab95df3a5cfd3afadbbc37cdcfbac84a0045e203fd1bb7c4594a1e4d3"
+    },
+    "feature/vault/src/test/resources/vault-legacy-v1/password.json": {
+      "gitBlob": "b3c3f9b7fccde109405f251a551ad6f67900a55d",
+      "sha256": "3b6be5681780f9ccd23589fc394f2f4404f74b7abd61177e8765e386b6f48dc8"
+    },
+    "gradle.properties": {
+      "gitBlob": "5b794a45d7f5c980989fc1d87a6a21fb881a38d3",
+      "sha256": "b15230ebedc935e3e880763cd3982498f20f1fb60b329e2f3c008285e1fa30de"
+    },
+    "gradle/gradle-daemon-jvm.properties": {
+      "gitBlob": "500e90918c481dd6ad35dc038bb9fe54e3c08f3d",
+      "sha256": "79e740c9425ee46476ae432a61894c8be526c9062cadeea02949b57ee6690d3b"
+    },
+    "gradle/libs.versions.toml": {
+      "gitBlob": "10240d8a1186a85ab936786bbc5149a1d6cabb39",
+      "sha256": "2e3a654f37e04fcb54d5b3640ca924436005306b3a504303b9df7eddb5f33d34"
+    },
+    "gradle/wrapper/gradle-wrapper.jar": {
+      "gitBlob": "e6441136f3d4ba8a0da8d277868979cfbc8ad796",
+      "sha256": "cb0da6751c2b753a16ac168bb354870ebb1e162e9083f116729cec9c781156b8"
+    },
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "gitBlob": "7e7d24f6f29f0b86e10a92b8660106d628b9c3aa",
+      "sha256": "10af740d6d50f4c4294ae3e3c2e593dbf9b5a03bf25ed0a955155ade7a1bc387"
+    },
+    "settings.gradle.kts": {
+      "gitBlob": "fb32ccfdfb2533e4d4f2f10af5c1240323b01824",
+      "sha256": "4a7a9ee96e927179258aad3e1dd9603fc96d37f7dcbd26f14763fd315f290ad7"
+    }
+  },
+  "interpretation": "APK outputs are built from the exact committed c90 product/build input tree. T176's verifier and runner additions are external harness overlays and are separately hashed; they do not alter the candidate APK source inputs.",
+  "jdkVersion": "25.0.4.1 (Android Studio JBR)",
+  "recordedAtUtc": "2026-12-13T03:50:01.030236+00:00",
+  "schemaVersion": 1
+}

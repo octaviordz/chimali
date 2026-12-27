@@ -1,0 +1,2 @@
+review_item_id,candidate_commit,candidate_tree,review_question,reviewer_disposition,reviewer_evidence_adequacy,reviewer_limitations,reviewer_rationale
+T170-PROCESS-INTERRUPTION-C90,c90dcff66996510ae0f74a2b2fbf94654fe0fc55,fac6ddcd75d9f2b6b84023a50e7e010af0a956e2,"Do the fresh, build-bound ordinary process-termination and force-stop observations support a narrow post-deadline synthetic-clipboard finding while distinguishing retained marker observation from app cleanup?",,,,
