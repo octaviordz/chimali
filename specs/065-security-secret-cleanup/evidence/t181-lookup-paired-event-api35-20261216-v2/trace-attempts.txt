@@ -1,0 +1,3 @@
+attempt=1; outcome=assumption-skip; reason=Trace.isEnabled() was false after the 20-second trace window elapsed; excluded from successful run count
+
+attempt=2; lookup_exit_code=0; outcome=PASS

@@ -1,0 +1,17 @@
+run_label=sec065-t181-lookup-paired-api35-20261216-1022
+candidate_commit=b557e3fb77d94e067648b0b6f5aa756ca71a7229
+candidate_tree=78e59f6867df76c68f38dca2b4c0459b5277ba8e
+device_serial=emulator-5554
+api=35
+abi=x86_64
+apk_id=com.chimali.fido2.traceprivacy.test
+apk_sha256=e5e5c02b3ede0add445e9c8d4f51d14f8499f7dddd8e39baa3ac5659d248144a
+build_command=gradle :feature:fido2:assembleAndroidDeviceTest --rerun-tasks --no-configuration-cache -Pf062OverheadExplore07TestApplicationId=com.chimali.fido2.traceprivacy.test
+paired_test=com.chimali.fido2.data.transport.BluetoothHidTransportPairedEventDeviceTest#successfulAssertionPublishesInteractionSuccessfulForConnectedHost
+paired_result=OK (1 test), instrumentation exit 0, status 0
+lookup_test=com.chimali.fido2.util.performance.LookupTraceSinkPrivacyDeviceTest#lookupSectionEmitsSinkEventsWithCorrelationFieldsOnly
+lookup_result=OK (1 test), instrumentation exit 0, status 0
+perfetto=Perfetto v46.0, 120-second maximum linux.ftrace session; manually stopped after successful lookup test; trace file 4061 bytes
+cleanup=trace file removed from device; isolated instrumentation package uninstalled; postflight package path empty and shell uid 2000
+paired_exit_code=0
+lookup_exit_code=0
