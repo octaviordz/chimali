@@ -39,3 +39,7 @@ Commit `0b139441ec979d312f070d50bc5c48bc1b2038aa`, tree `99852c63a4aacb6b9f6d125
 | `source/feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleAdvertiserDiscoveryDeviceTest.kt` | `feature/fido2/src/androidDeviceTest/kotlin/com/chimali/fido2/data/transport/FidoBleAdvertiserDiscoveryDeviceTest.kt` |
 | `source/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/NordicBleAdvertiserController.kt` | `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/NordicBleAdvertiserController.kt` |
 | `source/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/FidoBleFraming.kt` | `feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/FidoBleFraming.kt` |
+
+## Physical-device packet inventory
+
+Both the discovery and first reconnect review archives passed SHA-256, ZIP CRC and all internal manifest checks. The [discovery Java version receipt](t188-ble-discovery-peer-897239a-20261218/java-version.txt) is byte-identical to the reconnect receipt and matches both manifests. The [discovery cleanup receipt](t188-ble-discovery-peer-897239a-20261218/restore-and-cleanup.txt) records restoration of the Nokia Bluetooth setting and removal of both temporary test packages. The reconnect cleanup is documented in its [attempt history](t188-reconnect-04afa4c-20261218/attempt-history.md). The original device preflight and postflight files include device-specific identifiers and stay in the local packets. The archive checks were historical evidence verification only.

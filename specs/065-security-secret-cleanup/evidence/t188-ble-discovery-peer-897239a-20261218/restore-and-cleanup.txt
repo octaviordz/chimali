@@ -1,0 +1,6 @@
+Successful run end state (2026-12-18):
+- Nokia 5.4/API 31 Bluetooth global setting restored to 0; adapter returned to BLE_ON with no connected peer.
+- Motorola/API 33 Bluetooth global setting remained 1.
+- com.chimali.fido2.test was absent at start of the device-testing session, installed for exploratory and final test runs, then uninstalled successfully from both devices.
+- Post-uninstall pm path com.chimali.fido2.test returned no package path for either device.
+- No pairing, contacts, app credentials, or real passkey data were created or modified.
