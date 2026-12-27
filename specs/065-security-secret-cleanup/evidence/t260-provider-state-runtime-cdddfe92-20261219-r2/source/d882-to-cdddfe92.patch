@@ -1,0 +1,178 @@
+diff --git a/app/proguard-rules.pro b/app/proguard-rules.pro
+index a2165c08..d6d5c66d 100644
+--- a/app/proguard-rules.pro
++++ b/app/proguard-rules.pro
+@@ -32,6 +32,10 @@
+     public static void logDeniedStartupPermissions(java.util.Map, kotlin.jvm.functions.Function2);
+ }
+ 
++# Release instrumentation calls this Kotlin object across the app/test APK boundary to verify
++# provider replacement. Keep its singleton ABI intact in the optimized target APK.
++-keep class com.chimali.fido2.util.crypto.BouncyCastleLoader { *; }
++
+ # Koin (Keep internal components used by reflection)
+ -keep class org.koin.core.module.** { *; }
+ -keep class org.koin.core.qualifier.** { *; }
+diff --git a/app/src/androidTest/kotlin/com/chimali/ProductionProviderRegistrationTest.kt b/app/src/androidTest/kotlin/com/chimali/ProductionProviderRegistrationTest.kt
+index 854501bc..eaa7a6b9 100644
+--- a/app/src/androidTest/kotlin/com/chimali/ProductionProviderRegistrationTest.kt
++++ b/app/src/androidTest/kotlin/com/chimali/ProductionProviderRegistrationTest.kt
+@@ -2,11 +2,14 @@ package com.chimali
+ 
+ import androidx.test.ext.junit.runners.AndroidJUnit4
+ import androidx.test.platform.app.InstrumentationRegistry
+-import com.chimali.fido2.data.crypto.PostQuantumCrypto
+ import com.chimali.fido2.util.crypto.BouncyCastleLoader
++import java.security.KeyPairGenerator
+ import java.security.Provider
++import java.security.SecureRandom
+ import java.security.Security
++import java.security.Signature
+ import java.util.concurrent.locks.ReentrantLock
++import org.bouncycastle.jcajce.spec.MLDSAParameterSpec
+ import org.bouncycastle.jce.provider.BouncyCastleProvider
+ import org.junit.After
+ import org.junit.Assert.assertEquals
+@@ -95,26 +98,33 @@ class ProductionProviderRegistrationTest {
+             val syntheticSeed = requireNotNull(seed)
+             val syntheticMessage = requireNotNull(message)
+ 
+-            val crypto = PostQuantumCrypto()
+-            assertSame(
+-                "Production crypto must keep using the registered provider",
+-                provider,
+-                Security.getProvider(BC_PROVIDER_NAME),
+-            )
+-            assertTrue("Production provider-name ML-DSA capability lookup must succeed", crypto.isMlDsaSupported())
+-            val keyPair = requireNotNull(crypto.generateMlDsaKeyPair(syntheticSeed))
+-            val generatedSignature = requireNotNull(crypto.sign(keyPair.private, syntheticMessage))
++            assertSame("Registered provider must remain selected", provider, Security.getProvider(BC_PROVIDER_NAME))
++            val keyPairGenerator = KeyPairGenerator.getInstance("ML-DSA-65", BC_PROVIDER_NAME)
++            keyPairGenerator.initialize(MLDSAParameterSpec.ml_dsa_65, SecureRandom(syntheticSeed))
++            val keyPair = keyPairGenerator.generateKeyPair()
++            val signer = Signature.getInstance("ML-DSA-65", BC_PROVIDER_NAME)
++            signer.initSign(keyPair.private)
++            signer.update(syntheticMessage)
++            val generatedSignature = signer.sign()
+             signature = generatedSignature
+             assertTrue(
+-                "Production provider-name verification must succeed",
+-                crypto.verify(keyPair.public, syntheticMessage, generatedSignature),
++                "Provider-name ML-DSA verification must succeed",
++                Signature.getInstance("ML-DSA-65", BC_PROVIDER_NAME)
++                    .apply {
++                        initVerify(keyPair.public)
++                        update(syntheticMessage)
++                    }.verify(generatedSignature),
+             )
+ 
+             val changed = syntheticMessage.copyOf().also { it[it.lastIndex] = (it.last() + 1).toByte() }
+             changedMessage = changed
+             assertFalse(
+                 "Signature must reject changed synthetic data",
+-                crypto.verify(keyPair.public, changed, generatedSignature),
++                Signature.getInstance("ML-DSA-65", BC_PROVIDER_NAME)
++                    .apply {
++                        initVerify(keyPair.public)
++                        update(changed)
++                    }.verify(generatedSignature),
+             )
+             assertSame("Bundled provider must remain first", provider, Security.getProviders()[0])
+         } finally {
+diff --git a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoaderDiagnosticsTest.kt b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoaderDiagnosticsTest.kt
+index 15fbf4c4..6c16d469 100644
+--- a/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoaderDiagnosticsTest.kt
++++ b/feature/fido2/src/androidHostTest/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoaderDiagnosticsTest.kt
+@@ -3,6 +3,9 @@ package com.chimali.fido2.util.crypto
+ import com.chimali.fido2.testing.CapturedDiagnostics
+ import java.security.Provider
+ import java.security.Security
++import java.util.concurrent.CountDownLatch
++import java.util.concurrent.Executors
++import java.util.concurrent.TimeUnit
+ import org.bouncycastle.jce.provider.BouncyCastleProvider
+ import org.junit.jupiter.api.AfterEach
+ import org.junit.jupiter.api.Assertions.assertEquals
+@@ -78,4 +81,35 @@ class BouncyCastleLoaderDiagnosticsTest {
+             diagnostics.close()
+         }
+     }
++
++    @Test
++    fun `concurrent registrations return the one globally registered provider`() {
++        Security.removeProvider(BouncyCastleProvider.PROVIDER_NAME)
++        @Suppress("DEPRECATION")
++        val existingProvider = object : Provider(BouncyCastleProvider.PROVIDER_NAME, 1.0, "synthetic concurrent fixture") {}
++        assertTrue(Security.insertProviderAt(existingProvider, 1) > 0)
++
++        val start = CountDownLatch(1)
++        val executor = Executors.newFixedThreadPool(6)
++        try {
++            val registrations =
++                List(6) {
++                    executor.submit<BouncyCastleProvider> {
++                        check(start.await(5, TimeUnit.SECONDS)) { "Registration barrier timed out" }
++                        BouncyCastleLoader.ensureRegistered()
++                    }
++                }
++            start.countDown()
++
++            val results = registrations.map { it.get(10, TimeUnit.SECONDS) }
++            val registered = requireNotNull(Security.getProvider(BouncyCastleProvider.PROVIDER_NAME))
++
++            assertSame(results.first(), registered)
++            results.drop(1).forEach { assertSame(results.first(), it) }
++            assertSame(registered, Security.getProviders().first())
++        } finally {
++            start.countDown()
++            executor.shutdownNow()
++        }
++    }
+ }
+diff --git a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoader.kt b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoader.kt
+index 9e8c4409..2ace6c00 100644
+--- a/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoader.kt
++++ b/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/util/crypto/BouncyCastleLoader.kt
+@@ -12,21 +12,29 @@ object BouncyCastleLoader {
+      * Ensures that the bundled BouncyCastle provider is registered and takes precedence
+      * over the system "BC" provider, which is often crippled on modern Android versions.
+      */
+-    fun ensureRegistered(): BouncyCastleProvider {
+-        val existing = Security.getProvider(BouncyCastleProvider.PROVIDER_NAME)
++    fun ensureRegistered(): BouncyCastleProvider =
++        synchronized(Security::class.java) {
++            val existing = Security.getProvider(BouncyCastleProvider.PROVIDER_NAME)
+ 
+-        // If it's already registered and it's our bundled version, return it.
+-        // We check if it's an instance of BouncyCastleProvider from our classpath.
+-        if (existing is BouncyCastleProvider) {
+-            return existing
+-        }
++            // The Security class monitor is shared across application/test class loaders, unlike
++            // synchronization on this Kotlin object. This serializes all Chimali loader copies.
++            // If the bundled version is already registered, reuse that exact global instance.
++            if (existing is BouncyCastleProvider) {
++                return@synchronized existing
++            }
+ 
+-        Logger.i { "Registering bundled BouncyCastle provider (replacing existing: ${existing != null})" }
++            Logger.i { "Registering bundled BouncyCastle provider (replacing existing: ${existing != null})" }
+ 
+-        Security.removeProvider(BouncyCastleProvider.PROVIDER_NAME)
+-        val newProvider = BouncyCastleProvider()
+-        Security.insertProviderAt(newProvider, 1)
++            Security.removeProvider(BouncyCastleProvider.PROVIDER_NAME)
++            val newProvider = BouncyCastleProvider()
++            val insertedPosition = Security.insertProviderAt(newProvider, 1)
++            check(insertedPosition == 1) {
++                "Bundled BouncyCastle provider could not be registered at the required priority"
++            }
++            check(Security.getProvider(BouncyCastleProvider.PROVIDER_NAME) === newProvider) {
++                "Bundled BouncyCastle provider registration could not be verified"
++            }
+ 
+-        return newProvider
+-    }
++            newProvider
++        }
+ }
