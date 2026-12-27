@@ -10,3 +10,14 @@ All 77 snapshot entries match the raw Git blobs at the repository paths in their
 | [t181-t188-host-cleanup-review-cb83f8ce-20261216](t181-t188-host-cleanup-review-cb83f8ce-20261216/source-bindings.csv) | `cb83f8ce175713ad6c289e8dd65a06d574470742` | 20 |
 
 This records source recovery. No test was rerun and no reviewed decision was changed.
+
+## Retained host reports
+
+The four committed ZIPs passed their SHA-256 sidecar and CRC checks. All 36 archived JUnit reports are byte-identical to the unpacked copies and match their packet manifest. Retrieve the reports from the named ZIP rather than storing a second copy. Totals are per historical packet and can include repeated tests across candidates.
+
+| Archive | Reports | Tests | Failures | Errors | Skips |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [t181-t188-host-cleanup-review-32647e7-20261216.zip](t181-t188-host-cleanup-review-32647e7-20261216.zip) | 7 | 62 | 0 | 0 | 0 |
+| [t181-t188-host-cleanup-review-416438ef-20261216.zip](t181-t188-host-cleanup-review-416438ef-20261216.zip) | 10 | 80 | 0 | 0 | 0 |
+| [t181-t188-host-cleanup-review-47f91ecc-20261216.zip](t181-t188-host-cleanup-review-47f91ecc-20261216.zip) | 10 | 80 | 0 | 0 | 0 |
+| [t181-t188-host-cleanup-review-cb83f8ce-20261216.zip](t181-t188-host-cleanup-review-cb83f8ce-20261216.zip) | 9 | 76 | 0 | 0 | 0 |
