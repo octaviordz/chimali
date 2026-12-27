@@ -1,0 +1,240 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+Reusing configuration cache.
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :core:security:androidPreBuild UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
+> Task :feature:authenticator:preBuild UP-TO-DATE
+> Task :feature:vault:preBuild UP-TO-DATE
+> Task :core:database:preBuild UP-TO-DATE
+> Task :feature:onboarding:preBuild UP-TO-DATE
+> Task :core:common:androidPreBuild UP-TO-DATE
+> Task :core:domain:androidPreBuild UP-TO-DATE
+> Task :feature:fido2:androidPreBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :core:security:preAndroidMainBuild UP-TO-DATE
+> Task :feature:authenticator:preReleaseBuild UP-TO-DATE
+> Task :feature:onboarding:preReleaseBuild UP-TO-DATE
+> Task :core:common:preAndroidMainBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :core:data:preReleaseBuild UP-TO-DATE
+> Task :core:database:preReleaseBuild UP-TO-DATE
+> Task :core:domain:preAndroidMainBuild UP-TO-DATE
+> Task :core:ui:preReleaseBuild UP-TO-DATE
+> Task :feature:settings:preReleaseBuild UP-TO-DATE
+> Task :feature:fido2:preAndroidMainBuild UP-TO-DATE
+> Task :core:common:kmpPartiallyResolvedDependenciesChecker
+> Task :core:security:kmpPartiallyResolvedDependenciesChecker
+> Task :feature:vault:preReleaseBuild UP-TO-DATE
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:domain:generateAndroidMainEmptyResourceFiles
+> Task :core:security:generateAndroidMainEmptyResourceFiles
+> Task :core:common:generateAndroidMainEmptyResourceFiles
+> Task :feature:fido2:generateAndroidMainEmptyResourceFiles
+> Task :core:security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:onboarding:processReleaseNavigationResources
+> Task :feature:authenticator:processReleaseNavigationResources
+> Task :core:domain:kmpPartiallyResolvedDependenciesChecker
+> Task :app:generateReleaseResources
+> Task :core:ui:processReleaseNavigationResources
+> Task :feature:settings:processReleaseNavigationResources
+> Task :core:database:processReleaseNavigationResources
+> Task :core:data:processReleaseNavigationResources
+> Task :feature:vault:processReleaseNavigationResources
+> Task :core:data:generateReleaseResources
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateReleaseBuildConfig
+> Task :feature:fido2:kmpPartiallyResolvedDependenciesChecker
+> Task :feature:fido2:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:database:generateReleaseResources
+> Task :core:ui:generateReleaseResources
+> Task :feature:authenticator:generateReleaseResources
+> Task :feature:fido2:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:generateComposeResClass SKIPPED
+> Task :feature:fido2:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :feature:fido2:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :feature:fido2:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :feature:fido2:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :feature:fido2:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :feature:fido2:generateResourceAccessorsForCommonMain SKIPPED
+> Task :feature:fido2:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :feature:onboarding:generateReleaseResources
+> Task :feature:fido2:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :feature:onboarding:javaPreCompileRelease
+> Task :core:database:javaPreCompileRelease
+> Task :core:ui:javaPreCompileRelease
+> Task :core:data:javaPreCompileRelease
+> Task :feature:authenticator:javaPreCompileRelease
+> Task :app:javaPreCompileRelease
+> Task :feature:settings:javaPreCompileRelease
+> Task :feature:vault:generateReleaseResources
+> Task :feature:settings:generateReleaseResources
+> Task :feature:vault:javaPreCompileRelease
+> Task :core:database:writeReleaseAarMetadata
+> Task :core:data:writeReleaseAarMetadata
+> Task :core:domain:writeAndroidMainAarMetadata
+> Task :core:common:writeAndroidMainAarMetadata
+> Task :feature:fido2:writeAndroidMainAarMetadata
+> Task :core:security:writeAndroidMainAarMetadata
+> Task :core:ui:writeReleaseAarMetadata
+> Task :feature:authenticator:writeReleaseAarMetadata
+> Task :feature:settings:writeReleaseAarMetadata
+> Task :feature:onboarding:writeReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :feature:vault:packageReleaseResources
+> Task :feature:onboarding:packageReleaseResources
+> Task :core:data:packageReleaseResources
+> Task :feature:authenticator:packageReleaseResources
+> Task :core:database:packageReleaseResources
+> Task :app:extractDeepLinksRelease
+> Task :feature:fido2:packageAndroidMainResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:packageReleaseResources
+> Task :core:data:extractDeepLinksRelease
+> Task :feature:vault:writeReleaseAarMetadata
+> Task :core:ui:packageReleaseResources
+> Task :feature:settings:packageReleaseResources
+> Task :core:database:extractDeepLinksRelease
+> Task :feature:authenticator:parseReleaseLocalResources
+> Task :feature:onboarding:parseReleaseLocalResources
+> Task :feature:vault:parseReleaseLocalResources
+> Task :core:data:parseReleaseLocalResources
+> Task :core:database:parseReleaseLocalResources
+> Task :feature:settings:parseReleaseLocalResources
+> Task :feature:fido2:parseAndroidMainLocalResources
+> Task :core:ui:parseReleaseLocalResources
+> Task :core:data:processReleaseManifest
+> Task :core:common:processAndroidMainManifest
+> Task :feature:fido2:generateAndroidMainRFile
+> Task :core:data:generateReleaseRFile
+> Task :core:database:generateReleaseRFile
+> Task :feature:settings:generateReleaseRFile
+> Task :core:ui:generateReleaseRFile
+> Task :feature:onboarding:generateReleaseRFile
+> Task :core:ui:extractDeepLinksRelease
+> Task :feature:authenticator:generateReleaseRFile
+> Task :feature:authenticator:extractDeepLinksRelease
+> Task :core:domain:processAndroidMainManifest
+> Task :feature:onboarding:extractDeepLinksRelease
+> Task :feature:settings:extractDeepLinksRelease
+> Task :feature:vault:extractDeepLinksRelease
+> Task :core:database:processReleaseManifest
+> Task :core:ui:processReleaseManifest
+> Task :core:ui:mapReleaseSourceSetPaths
+> Task :core:database:mapReleaseSourceSetPaths
+> Task :feature:vault:generateReleaseRFile
+> Task :core:security:processAndroidMainManifest
+> Task :feature:fido2:processAndroidMainManifest
+> Task :feature:authenticator:processReleaseManifest
+> Task :core:data:mapReleaseSourceSetPaths
+> Task :feature:authenticator:mapReleaseSourceSetPaths
+> Task :feature:settings:mapReleaseSourceSetPaths
+> Task :feature:fido2:mapAndroidMainSourceSetPaths
+> Task :feature:onboarding:mapReleaseSourceSetPaths
+> Task :feature:authenticator:compileReleaseLibraryResources
+> Task :core:database:compileReleaseLibraryResources
+> Task :feature:settings:processReleaseManifest
+> Task :feature:onboarding:compileReleaseLibraryResources
+> Task :app:preReleaseAndroidTestBuild SKIPPED
+> Task :feature:fido2:compileAndroidMainLibraryResources
+> Task :feature:onboarding:processReleaseManifest
+> Task :feature:vault:mapReleaseSourceSetPaths
+> Task :app:processReleaseAndroidTestNavigationResources
+> Task :feature:settings:compileReleaseLibraryResources
+> Task :core:data:compileReleaseLibraryResources
+> Task :app:generateReleaseAndroidTestResources
+> Task :feature:vault:compileReleaseLibraryResources
+> Task :feature:vault:processReleaseManifest
+> Task :app:packageReleaseAndroidTestResources
+> Task :app:parseReleaseAndroidTestLocalResources
+> Task :core:ui:compileReleaseLibraryResources
+> Task :app:generateReleaseAndroidTestRFile
+> Task :app:processReleaseNavigationResources
+> Task :app:compileReleaseNavigationResources
+> Task :app:parseReleaseLocalResources
+> Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseRFile
+> Task :app:mergeReleaseAndroidTestManifest
+> Task :app:processReleaseAndroidTestManifest
+> Task :app:generateReleaseAndroidTestBuildConfig
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :core:database:generateReleaseVaultDatabaseInterface
+> Task :app:mergeReleaseResources
+> Task :feature:fido2:generateCommonMainFido2DatabaseInterface
+> Task :app:processReleaseResources
+> Task :core:common:kspAndroidMain
+> Task :core:common:compileAndroidMain
+> Task :core:common:bundleAndroidMainClassesToCompileJar
+> Task :core:ui:compileReleaseKotlin
+> Task :core:ui:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:ui:bundleLibCompileToJarRelease
+> Task :core:security:kspAndroidMain
+> Task :core:domain:kspAndroidMain
+> Task :feature:settings:compileReleaseKotlin
+> Task :feature:settings:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:settings:bundleLibCompileToJarRelease
+
+> Task :feature:onboarding:compileReleaseKotlin
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/onboarding/src/main/kotlin/com/chimali/feature/onboarding/di/OnboardingModule.kt:9:9 'fun <reified T : ViewModel> Module.viewModel(qualifier: Qualifier? = ..., noinline definition: Scope.(ParametersHolder) -> T): KoinDefinition<T>' is deprecated. Moved ViewModel DSL package. Remove old imports and use org.koin.core.module.dsl.*.
+
+> Task :feature:onboarding:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:onboarding:bundleLibCompileToJarRelease
+> Task :core:security:compileAndroidMain
+> Task :core:security:bundleAndroidMainClassesToCompileJar
+
+> Task :core:domain:compileAndroidMain
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/core/domain/src/commonMain/kotlin/com/chimali/core/domain/eventsourcing/vault/VaultState.kt:56:58 Redundant call of conversion method.
+
+> Task :core:domain:bundleAndroidMainClassesToCompileJar
+> Task :feature:authenticator:compileReleaseKotlin NO-SOURCE
+> Task :feature:authenticator:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:authenticator:bundleLibCompileToJarRelease
+> Task :core:database:compileReleaseKotlin
+> Task :core:database:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:database:bundleLibCompileToJarRelease
+> Task :core:data:compileReleaseKotlin
+> Task :core:data:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:data:bundleLibCompileToJarRelease
+> Task :feature:vault:kspReleaseKotlin
+> Task :feature:fido2:kspAndroidMain
+
+> Task :feature:vault:compileReleaseKotlin
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultModule.kt:17:9 'fun <reified T : ViewModel> Module.viewModel(qualifier: Qualifier? = ..., noinline definition: Scope.(ParametersHolder) -> T): KoinDefinition<T>' is deprecated. Moved ViewModel DSL package. Remove old imports and use org.koin.core.module.dsl.*.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/vault/src/main/java/com/chimali/feature/vault/ui/VaultListScreen.kt:61:44 'val Icons.Filled.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Label.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/vault/src/main/java/com/chimali/feature/vault/ui/VaultListScreen.kt:82:13 'fun ScrollableTabRow(selectedTabIndex: Int, modifier: Modifier = ..., containerColor: Color = ..., contentColor: Color = ..., edgePadding: Dp = ..., indicator: ComposableFunction1<List<TabPosition>, Unit> = ..., divider: ComposableFunction0<Unit> = ..., tabs: ComposableFunction0<Unit>): Unit' is deprecated. Replaced with PrimaryScrollableTabRow and SecondaryScrollableTabRow tab variants.
+
+> Task :feature:vault:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:vault:bundleLibCompileToJarRelease
+
+> Task :feature:fido2:compileAndroidMain
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletSessionMemoryPressure.kt:22:42 'static field TRIM_MEMORY_RUNNING_CRITICAL: Int' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/crypto/WalletSessionMemoryPressure.kt:24:42 'static field TRIM_MEMORY_MODERATE: Int' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/BleGattTransport.kt:59:18 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/FidoBleGattServer.kt:168:29 'fun setValue(p0: ByteArray!): Boolean' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/data/transport/ProcessTransportSelection.kt:66:40 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/management/CredentialListScreen.kt:311:9 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/PairedDevicesSection.kt:166:9 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/PairedDevicesSection.kt:269:83 'val Icons.Filled.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Label.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/UserVerificationPromptInfo.kt:17:13 'fun setDeviceCredentialAllowed(p0: Boolean): BiometricPrompt.PromptInfo.Builder' is deprecated. Deprecated in Java.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/feature/fido2/src/androidMain/kotlin/com/chimali/fido2/presentation/ui/components/StandardButtons.kt:56:44 'val outlinedButtonBorder: BorderStroke' is deprecated. Please use the version that takes an `enabled` param to get the `BorderStroke` with the correct opacity.
+
+> Task :feature:fido2:bundleAndroidMainClassesToCompileJar
+> Task :app:compileReleaseKotlin
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:bundleReleaseClassesToCompileJar
+
+> Task :app:compileReleaseAndroidTestKotlin
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/app/src/androidTest/kotlin/com/chimali/StartupTest.kt:16:27 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///D:/octav/source/repos/.worktrees/chimali/t260-run-d882/app/src/androidTest/kotlin/com/chimali/navigation/AppShellWithOverlayTest.kt:26:23 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+
+BUILD SUCCESSFUL in 50s
+156 actionable tasks: 156 executed
+Configuration cache entry reused.
+
+EXEC_EXIT_CODE=0
