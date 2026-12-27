@@ -1,0 +1,53 @@
+# T181 / T188 current-candidate review dispatch
+
+Date: 2026-12-17  
+Candidate: `5e1a51dcc3f596cfb893f6177d5b914079ed129f`  
+Tree: `74bd66f8195204095968b0484127be29b6643e24`
+
+All packet ZIPs are under `D:\octav\source\repos\.worktrees\chimali\sec065-t176-c90dcff6\specs\065-security-secret-cleanup\evidence\`.
+
+## Request
+
+Please provide separate, candidate-specific decisions for the T181 and T188 packets below. The set requests **13 T181 decisions** across three packets and **18 T188 decisions** in one candidate-delta packet. Do not transfer a decision between registers, rows, candidates, or historical ledgers.
+
+The reviewer must satisfy project independence criteria for the implementation, test, original T188 response and each prior assessment. Disclose earlier participation per scope. T. A.'s four-scope response is preserved as supplemental context only and does not count as new formal review credit.
+
+## Packets
+
+### T181 — eight current-candidate host rows
+
+- ZIP: `t181-host-row-evidence-5e1a51-20261217.zip`
+- SHA-256: `ad6a68d58ceb57f1b2eddb957c6a5e2ce728ebbe58fb635044c0d09e24882a43`
+- Internal manifest SHA-256: `6fd9e3d39671e5ca3477aded8d0647561b2c4d8c79264ba72cf31005d9a2f539`
+- Includes its `reviewer-instructions.md`; exact-candidate host tests total 18 passed.
+
+### T181 — four additional current-candidate host rows
+
+- ZIP: `t181-host-evidence-supplement-5e1a51-20261217.zip`
+- SHA-256: `6a856bc54b96b24da0898f060c812e5cc875d4c57b6d87c98fa1efc3a0418652`
+- Internal manifest SHA-256: `a97eec3ad1477310d8efb43ad587e26369998a635f2b81320f8e7f40e70fda73`
+- Includes its `reviewer-instructions.md`; 44 mapped tests passed. One unrelated schema audit-time report is retained but explicitly excluded from the row claims.
+
+### T181 — simulated-assessment source-equivalence addendum
+
+- ZIP: `t181-simulated-assessment-current-source-review-5e1a51-20261217.zip`
+- SHA-256: `5e96d7659bd6dadccae317cbc06e338199d11f0904575d21ea2154e5559280a6`
+- Internal manifest SHA-256: `7c8148277d572d70be76b861847907b66359b7780d4f2975574aa77463d15843`
+- Includes its `reviewer-instructions.md`. It asks whether exact fixture/test source equality with the earlier reviewed `f73e09f` candidate supports a bounded overlay at `5e1a51`; it does not claim a current-head rerun.
+
+### T188 — 18-row candidate-delta review
+
+- ZIP: `t188-unresolved-rows-review-5e1a51-20261217.zip`
+- SHA-256: `7f3c59958cfafdda7144d13ab1aa32e92618d83ae5d94a3fb516e59c43d22ad2`
+- Internal manifest SHA-256: `7a87d5edb22b61dd64b6c5420558aa53841a7b57186a969a6290fd592c4c0385`
+- Includes its `reviewer-instructions.md`. This is a focused delta, not a full 96-row current-candidate review; seven separately assessed exact-head rows are intentionally excluded.
+
+All four archives passed ZIP CRC checks. Their in-directory packet verifiers pass against the candidate checkout. The instructions in each packet govern its row-specific review and response format.
+
+## Return package
+
+For each packet, return the completed response preserving packet-owned columns, a rationale/findings document and a SHA-256 manifest. Identify the register, row IDs, exact candidate/tree, reviewer identity/role/date, independence statement, any prior participation, separate dispositions and accepted limitations.
+
+Before any ledger update, verify each response archive and manifest, exact row ID set/order, immutable packet-owned fields, populated reviewer fields, candidate bindings and reviewer eligibility. Preserve historical records and all prior responses. T181 historical R10 remains unchanged; T188 R13 remains unchanged until its exact-candidate delta is reconciled.
+
+This review request does not close T181, T188, T168, T189 or other tasks and grants no production, release, hosted-integration, publication, promotion or target-baseline acceptance.
