@@ -17,3 +17,5 @@ specs/065-security-secret-cleanup/evidence/t260-provider-sync-successors-6201817
 specs/065-security-secret-cleanup/evidence/t260-provider-sync-successors-6201817c-0083f39d-20261220/packet/runtime/release-test-0083f39d-test-signed.apk filter=lfs diff=lfs merge=lfs -text
 specs/065-security-secret-cleanup/evidence/t181-device-test-harness-assumption-217156c-20261216/apk/fido2-androidTest.apk filter=lfs diff=lfs merge=lfs -text
 specs/065-security-secret-cleanup/evidence/t188-reconnect-0b13944-20261218/candidate-androidTest.apk filter=lfs diff=lfs merge=lfs -text
+specs/065-security-secret-cleanup/evidence/t260-provider-sync-successors-6201817c-0083f39d-20261220/release-app-test-signed.apk filter=lfs diff=lfs merge=lfs -text
+specs/065-security-secret-cleanup/evidence/t260-provider-sync-successors-6201817c-0083f39d-20261220/release-test-test-signed.apk filter=lfs diff=lfs merge=lfs -text
