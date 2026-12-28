@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="8" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-12T22:25:41" hostname="localhost">
+  <testsuite name="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" tests="8" failures="0" errors="0" skipped="0" time="7.956" timestamp="2026-12-12T22:25:41" hostname="localhost">
+    <properties>
+      <property name="device" value="[redacted]" />
+    </properties>
+    <testcase name="showsRpNameAndUserNameInConsentState" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="2.222" />
+    <testcase name="showsErrorMessageInErrorState" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.741" />
+    <testcase name="showsCreatePasskeyButtonAndCancelButtonInConsentState" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.829" />
+    <testcase name="rpAndUserCardsHaveMergedDescendantsForTalkBack" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.843" />
+    <testcase name="hidesRetryButtonForNonRetryableErrors" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.696" />
+    <testcase name="cancelButtonClickTriggersOnCancelCallback" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="1.082" />
+    <testcase name="confirmButtonClickTriggersOnConfirmCallback" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.847" />
+    <testcase name="showsProgressIndicatorInProcessingState" classname="com.chimali.fido2.presentation.ui.RegistrationPromptScreenTest" time="0.696" />
+  </testsuite>
+</testsuites>

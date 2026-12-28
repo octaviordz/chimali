@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="7" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-12T22:26:45" hostname="localhost">
+  <testsuite name="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" tests="7" failures="0" errors="0" skipped="0" time="6.412" timestamp="2026-12-12T22:26:45" hostname="localhost">
+    <properties>
+      <property name="device" value="[redacted]" />
+    </properties>
+    <testcase name="awaitingBiometric_showsVerifyingIdentity" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="1.879" />
+    <testcase name="awaitingUserConsent_displaysRpIdAndConfirmButton" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.901" />
+    <testcase name="processingState_showsProgressIndicator" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.680" />
+    <testcase name="awaitingUserConsent_showsMultiplePasskeysHint" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.759" />
+    <testcase name="successState_showsSignedInMessage" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.685" />
+    <testcase name="errorState_showsErrorMessageAndRetryButton" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.789" />
+    <testcase name="nonRetryableError_hidesRetryButton" classname="com.chimali.fido2.presentation.ui.AuthenticationPromptScreenTest" time="0.719" />
+  </testsuite>
+</testsuites>
