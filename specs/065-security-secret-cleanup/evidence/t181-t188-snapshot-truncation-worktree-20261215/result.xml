@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.eventsourcing.PasskeyEventStorageOwnershipTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-16T02:09:32.793Z" hostname="LOQ15IRX10-3" time="1.277">
+  <properties/>
+  <testcase name="snapshot decoder rejects truncated input and clears sanitized bytes after decoder failure()" classname="com.chimali.fido2.data.eventsourcing.PasskeyEventStorageOwnershipTest" time="1.262"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
