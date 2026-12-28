@@ -1,0 +1,1 @@
+/data/misc/perfetto-traces/t181_lookup_pair_20261216_v2b.pftrace: 1 file pulled, 0 skipped. 1.9 MB/s (4061 bytes in 0.002s)

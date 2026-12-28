@@ -1,0 +1,1 @@
+-rw------- 1 shell shell 4061 2026-12-16 10:22 /data/misc/perfetto-traces/t181_lookup_pair_20261216_v2b.pftrace
