@@ -1,0 +1,11 @@
+duration_ms: 30000
+buffers { size_kb: 8192 fill_policy: DISCARD }
+data_sources {
+  config {
+    name: "linux.ftrace"
+    ftrace_config {
+      atrace_categories: "view"
+      atrace_apps: "com.chimali.fido2.traceprivacy.test"
+    }
+  }
+}

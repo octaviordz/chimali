@@ -1,0 +1,6 @@
+Perfetto trace session confirmed active before the connected test was launched.
+Device run: physical ASUS AI2302, serial [redacted-device], Android API 35 / arm64-v8a.
+JUnit: 1 test, 0 failures, 0 errors, 0 skips; result timestamp 2026-12-18T08:11:44.
+Observed sink output: 10 events across 4 event types. The captured test-source file is untracked at the candidate commit; all production-source files are tracked and match their HEAD blobs listed in source-bindings.csv.
+Build was performed in a dirty worktree; see workspace-source-delta.patch for the sole tracked source change. The other tracked changes were documentation/evidence bookkeeping. APK SHA-256 is recorded; installed APK byte hash was not queried from the device.
+No target row or other candidate is covered; this packet requests only T181 behavior and T207 evidence-mapping dispositions for the named row.
