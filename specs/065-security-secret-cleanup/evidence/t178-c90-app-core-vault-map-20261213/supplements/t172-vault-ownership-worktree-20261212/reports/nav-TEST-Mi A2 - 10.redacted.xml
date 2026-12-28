@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="21" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-12T22:00:21" hostname="localhost">
+  <testsuite name="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" tests="21" failures="0" errors="0" skipped="0" time="64.381" timestamp="2026-12-12T22:00:21" hostname="localhost">
+    <properties>
+      <property name="device" value="[redacted]" />
+    </properties>
+    <testcase name="systemBackDiscardReloadsOriginalDetails[PASSWORD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="7.813" />
+    <testcase name="disposingGraphWhileSavingSuppressesLateCompletion[PASSWORD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="3.132" />
+    <testcase name="backgroundingErasesListBuffersAndForegroundReloadsActiveItems[PASSWORD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="0.897" />
+    <testcase name="backgroundingDiscardsEditorDraftAndReturnsToReloadedList[PASSWORD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="2.960" />
+    <testcase name="failedSaveRetainsDraftAndRetryReopensUpdatedDetails[PASSWORD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="4.080" />
+    <testcase name="discardReloadsOriginalDetailsAndCustomFields[PASSWORD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="3.648" />
+    <testcase name="restoredEditorReturnsToListWithoutRestoringPlaintextDraft[PASSWORD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="3.617" />
+    <testcase name="systemBackDiscardReloadsOriginalDetails[CREDIT_CARD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="3.513" />
+    <testcase name="disposingGraphWhileSavingSuppressesLateCompletion[CREDIT_CARD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="2.498" />
+    <testcase name="backgroundingErasesListBuffersAndForegroundReloadsActiveItems[CREDIT_CARD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="0.797" />
+    <testcase name="backgroundingDiscardsEditorDraftAndReturnsToReloadedList[CREDIT_CARD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="2.642" />
+    <testcase name="failedSaveRetainsDraftAndRetryReopensUpdatedDetails[CREDIT_CARD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="3.854" />
+    <testcase name="discardReloadsOriginalDetailsAndCustomFields[CREDIT_CARD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="3.487" />
+    <testcase name="restoredEditorReturnsToListWithoutRestoringPlaintextDraft[CREDIT_CARD]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="3.442" />
+    <testcase name="systemBackDiscardReloadsOriginalDetails[NOTE]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="3.000" />
+    <testcase name="disposingGraphWhileSavingSuppressesLateCompletion[NOTE]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="2.233" />
+    <testcase name="backgroundingErasesListBuffersAndForegroundReloadsActiveItems[NOTE]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="0.792" />
+    <testcase name="backgroundingDiscardsEditorDraftAndReturnsToReloadedList[NOTE]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="2.371" />
+    <testcase name="failedSaveRetainsDraftAndRetryReopensUpdatedDetails[NOTE]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="3.364" />
+    <testcase name="discardReloadsOriginalDetailsAndCustomFields[NOTE]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="3.041" />
+    <testcase name="restoredEditorReturnsToListWithoutRestoringPlaintextDraft[NOTE]" classname="com.chimali.feature.vault.ui.navigation.VaultOwnershipNavigationTest" time="3.200" />
+  </testsuite>
+</testsuites>

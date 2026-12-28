@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-13T00:52:31" hostname="localhost">
+  <testsuite name="com.chimali.feature.vault.ui.VaultListScreenTest" tests="1" failures="0" errors="0" skipped="0" time="32.056" timestamp="2026-12-13T00:52:31" hostname="localhost">
+    <properties>
+      <property name="device" value="[redacted]" />
+    </properties>
+    <testcase name="passwordDetailMarksAndAttemptsForegroundCleanupAfterThirtySeconds" classname="com.chimali.feature.vault.ui.VaultListScreenTest" time="32.056" />
+  </testsuite>
+</testsuites>

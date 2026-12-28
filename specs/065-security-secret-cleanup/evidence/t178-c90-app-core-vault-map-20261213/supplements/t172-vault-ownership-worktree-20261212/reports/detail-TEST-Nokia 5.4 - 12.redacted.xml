@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="6" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-12T22:11:19" hostname="localhost">
+  <testsuite name="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" tests="6" failures="0" errors="0" skipped="0" time="6.069" timestamp="2026-12-12T22:11:19" hostname="localhost">
+    <properties>
+      <property name="device" value="[redacted]" />
+    </properties>
+    <testcase name="secureNoteDetailErasesReplacedPayloadWithoutErasingReplacement" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="1.716" />
+    <testcase name="creditCardDetailErasesAllPayloadBuffersOnDisposal" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="1.088" />
+    <testcase name="creditCardDetailErasesReplacedPayloadWithoutErasingReplacement" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="0.847" />
+    <testcase name="secureNoteDetailErasesAllPayloadBuffersOnDisposal" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="0.709" />
+    <testcase name="passwordDetailErasesAllPayloadBuffersOnDisposal" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="0.864" />
+    <testcase name="passwordDetailErasesReplacedPayloadWithoutErasingReplacement" classname="com.chimali.feature.vault.ui.SensitiveDetailScreenDisposalTest" time="0.845" />
+  </testsuite>
+</testsuites>
