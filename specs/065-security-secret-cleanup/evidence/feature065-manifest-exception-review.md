@@ -144,3 +144,5 @@ The retained `47361726` record describes compilation. Its commit object is unava
 The d882912a preflight source Git blob matches the recorded blob ID. Converting the Git blob from LF to CRLF reproduces the recorded checkout SHA-256.
 
 The local R2/R3 transfer archive `t181-review-packets-r2-r3-20261213.zip` (SHA-256 `839f75258ba02dbc2fb3b62e2c79481bf11dbb23efdd38b1a78fe44f49dc41a4`) passed ZIP CRC validation. Its tracking CSV matches the committed later revision byte-for-byte at `92d0ad1b6d6c78823c0f5e8b45f5df26ffd277cfd5205b762fa590200c2830ea`, and both archived reassessment manifests record that digest. The earliest digest `68a6d2c3be44c1fe947a17df98f4f5072a018640529ab57f4945087d926aefbe` is still unresolved.
+
+A local unreachable-object scan checked the SHA-256 of 9,552 nonempty unreachable Git blobs up to 500,000 bytes. None matched the earliest T181 tracking digest. This search supplements the path and archive checks above.
