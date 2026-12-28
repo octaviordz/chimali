@@ -1,0 +1,12 @@
+review_item_id,evidence_packets,reviewer_disposition,reviewer_rationale,reviewer_limitations
+USAGE-U-FIDO-CONSENT-CONTEXT-MIGRATION-001,t181-t188-unresolved-followup-f5c86b1-20261215.zip,,,
+USAGE-U-FIDO-MIGRATION-2-001,t181-t188-unresolved-followup-f5c86b1-20261215.zip,,,
+USAGE-U-FIDO-PAIRED-HOST-SCHEMA-001,t181-t188-unresolved-followup-f5c86b1-20261215.zip,,,
+USAGE-U-FIDO-PASSKEY-SNAPSHOT-DECODE-OWNER-001,t181-t188-unresolved-followup-f5c86b1-20261215.zip; t181-t188-snapshot-review-worktree-20261215.zip,,,
+USAGE-U-FIDO-RESET-HANDLER-OWNER-001,t181-t188-reset-handler-worktree-20261215.zip,,,
+USAGE-U-FIDO-MAKE-CREDENTIAL-RESULT-OWNER-001,t181-t188-make-result-real-owner-worktree-20261215.zip,,,
+USAGE-U-FIDO-USER-CONSENT-REPOSITORY-API-001,t181-t188-consent-cancel-worktree-20261215.zip; t181-t188-consent-emission-worktree-20261215.zip,,,
+USAGE-U-FIDO-RELYING-PARTY-RESET-CLEANUP-001,t181-t188-reset-readback-worktree-20261215.zip,,,
+USAGE-U-FIDO-RP-ENTITY-OWNER-001,t181-t188-rp-entity-f5-existing-evidence-20261215.zip,,,
+USAGE-U-FIDO-RP-STATISTICS-REMOVAL-001,t181-t188-rp-stats-sql-f5-20261215.zip,,,
+USAGE-U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001,t181-t188-search-ownership-f5-existing-20261215.zip,,,
