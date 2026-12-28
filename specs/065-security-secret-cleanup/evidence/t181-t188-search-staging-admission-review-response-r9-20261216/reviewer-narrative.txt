@@ -1,0 +1,796 @@
+Copy and paste the following directly to the implementation agent.
+
+---
+
+# Independent Security Review — T237 Search Credential Ownership
+
+**Reviewer:** T. A.  
+**Role:** Independent security reviewer  
+**Review date:** 2026-12-16  
+**Overall disposition:** Both candidate-specific rows accepted with limitations.
+
+## 1. Executive disposition
+
+| Task | Review item | Disposition |
+|---|---|---|
+| T181 | `U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001` | **Accepted with limitations** |
+| T188 | `USAGE-U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001` | **Accepted with limitations** |
+
+The candidate adequately addresses the reviewed staging-admission exception, downstream collector rejection and cancellation during emission.
+
+The cancellation evidence establishes cleanup when cancellation is raised after the collector receives the credential but before emission returns successfully. Cancellation following a completed ownership transfer remains a separate lifecycle consideration.
+
+No additional mandatory remediation or execution is required for these two bounded dispositions.
+
+## 2. Reviewer identity and independence
+
+I authored previous independent reassessments. I did not author this implementation, its test remediation or the original T188 response.
+
+Reviewer eligibility relies on the project owner's previously recorded confirmation of session and cross-session independence from the implementation authors and original T188 response author.
+
+I cannot independently audit authorship across other sessions. If the existing eligibility confirmation excludes this candidate, classify this response as supplemental pending confirmation.
+
+Both decisions are based on independent inspection of the current candidate. No predecessor disposition has been carried forward.
+
+## 3. Candidate and evidence verification
+
+**Candidate commit**
+
+```text
+5e507937a283201fee633315f16d2c404b560532
+```
+
+**Candidate tree**
+
+```text
+0fc587b4a1ce6de7786d2c006e65fd9486d57307
+```
+
+**Immediate parent**
+
+```text
+b4833602b5d07acc32c54354382514eb3eba4432
+```
+
+**Implementation comparison base**
+
+```text
+266def6be7a1f282a2e6343c93b9c1fbfc8b1982
+```
+
+**Transfer archive**
+
+```text
+t181-t188-search-staging-admission-candidate-5e507937-20261216.zip
+```
+
+**Expected and independently verified archive SHA-256**
+
+```text
+4abb16247e6c499972dc8025fdba922e33b8297025fcb148f98c7fe29650b88d
+```
+
+**Independently observed verifier SHA-256**
+
+```text
+960129fe9658519f1d82b636592d616d01f5d87fcf30b90765f9741e7da4e035
+```
+
+### Verification results
+
+| Verification | Result |
+|---|---|
+| Transfer archive SHA-256 | PASS |
+| `FILE-SHA256SUMS.txt`, 14 entries | PASS |
+| Exact candidate commit | PASS |
+| Exact candidate tree | PASS |
+| Immediate parent | PASS |
+| Four candidate-bound source snapshots | PASS |
+| Candidate patch against declared comparison base | PASS |
+| Repository-bound `verify.py` | PASS |
+| Repository outer suite | 16/16 passed |
+| Nested credential-management suite | 46/46 passed |
+| Credential-management ViewModel suite | 32/32 passed |
+| **Total retained host tests** | **94/94 passed** |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+
+I independently verified the archive and file manifest, executed the bundled verifier against the Chimali checkout, inspected the Git-bound source snapshots and patch, and reviewed the retained JUnit XML evidence.
+
+I also inspected `SearchCredentialsUseCase.kt` directly from the exact candidate Git object to confirm its delegation and documented ownership contract.
+
+The underlying Gradle tests were assessed using retained execution evidence. I did not independently rebuild the candidate or rerun Gradle.
+
+The sealed archive and candidate were preserved.
+
+### Execution provenance limitations
+
+The following limitations remain applicable:
+
+- The execution worktree contained unrelated tracked and untracked changes.
+- Four supplied source snapshots are independently bound to candidate Git blobs.
+- No clean-checkout execution is established.
+- No raw focused Gradle console transcript was retained.
+- Focused KtLint is reported as having passed before commit on the same source bytes.
+- The additional Gradle bootstrap attempt and wrapper-lock failure produced no test result.
+
+Neither failed bootstrap attempt receives test execution credit.
+
+The 94 passing tests refer exclusively to the retained JUnit evidence.
+
+---
+
+# 4. Evidence reviewed
+
+## Candidate-bound implementation and test sources
+
+- `CredentialOwnership.kt`
+- `CredentialRepositoryReadOperations.kt`
+- `CredentialManagementViewModel.kt`
+- `CredentialRepositoryImplTest.kt`
+
+## Additional candidate source inspection
+
+- `SearchCredentialsUseCase.kt`
+
+## Supporting evidence
+
+- `candidate-binding.txt`
+- `candidate.patch`
+- `validation.md`
+- `reviewer-instructions.md`
+- `FILE-SHA256SUMS.txt`
+- `verify.py`
+- `TEST-com.chimali.fido2.data.repository.CredentialRepositoryImplTest.xml`
+- `TEST-com.chimali.fido2.data.repository.CredentialRepositoryImplTest-CredentialManagementTests.xml`
+- `TEST-com.chimali.fido2.presentation.management.CredentialManagementViewModelTest.xml`
+
+The following cases were individually located in the retained JUnit reports:
+
+1. `rejected credential batch admission erases the untransferred credential`
+2. `throwing credential batch admission erases owner and propagates failure`
+3. `search erases transferred credential when downstream rejects emission`
+4. `search cancellation after emission erases credential and source row`
+5. `cancelled search preserves cancellation without exposing query marker`
+
+The fifth case provides complementary ViewModel evidence. Its report entry alone does not establish comprehensive ViewModel ownership cleanup.
+
+---
+
+# 5. Technical ownership assessment
+
+## 5.1 Search use-case contract
+
+The exact candidate's `SearchCredentialsUseCase` delegates search to the credential repository.
+
+Its documented contract establishes that:
+
+- The search flow borrows the query throughout collection.
+- The caller retains responsibility for erasing the query after collection.
+- Successfully accepted credential emissions transfer ownership to the collector.
+- Rejected emissions remain the producer's cleanup responsibility.
+
+The implementation delegates directly to:
+
+```kotlin
+passkeyCredentialRepository.searchCredentials(query)
+```
+
+Consequently, the repository emission logic and consuming ViewModel's staging behavior are the relevant implementation boundaries for these review rows.
+
+## 5.2 Repository ownership during emission
+
+`CredentialRepositoryReadOperations.searchCredentials` obtains credential rows and hydrates domain credentials.
+
+Matching credentials are emitted through the ownership-aware emission helper.
+
+Nonmatching credentials are explicitly erased.
+
+The repository encloses source-row processing in a `finally` block that erases sensitive metadata from the loaded entities.
+
+The emission helper follows this pattern:
+
+```kotlin
+try {
+    emit(credential)
+    transferred = true
+} finally {
+    if (!transferred) credential.eraseSensitiveText()
+}
+```
+
+The transfer flag changes only after normal return from `emit`.
+
+This provides the following behavior:
+
+| Execution path | Ownership behavior |
+|---|---|
+| Credential does not match query | Repository erases credential |
+| Collector accepts emission normally | Ownership transfers to collector |
+| Collector throws during emission | Repository retains cleanup responsibility |
+| Collector raises cancellation during emission | Repository retains cleanup responsibility |
+| Search processing exits | Source-row metadata cleanup executes |
+
+The production structure supports the reviewed exceptional-path cleanup contract.
+
+## 5.3 Staging admission ownership
+
+The candidate moves credential admission into a shared domain-model helper.
+
+The reviewed implementation is:
+
+```kotlin
+internal fun MutableList<PasskeyCredential>.admitCredential(
+    credential: PasskeyCredential,
+    admit: () -> Boolean = { add(credential) },
+) {
+    var admitted = false
+    try {
+        check(admit()) { "Credential batch admission failed" }
+        admitted = true
+    } finally {
+        if (!admitted) credential.eraseSensitiveText()
+    }
+}
+```
+
+The helper protects two distinct failure modes:
+
+1. The admission callback returns `false`.
+2. The admission callback throws before completing successfully.
+
+The credential is erased when admission does not complete.
+
+Successful admission transfers responsibility to the destination batch.
+
+The implementation contains no catch-and-replace behavior for exceptions thrown by the admission callback.
+
+## 5.4 ViewModel staging and promotion into retained state
+
+`CredentialManagementViewModel` now collects search results through:
+
+```kotlin
+searchCredentialsUseCase(operationQuery).collect { credential ->
+    stagedResults.admitCredential(credential)
+}
+```
+
+This replaces unguarded list insertion at the reviewed boundary.
+
+The ViewModel maintains a separate transfer flag for the staged result collection.
+
+Before ownership transfer, its `finally` block:
+
+- Releases the active search-job reference when applicable.
+- Erases the operation query.
+- Erases staged credentials no longer owned when the staged batch has not transferred.
+
+The generation check occurs before replacement of the retained credential list.
+
+The reviewed source therefore distinguishes:
+
+- The credential currently undergoing admission.
+- Previously accepted credentials in the temporary staging batch.
+- Credentials transferred into retained ViewModel state.
+- Replaced credentials that must be released.
+- The borrowed search-query lifetime.
+
+This provides complementary ownership protection across repository emission and ViewModel staging.
+
+---
+
+# 6. Exceptional-path assessment
+
+## 6.1 Staging-admission exception
+
+**Test**
+
+```text
+throwing credential batch admission erases owner and propagates failure
+```
+
+The test creates an independent credential candidate through `testCredential.copy()`.
+
+It establishes a populated RP ID precondition and injects a specific `IllegalStateException` through the admission callback.
+
+The test subsequently verifies:
+
+- The original exception instance propagates using `assertSame`.
+- The candidate's RP ID text is cleared.
+- The candidate's user ID text is cleared.
+- The candidate's username text is cleared.
+- The candidate's display-name text is cleared.
+- The candidate's credential ID bytes are zeroed.
+- The original fixture's RP ID remains intact.
+
+The post-failure assertions occur before the test's own teardown cleanup.
+
+The existing rejected-admission case separately covers an admission callback that returns false.
+
+### Assessment
+
+**Accepted with limitations.**
+
+The evidence directly establishes cleanup of the reviewed credential owner when staging admission throws.
+
+The source establishes use of this helper by the ViewModel.
+
+The test injects failure directly into the shared helper. It does not reproduce an actual allocation failure or execute a complete failing ViewModel search pipeline.
+
+Those limitations do not prevent bounded acceptance.
+
+---
+
+## 6.2 Downstream collector failure
+
+**Test**
+
+```text
+search erases transferred credential when downstream rejects emission
+```
+
+The test constructs a copied source row and provides that row through the mocked DAO.
+
+It performs a credential search and retains the credential received by the downstream collector.
+
+The collector deliberately throws an `IllegalStateException`.
+
+The test verifies that the downstream rejection is observed and checks the expected failure message.
+
+It subsequently checks the retained credential and original supplied source row.
+
+### Credential checks
+
+- RP ID text.
+- User ID text.
+- Username text.
+- Display-name text.
+- Credential ID bytes.
+
+### Source-row checks
+
+- `rp_id`
+- `rp_name`
+- `user_id`
+- `user_name`
+- `user_display_name`
+
+The source-row fixture creates distinct copies of these arrays before collection.
+
+The test inspects the same retained credential object and supplied row after exceptional collection exit.
+
+The query is independently erased by test cleanup.
+
+### Exception propagation qualification
+
+This test checks exception type and message.
+
+It does not explicitly retain the exception instance and use `assertSame`.
+
+The implementation's `finally` structure provides supporting evidence that the exception propagates without intentional replacement.
+
+### Assessment
+
+**Accepted with limitations.**
+
+The evidence adequately establishes exceptional cleanup of the reviewed hydrated credential and five sensitive source-row arrays during downstream rejection.
+
+Strict downstream exception-object identity remains outside the directly demonstrated assertions.
+
+---
+
+## 6.3 Cancellation after the collector receives an emission
+
+**Test**
+
+```text
+search cancellation after emission erases credential and source row
+```
+
+The new test creates a synthetic `CancellationException` and retains the credential supplied to the collector.
+
+The collector then throws that cancellation instance.
+
+The test verifies:
+
+```kotlin
+assertSame(cancellation, thrown)
+```
+
+It independently checks cleanup of the retained credential's four sensitive text owners, credential ID byte array and five supplied sensitive source-row arrays.
+
+The cancellation is therefore observed and propagated without replacement in the tested execution.
+
+The test's query cleanup remains separate from production credential and source-row cleanup.
+
+### Important cancellation boundary
+
+The collector receives the credential and throws before returning successfully.
+
+Consequently, the repository's `emit(credential)` call has not completed normally and the producer's transfer flag remains false.
+
+The evidence establishes:
+
+- Cancellation after delivery into the collector callback.
+- Exceptional exit from the emission operation.
+- Preservation of the cancellation exception instance.
+- Cleanup of the untransferred hydrated credential.
+- Cleanup of the reviewed source-row arrays.
+
+The evidence does not directly establish:
+
+- Cancellation after `emit` has returned successfully.
+- Cancellation after ownership has transferred into the retained ViewModel list.
+- All asynchronous cancellation races.
+- Cleanup during every possible lifecycle transition.
+- Physical coroutine interruption caused by an external scheduler or device event.
+
+The distinction matters when recording the acceptance boundaries.
+
+### Assessment
+
+**Accepted with limitations.**
+
+The new test adequately addresses the candidate's requested cancellation-during-emission cleanup scope.
+
+A broader post-transfer cancellation claim would require additional evidence.
+
+---
+
+# 7. Same-reference and assertion-strength assessment
+
+The packet provides meaningful retained-owner evidence.
+
+| Assertion property | Assessment |
+|---|---|
+| Staging failure retains candidate credential reference | Verified |
+| Staging failure preserves exception identity | Verified |
+| Downstream failure retains emitted credential object | Verified |
+| Downstream failure preserves exception type and message | Verified |
+| Downstream failure preserves exact exception identity | Not directly asserted |
+| Cancellation retains emitted credential object | Verified |
+| Cancellation preserves exception identity | Verified |
+| Original supplied source-row object retained | Verified |
+| Five sensitive source-row arrays checked after exit | Verified |
+| Four credential text owners checked after exit | Verified |
+| Credential ID bytes checked after exit | Verified |
+| Every underlying mutable array independently retained and identity-asserted before cleanup | Not established |
+
+The tests use retained credential and row objects and subsequently examine the relevant properties.
+
+They do not individually retain every underlying mutable array before cleanup and assert reference identity afterward.
+
+Likewise, the admission test captures a copy of the original credential ID bytes, while its postcondition uses that copy's length when constructing the expected zero-filled array.
+
+The populated synthetic fixtures, retained owner references, source inspection and direct postconditions collectively support the reviewed bounded cleanup assessment.
+
+Do not characterize this evidence as exhaustive proof of every underlying allocation's identity or physical destruction.
+
+---
+
+# 8. T181 disposition
+
+**Task:** T181
+
+**Review item**
+
+```text
+U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001
+```
+
+**Candidate**
+
+```text
+5e507937a283201fee633315f16d2c404b560532
+```
+
+**Tree**
+
+```text
+0fc587b4a1ce6de7786d2c006e65fd9486d57307
+```
+
+**Disposition: Accepted with limitations.**
+
+## Rationale
+
+The candidate provides a guarded credential-admission mechanism that erases unadmitted credential owners on both rejection and exception.
+
+The focused tests directly establish:
+
+- Admission exception propagation with preserved exception identity.
+- Erasure of the rejected credential's sensitive metadata and credential ID bytes.
+- Cleanup of hydrated credentials during downstream rejection.
+- Cleanup of sensitive source-row arrays during downstream rejection.
+- Cleanup of hydrated credentials and sensitive source-row arrays during cancellation inside the collector.
+- Propagation of the original cancellation exception.
+
+The production ViewModel uses the same admission helper when collecting search credentials.
+
+The repository retains cleanup responsibility until emission completes successfully.
+
+The evidence adequately addresses the bounded T181 search ownership and exceptional-exit cleanup requirements under review.
+
+## Evidence references
+
+- `CredentialOwnership.kt`
+- `CredentialRepositoryReadOperations.kt`
+- `CredentialManagementViewModel.kt`
+- `CredentialRepositoryImplTest.kt`
+- Repository outer and nested management JUnit reports.
+- Candidate-bound patch and source verification.
+- Exact candidate `SearchCredentialsUseCase.kt` delegation.
+
+## Accepted limitations
+
+- Synthetic host/JVM execution.
+- Shared worktree containing unrelated changes.
+- No independent clean-checkout execution.
+- No exhaustive underlying array-identity proof.
+- No direct downstream rejection exception-identity assertion.
+- Cancellation raised inside the collector before successful emission completion.
+- No comprehensive post-transfer cancellation or lifecycle proof.
+- No device, heap, provider, native, operating-system or physical-erasure acceptance.
+- No production, release, signing or integration acceptance.
+
+## Additional evidence requested
+
+None mandatory for this bounded T181 disposition.
+
+Record a new candidate-specific decision without carrying forward any predecessor disposition.
+
+---
+
+# 9. T188 disposition
+
+**Task:** T188
+
+**Review item**
+
+```text
+USAGE-U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001
+```
+
+**Candidate**
+
+```text
+5e507937a283201fee633315f16d2c404b560532
+```
+
+**Tree**
+
+```text
+0fc587b4a1ce6de7786d2c006e65fd9486d57307
+```
+
+**Disposition: Accepted with limitations.**
+
+## Independent rationale
+
+The search use-case ownership contract requires a clear distinction between credentials still owned by the producer and credentials accepted by the collector.
+
+The candidate implements this distinction through guarded emission and staging admission.
+
+The reviewed source establishes that ownership transfer follows successful completion of the relevant operation.
+
+When admission throws, the admission helper erases the credential.
+
+When downstream collection rejects an emission or raises cancellation, the repository's emission helper retains cleanup responsibility and the enclosing source-row cleanup executes.
+
+The ViewModel applies the admission guard at the actual search collection boundary and maintains separate cleanup for untransferred staged results.
+
+The candidate-bound failure and cancellation tests establish the reviewed owner cleanup through retained credential and row objects.
+
+The new cancellation case additionally verifies preservation of the original cancellation exception.
+
+Together, the source and execution evidence adequately support the bounded T188 search ownership disposition.
+
+## Historical disposition handling
+
+This is an independent decision for candidate:
+
+```text
+5e507937a283201fee633315f16d2c404b560532
+```
+
+Preserve all previous records and the predecessor packet associated with:
+
+```text
+b4833602b5d07acc32c54354382514eb3eba4432
+```
+
+Do not transfer, overwrite or retroactively expand any predecessor disposition.
+
+The new candidate's cancellation assertion must remain associated with its actual candidate and evidence packet.
+
+## Evidence references
+
+- Candidate `SearchCredentialsUseCase.kt` ownership documentation and delegation.
+- `CredentialOwnership.kt`
+- `CredentialRepositoryReadOperations.kt`
+- `CredentialManagementViewModel.kt`
+- `CredentialRepositoryImplTest.kt`
+- Three retained JUnit XML reports.
+- `candidate.patch`
+- `candidate-binding.txt`
+- `validation.md`
+
+## Accepted limitations
+
+The T181 limitations apply independently to this T188 disposition.
+
+In particular, the evidence establishes cleanup during interrupted emission and failed admission. It does not establish complete cleanup of every credential after successful transfer to every downstream consumer.
+
+The review does not establish Android device lifecycle behavior, native or provider cleanup, complete memory erasure or release configuration behavior.
+
+## Additional evidence requested
+
+None mandatory for this bounded T188 decision.
+
+Record the candidate-specific decision separately from T181 using the exact T188 row identifier.
+
+---
+
+# 10. Non-blocking recommendations
+
+## Advisory T237-A — Strengthen downstream exception identity
+
+The downstream rejection test currently verifies exception type and message.
+
+Consider aligning it with the staging and cancellation tests by retaining a specific exception instance and asserting:
+
+```kotlin
+assertSame(expectedFailure, thrown)
+```
+
+This would strengthen regression detection against accidental exception replacement.
+
+## Advisory T237-B — Strengthen retained-array preconditions
+
+Consider retaining the actual mutable credential ID and source-row arrays before failure and asserting:
+
+- Expected populated contents before cleanup.
+- Reference identity where the API permits it.
+- Zero-filled contents afterward.
+- Assertions before test teardown.
+
+This would strengthen the distinction between erasing an original owner and substituting a newly allocated sanitized buffer.
+
+## Advisory T237-C — Post-transfer cancellation coverage
+
+If not already covered elsewhere, consider a separate lifecycle regression involving cancellation after successful admission of at least one credential.
+
+A useful test would:
+
+1. Successfully admit a first credential into the staging batch.
+2. Establish that the first emission has returned normally.
+3. Interrupt collection before staged results become retained ViewModel state.
+4. Verify cleanup of the previously admitted credential.
+5. Verify query-owner cleanup.
+6. Verify preservation of independently retained prior state.
+7. Confirm cancellation propagation.
+
+This would complement the newly supplied cancellation-during-emission test.
+
+No confirmed post-transfer cleanup defect is asserted by this review.
+
+### Advisory handling
+
+All three recommendations are non-blocking.
+
+Check existing test coverage and backlog items before creating additional tasks.
+
+Do not convert these recommendations into new mandatory acceptance gates for the reviewed candidate.
+
+---
+
+# 11. Required tracking updates
+
+Apply the following independent decisions.
+
+| Task | Row | Candidate | Effective disposition |
+|---|---|---|---|
+| T181 | `U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001` | `5e507937` | Accepted with limitations |
+| T188 | `USAGE-U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001` | `5e507937` | Accepted with limitations |
+
+Implementation instructions:
+
+1. Preserve the original sealed candidate archive.
+2. Preserve the archive and verifier SHA-256 values.
+3. Materialize and verify the canonical reviewer response below.
+4. Append both independent candidate-specific dispositions.
+5. Preserve the predecessor packet and historical candidate decisions.
+6. Record the cancellation timing limitation explicitly.
+7. Preserve the distinction between retained-owner assertions and exhaustive underlying array-identity assertions.
+8. Record the retained 94/94 host result without crediting the failed bootstrap attempts.
+9. Recalculate effective outstanding review counts from the authoritative ledgers.
+10. Record that T237 has received both requested candidate-specific independent responses.
+11. Evaluate T237 against its existing completion criteria through the normal project workflow.
+
+No new mandatory remediation task is requested.
+
+No T207 disposition is provided.
+
+---
+
+# 12. Canonical reviewer response artifact
+
+Materialize the following file in a new independent-review response directory.
+
+Use UTF-8 without BOM, LF line endings and exactly one final newline.
+
+## File 1 — `T237-TA.txt`
+
+```text
+T237 | T. A. | Independent security reviewer | 2026-12-16
+Both rows: I authored neither this implementation nor the original T188 response. Eligibility relies on owner-confirmed cross-session independence.
+Commit 5e507937a283201fee633315f16d2c404b560532
+Tree 0fc587b4a1ce6de7786d2c006e65fd9486d57307
+Parent b4833602b5d07acc32c54354382514eb3eba4432
+ZIP 4abb16247e6c499972dc8025fdba922e33b8297025fcb148f98c7fe29650b88d
+T181 | U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001 | Accepted with limitations
+CredentialOwnership and CredentialRepositoryImplTest: throwing admission clears the candidate and preserves exception identity. Rejection and cancellation clear four text owners, credential ID bytes and five row arrays.
+T188 | USAGE-U-FIDO-SEARCH-CREDENTIALS-USECASE-OWNER-001 | Accepted with limitations
+CredentialRepositoryReadOperations and CredentialManagementViewModel: transfer follows normal emit return. Guarded admission and finally blocks cover failed transfer. Collector rejection checks type and message. Cancellation checks identity.
+Both: 14 hashes, four sources, patch and three retained XML reports, 94 passed. Synthetic JVM in dirty checkout. Owner references retained, no exhaustive array identity proof. Cancellation inside collector only. No clean-run, device, heap, provider/native/OS, physical erasure, production, release, integration, publication, promotion or task approval. No carry-forward or T207 decision.
+```
+
+## File 2 — `SHA256SUMS.txt`
+
+```text
+1887674bc145c0963bfe4660d80786af52fe61d881c2e4aab11c0b6ab94441b8  T237-TA.txt
+```
+
+The reviewer independently calculated this SHA-256 for the canonical response artifact above.
+
+Preserve the complete narrative assessment separately alongside the canonical response. Generate a separate local manifest for narrative documents and any implementation-agent-created tracking artifacts.
+
+If the transferred response fails its expected digest, investigate transcription, encoding and line endings. Do not silently replace the reviewer-calculated expected digest.
+
+---
+
+# 13. Acceptance boundaries
+
+This review provides two independently assessed, candidate-specific row-level acceptances.
+
+It does **not** grant:
+
+- T181 closure.
+- T188 closure.
+- T207 disposition or closure.
+- Automatic T237 closure.
+- Acceptance of unrelated outstanding findings.
+- Comprehensive post-transfer cancellation acceptance.
+- Android device acceptance.
+- Heap or physical-erasure certification.
+- Provider, native or operating-system cleanup acceptance.
+- Production acceptance.
+- Release readiness.
+- R8 or signing acceptance.
+- Hosted-integration acceptance.
+- Publication.
+- Promotion.
+
+Maintain existing comparison-only, integration-unverified and promotion-ineligible restrictions wherever applicable.
+
+# 14. Requested implementation-agent response
+
+After processing this independent review, return:
+
+1. Confirmation that the canonical reviewer response SHA-256 matches.
+2. Updated T181 and T188 disposition records for the exact candidate.
+3. Confirmation that predecessor evidence and candidate-specific decisions remain preserved.
+4. Updated outstanding review and reassessment counts.
+5. T237 completion-criteria assessment.
+6. Existing coverage or backlog references for the three non-blocking recommendations.
+7. Remaining unresolved findings, unmet prerequisites and external acceptance gates.
+
+No further independent reassessment is required for these two specific candidate-bound ownership dispositions unless subsequent changes or contradictory evidence invalidate the reviewed conclusions.
+
+---
+
+**Signed:** T. A.  
+**Role:** Independent security reviewer  
+**Date:** 2026-12-16  
+**Final disposition:** T181 and T188 both accepted with limitations for candidate `5e507937`, covering staging-admission failure, downstream rejection and cancellation during emission.
