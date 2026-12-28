@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.presentation.viewmodel.AuthenticationAssertionTransferCleanupTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T22:19:41.322Z" hostname="LOQ15IRX10-3" time="0.0">
+  <properties/>
+  <testcase name="successful assertion is erased when the response owner rejects transfer()" classname="com.chimali.fido2.presentation.viewmodel.AuthenticationAssertionTransferCleanupTest" time="0.0"/>
+  <testcase name="successful assertion remains intact after the response owner accepts transfer()" classname="com.chimali.fido2.presentation.viewmodel.AuthenticationAssertionTransferCleanupTest" time="0.0"/>
+  <testcase name="error outcomes require no assertion cleanup()" classname="com.chimali.fido2.presentation.viewmodel.AuthenticationAssertionTransferCleanupTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

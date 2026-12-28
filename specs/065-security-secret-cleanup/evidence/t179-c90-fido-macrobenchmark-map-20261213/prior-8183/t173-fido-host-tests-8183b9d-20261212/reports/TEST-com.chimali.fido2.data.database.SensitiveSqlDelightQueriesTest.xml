@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.fido2.data.database.SensitiveSqlDelightQueriesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T22:19:22.805Z" hostname="LOQ15IRX10-3" time="0.01">
+  <properties/>
+  <testcase name="passkey queries return identifying RP and user projections as BLOBs()" classname="com.chimali.fido2.data.database.SensitiveSqlDelightQueriesTest" time="0.003"/>
+  <testcase name="relying party queries retain BLOB-backed identifiers and names and omit removed top query()" classname="com.chimali.fido2.data.database.SensitiveSqlDelightQueriesTest" time="0.003"/>
+  <testcase name="consent queries bind and return blob RP identifiers and nullable text metadata()" classname="com.chimali.fido2.data.database.SensitiveSqlDelightQueriesTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
