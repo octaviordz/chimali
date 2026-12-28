@@ -1,0 +1,518 @@
+{
+  "schema": "t172-vault-ownership-heap-worktree-v1",
+  "recordedAtUtc": "2026-12-12T22:14:27.939883+00:00",
+  "claimScope": "Synthetic heap root-reachability observations from dirty implementation worktree; no candidate-wide acceptance",
+  "baseCandidate": {
+    "commit": "8183b9d82ccbdf10c6b9038c3122b7ab11a9538c",
+    "tree": "67efb19350ce8e2a4756e737172fd591515b3507"
+  },
+  "worktree": {
+    "branch": "codex/sec065-t168-credentialid-validation",
+    "dirty": true,
+    "t172SourcesMatchBaseCandidate": true,
+    "otherWorktreeChangesAffectCaptureAPK": [
+      "AppNavGraph/AppRoutingState and clipboard observer test sources are compiled in the app APK; the direct VaultViewModel harness does not exercise them."
+    ]
+  },
+  "validationReports": {
+    "host": {
+      "reports": 23,
+      "tests": 119,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "device": {
+      "nav-": [
+        {
+          "file": "nav-TEST-Mi A2 - 10.xml",
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "nav-TEST-Nokia 5.4 - 12.xml",
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "nav-TEST-sec065_candidate3b_aosp35(AVD) - 15.xml",
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "detail-": [
+        {
+          "file": "detail-TEST-Mi A2 - 10.xml",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "detail-TEST-Nokia 5.4 - 12.xml",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "detail-TEST-sec065_candidate3b_aosp35(AVD) - 15.xml",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "label-": [
+        {
+          "file": "label-TEST-Mi A2 - 10.xml",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "label-TEST-Nokia 5.4 - 12.xml",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "label-TEST-sec065_candidate3b_aosp35(AVD) - 15.xml",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    }
+  },
+  "build": {
+    "variant": "heapAudit (debuggable, unshrunk, test-only)",
+    "tasks": [
+      "-PchimaliTestBuildType=heapAudit :app:assembleHeapAuditAndroidTest :app:assembleHeapAudit"
+    ],
+    "gradle": "9.6.0",
+    "gradleUserHome": "D:/packages/gradle",
+    "sources": [
+      {
+        "path": "app/src/androidTest/kotlin/com/chimali/LeakCanaryMnemonicOwnerTest.kt",
+        "sha256": "8f225b647c24c6e9f4a6b0707cd7e24434e27365592b668104cc1412c6c938dc",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultViewModel.kt",
+        "sha256": "347207cebc3c83fee5e763b214ada9c5c9186db9abbc3acebd21d1275c675a8f",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/internal/VaultModule.kt",
+        "sha256": "d56e1697b48b11ecac3a4ae160c17198e1733daff78dc99a0bbd0ef6828bb644",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/api/VaultMvi.kt",
+        "sha256": "5ada25303d4ea8635b4c4cfca8698eaf8d05cb8a89f98f0ce601eacbe1fc4252",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/api/VaultService.kt",
+        "sha256": "54cd40e02fd9d16e2813d1580dbe463cd0c3d97c2d365fbf1aa496881a935136",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/LabelManagerScreen.kt",
+        "sha256": "403cc2c008fef320e6a31376fb075a1700a0c0d7d31894869725f990e5e704ba",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/LabelSelection.kt",
+        "sha256": "c352eca6e4c7cb84c73957170a890e12673f29edf8d1df60ec5a55f8ad931c35",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/model/LabelUiModel.kt",
+        "sha256": "8bce981960712698192aa9255dfb85d2b8fa2198c1edfa1cddef83a2a0127ae4",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/PasswordDetailScreen.kt",
+        "sha256": "e165c782aaf1b881df7fb16b964f77a5abb7a5d0923ce7694f90bb0a29c77e60",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/EntrySaveError.kt",
+        "sha256": "195111749be275d766c0a1c1216eab67b7501ac31d5a99f99bf9a750ff19b61e",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/components/LegibleSecretText.kt",
+        "sha256": "452c2182a8e44cac3a19333f36376f1c13d87c60cd33e6a27950acab52217d27",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/VaultListScreen.kt",
+        "sha256": "01e9cceda7724eba84161571f22d9833734dc2cb7aff4c2b52f9250e522f70e6",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/main/java/com/chimali/feature/vault/ui/navigation/VaultNavGraph.kt",
+        "sha256": "3f5a58bb156f543bcf2e9225186c089e7bdab1f434f2abcd661788b1e8343535",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/SensitiveDetailScreenDisposalTest.kt",
+        "sha256": "8cbb2cb04f91c7a291bf1eef7439d6546c29c6e2349e90a0de57f08a82b9df73",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/LabelManagerLifecycleCleanupTest.kt",
+        "sha256": "c3d8ad47f83f49ac25b9fb9e821397ac74e46cddaac709073c9507c04e47b4fa",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "feature/vault/src/androidTest/java/com/chimali/feature/vault/ui/navigation/VaultOwnershipNavigationTest.kt",
+        "sha256": "e7db1c2180a8168e0f2271b50f72db3e12edcdb0df99e38d24cf70be19308bb4",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "tools/security/HeapMarkerInspector.java",
+        "sha256": "095f98df4a0793f8a7619ed02fd1a0396040f308db2c5b14147a545431f70f22",
+        "matchesBaseCandidate": true
+      },
+      {
+        "path": "tools/security/run-heap-capture.ps1",
+        "sha256": "4ee0ee9b35c3a63dfbe8c468ac0f8b949b9bc0aaec78259a5bf41d796ac1f462",
+        "matchesBaseCandidate": true
+      }
+    ],
+    "apks": [
+      {
+        "path": "app/build/outputs/apk/heapAudit/app-heapAudit.apk",
+        "restrictedCopy": "tested-apks\\app-heapAudit.apk",
+        "bytes": 124610365,
+        "sha256": "e482f473217bfc80c064f3e70e12db65b908755cc8a2750f37cb13f61eebb6a4"
+      },
+      {
+        "path": "app/build/outputs/apk/androidTest/heapAudit/app-heapAudit-androidTest.apk",
+        "restrictedCopy": "tested-apks\\app-heapAudit-androidTest.apk",
+        "bytes": 16458740,
+        "sha256": "b4a6c004617ef66943a3e065493117fce38d7fe94f7f39f42ce4928f4b1bff43"
+      }
+    ]
+  },
+  "analysis": {
+    "inspector": "tools/security/HeapMarkerInspector.java",
+    "shark": "2.14",
+    "referenceReferentsExcluded": true,
+    "inspectorClassSha256": "403b5b6870d569b4aea93645badc47eafc8f303a183471449ecd9e87963685ff"
+  },
+  "rawDirectory": "D:\\temp\\SEC065-heap-t172-8183b9d-20261212",
+  "runs": [
+    {
+      "runId": "t172vaultdetailapi29",
+      "device": "Physical Xiaomi Mi A2",
+      "api": 29,
+      "cohort": "password-and-card-detail-disposal",
+      "method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultPasswordAndCardDisposalClearsSyntheticPayloadOwners",
+      "instrumentation": "PASS: 1 test",
+      "cleanupErrors": [],
+      "captureSummary": {
+        "file": "t172vaultdetailapi29_capture-summary.json",
+        "bytes": 1258,
+        "sha256": "5c609a01d3bdad380db755c45de4187bc1d35b4b0fb2c2ed6d897b054fefdc1d"
+      },
+      "markerDictionaryRestricted": {
+        "file": "t172vaultdetailapi29_expected-markers.txt",
+        "bytes": 880,
+        "sha256": "f1cdf04a2de3863cac62b3813f50046e9d80e416b37966113b28bceb1b89628c"
+      },
+      "checkpoints": [
+        {
+          "name": "baseline",
+          "file": "t172vaultdetailapi29_baseline.hprof",
+          "bytes": 18558327,
+          "sha256": "98d4265f2ec3a649c4bc138beb124bccfd54597bf7d852f3ffe5ce6fae3d5740",
+          "analysisFile": "t172vaultdetailapi29_baseline-analysis.txt",
+          "analysisSha256": "7f3059d902b7a45d06aedbb8ff59d22247ced4b61ecd1d0dc431280b38a28d2c",
+          "targetMarkerCount": 21,
+          "targetHits": 0,
+          "targetStronglyRooted": 0,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        },
+        {
+          "name": "active",
+          "file": "t172vaultdetailapi29_active.hprof",
+          "bytes": 19824156,
+          "sha256": "91a96dda629274f4fd3776dc77976e6b4581310bd2287a4300bc0d5dbbba6caa",
+          "analysisFile": "t172vaultdetailapi29_active-analysis.txt",
+          "analysisSha256": "13a24324fa80513996c69ac93996ab3b59d0c3dbf56a4ccd1e48c8705122dc97",
+          "targetMarkerCount": 21,
+          "targetHits": 147,
+          "targetStronglyRooted": 21,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        },
+        {
+          "name": "disposed",
+          "file": "t172vaultdetailapi29_disposed.hprof",
+          "bytes": 19934592,
+          "sha256": "06488869b1d7ac49659577e4375c9242e6194ea694bba7802bd82e3cd255723b",
+          "analysisFile": "t172vaultdetailapi29_disposed-analysis.txt",
+          "analysisSha256": "c77c7634c121f0bfc2444e5db71c65b81dcb484514ed33639149349af3bb2c0e",
+          "targetMarkerCount": 21,
+          "targetHits": 126,
+          "targetStronglyRooted": 0,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        },
+        {
+          "name": "terminal",
+          "file": "t172vaultdetailapi29_terminal.hprof",
+          "bytes": 19998507,
+          "sha256": "76682dff443a7536091472dcbd5df52fefffcb57dd0f7ca0309509dcefa6b50b",
+          "analysisFile": "t172vaultdetailapi29_terminal-analysis.txt",
+          "analysisSha256": "de1a7739804612f11ffa80bef1b1d99be482fc439701223ce3b10c9137f3d53b",
+          "targetMarkerCount": 21,
+          "targetHits": 126,
+          "targetStronglyRooted": 0,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        }
+      ]
+    },
+    {
+      "runId": "t172vaultdetailapi35",
+      "device": "Android Test ATD emulator",
+      "api": 35,
+      "cohort": "password-and-card-detail-disposal",
+      "method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultPasswordAndCardDisposalClearsSyntheticPayloadOwners",
+      "instrumentation": "PASS: 1 test",
+      "cleanupErrors": [],
+      "captureSummary": {
+        "file": "t172vaultdetailapi35_capture-summary.json",
+        "bytes": 1264,
+        "sha256": "28dd763fc5306c7424b01bd0a8b61ca7737a34d5a230b012bf246097c3652a00"
+      },
+      "markerDictionaryRestricted": {
+        "file": "t172vaultdetailapi35_expected-markers.txt",
+        "bytes": 880,
+        "sha256": "e9a2341b2424c5dacb39852d03edb73e1061f96e9dbd3359beeb597774f52111"
+      },
+      "checkpoints": [
+        {
+          "name": "baseline",
+          "file": "t172vaultdetailapi35_baseline.hprof",
+          "bytes": 43024140,
+          "sha256": "f85a0f134d2acfdb73e91f8ba75a16156031709b721251fa58cb5ee7ca3d4678",
+          "analysisFile": "t172vaultdetailapi35_baseline-analysis.txt",
+          "analysisSha256": "282c139ec5cab2dc91626761d624e9ddb9cee966b03aba81650f80013a62b5ca",
+          "targetMarkerCount": 21,
+          "targetHits": 0,
+          "targetStronglyRooted": 0,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        },
+        {
+          "name": "active",
+          "file": "t172vaultdetailapi35_active.hprof",
+          "bytes": 43358690,
+          "sha256": "0af34396092d95db0ae2563aa463b4d5d4babf6340ed8a6b542b92f230327ae9",
+          "analysisFile": "t172vaultdetailapi35_active-analysis.txt",
+          "analysisSha256": "61b1f4eaecc5564de49e00dc8ca7737f5d144e7110ff6653fefbbf52f9c9a659",
+          "targetMarkerCount": 21,
+          "targetHits": 147,
+          "targetStronglyRooted": 21,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        },
+        {
+          "name": "disposed",
+          "file": "t172vaultdetailapi35_disposed.hprof",
+          "bytes": 43453115,
+          "sha256": "54b27a7166c0e54e3f8f35b04d00cf6d940c68616fc2b26386f7d23e8a1d39ac",
+          "analysisFile": "t172vaultdetailapi35_disposed-analysis.txt",
+          "analysisSha256": "7406a69f77131c3bc6df0a348acc1222906691a720f6ed2ecba18349cd0884cb",
+          "targetMarkerCount": 21,
+          "targetHits": 126,
+          "targetStronglyRooted": 0,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        },
+        {
+          "name": "terminal",
+          "file": "t172vaultdetailapi35_terminal.hprof",
+          "bytes": 43510975,
+          "sha256": "fff57e5e72e0845b71ae16fd378eeb8c41dde0377308a67b74589128cbba7560",
+          "analysisFile": "t172vaultdetailapi35_terminal-analysis.txt",
+          "analysisSha256": "42dd1270c65c10fd5f1ee4634103c6419dfbd68607c9e21be8fd79d7b502507e",
+          "targetMarkerCount": 21,
+          "targetHits": 126,
+          "targetStronglyRooted": 0,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        }
+      ]
+    },
+    {
+      "runId": "t172vaultdeleteapi29",
+      "device": "Physical Xiaomi Mi A2",
+      "api": 29,
+      "cohort": "vault-viewmodel-item-deletion",
+      "method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners",
+      "instrumentation": "PASS: 1 test",
+      "cleanupErrors": [],
+      "captureSummary": {
+        "file": "t172vaultdeleteapi29_capture-summary.json",
+        "bytes": 1252,
+        "sha256": "ee93fb75b03ac51ea0fb7990ec02854ec0e18617e6b839335daacaea74d1f78a"
+      },
+      "markerDictionaryRestricted": {
+        "file": "t172vaultdeleteapi29_expected-markers.txt",
+        "bytes": 194,
+        "sha256": "b57899b554f5b9e082f85250df85d8c29b2b1751e36319fa9708fcdb7646af8e"
+      },
+      "checkpoints": [
+        {
+          "name": "baseline",
+          "file": "t172vaultdeleteapi29_baseline.hprof",
+          "bytes": 17802127,
+          "sha256": "a4be1b842a29ee201abb174041b9f429a5d106a3af62b1be58c5992309380b94",
+          "analysisFile": "t172vaultdeleteapi29_baseline-analysis.txt",
+          "analysisSha256": "00b201762af606e4d26a8cad164a6c9a56ad946fa9b7c590c9b944417c5f11b0",
+          "targetMarkerCount": 3,
+          "targetHits": 9,
+          "targetStronglyRooted": 0,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        },
+        {
+          "name": "active",
+          "file": "t172vaultdeleteapi29_active.hprof",
+          "bytes": 21723661,
+          "sha256": "984c06f450487333046cd2c80100553041f1d6820b6fe4a62b88e446dc7dfe0d",
+          "analysisFile": "t172vaultdeleteapi29_active-analysis.txt",
+          "analysisSha256": "9d8fb2b862d3afcd74060a5367dfac2aa76d4af15cfd732406f5347db64c0f8b",
+          "targetMarkerCount": 3,
+          "targetHits": 25,
+          "targetStronglyRooted": 3,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        },
+        {
+          "name": "deleted",
+          "file": "t172vaultdeleteapi29_deleted.hprof",
+          "bytes": 22796130,
+          "sha256": "be6ce236a897790cfd4d72a1e7febacb4f299f3713583fd27b83516597ff26bb",
+          "analysisFile": "t172vaultdeleteapi29_deleted-analysis.txt",
+          "analysisSha256": "85bd010aea1bfeb04ee8b713fe8c8cec8b4cbd5a9642dee1263ecccc33d167cd",
+          "targetMarkerCount": 3,
+          "targetHits": 24,
+          "targetStronglyRooted": 0,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        },
+        {
+          "name": "terminal",
+          "file": "t172vaultdeleteapi29_terminal.hprof",
+          "bytes": 22861819,
+          "sha256": "6ba14a72048a6638be5a57b2d92dd8277c921f6c59d4578bba74372f7de503b5",
+          "analysisFile": "t172vaultdeleteapi29_terminal-analysis.txt",
+          "analysisSha256": "870c77cdc04280c9ca8ae197d1a0d8dc5d7214fb12496008185d4393154e574b",
+          "targetMarkerCount": 3,
+          "targetHits": 24,
+          "targetStronglyRooted": 0,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        }
+      ]
+    },
+    {
+      "runId": "t172vaultdeleteapi35",
+      "device": "Android Test ATD emulator",
+      "api": 35,
+      "cohort": "vault-viewmodel-item-deletion",
+      "method": "com.chimali.LeakCanaryMnemonicOwnerTest#vaultViewModelDeleteClearsSyntheticListedItemOwners",
+      "instrumentation": "PASS: 1 test",
+      "cleanupErrors": [],
+      "captureSummary": {
+        "file": "t172vaultdeleteapi35_capture-summary.json",
+        "bytes": 1258,
+        "sha256": "040f3fd1d3e968e1b6b617aba2bea0df0d18b37f75a7b670f07792c485a6dbbd"
+      },
+      "markerDictionaryRestricted": {
+        "file": "t172vaultdeleteapi35_expected-markers.txt",
+        "bytes": 194,
+        "sha256": "54dbaf940590c2c697b07fc71999d61010b75a08bdaabc47eec83343057b5d2e"
+      },
+      "checkpoints": [
+        {
+          "name": "baseline",
+          "file": "t172vaultdeleteapi35_baseline.hprof",
+          "bytes": 42385847,
+          "sha256": "0e29c4f5947c5a3abef2cd833142eb84a7559824da3123a98adb94ce7b8c7af8",
+          "analysisFile": "t172vaultdeleteapi35_baseline-analysis.txt",
+          "analysisSha256": "69f41b0c8b31356e96987e339c782c7e1545b259f3aeff887e6eaaed9649db70",
+          "targetMarkerCount": 3,
+          "targetHits": 9,
+          "targetStronglyRooted": 0,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        },
+        {
+          "name": "active",
+          "file": "t172vaultdeleteapi35_active.hprof",
+          "bytes": 44805348,
+          "sha256": "849befaa04e6baa519ca2674f04dbefe0ddcc2e5afc7c54f254784b54cdf80db",
+          "analysisFile": "t172vaultdeleteapi35_active-analysis.txt",
+          "analysisSha256": "23b41e894f19d57c7ab54c1c27be3a1a92c68dde113d5dc2f0b21d0a39142466",
+          "targetMarkerCount": 3,
+          "targetHits": 25,
+          "targetStronglyRooted": 3,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        },
+        {
+          "name": "deleted",
+          "file": "t172vaultdeleteapi35_deleted.hprof",
+          "bytes": 45820113,
+          "sha256": "4e7a2f031c7274aeab19e2d8125ee29379104dd64cb88945cee75de481dc6d07",
+          "analysisFile": "t172vaultdeleteapi35_deleted-analysis.txt",
+          "analysisSha256": "23da08cacf46a118adfe9189fb56bdd5e477adb67d4ab9be95964d5ce91b910c",
+          "targetMarkerCount": 3,
+          "targetHits": 24,
+          "targetStronglyRooted": 0,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        },
+        {
+          "name": "terminal",
+          "file": "t172vaultdeleteapi35_terminal.hprof",
+          "bytes": 45867564,
+          "sha256": "465dbcea3732f1b96c417818060622c1889318c0749a82aa83b043aabb618695",
+          "analysisFile": "t172vaultdeleteapi35_terminal-analysis.txt",
+          "analysisSha256": "3708ae08493c10096ae47077a9e0c39dfc23e7e70c111dbe0ea4f7b32c0b9509",
+          "targetMarkerCount": 3,
+          "targetHits": 24,
+          "targetStronglyRooted": 0,
+          "positiveControlHits": 3,
+          "positiveControlStronglyRooted": 2
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The worktree contains unrelated implementation/evidence edits. APK digests and unchanged T172 source hashes are recorded; this is not a clean canonical capture or candidate-wide test result.",
+    "Only synthetic data in a debuggable, unshrunk heapAudit variant was used. API 35 is an emulator; API 29 is one physical Xiaomi device.",
+    "Zero strongly rooted matches are limited to Java GC-root reachability in these dumps. Unrooted matches remain and their origin is unknown; no byte-level zeroization, native/provider/OS/renderer, storage/WAL/media, process-death, production R8/signing, iOS or OEM-wide claim is made.",
+    "ViewModel deletion exercises repository/aggregate deletion separately from UI orchestration; the detail disposal cohort does not include live IME/renderer observation."
+  ]
+}

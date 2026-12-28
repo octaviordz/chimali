@@ -1,0 +1,17 @@
+run_id,api,device,cohort,name,targetMarkerCount,targetHits,targetStronglyRooted,positiveControlHits,positiveControlStronglyRooted
+t172vaultdetailapi29,29,Physical Xiaomi Mi A2,password-and-card-detail-disposal,baseline,21,0,0,3,2
+t172vaultdetailapi29,29,Physical Xiaomi Mi A2,password-and-card-detail-disposal,active,21,147,21,3,2
+t172vaultdetailapi29,29,Physical Xiaomi Mi A2,password-and-card-detail-disposal,disposed,21,126,0,3,2
+t172vaultdetailapi29,29,Physical Xiaomi Mi A2,password-and-card-detail-disposal,terminal,21,126,0,3,2
+t172vaultdetailapi35,35,Android Test ATD emulator,password-and-card-detail-disposal,baseline,21,0,0,3,2
+t172vaultdetailapi35,35,Android Test ATD emulator,password-and-card-detail-disposal,active,21,147,21,3,2
+t172vaultdetailapi35,35,Android Test ATD emulator,password-and-card-detail-disposal,disposed,21,126,0,3,2
+t172vaultdetailapi35,35,Android Test ATD emulator,password-and-card-detail-disposal,terminal,21,126,0,3,2
+t172vaultdeleteapi29,29,Physical Xiaomi Mi A2,vault-viewmodel-item-deletion,baseline,3,9,0,3,2
+t172vaultdeleteapi29,29,Physical Xiaomi Mi A2,vault-viewmodel-item-deletion,active,3,25,3,3,2
+t172vaultdeleteapi29,29,Physical Xiaomi Mi A2,vault-viewmodel-item-deletion,deleted,3,24,0,3,2
+t172vaultdeleteapi29,29,Physical Xiaomi Mi A2,vault-viewmodel-item-deletion,terminal,3,24,0,3,2
+t172vaultdeleteapi35,35,Android Test ATD emulator,vault-viewmodel-item-deletion,baseline,3,9,0,3,2
+t172vaultdeleteapi35,35,Android Test ATD emulator,vault-viewmodel-item-deletion,active,3,25,3,3,2
+t172vaultdeleteapi35,35,Android Test ATD emulator,vault-viewmodel-item-deletion,deleted,3,24,0,3,2
+t172vaultdeleteapi35,35,Android Test ATD emulator,vault-viewmodel-item-deletion,terminal,3,24,0,3,2

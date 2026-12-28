@@ -1,0 +1,17 @@
+run_id,api,device,cohort,checkpoint,target_markers,target_hits,target_strongly_rooted,positive_control_hits,positive_control_strongly_rooted
+c90api29vaultdetailpass20261212,29,Physical Xiaomi Mi A2,vault-detail disposal,baseline,7,0,0,3,2
+c90api29vaultdetailpass20261212,29,Physical Xiaomi Mi A2,vault-detail disposal,active,7,28,7,2,2
+c90api29vaultdetailpass20261212,29,Physical Xiaomi Mi A2,vault-detail disposal,disposed,7,21,0,2,2
+c90api29vaultdetailpass20261212,29,Physical Xiaomi Mi A2,vault-detail disposal,terminal,7,21,0,2,2
+c90api29vaultdelete20261212,29,Physical Xiaomi Mi A2,VaultViewModel item deletion,baseline,3,9,0,3,2
+c90api29vaultdelete20261212,29,Physical Xiaomi Mi A2,VaultViewModel item deletion,active,3,7,3,2,2
+c90api29vaultdelete20261212,29,Physical Xiaomi Mi A2,VaultViewModel item deletion,deleted,3,1,0,2,2
+c90api29vaultdelete20261212,29,Physical Xiaomi Mi A2,VaultViewModel item deletion,terminal,3,1,0,2,2
+c90api35vaultdetail20261212,35,Android Test ATD emulator,vault-detail disposal,baseline,7,0,0,3,2
+c90api35vaultdetail20261212,35,Android Test ATD emulator,vault-detail disposal,active,7,28,7,3,2
+c90api35vaultdetail20261212,35,Android Test ATD emulator,vault-detail disposal,disposed,7,21,0,3,2
+c90api35vaultdetail20261212,35,Android Test ATD emulator,vault-detail disposal,terminal,7,21,0,3,2
+c90api35vaultdelete20261212,35,Android Test ATD emulator,VaultViewModel item deletion,baseline,3,9,0,3,2
+c90api35vaultdelete20261212,35,Android Test ATD emulator,VaultViewModel item deletion,active,3,25,3,3,2
+c90api35vaultdelete20261212,35,Android Test ATD emulator,VaultViewModel item deletion,deleted,3,24,0,3,2
+c90api35vaultdelete20261212,35,Android Test ATD emulator,VaultViewModel item deletion,terminal,3,24,0,3,2

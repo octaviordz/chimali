@@ -1,0 +1,38 @@
+{
+  "candidate": "c90dcff66996510ae0f74a2b2fbf94654fe0fc55",
+  "tree": "fac6ddcd75d9f2b6b84023a50e7e010af0a956e2",
+  "captureType": "focused connected instrumentation; outside canonical capture",
+  "device": "Android Test ATD API 35",
+  "clipboardSharing": "On (visually verified in Extended Controls before the controlled run; not independently machine-readable)",
+  "suite": "com.chimali.feature.vault.ui.VaultListScreenTest",
+  "test": "passwordDetailMarksAndAttemptsForegroundCleanupAfterThirtySeconds",
+  "publication": {
+    "status": "MetadataConfirmed",
+    "metadataReadable": true,
+    "ownershipTokenMatchedAtObservation": false,
+    "sensitivityKeyPresentAtObservation": false,
+    "sensitiveFlagAtObservation": false,
+    "clickToPublicationMs": 35
+  },
+  "cleanup": {
+    "outcome": "SkippedReplaced",
+    "observedAfterPublicationMs": 30003,
+    "behavior": "No clear request was submitted because the app no longer owned the current clipboard entry."
+  },
+  "independentPostRunObserver": {
+    "runId": "t170c90api35postrun1",
+    "classification": "replaced",
+    "sensitiveFlag": false,
+    "sensitiveFlagPresent": false,
+    "ownershipTokenPresent": false,
+    "windowFocused": true,
+    "deviceLocked": false,
+    "cleanupOutcome": "not-requested"
+  },
+  "limitations": [
+    "Sharing-on emulator behavior may include host clipboard synchronization; this run does not establish the cause of replacement.",
+    "The exact sensitive clip was not independently observed after publication; metadata fields describe the current entry at the app-side observation point.",
+    "This is a focused test outside the canonical comparison capture, not release-signing or production-R8 evidence.",
+    "Process death, force-stop, clipboard history, OEM behavior, and other platform destinations remain unverified."
+  ]
+}

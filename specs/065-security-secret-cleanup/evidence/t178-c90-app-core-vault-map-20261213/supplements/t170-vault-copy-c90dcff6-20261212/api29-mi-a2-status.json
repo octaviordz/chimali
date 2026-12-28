@@ -1,0 +1,36 @@
+{
+  "candidate": "c90dcff66996510ae0f74a2b2fbf94654fe0fc55",
+  "tree": "fac6ddcd75d9f2b6b84023a50e7e010af0a956e2",
+  "captureType": "focused connected instrumentation; outside canonical capture",
+  "device": "physical Xiaomi Mi A2 API 29",
+  "suite": "com.chimali.feature.vault.ui.VaultListScreenTest",
+  "test": "passwordDetailMarksAndAttemptsForegroundCleanupAfterThirtySeconds",
+  "publication": {
+    "status": "MetadataConfirmed",
+    "metadataReadable": true,
+    "ownershipTokenMatched": true,
+    "sensitivityKeyPresent": true,
+    "sensitiveFlag": true,
+    "clickToPublicationMs": 100
+  },
+  "cleanup": {
+    "outcome": "ClearRequestSubmitted",
+    "observedAfterPublicationMs": 30015,
+    "testAssertion": "Synthetic marker absent after the clear request; test passed."
+  },
+  "independentPostRunObserver": {
+    "runId": "t170c90api29postrun1",
+    "classification": "absent",
+    "sensitiveFlag": null,
+    "sensitiveFlagPresent": null,
+    "ownershipTokenPresent": null,
+    "windowFocused": true,
+    "deviceLocked": false,
+    "cleanupOutcome": "not-requested"
+  },
+  "limitations": [
+    "Synthetic data and debuggable test builds only.",
+    "This is focused evidence outside the canonical comparison capture, not release-signing or production-R8 evidence.",
+    "Process death, force-stop, clipboard history, other OEM behavior, and platform destinations remain unverified."
+  ]
+}
