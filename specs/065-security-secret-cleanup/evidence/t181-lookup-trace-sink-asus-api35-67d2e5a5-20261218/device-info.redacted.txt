@@ -1,0 +1,6 @@
+serial=[redacted-device]
+model=ASUS_AI2302
+manufacturer=asus
+sdk=35
+abi=arm64-v8a
+fingerprint=asus/WW_AI2302/ASUS_AI2302:15/AQ3A.240812.002/35.0604.0404.165:user/release-keys
