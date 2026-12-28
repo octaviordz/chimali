@@ -1,0 +1,6 @@
+device=[redacted-device]
+api_level=35
+abi=x86_64
+model=Android ATD built for x86_64
+fingerprint=Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+perfetto=Perfetto v46.0
