@@ -1,0 +1,3 @@
+PASS: exact candidate commit/tree/parent/test blob and source SHA-256
+PASS: JBR 21.0.10 / offline Gradle 9.6 focused compile success, 156 tasks executed
+PASS: transcript is compile-only; no connected instrumentation result is claimed
