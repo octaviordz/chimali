@@ -1,0 +1,7 @@
+Device: ASUS AI2302
+Serial: [redacted-device]
+Android API: 35
+ABI: arm64-v8a
+Fingerprint: asus/WW_AI2302/ASUS_AI2302:15/AQ3A.240812.002/35.0604.0404.165:user/release-keys
+ADB default server; ASUS explicitly selected through ANDROID_SERIAL
+Gradle removed target and instrumentation packages after the run; pm path returned no installed package.
