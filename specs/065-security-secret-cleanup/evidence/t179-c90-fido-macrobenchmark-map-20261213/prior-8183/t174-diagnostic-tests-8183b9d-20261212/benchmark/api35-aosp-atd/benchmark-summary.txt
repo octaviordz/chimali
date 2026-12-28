@@ -1,0 +1,1 @@
+    [Trace with processing error: Observed no expect/actual slices in trace, please...](file://CredentialListScrollBenchmark_scrollCredentialList_iter000_2026-12-12-22-45-54.perfetto-trace)

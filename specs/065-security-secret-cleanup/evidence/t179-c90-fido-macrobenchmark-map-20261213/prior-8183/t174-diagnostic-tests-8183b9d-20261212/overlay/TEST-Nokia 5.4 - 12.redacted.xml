@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-12T22:36:37" hostname="localhost">
+  <testsuite name="com.chimali.navigation.AppShellWithOverlayTest" tests="2" failures="0" errors="0" skipped="0" time="2.622" timestamp="2026-12-12T22:36:37" hostname="localhost">
+    <properties>
+      <property name="device" value="[redacted]" />
+    </properties>
+    <testcase name="systemBackClosesSettingsAndRestoresPendingCeremonyPrompt" classname="com.chimali.navigation.AppShellWithOverlayTest" time="2.175" />
+    <testcase name="ceremonyRequestDismissesSettingsWithoutDisposingMainShell" classname="com.chimali.navigation.AppShellWithOverlayTest" time="0.447" />
+  </testsuite>
+</testsuites>

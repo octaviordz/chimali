@@ -1,0 +1,162 @@
+{
+  "schema": "t174-diagnostic-tests-v1",
+  "candidate": "8183b9d82ccbdf10c6b9038c3122b7ab11a9538c",
+  "tree": "67efb19350ce8e2a4756e737172fd591515b3507",
+  "runs": {
+    "diagnosticDebug": {
+      "reports": [
+        {
+          "file": "diagnosticDebug/TEST-Mi A2 - 10.xml",
+          "device": "Xiaomi Mi A2 / API 29 physical",
+          "sha256": "d2e801759edc6c59fa4b56a735978b4e57a408f5bc7d5bc46716736f4b327833",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "diagnosticDebug/TEST-Nokia 5.4 - 12.xml",
+          "device": "Nokia 5.4 / API 33 physical",
+          "sha256": "639f0b26ba0473a166d8ba63dfe6da6e96a50a5bda85ce2c995042008bb211ca",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "diagnosticDebug/TEST-sec065_candidate3b_aosp35(AVD) - 15.xml",
+          "device": "Android Test ATD / API 35 emulator",
+          "sha256": "3ef263e01ef950d9cb92132983e7893e0500ec0a2632bd8867ce6657495be76b",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "totals": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "diagnosticRelease": {
+      "reports": [
+        {
+          "file": "diagnosticRelease/TEST-Mi A2 - 10.xml",
+          "device": "Xiaomi Mi A2 / API 29 physical",
+          "sha256": "250bb2cea03b60cfa8dbd72fd35671cfbfe0c0d2aea3c20c69e0f7ce4c0fb5b2",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "diagnosticRelease/TEST-Nokia 5.4 - 12.xml",
+          "device": "Nokia 5.4 / API 33 physical",
+          "sha256": "f68ac11705ffa1efdadf3d4aaa3b9a56b1fd97a4c26f2baa4d99d5fc175a24c8",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "diagnosticRelease/TEST-sec065_candidate3b_aosp35(AVD) - 15.xml",
+          "device": "Android Test ATD / API 35 emulator",
+          "sha256": "2912a3bdc7e56c92bd7ab6d5013ef10c3cae57230728e6ae46dfae9e1093b2db",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "totals": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "shrunkDebugOverlay": {
+      "suite": "AppShellWithOverlayTest",
+      "reports": [
+        {
+          "file": "overlay/TEST-Mi A2 - 10.xml",
+          "device": "Xiaomi Mi A2 / API 29 physical",
+          "sha256": "7b47780b223f85ef396dd81db384f91e00a8cee8009a9f6fbd23e358a723be3a",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "overlay/TEST-Nokia 5.4 - 12.xml",
+          "device": "Nokia 5.4 / API 33 physical",
+          "sha256": "de157aa6b49ab6e8a689992d2badc741ef56199807033e8f0cd2c70f8f11ec74",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "overlay/TEST-sec065_candidate3b_aosp35(AVD) - 15.xml",
+          "device": "Android Test ATD / API 35 emulator",
+          "sha256": "8cd7e58a501ab89f4afbeec2a6343567181335a3bf5db60ddc73efed7123bfdc",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "totals": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "shrunkDebugHost": {
+      "suite": "testShrunkDebugUnitTest",
+      "reports": [
+        {
+          "file": "host/TEST-com.chimali.MainActivityPermissionDiagnosticTest.xml",
+          "sha256": "73e3659998d5f23b26ddb9b930782a70adb3e0e5d24640c08759983dfb5dac58",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "host/TEST-com.chimali.navigation.AppRoutingTest.xml",
+          "sha256": "34509d5608b8996a29b34cf0abf402e64c7111461af83d58fafcfb988ae6082a",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "host/TEST-com.chimali.security.AndroidManifestPermissionPolicyTest.xml",
+          "sha256": "01f754a110c3f6b39612044a4e057741e7d16d59a1009793e281730fe70196c8",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "file": "host/TEST-com.chimali.WalletSessionMemoryPressureTest.xml",
+          "sha256": "adb58dc8f36c66baf3c6f9e6245a083685d098d610d0c8121db756e1cac7ef54",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "totals": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  }
+}

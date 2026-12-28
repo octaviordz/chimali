@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.chimali.security.AndroidManifestPermissionPolicyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T22:34:14.506Z" hostname="LOQ15IRX10-3" time="0.054">
+  <properties/>
+  <testcase name="bluetooth scan declares no physical location derivation()" classname="com.chimali.security.AndroidManifestPermissionPolicyTest" time="0.036"/>
+  <testcase name="app and fido manifests request only the approved permission set()" classname="com.chimali.security.AndroidManifestPermissionPolicyTest" time="0.012"/>
+  <testcase name="legacy bluetooth and location permissions expire after api 30()" classname="com.chimali.security.AndroidManifestPermissionPolicyTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
