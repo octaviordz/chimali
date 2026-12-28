@@ -1,0 +1,6 @@
+commit=8c8dddd564f032ef61031989234a6e0c58d6c09c
+tree=391f12006850df34403c5d6e980af4f2251a96dc
+parent=099d315f36e85ce55b224a3b1ffa3fe527c065b9
+row=USAGE-U-APP-PROGUARD-STARTUP-LOG-047-001
+variant=diagnosticRelease
+git_worktree=dirty; relevant tracked app sources are clean; FIDO cleanup file has documentation-only delta
