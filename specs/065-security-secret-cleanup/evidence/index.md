@@ -3039,3 +3039,15 @@ Selected batch manifests
 - [feature065-batch-7-selected.sha256](feature065-batch-7-selected.sha256)
 - [feature065-batch-8-selected.sha256](feature065-batch-8-selected.sha256)
 - [feature065-batch-9-selected.sha256](feature065-batch-9-selected.sha256)
+
+## Evidence archive recovery
+
+Use these records to locate retained bytes and check them against the original digests. The manifest exception review records unresolved provenance gaps.
+
+- [Manifest exceptions and verification limits](feature065-manifest-exception-review.md)
+- [Source and build-input recovery](feature065-source-snapshot-blob-index.md)
+- [Report and tooling recovery](feature065-evidence-blob-recovery.md)
+- [Recoverable archive members](feature065-archive-member-recovery.md)
+- [Checksums for nested archives](feature065-archived-checksum-recovery.md)
+- [Original and redacted device evidence digests](feature065-device-archive-redaction-index.csv)
+- [APK readback recovery](feature065-remaining-apk-recovery.md)
