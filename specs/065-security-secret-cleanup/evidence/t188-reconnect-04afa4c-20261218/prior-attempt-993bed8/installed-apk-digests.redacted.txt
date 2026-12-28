@@ -1,0 +1,2 @@
+DEVICE=[redacted-device] PACKAGE_APK=[redacted-installed-apk-path] HASH=9763f49447dc4960093b8766147579e2fe0b8a63b90a8124f193410054d97387  [redacted-installed-apk-path]
+DEVICE=[redacted-device] PACKAGE_APK=[redacted-installed-apk-path] HASH=9763f49447dc4960093b8766147579e2fe0b8a63b90a8124f193410054d97387  [redacted-installed-apk-path]

@@ -1,0 +1,13 @@
+POST-TEST DEVICE STATE
+Captured: 2026-12-18T05:37:35.1442665-06:00
+--- Nokia [redacted-device] ---
+model=Nokia 5.4
+api=31
+bluetooth_on=0
+test_package_path=
+adapter_state=  state: BLE_ON
+--- Motorola [redacted-device] ---
+model=moto g stylus 5G (2022)
+api=33
+bluetooth_on=1
+test_package_path=

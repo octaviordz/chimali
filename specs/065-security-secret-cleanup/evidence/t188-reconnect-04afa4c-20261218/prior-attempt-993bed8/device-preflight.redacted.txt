@@ -1,0 +1,25 @@
+Candidate: 993bed845622831f87957235aec2cec60060f92e
+Tree: b2461cc45a662ac767e3ea98d977095cbcab81fc
+Parent: 897239ae0506e24270d73831433656299e7b2a46
+Captured: 2026-12-18T05:49:20.1334079-06:00
+APK: D:\temp\t188-reconnect-run-993bed8\feature\fido2\build\outputs\apk\androidTest\fido2-androidTest.apk
+APK_SHA256: 9763f49447dc4960093b8766147579e2fe0b8a63b90a8124f193410054d97387
+APK_bytes: 163352780
+--- ADB devices ---
+List of devices attached
+[redacted-device]    device product:DoctorDoom_00WW model:Nokia_5_4 device:DRD_sprout transport_id:1
+[redacted-device]             device product:milanf_g model:moto_g_stylus_5G__2022_ device:milanf transport_id:3
+
+
+--- DEVICE [redacted-device] ---
+model=moto g stylus 5G (2022)
+sdk=33
+fingerprint=motorola/milanf_g/milanf:13/T2SDS33.75-38-1-3-30/819dd2-ff9246:user/release-keys
+bluetooth_on=1
+existing_test_package=
+--- DEVICE [redacted-device] ---
+model=Nokia 5.4
+sdk=31
+fingerprint=Nokia/DoctorDoom_00WW/DRD_sprout:12/SKQ1.220119.001/00WW_3_46F:user/release-keys
+bluetooth_on=0
+existing_test_package=
