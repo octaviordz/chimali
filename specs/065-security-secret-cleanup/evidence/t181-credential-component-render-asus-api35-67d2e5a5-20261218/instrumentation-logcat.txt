@@ -1,0 +1,2 @@
+12-18 08:24:07.956 19078 19093 I TestRunner: started: credentialListRendersAndScrollsLargeDatasetOnDevice(com.chimali.fido2.presentation.management.CredentialListRenderBoundaryDeviceTest)
+12-18 08:24:21.370 19078 19093 I TestRunner: finished: credentialListRendersAndScrollsLargeDatasetOnDevice(com.chimali.fido2.presentation.management.CredentialListRenderBoundaryDeviceTest)

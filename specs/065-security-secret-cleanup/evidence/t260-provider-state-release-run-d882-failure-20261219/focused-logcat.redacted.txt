@@ -1,0 +1,8 @@
+12-19 09:47:21.106 17645 17666 I TestRunner: started: productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa(com.chimali.ProductionProviderRegistrationTest)
+12-19 09:47:21.115 17645 17666 I System.out: T260_PROVIDER_STATE PRE_LOADER_BC_BRANCH=synthetic-sentinel:bc-absent PRE_LOADER_BC_CLASS=com.chimali.ProductionProviderRegistrationTest$RegistrationTestProvider
+12-19 09:47:21.115 17645 17666 E TestRunner: failed: productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa(com.chimali.ProductionProviderRegistrationTest)
+12-19 09:47:21.116 17645 17666 E TestRunner: ----- begin exception -----
+12-19 09:47:21.116 17645 17666 E TestRunner: java.lang.NoSuchFieldError: No field INSTANCE of type Lmv; in class Lmv; or its superclasses (declaration of 'mv' appears in [redacted-installed-apk-path])
+12-19 09:47:21.116 17645 17666 E TestRunner: 	at com.chimali.ProductionProviderRegistrationTest.productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa(r8-map-id-8c465f53f66bac2fa55c6b62e063ec73905e91a05f9054135d3d86fc29b79c77:158)
+12-19 09:47:21.116 17645 17666 E TestRunner: ----- end exception -----
+12-19 09:47:21.116 17645 17666 I TestRunner: finished: productionLoaderReplacesExistingProviderAndSupportsNameBasedMlDsa(com.chimali.ProductionProviderRegistrationTest)
