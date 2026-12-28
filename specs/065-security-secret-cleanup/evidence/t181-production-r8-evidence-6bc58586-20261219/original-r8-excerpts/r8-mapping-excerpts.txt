@@ -1,0 +1,18 @@
+Selected R8 class mapping entries; complete mapping SHA-256 is in artifact-hashes.txt.
+org.bouncycastle.jcajce.provider.asymmetric.EC$Mappings -> org.bouncycastle.jcajce.provider.asymmetric.EC$Mappings:
+org.bouncycastle.jcajce.provider.asymmetric.EdEC$Mappings -> org.bouncycastle.jcajce.provider.asymmetric.EdEC$Mappings:
+org.bouncycastle.jcajce.provider.asymmetric.MLDSA$Mappings -> org.bouncycastle.jcajce.provider.asymmetric.MLDSA$Mappings:
+org.bouncycastle.jcajce.provider.asymmetric.ec.KeyFactorySpi$EC -> org.bouncycastle.jcajce.provider.asymmetric.ec.KeyFactorySpi$EC:
+org.bouncycastle.jcajce.provider.asymmetric.ec.KeyPairGeneratorSpi$EC -> org.bouncycastle.jcajce.provider.asymmetric.ec.KeyPairGeneratorSpi$EC:
+org.bouncycastle.jcajce.provider.asymmetric.ec.SignatureSpi$ecDSA -> org.bouncycastle.jcajce.provider.asymmetric.ec.SignatureSpi$ecDSA:
+org.bouncycastle.jcajce.provider.asymmetric.ec.SignatureSpi$ecDSA256 -> org.bouncycastle.jcajce.provider.asymmetric.ec.SignatureSpi$ecDSA256:
+org.bouncycastle.jcajce.provider.asymmetric.edec.KeyFactorySpi$Ed25519 -> org.bouncycastle.jcajce.provider.asymmetric.edec.KeyFactorySpi$Ed25519:
+org.bouncycastle.jcajce.provider.asymmetric.edec.KeyFactorySpi$EdDSA -> org.bouncycastle.jcajce.provider.asymmetric.edec.KeyFactorySpi$EdDSA:
+org.bouncycastle.jcajce.provider.asymmetric.edec.KeyPairGeneratorSpi$Ed25519 -> org.bouncycastle.jcajce.provider.asymmetric.edec.KeyPairGeneratorSpi$Ed25519:
+org.bouncycastle.jcajce.provider.asymmetric.edec.SignatureSpi$Ed25519 -> org.bouncycastle.jcajce.provider.asymmetric.edec.SignatureSpi$Ed25519:
+org.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyFactorySpi$MLDSA65 -> org.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyFactorySpi$MLDSA65:
+org.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyFactorySpi$Pure -> org.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyFactorySpi$Pure:
+org.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyPairGeneratorSpi$MLDSA65 -> org.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyPairGeneratorSpi$MLDSA65:
+org.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyPairGeneratorSpi$Pure -> org.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyPairGeneratorSpi$Pure:
+org.bouncycastle.jcajce.provider.asymmetric.mldsa.SignatureSpi$MLDSA -> org.bouncycastle.jcajce.provider.asymmetric.mldsa.SignatureSpi$MLDSA:
+org.bouncycastle.jcajce.provider.asymmetric.mldsa.SignatureSpi$MLDSA65 -> org.bouncycastle.jcajce.provider.asymmetric.mldsa.SignatureSpi$MLDSA65:

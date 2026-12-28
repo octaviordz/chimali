@@ -1,0 +1,7 @@
+org.bouncycastle.jcajce.provider.asymmetric.ec.KeyPairGeneratorSpi$EC:
+    java.security.SecureRandom random
+    public void <init>(java.lang.String,org.bouncycastle.jcajce.provider.config.ProviderConfiguration)
+    private final java.security.SecureRandom random
+    private java.security.SecureRandom random
+    private java.security.SecureRandom random
+org.bouncycastle.jcajce.provider.asymmetric.ec.KeyPairGeneratorSpi$EC:

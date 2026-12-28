@@ -1,0 +1,24 @@
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.EC$Mappings {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.EdEC$Mappings {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.MLDSA$Mappings {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.ec.KeyFactorySpi$EC {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.ec.KeyPairGeneratorSpi$EC {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.ec.SignatureSpi$ecDSA {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.ec.SignatureSpi$ecDSA256 {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.edec.KeyFactorySpi$Ed25519 {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.edec.KeyFactorySpi$EdDSA {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.edec.KeyPairGeneratorSpi$Ed25519 {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.edec.SignatureSpi$Ed25519 {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyFactorySpi$Pure {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyFactorySpi$MLDSA65 {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyPairGeneratorSpi$Pure {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyPairGeneratorSpi$MLDSA65 {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.mldsa.SignatureSpi$MLDSA {
+-keep,allowoptimization class org.bouncycastle.jcajce.provider.asymmetric.mldsa.SignatureSpi$MLDSA65 {
+-assumenosideeffects class android.util.Log {
+    public static boolean isLoggable(java.lang.String, int);
+    public static int v(...);
+    public static int i(...);
+    public static int w(...);
+    public static int d(...);
+    public static int e(...);
