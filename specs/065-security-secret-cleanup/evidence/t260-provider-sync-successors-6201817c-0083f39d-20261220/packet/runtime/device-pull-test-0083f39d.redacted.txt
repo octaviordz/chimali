@@ -1,0 +1,1 @@
+[redacted-installed-apk-path] 1 file pulled, 0 skipped. 30.1 MB/s (3199172 bytes in 0.101s)

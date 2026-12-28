@@ -1,0 +1,7 @@
+serial=[redacted-device]
+manufacturer=HMD Global
+model=Nokia 5.4
+api=31
+fingerprint=Nokia/DoctorDoom_00WW/DRD_sprout:12/SKQ1.220119.001/00WW_3_46F:user/release-keys
+app=[redacted-installed-apk-path]
+test=[redacted-installed-apk-path]
