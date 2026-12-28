@@ -1,0 +1,3 @@
+decision_id,task,register,row_id,reviewer,role,review_date,independence_statement,prior_participation_and_conflicts,candidate_commit,candidate_tree,disposition,rationale,evidence_references,accepted_limitations,required_followup
+T260-R8-T181,T260,T181,USAGE-U-FIDO-PROGUARD-SECURITY-RELEASE-001,,,,,,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,,,,,,
+T260-R8-T207,T260,T207,USAGE-U-FIDO-PROGUARD-SECURITY-RELEASE-001,,,,,,6bc58586fa92ef65ca798495268f2421deab24a5,eee83212ac76b1727cfa003a169216c8b679cfe0,,,,,,
