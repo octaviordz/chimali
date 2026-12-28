@@ -1,0 +1,8 @@
+Captured 2026-12-16T05:26:10.4026481-06:00
+ADB server port: 5038
+Serial: [redacted-device]
+AVD: sec065_candidate3b_aosp35
+API: 35
+ABI: x86_64
+Fingerprint: Android/sdk_slim_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+debug.atrace.tags.enableflags=0
