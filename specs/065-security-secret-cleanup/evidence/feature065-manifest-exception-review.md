@@ -148,3 +148,25 @@ The local R2/R3 transfer archive `t181-review-packets-r2-r3-20261213.zip` (SHA-2
 A local unreachable-object scan checked the SHA-256 of 9,552 nonempty unreachable Git blobs up to 500,000 bytes. None matched the earliest T181 tracking digest. This search supplements the path and archive checks above.
 
 The full historical provider commit ID `47361726af5c5f3a8b5e62345230e51420bfe098` failed local Git lookup and was absent from the unreachable commit listing. The retained test snapshot matches its recorded checkout SHA-256. Normalizing its CRLF line endings to LF reproduces the recorded Git blob ID. The compile log matches its recorded SHA-256 and reports a successful build. Candidate commit binding remains unverified, and instrumentation was not executed.
+
+## Local transfer archive verification
+
+The local transfer archives below passed ZIP CRC checks and their enclosed
+payload manifests. The first four ZIP hashes also match their existing
+sidecars. The startup-log ZIPs had no adjacent sidecar during this check,
+so their hashes identify the copies inspected. Keep the local originals
+available for exact transfer verification. Git carries redacted evidence
+and recovery notes for these packets where available.
+
+| Local ZIP | Manifest entries | ZIP SHA-256 |
+| --- | ---: | --- |
+| `t181-prompt-identity-asus-api35-67d2e5a5-20261218.zip` | 27 | `4408f0d46a4ed6554347ae0a5594481ea866304dd0892836228bb125430fbbdd` |
+| `t260-provider-state-runtime-cdddfe92-20261219-r2.zip` | 13 | `9298876e3709d86708414ac2c0a44ae55945a73b4ab26393e7f0d36ddc765f8d` |
+| `t181-lookup-trace-sink-asus-api35-67d2e5a5-20261218.zip` | 26 | `e7c3691f5a2d3c22a8d8b6c695ee5845074eb570584480915a8ec0c720ff68cf` |
+| `t181-credential-render-followup-099d315-asus-api35-20261218.zip` | 36 | `6a48ef5045e3f573657904a2e4276fc89d45441703f50bd9d3440453d778e067` |
+| `t188-startup-log-proguard-followup-8c8dddd-20261218.zip` | 19 | `b78fad0a3d523f7a4aab9c6713e3db852c50731215f7116cee5f9efc8bbe5580` |
+| `t188-startup-log-proguard-followup-8c8dddd-20261218-r2.zip` | 20 | `7b9fa72f8ba31eaf5e614ea76d9af5c4e9a38f16489184ccd081c128d8e03519` |
+| `t188-startup-log-proguard-followup-8c8dddd-20261218-r3.zip` | 20 | `89a1dbe2ea4e8524b93c76ff747fc79e2bc5ffcaa2e37cc7a176c697063a6daa` |
+
+The provider-state R2 ZIP also includes a manifest sidecar outside its
+13-entry payload manifest. The checks establish archive integrity only.
