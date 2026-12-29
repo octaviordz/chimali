@@ -170,3 +170,19 @@ and recovery notes for these packets where available.
 
 The provider-state R2 ZIP also includes a manifest sidecar outside its
 13-entry payload manifest. The checks establish archive integrity only.
+
+## Historical T188 reconnect transfers
+
+The following local ZIPs match their recorded sidecars, pass ZIP CRC
+validation, and contain exactly the verified payload entries plus the
+enclosed manifest. Git retains the recovery records for the
+[04afa4c predecessor receipts](t188-reconnect-04afa4c-20261218/prior-attempt-993bed8/device-and-apk-receipt.md)
+and [0b13944](t188-reconnect-0b13944-20261218/source-and-device-recovery.md)
+packets. Use the original ZIPs when exact transfer identity is required.
+These checks establish archive integrity only.
+
+| Local ZIP | Manifest entries | ZIP SHA-256 |
+| --- | ---: | --- |
+| `t188-reconnect-04afa4c-20261218.zip` | 32 | `27b32f7c795883a07ad2db851acaee0d5dd7234d36c58fd61f5d0ec01dbcd612` |
+| `t188-reconnect-0b13944-20261218.zip` | 28 | `6a8f9be89639e84f3c6b68548f8efc60e0f46f74275248e9813677a89bf6958a` |
+| `t188-reconnect-stress-refactor-review-3b03ea0-20261218.zip` | 16 | `369c85082e695e53fdc0e7d2eaaf3bea4baaba662718e78ec61fa4fa20a2b6dd` |
