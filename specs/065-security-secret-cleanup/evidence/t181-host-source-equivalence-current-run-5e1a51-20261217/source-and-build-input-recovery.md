@@ -53,3 +53,17 @@ the recorded candidate path matches the binding table, and the raw Git
 blob reproduces the recorded SHA-256. The 39 snapshots can therefore be
 recovered without storing a second copy. This check verifies source and
 build-input recovery only. It does not rerun the tests.
+
+## Original transfer archive
+
+The local original ZIP matches its recorded SHA-256
+`d34162be2d2dd8dbba7f6dc4d7126b0cabef776a66ca48ade0e7f164f9eb466c`
+and passed the ZIP CRC check. All 52 manifest payloads matched both the
+archive and the extracted files. The 53rd archive member is the original
+manifest (SHA-256 `1e60e466bee19af7fff63ec54c883c11528d9cabfe5fc86d9177215492420d1f`).
+The recovery note was added after sealing and is outside the archive.
+
+The committed packet files and the 39 original Git blobs preserve the
+member bytes. Recovering those bytes does not reproduce the original
+ZIP container or its hash. Retain the original container wherever the
+transfer verifier must validate its exact identity.
