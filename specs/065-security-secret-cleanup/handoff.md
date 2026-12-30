@@ -47,6 +47,26 @@ and artifact, then obtain independent review. See the
 [pause handoff](pause-future-work-handoff.md) for the remaining publication,
 comparison, integration and release gates.
 
+## Removed T168 validation worktree
+
+The checkout at `D:/temp/chimali-t168-credentialid-validation/Chimali`
+was removed after preservation verification. The local branch
+`codex/sec065-t168-credentialid-validation` remains at
+`c90dcff66996510ae0f74a2b2fbf94654fe0fc55`. The staged changes were
+preserved as evidence without creating a commit from that index.
+
+The backup is at `D:/octav/feature065-t168-worktree-preservation-c90dcff6/`.
+The archive `preserved-files.zip` has SHA-256
+`469b5ad21598c3394e61f5405d78c29fa0e85f07e8988a72650ffa7044a3480e`. It contains 54,738 surviving worktree files under `worktree/`
+and 30 additional staged copies under `index-only/`. All archive entries
+were checked against the accompanying `SHA256SUMS.txt`.
+
+To recover evidence, verify the ZIP hash, extract to a separate directory
+and verify the member hashes. Use `index-inventory.json` for the original
+staged paths and blob IDs. Original tracked files can also be recovered
+from the retained branch commit. The backup is local and outside the
+removed worktree.
+
 ## T260 provider runtime successor — 2026-12-20
 
 - The project owner explicitly accepted temporary local test signing for release-configured app and instrumentation APKs because Chimali has no production signing identity/process. This is a bounded **release-configured, test-signed** method, not production signing; DEX approval/network-denial requirements remain separate.

@@ -22,6 +22,17 @@ The DEX logging-call discrepancy remains unresolved. The owner has stated that D
 
 **Evidence preservation:** The [manifest and recovery audit](../../specs/065-security-secret-cleanup/evidence/feature065-manifest-exception-review.md) accounts for all 9,085 duplicate paths and distinguishes recoverable Git copies from local originals under the feature worktree's evidence directory. The earliest T181 tracking revision, earlier paired-event test source, and historical `47361726` commit binding still require original evidence. Preserve the local originals before cleanup.
 
+### Preserved — T168 validation worktree
+
+Removed `D:/temp/chimali-t168-credentialid-validation/Chimali` after
+verifying the backup at `D:/octav/feature065-t168-worktree-preservation-c90dcff6/preserved-files.zip`
+(SHA-256 `469b5ad21598c3394e61f5405d78c29fa0e85f07e8988a72650ffa7044a3480e`). The backup contains 54,738 surviving files and 30
+additional staged copies. The branch remains at `c90dcff6`. Use the
+accompanying `SHA256SUMS.txt` and `index-inventory.json` with the
+[handoff recovery instructions](../../specs/065-security-secret-cleanup/handoff.md#removed-t168-validation-worktree).
+The pending preservation checklist below concerns the separate
+`sec065-t176-c90dcff6` worktree.
+
 ### Pending — verify and preserve worktree evidence before removal
 
 - [ ] Reinventory `D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6`, including files ignored by shared rules. Use the local snapshot `D:/temp/feature065-worktree-preservation-inventory.csv` as a starting point. It recorded 929 paths, including the disposable `nul` entry. Exclude generated files only after classifying them, and confirm exact recovery locations for any duplicate evidence.
