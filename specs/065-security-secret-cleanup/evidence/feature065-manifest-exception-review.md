@@ -369,3 +369,8 @@ top-level ZIP members and 382 more to nested ZIP members. Another
 4 had exact reachable Git blobs. The remaining
 21 paths have no recovery match in this pass. Keep their local
 copies until recovery is established. The pass excluded DEX archive inspection.
+
+The sibling reviewer ZIPs supply 14 additional exact recovery matches
+from the 21 paths above. The local archive recovery map now includes
+these members. Seven paths remain outside that match set, including two
+reviewer-response files associated with the deferred DEX work.
