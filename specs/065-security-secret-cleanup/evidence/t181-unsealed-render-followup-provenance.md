@@ -6,3 +6,11 @@ Both local reports match their inventory digests. Neither has a packet manifest,
 | --- | --- | --- | --- |
 | `t181-credential-component-render-asus-api35-followup-099d315-20261218` | `72bef363add66c73fbc9b632fc5f897cd18831e619b2274ecdc9a9801d818024` | `2a2eaff3d24b6654b2408ded2a65dd7da284241c1877144ed369652ce609f7ea` | `e9938a11cab3f718c1f9a486a2c9fd6e57b2123418d0844f370e53d7c96061d8` |
 | `t181-credential-component-render-asus-api35-followup-20261218` | `c43451dc6230684a72f5deb0672e4a33bf77b3ee777900ee77578c22e97b526a` | `4300d83ad079f6c83002d059bb0465d6697c9b8b4257be0341e0e442879c0584` | `e9938a11cab3f718c1f9a486a2c9fd6e57b2123418d0844f370e53d7c96061d8` |
+
+Both XML files report one test with zero failures, errors, and skips.
+The `099d315`-named directory also retains a frame-count receipt
+(SHA-256 `9bdd8574fb8bfc4f95e0d647d25e800d0c1a7f36ac9ba9f58dd0a3581efcf6a0`)
+and an installed test APK hash receipt
+(SHA-256 `b79621e1f554e56ecfd90d827c5b542bec3ea164825d57539e41713e6ddd3510`).
+These are hashes of the receipt files. The local and installed app APK
+hash mismatch above still prevents candidate attribution.
