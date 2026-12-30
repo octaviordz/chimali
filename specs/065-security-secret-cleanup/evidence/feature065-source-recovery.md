@@ -62,3 +62,11 @@ The source bindings below refer to source already stored as Git objects. Use a b
 | `t188-startup-log-proguard-followup-8c8dddd-20261218` | `app/build.gradle.kts` | `3439ce5c33b589e2bf507a8ea55721aecc56782c` | `bb0e58bee05b836e5cc0182e8d1a0ceb927cd7ee6fa2aa937053e2cbd28cfb64` | `exact blob bytes` |
 | `t188-startup-log-proguard-followup-8c8dddd-20261218` | `app/proguard-rules.pro` | `a2165c082f9edf63def6cbc28ae5c2ad1af7ccc4` | `344c8faa9b8dd40b8b714341434e2e2e3b0c1a313e5873b10be14159057ca766` | `exact blob bytes` |
 | `t188-startup-log-proguard-followup-8c8dddd-20261218` | `app/proguard-rules-diagnostic-probe.pro` | `43222bb6e072c56587cd394fdf43a17a529bd7a5` | `a9c65913a980f263ceb835da89563402c0ddba85675bcbdc5a2c660d171d2721` | `exact blob bytes` |
+
+## Supplemental source snapshots
+
+The [supplemental recovery map](feature065-supplemental-source-recovery.csv)
+records 29 packet paths whose exact source or build-script bytes are
+reachable from `fd0a299b145d36cb68e69d9a3ee15376d28b759a`. Each blob was
+exported and compared byte-for-byte. The map provides byte recovery. Use
+each packet's recorded provenance for candidate and execution attribution.
