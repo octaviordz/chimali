@@ -16,3 +16,12 @@ readbacks. The later packet records a different APK digest.
 The earlier receipt records a test-source hash, but this pass did not
 locate matching source bytes. Keep the earlier observation separate
 from the later packet's cleanup assertions and provenance.
+
+## Source recovery check
+
+The earlier receipt records source SHA-256
+`37a8e1b9604b03691cc969999570334ef2c81ca9a351a231d348dd789899f211`.
+Three reachable Git blobs and nine archive members named
+`BluetoothHidTransportPairedEventDeviceTest.kt` were checked using original
+bytes and LF/CRLF variants. None matched. The earlier source binding
+remains unverified.
