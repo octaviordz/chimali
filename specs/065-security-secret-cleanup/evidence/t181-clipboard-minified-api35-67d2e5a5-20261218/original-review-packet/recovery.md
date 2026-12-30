@@ -12,3 +12,14 @@ Eight original manifest entries are byte-identical to members in the committed [
 | `implementation-commit.patch` | `implementation-commit.patch` | `0f3924798c36aefe749dac1ed34cf9a3b85b7d1b08ddb789f2258a8a8101ce82` |
 | `junit-result.xml` | `junit-result.xml` | `cf58f99ff9610284a76ac90bbada6fd986fef0631a48d66e8f346f26ef5dd566` |
 | `workspace-source-delta.patch` | `workspace-source-delta.patch` | `dba552a3050704f20c7995a1bf877fb16df366dcb9fb18aa5a1b9c8b341f615d` |
+
+## Transfer archive hashes
+
+Both local containers passed ZIP CRC validation. The original ZIP
+verified all ten manifest entries and has SHA-256
+`dbc8cca1862ebfc8e2e8c5d012ab7f9372a73e00777633ec6ceae767f0efdd62`.
+Revision 2 verified all eleven entries and has SHA-256
+`8b3719727281e6ec69719cc3832ec0b7b87ec73962d8cbb98f4b6010bf210dde`.
+The local revision 2 container also matches Git blob
+`428bd58a5b0d60a7d4632f6540d8f59b440abb11` from commit `a86f91f4`.
+Use the local original container when the exact first transfer is required.
