@@ -1,3 +1,18 @@
+## Archived T181 mnemonic input privacy candidate
+
+The archival tag `archive/feature065/t181-mnemonic-input-privacy-ed1fb57f`
+resolves to `ed1fb57f5143246b6131d03ffebb4250d424a66d`. Use the tag
+to recover the exact historical source. The former
+`D:/temp/t181-mnemonic-ime-policy` worktree was removed after preservation.
+
+The verified local backup is
+`D:/octav/feature065-t181-mnemonic-worktree-preservation-ed1fb57f/preserved-files.zip`
+with SHA-256 `152268452c3550a26c7b0813692494430061c18ccc010fd9424ee2e49aedd9ed`.
+It preserves 596 files without exact reachable Git copies, including both
+device-test logcat reports. The accompanying `SHA256SUMS.txt` verifies
+archive members. Use `inventory.json` to locate the exact Git blobs for
+the other 18,208 surviving paths.
+
 ## Evidence batch complete — next session
 
 The evidence batch is complete on `codex/r5-fido-cleanup-followup`, from
