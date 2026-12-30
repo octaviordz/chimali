@@ -8,7 +8,7 @@
 
 **Origin**: [Feature 057 follow-up index](../../specs/057-improve-verification-contracts/follow-ups.md) and [original combined backlog](../../specs/057-improve-verification-contracts/testability-backlog-origin.md). This file owns active scope, status and completion evidence for this work area.
 
-## Current status — paused for future work
+## Current status — evidence batch complete, implementation follow-up open
 
 The owner requested a stop after extended implementation and review. Resume from [the Feature 065 pause handoff](../../specs/065-security-secret-cleanup/pause-future-work-handoff.md), [task ledger](../../specs/065-security-secret-cleanup/tasks.md), and [evidence index](../../specs/065-security-secret-cleanup/evidence/index.md). Entries below are dated historical records and may describe earlier candidates or prerequisites that have since changed.
 
@@ -18,7 +18,9 @@ The active T260 candidate is `0083f39dbed8e97ce46216a518c3b9829a1fa10d`. Its rel
 
 The DEX logging-call discrepancy remains unresolved. The owner has stated that DEX approval is a go and deferred this work to a future session. The future agent must record the approval and verify its scope against the [prepared approval request](../../specs/065-security-secret-cleanup/evidence/t260-dex-runtime-review-response-20261219/DEX-APPROVAL-REQUEST.md), including whether any separate platform approval is required, and obtain an approved runner with demonstrated outbound-network denial. The prior automatic approval review stopped execution after an unexpected telemetry connection with unknown sender and payload; do not bypass that stop. The owner authorized local test signing and confirmed that establishing a production signing identity is not a prerequisite for this bounded review.
 
-**Preservation:** The Feature 065 worktree named in the pause handoff contains uncommitted source, records and evidence, including untracked archives. Preserve and inspect these changes before cleanup, commit or removal. Resume only when requested by the owner.
+**Completed batch:** `codex/r5-fido-cleanup-followup` records the batch audit in `c63fc2b`. Code commits include T170 verification tooling (`183e6216`), the Vault render regression (`47afabd4`), paired-event and trace-privacy tests (`c6bbf6fa`), and reconnect assertions (`c6b61db4`). See [the updated handoff](../../specs/065-security-secret-cleanup/handoff.md) for the generator commits and next-session checklist.
+
+**Evidence preservation:** The [manifest and recovery audit](../../specs/065-security-secret-cleanup/evidence/feature065-manifest-exception-review.md) accounts for all 9,085 duplicate paths and distinguishes recoverable Git copies from local originals under the feature worktree's evidence directory. The earliest T181 tracking revision, earlier paired-event test source, and historical `47361726` commit binding still require original evidence. Preserve the local originals before cleanup.
 
 ## Context carried forward
 

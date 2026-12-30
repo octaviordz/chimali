@@ -1,3 +1,52 @@
+## Evidence batch complete — next session
+
+The evidence batch is complete on `codex/r5-fido-cleanup-followup`, from
+inventory base `adeca7fb` through batch audit `c63fc2b`. This closes the
+inventory review and commit batch. The feature acceptance gates below remain open.
+
+| Commit | Preserved work |
+| --- | --- |
+| `183e6216` | T170 process evidence verification tooling |
+| `47afabd4` | Vault save-error render regression |
+| `c6bbf6fa` | Paired-event and trace-privacy device regressions |
+| `c6b61db4` | Reconnect disconnect assertions |
+| `637d4ae`, `c7a2df3` | T178/T179 map generators and T179 reproducible inputs |
+| `c63fc2b` | Batch outcome and retained exceptions |
+
+The [manifest and recovery audit](evidence/feature065-manifest-exception-review.md)
+accounts for all 9,085 inventoried duplicate paths. Use the
+[Git source recovery map](evidence/feature065-source-recovery.md) and
+[local archive member map](evidence/feature065-local-archive-member-recovery.csv)
+to locate exact copies. Originals identified as local are under
+`D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6/specs/065-security-secret-cleanup/evidence/`.
+Some T189 originals are also recoverable from the provenance branch and
+commit named in the audit. Protect local originals and restricted heap
+artifacts before worktree cleanup.
+
+The earliest T181 tracking CSV, earlier paired-event test source, and
+historical `47361726` commit binding still need original evidence. Keep
+T168, T181, T188, T189 and T260 open against their individual task criteria.
+The T207 reconciliation task is complete with limitations and its underlying
+security-release row remains unresolved.
+
+For T260, use active candidate `0083f39d`. Preserve the failed `6bc58586`
+run as historical evidence. The successor's locally test-signed release
+runtime result is accepted only for the observed synthetic-sentinel branch.
+Check for a returned independent R8 disposition against the
+[R14 review instructions](evidence/t260-r14-r8-entry-review-0083-20261220/reviewer-instructions.md)
+before updating T181 or T207.
+
+The owner approved DEX work for a future session. Confirm the applicable
+approval scope against the [prepared request](evidence/t260-dex-runtime-review-response-20261219/DEX-APPROVAL-REQUEST.md),
+including any platform approval required after the automatic stop, and
+document outbound-network denial on the approved runner before execution.
+No DEX inspection occurred in the batch. Preserve zero versus 26 as
+disputed, the 17-class result as report-only, and telemetry sender and
+payload as unverified. Bind any new evidence to the exact inspected candidate
+and artifact, then obtain independent review. See the
+[pause handoff](pause-future-work-handoff.md) for the remaining publication,
+comparison, integration and release gates.
+
 ## T260 provider runtime successor — 2026-12-20
 
 - The project owner explicitly accepted temporary local test signing for release-configured app and instrumentation APKs because Chimali has no production signing identity/process. This is a bounded **release-configured, test-signed** method, not production signing; DEX approval/network-denial requirements remain separate.

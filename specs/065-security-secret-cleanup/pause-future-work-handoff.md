@@ -5,8 +5,8 @@ This is a pause record for the security secret cleanup work. The owner requested
 ## Working locations and preservation
 
 - Primary checkout: `D:/octav/source/repos/Chimali`, branch `lab/or/chimali`, HEAD `1fd133adb59e47ebd7d328fc1ad7899a32c6bb6a` at this check.
-- Feature evidence/implementation worktree: `D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6`, branch `codex/r5-fido-cleanup-followup`, HEAD `0083f39dbed8e97ce46216a518c3b9829a1fa10d`, tree `8c2c7f96c1785a25970fbe778199ecb56476cfd0`.
-- The feature worktree is dirty and contains many untracked evidence packets and other changes, including modified source. They are not necessarily present in the primary checkout or in a Git commit. Inspect and preserve them before any cleanup, commit, merge or worktree removal. Do not assume all files were created by the same agent. Run `git status --short --branch` in each checkout when work resumes.
+- Feature evidence/implementation worktree: `D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6`, branch `codex/r5-fido-cleanup-followup`, batch audit commit `c63fc2b`. The active T260 runtime candidate remains `0083f39d`; the archival branch has advanced.
+- The completed batch and code commits are listed at the top of [the detailed handoff](handoff.md). The final audit found no pending tracked source changes. Local evidence originals remain in the feature worktree, with recovery paths in the [manifest audit](evidence/feature065-manifest-exception-review.md). Recheck Git status and preserve local originals before worktree removal.
 - The temporary `sec065-r8-0083-classjar-verify` worktree was removed after the relevant outputs were retained. `D:/temp/t260-r14-fido2-classjar-build.log` remains; system command review rejected its deletion. A copy is included in the R8 packet.
 - Historical packets, review responses, candidate-specific ledgers and hashes are evidence, not disposable build outputs. Restricted heap artifacts may exist outside Git; confirm their location and access before deleting anything. No comprehensive cleanup or backup is implied by this handoff.
 
