@@ -11,3 +11,9 @@ workspace source delta associated with the historical dirty-worktree run.
 
 Use the original container for exact transfer verification. This record
 does not change the historical test result or its provenance limits.
+
+The workspace source delta is also recoverable as
+`workspace-source-delta.patch` from the clipboard review revision 2 ZIP
+at commit `a86f91f4`. The archived bytes match the render packet member
+and its recorded SHA-256. The delta changes only the documentation comment
+on `Fido2DatabaseCleanup.kt`.
