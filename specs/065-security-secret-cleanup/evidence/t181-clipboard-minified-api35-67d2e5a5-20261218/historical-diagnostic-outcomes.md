@@ -24,3 +24,18 @@ not independently bind the installed APKs or establish a common cause.
 | `b4848385-diag` | 1m 28s | `c53385df20281c2031e4ab5cc53df936fa1c5221a9e91f9a9227d589258c4203` |
 | `b4848385-diag2` | 50s | `4048fab91375b6763018343c9ed1fe34e6f0745463063ce3474f1594732a0aff` |
 | `ea096160` | 1m 36s | `cf58e61ad89b6e0e392e91ba837945d3b93929a0668db0e3042986834a89b8b9` |
+
+## Installation transcripts for the five diagnostics
+
+All five installation wrappers returned exit 0 and their transcripts
+reported Gradle build success. The runner outcomes above separately
+record four test failures and one pass. Installation success does not
+bind the exact installed APK or establish a passing test.
+
+| Local directory suffix | Gradle elapsed time | Install transcript SHA-256 |
+| --- | --- | --- |
+| `fields` | 2m 10s | `50d92309cbe4e7120b2b04840f107bf5594a6b5ef78c0f182c816b04b022d1bf` |
+| `function` | 2m 8s | `eacd2ac60d3213b5045e088c80526f00fdfa5fde639beebdfad8ab7280e07097` |
+| `hierarchy` | 2m 17s | `6927554c226c32d71a38db321ab881027a355d30456e28434af639fb021a1bd2` |
+| `normal-token` | 2m 10s | `50d92309cbe4e7120b2b04840f107bf5594a6b5ef78c0f182c816b04b022d1bf` |
+| `provider` | 3m 4s | `b39a20cee7d4c157c24ac7488a241802838a1ab18f87d28ba0e5ada862f32018` |
