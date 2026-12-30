@@ -1,3 +1,13 @@
+## Archived T188 reconnect callback candidate
+
+The annotated tag `archive/feature065/t188-reconnect-callback-assertions-0b139441`
+preserves exact commit `0b139441ec979d312f070d50bc5c48bc1b2038aa`.
+The follow-up branch carries the equivalent patch in `c6b61db4`. Both
+reconnect test files match byte-for-byte at the branch tips. Use the
+archival tag for historical candidate identity. See the
+[manifest and recovery audit](evidence/feature065-manifest-exception-review.md#historical-t188-reconnect-transfers)
+for the original transfer hashes and retained evidence locations.
+
 ## Archived T181 mnemonic input privacy candidate
 
 The archival tag `archive/feature065/t181-mnemonic-input-privacy-ed1fb57f`
