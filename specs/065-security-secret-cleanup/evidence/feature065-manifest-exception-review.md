@@ -203,3 +203,18 @@ Two entries in both manifests are recoverable as exact Git blobs:
 
 These copies establish byte recovery. Use the original triage provenance
 for run attribution.
+
+## T181 emulator fingerprint recovery
+
+Both `device-runs/ble-emulator-api35/device-fingerprint.txt` and
+`device-runs/suite-emulator-api35/device-fingerprint.txt` in the triage
+packet have SHA-256
+`d439e7a7eb79596b429cfeb40f403a0b2cd765029c03eb1cb09148a3517a464c`.
+The same bytes are retained in the
+[full-suite fingerprint](t181-fullsuite-emulator-api35-20261213/device-fingerprint.txt)
+and in both original member paths in the local R2/R3 transfer ZIP. The
+full-suite Git blob is `8dcac7d24031340ad68fa81cfaf20af0a1a11d5e`.
+
+Together with the source and merged-manifest recovery paths above, these
+copies supply the four off-path entries in the 65-entry triage manifest.
+The earlier unresolved tracking digest belongs to a different manifest.
