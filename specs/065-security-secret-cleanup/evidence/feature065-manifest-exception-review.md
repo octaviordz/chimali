@@ -359,3 +359,7 @@ The current worktree also contains an untracked file named `nul` outside
 that inventory and a tracked checksum sidecar with a line-ending-only
 change. Neither was staged. The unresolved earliest T181 tracking digest
 and historical provider candidate binding remain recorded above.
+
+All 9,085 paths flagged as duplicates by the original inventory were
+rehash-checked against their original SHA-256 values. Every local file
+still matches the bytes originally inventoried.
