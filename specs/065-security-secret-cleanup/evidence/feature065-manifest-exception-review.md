@@ -186,3 +186,20 @@ These checks establish archive integrity only.
 | `t188-reconnect-04afa4c-20261218.zip` | 32 | `27b32f7c795883a07ad2db851acaee0d5dd7234d36c58fd61f5d0ec01dbcd612` |
 | `t188-reconnect-0b13944-20261218.zip` | 28 | `6a8f9be89639e84f3c6b68548f8efc60e0f46f74275248e9813677a89bf6958a` |
 | `t188-reconnect-stress-refactor-review-3b03ea0-20261218.zip` | 16 | `369c85082e695e53fdc0e7d2eaaf3bea4baaba662718e78ec61fa4fa20a2b6dd` |
+
+## T181 reassessment benchmark and source recovery
+
+All ten `benchmark-c90/` members match both the original triage
+`SHA256SUMS.txt` and `reassessment2-SHA256SUMS.txt` directly from Git,
+including the five Perfetto traces. This is the later c90-based,
+test-only worktree run. The earlier T174 benchmark has separate evidence.
+
+Two entries in both manifests are recoverable as exact Git blobs:
+
+| Manifest path | Git commit and path |
+| --- | --- |
+| `host-runs/VaultCommandOwnershipTest.kt` | `4f1d158abec74facfbd75c827749690f88f22182:specs/065-security-secret-cleanup/evidence/t181-t188-vault-command-owner-review-cea88b7-20261216/candidate-source/VaultCommandOwnershipTest.kt` |
+| `variant-runs/merged-manifest-clipboardAudit.xml` | `69c78605b7c0ad1eda97b5e4373ad0b876670b9b:specs/065-security-secret-cleanup/evidence/t168-candidate-review-candidate-04d8da8-20261209/clipboard-process-termination/clipboardAudit-main-merged-manifest.xml` |
+
+These copies establish byte recovery. Use the original triage provenance
+for run attribution.
