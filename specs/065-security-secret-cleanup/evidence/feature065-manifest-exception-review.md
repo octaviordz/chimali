@@ -400,3 +400,20 @@ The ZIP passed CRC verification and matches the reviewer's recorded SHA-256
 `f5d233d0a65c9e601f3101ace0baa9c48270c28a3bd3a91c69f241c1287717b9`.
 This completes recovery mapping for the 21 paths. The comparison
 verified reviewer document bytes only.
+
+## Batch outcome
+
+The batch starts at `adeca7fb`. The code commits preserve T170
+verification tooling (`183e6216`), the Vault render regression
+(`47afabd4`), paired-event and trace-privacy device tests (`c6bbf6fa`),
+and reconnect assertions (`c6b61db4`). The T178 and T179 map generators
+are also committed and were checked against their historical outputs.
+The final worktree audit found no pending tracked application, test,
+build or tooling changes. The batch contains no file deletions.
+
+All 9,085 inventoried duplicate paths have an exact recovery source
+across the archive and Git checks above. Retained exceptions include the
+earliest T181 tracking CSV, the earlier paired-event test-source bytes,
+and the historical provider commit binding. Their recovery requires
+additional original evidence. The DEX execution work remains deferred
+to a separate session.
