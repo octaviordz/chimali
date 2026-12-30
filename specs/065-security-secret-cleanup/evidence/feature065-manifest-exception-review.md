@@ -282,3 +282,15 @@ R14 release-configured test-signed `APK-SHA256SUMS.txt`.
 This audit covers the local top-level sidecar inventory, excluding the
 separate deferred DEX work. It does not extend to every nested manifest
 or replace the individual recovery checks above.
+
+## Top-level archives without sidecars
+
+The 61 additional top-level local evidence ZIPs without adjacent SHA-256
+sidecars passed ZIP CRC verification. All 8,026 entries in their selected
+manifests matched their archive members. This pass used the shallowest
+`SHA256SUMS.txt`, `FILE-SHA256SUMS.txt`, or `APK-SHA256SUMS.txt` in each
+archive and excluded the separately deferred DEX work.
+
+These checks establish consistency within the retained containers. Exact
+transfer identity still requires a separately recorded container digest
+where the review process calls for one.
