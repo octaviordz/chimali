@@ -363,3 +363,9 @@ and historical provider candidate binding remain recorded above.
 All 9,085 paths flagged as duplicates by the original inventory were
 rehash-checked against their original SHA-256 values. Every local file
 still matches the bytes originally inventoried.
+
+A second pass matched 8,678 of those paths by SHA-256 to
+top-level ZIP members and 382 more to nested ZIP members. Another
+4 had exact reachable Git blobs. The remaining
+21 paths have no recovery match in this pass. Keep their local
+copies until recovery is established. The pass excluded DEX archive inspection.
