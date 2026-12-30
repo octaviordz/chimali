@@ -39,3 +39,18 @@ bind the exact installed APK or establish a passing test.
 | `hierarchy` | 2m 17s | `6927554c226c32d71a38db321ab881027a355d30456e28434af639fb021a1bd2` |
 | `normal-token` | 2m 10s | `50d92309cbe4e7120b2b04840f107bf5594a6b5ef78c0f182c816b04b022d1bf` |
 | `provider` | 3m 4s | `b39a20cee7d4c157c24ac7488a241802838a1ab18f87d28ba0e5ada862f32018` |
+
+## Focused logcat markers
+
+The five focused captures have distinct hashes. Each of the four failed
+runs has one `CopyUnavailable` marker. The passing normal-token capture
+has none. These counts describe the retained captures. The marker alone
+does not establish the cause of the failure.
+
+| Local directory suffix | CopyUnavailable markers | Recorded failure class | Focused logcat SHA-256 |
+| --- | ---: | --- | --- |
+| `fields` | 1 | — | `8b2beb97876f7507f673a1c3d8d945616cc1f5ca07cd4414d985a200b21e155e` |
+| `function` | 1 | — | `2df89834dc2cc9fdab413ab9e9078938a67bf1b246fe5194bc96461e9080fac2` |
+| `hierarchy` | 1 | — | `a74c1d8061713bd27d99098d5b650da15f9d2d8559273b443e519f33a4b6a7a8` |
+| `normal-token` | 0 | — | `8650ebbf96b7e9154df6f60bf17e55de4c4d93fe335e5c3b0c7023d38586a777` |
+| `provider` | 1 | — | `979c27ce71ae84188c0518c6949209d00bf07e4f992f3499ee6e0e81425c6dae` |
