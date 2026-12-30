@@ -33,3 +33,18 @@ sealed follow-up reports a separate 312-frame traversal.
 | --- | --- | --- |
 | `followup-099d315` | `f8c404e0edd3a59cd485d8203cf8c5a913789ee177fe694296d0071d41a570f9` | `8106b982ddd9e046bdcf595ea936cd32cbddf2a3703b05b223d38f05caaac1b1` |
 | `followup` | `c7851ab9c4865c1402df9b665c01de12634a873241ebfbfaf312789cc9177ad2` | `633110fa3c3ea4d22babbb606724eb6c810fb8cc34e21a96fb78cf50b4cab040` |
+
+## Original APK receipt files
+
+The hashes below identify the local receipt files. The two generic
+installed APK receipts are byte-identical. The original installation
+paths remain local.
+
+| Local evidence directory | Receipt | Receipt SHA-256 |
+| --- | --- | --- |
+| `t181-credential-component-render-asus-api35-followup-099d315-20261218` | `installed-apk-hash.txt` | `670cf0140779496039e3bba64d1a95cc141f73d477e4059442d7d1e598c6f44a` |
+| `t181-credential-component-render-asus-api35-followup-099d315-20261218` | `installed-test-package-path.txt` | `f4c42201e48942c3d50a817ab62dd09ef2c77177427a8609d6d0906cb346210b` |
+| `t181-credential-component-render-asus-api35-followup-099d315-20261218` | `local-apk-hash.txt` | `33245873eb6ad72b5639f74d8fe5050db98186246ae3604135992fbf6a5dbc00` |
+| `t181-credential-component-render-asus-api35-followup-20261218` | `installed-apk-hash.txt` | `670cf0140779496039e3bba64d1a95cc141f73d477e4059442d7d1e598c6f44a` |
+| `t181-credential-component-render-asus-api35-followup-20261218` | `installed-package-path.txt` | `b20eeb448c17cd453624489b60f1a741cd3c8eff692aae8bf182c2316a446ce1` |
+| `t181-credential-component-render-asus-api35-followup-20261218` | `local-apk-hash.txt` | `b12d5aae1920205a873a7062fdd47d4998890d00bdddfd9b3a5a96f498345383` |
