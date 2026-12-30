@@ -328,3 +328,11 @@ T180 Git objects and match the earliest reassessment manifest. Five of
 the six entries are therefore recoverable. The sole missing input is a
 copy of `t181-tracking.csv` with SHA-256
 `68a6d2c3be44c1fe947a17df98f4f5072a018640529ab57f4945087d926aefbe`.
+
+## Local archive member recovery
+
+The [local archive recovery map](feature065-local-archive-member-recovery.csv)
+records 30 original files that match retained archive members byte for
+byte. It includes unredacted originals and workspace records. Keep the
+original containers available for recovery. The CSV adds only paths and
+digests to Git.
