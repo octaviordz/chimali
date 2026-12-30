@@ -392,3 +392,11 @@ at that commit and verify SHA-256.
 The nested T207 request copy of `t189-t213-review-response-20261215.zip`
 also matches the Git blob referenced in
 [historical manifest inputs](t189-t207-historical-manifest-inputs.md).
+
+The final two reviewer files match `rationale.md` and
+`review-response.csv` in the local
+`t260-dex-runtime-review-response-20261219/TA-t260-dex-runtime-review-20261219.zip`.
+The ZIP passed CRC verification and matches the reviewer's recorded SHA-256
+`f5d233d0a65c9e601f3101ace0baa9c48270c28a3bd3a91c69f241c1287717b9`.
+This completes recovery mapping for the 21 paths. The comparison
+verified reviewer document bytes only.
