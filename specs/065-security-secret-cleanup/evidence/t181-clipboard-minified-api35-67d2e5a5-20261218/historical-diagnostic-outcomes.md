@@ -9,3 +9,18 @@ These local diagnostic runs predate or supplement the sealed candidate packet. T
 | `hierarchy` | `Tests run: 1,  Failures: 1` | `0a4436c6748dac10a0d47bf500c2dc655a53fa297fca177cee3e25a076a60824` |
 | `normal-token` | `OK (1 test)` | `4c136b83a88246d3db59439904814d615ca8c648306eb0aefdac733d6931bce5` |
 | `provider` | `Tests run: 1,  Failures: 1` | `a7603310e4c1dd7550c3e03a2af3ed45b63303bd3f6efc73991ce95a161f3bc2` |
+
+## Earlier Gradle attempts
+
+Each local transcript reports failure of
+`:app:connectedClipboardAuditMinifiedAndroidTest` and wrapper exit 1.
+The suffix identifies the local evidence directory. These receipts do
+not independently bind the installed APKs or establish a common cause.
+
+| Local directory suffix | Gradle elapsed time | Transcript SHA-256 |
+| --- | --- | --- |
+| `43e3330a` | 1m 28s | `03b9ade29e800dd42ba1226ae0abe414da10c83c49ccb687064c1090c9a7313e` |
+| `b4848385` | 1m 25s | `6fe171caca09e8d5ab0d5699adc020da198edb4f8658e4a63d8a2824924ddbc4` |
+| `b4848385-diag` | 1m 28s | `c53385df20281c2031e4ab5cc53df936fa1c5221a9e91f9a9227d589258c4203` |
+| `b4848385-diag2` | 50s | `4048fab91375b6763018343c9ed1fe34e6f0745463063ce3474f1594732a0aff` |
+| `ea096160` | 1m 36s | `cf58e61ad89b6e0e392e91ba837945d3b93929a0668db0e3042986834a89b8b9` |
