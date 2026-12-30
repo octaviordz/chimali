@@ -218,3 +218,26 @@ full-suite Git blob is `8dcac7d24031340ad68fa81cfaf20af0a1a11d5e`.
 Together with the source and merged-manifest recovery paths above, these
 copies supply the four off-path entries in the 65-entry triage manifest.
 The earlier unresolved tracking digest belongs to a different manifest.
+
+## December 15 T181/T188 focused transfers
+
+The twelve inspected transfer ZIPs passed CRC and exact manifest coverage
+checks. All 61 payload entries matched. The table records the inspected
+container hashes and whether the original ZIP is already in Git. Keep
+local transfer copies available where exact container identity is needed.
+These checks cover bytes and do not change reviewer dispositions.
+
+| Transfer archive | Payload entries | ZIP SHA-256 | Original ZIP location |
+| --- | ---: | --- | --- |
+| `t181-t188-consent-cancel-worktree-20261215.zip` | 5 | `368702755356e6b8d9171a7ea3713a3730dd096fc116d71916dff279b977a348` | Local |
+| `t181-t188-consent-emission-worktree-20261215.zip` | 5 | `445f074fb9797512a6f1ca7820d350f214135535e1f529085132fcf97bfc4490` | Local |
+| `t181-t188-ctap-encoding-failure-worktree-20261215.zip` | 5 | `a19d49885eddded305606dbdff1bab6eedfe5f2afd12c4f2c895549f9b1b0fe5` | Local |
+| `t181-t188-make-result-real-owner-worktree-20261215.zip` | 6 | `6c670cb62def8f73a56fef6f374ccdbfffb7b47f573267be3d0c51e1c39bd5af` | Local |
+| `t181-t188-make-result-worktree-20261215.zip` | 5 | `9bed3af558c3b9d85dde7cbc018ab0fd0f63068a9c6f7bc5805bf927f2f80a83` | Git |
+| `t181-t188-reset-handler-worktree-20261215.zip` | 5 | `b42f577f8a90a06b05929b687682db31b9a4621c0843fda6713832ab7867a9cf` | Local |
+| `t181-t188-reset-readback-worktree-20261215.zip` | 6 | `93821ba5ffddc454104925686803e7065e67371856060e72d7f1ffac68f854d2` | Local |
+| `t181-t188-rp-entity-f5-existing-evidence-20261215.zip` | 4 | `aec33fc23c4e2f1d01883f5df5b0cc076e341a0b0735e826c9c55fbaee21076b` | Local |
+| `t181-t188-rp-stats-sql-f5-20261215.zip` | 6 | `182cdbe9bcbe9aa9dc8b18f6ff55a5844304665c1757de5c810ac5bba514ed09` | Local |
+| `t181-t188-search-ownership-f5-existing-20261215.zip` | 5 | `404c998fdbf4b38a86da6397d1bdc06c1b46a32ee63272f7577658f4dbf43b1f` | Local |
+| `t181-t188-search-viewmodel-f5-existing-20261215.zip` | 4 | `9b0ca958df27009bab638e65b047d5bf21a61ff0e0e21c70ea23a4cff7adf82c` | Local |
+| `t181-t188-snapshot-review-worktree-20261215.zip` | 6 | `2b5edb8a4b5c654a6d9c1e87043181745104c2ec7f421d88f4222b70f35c5c03` | Local |
