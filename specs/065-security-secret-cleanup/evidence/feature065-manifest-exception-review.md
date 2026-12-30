@@ -256,3 +256,16 @@ and is reachable from commit `ed8f5971fff077b5ed167354d50403e5b128f9dd`. Export 
 `git cat-file blob <git_blob>` using binary-safe output, then verify the
 recorded SHA-256. This recovers member bytes, while exact ZIP container
 verification requires the original archive.
+
+## Original device-packet verifier scripts
+
+The existing Git verifier copies below differ from the original scripts
+only by replacement of a device serial and possible line endings. Python
+parsed both forms successfully. Each original matched the named archive
+member `verify_packet.py` byte-for-byte. The original scripts were not run.
+
+| Evidence directory | Original verifier SHA-256 | Local archives with exact script |
+| --- | --- | --- |
+| `t181-credential-render-followup-099d315-asus-api35-20261218` | `359262ba381afae772f921924c8d497d4baf8dd85347b1ae364121f47b8c84ae` | `t181-credential-render-followup-099d315-asus-api35-20261218.zip` |
+| `t181-prompt-identity-asus-api35-67d2e5a5-20261218` | `824549d1bb88b7090b166aa84ecd3c0e4698fa1e5a67995226ce7b877b3ef10d` | `t181-prompt-identity-asus-api35-67d2e5a5-20261218.zip` |
+| `t188-startup-log-proguard-followup-8c8dddd-20261218` | `67a88e6721db8e8bbb7ead3eb639ba90c62d8cc062bfd9f700dff06dd3bfc7b4` | `t188-startup-log-proguard-followup-8c8dddd-20261218-r3.zip` |
