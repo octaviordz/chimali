@@ -314,3 +314,17 @@ original payloads byte-for-byte.
 
 Keep both sealed revisions. Use the resubmission to verify the corrected
 manifest and retain the earlier archive as historical review evidence.
+
+## Earliest T181 tracking recovery check
+
+A filename-independent SHA-256 search of local evidence ZIP members up to
+500,000 bytes, including 103 distinct nested archives, did not recover
+the earliest tracking CSV. A separate filename search also covered the
+top-level transfer ZIPs under `D:/temp` and found only the later tracking
+digest. Both searches excluded the deferred DEX material.
+
+The response CSV and disposition JSON were rechecked directly from their
+T180 Git objects and match the earliest reassessment manifest. Five of
+the six entries are therefore recoverable. The sole missing input is a
+copy of `t181-tracking.csv` with SHA-256
+`68a6d2c3be44c1fe947a17df98f4f5072a018640529ab57f4945087d926aefbe`.
