@@ -241,3 +241,11 @@ These checks cover bytes and do not change reviewer dispositions.
 | `t181-t188-search-ownership-f5-existing-20261215.zip` | 5 | `404c998fdbf4b38a86da6397d1bdc06c1b46a32ee63272f7577658f4dbf43b1f` | Local |
 | `t181-t188-search-viewmodel-f5-existing-20261215.zip` | 4 | `9b0ca958df27009bab638e65b047d5bf21a61ff0e0e21c70ea23a4cff7adf82c` | Local |
 | `t181-t188-snapshot-review-worktree-20261215.zip` | 6 | `2b5edb8a4b5c654a6d9c1e87043181745104c2ec7f421d88f4222b70f35c5c03` | Local |
+
+A Git blob comparison found exact copies of 70 of the 73 archive members,
+including manifests. The three exceptions are the original `result.xml`
+files for RP entity, search ownership and search view model. The
+[case index](feature065-dec15-historical-junit-cases.csv) records all 79
+passing test names and original report hashes from those three files.
+The original XML remains in the verified local transfer ZIPs. The index
+omits wrapper metadata and captured test output.
