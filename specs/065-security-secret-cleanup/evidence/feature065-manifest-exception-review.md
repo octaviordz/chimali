@@ -294,3 +294,23 @@ archive and excluded the separately deferred DEX work.
 These checks establish consistency within the retained containers. Exact
 transfer identity still requires a separately recorded container digest
 where the review process calls for one.
+
+## Nested transfer integrity
+
+The nested pass deduplicated embedded ZIPs by SHA-256. It checked CRCs
+for 103 distinct child ZIPs and verified 9,860 entries across 118 nested
+manifests. It covered the three manifest filenames used in the top-level
+audit and excluded the separately deferred DEX work.
+
+The only nested manifest exception was the preserved malformed
+`prior-review-archive-with-malformed-manifest.zip` inside the December 16
+R2 follow-up nested in the R3 transfer. Its literal newline escapes
+prevent standard manifest parsing. The adjacent `a39d8801` resubmission
+passes manifest verification. Its ten non-manifest members match the
+original payloads byte-for-byte.
+
+- Historical malformed ZIP SHA-256 `6997593f85162b02a1868c800ff3f810282833459390df64434136340ba2a065`
+- Corrected resubmission ZIP SHA-256 `c78e5d05cc7faafa9d30c174084c6a6a43fcc570775353f273ab579c57f4e280`
+
+Keep both sealed revisions. Use the resubmission to verify the corrected
+manifest and retain the earlier archive as historical review evidence.
