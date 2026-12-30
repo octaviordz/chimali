@@ -22,6 +22,12 @@ The DEX logging-call discrepancy remains unresolved. The owner has stated that D
 
 **Evidence preservation:** The [manifest and recovery audit](../../specs/065-security-secret-cleanup/evidence/feature065-manifest-exception-review.md) accounts for all 9,085 duplicate paths and distinguishes recoverable Git copies from local originals under the feature worktree's evidence directory. The earliest T181 tracking revision, earlier paired-event test source, and historical `47361726` commit binding still require original evidence. Preserve the local originals before cleanup.
 
+### Pending — verify and preserve worktree evidence before removal
+
+- [ ] Reinventory `D:/octav/source/repos/.worktrees/chimali/sec065-t176-c90dcff6`, including files ignored by shared rules. Use the local snapshot `D:/temp/feature065-worktree-preservation-inventory.csv` as a starting point. It recorded 929 paths, including the disposable `nul` entry. Exclude generated files only after classifying them, and confirm exact recovery locations for any duplicate evidence.
+- [ ] Preserve the root `SHA256SUMS.txt`, original archives and unarchived receipts, restricted evidence, and deferred DEX materials outside the worktree. Preserve relative paths and verify each destination against the source SHA-256. Record the destination, manifest and unresolved recovery gaps in the [handoff](../../specs/065-security-secret-cleanup/handoff.md). Keep the worktree until the preservation check passes. Its worktree-specific `core.excludesFile` setting was removed so local review candidates are visible in Git status.
+- [ ] Under T260, verify the sealed R8 archive and the exact hashes of `classes.dex`, `classes2.dex`, and `classes3.dex` for historical candidate `6bc58586`. Preserve the associated reviewer response, manifests and approval request. The owner deferred DEX execution to a future session. Follow the approval and network-denial requirements above, obtain independent review of any new inspection, and keep the disputed zero-versus-26 count and report-only 17-class finding scoped to the inspected artifact. The active runtime candidate remains `0083f39d`.
+
 ## Context carried forward
 
 - **Governing Area**: Cryptographic & Memory Security (Constitution Principle I, Rules §5.5, TRD §5.1, BRD `NFR-SEC-010` / `030`)
