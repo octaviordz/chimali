@@ -14,3 +14,16 @@ and an installed test APK hash receipt
 (SHA-256 `b79621e1f554e56ecfd90d827c5b542bec3ea164825d57539e41713e6ddd3510`).
 These are hashes of the receipt files. The local and installed app APK
 hash mismatch above still prevents candidate attribution.
+
+## Local capture measurements
+
+The `099d315`-named local log contains one `T252_RENDER` marker
+reporting 305 frames during synthetic scrolling. The other local log
+contains no `T252_RENDER` marker. Both Gradle transcripts report build
+success. These observations stay scoped to the unsealed captures. The
+sealed follow-up reports a separate 312-frame traversal.
+
+| Local capture | Device log SHA-256 | Gradle transcript SHA-256 |
+| --- | --- | --- |
+| `followup-099d315` | `f8c404e0edd3a59cd485d8203cf8c5a913789ee177fe694296d0071d41a570f9` | `8106b982ddd9e046bdcf595ea936cd32cbddf2a3703b05b223d38f05caaac1b1` |
+| `followup` | `c7851ab9c4865c1402df9b665c01de12634a873241ebfbfaf312789cc9177ad2` | `633110fa3c3ea4d22babbb606724eb6c810fb8cc34e21a96fb78cf50b4cab040` |
