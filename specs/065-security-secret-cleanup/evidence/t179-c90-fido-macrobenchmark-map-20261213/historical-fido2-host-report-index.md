@@ -8,6 +8,12 @@ machine paths. The reports are attributed to the historical c90 packet by
 its local directory and evidence map. The XML does not independently
 establish the candidate or executed artifact.
 
-Use the retained original XML files to rerun the map generator. The
+The map generator can use the retained original XML or the committed
+[report fields](historical-c90-junit-map-inputs.json), which include the
+183 host reports and one connected report. The retained fields are suite
+identity, JUnit counters and test names. The JSON also records the SHA-256
+of each original XML file. The test names and counters are sufficient to
+reproduce the map with the committed ownership partition and T169 inputs.
+The
 [consolidated review input](../t180-consolidated-review-c90dcff6-20261213/inputs/t179-c90-fido-macrobenchmark-row-map.csv)
 retains the generated map. No workload was rerun for this inventory.

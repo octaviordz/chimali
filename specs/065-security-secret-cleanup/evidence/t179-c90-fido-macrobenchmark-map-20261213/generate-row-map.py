@@ -9,6 +9,7 @@ preserved verbatim; this artifact maps evidence only.
 """
 
 import csv
+import json
 import pathlib
 import re
 import xml.etree.ElementTree as ET
@@ -43,6 +44,8 @@ KEY_TESTCASE_RE = re.compile(
 
 
 def parse_report(path):
+    if not path.is_file():
+        return load_retained_reports()[path.relative_to(EVIDENCE).as_posix()]["suites"]
     root = ET.parse(path).getroot()
     suites = []
     if root.tag == "testsuite":
@@ -77,9 +80,21 @@ def simple_names(fqcn):
     return names
 
 
+def load_retained_reports():
+    snapshot = EVIDENCE / "historical-c90-junit-map-inputs.json"
+    with snapshot.open(encoding="utf-8") as source:
+        return json.load(source)
+
+
 def build_host_index():
     index = {}
-    for xml in sorted(HOST_DIR.glob("TEST-*.xml")):
+    reports = {
+        EVIDENCE / name
+        for name in load_retained_reports()
+        if (EVIDENCE / name).parent == HOST_DIR
+    }
+    reports.update(HOST_DIR.glob("TEST-*.xml"))
+    for xml in sorted(reports):
         rel = xml.name
         class_part = rel[len("TEST-") : -len(".xml")]
         for sn in simple_names(class_part):
