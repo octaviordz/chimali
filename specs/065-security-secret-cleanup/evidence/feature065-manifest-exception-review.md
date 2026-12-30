@@ -374,3 +374,21 @@ The sibling reviewer ZIPs supply 14 additional exact recovery matches
 from the 21 paths above. The local archive recovery map now includes
 these members. Seven paths remain outside that match set, including two
 reviewer-response files associated with the deferred DEX work.
+
+## Cross-branch transfer recovery
+
+The following four paths match the archived Git bytes at
+`79d9b06517f7c75d1b1d540ed6b473df2aadef7e` in the T189 report-input
+provenance worktree. Export from `specs/065-security-secret-cleanup/evidence/`
+at that commit and verify SHA-256.
+
+| Path | SHA-256 |
+| --- | --- |
+| `t189-ownership-chain-test-addendum-20261214.zip` | `f4f63ada1e3e351bdd9246d8f917b44df335b6eb56c981d1be51df3747a89b78` |
+| `t189-ownership-chain-test-addendum-20261214.zip.sha256` | `234be912b572672ec0fd6055e17e377326ba496611b3cecec822c0a0b59bcde0` |
+| `t189-report-input-denominator-followup-v5-20261214.zip` | `bc211f6b00fc5d1a9c9eedcaa4061855865d4d5fcf1684e878f7aac200484696` |
+| `t189-report-input-denominator-followup-v5-20261214.zip.sha256` | `6b3b19c41986f4ff3434de0072c32954a6ea0829412b3b847573531dc5d763dc` |
+
+The nested T207 request copy of `t189-t213-review-response-20261215.zip`
+also matches the Git blob referenced in
+[historical manifest inputs](t189-t207-historical-manifest-inputs.md).
