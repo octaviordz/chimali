@@ -113,6 +113,7 @@
               { "class_name": "com.chimali.fido2.util.performance.EmpiricalCalibrationDeviceTest", "reason": "Controlled Feature 062 Perfetto holdout; requires its frozen calibration_phase and candidate arguments." },
               { "class_name": "com.chimali.fido2.util.performance.FilteredMeasurementPilotDeviceTest", "reason": "Controlled Feature 062 measurement pilot; requires its unique run_id and condition." },
               { "class_name": "com.chimali.fido2.util.performance.LowerOverheadControlExplorationDeviceTest", "reason": "Controlled Feature 062 overhead exploration; requires Android Q tracing and frozen run_id, condition, and order_seed." },
+              { "class_name": "com.chimali.fido2.util.performance.LookupTraceSinkPrivacyDeviceTest", "reason": "Dedicated Perfetto sink privacy instrumentation; requires an active app trace session." },
               { "class_name": "com.chimali.fido2.util.performance.PerformanceTraceDeviceTest", "reason": "Opt-in Perfetto instrumentation; requires an active trace session including the test app." },
               { "class_name": "com.chimali.fido2.util.performance.TraceOverheadExplorationDeviceTest", "reason": "Controlled Feature 062 overhead exploration; requires its unique run_id and condition." }
             ]

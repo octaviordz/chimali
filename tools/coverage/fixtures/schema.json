@@ -3434,6 +3434,31 @@
       "transformed_target": "altered-digest",
       "expected_valid": false,
       "expected_error": "Transformed target provenance is incomplete or inconsistent"
+    },
+    {
+      "id": "SCHEMA_032_VALIDATED_REMOVED_MODULE_HOST_TASK_OMISSION_ACCEPTED",
+      "description": "Allows the host task for a module removed under the validated proof contract to be absent",
+      "verify_trusted_harness": true,
+      "workload_mutation": "omit-bluetooth-host-task",
+      "excluded_module_paths": [":core:bluetooth"],
+      "expected_valid": true
+    },
+    {
+      "id": "SCHEMA_033_UNPROVEN_REMOVED_MODULE_HOST_TASK_OMISSION_REJECTED",
+      "description": "Rejects a missing module host task when no removal proof exclusion is supplied",
+      "verify_trusted_harness": true,
+      "workload_mutation": "omit-bluetooth-host-task",
+      "expected_valid": false,
+      "expected_error": "Host workload task inventory differs"
+    },
+    {
+      "id": "SCHEMA_034_OTHER_OMITTED_HOST_TASK_REJECTED_WITH_REMOVAL_PROOF",
+      "description": "A bluetooth removal proof does not excuse an unrelated missing host task",
+      "verify_trusted_harness": true,
+      "workload_mutation": "omit-bluetooth-and-common-host-tasks",
+      "excluded_module_paths": [":core:bluetooth"],
+      "expected_valid": false,
+      "expected_error": "Host workload task inventory differs"
     }
   ]
 }

@@ -1005,6 +1005,7 @@ $expectedHarnessFiles = @('tools/coverage/capture.ps1', 'tools/coverage/coverage
         'com.chimali.fido2.util.performance.EmpiricalCalibrationDeviceTest',
         'com.chimali.fido2.util.performance.FilteredMeasurementPilotDeviceTest',
         'com.chimali.fido2.util.performance.LowerOverheadControlExplorationDeviceTest',
+        'com.chimali.fido2.util.performance.LookupTraceSinkPrivacyDeviceTest',
         'com.chimali.fido2.util.performance.PerformanceTraceDeviceTest',
         'com.chimali.fido2.util.performance.TraceOverheadExplorationDeviceTest'
     )
@@ -2038,7 +2039,7 @@ function Test-ManifestSchema {
         $errors += 'Missing required host/device workload task evidence'
     } else {
         if ($Policy) {
-            $taskInventory = Test-WorkloadTaskInventory -Workload $Manifest.workload -Policy $Policy
+            $taskInventory = Test-WorkloadTaskInventory -Workload $Manifest.workload -Policy $Policy -ExcludedModulePaths $ExcludedModulePaths
             $errors += $taskInventory.Errors
         }
         foreach ($hostTask in $Manifest.workload.host_test_tasks) {
@@ -2310,14 +2311,49 @@ function Test-TrustedComparisonManifest {
         [Parameter(Mandatory = $true)]$CandidateManifest,
         [Parameter(Mandatory = $true)]$BaselineManifest,
         $AcceptedBaselineIndex,
-        $Policy
+        $Policy,
+        [switch]$ComparisonOnlyTransformedTarget,
+        [string[]]$RemovedModulePaths = @()
     )
 
     $errors = @()
     $candidateTarget = [string]$CandidateManifest.git.target_commit
     $baselineSource = [string]$BaselineManifest.git.source_commit
+    $transformedBaseline = $AcceptedBaselineIndex -and [string]$AcceptedBaselineIndex.provenance -ceq 'TransformedTargetComparison'
+    if ($transformedBaseline -and -not $ComparisonOnlyTransformedTarget) {
+        $errors += 'Transformed target baseline requires explicit comparison-only mode'
+    }
+    if ($ComparisonOnlyTransformedTarget -and -not $transformedBaseline) {
+        $errors += 'Comparison-only transformed-target mode requires a TransformedTargetComparison accepted baseline'
+    }
     if ([string]::IsNullOrWhiteSpace($candidateTarget) -or [string]::IsNullOrWhiteSpace($baselineSource)) {
         $errors += 'Candidate target and baseline source commits must be present'
+    } elseif ($transformedBaseline) {
+        $transform = $BaselineManifest.git.target_transform
+        $transformCheck = if ($transform) { Test-TargetTransformRecord -Record $transform } else { @{ IsValid = $false; Errors = @('Transform record is missing') } }
+        if (-not $transformCheck.IsValid) { $errors += @($transformCheck.Errors) }
+        $transformedIdentityValid = $ComparisonOnlyTransformedTarget -and
+            [string]$CandidateManifest.purpose -ceq 'Candidate' -and
+            [string]$BaselineManifest.purpose -ceq 'Comparison' -and
+            [string]$AcceptedBaselineIndex.run_id -ceq [string]$BaselineManifest.run_id -and
+            [string]$AcceptedBaselineIndex.target_commit -ceq $candidateTarget -and
+            [string]$BaselineManifest.git.target_commit -ceq $candidateTarget -and
+            [string]$BaselineManifest.git.original_target_commit -ceq $candidateTarget -and
+            [string]$AcceptedBaselineIndex.target_tree -ceq [string]$BaselineManifest.git.original_target_tree -and
+            [string]$AcceptedBaselineIndex.tested_commit -ceq $baselineSource -and
+            [string]$AcceptedBaselineIndex.tested_tree -ceq [string]$BaselineManifest.git.source_tree -and
+            [string]$BaselineManifest.git.tested_tree -ceq [string]$AcceptedBaselineIndex.tested_tree -and
+            [string]$transform.original_commit -ceq $candidateTarget -and
+            [string]$transform.original_tree -ceq [string]$AcceptedBaselineIndex.target_tree -and
+            [string]$transform.tested_commit -ceq $baselineSource -and
+            [string]$transform.tested_tree -ceq [string]$AcceptedBaselineIndex.tested_tree -and
+            [string]$transform.record_sha256 -ceq [string]$AcceptedBaselineIndex.transform_record_digest -and
+            [string]$BaselineManifest.toolchain.android_gradle_plugin -ceq [string]$transform.to_agp -and
+            [string]$transform.to_agp -ceq '9.5.1' -and
+            [string]$AcceptedBaselineIndex.refresh_method -ceq 'OwnerReviewedAgp951TransformedTargetRefresh'
+        if (-not $transformedIdentityValid) {
+            $errors += 'Transformed comparison baseline does not bind the exact original target, tested tree, accepted run, AGP, and refresh provenance'
+        }
     } elseif ($baselineSource -ne $candidateTarget) {
         $testedTree = [string]$AcceptedBaselineIndex.tested_tree
         $targetTree = [string]$AcceptedBaselineIndex.target_tree
@@ -2355,7 +2391,28 @@ function Test-TrustedComparisonManifest {
             }
         }
     }
-    if ($BaselineManifest.measurement_fingerprint -cne $CandidateManifest.measurement_fingerprint) {
+    if ($RemovedModulePaths.Count -gt 0) {
+        foreach ($modulePath in $RemovedModulePaths) {
+            if ($modulePath -cnotin @(':core:bluetooth')) { $errors += "Removed-module fingerprint exclusion is not authorized for $modulePath" }
+        }
+    }
+    if ($RemovedModulePaths.Count -gt 0 -and $Policy) {
+        $normalizedToolchain = $BaselineManifest.toolchain | ConvertTo-Json -Depth 50 | ConvertFrom-Json
+        foreach ($runtimeCollection in @('java_compilers', 'kotlin_compilers', 'host_test_jvms')) {
+            if ($normalizedToolchain.runtime.PSObject.Properties[$runtimeCollection]) {
+                $normalizedToolchain.runtime.$runtimeCollection = @($normalizedToolchain.runtime.$runtimeCollection | Where-Object {
+                    $taskPath = [string]$_.task_path
+                    $matchesRemovedModule = @($RemovedModulePaths | Where-Object { $taskPath.StartsWith(([string]$_) + ':', [System.StringComparison]::Ordinal) }).Count -gt 0
+                    -not $matchesRemovedModule
+                })
+            }
+        }
+        $normalizedBaselineFingerprint = Get-MeasurementFingerprint -Policy $Policy -Toolchain $normalizedToolchain `
+            -Device $BaselineManifest.device -HarnessFileDigests $BaselineManifest.harness.file_sha256
+        if ($normalizedBaselineFingerprint -cne $CandidateManifest.measurement_fingerprint) {
+            $errors += 'Proof-normalized baseline and candidate measurement compatibility fingerprints differ'
+        }
+    } elseif ($BaselineManifest.measurement_fingerprint -cne $CandidateManifest.measurement_fingerprint) {
         $errors += 'Baseline and candidate measurement compatibility fingerprints differ'
     }
     if (-not $BaselineManifest.suites -or @($BaselineManifest.suites).Count -eq 0) {
@@ -2369,7 +2426,7 @@ function Test-TrustedComparisonManifest {
         }
     }
 
-    return @{ IsValid = ($errors.Count -eq 0); Errors = $errors }
+    return @{ IsValid = ($errors.Count -eq 0); Errors = $errors; ComparisonOnly = [bool]$transformedBaseline }
 }
 
 function Test-ComparisonModuleAccounting {
@@ -2570,7 +2627,7 @@ function Test-ComparisonInventoryStructure {
         }
 
         $expectedDirectory = $modulePath.TrimStart(':').Replace(':', '/')
-        $actualDirectory = ([string]$module.project_directory).Replace('\\', '/').Trim('/')
+        $actualDirectory = ([string]$module.project_directory).Replace('\', '/').Trim('/')
         if ([string]::IsNullOrWhiteSpace($actualDirectory) -or $actualDirectory -cne $expectedDirectory) {
             $errors += "$Label inventory module $modulePath has project_directory '$actualDirectory'; reviewed mapping requires '$expectedDirectory'"
         }
@@ -2924,6 +2981,605 @@ function Test-ComparisonBundleEvidence {
     return @{ IsValid = ($errors.Count -eq 0); Errors = $errors; Counters = $counters }
 }
 
+function Get-ReportInputClassDigest {
+    param([Parameter(Mandatory = $true)][AllowEmptyCollection()][object[]]$ClassInputs)
+    $json = ConvertTo-Json -InputObject @($ClassInputs) -Depth 30 -Compress
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try { return ([Convert]::ToHexString($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($json)))).ToLowerInvariant() }
+    finally { $sha.Dispose() }
+}
+
+function Get-JaCoCoClassIdFromBytes {
+    param([Parameter(Mandatory = $true)][byte[]]$Bytes)
+    # JaCoCo's CRC64.classId algorithm, expressed with BigInteger to preserve unsigned
+    # 64-bit shifts identically on Windows PowerShell and PowerShell 7.
+    $mask = ([System.Numerics.BigInteger]::One -shl 64) - 1
+    $polynomial = [System.Numerics.BigInteger]::Parse('0D800000000000000', [Globalization.NumberStyles]::HexNumber)
+    $table = [System.Numerics.BigInteger[]]::new(256)
+    for ($i = 0; $i -lt 256; $i++) {
+        $value = [System.Numerics.BigInteger]$i
+        for ($bit = 0; $bit -lt 8; $bit++) {
+            if (($value -band [System.Numerics.BigInteger]::One) -ne 0) { $value = ($value -shr 1) -bxor $polynomial }
+            else { $value = $value -shr 1 }
+        }
+        $table[$i] = $value -band $mask
+    }
+    $crc = [System.Numerics.BigInteger]::Zero
+    $start = 0
+    if ($Bytes.Length -gt 7 -and $Bytes[6] -eq 0 -and $Bytes[7] -eq 53) {
+        # JaCoCo normalizes Java 9 class-file major version 53 to 52 for the class ID.
+        for ($position = 0; $position -lt 7; $position++) {
+            $index = [int](($crc -bxor [System.Numerics.BigInteger]$Bytes[$position]) -band 255)
+            $crc = (($crc -shr 8) -bxor $table[$index]) -band $mask
+        }
+        $index = [int](($crc -bxor [System.Numerics.BigInteger]52) -band 255)
+        $crc = (($crc -shr 8) -bxor $table[$index]) -band $mask
+        $start = 8
+    }
+    for ($position = $start; $position -lt $Bytes.Length; $position++) {
+        $byte = $Bytes[$position]
+        $index = [int](($crc -bxor [System.Numerics.BigInteger]$byte) -band 255)
+        $crc = (($crc -shr 8) -bxor $table[$index]) -band $mask
+    }
+    return $crc.ToString([Globalization.CultureInfo]::InvariantCulture)
+}
+
+function Read-ClassFileU2 {
+    param([Parameter(Mandatory = $true)][byte[]]$Bytes, [Parameter(Mandatory = $true)][ref]$Offset)
+    if ($Offset.Value -lt 0 -or $Offset.Value + 2 -gt $Bytes.Length) { throw 'Truncated JVM class file while reading u2' }
+    $value = ([int]$Bytes[$Offset.Value] -shl 8) -bor [int]$Bytes[$Offset.Value + 1]
+    $Offset.Value += 2
+    return $value
+}
+
+function Read-ClassFileU4 {
+    param([Parameter(Mandatory = $true)][byte[]]$Bytes, [Parameter(Mandatory = $true)][ref]$Offset)
+    if ($Offset.Value -lt 0 -or $Offset.Value + 4 -gt $Bytes.Length) { throw 'Truncated JVM class file while reading u4' }
+    $value = ([long]$Bytes[$Offset.Value] -shl 24) -bor ([long]$Bytes[$Offset.Value + 1] -shl 16) -bor
+        ([long]$Bytes[$Offset.Value + 2] -shl 8) -bor [long]$Bytes[$Offset.Value + 3]
+    $Offset.Value += 4
+    return $value
+}
+
+function Get-ClassFileOriginMetadataFromBytes {
+    param([Parameter(Mandatory = $true)][byte[]]$Bytes)
+    if ($Bytes.Length -lt 10 -or $Bytes[0] -ne 0xca -or $Bytes[1] -ne 0xfe -or $Bytes[2] -ne 0xba -or $Bytes[3] -ne 0xbe) {
+        throw 'Compiled input is not a valid JVM class file'
+    }
+    $offset = 8
+    $constantPoolCount = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+    $utf8 = [string[]]::new($constantPoolCount)
+    $classNameIndexes = [int[]]::new($constantPoolCount)
+    for ($index = 1; $index -lt $constantPoolCount; $index++) {
+        if ($offset -ge $Bytes.Length) { throw 'Truncated JVM class constant pool' }
+        $tag = [int]$Bytes[$offset]; $offset++
+        switch ($tag) {
+            1 {
+                $length = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+                if ($offset + $length -gt $Bytes.Length) { throw 'Truncated JVM class UTF-8 constant' }
+                $utf8[$index] = [System.Text.Encoding]::UTF8.GetString($Bytes, $offset, $length)
+                $offset += $length
+            }
+            { $_ -in 3, 4 } { $offset += 4 }
+            { $_ -in 5, 6 } { $offset += 8; $index++ }
+            7 { $classNameIndexes[$index] = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset) }
+            { $_ -in 8, 16, 19, 20 } { $offset += 2 }
+            { $_ -in 9, 10, 11, 12, 17, 18 } { $offset += 4 }
+            15 { $offset += 3 }
+            default { throw "Unsupported JVM class constant-pool tag $tag" }
+        }
+        if ($offset -gt $Bytes.Length) { throw 'Truncated JVM class constant pool payload' }
+    }
+    $className = {
+        param([int]$ConstantPoolIndex)
+        if ($ConstantPoolIndex -le 0 -or $ConstantPoolIndex -ge $constantPoolCount) { return '' }
+        $nameIndex = $classNameIndexes[$ConstantPoolIndex]
+        if ($nameIndex -le 0 -or $nameIndex -ge $constantPoolCount) { return '' }
+        return [string]$utf8[$nameIndex]
+    }
+    $offset += 2
+    $thisClassIndex = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+    $thisClassName = & $className $thisClassIndex
+    $offset += 2
+    $interfaceCount = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+    $offset += 2 * $interfaceCount
+    for ($memberSet = 0; $memberSet -lt 2; $memberSet++) {
+        $memberCount = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+        for ($member = 0; $member -lt $memberCount; $member++) {
+            $offset += 6
+            $attributeCount = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+            for ($attribute = 0; $attribute -lt $attributeCount; $attribute++) {
+                $offset += 2
+                $attributeLength = Read-ClassFileU4 -Bytes $Bytes -Offset ([ref]$offset)
+                if ($attributeLength -gt $Bytes.Length - $offset) { throw 'Truncated JVM class member attribute' }
+                $offset += [int]$attributeLength
+            }
+        }
+    }
+    $classAttributeCount = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+    $sourceFileName = ''
+    $enclosingClassName = ''
+    for ($attribute = 0; $attribute -lt $classAttributeCount; $attribute++) {
+        $nameIndex = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+        $attributeLength = Read-ClassFileU4 -Bytes $Bytes -Offset ([ref]$offset)
+        if ($attributeLength -gt $Bytes.Length - $offset) { throw 'Truncated JVM class attribute' }
+        $attributeEnd = $offset + [int]$attributeLength
+        $attributeName = [string]$utf8[$nameIndex]
+        if ($attributeName -ceq 'SourceFile' -and $attributeLength -eq 2) {
+            $sourceIndex = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+            $sourceFileName = [string]$utf8[$sourceIndex]
+        } elseif ($attributeName -ceq 'EnclosingMethod' -and $attributeLength -ge 4) {
+            $ownerIndex = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+            $offset += 2
+            $enclosingClassName = & $className $ownerIndex
+        } elseif ($attributeName -ceq 'InnerClasses' -and $attributeLength -ge 2) {
+            $innerCount = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+            for ($inner = 0; $inner -lt $innerCount; $inner++) {
+                $innerIndex = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+                $outerIndex = Read-ClassFileU2 -Bytes $Bytes -Offset ([ref]$offset)
+                $offset += 4
+                if ((& $className $innerIndex) -ceq $thisClassName -and $outerIndex -gt 0 -and [string]::IsNullOrWhiteSpace($enclosingClassName)) {
+                    $enclosingClassName = & $className $outerIndex
+                }
+            }
+        }
+        $offset = $attributeEnd
+    }
+    return [PSCustomObject]@{
+        class_id = if ([string]::IsNullOrWhiteSpace($thisClassName)) { '' } else { "$thisClassName.class" }
+        source_file_name = $sourceFileName
+        enclosing_class_id = if ([string]::IsNullOrWhiteSpace($enclosingClassName)) { '' } else { "$enclosingClassName.class" }
+    }
+}
+
+function Get-ZipEntrySha256 {
+    param([Parameter(Mandatory = $true)][System.IO.Compression.ZipArchiveEntry]$Entry)
+    $stream = $Entry.Open()
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try { return ([Convert]::ToHexString($sha.ComputeHash($stream))).ToLowerInvariant() }
+    finally { $stream.Dispose(); $sha.Dispose() }
+}
+
+function Convert-JaCoCoXmlClassId {
+    param([Parameter(Mandatory = $true)][AllowEmptyString()][string]$ClassId)
+    if ([string]::IsNullOrWhiteSpace($ClassId)) { return '' }
+    if ($ClassId -match '^[0-9a-fA-F]{16}$') { return [Convert]::ToUInt64($ClassId, 16).ToString([Globalization.CultureInfo]::InvariantCulture) }
+    if ($ClassId -match '^\d+$') { return ([System.Numerics.BigInteger]::Parse($ClassId)).ToString([Globalization.CultureInfo]::InvariantCulture) }
+    throw "Malformed JaCoCo XML class ID: $ClassId"
+}
+
+function Get-JaCoCoClassInputId {
+    param([Parameter(Mandatory = $true)][System.Xml.XmlElement]$ClassNode)
+    $name = [string]$ClassNode.GetAttribute('name')
+    if ($name.Contains('/')) { return "$name.class" }
+    $package = [string]$ClassNode.ParentNode.GetAttribute('name')
+    $prefix = if ([string]::IsNullOrEmpty($package)) { '' } else { "$($package.Replace('.', '/'))/" }
+    return "$prefix$name.class"
+}
+
+function Get-SourcePackageNameFromBytes {
+    param([Parameter(Mandatory = $true)][byte[]]$Bytes)
+    $utf8 = [System.Text.UTF8Encoding]::new($false, $true)
+    $text = $utf8.GetString($Bytes)
+    if ($text.Length -gt 0 -and $text[0] -eq [char]0xFEFF) { $text = $text.Substring(1) }
+    # Mask comments and literals while preserving line breaks. A package-looking
+    # string in a comment/string must never select a compiler source input.
+    $masked = [System.Text.StringBuilder]::new($text.Length)
+    $index = 0
+    while ($index -lt $text.Length) {
+        $ch = $text[$index]
+        $next = if ($index + 1 -lt $text.Length) { $text[$index + 1] } else { [char]0 }
+        if ($ch -eq '/' -and $next -eq '/') {
+            $masked.Append('  ') | Out-Null; $index += 2
+            while ($index -lt $text.Length -and $text[$index] -notin @("`r", "`n")) { $masked.Append(' ') | Out-Null; $index++ }
+            continue
+        }
+        if ($ch -eq '/' -and $next -eq '*') {
+            $depth = 1; $masked.Append('  ') | Out-Null; $index += 2
+            while ($index -lt $text.Length -and $depth -gt 0) {
+                $a = $text[$index]; $b = if ($index + 1 -lt $text.Length) { $text[$index + 1] } else { [char]0 }
+                if ($a -eq '/' -and $b -eq '*') { $masked.Append('  ') | Out-Null; $depth++; $index += 2; continue }
+                if ($a -eq '*' -and $b -eq '/') { $masked.Append('  ') | Out-Null; $depth--; $index += 2; continue }
+                $masked.Append($(if ($a -in @("`r", "`n")) { $a } else { ' ' })) | Out-Null; $index++
+            }
+            if ($depth -ne 0) { throw 'Unterminated block comment in source snapshot' }
+            continue
+        }
+        if ($ch -eq '"' -or $ch -eq "'") {
+            $triple = $ch -eq '"' -and $index + 2 -lt $text.Length -and $text.Substring($index, 3) -ceq '"""'
+            $delimiterLength = if ($triple) { 3 } else { 1 }
+            for ($j = 0; $j -lt $delimiterLength; $j++) { $masked.Append(' ') | Out-Null }
+            $index += $delimiterLength; $closed = $false
+            while ($index -lt $text.Length) {
+                if ($triple -and $index + 2 -lt $text.Length -and $text.Substring($index, 3) -ceq '"""') {
+                    $masked.Append('   ') | Out-Null; $index += 3; $closed = $true; break
+                }
+                $a = $text[$index]
+                if (-not $triple -and $a -eq '\') {
+                    $masked.Append('  ') | Out-Null; $index += 2; continue
+                }
+                if (-not $triple -and $a -eq $ch) { $masked.Append(' ') | Out-Null; $index++; $closed = $true; break }
+                if (-not $triple -and $a -in @("`r", "`n")) { throw 'Unterminated quoted literal in source snapshot' }
+                $masked.Append($(if ($a -in @("`r", "`n")) { $a } else { ' ' })) | Out-Null; $index++
+            }
+            if (-not $closed) { throw 'Unterminated quoted literal in source snapshot' }
+            continue
+        }
+        $masked.Append($ch) | Out-Null; $index++
+    }
+
+    $packageLine = [regex]::new('(?m)^[ \t]*package\b[^\r\n]*')
+    $packageLines = @($packageLine.Matches($masked.ToString()))
+    if ($packageLines.Count -eq 0) { return '' }
+    if ($packageLines.Count -ne 1) { throw 'Multiple package directives in source snapshot' }
+    $match = [regex]::Match($packageLines[0].Value, '^[ \t]*package[ \t]+((?:[A-Za-z_$][A-Za-z0-9_$]*|`[^`\r\n]+`)(?:[ \t]*\.[ \t]*(?:[A-Za-z_$][A-Za-z0-9_$]*|`[^`\r\n]+`))*)[ \t]*;?[ \t]*$')
+    if (-not $match.Success) { throw 'Malformed or unsupported package directive in source snapshot' }
+    return ([regex]::Replace($match.Groups[1].Value, '`([^`]*)`', '$1') -replace '[ \t]*\.[ \t]*', '.').Replace('.', '/')
+}
+
+function Test-ReportInputInventory {
+    param(
+        [Parameter(Mandatory = $true)][string]$BundlePath,
+        [Parameter(Mandatory = $true)]$Manifest,
+        [Parameter(Mandatory = $true)]$Counters,
+        [Parameter(Mandatory = $true)]$Inventory
+    )
+
+    $errors = [System.Collections.Generic.List[string]]::new()
+    $inputPath = Join-Path $BundlePath 'report-inputs.json'
+    $artifacts = @($Manifest.artifacts | Where-Object { ([string]$_.path).Replace('\', '/') -ceq 'report-inputs.json' })
+    if ($artifacts.Count -ne 1 -or -not (Test-Path -LiteralPath $inputPath -PathType Leaf)) {
+        return @{ IsValid = $false; Errors = @('Exactly one sealed report-inputs.json artifact is required') }
+    }
+    try {
+        $digest = Get-FileSha256 -Path $inputPath
+        if ([string]$artifacts[0].sha256 -cne $digest -or [string]$Counters.report_inputs_digest -cne $digest) {
+            throw 'report-inputs.json digest does not match both the manifest and canonical counters'
+        }
+        $inputs = Read-SafeJson -Path $inputPath
+        if ([string]$inputs.analysis_scope -cne 'RepositoryClassesModuleLocalExecutionV1' -or
+            [string]$inputs.schema_version -cne '3.0' -or [string]$inputs.analyzer_identity -cne 'jacoco-0.8.15' -or
+            [string]$Counters.analyzer_identity -cne [string]$inputs.analyzer_identity) { throw 'Unsupported report-input schema or analyzer identity' }
+
+        $snapshotPath = Join-Path $BundlePath 'compiled-class-inputs.zip'
+        $snapshotArtifacts = @($Manifest.artifacts | Where-Object { ([string]$_.path).Replace('\', '/') -ceq 'compiled-class-inputs.zip' })
+        if ($snapshotArtifacts.Count -ne 1 -or -not (Test-Path -LiteralPath $snapshotPath -PathType Leaf) -or
+            (Get-FileSha256 -Path $snapshotPath) -cne [string]$snapshotArtifacts[0].sha256) { throw 'Exactly one sealed compiled-class-inputs.zip snapshot is required' }
+        $snapshotArchive = [System.IO.Compression.ZipFile]::OpenRead($snapshotPath)
+        $snapshotEntries = @{}
+        foreach ($entry in $snapshotArchive.Entries) {
+            $entryName = $entry.FullName.Replace('\', '/')
+            if ($entryName.StartsWith('/') -or $entryName -match '(^|/)\.\.(/|$)' -or $snapshotEntries.ContainsKey($entryName)) {
+                $snapshotArchive.Dispose(); throw "Compiled class snapshot contains an unsafe or duplicate entry: $entryName"
+            }
+            $snapshotEntries[$entryName] = $entry
+        }
+
+        $sourceSnapshotPath = Join-Path $BundlePath 'source-inputs.zip'
+        $sourceSnapshotArtifacts = @($Manifest.artifacts | Where-Object { ([string]$_.path).Replace('\', '/') -ceq 'source-inputs.zip' })
+        if ($sourceSnapshotArtifacts.Count -ne 1 -or -not (Test-Path -LiteralPath $sourceSnapshotPath -PathType Leaf) -or
+            (Get-FileSha256 -Path $sourceSnapshotPath) -cne [string]$sourceSnapshotArtifacts[0].sha256) { throw 'Exactly one sealed source-inputs.zip snapshot is required' }
+        $sourceSnapshotArchive = [System.IO.Compression.ZipFile]::OpenRead($sourceSnapshotPath)
+        $sourceSnapshotEntries = @{}
+        foreach ($entry in $sourceSnapshotArchive.Entries) {
+            $entryName = $entry.FullName.Replace('\', '/')
+            if ($entryName.StartsWith('/') -or $entryName -match '(^|/)\.\.(/|$)' -or $sourceSnapshotEntries.ContainsKey($entryName)) {
+                $sourceSnapshotArchive.Dispose(); throw "Compiler source snapshot contains an unsafe or duplicate entry: $entryName"
+            }
+            $sourceSnapshotEntries[$entryName] = $entry
+        }
+
+        $inventoryByModule = @{}
+        foreach ($module in @($Inventory.modules)) {
+            if ($inventoryByModule.ContainsKey([string]$module.module_path)) { throw "Duplicate production inventory module $($module.module_path)" }
+            $inventoryByModule[[string]$module.module_path] = $module
+        }
+        $counterByModule = @{}
+        foreach ($module in @($Counters.modules)) {
+            if ($counterByModule.ContainsKey([string]$module.module_path)) { throw "Duplicate canonical counter module $($module.module_path)" }
+            $counterByModule[[string]$module.module_path] = $module
+        }
+        $inputByModule = @{}
+        $moduleClassMap = @{}
+        $enclosingClassById = @{}
+            $enclosingClassByModule = @{}
+        foreach ($module in @($inputs.modules)) {
+            $path = [string]$module.module_path
+            if ($inputByModule.ContainsKey($path)) { throw "Duplicate module report-input scope $path" }
+            if (-not $inventoryByModule.ContainsKey($path) -or -not $counterByModule.ContainsKey($path)) { throw "Unmapped module report-input scope $path" }
+            $counter = $counterByModule[$path]
+            $inventoryModule = $inventoryByModule[$path]
+            if ([string]$module.selected_variant -cne [string]$inventoryModule.selected_variant -or
+                (@($module.compiler_tasks | Sort-Object) -join "`n") -cne (@($inventoryModule.compiler_tasks | Sort-Object) -join "`n")) {
+                throw "$path report-input variant/compiler tasks do not match the selected production inventory"
+            }
+            $sourceInputsByTask = @{}
+            foreach ($compilerSourceInput in @($module.compiler_source_inputs)) {
+                $taskPath = [string]$compilerSourceInput.task_path
+                if ($sourceInputsByTask.ContainsKey($taskPath)) { throw "$path contains duplicate compiler source-input task $taskPath" }
+                if ($taskPath -notin @($module.compiler_tasks)) { throw "$path source inputs name an undeclared compiler task $taskPath" }
+                $sourceInputsByTask[$taskPath] = @{}
+                foreach ($sourceInput in @($compilerSourceInput.source_files)) {
+                    $sourceRelative = ([string]$sourceInput.source_path).Replace('\', '/')
+                    $sourceSnapshotEntry = ([string]$sourceInput.snapshot_path).Replace('\', '/')
+                    if ([string]::IsNullOrWhiteSpace($sourceRelative) -or [System.IO.Path]::IsPathRooted($sourceRelative) -or $sourceRelative -match '(^|/)\.\.(/|$)' -or
+                        [string]$sourceInput.sha256 -notmatch '^[0-9a-f]{64}$' -or [string]::IsNullOrWhiteSpace($sourceSnapshotEntry) -or
+                        [System.IO.Path]::IsPathRooted($sourceSnapshotEntry) -or $sourceSnapshotEntry -match '(^|/)\.\.(/|$)') {
+                        throw "$path contains malformed compiler source provenance for $taskPath"
+                    }
+                    if ($sourceInputsByTask[$taskPath].ContainsKey($sourceRelative)) { throw "$path has duplicate compiler source input ${taskPath}:$sourceRelative" }
+                    if (-not $sourceSnapshotEntries.ContainsKey($sourceSnapshotEntry) -or
+                        (Get-ZipEntrySha256 -Entry $sourceSnapshotEntries[$sourceSnapshotEntry]) -cne [string]$sourceInput.sha256) {
+                        throw "$path compiler source snapshot is missing or has altered bytes for ${taskPath}:$sourceRelative"
+                    }
+                    $sourceInputsByTask[$taskPath][$sourceRelative] = $sourceInput
+                }
+            }
+            if ((@($sourceInputsByTask.Keys | Sort-Object) -join "`n") -cne (@($module.compiler_tasks | Sort-Object -Unique) -join "`n")) {
+                throw "$path compiler source-input tasks do not exactly match compiler tasks"
+            }
+            $outputDirectoriesByTask = @{}
+            foreach ($compilerOutput in @($module.compiler_output_directories)) {
+                $taskPath = [string]$compilerOutput.task_path
+                if ($outputDirectoriesByTask.ContainsKey($taskPath) -or $taskPath -notin @($module.compiler_tasks)) { throw "$path contains duplicate or undeclared compiler-output task $taskPath" }
+                $outputDirectoriesByTask[$taskPath] = @()
+                foreach ($outputDirectory in @($compilerOutput.output_directories)) {
+                    $relativeOutput = ([string]$outputDirectory).Replace('\', '/')
+                    if ([string]::IsNullOrWhiteSpace($relativeOutput) -or [System.IO.Path]::IsPathRooted($relativeOutput) -or $relativeOutput -match '(^|/)\.\.(/|$)' -or
+                        $relativeOutput -notin @($inventoryModule.output_directories | ForEach-Object { ([string]$_).Replace('\', '/') })) {
+                        throw "$path contains an unsafe or unmapped compiler output for $taskPath"
+                    }
+                    if ($relativeOutput -in $outputDirectoriesByTask[$taskPath]) { throw "$path contains a duplicate compiler output directory for $taskPath" }
+                    $outputDirectoriesByTask[$taskPath] += $relativeOutput
+                }
+            }
+            if ((@($outputDirectoriesByTask.Keys | Sort-Object) -join "`n") -cne (@($module.compiler_tasks | Sort-Object -Unique) -join "`n")) {
+                throw "$path compiler output-directory tasks do not exactly match compiler tasks"
+            }
+            $selectedOutputDirectories = @($outputDirectoriesByTask.Values | ForEach-Object { $_ } | Sort-Object -Unique)
+            $inventoryOutputDirectories = @($inventoryModule.output_directories | ForEach-Object { ([string]$_).Replace('\', '/') } | Sort-Object -Unique)
+            if (($selectedOutputDirectories -join "`n") -cne ($inventoryOutputDirectories -join "`n")) { throw "$path compiler output provenance differs from production inventory" }
+            $safeReportName = $path.Replace(':', '_').TrimStart('_')
+            if ([string]$module.report_path -cne "reports/modules/$safeReportName.xml") { throw "$path report-input path is not the canonical module report path" }
+            if ([string]$module.report_digest -cne [string]$counter.report_digest -or
+                [string]$module.class_input_digest -cne [string]$counter.class_input_digest) { throw "$path report-input digests do not match canonical counters" }
+            $reportPath = Join-Path $BundlePath ([string]$module.report_path)
+            $reportArtifacts = @($Manifest.artifacts | Where-Object { ([string]$_.path).Replace('\', '/') -ceq ([string]$module.report_path).Replace('\', '/') })
+            if ($reportArtifacts.Count -ne 1 -or -not (Test-Path -LiteralPath $reportPath -PathType Leaf) -or
+                (Get-FileSha256 -Path $reportPath) -cne [string]$module.report_digest -or
+                [string]$reportArtifacts[0].sha256 -cne [string]$module.report_digest) { throw "$path report artifact is not bound to report-inputs.json" }
+            $classDigest = Get-ReportInputClassDigest -ClassInputs @($module.class_inputs)
+            if ($classDigest -cne [string]$module.class_input_digest) { throw "$path class-input digest is invalid" }
+            if ([int]$module.class_count -ne @($module.class_inputs).Count) { throw "$path class count disagrees with its class-input list" }
+            $seen = @{}
+            $xml = Read-SafeXml -Path $reportPath
+            $xmlClassMap = @{}
+            foreach ($classNode in @($xml.SelectNodes('/report/package/class'))) {
+                $id = Get-JaCoCoClassInputId -ClassNode $classNode
+                if ($xmlClassMap.ContainsKey($id)) { throw "$path JaCoCo XML contains duplicate class $id" }
+                $counterNodes = @($classNode.SelectNodes('./counter[@type="INSTRUCTION"]'))
+                # JaCoCo serializes fully filtered methods as an empty class element.
+                if ($counterNodes.Count -eq 0 -and $classNode.SelectNodes('./*').Count -eq 0) {
+                    $xmlClassMap[$id] = @{ jacoco_class_id = (Convert-JaCoCoXmlClassId -ClassId ([string]$classNode.GetAttribute('id'))); covered = '0'; missed = '0' }
+                    continue
+                }
+                if ($counterNodes.Count -ne 1) { throw "$path JaCoCo XML class $id lacks a unique instruction counter" }
+                $xmlClassMap[$id] = @{ jacoco_class_id = (Convert-JaCoCoXmlClassId -ClassId ([string]$classNode.GetAttribute('id'))); covered = [string]$counterNodes[0].GetAttribute('covered'); missed = [string]$counterNodes[0].GetAttribute('missed') }
+            }
+            $reportedInputCount = @($module.class_inputs | Where-Object { $_.report_included -eq $true }).Count
+            if ($xmlClassMap.Count -ne $reportedInputCount) { throw "$path JaCoCo XML class set differs from report-included compiled class inputs" }
+            foreach ($classInput in @($module.class_inputs)) {
+                $id = [string]$classInput.class_id
+                if ($seen.ContainsKey($id)) { throw "$path contains duplicate compiled class input $id" }; $seen[$id] = $true
+                if ($moduleClassMap.ContainsKey($id)) { throw "Duplicate compiled class input across module reports: $id" }
+                if ([string]$classInput.module_path -cne $path -or [string]$classInput.sha256 -notmatch '^[0-9a-f]{64}$' -or
+                    [string]$classInput.jacoco_class_id -notmatch '^\d+$' -or $classInput.report_included -isnot [bool]) { throw "$path class input identity is malformed: $id" }
+                $compilerTaskPath = [string]$classInput.compiler_task
+                $originSourcePath = ([string]$classInput.source_path).Replace('\', '/')
+                $projectDirectory = ([string]$inventoryModule.project_directory).Replace('\', '/').TrimEnd('/')
+                if ($compilerTaskPath -notin @($module.compiler_tasks) -or -not $sourceInputsByTask.ContainsKey($compilerTaskPath) -or
+                    [string]::IsNullOrWhiteSpace($originSourcePath) -or [System.IO.Path]::IsPathRooted($originSourcePath) -or
+                    $originSourcePath -match '(^|/)\.\.(/|$)' -or -not $originSourcePath.StartsWith("$projectDirectory/", [System.StringComparison]::Ordinal)) {
+                    throw "$path class input $id has no safe canonical compiler source path"
+                }
+                $moduleRelativeSourcePath = $originSourcePath.Substring($projectDirectory.Length + 1)
+                if (-not $sourceInputsByTask[$compilerTaskPath].ContainsKey($moduleRelativeSourcePath)) { throw "$path source path for $id was not an input of $compilerTaskPath" }
+                $originSource = $sourceInputsByTask[$compilerTaskPath][$moduleRelativeSourcePath]
+                foreach ($field in @('source_sha256')) {
+                    if ([string]$classInput.$field -cne [string]$originSource.sha256) { throw "$path class input $id source hash does not match its compiler input" }
+                }
+                if ([string]$classInput.source_snapshot_path -cne [string]$originSource.snapshot_path -or
+                    [IO.Path]::GetFileName($originSourcePath) -cne [string]$classInput.source_file_name -and [string]$classInput.source_mapping_kind -in @('SourceFile', 'VariantSourceFile') -or
+                    [string]$classInput.source_mapping_kind -notin @('SourceFile', 'VariantSourceFile', 'EnclosingClass')) {
+                    throw "$path class input $id source-origin mapping is inconsistent"
+                }
+                $snapshotEntryName = ([string]$classInput.staged_path).Replace('\', '/')
+                if (-not $snapshotEntries.ContainsKey($snapshotEntryName)) { throw "$path compiled byte snapshot is missing $snapshotEntryName" }
+                $snapshotEntry = $snapshotEntries[$snapshotEntryName]
+                if ((Get-ZipEntrySha256 -Entry $snapshotEntry) -cne [string]$classInput.sha256) { throw "$path compiled byte snapshot hash differs for $id" }
+                $entryStream = $snapshotEntry.Open()
+                try {
+                    $memory = [System.IO.MemoryStream]::new()
+                    try {
+                        $entryStream.CopyTo($memory)
+                        $classBytes = $memory.ToArray()
+                        $computedClassId = Get-JaCoCoClassIdFromBytes -Bytes $classBytes
+                        $originMetadata = Get-ClassFileOriginMetadataFromBytes -Bytes $classBytes
+                    }
+                    finally { $memory.Dispose() }
+                } finally { $entryStream.Dispose() }
+                if ($computedClassId -cne [string]$classInput.jacoco_class_id) { throw "$path compiled byte snapshot JaCoCo class ID differs for $id" }
+                if ($originMetadata.class_id -cne $id -or $originMetadata.source_file_name -cne [string]$classInput.source_file_name) {
+                    throw "$path compiled class identity or SourceFile metadata differs from source provenance for $id"
+                }
+                $sourceEntryName = ([string]$originSource.snapshot_path).Replace('\', '/')
+                if (-not $sourceSnapshotEntries.ContainsKey($sourceEntryName)) { throw "$path source snapshot is missing for $id" }
+                $sourceEntryStream = $sourceSnapshotEntries[$sourceEntryName].Open()
+                try {
+                    $sourceMemory = [System.IO.MemoryStream]::new()
+                    try {
+                        $sourceEntryStream.CopyTo($sourceMemory)
+                        $sourcePackage = Get-SourcePackageNameFromBytes -Bytes $sourceMemory.ToArray()
+                    } finally { $sourceMemory.Dispose() }
+                } finally { $sourceEntryStream.Dispose() }
+                $classInternalName = $id.Substring(0, $id.Length - 6)
+                $classPackage = if ($classInternalName.Contains('/')) { $classInternalName.Substring(0, $classInternalName.LastIndexOf('/')) } else { '' }
+                if ($sourcePackage -cne $classPackage) {
+                    throw "$path source package '$sourcePackage' does not match compiled class package '$classPackage' for $id"
+                }
+                $enclosingClassById[$id] = [string]$originMetadata.enclosing_class_id
+                if ([string]$classInput.source_mapping_kind -in @('SourceFile', 'VariantSourceFile')) {
+                    if ([IO.Path]::GetFileName([string]$classInput.source_path) -cne $originMetadata.source_file_name) {
+                        throw "$path direct source path does not match class SourceFile metadata for $id"
+                    }
+                    if ([string]$classInput.source_mapping_kind -ceq 'VariantSourceFile' -and
+                        -not ([string]$classInput.source_path).Replace('\', '/').ToLowerInvariant().Contains("/src/$(([string]$inventoryModule.selected_variant).ToLowerInvariant())/")) {
+                        throw "$path variant source mapping does not match selected variant for $id"
+                    }
+                } elseif ([string]$classInput.source_mapping_kind -ceq 'EnclosingClass') {
+                    if ([string]::IsNullOrWhiteSpace([string]$classInput.source_owner_class_id) -or
+                        [string]::IsNullOrWhiteSpace([string]$originMetadata.enclosing_class_id)) {
+                        throw "$path enclosing-class origin has no verifiable owner chain for $id"
+                    }
+                }
+                foreach ($relativePath in @([string]$classInput.class_file_path, [string]$classInput.staged_path)) {
+                    if ([string]::IsNullOrWhiteSpace($relativePath) -or [System.IO.Path]::IsPathRooted($relativePath) -or
+                        $relativePath.Replace('\', '/') -match '(^|/)\.\.(/|$)') { throw "$path class input $id contains an unsafe provenance path" }
+                }
+                $expectedClassFilePath = (([string]$classInput.output_directory).Replace('\', '/').TrimEnd('/') + '/' + $id)
+                if (([string]$classInput.class_file_path).Replace('\', '/') -cne $expectedClassFilePath) {
+                    throw "$path class input $id path does not match its declared compiler output directory and class identity"
+                }
+                $expectedStagePrefix = "build/reports/hdk-coverage/compiled-inputs/$($path.Trim(':').Replace(':', '_'))/"
+                if (-not ([string]$classInput.staged_path).Replace('\', '/').StartsWith($expectedStagePrefix, [System.StringComparison]::Ordinal)) {
+                    throw "$path class input $id is outside its designated snapshot directory"
+                }
+                if ([string]$classInput.selected_variant -cne [string]$module.selected_variant -or
+                    (@($classInput.compiler_tasks | Sort-Object) -join "`n") -cne (@($module.compiler_tasks | Sort-Object) -join "`n")) { throw "$path class input $id has inconsistent compiler provenance" }
+                if ([string]$classInput.output_directory -notin $outputDirectoriesByTask[$compilerTaskPath]) {
+                    throw "$path class input $id output directory is not owned by its declared compiler task $compilerTaskPath"
+                }
+                $inventoryClasses = @($inventoryModule.retained_classes | Where-Object { [string]$_.class_id -ceq $id })
+                if ($inventoryClasses.Count -ne 1 -or [string]$inventoryClasses[0].sha256 -cne [string]$classInput.sha256) { throw "$path class input $id does not match one retained inventory class hash" }
+                $outputDirectories = @($inventoryModule.output_directories | ForEach-Object { ([string]$_).TrimEnd('/') })
+                if ([string]$classInput.output_directory -notin $outputDirectories) { throw "$path class input $id is outside its selected compiler output directories" }
+                if ($classInput.report_included) {
+                    if (-not $xmlClassMap.ContainsKey($id)) { throw "$path JaCoCo XML is missing report-included class $id" }
+                    if (-not [string]::IsNullOrWhiteSpace([string]$xmlClassMap[$id].jacoco_class_id) -and
+                        [string]$xmlClassMap[$id].jacoco_class_id -cne [string]$classInput.jacoco_class_id) { throw "$path JaCoCo XML class ID differs from compiled bytes for $id" }
+                    if ((ConvertTo-CoverageBigInteger -Value $classInput.instruction.covered -Label "$path $id covered") -ne (ConvertTo-CoverageBigInteger -Value $xmlClassMap[$id].covered -Label "$path XML $id covered") -or
+                        (ConvertTo-CoverageBigInteger -Value $classInput.instruction.missed -Label "$path $id missed") -ne (ConvertTo-CoverageBigInteger -Value $xmlClassMap[$id].missed -Label "$path XML $id missed")) { throw "$path class-level instruction counts differ for $id" }
+                } elseif ((ConvertTo-CoverageBigInteger -Value $classInput.instruction.covered -Label "$path filtered $id covered") -ne 0 -or
+                    (ConvertTo-CoverageBigInteger -Value $classInput.instruction.missed -Label "$path filtered $id missed") -ne 0 -or
+                    (ConvertTo-CoverageBigInteger -Value $classInput.instruction.total -Label "$path filtered $id total") -ne 0 -or
+                    $xmlClassMap.ContainsKey($id)) { throw "$path filtered class $id must have zero counters and no JaCoCo XML class" }
+                $moduleClassMap[$id] = $classInput
+            }
+            $inputByModule[$path] = $module
+        }
+        if ($inputByModule.Count -ne $counterByModule.Count) { throw 'Report-input module scopes do not exactly match canonical module counters' }
+        $repository = $inputs.repository
+        $repoCounter = $Counters.repository
+        if ([string]$repository.report_path -cne 'reports/repository.xml') { throw 'Repository report-input path is not canonical' }
+        $repoPath = Join-Path $BundlePath ([string]$repository.report_path)
+        $repoArtifacts = @($Manifest.artifacts | Where-Object { ([string]$_.path).Replace('\', '/') -ceq ([string]$repository.report_path).Replace('\', '/') })
+        if ($repoArtifacts.Count -ne 1 -or -not (Test-Path -LiteralPath $repoPath -PathType Leaf) -or
+            (Get-FileSha256 -Path $repoPath) -cne [string]$repository.report_digest -or
+            [string]$repoCounter.report_digest -cne [string]$repository.report_digest -or
+            [string]$repoArtifacts[0].sha256 -cne [string]$repository.report_digest) { throw 'Repository report is not bound to report-inputs.json and canonical counters' }
+        $repoDigest = Get-ReportInputClassDigest -ClassInputs @($repository.class_inputs)
+        if ($repoDigest -cne [string]$repository.class_input_digest -or [string]$repoCounter.class_input_digest -cne [string]$repository.class_input_digest) { throw 'Repository class-input digest is invalid' }
+        if ([int]$repository.class_count -ne @($repository.class_inputs).Count) { throw 'Repository class count disagrees with its class-input list' }
+        $repoClassMap = @{}
+        $repoXml = Read-SafeXml -Path $repoPath
+        $repoXmlClassMap = @{}
+        foreach ($classNode in @($repoXml.SelectNodes('/report/package/class'))) {
+            $id = Get-JaCoCoClassInputId -ClassNode $classNode
+            if ($repoXmlClassMap.ContainsKey($id)) { throw "Repository JaCoCo XML contains duplicate class $id" }
+            $instructionNodes = @($classNode.SelectNodes('./counter[@type="INSTRUCTION"]'))
+            # JaCoCo serializes fully filtered methods as an empty class element.
+            if ($instructionNodes.Count -eq 0 -and $classNode.SelectNodes('./*').Count -eq 0) {
+                $repoXmlClassMap[$id] = @{ jacoco_class_id = (Convert-JaCoCoXmlClassId -ClassId ([string]$classNode.GetAttribute('id'))); covered = '0'; missed = '0' }
+                continue
+            }
+            if ($instructionNodes.Count -ne 1) { throw "Repository JaCoCo XML class $id lacks a unique instruction counter" }
+            $repoXmlClassMap[$id] = @{ jacoco_class_id = (Convert-JaCoCoXmlClassId -ClassId ([string]$classNode.GetAttribute('id'))); covered = [string]$instructionNodes[0].GetAttribute('covered'); missed = [string]$instructionNodes[0].GetAttribute('missed') }
+        }
+        foreach ($classInput in @($repository.class_inputs)) {
+            $id = [string]$classInput.class_id
+            if ($repoClassMap.ContainsKey($id)) { throw "Repository report contains duplicate compiled class input $id" }
+            if (-not $moduleClassMap.ContainsKey($id)) { throw "Repository report contains unmapped class $id" }
+            $moduleInput = $moduleClassMap[$id]
+            foreach ($record in @($classInput, $moduleInput)) {
+                $covered = ConvertTo-CoverageBigInteger -Value $record.instruction.covered -Label "$id covered"
+                $missed = ConvertTo-CoverageBigInteger -Value $record.instruction.missed -Label "$id missed"
+                if ($covered -lt 0 -or $missed -lt 0 -or ($covered + $missed) -ne (ConvertTo-CoverageBigInteger -Value $record.instruction.total -Label "$id total")) {
+                    throw "Inconsistent instruction counts for $id"
+                }
+            }
+            if ((@($classInput.compiler_tasks) -join "`n") -cne (@($moduleInput.compiler_tasks) -join "`n")) { throw "Compiler tasks differ for $id" }
+            foreach ($field in @('sha256', 'jacoco_class_id', 'module_path', 'report_included', 'selected_variant', 'compiler_task', 'source_path', 'source_sha256', 'source_file_name', 'source_mapping_kind', 'source_owner_class_id', 'source_snapshot_path', 'output_directory', 'class_file_path', 'staged_path')) {
+                if ([string]$classInput.$field -cne [string]$moduleInput.$field) { throw "Repository and module report inputs disagree on $field for $id" }
+            }
+            if ((ConvertTo-CoverageBigInteger -Value $classInput.instruction.total -Label "$id repository total") -ne (ConvertTo-CoverageBigInteger -Value $moduleInput.instruction.total -Label "$id module total")) { throw "Repository and module instruction totals disagree for $id" }
+            if ($classInput.report_included) {
+                if (-not $repoXmlClassMap.ContainsKey($id) -or
+                    (-not [string]::IsNullOrWhiteSpace([string]$repoXmlClassMap[$id].jacoco_class_id) -and
+                        [string]$classInput.jacoco_class_id -cne [string]$repoXmlClassMap[$id].jacoco_class_id) -or
+                    (ConvertTo-CoverageBigInteger -Value $classInput.instruction.covered -Label "$id repository covered") -ne (ConvertTo-CoverageBigInteger -Value $repoXmlClassMap[$id].covered -Label "$id XML covered") -or
+                    (ConvertTo-CoverageBigInteger -Value $classInput.instruction.missed -Label "$id repository missed") -ne (ConvertTo-CoverageBigInteger -Value $repoXmlClassMap[$id].missed -Label "$id XML missed")) { throw "Repository JaCoCo XML class counters differ from bound inputs for $id" }
+            } elseif ((ConvertTo-CoverageBigInteger -Value $classInput.instruction.total -Label "$id repository filtered total") -ne 0 -or $repoXmlClassMap.ContainsKey($id)) {
+                throw "Repository filtered class $id must have zero counters and no JaCoCo XML class"
+            }
+            $repoClassMap[$id] = $classInput
+        }
+        if ($repoClassMap.Count -ne $moduleClassMap.Count) { throw 'Repository compiled class set is not the exact union of module class inputs' }
+        $repoReportedInputCount = @($repository.class_inputs | Where-Object { $_.report_included -eq $true }).Count
+        if ($repoXmlClassMap.Count -ne $repoReportedInputCount) { throw 'Repository JaCoCo XML class count differs from its report-included compiled inputs' }
+        foreach ($moduleClass in $moduleClassMap.Values) {
+            if ([string]$moduleClass.source_mapping_kind -ceq 'EnclosingClass') {
+                $owner = [string]$moduleClass.source_owner_class_id
+                $current = [string]$moduleClass.class_id
+                $visitedOwners = @{}
+                $ownerFound = $false
+                while ($enclosingClassById.ContainsKey($current) -and -not [string]::IsNullOrWhiteSpace([string]$enclosingClassById[$current])) {
+                    if ($visitedOwners.ContainsKey($current)) { throw "Enclosing-class origin contains a cycle for $current" }
+                    $visitedOwners[$current] = $true
+                    $parent = [string]$enclosingClassById[$current]
+                    if ($parent -ceq $owner) { $ownerFound = $true; break }
+                    if (-not $moduleClassMap.ContainsKey($parent)) { break }
+                    $current = $parent
+                }
+                if (-not $ownerFound) { throw "Enclosing-class source owner is not in the compiled class ancestry: $($moduleClass.class_id) -> $owner" }
+                if (-not $moduleClassMap.ContainsKey($owner) -or [string]$moduleClassMap[$owner].source_path -cne [string]$moduleClass.source_path -or
+                    [string]$moduleClassMap[$owner].source_sha256 -cne [string]$moduleClass.source_sha256) {
+                    throw "Enclosing-class source mapping is not bound to the owner class source: $($moduleClass.class_id) -> $owner"
+                }
+            } elseif (-not [string]::IsNullOrWhiteSpace([string]$moduleClass.source_owner_class_id)) {
+                throw "Direct source mapping unexpectedly names an enclosing owner: $($moduleClass.class_id)"
+            }
+        }
+        $expectedSnapshotEntries = @($repoClassMap.Values | ForEach-Object { ([string]$_.staged_path).Replace('\', '/') } | Sort-Object -Unique)
+        $actualSnapshotEntries = @($snapshotEntries.Keys | Sort-Object -Unique)
+        if (($expectedSnapshotEntries -join "`n") -cne ($actualSnapshotEntries -join "`n")) { throw 'Compiled class snapshot entry set is not the exact unique repository report-input set' }
+        $expectedSourceEntries = @(
+            foreach ($module in @($inputs.modules)) {
+                foreach ($compilerSourceInput in @($module.compiler_source_inputs)) {
+                    foreach ($sourceInput in @($compilerSourceInput.source_files)) { ([string]$sourceInput.snapshot_path).Replace('\', '/') }
+                }
+            }
+        ) | Sort-Object -Unique
+        $actualSourceEntries = @($sourceSnapshotEntries.Keys | Sort-Object -Unique)
+        if (($expectedSourceEntries -join "`n") -cne ($actualSourceEntries -join "`n")) { throw 'Compiler source snapshot entry set is not the exact unique declared compiler source-input set' }
+        $sumModuleInstructions = [System.Numerics.BigInteger]::Zero
+        foreach ($moduleCounter in @($Counters.modules)) { $sumModuleInstructions += ConvertTo-CoverageBigInteger -Value $moduleCounter.instruction.total -Label 'Module instruction total' }
+        $repoInstructions = ConvertTo-CoverageBigInteger -Value $repoCounter.instruction.total -Label 'Repository instruction total'
+        if ($sumModuleInstructions -ne $repoInstructions) { throw 'Repository denominator does not equal the sum of unique module denominators' }
+    } catch { $errors.Add($_.Exception.Message) }
+    finally { if ($snapshotArchive) { $snapshotArchive.Dispose() }; if ($sourceSnapshotArchive) { $sourceSnapshotArchive.Dispose() } }
+    return @{ IsValid = ($errors.Count -eq 0); Errors = @($errors) }
+}
+
 function Test-ComparisonRepositoryEvidence {
     param(
         [Parameter(Mandatory = $true)][string]$BundlePath,
@@ -2932,11 +3588,18 @@ function Test-ComparisonRepositoryEvidence {
     )
 
     $errors = @()
+    $inventoryPath = Join-Path $BundlePath 'inventory.json'
+    if (-not (Test-Path -LiteralPath $inventoryPath -PathType Leaf)) { return @{ IsValid = $false; Errors = @('Production inventory is required to validate compiled report inputs') } }
+    try {
+        $inventory = Read-SafeJson -Path $inventoryPath
+        $inputValidation = Test-ReportInputInventory -BundlePath $BundlePath -Manifest $Manifest -Counters $Counters -Inventory $inventory
+        $errors += $inputValidation.Errors
+    } catch { $errors += "Compiled report input validation failed: $_" }
     $repository = $Counters.repository
     if (-not $repository) {
         return @{ IsValid = $false; Errors = @('Baseline repository counters are missing') }
     }
-    $reportArtifacts = @($Manifest.artifacts | Where-Object { ([string]$_.path).Replace('\\', '/') -ceq 'reports/repository.xml' })
+    $reportArtifacts = @($Manifest.artifacts | Where-Object { ([string]$_.path).Replace('\', '/') -ceq 'reports/repository.xml' })
     if ($reportArtifacts.Count -ne 1) {
         return @{ IsValid = $false; Errors = @("Baseline must retain exactly one reports/repository.xml artifact (found $($reportArtifacts.Count))") }
     }
@@ -3522,6 +4185,9 @@ function Test-PromotionReadiness {
         [Parameter(Mandatory = $true)][string]$BaseSha
     )
     $errors = @()
+    if ($Decision.comparison_only -eq $true -or [string]$Decision.decision_type -ceq 'TransformedTargetComparisonOnly') {
+        $errors += 'Comparison-only transformed-target assessments cannot authorize integration promotion'
+    }
     if ($Decision.run_id -ne $Manifest.run_id -or $Decision.manifest_digest -notmatch '^[0-9a-fA-F]{64}$') { $errors += 'Assessment run identity or manifest digest is invalid' }
     if ($Decision.overall_passed -isnot [bool] -or -not $Decision.overall_passed -or
         $Decision.decisions.collection -ne 'Complete' -or $Decision.decisions.tests -ne 'Passed' -or

@@ -146,10 +146,13 @@ gradle.projectsEvaluated {
     def explicitlyExcludedSourceSets = policy.production_inventory_rules.excluded_source_sets.collect { it.toString() } as Set
     def isTestSourceSet = { String sourceSet ->
         def normalized = sourceSet.toLowerCase(Locale.ROOT)
-        normalized in ['test', 'androidtest', 'commontest', 'androidhosttest', 'androiddevicetest', 'iossimulatortest', 'nativetest'] || normalized.endsWith('test') || normalized.startsWith('testfixtures')
+        normalized in ['test', 'androidtest', 'commontest', 'androidhosttest', 'androiddevicetest', 'iossimulatortest', 'nativetest'] || normalized.startsWith('androidtest') || normalized.endsWith('test') || normalized.startsWith('testfixtures')
     }
     def discoverProductionSourceRoots = { project ->
         def discovered = new TreeSet<String>()
+        // Android com.android.test modules contain instrumentation/benchmark
+        // code under src/main; they are workload code, never app production.
+        if (project.plugins.hasPlugin('com.android.test')) return discovered
         def srcDirectory = project.file('src')
         if (srcDirectory.isDirectory()) {
             project.fileTree(dir: srcDirectory, includes: ['**/*.kt', '**/*.java']).files.each { sourceFile ->
@@ -172,7 +175,7 @@ gradle.projectsEvaluated {
         throw new GradleException("Unconfigured production source roots were found; add each reviewed root to policy.production_scope.source_roots before collecting coverage: ${unconfiguredProductionRoots.sort().join(', ')}")
     }
     def allProductionProjects = root.allprojects.findAll { project ->
-        project != root && (project.path in configuredVariantPaths || !discoverProductionSourceRoots(project).isEmpty() || productionSourceRoots.any { sourceRoot -> project.file(sourceRoot).exists() })
+        project != root && !project.plugins.hasPlugin('com.android.test') && (project.path in configuredVariantPaths || !discoverProductionSourceRoots(project).isEmpty() || productionSourceRoots.any { sourceRoot -> project.file(sourceRoot).exists() })
     }.sort { it.path }
     def productionProjectsWithoutOwnership = allProductionProjects.findAll { project -> !(project.path in configuredVariantPaths) }.collect { project ->
         def roots = discoverProductionSourceRoots(project)
@@ -360,6 +363,355 @@ gradle.projectsEvaluated {
         sha256Hex(file.bytes)
     }
 
+    // Resolve class origins only from source files declared as inputs of the compiler task
+    // that produced the class. SourceFile alone is only a basename and is not a unique path
+    // (KMP and generated sources commonly reuse names across variants).
+    def readClassOriginMetadata = { File classFile ->
+        def input = new DataInputStream(new ByteArrayInputStream(classFile.bytes))
+        try {
+            if (Integer.toUnsignedLong(input.readInt()) != 3405691582L) throw new GradleException("Invalid class-file magic: ${classFile}")
+            input.readUnsignedShort(); input.readUnsignedShort()
+            int cpCount = input.readUnsignedShort()
+            def cpUtf8 = new String[cpCount]
+            def cpClassNames = new int[cpCount]
+            int index = 1
+            while (index < cpCount) {
+                int tag = input.readUnsignedByte()
+                switch (tag) {
+                    case 1:
+                        int length = input.readUnsignedShort()
+                        byte[] encoded = new byte[length + 2]
+                        encoded[0] = (byte)((length >>> 8) & 0xff)
+                        encoded[1] = (byte)(length & 0xff)
+                        input.readFully(encoded, 2, length)
+                        cpUtf8[index] = new DataInputStream(new ByteArrayInputStream(encoded)).readUTF()
+                        break
+                    case 3: case 4: input.skipBytes(4); break
+                    case 5: case 6: input.skipBytes(8); index++; break
+                    case 7: cpClassNames[index] = input.readUnsignedShort(); break
+                    case 8: case 16: case 19: case 20: input.skipBytes(2); break
+                    case 9: case 10: case 11: case 12: case 17: case 18: input.skipBytes(4); break
+                    case 15: input.skipBytes(3); break
+                    default: throw new GradleException("Unsupported class-file constant-pool tag ${tag}: ${classFile}")
+                }
+                index++
+            }
+            def cpClassName = { int classIndex ->
+                if (classIndex <= 0 || classIndex >= cpCount || cpClassNames[classIndex] == 0) return null
+                cpUtf8[cpClassNames[classIndex]]
+            }
+            input.readUnsignedShort()
+            String thisClassName = cpClassName(input.readUnsignedShort())
+            input.readUnsignedShort()
+            int interfaceCount = input.readUnsignedShort()
+            input.skipBytes(interfaceCount * 2)
+            def skipMembers = {
+                int count = input.readUnsignedShort()
+                count.times {
+                    input.skipBytes(6)
+                    int attributeCount = input.readUnsignedShort()
+                    attributeCount.times {
+                        input.readUnsignedShort()
+                        long length = Integer.toUnsignedLong(input.readInt())
+                        while (length > 0L) {
+                            int skipped = input.skipBytes((int)Math.min(length, 1_000_000L))
+                            if (skipped <= 0) throw new EOFException("Truncated class-file member attribute: ${classFile}")
+                            length -= skipped
+                        }
+                    }
+                }
+            }
+            skipMembers(); skipMembers()
+            String sourceFileName = null
+            String enclosingClassName = null
+            String sourceDebugExtension = null
+            int attributeCount = input.readUnsignedShort()
+            attributeCount.times {
+                int nameIndex = input.readUnsignedShort()
+                long length = Integer.toUnsignedLong(input.readInt())
+                if (length > Integer.MAX_VALUE) throw new GradleException("Oversized class-file attribute in ${classFile}")
+                byte[] payload = new byte[(int)length]
+                input.readFully(payload)
+                String attributeName = cpUtf8[nameIndex]
+                def attributeInput = new DataInputStream(new ByteArrayInputStream(payload))
+                if (attributeName == 'SourceFile' && payload.length == 2) {
+                    sourceFileName = cpUtf8[attributeInput.readUnsignedShort()]
+                } else if (attributeName == 'EnclosingMethod' && payload.length >= 4) {
+                    enclosingClassName = cpClassName(attributeInput.readUnsignedShort())
+                } else if (attributeName == 'SourceDebugExtension') {
+                    sourceDebugExtension = new String(payload, 'UTF-8')
+                } else if (attributeName == 'InnerClasses' && payload.length >= 2) {
+                    int innerCount = attributeInput.readUnsignedShort()
+                    innerCount.times {
+                        int innerIndex = attributeInput.readUnsignedShort()
+                        int outerIndex = attributeInput.readUnsignedShort()
+                        attributeInput.readUnsignedShort(); attributeInput.readUnsignedShort()
+                        if (cpClassName(innerIndex) == thisClassName && outerIndex != 0 && enclosingClassName == null) {
+                            enclosingClassName = cpClassName(outerIndex)
+                        }
+                    }
+                }
+            }
+            [source_file_name: sourceFileName, enclosing_class_id: enclosingClassName ? "${enclosingClassName}.class" : null,
+                source_debug_extension: sourceDebugExtension]
+        } finally {
+            input.close()
+        }
+    }
+
+    def compilerSourceInputs = { project, compilerTask ->
+        def sourceFiles = new TreeMap<String, File>()
+        def addSource = { File candidate ->
+            if (candidate == null || !candidate.isFile() || !(candidate.name.endsWith('.kt') || candidate.name.endsWith('.java'))) return
+            def canonical = candidate.canonicalFile
+            def projectPath = project.projectDir.canonicalFile.toPath()
+            def candidatePath = canonical.toPath()
+            if (!candidatePath.startsWith(projectPath)) return
+            def relative = projectPath.relativize(candidatePath).toString().replace(File.separator, '/')
+            if (relative.startsWith('../') || relative.contains('/../')) throw new GradleException("Compiler source path escapes ${project.path}: ${candidate}")
+            sourceFiles[relative] = canonical
+        }
+        // Prefer the task's declared source collection; some Kotlin task types expose it as
+        // `source`, others as `sources`. The task input file collection is also inspected for
+        // generated source outputs, but only source files inside this project are retained.
+        ['source', 'sources'].each { propertyName ->
+            def value = null
+            try {
+                value = compilerTask.property(propertyName)
+            } catch (MissingPropertyException ignored) { }
+              catch (org.gradle.api.plugins.ExtraPropertiesExtension.UnknownPropertyException ignored) { }
+              catch (RuntimeException ignored) { }
+            if (value != null && value.metaClass.respondsTo(value, 'getFiles')) value.files.each { addSource(it as File) }
+        }
+        compilerTask.inputs.files.files.each { inputFile ->
+            if (inputFile.isFile()) {
+                addSource(inputFile)
+            } else if (inputFile.isDirectory() && inputFile.canonicalFile.toPath().startsWith(project.projectDir.canonicalFile.toPath())) {
+                project.fileTree(inputFile).matching { include '**/*.kt', '**/*.java' }.files.each { addSource(it) }
+            }
+        }
+        sourceFiles
+    }
+
+    def sourcePackageName = { File sourceFile ->
+        def decoder = java.nio.charset.StandardCharsets.UTF_8.newDecoder()
+            .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
+            .onUnmappableCharacter(java.nio.charset.CodingErrorAction.REPORT)
+        def sourceText = decoder.decode(java.nio.ByteBuffer.wrap(sourceFile.bytes)).toString()
+        if (sourceText.startsWith('\uFEFF')) sourceText = sourceText.substring(1)
+        def masked = new StringBuilder(sourceText.length())
+        int index = 0
+        while (index < sourceText.length()) {
+            char current = sourceText.charAt(index)
+            char next = index + 1 < sourceText.length() ? sourceText.charAt(index + 1) : (char) 0
+            if (current == '/' && next == '/') {
+                masked.append('  '); index += 2
+                while (index < sourceText.length() && sourceText.charAt(index) != '\n' && sourceText.charAt(index) != '\r') { masked.append(' '); index++ }
+                continue
+            }
+            if (current == '/' && next == '*') {
+                int depth = 1
+                masked.append('  '); index += 2
+                while (index < sourceText.length() && depth > 0) {
+                    char a = sourceText.charAt(index)
+                    char b = index + 1 < sourceText.length() ? sourceText.charAt(index + 1) : (char) 0
+                    if (a == '/' && b == '*') { masked.append('  '); depth++; index += 2; continue }
+                    if (a == '*' && b == '/') { masked.append('  '); depth--; index += 2; continue }
+                    masked.append((a == '\n' || a == '\r') ? a : ' '); index++
+                }
+                if (depth != 0) throw new GradleException("Unterminated block comment in source input ${sourceFile}")
+                continue
+            }
+            if (current == '"' || current == '\'') {
+                boolean triple = current == '"' && sourceText.startsWith('"""', index)
+                int delimiterLength = triple ? 3 : 1
+                for (int i = 0; i < delimiterLength; i++) masked.append(' ')
+                index += delimiterLength
+                boolean closed = false
+                while (index < sourceText.length()) {
+                    if (triple && sourceText.startsWith('"""', index)) { masked.append('   '); index += 3; closed = true; break }
+                    char a = sourceText.charAt(index)
+                    if (!triple && a == '\\') { masked.append('  '); index += 2; continue }
+                    if (!triple && a == current) { masked.append(' '); index++; closed = true; break }
+                    if (!triple && (a == '\n' || a == '\r')) throw new GradleException("Unterminated quoted literal in source input ${sourceFile}")
+                    masked.append((a == '\n' || a == '\r') ? a : ' '); index++
+                }
+                if (!closed) throw new GradleException("Unterminated quoted literal in source input ${sourceFile}")
+                continue
+            }
+            masked.append(current); index++
+        }
+        def packageLines = (masked.toString() =~ /(?m)^[ \t]*package\b[^\r\n]*/).collect { it }
+        if (packageLines.isEmpty()) return ''
+        if (packageLines.size() != 1) throw new GradleException("Multiple package directives in source input ${sourceFile}")
+        def matcher = packageLines[0] =~ /^[ \t]*package[ \t]+((?:[A-Za-z_$][A-Za-z0-9_$]*|`[^`\r\n]+`)(?:[ \t]*\.[ \t]*(?:[A-Za-z_$][A-Za-z0-9_$]*|`[^`\r\n]+`))*)[ \t]*;?[ \t]*$/
+        if (!matcher.matches()) throw new GradleException("Malformed or unsupported package directive '${packageLines[0]}' in source input ${sourceFile}")
+        matcher.group(1).replaceAll('`([^`]*)`', '$1').replaceAll('[ \\t]*\\.[ \\t]*', '.').replace('.', '/')
+    }
+
+    def resolveClassSourceOrigin = { String classId, Map classMetadataById, Map sourceFilesByTask, String compilerTaskPath, String selectedVariant ->
+        def visited = new LinkedHashSet<String>()
+        def resolve
+        resolve = { String currentClassId ->
+            if (!currentClassId || !visited.add(currentClassId)) return null
+            def metadata = classMetadataById[currentClassId]
+            if (metadata == null) return null
+            def sourceName = metadata.source_file_name
+            def candidates = sourceName ? sourceFilesByTask[compilerTaskPath].values().findAll { it.name == sourceName } : []
+            def mappingKind = currentClassId == classId ? 'SourceFile' : 'EnclosingClass'
+            if (candidates.size() > 1) {
+                def smapPaths = []
+                def smap = metadata.source_debug_extension
+                if (smap) {
+                    def lines = smap.readLines()
+                    boolean inFiles = false
+                    for (int lineIndex = 0; lineIndex < lines.size(); lineIndex++) {
+                        def line = lines[lineIndex]
+                        if (line == '*F') { inFiles = true; continue }
+                        if (line.startsWith('*') && line != '*F') { inFiles = false; continue }
+                        if (!inFiles) continue
+                        if (line.startsWith('+ ')) {
+                            def match = line =~ /^\+\s+\d+\s+(.+)$/
+                            if (match.matches() && lineIndex + 1 < lines.size()) smapPaths.add(lines[++lineIndex].trim())
+                        } else {
+                            def match = line =~ /^\d+\s+(.+)$/
+                            if (match.matches()) smapPaths.add(match.group(1).trim())
+                        }
+                    }
+                }
+                if (!smapPaths.isEmpty()) {
+                    def smapMatches = candidates.findAll { candidate ->
+                        def path = candidate.canonicalPath.replace('\\', '/')
+                        smapPaths.any { smapPath -> path.endsWith('/' + smapPath.replace('\\', '/')) || candidate.name == new File(smapPath).name }
+                    }
+                    if (smapMatches.size() == 1) candidates = smapMatches
+                }
+            }
+            if (!candidates.isEmpty()) {
+                def packageName = currentClassId.contains('/') ? currentClassId.substring(0, currentClassId.lastIndexOf('/')) : ''
+                candidates = candidates.findAll { sourcePackageName(it) == packageName }
+            }
+            // Kotlin multiplatform compilations can include a common `expect` source and
+            // the selected platform's `actual` source with the same package and basename.
+            // The JVM class is emitted from the selected source set. Bind that choice to
+            // the workload variant and retain a distinct mapping kind so verification can
+            // check the source-set path; ties remain an error.
+            if (candidates.size() > 1 && selectedVariant) {
+                def variantSegment = "/src/${selectedVariant}/".toLowerCase(Locale.ROOT)
+                def variantMatches = candidates.findAll { it.canonicalPath.replace('\\', '/').toLowerCase(Locale.ROOT).contains(variantSegment) }
+                if (variantMatches.size() == 1) {
+                    candidates = variantMatches
+                    if (currentClassId == classId) mappingKind = 'VariantSourceFile'
+                }
+            }
+            if (candidates.size() == 1) {
+                return [file: candidates[0], mapping_kind: mappingKind,
+                    owner_class_id: currentClassId == classId ? null : currentClassId, source_file_name: sourceName]
+            }
+            if (metadata.enclosing_class_id) return resolve(metadata.enclosing_class_id)
+            if (candidates.size() > 1) {
+                throw new GradleException("Ambiguous source origin for ${classId}: ${candidates.collect { it.path }.sort().join(', ')}")
+            }
+            throw new GradleException("No canonical compiler source input maps to ${classId} (SourceFile=${sourceName ?: 'absent'}, task=${compilerTaskPath})")
+        }
+        resolve(classId)
+    }
+
+    root.tasks.register('hdkTestCoverageSourceOriginMapping') {
+        group = 'verification'
+        description = 'Exercises fail-closed Kotlin source-origin mapping for platform expect/actual inputs.'
+        doLast {
+            def testRoot = root.layout.buildDirectory.dir("tmp/hdk-source-origin-mapping-test-${UUID.randomUUID()}").get().asFile
+            try {
+                def common = new File(testRoot, 'src/commonMain/kotlin/demo/BuildVariant.kt')
+                def android = new File(testRoot, 'src/androidMain/kotlin/demo/BuildVariant.kt')
+                def androidDuplicate = new File(testRoot, 'src/androidMain/generated/demo/BuildVariant.kt')
+                def wrongPackage = new File(testRoot, 'src/androidMain/kotlin/other/BuildVariant.kt')
+                def commentThenReal = new File(testRoot, 'src/androidMain/kotlin/demo/CommentThenReal.kt')
+                def commentClaimsExpected = new File(testRoot, 'src/androidMain/kotlin/demo/CommentClaimsExpected.kt')
+                def nestedCommentAndString = new File(testRoot, 'src/androidMain/kotlin/demo/NestedComment.kt')
+                def malformedPackage = new File(testRoot, 'src/androidMain/kotlin/other/MalformedPackage.kt')
+                [common, android, androidDuplicate, wrongPackage, commentThenReal, commentClaimsExpected, nestedCommentAndString, malformedPackage].each { it.parentFile.mkdirs() }
+                common.setText('package demo\nexpect val isDebug: Boolean\n', 'UTF-8')
+                byte[] androidPayload = 'package demo\nactual val isDebug: Boolean = true\n'.getBytes('UTF-8')
+                byte[] androidBomBytes = new byte[androidPayload.length + 3]
+                androidBomBytes[0] = (byte) 0xEF; androidBomBytes[1] = (byte) 0xBB; androidBomBytes[2] = (byte) 0xBF
+                System.arraycopy(androidPayload, 0, androidBomBytes, 3, androidPayload.length)
+                android.bytes = androidBomBytes
+                if (!String.format('%02X%02X%02X', android.bytes[0] & 0xff, android.bytes[1] & 0xff, android.bytes[2] & 0xff).equals('EFBBBF')) {
+                    throw new GradleException('BOM source fixture does not contain the UTF-8 BOM bytes')
+                }
+                androidDuplicate.setText('package demo\nactual val isDebug: Boolean = false\n', 'UTF-8')
+                wrongPackage.setText('package other\nactual val isDebug: Boolean = false\n', 'UTF-8')
+                commentThenReal.setText('/*\npackage fake\n*/\npackage demo\nactual val isDebug: Boolean = true\n', 'UTF-8')
+                commentClaimsExpected.setText('/* package demo */\npackage other\nactual val isDebug: Boolean = false\n', 'UTF-8')
+                nestedCommentAndString.setText('/* outer /* package fake.nested */ end */\nval description = "package fake.string"\nval raw = """package fake.raw"""\npackage demo\nactual val isDebug: Boolean = true\n', 'UTF-8')
+                malformedPackage.setText('package bad-name\nactual val isDebug: Boolean = false\n', 'UTF-8')
+                def classId = 'demo/BuildVariantKt.class'
+                def metadata = [(classId): [source_file_name: 'BuildVariant.kt', source_debug_extension: 'SMAP\nBuildVariant.kt\nKotlin\n*F\n+ 1 BuildVariant.kt\ndemo/BuildVariantKt\n*E']]
+                def candidates = [':fixture:compileAndroidMain': [common, android].collectEntries { [(it.canonicalPath): it] }]
+                def resolved = resolveClassSourceOrigin(classId, metadata, candidates, ':fixture:compileAndroidMain', 'androidMain')
+                if (resolved.file.canonicalFile != android.canonicalFile || resolved.mapping_kind != 'VariantSourceFile') {
+                    throw new GradleException('Selected-variant source mapping did not choose the androidMain actual source')
+                }
+                def commentClassId = 'demo/CommentThenRealKt.class'
+                def commentMetadata = [(commentClassId): [source_file_name: 'CommentThenReal.kt', source_debug_extension: '']]
+                def commentCandidates = [':fixture:compileAndroidMain': [(commentThenReal.canonicalPath): commentThenReal]]
+                def commentResolved = resolveClassSourceOrigin(commentClassId, commentMetadata, commentCandidates, ':fixture:compileAndroidMain', 'androidMain')
+                if (commentResolved.file.canonicalFile != commentThenReal.canonicalFile) {
+                    throw new GradleException('A package declaration after a block comment was not selected')
+                }
+                def nestedClassId = 'demo/NestedCommentKt.class'
+                def nestedMetadata = [(nestedClassId): [source_file_name: 'NestedComment.kt', source_debug_extension: '']]
+                def nestedCandidates = [':fixture:compileAndroidMain': [(nestedCommentAndString.canonicalPath): nestedCommentAndString]]
+                def nestedResolved = resolveClassSourceOrigin(nestedClassId, nestedMetadata, nestedCandidates, ':fixture:compileAndroidMain', 'androidMain')
+                if (nestedResolved.file.canonicalFile != nestedCommentAndString.canonicalFile) {
+                    throw new GradleException('Nested comments or quoted package text confused source package parsing')
+                }
+                boolean commentClaimRejected = false
+                def falseClaimId = 'demo/CommentClaimsExpectedKt.class'
+                def falseClaimMetadata = [(falseClaimId): [source_file_name: 'CommentClaimsExpected.kt', source_debug_extension: '']]
+                def falseClaimCandidates = [':fixture:compileAndroidMain': [(commentClaimsExpected.canonicalPath): commentClaimsExpected]]
+                try {
+                    resolveClassSourceOrigin(falseClaimId, falseClaimMetadata, falseClaimCandidates, ':fixture:compileAndroidMain', 'androidMain')
+                } catch (GradleException expected) {
+                    commentClaimRejected = expected.message.contains('No canonical compiler source input maps')
+                }
+                if (!commentClaimRejected) throw new GradleException('A comment claiming the expected package allowed a different actual package')
+                boolean malformedPackageRejected = false
+                def malformedId = 'other/MalformedPackageKt.class'
+                def malformedMetadata = [(malformedId): [source_file_name: 'MalformedPackage.kt', source_debug_extension: '']]
+                def malformedCandidates = [':fixture:compileAndroidMain': [(malformedPackage.canonicalPath): malformedPackage]]
+                try {
+                    resolveClassSourceOrigin(malformedId, malformedMetadata, malformedCandidates, ':fixture:compileAndroidMain', 'androidMain')
+                } catch (GradleException expected) {
+                    malformedPackageRejected = expected.message.contains('Malformed or unsupported package directive')
+                }
+                if (!malformedPackageRejected) throw new GradleException('A malformed package declaration was not rejected')
+                boolean ambiguousRejected = false
+                def ambiguousCandidates = [':fixture:compileAndroidMain': [common, android, androidDuplicate].collectEntries { [(it.canonicalPath): it] }]
+                try {
+                    resolveClassSourceOrigin(classId, metadata, ambiguousCandidates, ':fixture:compileAndroidMain', 'androidMain')
+                } catch (GradleException expected) {
+                    ambiguousRejected = expected.message.contains('Ambiguous source origin')
+                }
+                if (!ambiguousRejected) throw new GradleException('Equally specific source candidates were not rejected')
+                boolean wrongPackageRejected = false
+                def wrongPackageCandidates = [':fixture:compileAndroidMain': [wrongPackage].collectEntries { [(it.canonicalPath): it] }]
+                try {
+                    resolveClassSourceOrigin(classId, metadata, wrongPackageCandidates, ':fixture:compileAndroidMain', 'androidMain')
+                } catch (GradleException expected) {
+                    wrongPackageRejected = expected.message.contains('No canonical compiler source input maps')
+                }
+                if (!wrongPackageRejected) throw new GradleException('A sole same-named source from a different package was not rejected')
+                root.logger.lifecycle('PASS: UTF-8 BOM bytes verified; comments and literals ignored; misleading package comment, ambiguous and wrong-package sources rejected')
+            } finally {
+                // The fixture owns only its unique path; never remove a fixed build/tmp directory.
+                if (testRoot?.exists()) testRoot.deleteDir()
+            }
+        }
+    }
+
     def generatedSqlDelightExcludes = { project ->
         def generatedRoot = project.layout.buildDirectory.dir('generated/sqldelight/code').get().asFile
         if (!generatedRoot.exists()) return []
@@ -419,6 +771,7 @@ gradle.projectsEvaluated {
     // Analyze JaCoCo execution data against the same filtered class file collection as each report,
     // before the JacocoReport task serializes its XML. Reflection keeps the init script independent
     // of the buildscript's JaCoCo classpath while still using the pinned 0.8.15 analyzer classes.
+    def classSnapshotIndexFile = root.layout.buildDirectory.file('reports/hdk-coverage/class-input-snapshot.json').get().asFile
     def analyzeJaCoCoReport = { JacocoReport reportTask ->
         def jacocoUrls = reportTask.jacocoClasspath.files.collect { it.toURI().toURL() } as URL[]
         if (jacocoUrls.length == 0) throw new GradleException('Pinned JaCoCo analyzer classpath is empty')
@@ -436,24 +789,79 @@ gradle.projectsEvaluated {
         def visitorClass = jacocoLoader.loadClass('org.jacoco.core.analysis.ICoverageVisitor')
         def builderClass = jacocoLoader.loadClass('org.jacoco.core.analysis.CoverageBuilder')
         def analyzerClass = jacocoLoader.loadClass('org.jacoco.core.analysis.Analyzer')
+        def crc64Class = jacocoLoader.loadClass('org.jacoco.core.internal.data.CRC64')
+        def crc64Method = crc64Class.getMethod('classId', byte[].class)
         def executionLoader = loaderClass.getDeclaredConstructor().newInstance()
         def executionFiles = reportTask.executionData.files.findAll { it.isFile() && it.length() > 0L }.sort { it.absolutePath }
         executionFiles.each { loaderClass.getMethod('load', File).invoke(executionLoader, it) }
         def coverageBuilder = builderClass.getDeclaredConstructor().newInstance()
         def executionStore = loaderClass.getMethod('getExecutionDataStore').invoke(executionLoader)
         def analyzer = analyzerClass.getConstructor(storeClass, visitorClass).newInstance(executionStore, coverageBuilder)
+        def snapshotDocument = new groovy.json.JsonSlurper().parse(classSnapshotIndexFile)
+        def snapshotClasses = [:]
+        snapshotDocument.modules.each { module ->
+            module.classes.each { classEntry ->
+                if (snapshotClasses.containsKey(classEntry.class_id)) {
+                    throw new GradleException("Compiled class snapshot contains a duplicate class identity: ${classEntry.class_id}")
+                }
+                snapshotClasses[classEntry.class_id] = [module: module, class: classEntry]
+            }
+        }
+        def inputFiles = [:]
+        def analyzerVisitedCount = 0
         def classTree = reportTask.classDirectories.asFileTree
         classTree.visit { details ->
             if (!details.directory && details.file.name.endsWith('.class')) {
+                def classId = details.relativePath.toString().replace('\\', '/')
+                if (inputFiles.containsKey(classId)) {
+                    throw new GradleException("JaCoCo report has duplicate compiled class inputs for ${classId}: ${inputFiles[classId].path} and ${details.file}")
+                }
+                def snapshot = snapshotClasses[classId]
+                if (snapshot == null) throw new GradleException("JaCoCo report contains an unbound compiled class input: ${classId} (${details.file})")
+                def classHash = fileSha256(details.file)
+                if (classHash != snapshot.class.sha256) {
+                    throw new GradleException("JaCoCo report class input hash disagrees with compiled snapshot for ${classId}: ${details.file}")
+                }
+                def classBytes = java.nio.file.Files.readAllBytes(details.file.toPath())
+                def bytecodeId = Long.toUnsignedString(crc64Method.invoke(null, [classBytes] as Object[]) as Long)
+                inputFiles[classId] = [path: details.file.absolutePath, sha256: classHash, jacoco_class_id: bytecodeId, snapshot: snapshot]
                 try {
-                    analyzerClass.getMethod('analyzeAll', File).invoke(analyzer, details.file)
+                    analyzerVisitedCount += analyzerClass.getMethod('analyzeAll', File).invoke(analyzer, details.file) as int
                 } catch (java.lang.reflect.InvocationTargetException exception) {
                     def cause = exception.targetException ?: exception
                     throw new GradleException("JaCoCo rejected incompatible execution data for production class file ${details.file}: ${cause.message}", cause)
                 }
             }
         }
+        if (analyzerVisitedCount != inputFiles.size()) {
+            throw new GradleException("JaCoCo visited ${analyzerVisitedCount} class files, but ${inputFiles.size()} unique selected class files were supplied")
+        }
+        // CoverageBuilder reconciles Kotlin inline fragments across every class it sees.
+        // Use the same context as the repository while keeping this module's probes.
+        def projectModule = reportTask.name == 'hdkModuleCoverage'
+        if (projectModule) {
+            snapshotClasses.each { id, binding ->
+                if (binding.module.module_path == reportTask.project.path) {
+                    if (!inputFiles.containsKey(id)) throw new GradleException("Missing module input: ${id}")
+                } else {
+                    if (inputFiles.containsKey(id)) throw new GradleException("Foreign module input: ${id}")
+                    def contextFile = root.file(binding.class.staged_path)
+                    if (fileSha256(contextFile) != binding.class.sha256 ||
+                        analyzer.analyzeAll(contextFile) != 1) throw new GradleException("Invalid inline context: ${id}")
+                }
+            }
+        }
         def classes = builderClass.getMethod('getClasses').invoke(coverageBuilder)
+        if (projectModule) {
+            classes = classes.findAll { inputFiles.containsKey(it.name + '.class') }
+            def sources = classes.collect { [it.packageName, it.sourceFileName] } as Set
+            def files = coverageBuilder.sourceFiles.findAll { sources.contains([it.packageName, it.name]) }
+            def bundle = jacocoLoader.loadClass('org.jacoco.core.internal.analysis.BundleCoverageImpl')
+                .getConstructor(String, Collection, Collection).newInstance(reportTask.project.path, classes, files)
+            reportTask.extensions.extraProperties.set('hdkProjection', [loader: jacocoLoader, bundle: bundle,
+                sessions: executionLoader.sessionInfoStore.infos, probes: executionStore.contents,
+                context: snapshotClasses.values().collect { it.class }])
+        }
         def noMatchClasses = builderClass.getMethod('getNoMatchClasses').invoke(coverageBuilder)
         if (!noMatchClasses.isEmpty()) {
             def mismatches = noMatchClasses.collect { clazz ->
@@ -462,18 +870,119 @@ gradle.projectsEvaluated {
             throw new GradleException("JaCoCo execution data contains class-ID mismatches for measured production classes: ${mismatches.join(', ')}")
         }
         def totals = [INSTRUCTION: [covered: java.math.BigInteger.ZERO, missed: java.math.BigInteger.ZERO], BRANCH: [covered: java.math.BigInteger.ZERO, missed: java.math.BigInteger.ZERO]]
+        def analyzedClassInputs = []
+        def analyzedByClassId = [:]
         classes.each { clazz ->
+            def classId = clazz.name.toString().replace('.', '/') + '.class'
+            def input = inputFiles[classId]
+            if (input == null) throw new GradleException("JaCoCo analysis class has no selected compiled input record: ${clazz.name}")
+            def instructionCounter = clazz.class.getMethod('getInstructionCounter').invoke(clazz)
+            def selectedModule = input.snapshot.module
+            def selectedClass = input.snapshot.class
+            def inputRecord = [
+                class_id: classId,
+                sha256: input.sha256,
+                jacoco_class_id: Long.toUnsignedString(clazz.class.getMethod('getId').invoke(clazz) as Long),
+                report_included: true,
+                instruction: [covered: instructionCounter.coveredCount, missed: instructionCounter.missedCount,
+                    total: instructionCounter.coveredCount + instructionCounter.missedCount],
+                module_path: selectedModule.module_path,
+                selected_variant: selectedModule.selected_variant,
+                compiler_tasks: selectedModule.compiler_tasks,
+                compiler_task: selectedClass.compiler_task,
+                source_path: selectedClass.source_path,
+                source_sha256: selectedClass.source_sha256,
+                source_file_name: selectedClass.source_file_name,
+                source_mapping_kind: selectedClass.source_mapping_kind,
+                source_owner_class_id: selectedClass.source_owner_class_id,
+                source_snapshot_path: selectedClass.source_snapshot_path,
+                output_directory: selectedClass.output_directory,
+                class_file_path: selectedClass.class_file_path,
+                staged_path: selectedClass.staged_path
+            ]
+            if (inputRecord.jacoco_class_id != input.jacoco_class_id) {
+                throw new GradleException("JaCoCo class ID disagrees with selected bytecode for ${classId}")
+            }
+            analyzedByClassId[classId] = inputRecord
             ['INSTRUCTION': 'getInstructionCounter', 'BRANCH': 'getBranchCounter'].each { metric, getter ->
                 def counter = clazz.class.getMethod(getter).invoke(clazz)
                 totals[metric].covered = totals[metric].covered.add(java.math.BigInteger.valueOf(counter.coveredCount))
                 totals[metric].missed = totals[metric].missed.add(java.math.BigInteger.valueOf(counter.missedCount))
             }
         }
+        // JaCoCo deliberately filters some valid class files (for example package-info
+        // classes) from CoverageBuilder/XML. Keep them in the selected-input identity set,
+        // but give them no report contribution. This separates bytecode selection from
+        // JaCoCo's executable/report class population without weakening unknown omissions.
+        inputFiles.each { classId, input ->
+            def reportRecord = analyzedByClassId[classId]
+            if (reportRecord == null) {
+                def selectedModule = input.snapshot.module
+                def selectedClass = input.snapshot.class
+                analyzedClassInputs.add([
+                    class_id: classId, sha256: input.sha256, jacoco_class_id: input.jacoco_class_id,
+                    report_included: false,
+                    instruction: [covered: 0, missed: 0, total: 0],
+                    module_path: selectedModule.module_path, selected_variant: selectedModule.selected_variant,
+                    compiler_tasks: selectedModule.compiler_tasks, compiler_task: selectedClass.compiler_task,
+                    source_path: selectedClass.source_path, source_sha256: selectedClass.source_sha256,
+                    source_file_name: selectedClass.source_file_name, source_mapping_kind: selectedClass.source_mapping_kind,
+                    source_owner_class_id: selectedClass.source_owner_class_id, source_snapshot_path: selectedClass.source_snapshot_path,
+                    output_directory: selectedClass.output_directory,
+                    class_file_path: selectedClass.class_file_path, staged_path: selectedClass.staged_path
+                ])
+            } else {
+                analyzedClassInputs.add(reportRecord)
+            }
+        }
+        analyzedClassInputs.sort { left, right -> left.class_id <=> right.class_id }
         def result = [counters: totals, execution_files: executionFiles.collect { [path: it.absolutePath,
             repository_path: root.projectDir.toPath().relativize(it.toPath()).toString().replace(File.separator, '/'), sha256: fileSha256(it)] },
-            classes: classes.size(), class_names: classes.collect { it.name.toString() }.sort()]
-        jacocoLoader.close()
+            classes: classes.size(), class_names: classes.collect { it.name.toString() }.sort(), class_inputs: analyzedClassInputs]
+        if (!projectModule) jacocoLoader.close()
         result
+    }
+
+    def writeModuleProjection = { task ->
+        def projection = task.extensions.extraProperties.get('hdkProjection')
+        def loader = projection.loader
+        try {
+            def create = { name -> loader.loadClass('org.jacoco.report.' + name).getDeclaredConstructor().newInstance() }
+            def locator = loader.loadClass('org.jacoco.report.MultiSourceFileLocator').getConstructor(Integer.TYPE).newInstance(4)
+            task.sourceDirectories.files.each { dir ->
+                locator.add(loader.loadClass('org.jacoco.report.DirectorySourceFileLocator')
+                    .getConstructor(File, String, Integer.TYPE).newInstance(dir, 'UTF-8', 4))
+            }
+            def emit = { visitor ->
+                visitor.visitInfo(projection.sessions, projection.probes)
+                visitor.visitBundle(projection.bundle, locator)
+                visitor.visitEnd()
+            }
+            task.reports.xml.outputLocation.get().asFile.withOutputStream { emit(create('xml.XMLFormatter').createVisitor(it)) }
+            task.reports.csv.outputLocation.get().asFile.withOutputStream { emit(create('csv.CSVFormatter').createVisitor(it)) }
+            def output = loader.loadClass('org.jacoco.report.FileMultiReportOutput').getConstructor(File)
+                .newInstance(task.reports.html.outputLocation.get().asFile)
+            emit(create('html.HTMLFormatter').createVisitor(output))
+            projection.context.each { entry ->
+                if (fileSha256(root.file(entry.staged_path)) != entry.sha256)
+                    throw new GradleException("Compiled class changed during ${task.path}: ${entry.class_id}")
+            }
+        } finally {
+            loader.close()
+        }
+    }
+
+    def verifyReportSnapshot = { reportTask ->
+        reportTask.extensions.extraProperties.get('hdkCanonicalAnalysis').class_inputs.each { entry ->
+            def staged = root.file(entry.staged_path)
+            if (!staged.isFile() || fileSha256(staged) != entry.sha256) {
+                throw new GradleException("Compiled class changed during ${reportTask.path}: ${entry.class_id}")
+            }
+            def sourceSnapshot = root.file(entry.source_snapshot_path)
+            if (!sourceSnapshot.isFile() || fileSha256(sourceSnapshot) != entry.source_sha256) {
+                throw new GradleException("Compiler source changed during ${reportTask.path}: ${entry.source_path}")
+            }
+        }
     }
 
     def reconcileReportAndAnalysis = { Map xmlCoverage, Map analysis, String label ->
@@ -583,6 +1092,133 @@ gradle.projectsEvaluated {
         [variant: configuredVariant, compilers: compilers, tests: tests]
     }
 
+    // Snapshot each selected compiler output once, then make every module and repository
+    // report analyze those same immutable-for-this-run bytes. Separate report task resolution
+    // of compiler outputs previously allowed class files to differ between report scopes.
+    def classSnapshotRoot = root.layout.buildDirectory.dir('reports/hdk-coverage/compiled-inputs').get().asFile
+    def sourceSnapshotRoot = root.layout.buildDirectory.dir('reports/hdk-coverage/source-inputs').get().asFile
+    def moduleSnapshotKey = { project -> project.path.split(':').findAll { !it.isEmpty() }.join('_') }
+    def classSnapshotDirectories = [:]
+    allProductionProjects.each { project ->
+        classSnapshotDirectories[project.path] = new File(classSnapshotRoot, moduleSnapshotKey(project))
+    }
+    def classSnapshotTask = root.tasks.register('hdkSnapshotCoverageClassInputs') {
+        group = 'verification'
+        description = 'Snapshots the exact selected compiled production classes shared by all JaCoCo report scopes.'
+        outputs.dir(classSnapshotRoot)
+        outputs.file(classSnapshotIndexFile)
+        outputs.upToDateWhen { false }
+        def snapshotCompilers = allProductionProjects.collectMany { project -> resolveProjectWorkload(project).compilers }.unique { it.path }
+        dependsOn(snapshotCompilers)
+        doLast {
+            root.delete(classSnapshotRoot)
+            root.delete(sourceSnapshotRoot)
+            classSnapshotRoot.mkdirs()
+            sourceSnapshotRoot.mkdirs()
+            classSnapshotIndexFile.parentFile.mkdirs()
+            def moduleRecords = []
+            def globalClassIds = [:]
+            allProductionProjects.each { project ->
+                def workload = resolveProjectWorkload(project)
+                def sourceFilesByTask = [:]
+                def compilerSourceRecords = []
+                workload.compilers.each { compilerTask ->
+                    def sources = compilerSourceInputs(project, compilerTask)
+                    sourceFilesByTask[compilerTask.path] = sources
+                    def taskStageName = compilerTask.name.replaceAll('[^A-Za-z0-9_.-]', '_')
+                    def sourceRecords = sources.collect { relativePath, sourceFile ->
+                        def stage = new File(sourceSnapshotRoot, "${moduleSnapshotKey(project)}/${taskStageName}/${relativePath}")
+                        stage.parentFile.mkdirs()
+                        def sourceHash = fileSha256(sourceFile)
+                        java.nio.file.Files.copy(sourceFile.toPath(), stage.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                        if (fileSha256(stage) != sourceHash) throw new GradleException("Compiler source changed while snapshotting ${compilerTask.path}:${relativePath}")
+                        [source_path: relativePath, sha256: sourceHash,
+                            snapshot_path: root.projectDir.toPath().relativize(stage.toPath()).toString().replace(File.separator, '/')]
+                    }.sort { left, right -> left.source_path <=> right.source_path }
+                    compilerSourceRecords.add([task_path: compilerTask.path, source_files: sourceRecords])
+                }
+                def outputDirs = workload.compilers.collectMany { task -> task.outputs.files.files.toList() }.unique()
+                def compilerOutputRecords = workload.compilers.collect { compilerTask ->
+                    [task_path: compilerTask.path, output_directories: compilerTask.outputs.files.files.collect { outputDir ->
+                        project.projectDir.toPath().relativize(outputDir.toPath()).toString().replace(File.separator, '/')
+                    }.unique().sort()]
+                }
+                def generatedExcludes = generatedSqlDelightExcludes(project)
+                def filesByClassId = [:]
+                outputDirs.each { outputDir ->
+                    if (outputDir.exists()) {
+                        project.fileTree(dir: outputDir).matching {
+                            include '**/*.class'
+                            if (!generatedExcludes.isEmpty()) exclude(generatedExcludes)
+                        }.files.each { classFile ->
+                            def classId = outputDir.toPath().relativize(classFile.toPath()).toString().replace(File.separator, '/')
+                            if (filesByClassId.containsKey(classId)) {
+                                throw new GradleException("Duplicate selected compiled class in ${project.path}: ${classId}")
+                            }
+                            def owners = workload.compilers.findAll { compilerTask ->
+                                compilerTask.outputs.files.files.any { output -> output.canonicalFile == outputDir.canonicalFile }
+                            }
+                            if (owners.size() != 1) throw new GradleException("Selected class output has ${owners.size()} producing compiler tasks in ${project.path}: ${classId} (${outputDir})")
+                            filesByClassId[classId] = [file: classFile, output_directory: outputDir, compiler_task: owners[0]]
+                        }
+                    }
+                }
+                def moduleStageDir = classSnapshotDirectories[project.path]
+                def stagedClasses = []
+                def classMetadataById = filesByClassId.collectEntries { classId, input ->
+                    [(classId): readClassOriginMetadata(input.file)]
+                }
+                filesByClassId.keySet().sort().each { classId ->
+                    if (globalClassIds.containsKey(classId)) {
+                        throw new GradleException("Duplicate production class identity across modules: ${classId} in ${globalClassIds[classId]} and ${project.path}")
+                    }
+                    globalClassIds[classId] = project.path
+                    def source = filesByClassId[classId].file
+                    def outputDir = filesByClassId[classId].output_directory
+                    def compilerTask = filesByClassId[classId].compiler_task
+                    def compilerSources = sourceFilesByTask[compilerTask.path]
+                    def origin = resolveClassSourceOrigin(classId, classMetadataById, sourceFilesByTask, compilerTask.path, workload.variant)
+                    def originRelative = project.projectDir.canonicalFile.toPath().relativize(origin.file.canonicalFile.toPath()).toString().replace(File.separator, '/')
+                    def originHash = fileSha256(origin.file)
+                    def originStage = compilerSourceRecords.find { it.task_path == compilerTask.path }?.source_files?.find { it.source_path == originRelative }
+                    if (originStage == null || originStage.sha256 != originHash) throw new GradleException("Resolved source origin is not a sealed input of ${compilerTask.path}: ${classId} -> ${originRelative}")
+                    def sourceHash = fileSha256(source)
+                    def destination = new File(moduleStageDir, classId)
+                    destination.parentFile.mkdirs()
+                    java.nio.file.Files.copy(source.toPath(), destination.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                    def stagedHash = fileSha256(destination)
+                    if (stagedHash != sourceHash) throw new GradleException("Compiled class changed while snapshotting ${project.path}:${classId}")
+                    stagedClasses.add([
+                        class_id: classId,
+                        sha256: stagedHash,
+                        compiler_task: compilerTask.path,
+                        source_path: root.projectDir.toPath().relativize(origin.file.canonicalFile.toPath()).toString().replace(File.separator, '/'),
+                        source_sha256: originHash,
+                        source_file_name: classMetadataById[classId].source_file_name ?: '',
+                        source_mapping_kind: origin.mapping_kind,
+                        source_owner_class_id: origin.owner_class_id ?: '',
+                        source_snapshot_path: originStage.snapshot_path,
+                        class_file_path: project.projectDir.toPath().relativize(source.toPath()).toString().replace(File.separator, '/'),
+                        output_directory: project.projectDir.toPath().relativize(outputDir.toPath()).toString().replace(File.separator, '/'),
+                        staged_path: root.projectDir.toPath().relativize(destination.toPath()).toString().replace(File.separator, '/')
+                    ])
+                }
+                moduleRecords.add([
+                    module_path: project.path,
+                    project_directory: root.projectDir.toPath().relativize(project.projectDir.toPath()).toString().replace(File.separator, '/'),
+                    selected_variant: workload.variant,
+                    compiler_tasks: workload.compilers.collect { it.path },
+                    compiler_source_inputs: compilerSourceRecords,
+                    compiler_output_directories: compilerOutputRecords,
+                    class_count: stagedClasses.size(),
+                    classes: stagedClasses
+                ])
+            }
+            def snapshotDocument = [schema_version: '1.0', analyzer_identity: 'jacoco-0.8.15', modules: moduleRecords]
+            classSnapshotIndexFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(snapshotDocument)), 'UTF-8')
+        }
+    }
+
     def registerReport = { project, String reportName, boolean scoped ->
         def workload = resolveProjectWorkload(project)
         def testTasks = workload.tests
@@ -600,13 +1236,13 @@ gradle.projectsEvaluated {
         def deviceExecutionFiles = project.fileTree(dir: project.layout.buildDirectory, includes: ['outputs/code_coverage/**/*.ec'])
         def emptyExecutionInput = ensureEmptyExecutionInput(project)
 
-        def classDirs = compilerTasks.collectMany { task -> task.outputs.files.files.toList() }.unique()
+        def sourceClassDirs = compilerTasks.collectMany { task -> task.outputs.files.files.toList() }.unique()
+        def classDirs = [classSnapshotDirectories[project.path]]
         def sourceRoots = productionSourceRoots
             .collect { project.file(it) }.findAll { it.exists() }
 
         def isExecutable = {
-            def currentClassDirs = compilerTasks.collectMany { task -> task.outputs.files.files.toList() }.unique()
-            !retainedClassEntries(project, currentClassDirs).isEmpty()
+            !retainedClassEntries(project, sourceClassDirs).isEmpty()
         }
 
         def task = project.tasks.register(reportName, JacocoReport) {
@@ -618,7 +1254,7 @@ gradle.projectsEvaluated {
             // task's live execution data in doFirst. Do not skip that analysis when XML outputs
             // happen to be up-to-date from an earlier run.
             outputs.upToDateWhen { false }
-            dependsOn(compilerTasks + [emptyExecutionInput.task])
+            dependsOn(compilerTasks + [emptyExecutionInput.task, classSnapshotTask])
             mustRunAfter(testTasks + deviceCoverageTasks)
             executionData.from(executionFiles, deviceExecutionFiles, emptyExecutionInput.file)
             sourceDirectories.from(sourceRoots)
@@ -638,6 +1274,10 @@ gradle.projectsEvaluated {
             doFirst { reportTask ->
                 reportTask.extensions.extraProperties.set('hdkCanonicalAnalysis', analyzeJaCoCoReport(reportTask))
             }
+            doLast { reportTask ->
+                verifyReportSnapshot(reportTask)
+                if (!scoped) writeModuleProjection(reportTask)
+            }
         }
         reportTasks.add(task)
         moduleData.add([
@@ -645,6 +1285,9 @@ gradle.projectsEvaluated {
             tests: testTasks,
             report: task,
             reportFile: project.layout.buildDirectory.file("reports/hdk-coverage/${reportName}.xml"),
+            selected_variant: workload.variant,
+            compiler_tasks: compilerTasks.collect { it.path },
+            class_directories: classDirs,
             scoped: scoped,
             isExecutable: isExecutable
         ])
@@ -681,7 +1324,8 @@ gradle.projectsEvaluated {
         repositoryExecFiles.addAll(tests.collect { it.extensions.getByType(org.gradle.testing.jacoco.plugins.JacocoTaskExtension).destinationFile })
         repositoryExecFiles.add(project.fileTree(dir: project.layout.buildDirectory, includes: ['outputs/code_coverage/**/*.ec']))
         if (!compilers.isEmpty()) {
-            repositoryClassDirs.add([project: project, directories: compilers.collectMany { it.outputs.files.files.toList() }.unique()])
+            repositoryClassDirs.add([project: project, directories: [classSnapshotDirectories[project.path]], variant: workload.variant,
+                compiler_tasks: compilers.collect { it.path }])
         }
         productionSourceRoots.each { path ->
             def sourceRoot = project.file(path)
@@ -701,7 +1345,7 @@ gradle.projectsEvaluated {
         jacocoClasspath = pinnedJacocoClasspathFor(root)
         // See the module reports above: canonical analysis must run for every coverage capture.
         outputs.upToDateWhen { false }
-        dependsOn(repositoryCompilerTasks + repositoryEmptyExecTasks)
+        dependsOn(repositoryCompilerTasks + repositoryEmptyExecTasks + [classSnapshotTask])
         mustRunAfter(repositoryTestTasks + deviceCoverageTasks)
         executionData.from(repositoryExecFiles.unique())
         sourceDirectories.from(repositorySourceRoots.unique())
@@ -719,6 +1363,7 @@ gradle.projectsEvaluated {
         doFirst { reportTask ->
             reportTask.extensions.extraProperties.set('hdkCanonicalAnalysis', analyzeJaCoCoReport(reportTask))
         }
+        doLast { reportTask -> verifyReportSnapshot(reportTask) }
     }
 
     root.tasks.register('hdkHostCoverage') {
@@ -814,6 +1459,7 @@ gradle.projectsEvaluated {
 
             def modulesJsonList = []
             def proofsJsonList = []
+            def reportInputModuleRows = []
 
             def inventoryProjects = (allProductionProjects + selectedProjects).unique { it.path }.sort { it.path }
             def inventoryModulesJsonList = inventoryProjects.collect { targetProject ->
@@ -864,7 +1510,7 @@ gradle.projectsEvaluated {
                     reportFile.parentFile.mkdirs()
                     reportFile.setText('<?xml version="1.0" encoding="UTF-8"?><report name="' + modPath + '"></report>', 'UTF-8')
                     analysis = [counters: [INSTRUCTION: [covered: java.math.BigInteger.ZERO, missed: java.math.BigInteger.ZERO],
-                        BRANCH: [covered: java.math.BigInteger.ZERO, missed: java.math.BigInteger.ZERO]], execution_files: [], classes: 0, class_names: []]
+                        BRANCH: [covered: java.math.BigInteger.ZERO, missed: java.math.BigInteger.ZERO]], execution_files: [], classes: 0, class_names: [], class_inputs: []]
                 }
                 def xmlCoverage = summarize(reportFile)
                 def coverage = reconcileReportAndAnalysis(xmlCoverage, analysis, modPath)
@@ -893,6 +1539,26 @@ gradle.projectsEvaluated {
                 def modBranch = coverage.BRANCH
                 def modTier = (modPath in tier1Paths) ? 1 : 2
                 def disposition = isExec ? "Applicable" : "NotApplicable"
+
+                if (!entry.scoped) {
+                    def moduleInputDigest = sha256Hex(groovy.json.JsonOutput.toJson(analysis.class_inputs).getBytes('UTF-8'))
+                    reportInputModuleRows.add([
+                        module_path: modPath,
+                        selected_variant: entry.selected_variant,
+                        compiler_tasks: entry.compiler_tasks,
+                        report_path: "reports/modules/${modPath.substring(1).replace(':', '_')}.xml".toString(),
+                        report_digest: repDigest,
+                        class_input_digest: moduleInputDigest,
+                        class_count: analysis.class_inputs.size(),
+                    compiler_source_inputs: classSnapshotIndexFile.isFile()
+                        ? new groovy.json.JsonSlurper().parse(classSnapshotIndexFile).modules.find { it.module_path == modPath }.compiler_source_inputs
+                        : [],
+                    compiler_output_directories: classSnapshotIndexFile.isFile()
+                        ? new groovy.json.JsonSlurper().parse(classSnapshotIndexFile).modules.find { it.module_path == modPath }.compiler_output_directories
+                        : [],
+                        class_inputs: analysis.class_inputs
+                    ])
+                }
 
                 modulesJsonList.add([
                     module_path: modPath,
@@ -981,6 +1647,80 @@ gradle.projectsEvaluated {
             def repoInst = repositoryCoverage.INSTRUCTION
             def repoBranch = repositoryCoverage.BRANCH
 
+            def reportInputModuleMap = [:]
+            reportInputModuleRows.each { row ->
+                if (reportInputModuleMap.containsKey(row.module_path)) throw new GradleException("Duplicate module report input record: ${row.module_path}")
+                reportInputModuleMap[row.module_path] = row
+            }
+            def moduleClassInputs = [:]
+            reportInputModuleRows.each { row ->
+                row.class_inputs.each { classInput ->
+                    if (moduleClassInputs.containsKey(classInput.class_id)) {
+                        throw new GradleException("Duplicate production class in module reports: ${classInput.class_id}")
+                    }
+                    moduleClassInputs[classInput.class_id] = classInput
+                }
+            }
+            def repositoryClassInputs = [:]
+            repositoryAnalysis.class_inputs.each { classInput ->
+                if (repositoryClassInputs.containsKey(classInput.class_id)) {
+                    throw new GradleException("Duplicate production class in repository report: ${classInput.class_id}")
+                }
+                repositoryClassInputs[classInput.class_id] = classInput
+            }
+            def missingFromRepository = moduleClassInputs.keySet().findAll { !repositoryClassInputs.containsKey(it) }.sort()
+            def missingFromModules = repositoryClassInputs.keySet().findAll { !moduleClassInputs.containsKey(it) }.sort()
+            if (!missingFromRepository.isEmpty() || !missingFromModules.isEmpty()) {
+                throw new GradleException("Repository report compiled class set differs from unique module set: missing from repository=${missingFromRepository.join(',')}; missing from modules=${missingFromModules.join(',')}")
+            }
+            moduleClassInputs.each { classId, moduleInput ->
+                def repositoryInput = repositoryClassInputs[classId]
+                def differentFields = []
+                ['sha256', 'jacoco_class_id', 'report_included', 'instruction.total'].each { field ->
+                    def left = field == 'instruction.total' ? moduleInput.instruction.total.toString() : moduleInput[field].toString()
+                    def right = field == 'instruction.total' ? repositoryInput.instruction.total.toString() : repositoryInput[field].toString()
+                    if (left != right) differentFields.add(field)
+                }
+                if (!differentFields.isEmpty()) {
+                    throw new GradleException("Module and repository reports selected incompatible compiled inputs for ${classId}: ${differentFields.join(', ')}; module sha256=${moduleInput.sha256}, repository sha256=${repositoryInput.sha256}, module instructions=${moduleInput.instruction.total}, repository instructions=${repositoryInput.instruction.total}")
+                }
+            }
+            (moduleClassInputs.values() + repositoryClassInputs.values()).unique { it.class_id }.each { classInput ->
+                def stagedFile = root.file(classInput.staged_path)
+                if (!stagedFile.isFile() || fileSha256(stagedFile) != classInput.sha256) {
+                    throw new GradleException("Compiled class snapshot changed after report analysis for ${classInput.class_id}: ${classInput.staged_path}")
+                }
+            }
+            def moduleInstructionTotal = modulesJsonList.inject(java.math.BigInteger.ZERO) { total, module ->
+                total.add(new java.math.BigInteger(module.instruction.total.toString()))
+            }
+            if (moduleInstructionTotal != repoInst.total) {
+                throw new GradleException("Repository instruction denominator ${repoInst.total} does not equal unique module denominator ${moduleInstructionTotal}")
+            }
+            def repositoryInputDigest = sha256Hex(groovy.json.JsonOutput.toJson(repositoryAnalysis.class_inputs).getBytes('UTF-8'))
+            repositoryAnalysis.class_input_digest = repositoryInputDigest
+            def reportInputDocument = [
+                schema_version: '3.0',
+                analysis_scope: 'RepositoryClassesModuleLocalExecutionV1',
+                analyzer_identity: 'jacoco-0.8.15',
+                modules: reportInputModuleRows.sort { left, right -> left.module_path <=> right.module_path },
+                repository: [
+                    report_path: 'reports/repository.xml',
+                    report_digest: repoRepDigest,
+                    class_input_digest: repositoryInputDigest,
+                    class_count: repositoryAnalysis.class_inputs.size(),
+                    class_inputs: repositoryAnalysis.class_inputs
+                ]
+            ]
+            def reportInputsFile = root.layout.buildDirectory.file('reports/hdk-coverage/report-inputs.json').get().asFile
+            reportInputsFile.parentFile.mkdirs()
+            reportInputsFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(reportInputDocument)), 'UTF-8')
+            def reportInputsDigest = fileSha256(reportInputsFile)
+            modulesJsonList.each { module ->
+                def inputRow = reportInputModuleMap[module.module_path]
+                if (inputRow != null) module.class_input_digest = inputRow.class_input_digest
+            }
+
             def daemonJvm = [
                 java_version: System.getProperty('java.specification.version'),
                 java_runtime_version: System.getProperty('java.runtime.version'),
@@ -1057,12 +1797,14 @@ gradle.projectsEvaluated {
                 schema_version: "1.0",
                 analyzer_identity: "jacoco-0.8.15",
                 inventory_digest: inventoryDigest,
+                report_inputs_digest: reportInputsDigest,
                 generated_at: new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'").with { timeZone = TimeZone.getTimeZone('UTC'); format(new Date()) },
                 modules: modulesJsonList,
                 repository: [
                     instruction: [covered: repoInst.covered, missed: repoInst.missed, total: repoInst.covered + repoInst.missed],
                     branch: [covered: repoBranch.covered, missed: repoBranch.missed, total: repoBranch.covered + repoBranch.missed],
                     report_digest: repoRepDigest,
+                    class_input_digest: repositoryInputDigest,
                     execution_files: repositoryAnalysis.execution_files
                 ],
                 measurement_runtime: measurementRuntime,

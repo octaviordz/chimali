@@ -950,6 +950,60 @@
       },
       "expected_valid": false,
       "expected_error": "Baseline measurement fingerprint does not match"
+    },
+    {
+      "id": "TRUSTED_COMP_008_TRANSFORMED_REQUIRES_COMPARISON_ONLY",
+      "transformed_target": true,
+      "comparison_only": false,
+      "expected_valid": false,
+      "expected_error": "requires explicit comparison-only mode"
+    },
+    {
+      "id": "TRUSTED_COMP_009_TRANSFORMED_COMPARISON_VALID_WITH_REMOVAL",
+      "transformed_target": true,
+      "comparison_only": true,
+      "removed_module_paths": [":core:bluetooth"],
+      "expected_valid": true
+    },
+    {
+      "id": "TRUSTED_COMP_010_TRANSFORMED_ORIGINAL_TREE_TAMPER",
+      "transformed_target": true,
+      "comparison_only": true,
+      "mutation": "target-tree",
+      "removed_module_paths": [":core:bluetooth"],
+      "expected_valid": false,
+      "expected_error": "does not bind the exact original target"
+    },
+    {
+      "id": "TRUSTED_COMP_011_TRANSFORM_DIGEST_TAMPER",
+      "transformed_target": true,
+      "comparison_only": true,
+      "mutation": "transform-digest",
+      "removed_module_paths": [":core:bluetooth"],
+      "expected_valid": false,
+      "expected_error": "does not bind the exact original target"
+    },
+    {
+      "id": "TRUSTED_COMP_012_REMOVAL_PROFILE_NOT_NORMALIZED",
+      "transformed_target": true,
+      "comparison_only": true,
+      "mutation": "unproven-removal",
+      "expected_valid": false,
+      "expected_error": "measurement compatibility fingerprints differ"
+    },
+    {
+      "id": "TRUSTED_COMP_013_UNAUTHORIZED_REMOVED_MODULE",
+      "transformed_target": true,
+      "comparison_only": true,
+      "removed_module_paths": [":core:other"],
+      "expected_valid": false,
+      "expected_error": "not authorized"
+    },
+    {
+      "id": "TRUSTED_COMP_014_ORDINARY_BASELINE_REJECTS_TRANSFORMED_MODE",
+      "comparison_only": true,
+      "expected_valid": false,
+      "expected_error": "requires a TransformedTargetComparison accepted baseline"
     }
   ]
 }

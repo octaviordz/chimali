@@ -138,6 +138,10 @@
           "reason": "Controlled Feature 062 overhead exploration; requires Android Q tracing and frozen run_id, condition, and order_seed."
         },
         {
+          "class_name": "com.chimali.fido2.util.performance.LookupTraceSinkPrivacyDeviceTest",
+          "reason": "Dedicated Perfetto sink privacy instrumentation; requires an active app trace session."
+        },
+        {
           "class_name": "com.chimali.fido2.util.performance.PerformanceTraceDeviceTest",
           "reason": "Opt-in Perfetto instrumentation; requires an active trace session including the test app."
         },

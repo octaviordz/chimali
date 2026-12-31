@@ -184,6 +184,45 @@
       "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "base_sha": "cccccccccccccccccccccccccccccccccccccccc",
       "expected_valid": true
+    },
+    {
+      "id": "PROMO_006_TRANSFORMED_COMPARISON_ONLY_REJECTED",
+      "manifest": {
+        "run_id": "00000000-0000-4000-8000-000000000001",
+        "git": {
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "target_commit": "cccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "decision": {
+        "run_id": "00000000-0000-4000-8000-000000000001",
+        "manifest_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "decision_type": "TransformedTargetComparisonOnly",
+        "comparison_only": true,
+        "overall_passed": false,
+        "decisions": {
+          "collection": "Complete",
+          "tests": "Passed",
+          "floors": "Passed",
+          "comparison_compatibility": "Compatible",
+          "regression": "Passed"
+        }
+      },
+      "integration_event": {
+        "event_type": "pull_request",
+        "merged": true,
+        "repository": "owner/repo",
+        "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "base_sha": "cccccccccccccccccccccccccccccccccccccccc",
+        "integration_commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "integration_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "repository": "owner/repo",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "base_sha": "cccccccccccccccccccccccccccccccccccccccc",
+      "expected_valid": false,
+      "expected_error": "cannot authorize integration promotion"
     }
   ]
 }

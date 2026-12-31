@@ -25,6 +25,390 @@ if (-not (Test-Path $CommonPath)) {
 
 . $CommonPath
 
+$plainPackageBytes = [Text.UTF8Encoding]::new($false, $true).GetBytes("package com.example.plain`nclass Sample")
+if ((Get-SourcePackageNameFromBytes -Bytes $plainPackageBytes) -cne 'com/example/plain') {
+    throw 'Plain UTF-8 source package control did not parse'
+}
+$bomPayload = [Text.UTF8Encoding]::new($false, $true).GetBytes("package com.example.bom`nclass Sample")
+$bomPackageBytes = [byte[]](@([byte]0xEF, [byte]0xBB, [byte]0xBF) + $bomPayload)
+if (($bomPackageBytes[0..2] | ForEach-Object { $_.ToString('X2') }) -join '' -cne 'EFBBBF') {
+    throw 'BOM fixture bytes do not begin with EF BB BF'
+}
+if ((Get-SourcePackageNameFromBytes -Bytes $bomPackageBytes) -cne 'com/example/bom') {
+    throw 'UTF-8 BOM must not hide a valid source package declaration'
+}
+$packageLexerFixtures = @(
+    @{ Name='block comment before real declaration'; Text="/*`npackage fake`n*/`npackage real.name`nclass Sample"; Expected='real/name' },
+    @{ Name='nested comments and quoted package text'; Text="/* outer /* package fake */ end */`nval text = `"package fake.string`"`npackage real.name`nclass Sample"; Expected='real/name' },
+    @{ Name='Kotlin raw string package text'; Text='val raw = """package fake.raw"""' + "`npackage real.name`nclass Sample"; Expected='real/name' },
+    @{ Name='line comment before real declaration'; Text="// package fake`npackage real.name;`nclass Sample"; Expected='real/name' }
+)
+foreach ($fixture in $packageLexerFixtures) {
+    $fixtureBytes = [Text.UTF8Encoding]::new($false, $true).GetBytes($fixture.Text)
+    if ((Get-SourcePackageNameFromBytes -Bytes $fixtureBytes) -cne $fixture.Expected) {
+        throw "Source package lexer fixture '$($fixture.Name)' did not select the actual declaration"
+    }
+}
+$commentOnlyPackageBytes = [Text.UTF8Encoding]::new($false, $true).GetBytes("/* package expected.name */`npackage actual.name`nclass Sample")
+if ((Get-SourcePackageNameFromBytes -Bytes $commentOnlyPackageBytes) -cne 'actual/name') {
+    throw 'A package name present only in a comment was treated as the source declaration'
+}
+foreach ($badSource in @("/* unterminated`npackage demo", 'package bad-name', "package demo`nval broken = `"unterminated")) {
+    $badBytes = [Text.UTF8Encoding]::new($false, $true).GetBytes($badSource)
+    $rejected = $false
+    try { [void](Get-SourcePackageNameFromBytes -Bytes $badBytes) } catch { $rejected = $true }
+    if (-not $rejected) { throw 'Malformed source syntax did not fail closed' }
+}
+$invalidUtf8Source = [byte[]]@(0x70, 0x61, 0x63, 0x6B, 0x61, 0x67, 0x65, 0x20, 0x64, 0x65, 0x6D, 0x6F, 0x0A, 0xFF)
+$invalidUtf8Rejected = $false
+try { [void](Get-SourcePackageNameFromBytes -Bytes $invalidUtf8Source) } catch { $invalidUtf8Rejected = $true }
+if (-not $invalidUtf8Rejected) { throw 'Invalid UTF-8 source bytes did not fail closed' }
+
+function Add-TestClassfileU2 {
+    param([System.Collections.Generic.List[byte]]$Buffer, [int]$Value)
+    $Buffer.Add([byte](($Value -shr 8) -band 255)); $Buffer.Add([byte]($Value -band 255))
+}
+
+function New-TestClassfileWithSource {
+    param([string]$InternalName, [string]$SourceFileName)
+    $buffer = [System.Collections.Generic.List[byte]]::new()
+    $buffer.AddRange([Convert]::FromHexString('CAFEBABE00000034'))
+    $pool = [System.Collections.Generic.List[byte]]::new()
+    $addUtf8 = {
+        param([string]$Value)
+        $encoded = [System.Text.Encoding]::UTF8.GetBytes($Value)
+        $pool.Add(1); Add-TestClassfileU2 -Buffer $pool -Value $encoded.Length; $pool.AddRange($encoded)
+    }
+    $addClass = {
+        param([int]$NameIndex)
+        $pool.Add(7); Add-TestClassfileU2 -Buffer $pool -Value $NameIndex
+    }
+    & $addUtf8 $InternalName; & $addClass 1
+    & $addUtf8 'java/lang/Object'; & $addClass 3
+    & $addUtf8 'SourceFile'; & $addUtf8 $SourceFileName
+    Add-TestClassfileU2 -Buffer $buffer -Value 7; $buffer.AddRange($pool.ToArray())
+    Add-TestClassfileU2 -Buffer $buffer -Value 0x0021
+    Add-TestClassfileU2 -Buffer $buffer -Value 2; Add-TestClassfileU2 -Buffer $buffer -Value 4
+    Add-TestClassfileU2 -Buffer $buffer -Value 0; Add-TestClassfileU2 -Buffer $buffer -Value 0
+    Add-TestClassfileU2 -Buffer $buffer -Value 0; Add-TestClassfileU2 -Buffer $buffer -Value 1
+    Add-TestClassfileU2 -Buffer $buffer -Value 5; $buffer.AddRange([Convert]::FromHexString('000000020006'))
+    return ,$buffer.ToArray()
+}
+
+function New-TestClassfileWithEnclosingOwner {
+    param([string]$InternalName = 'demo/Outer$1', [string]$EnclosingInternalName = 'demo/Outer')
+    $buffer = [System.Collections.Generic.List[byte]]::new()
+    $buffer.AddRange([Convert]::FromHexString('CAFEBABE00000034'))
+    $pool = [System.Collections.Generic.List[byte]]::new()
+    $addUtf8 = { param([string]$Value); $encoded=[Text.Encoding]::UTF8.GetBytes($Value);$pool.Add(1);Add-TestClassfileU2 -Buffer $pool -Value $encoded.Length;$pool.AddRange($encoded) }
+    $addClass = { param([int]$NameIndex);$pool.Add(7);Add-TestClassfileU2 -Buffer $pool -Value $NameIndex }
+    & $addUtf8 $InternalName; & $addClass 1
+    & $addUtf8 'java/lang/Object'; & $addClass 3
+    & $addUtf8 $EnclosingInternalName; & $addClass 5
+    & $addUtf8 'EnclosingMethod'
+    Add-TestClassfileU2 -Buffer $buffer -Value 8; $buffer.AddRange($pool.ToArray())
+    Add-TestClassfileU2 -Buffer $buffer -Value 0x0021
+    Add-TestClassfileU2 -Buffer $buffer -Value 2; Add-TestClassfileU2 -Buffer $buffer -Value 4
+    Add-TestClassfileU2 -Buffer $buffer -Value 0; Add-TestClassfileU2 -Buffer $buffer -Value 0
+    Add-TestClassfileU2 -Buffer $buffer -Value 0; Add-TestClassfileU2 -Buffer $buffer -Value 1
+    Add-TestClassfileU2 -Buffer $buffer -Value 7; $buffer.AddRange([Convert]::FromHexString('0000000400060000'))
+    return ,$buffer.ToArray()
+}
+
+$enclosingTestMetadata = Get-ClassFileOriginMetadataFromBytes -Bytes (New-TestClassfileWithEnclosingOwner)
+if ($enclosingTestMetadata.class_id -cne 'demo/Outer$1.class' -or $enclosingTestMetadata.enclosing_class_id -cne 'demo/Outer.class') {
+    throw "JVM EnclosingMethod origin parsing failed: $($enclosingTestMetadata | ConvertTo-Json -Compress)"
+}
+
+$sourceFixtureContents = @{
+    'build/reports/hdk-coverage/source-inputs/core_common/compileAndroidMain/src/androidMain/kotlin/demo/Outcome.kt' = [System.Text.Encoding]::UTF8.GetBytes("package demo`nfun outcome() = Unit`n")
+    'build/reports/hdk-coverage/source-inputs/core_common/compileAndroidMain/src/androidMain/kotlin/other/Outcome.kt' = [System.Text.Encoding]::UTF8.GetBytes("package other`nfun outcome() = Unit`n")
+    'build/reports/hdk-coverage/source-inputs/core_common/compileAndroidMain/src/commonMain/kotlin/demo/Outcome.kt' = [System.Text.Encoding]::UTF8.GetBytes("package demo`nexpect fun outcome(): Unit`n")
+    'build/reports/hdk-coverage/source-inputs/core_common/compileAndroidMain/src/androidMain/java/demo/package-info.java' = [System.Text.Encoding]::UTF8.GetBytes("package demo;`n")
+}
+
+# Report-input provenance fixtures exercise denominator identity end to end: duplicate,
+# missing, byte-altered, and counter-mismatched class inputs must fail closed.
+function Write-ReportInputFixture {
+    param([Parameter(Mandatory = $true)][string]$Root, [Parameter(Mandatory = $true)]$InputDocument, [Parameter(Mandatory = $true)]$Inventory, [switch]$BindFixtureBytes, [hashtable]$EnclosingOwnerOverrides = @{})
+    Add-Type -AssemblyName System.IO.Compression
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $contentsByPath = @{
+        'build/reports/hdk-coverage/compiled-inputs/core_common/demo/OutcomeKt.class' = (New-TestClassfileWithSource -InternalName 'demo/OutcomeKt' -SourceFileName 'Outcome.kt')
+        'build/reports/hdk-coverage/compiled-inputs/core_common/demo/package-info.class' = (New-TestClassfileWithSource -InternalName 'demo/package-info' -SourceFileName 'package-info.java')
+    }
+    $fixtureClassIds = @($InputDocument.modules[0].class_inputs | ForEach-Object { [string]$_.class_id })
+    foreach ($id in @('demo/OutcomeKt$1.class', 'demo/OutcomeKt$1$1.class')) {
+        if ($id -notin $fixtureClassIds) { continue }
+        $staged = "build/reports/hdk-coverage/compiled-inputs/core_common/$id"
+        $internal = $id.Substring(0, $id.Length - 6)
+        $defaultParent = if ($id -ceq 'demo/OutcomeKt$1.class') { 'demo/OutcomeKt' } else { 'demo/OutcomeKt$1' }
+        $parent = if ($EnclosingOwnerOverrides.ContainsKey($id)) { [string]$EnclosingOwnerOverrides[$id] } else { $defaultParent }
+        $contentsByPath[$staged] = New-TestClassfileWithEnclosingOwner -InternalName $internal -EnclosingInternalName $parent
+    }
+    if ('demo/OtherKt.class' -in $fixtureClassIds) {
+        $contentsByPath['build/reports/hdk-coverage/compiled-inputs/core_common/demo/OtherKt.class'] =
+            New-TestClassfileWithSource -InternalName 'demo/OtherKt' -SourceFileName 'Outcome.kt'
+    }
+    if ($BindFixtureBytes) {
+        $allFixtureInputs = @($InputDocument.modules[0].class_inputs) + @($InputDocument.repository.class_inputs)
+        foreach ($classInput in $allFixtureInputs) {
+            $entryPath = ([string]$classInput.staged_path).Replace('\', '/')
+            if (-not $contentsByPath.ContainsKey($entryPath)) { continue }
+            $bytes = $contentsByPath[$entryPath]
+            $sha = [System.Security.Cryptography.SHA256]::Create()
+            try { $classInput.sha256 = ([Convert]::ToHexString($sha.ComputeHash($bytes))).ToLowerInvariant() } finally { $sha.Dispose() }
+            $classInput.jacoco_class_id = Get-JaCoCoClassIdFromBytes -Bytes $bytes
+        }
+        foreach ($retainedClass in @($Inventory.modules[0].retained_classes)) {
+            $fixtureInput = @($InputDocument.modules[0].class_inputs | Where-Object { [string]$_.class_id -ceq [string]$retainedClass.class_id })
+            if ($fixtureInput.Count -eq 1) { $retainedClass.sha256 = [string]$fixtureInput[0].sha256 }
+        }
+    }
+    $included = @($InputDocument.modules[0].class_inputs | Where-Object { $_.report_included -eq $true })[0]
+    $reportText = "<?xml version=`"1.0`"?><report name=`"fixture`"><package name=`"demo`"><class name=`"demo/OutcomeKt`" id=`"$($included.jacoco_class_id)`"><counter type=`"INSTRUCTION`" missed=`"3`" covered=`"2`"/></class><counter type=`"INSTRUCTION`" missed=`"3`" covered=`"2`"/><counter type=`"BRANCH`" missed=`"1`" covered=`"1`"/></package><counter type=`"INSTRUCTION`" missed=`"3`" covered=`"2`"/><counter type=`"BRANCH`" missed=`"1`" covered=`"1`"/></report>"
+    $moduleReport = Join-Path $Root 'reports/modules/core_common.xml'
+    $repoReport = Join-Path $Root 'reports/repository.xml'
+    New-Item -ItemType Directory -Path (Split-Path $moduleReport) -Force | Out-Null
+    Set-Content -LiteralPath $moduleReport -Value $reportText -NoNewline
+    Set-Content -LiteralPath $repoReport -Value $reportText -NoNewline
+    $snapshotPath = Join-Path $Root 'compiled-class-inputs.zip'
+    if (Test-Path -LiteralPath $snapshotPath) { Remove-Item -LiteralPath $snapshotPath -Force }
+    $archive = [System.IO.Compression.ZipFile]::Open($snapshotPath, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($entryPath in $contentsByPath.Keys) {
+            $entry = $archive.CreateEntry($entryPath, [System.IO.Compression.CompressionLevel]::Optimal)
+            $stream = $entry.Open()
+            try { $stream.Write($contentsByPath[$entryPath], 0, $contentsByPath[$entryPath].Length) } finally { $stream.Dispose() }
+        }
+    } finally { $archive.Dispose() }
+    $sourceSnapshotPath = Join-Path $Root 'source-inputs.zip'
+    if (Test-Path -LiteralPath $sourceSnapshotPath) { Remove-Item -LiteralPath $sourceSnapshotPath -Force }
+    $sourceArchive = [System.IO.Compression.ZipFile]::Open($sourceSnapshotPath, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($entryPath in $sourceFixtureContents.Keys) {
+            $entry = $sourceArchive.CreateEntry($entryPath, [System.IO.Compression.CompressionLevel]::Optimal)
+            $stream = $entry.Open()
+            try { $sourceBytes = $sourceFixtureContents[$entryPath]; $stream.Write($sourceBytes, 0, $sourceBytes.Length) } finally { $stream.Dispose() }
+        }
+    } finally { $sourceArchive.Dispose() }
+    $classInputs = @($InputDocument.modules[0].class_inputs)
+    $moduleDigest = Get-ReportInputClassDigest -ClassInputs $classInputs
+    $InputDocument.modules[0].class_count = $classInputs.Count
+    $InputDocument.modules[0].class_input_digest = $moduleDigest
+    $InputDocument.modules[0].report_digest = Get-FileSha256 -Path $moduleReport
+    $InputDocument.repository.class_count = @($InputDocument.repository.class_inputs).Count
+    $InputDocument.repository.class_input_digest = Get-ReportInputClassDigest -ClassInputs @($InputDocument.repository.class_inputs)
+    $InputDocument.repository.report_digest = Get-FileSha256 -Path $repoReport
+    $inputPath = Join-Path $Root 'report-inputs.json'
+    $InputDocument | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $inputPath -Encoding utf8
+    $counters = [PSCustomObject]@{
+        analyzer_identity = 'jacoco-0.8.15'; report_inputs_digest = Get-FileSha256 -Path $inputPath
+        modules = @([PSCustomObject]@{ module_path=':core:common'; report_digest=$InputDocument.modules[0].report_digest; class_input_digest=$InputDocument.modules[0].class_input_digest; instruction=[PSCustomObject]@{ covered=2; missed=3; total=5 } })
+        repository = [PSCustomObject]@{ report_digest=$InputDocument.repository.report_digest; class_input_digest=$InputDocument.repository.class_input_digest; instruction=[PSCustomObject]@{ covered=2; missed=3; total=5 } }
+    }
+    $manifest = [PSCustomObject]@{ artifacts=@(
+        [PSCustomObject]@{ path='report-inputs.json'; sha256=(Get-FileSha256 -Path $inputPath) },
+        [PSCustomObject]@{ path='compiled-class-inputs.zip'; sha256=(Get-FileSha256 -Path $snapshotPath) },
+        [PSCustomObject]@{ path='source-inputs.zip'; sha256=(Get-FileSha256 -Path $sourceSnapshotPath) },
+        [PSCustomObject]@{ path='reports/modules/core_common.xml'; sha256=(Get-FileSha256 -Path $moduleReport) },
+        [PSCustomObject]@{ path='reports/repository.xml'; sha256=(Get-FileSha256 -Path $repoReport) }
+    ) }
+    $Inventory | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $Root 'inventory.json') -Encoding utf8
+    return @{ Input=$InputDocument; Counters=$counters; Manifest=$manifest; Inventory=$Inventory; Root=$Root }
+}
+
+function Set-ReportInputFixtureZipEntry {
+    param([Parameter(Mandatory = $true)][string]$ArchivePath, [Parameter(Mandatory = $true)][string]$EntryPath, [Parameter(Mandatory = $true)][byte[]]$Bytes)
+    $archive = [System.IO.Compression.ZipFile]::Open($ArchivePath, [System.IO.Compression.ZipArchiveMode]::Update)
+    try {
+        $existing = $archive.GetEntry($EntryPath)
+        if (-not $existing) { throw "Fixture ZIP entry does not exist: $EntryPath" }
+        $existing.Delete()
+        $entry = $archive.CreateEntry($EntryPath, [System.IO.Compression.CompressionLevel]::Optimal)
+        $stream = $entry.Open()
+        try { $stream.Write($Bytes, 0, $Bytes.Length) } finally { $stream.Dispose() }
+    } finally { $archive.Dispose() }
+}
+
+$reportFixtureRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("chimali-report-input-" + [guid]::NewGuid().ToString('N'))
+try {
+    New-Item -ItemType Directory -Path $reportFixtureRoot -Force | Out-Null
+    $fixtureClass = [PSCustomObject]@{
+        class_id='demo/OutcomeKt.class'; sha256=('a' * 64); jacoco_class_id='123'
+        report_included=$true
+        instruction=[PSCustomObject]@{ covered=2; missed=3; total=5 }
+        module_path=':core:common'; selected_variant='androidMain'; compiler_tasks=@(':core:common:compileAndroidMain'); compiler_task=':core:common:compileAndroidMain'
+        source_path='core/common/src/androidMain/kotlin/demo/Outcome.kt'; source_sha256=('0' * 64); source_file_name='Outcome.kt'; source_mapping_kind='SourceFile'; source_owner_class_id=''
+        source_snapshot_path='build/reports/hdk-coverage/source-inputs/core_common/compileAndroidMain/src/androidMain/kotlin/demo/Outcome.kt'
+        output_directory='build/classes/kotlin/android/main'; class_file_path='build/classes/kotlin/android/main/demo/OutcomeKt.class'; staged_path='build/reports/hdk-coverage/compiled-inputs/core_common/demo/OutcomeKt.class'
+    }
+    $filteredFixtureClass = [PSCustomObject]@{
+        class_id='demo/package-info.class'; sha256=('d' * 64); jacoco_class_id='456'; report_included=$false
+        instruction=[PSCustomObject]@{ covered=0; missed=0; total=0 }
+        module_path=':core:common'; selected_variant='androidMain'; compiler_tasks=@(':core:common:compileAndroidMain'); compiler_task=':core:common:compileAndroidMain'
+        source_path='core/common/src/androidMain/java/demo/package-info.java'; source_sha256=('0' * 64); source_file_name='package-info.java'; source_mapping_kind='SourceFile'; source_owner_class_id=''
+        source_snapshot_path='build/reports/hdk-coverage/source-inputs/core_common/compileAndroidMain/src/androidMain/java/demo/package-info.java'
+        output_directory='build/classes/kotlin/android/main'; class_file_path='build/classes/kotlin/android/main/demo/package-info.class'; staged_path='build/reports/hdk-coverage/compiled-inputs/core_common/demo/package-info.class'
+    }
+    $fixtureSourceFiles = @(
+        [PSCustomObject]@{ source_path='src/androidMain/kotlin/demo/Outcome.kt'; sha256=('0' * 64); snapshot_path=$fixtureClass.source_snapshot_path },
+        [PSCustomObject]@{ source_path='src/androidMain/kotlin/other/Outcome.kt'; sha256=('0' * 64); snapshot_path='build/reports/hdk-coverage/source-inputs/core_common/compileAndroidMain/src/androidMain/kotlin/other/Outcome.kt' },
+        [PSCustomObject]@{ source_path='src/commonMain/kotlin/demo/Outcome.kt'; sha256=('0' * 64); snapshot_path='build/reports/hdk-coverage/source-inputs/core_common/compileAndroidMain/src/commonMain/kotlin/demo/Outcome.kt' },
+        [PSCustomObject]@{ source_path='src/androidMain/java/demo/package-info.java'; sha256=('0' * 64); snapshot_path=$filteredFixtureClass.source_snapshot_path }
+    )
+    foreach ($sourceRecord in $fixtureSourceFiles) {
+        $content = $sourceFixtureContents[$sourceRecord.snapshot_path]
+        $sha = [System.Security.Cryptography.SHA256]::Create()
+        try { $sourceRecord.sha256 = ([Convert]::ToHexString($sha.ComputeHash($content))).ToLowerInvariant() } finally { $sha.Dispose() }
+    }
+    $fixtureClass.source_sha256 = $fixtureSourceFiles[0].sha256
+    $filteredFixtureClass.source_sha256 = $fixtureSourceFiles[3].sha256
+    $fixtureModuleInput = [PSCustomObject]@{ module_path=':core:common'; selected_variant='androidMain'; compiler_tasks=@(':core:common:compileAndroidMain'); compiler_source_inputs=@([PSCustomObject]@{ task_path=':core:common:compileAndroidMain'; source_files=$fixtureSourceFiles }); compiler_output_directories=@([PSCustomObject]@{ task_path=':core:common:compileAndroidMain'; output_directories=@('build/classes/kotlin/android/main') }); report_path='reports/modules/core_common.xml'; class_count=2; class_input_digest=''; report_digest=''; class_inputs=@($fixtureClass, $filteredFixtureClass) }
+    $fixtureInventoryModule = [PSCustomObject]@{ module_path=':core:common'; project_directory='core/common'; selected_variant='androidMain'; compiler_tasks=@(':core:common:compileAndroidMain'); output_directories=@('build/classes/kotlin/android/main'); retained_classes=@([PSCustomObject]@{ class_id='demo/OutcomeKt.class'; sha256=('a' * 64) }, [PSCustomObject]@{ class_id='demo/package-info.class'; sha256=('d' * 64) }) }
+    $fixtureInventory = [PSCustomObject]@{ modules=@($fixtureInventoryModule) }
+    $fixtureRepoInputs = @($fixtureClass | Select-Object *)
+    $fixtureRepoInputs += $filteredFixtureClass | Select-Object *
+    $fixtureRepo = [PSCustomObject]@{ report_path='reports/repository.xml'; report_digest=''; class_input_digest=''; class_count=2; class_inputs=$fixtureRepoInputs }
+    $fixtureRepo.class_inputs[0].module_path=':core:common'
+    $reportInputSelfTestCount = 0
+    $cases = @(
+        @{ Name='unique inputs including JaCoCo filtered zero-instruction package-info'; Mutate=$null; Expected=$true },
+        @{ Name='selected-variant source mapping'; Mutate={ param($f) foreach($record in @($f.Input.modules[0].class_inputs[0],$f.Input.repository.class_inputs[0])){$record.source_mapping_kind='VariantSourceFile'} }; Expected=$true },
+        @{ Name='variant source mapping rejects common expect source'; Mutate={ param($f) $common=$f.Input.modules[0].compiler_source_inputs[0].source_files|Where-Object source_path -eq 'src/commonMain/kotlin/demo/Outcome.kt'; foreach($record in @($f.Input.modules[0].class_inputs[0],$f.Input.repository.class_inputs[0])){$record.source_path='core/common/src/commonMain/kotlin/demo/Outcome.kt';$record.source_sha256=$common.sha256;$record.source_snapshot_path=$common.snapshot_path;$record.source_mapping_kind='VariantSourceFile'} }; Expected=$false },
+        @{ Name='filtered input falsely marked report-included'; Mutate={ param($f) $f.Input.repository.class_inputs[1].report_included=$true; $f.Input.modules[0].class_inputs[1].report_included=$true }; Expected=$false },
+        @{ Name='filtered input with nonzero instructions'; Mutate={ param($f) $f.Input.repository.class_inputs[1].instruction.total=1; $f.Input.modules[0].class_inputs[1].instruction.total=1 }; Expected=$false },
+        @{ Name='resealed metadata with wrong JaCoCo class ID'; Mutate={ param($f) $f.Input.repository.class_inputs[0].jacoco_class_id='999'; $f.Input.modules[0].class_inputs[0].jacoco_class_id='999' }; Expected=$false },
+        @{ Name='resealed class hash and JaCoCo ID disagree with immutable inventory'; Mutate={ param($f) $bytes=[System.Text.Encoding]::UTF8.GetBytes('replacement compiled bytes'); $sha=[Security.Cryptography.SHA256]::Create(); try{$hash=([Convert]::ToHexString($sha.ComputeHash($bytes))).ToLowerInvariant()}finally{$sha.Dispose()}; $id=Get-JaCoCoClassIdFromBytes -Bytes $bytes; foreach($scope in @($f.Input.modules[0].class_inputs[0],$f.Input.repository.class_inputs[0])){$scope.sha256=$hash;$scope.jacoco_class_id=$id} }; MutateAfterReseal={ param($f) $bytes=[System.Text.Encoding]::UTF8.GetBytes('replacement compiled bytes'); Set-ReportInputFixtureZipEntry -ArchivePath (Join-Path $f.Root 'compiled-class-inputs.zip') -EntryPath 'build/reports/hdk-coverage/compiled-inputs/core_common/demo/OutcomeKt.class' -Bytes $bytes; $artifact=@($f.Manifest.artifacts|Where-Object path -eq 'compiled-class-inputs.zip')[0];$artifact.sha256=Get-FileSha256 -Path (Join-Path $f.Root 'compiled-class-inputs.zip') }; Expected=$false },
+        @{ Name='archived class bytes changed after metadata sealing'; MutateAfterReseal={ param($f) Set-ReportInputFixtureZipEntry -ArchivePath (Join-Path $f.Root 'compiled-class-inputs.zip') -EntryPath 'build/reports/hdk-coverage/compiled-inputs/core_common/demo/OutcomeKt.class' -Bytes ([System.Text.Encoding]::UTF8.GetBytes('altered class bytes')) }; Expected=$false },
+        @{ Name='altered repository class bytes'; Mutate={ param($f) $f.Input.repository.class_inputs[0].sha256=('b' * 64) }; Expected=$false },
+        @{ Name='duplicate repository class input'; Mutate={ param($f) $f.Input.repository.class_inputs += ($f.Input.repository.class_inputs[0] | Select-Object *) }; Expected=$false },
+        @{ Name='duplicate module class input'; Mutate={ param($f) $f.Input.modules[0].class_inputs += ($f.Input.modules[0].class_inputs[0] | Select-Object *) }; Expected=$false },
+        @{ Name='duplicate compiler source input'; Mutate={ param($f) $f.Input.modules[0].compiler_source_inputs[0].source_files += ($f.Input.modules[0].compiler_source_inputs[0].source_files[0] | Select-Object *) }; Expected=$false },
+        @{ Name='missing compiler source mapping'; Mutate={ param($f) $f.Input.modules[0].compiler_source_inputs[0].source_files=@($f.Input.modules[0].compiler_source_inputs[0].source_files | Select-Object -Skip 1) }; Expected=$false },
+        @{ Name='class source path is not a compiler input'; Mutate={ param($f) foreach($record in @($f.Input.modules[0].class_inputs[0],$f.Input.repository.class_inputs[0])){$record.source_path='core/common/src/androidMain/kotlin/demo/Elsewhere.kt'} }; Expected=$false },
+        @{ Name='single source candidate with same basename but wrong package'; Mutate={ param($f) $wrong=$f.Input.modules[0].compiler_source_inputs[0].source_files|Where-Object source_path -eq 'src/androidMain/kotlin/other/Outcome.kt'; foreach($record in @($f.Input.modules[0].class_inputs[0],$f.Input.repository.class_inputs[0])){$record.source_path='core/common/src/androidMain/kotlin/other/Outcome.kt';$record.source_sha256=$wrong.sha256;$record.source_snapshot_path=$wrong.snapshot_path} }; Expected=$false },
+        @{ Name='class source hash differs from archived compiler input'; Mutate={ param($f) foreach($record in @($f.Input.modules[0].class_inputs[0],$f.Input.repository.class_inputs[0])){$record.source_sha256=('f' * 64)} }; Expected=$false },
+        @{ Name='class SourceFile metadata does not match source binding'; Mutate={ param($f) foreach($record in @($f.Input.modules[0].class_inputs[0],$f.Input.repository.class_inputs[0])){$record.source_file_name='Other.kt'} }; Expected=$false },
+        @{ Name='repository and module source origins disagree'; Mutate={ param($f) $f.Input.repository.class_inputs[0].source_path='core/common/src/androidMain/kotlin/demo/Other.kt' }; Expected=$false },
+        @{ Name='unsafe compiler source path'; Mutate={ param($f) $f.Input.modules[0].compiler_source_inputs[0].source_files[0].source_path='../outside/Outcome.kt' }; Expected=$false },
+        @{ Name='source archive bytes altered after metadata sealing'; MutateAfterReseal={ param($f) $replacement=[System.Text.Encoding]::UTF8.GetBytes('altered compiler source');$sourcePath=[string]$f.Input.modules[0].compiler_source_inputs[0].source_files[0].snapshot_path;Set-ReportInputFixtureZipEntry -ArchivePath (Join-Path $f.Root 'source-inputs.zip') -EntryPath $sourcePath -Bytes $replacement;$artifact=@($f.Manifest.artifacts|Where-Object path -eq 'source-inputs.zip')[0];$artifact.sha256=Get-FileSha256 -Path (Join-Path $f.Root 'source-inputs.zip') }; Expected=$false },
+        @{ Name='resealed comment claims expected package while actual package differs'; Mutate={ param($f) $sourceFixtureContents['build/reports/hdk-coverage/source-inputs/core_common/compileAndroidMain/src/androidMain/kotlin/demo/Outcome.kt']=[Text.Encoding]::UTF8.GetBytes("/* package demo */`npackage other`nfun outcome() = Unit`n") }; Expected=$false },
+        @{ Name='accidentally missing repository class'; Mutate={ param($f) $f.Input.repository.class_inputs=@() }; Expected=$false },
+        @{ Name='altered per-class instruction accounting'; Mutate={ param($f) $f.Input.repository.class_inputs[0].instruction.total=6 }; Expected=$false },
+        @{ Name='unmapped compiler output'; Mutate={ param($f) $f.Input.modules[0].class_inputs[0].output_directory='build/other'; $f.Input.repository.class_inputs[0].output_directory='build/other' }; Expected=$false },
+        @{ Name='compiler output reassigned to undeclared task'; Mutate={ param($f) $f.Input.modules[0].compiler_output_directories[0].task_path=':core:common:other'; $f.Input.repository.class_inputs[0].compiler_task=':core:common:other' }; Expected=$false },
+        @{ Name='unsafe class-file mapping'; Mutate={ param($f) $f.Input.modules[0].class_inputs[0].class_file_path='../outside/OutcomeKt.class'; $f.Input.repository.class_inputs[0].class_file_path='../outside/OutcomeKt.class' }; Expected=$false },
+        @{ Name='class-file path disagrees with compiler output and identity'; Mutate={ param($f) $f.Input.modules[0].class_inputs[0].class_file_path='build/classes/kotlin/android/main/demo/Other.class'; $f.Input.repository.class_inputs[0].class_file_path='build/classes/kotlin/android/main/demo/Other.class' }; Expected=$false },
+        @{ Name='resealed totals disagree with XML'; Mutate={ param($f) $f.Input.modules[0].class_inputs[0].instruction.total=6; $f.Input.repository.class_inputs[0].instruction.total=6 }; Expected=$false }
+        @{ Name='different inline analysis scope'; Mutate={ param($f) $f.Input.analysis_scope='ModuleOnly' }; Expected=$false }
+        @{ Name='noncanonical report path'; Mutate={ param($f) $f.Input.repository.report_path='../repository.xml' }; Expected=$false }
+    )
+    foreach ($case in $cases) {
+        $caseRoot = Join-Path $reportFixtureRoot ([guid]::NewGuid().ToString('N'))
+        $moduleCopy = $fixtureModuleInput | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+        $repoCopy = $fixtureRepo | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+        $document = [PSCustomObject]@{ schema_version='3.0'; analysis_scope='RepositoryClassesModuleLocalExecutionV1'; analyzer_identity='jacoco-0.8.15'; modules=@($moduleCopy); repository=$repoCopy }
+        $fixture = Write-ReportInputFixture -Root $caseRoot -InputDocument $document -Inventory $fixtureInventory -BindFixtureBytes
+        if ($case.Mutate) { & $case.Mutate $fixture; $fixture = Write-ReportInputFixture -Root $caseRoot -InputDocument $fixture.Input -Inventory $fixture.Inventory }
+        if ($case.MutateAfterReseal) { & $case.MutateAfterReseal $fixture }
+        $result = Test-ReportInputInventory -BundlePath $caseRoot -Manifest $fixture.Manifest -Counters $fixture.Counters -Inventory $fixture.Inventory
+        if ($result.IsValid -ne $case.Expected) { throw "Report-input provenance fixture '$($case.Name)' expected $($case.Expected): $($result.Errors -join '; ')" }
+        if ($case.Name -ceq 'resealed comment claims expected package while actual package differs') {
+            $sourceFixtureContents['build/reports/hdk-coverage/source-inputs/core_common/compileAndroidMain/src/androidMain/kotlin/demo/Outcome.kt'] = [Text.Encoding]::UTF8.GetBytes("package demo`nfun outcome() = Unit`n")
+        }
+        $reportInputSelfTestCount++
+    }
+    # Kotlin-generated nested classes can reach their source-owning class through
+    # multiple EnclosingMethod links. Verify the valid chain and fail closed when a
+    # different existing class happens to share the same source path and hash.
+    $nestedRoot = Join-Path $reportFixtureRoot 'nested-enclosing-chain'
+    $nestedModule = $fixtureModuleInput | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $nestedRepo = $fixtureRepo | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $nestedInputs = @()
+    foreach ($id in @('demo/OutcomeKt$1.class', 'demo/OutcomeKt$1$1.class')) {
+        $staged = "build/reports/hdk-coverage/compiled-inputs/core_common/$id"
+        $nestedInputs += [PSCustomObject]@{
+            class_id=$id; sha256=('0' * 64); jacoco_class_id='0'; report_included=$false
+            instruction=[PSCustomObject]@{ covered=0; missed=0; total=0 }
+            module_path=':core:common'; selected_variant='androidMain'; compiler_tasks=@(':core:common:compileAndroidMain'); compiler_task=':core:common:compileAndroidMain'
+            source_path=$fixtureClass.source_path; source_sha256=$fixtureClass.source_sha256; source_file_name=''; source_mapping_kind='EnclosingClass'; source_owner_class_id='demo/OutcomeKt.class'
+            source_snapshot_path=$fixtureClass.source_snapshot_path; output_directory='build/classes/kotlin/android/main'; class_file_path="build/classes/kotlin/android/main/$id"; staged_path=$staged
+        }
+    }
+    $unrelatedOwner = [PSCustomObject]@{
+        class_id='demo/OtherKt.class'; sha256=('0' * 64); jacoco_class_id='0'; report_included=$false
+        instruction=[PSCustomObject]@{ covered=0; missed=0; total=0 }
+        module_path=':core:common'; selected_variant='androidMain'; compiler_tasks=@(':core:common:compileAndroidMain'); compiler_task=':core:common:compileAndroidMain'
+        source_path=$fixtureClass.source_path; source_sha256=$fixtureClass.source_sha256; source_file_name='Outcome.kt'; source_mapping_kind='SourceFile'; source_owner_class_id=''
+        source_snapshot_path=$fixtureClass.source_snapshot_path; output_directory='build/classes/kotlin/android/main'; class_file_path='build/classes/kotlin/android/main/demo/OtherKt.class'; staged_path='build/reports/hdk-coverage/compiled-inputs/core_common/demo/OtherKt.class'
+    }
+    $nestedInputs += $unrelatedOwner
+    $nestedModule.class_inputs = @($nestedModule.class_inputs) + $nestedInputs
+    $nestedRepo.class_inputs = @($nestedRepo.class_inputs) + $nestedInputs
+    $nestedInventory = $fixtureInventory | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    foreach ($classInput in $nestedInputs) { $nestedInventory.modules[0].retained_classes += [PSCustomObject]@{class_id=$classInput.class_id;sha256=('0' * 64)} }
+    $nestedDocument = [PSCustomObject]@{ schema_version='3.0'; analysis_scope='RepositoryClassesModuleLocalExecutionV1'; analyzer_identity='jacoco-0.8.15'; modules=@($nestedModule); repository=$nestedRepo }
+    $nestedBaseDocument = $nestedDocument | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $nestedBaseInventory = $nestedInventory | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $nestedFixture = Write-ReportInputFixture -Root $nestedRoot -InputDocument $nestedDocument -Inventory $nestedInventory -BindFixtureBytes
+    $nestedResult = Test-ReportInputInventory -BundlePath $nestedRoot -Manifest $nestedFixture.Manifest -Counters $nestedFixture.Counters -Inventory $nestedFixture.Inventory
+    if (-not $nestedResult.IsValid) { throw "Transitive enclosing-class source ownership should verify: $($nestedResult.Errors -join '; ')" }
+    $reportInputSelfTestCount++
+    $unrelatedInput = @($nestedFixture.Input.modules[0].class_inputs | Where-Object class_id -ceq 'demo/OtherKt.class')
+    $nestedTarget = @($nestedFixture.Input.modules[0].class_inputs | Where-Object class_id -ceq 'demo/OutcomeKt$1.class')
+    if ($unrelatedInput.Count -ne 1 -or $nestedTarget.Count -ne 1 -or
+        [string]$unrelatedInput[0].source_path -cne [string]$nestedTarget[0].source_path -or
+        [string]$unrelatedInput[0].source_sha256 -cne [string]$nestedTarget[0].source_sha256) {
+        throw 'The unrelated-owner negative control must share the nested source path and hash'
+    }
+    foreach ($record in @($nestedFixture.Input.modules[0].class_inputs | Where-Object class_id -ceq 'demo/OutcomeKt$1.class')) { $record.source_owner_class_id='demo/OtherKt.class' }
+    foreach ($record in @($nestedFixture.Input.repository.class_inputs | Where-Object class_id -ceq 'demo/OutcomeKt$1.class')) { $record.source_owner_class_id='demo/OtherKt.class' }
+    $nestedFixture = Write-ReportInputFixture -Root $nestedRoot -InputDocument $nestedFixture.Input -Inventory $nestedFixture.Inventory
+    $nestedInvalid = Test-ReportInputInventory -BundlePath $nestedRoot -Manifest $nestedFixture.Manifest -Counters $nestedFixture.Counters -Inventory $nestedFixture.Inventory
+    if ($nestedInvalid.IsValid -or -not (($nestedInvalid.Errors -join '; ').Contains('not in the compiled class ancestry'))) {
+        throw "An unrelated existing class with the same source path/hash must fail ancestry validation: $($nestedInvalid.Errors -join '; ')"
+    }
+    $reportInputSelfTestCount++
+
+    $cycleRoot = Join-Path $reportFixtureRoot 'cyclic-enclosing-chain'
+    $cycleDocument = $nestedBaseDocument | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $cycleInventory = $nestedBaseInventory | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $cycleFixture = Write-ReportInputFixture -Root $cycleRoot -InputDocument $cycleDocument -Inventory $cycleInventory -BindFixtureBytes -EnclosingOwnerOverrides @{
+        'demo/OutcomeKt$1.class'='demo/OutcomeKt$1$1'
+        'demo/OutcomeKt$1$1.class'='demo/OutcomeKt$1'
+    }
+    $cycleResult = Test-ReportInputInventory -BundlePath $cycleRoot -Manifest $cycleFixture.Manifest -Counters $cycleFixture.Counters -Inventory $cycleFixture.Inventory
+    if ($cycleResult.IsValid -or -not (($cycleResult.Errors -join '; ').Contains('contains a cycle'))) {
+        throw "A cyclic enclosing-class chain must fail closed: $($cycleResult.Errors -join '; ')"
+    }
+    $reportInputSelfTestCount++
+
+    $brokenRoot = Join-Path $reportFixtureRoot 'broken-enclosing-chain'
+    $brokenDocument = $nestedBaseDocument | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $brokenInventory = $nestedBaseInventory | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $brokenFixture = Write-ReportInputFixture -Root $brokenRoot -InputDocument $brokenDocument -Inventory $brokenInventory -BindFixtureBytes -EnclosingOwnerOverrides @{
+        'demo/OutcomeKt$1.class'='demo/MissingKt'
+    }
+    $brokenResult = Test-ReportInputInventory -BundlePath $brokenRoot -Manifest $brokenFixture.Manifest -Counters $brokenFixture.Counters -Inventory $brokenFixture.Inventory
+    if ($brokenResult.IsValid -or -not (($brokenResult.Errors -join '; ').Contains('not in the compiled class ancestry'))) {
+        throw "A broken enclosing-class chain must fail closed: $($brokenResult.Errors -join '; ')"
+    }
+    $reportInputSelfTestCount++
+    $missingInventoryRoot = Join-Path $reportFixtureRoot 'missing-inventory'
+    $missingInventoryDoc = [PSCustomObject]@{ schema_version='3.0'; analysis_scope='RepositoryClassesModuleLocalExecutionV1'; analyzer_identity='jacoco-0.8.15'; modules=@($fixtureModuleInput); repository=$fixtureRepo }
+    $missingInventoryFixture = Write-ReportInputFixture -Root $missingInventoryRoot -InputDocument $missingInventoryDoc -Inventory $fixtureInventory -BindFixtureBytes
+    Remove-Item -LiteralPath (Join-Path $missingInventoryRoot 'inventory.json') -Force
+    $missingInventoryResult = Test-ComparisonRepositoryEvidence -BundlePath $missingInventoryRoot -Manifest $missingInventoryFixture.Manifest -Counters $missingInventoryFixture.Counters
+    if ($missingInventoryResult.IsValid -or -not (($missingInventoryResult.Errors -join '; ').Contains('Production inventory is required'))) {
+        throw "A baseline without production inventory must fail closed: $($missingInventoryResult.Errors -join '; ')"
+    }
+    $reportInputSelfTestCount++
+} finally {
+    if (Test-Path -LiteralPath $reportFixtureRoot) { Remove-Item -LiteralPath $reportFixtureRoot -Recurse -Force }
+}
+Write-Host "Report-input provenance checks passed: $reportInputSelfTestCount; failed: 0" -ForegroundColor Green
+
 # Removed-module proof contract: a real, fully bound removal may be accounted for;
 # omissions and mutated/incomplete proofs remain fail-closed.
 $removedProofFixture = [PSCustomObject]@{
@@ -700,11 +1084,15 @@ foreach ($file in $fixtureFiles) {
                         $candidateManifest = [PSCustomObject]@{ run_id = '00000000-0000-4000-8000-000000000902'; purpose = 'Candidate'; git = [PSCustomObject]@{ source_commit = ('a' * 40); target_commit = $target }; artifacts = $candidateArtifacts }
                         $candidateManifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $candidateRoot 'manifest.json') -Encoding utf8
                         $resolver = Join-Path $ScriptDir 'resolve-accepted-baseline.ps1'
-                        $resolverOutput = @(& pwsh -NoProfile -ExecutionPolicy Bypass -File $resolver -EvidenceRoot $evidenceRoot -CandidateBundle $candidateRoot -ExpectedTargetCommit $target 2>&1)
+                        $resolverArguments = @('-EvidenceRoot', $evidenceRoot, '-CandidateBundle', $candidateRoot, '-ExpectedTargetCommit', $target)
+                        if ($case.mutation -like 'transformed*') { $resolverArguments += '-ComparisonOnlyTransformedTarget' }
+                        $resolverOutput = @(& pwsh -NoProfile -ExecutionPolicy Bypass -File $resolver @resolverArguments 2>&1)
                         $resolverExit = $LASTEXITCODE
                         if ($case.expected_valid) {
                             $resolved = ($resolverOutput -join "`n") | ConvertFrom-Json -ErrorAction Stop
                             if ($resolverExit -eq 0 -and $resolved.run_id -ceq $baselineRun -and $resolved.target_commit -ceq $target -and
+                                ([bool]$resolved.comparison_only -eq ($case.mutation -like 'transformed*')) -and
+                                ([string]$resolved.provenance -ceq [string]$index.provenance) -and
                                 [System.IO.Path]::GetFullPath($resolved.comparison_bundle) -ceq [System.IO.Path]::GetFullPath($baselineRoot) -and
                                 [System.IO.Path]::GetFullPath($resolved.accepted_baseline_index) -ceq [System.IO.Path]::GetFullPath($indexPath) -and
                                 [System.IO.Path]::GetFullPath($resolved.changed_paths) -ceq [System.IO.Path]::GetFullPath($changedPaths)) { $casePassed = $true }
@@ -998,7 +1386,7 @@ foreach ($file in $fixtureFiles) {
                 }
                 "schema.json" {
                     $coveragePolicy = Read-SafeJson -Path (Join-Path $ScriptDir 'policy.json')
-                    if ($case.junit_mutation) {
+                    if ($case.junit_mutation -or $case.workload_mutation) {
                         $validTemplate = @($content.cases | Where-Object { $_.id -eq 'SCHEMA_001_VALID_INITIAL' })[0].manifest
                         $manifestToValidate = $validTemplate | ConvertTo-Json -Depth 100 | ConvertFrom-Json
                     } elseif ($case.transformed_target) {
@@ -1092,6 +1480,15 @@ foreach ($file in $fixtureFiles) {
                                 }
                             }
                         }
+                        switch ([string]$case.workload_mutation) {
+                            'omit-bluetooth-host-task' {
+                                $hostRecords = @($hostRecords | Where-Object { [string]$_.task_path -cne ':core:bluetooth:testDebugUnitTest' })
+                            }
+                            'omit-bluetooth-and-common-host-tasks' {
+                                $hostRecords = @($hostRecords | Where-Object { [string]$_.task_path -cnotin @(':core:bluetooth:testDebugUnitTest', ':core:common:testAndroidHostTest') })
+                            }
+                        }
+                        $hostDirectoriesForArtifacts = @($hostRecords | Where-Object { $_.disposition -eq 'Applicable' } | ForEach-Object { [string]$_.junit_xml_directory })
                         $manifestToValidate.workload.host_test_tasks = @($hostRecords)
                         $manifestToValidate.workload.required_device_tasks = @($coveragePolicy.required_workload.required_device_test_modules | ForEach-Object {
                             $excludedClasses = if ([string]$_ -eq ':feature:fido2') { @(@($coveragePolicy.required_workload.routine_device_test_exclusions.':feature:fido2' | ForEach-Object { [string]$_.class_name }) + @($coveragePolicy.required_workload.routine_device_test_class_exclusions.':feature:fido2' | ForEach-Object { [string]$_.class_name })) } else { @() }
@@ -1129,6 +1526,19 @@ foreach ($file in $fixtureFiles) {
                             $manifestToValidate.toolchain | Add-Member -Force -NotePropertyName runtime -NotePropertyValue (New-FixtureMeasurementRuntime -Policy $coveragePolicy)
                             $manifestToValidate.toolchain.java = '21.0.7+9'
                         }
+                    }
+                    if ($case.workload_mutation) {
+                        $excludedTaskPrefixes = if ($case.workload_mutation -eq 'omit-bluetooth-and-common-host-tasks') { @(':core:bluetooth:', ':core:common:') } else { @(':core:bluetooth:') }
+                        $runtime = $manifestToValidate.toolchain.runtime
+                        foreach ($runtimeCollection in @('java_compilers', 'kotlin_compilers', 'host_test_jvms')) {
+                            $runtime.$runtimeCollection = @($runtime.$runtimeCollection | Where-Object {
+                                $taskPath = [string]$_.task_path
+                                $matchesExcluded = @($excludedTaskPrefixes | Where-Object { $taskPath.StartsWith($_, [System.StringComparison]::Ordinal) }).Count -gt 0
+                                -not $matchesExcluded
+                            })
+                        }
+                    }
+                    if ($case.expected_valid -and $manifestToValidate.harness.file_sha256) {
                         $manifestToValidate.measurement_fingerprint = Get-MeasurementFingerprint -Policy $coveragePolicy -Toolchain $manifestToValidate.toolchain -Device $manifestToValidate.device -HarnessFileDigests $manifestToValidate.harness.file_sha256
                     }
                     if ($manifestToValidate.suites) {
@@ -1148,7 +1558,8 @@ foreach ($file in $fixtureFiles) {
                         }
                         $manifestToValidate.suites = @($syntheticSuites)
                     }
-                    $validation = Test-ManifestSchema -Manifest $manifestToValidate -Policy $coveragePolicy -TrustedHarnessRoot $trustedHarnessRoot
+                    $validation = Test-ManifestSchema -Manifest $manifestToValidate -Policy $coveragePolicy -TrustedHarnessRoot $trustedHarnessRoot `
+                        -ExcludedModulePaths @($case.excluded_module_paths)
                     if ($case.expected_valid) {
                         if ($validation.IsValid) {
                             $casePassed = $true
@@ -1668,18 +2079,78 @@ foreach ($file in $fixtureFiles) {
                 }
                 "trusted-comparison.json" {
                     $coveragePolicy = Read-SafeJson -Path (Join-Path $ScriptDir 'policy.json')
-                    $fixtureRuntime = New-FixtureRuntimeIdentity -Policy $coveragePolicy
-                    if ($case.expected_valid) {
-                        $case.candidate.toolchain | Add-Member -NotePropertyName runtime -NotePropertyValue $fixtureRuntime -Force
-                        $case.baseline.toolchain | Add-Member -NotePropertyName runtime -NotePropertyValue $fixtureRuntime -Force
+                    $candidateManifest = $case.candidate | ConvertTo-Json -Depth 60 | ConvertFrom-Json
+                    $baselineManifest = $case.baseline | ConvertTo-Json -Depth 60 | ConvertFrom-Json
+                    $acceptedBaselineIndex = $case.accepted_baseline_index
+                    $removedModulePaths = @($case.removed_module_paths | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) })
+                    if (-not $case.candidate -or -not $case.baseline) {
+                        $validTemplate = @($content.cases | Where-Object { $_.id -eq 'TRUSTED_COMP_001_VALID_BASELINE' })[0]
+                        $candidateManifest = $validTemplate.candidate | ConvertTo-Json -Depth 60 | ConvertFrom-Json
+                        $baselineManifest = $validTemplate.baseline | ConvertTo-Json -Depth 60 | ConvertFrom-Json
+                    }
+                    if ($case.transformed_target) {
+                        $validTemplate = @($content.cases | Where-Object { $_.id -eq 'TRUSTED_COMP_001_VALID_BASELINE' })[0]
+                        $candidateManifest = $validTemplate.candidate | ConvertTo-Json -Depth 60 | ConvertFrom-Json
+                        $baselineManifest = $validTemplate.baseline | ConvertTo-Json -Depth 60 | ConvertFrom-Json
+                        $target = 'a' * 40; $tested = 'b' * 40; $targetTree = 'c' * 40; $testedTree = 'd' * 40
+                        $candidateManifest | Add-Member -Force -NotePropertyName purpose -NotePropertyValue 'Candidate'
+                        $candidateManifest.git.target_commit = $target
+                        $baselineManifest | Add-Member -Force -NotePropertyName purpose -NotePropertyValue 'Comparison'
+                        $baselineManifest | Add-Member -Force -NotePropertyName run_id -NotePropertyValue '00000000-0000-4000-8000-000000000777'
+                        $baselineManifest.git.source_commit = $tested
+                        $baselineManifest.git | Add-Member -Force -NotePropertyName source_tree -NotePropertyValue $testedTree
+                        $baselineManifest.git | Add-Member -Force -NotePropertyName target_commit -NotePropertyValue $target
+                        $baselineManifest.git | Add-Member -Force -NotePropertyName original_target_commit -NotePropertyValue $target
+                        $baselineManifest.git | Add-Member -Force -NotePropertyName original_target_tree -NotePropertyValue $targetTree
+                        $baselineManifest.git | Add-Member -Force -NotePropertyName tested_tree -NotePropertyValue $testedTree
+                        $transform = [PSCustomObject]@{
+                            schema_version = '1.0'; method = 'SingleAgpVersionCatalogUpgrade'; from_agp = '9.4.1'; to_agp = '9.5.1'
+                            procedure = 'One-line version catalog change from AGP 9.4.1 to 9.5.1'; git_version = '2.56.1'; powershell_version = '7.6.9'
+                            changed_path = 'gradle/libs.versions.toml'; original_commit = $target; tested_commit = $tested
+                            original_tree = $targetTree; tested_tree = $testedTree; original_file_sha256 = ('1' * 64)
+                            tested_file_sha256 = ('2' * 64); diff_sha256 = ('3' * 64); record_sha256 = ''
+                        }
+                        $transform.record_sha256 = Get-TargetTransformRecordDigest -Record $transform
+                        $baselineManifest.git | Add-Member -Force -NotePropertyName target_transform -NotePropertyValue $transform
+                        $baselineManifest.toolchain.android_gradle_plugin = '9.5.1'
+                        $candidateManifest.toolchain.android_gradle_plugin = '9.5.1'
+                        $candidateRuntime = New-FixtureRuntimeIdentity -Policy $coveragePolicy
+                        $baselineRuntime = $candidateRuntime | ConvertTo-Json -Depth 40 | ConvertFrom-Json
+                        $candidateRuntimeCopy = $candidateRuntime | ConvertTo-Json -Depth 40 | ConvertFrom-Json
+                        foreach ($runtimeCollection in @('java_compilers', 'kotlin_compilers', 'host_test_jvms')) {
+                            $candidateRuntimeCopy.$runtimeCollection = @($candidateRuntimeCopy.$runtimeCollection | Where-Object { $_.task_path -notlike ':core:bluetooth:*' })
+                        }
+                        $baselineManifest.toolchain | Add-Member -Force -NotePropertyName runtime -NotePropertyValue $baselineRuntime
+                        $candidateManifest.toolchain | Add-Member -Force -NotePropertyName runtime -NotePropertyValue $candidateRuntimeCopy
                         $harnessDigests = @{}
                         foreach ($harnessFile in @($coveragePolicy.harness_requirements.required_files)) { $harnessDigests[$harnessFile] = 'f' * 64 }
-                        $case.candidate.harness.file_sha256 = [PSCustomObject]$harnessDigests
-                        $case.baseline.harness.file_sha256 = [PSCustomObject]$harnessDigests
-                        $case.candidate.measurement_fingerprint = Get-MeasurementFingerprint -Policy $coveragePolicy -Toolchain $case.candidate.toolchain -Device $case.candidate.device -HarnessFileDigests $case.candidate.harness.file_sha256
-                        $case.baseline.measurement_fingerprint = Get-MeasurementFingerprint -Policy $coveragePolicy -Toolchain $case.baseline.toolchain -Device $case.baseline.device -HarnessFileDigests $case.baseline.harness.file_sha256
+                        $candidateManifest.harness = [PSCustomObject]@{ file_sha256 = [PSCustomObject]$harnessDigests }
+                        $baselineManifest.harness = [PSCustomObject]@{ file_sha256 = [PSCustomObject]$harnessDigests }
+                        if ($case.mutation -eq 'target-tree') { $targetTree = 'e' * 40 }
+                        $acceptedBaselineIndex = [PSCustomObject]@{
+                            provenance = 'TransformedTargetComparison'; run_id = [string]$baselineManifest.run_id
+                            target_commit = $target; target_tree = if ($case.mutation -eq 'target-tree') { 'e' * 40 } else { $targetTree }
+                            tested_commit = $tested; tested_tree = $testedTree
+                            transform_record_digest = if ($case.mutation -eq 'transform-digest') { '4' * 64 } else { $transform.record_sha256 }
+                            refresh_method = 'OwnerReviewedAgp951TransformedTargetRefresh'
+                        }
+                        $candidateManifest.measurement_fingerprint = Get-MeasurementFingerprint -Policy $coveragePolicy -Toolchain $candidateManifest.toolchain -Device $candidateManifest.device -HarnessFileDigests $candidateManifest.harness.file_sha256
+                        $baselineManifest.measurement_fingerprint = Get-MeasurementFingerprint -Policy $coveragePolicy -Toolchain $baselineManifest.toolchain -Device $baselineManifest.device -HarnessFileDigests $baselineManifest.harness.file_sha256
+                    } elseif ($case.expected_valid) {
+                        $fixtureRuntime = New-FixtureRuntimeIdentity -Policy $coveragePolicy
+                        $candidateManifest.toolchain | Add-Member -NotePropertyName runtime -NotePropertyValue $fixtureRuntime -Force
+                        $baselineManifest.toolchain | Add-Member -NotePropertyName runtime -NotePropertyValue $fixtureRuntime -Force
+                        $harnessDigests = @{}
+                        foreach ($harnessFile in @($coveragePolicy.harness_requirements.required_files)) { $harnessDigests[$harnessFile] = 'f' * 64 }
+                        $candidateManifest.harness.file_sha256 = [PSCustomObject]$harnessDigests
+                        $baselineManifest.harness.file_sha256 = [PSCustomObject]$harnessDigests
+                        $candidateManifest.measurement_fingerprint = Get-MeasurementFingerprint -Policy $coveragePolicy -Toolchain $candidateManifest.toolchain -Device $candidateManifest.device -HarnessFileDigests $candidateManifest.harness.file_sha256
+                        $baselineManifest.measurement_fingerprint = Get-MeasurementFingerprint -Policy $coveragePolicy -Toolchain $baselineManifest.toolchain -Device $baselineManifest.device -HarnessFileDigests $baselineManifest.harness.file_sha256
                     }
-                    $comparison = Test-TrustedComparisonManifest -CandidateManifest $case.candidate -BaselineManifest $case.baseline -AcceptedBaselineIndex $case.accepted_baseline_index -Policy $coveragePolicy
+                    if ($case.mutation -eq 'unproven-removal') { $removedModulePaths = @() }
+                    $comparison = Test-TrustedComparisonManifest -CandidateManifest $candidateManifest -BaselineManifest $baselineManifest `
+                        -AcceptedBaselineIndex $acceptedBaselineIndex -Policy $coveragePolicy `
+                        -ComparisonOnlyTransformedTarget:([bool]$case.comparison_only) -RemovedModulePaths $removedModulePaths
                     if ($comparison.IsValid -eq $case.expected_valid) {
                         if (-not $case.expected_error -or ($comparison.Errors -join '; ').Contains([string]$case.expected_error)) { $casePassed = $true }
                         else { $errorMsg = "Expected error '$($case.expected_error)', got: $($comparison.Errors -join '; ')" }
@@ -1788,8 +2259,18 @@ foreach ($file in $fixtureFiles) {
                             $binding = Test-CanonicalRepositoryReportBinding -XmlDocument $repoXmlDocument -RepositoryCounters $null `
                                 -ReportDigest $reportDigest -ExpectedReportDigest $reportDigest -Label 'Fixture repository'
                             $result = @{ IsValid = $binding.IsValid; Errors = $binding.Errors }
-                        } else {
+                        } elseif ($case.missing_report -or $case.missing_artifact) {
+                            # Exercise the public baseline wrapper for missing artifact/path failures.
+                            # The empty inventory is enough to get past its presence guard; the
+                            # missing report-input evidence remains an additional fail-closed error.
+                            [PSCustomObject]@{ modules=@() } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $tempBundle 'inventory.json') -Encoding utf8
                             $result = Test-ComparisonRepositoryEvidence -BundlePath $tempBundle -Manifest $manifest -Counters $counters
+                        } else {
+                            $repoXmlDocument = Read-SafeXml -Path $reportPath
+                            $actualReportDigest = Get-FileSha256 -Path $reportPath
+                            $binding = Test-CanonicalRepositoryReportBinding -XmlDocument $repoXmlDocument -RepositoryCounters $counters.repository `
+                                -ReportDigest $actualReportDigest -ExpectedReportDigest ([string]$counters.repository.report_digest) -Label 'Fixture repository'
+                            $result = @{ IsValid = $binding.IsValid; Errors = $binding.Errors }
                         }
                         if ($result.IsValid -eq $case.expected_valid) {
                             if (-not $case.expected_error -or ($result.Errors -join '; ').Contains([string]$case.expected_error)) { $casePassed = $true }

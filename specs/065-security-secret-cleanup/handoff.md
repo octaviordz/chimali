@@ -1,3 +1,22 @@
+## T189 harness port to the follow-up branch
+
+Ported compiler source and class snapshots, the shared JaCoCo denominator,
+sealed report-input verification, and the explicit transformed-target
+comparison mode from `codex/t189-report-input-provenance`. Preserved
+the follow-up's changed-path receipt binding and order-independent
+exclusion receipts. The source census recognizes Android test variants,
+and the routine policy keeps the dedicated Perfetto sink probe opt-in.
+
+Validation on the follow-up tree passed 35 report-input provenance checks,
+581 policy fixtures (including 34 schema fixtures), the Gradle source-origin
+fixture, and a real JaCoCo 0.8.15 filtering check. A local report generation
+run retained 345 source files and reconciled all 1,637 classes and 157,403
+instructions between module reports and the repository report. It did not
+run a device capture or publish a baseline. Future canonical comparison
+needs a candidate and accepted target measured under compatible provenance
+rules. Preserve the separate T189 branch and its reviewed evidence.
+
+
 ## Review of the three retained branches
 
 - `codex/t189-report-input-provenance` remains at `79d9b065`. Its evidence

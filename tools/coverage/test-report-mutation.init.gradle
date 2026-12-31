@@ -1,0 +1,19 @@
+// Negative fixture only. Insert a valid constant-pool change between analysis and XML generation.
+gradle.taskGraph.whenReady { graph ->
+    def task = graph.allTasks.find { it.path == ':app:hdkModuleCoverage' }
+    if (!task) throw new GradleException('Expected app report task')
+    task.actions.add(1, { current ->
+        def entry = current.extensions.extraProperties.get('hdkCanonicalAnalysis').class_inputs.find {
+            it.class_id == 'com/chimali/BuildConfig.class'
+        }
+        def staged = current.project.rootProject.file('build/reports/hdk-coverage/compiled-inputs/app/com/chimali/BuildConfig.class')
+        if (!entry || staged.canonicalFile != current.project.rootProject.file(entry.staged_path).canonicalFile) {
+            throw new GradleException('Expected staged BuildConfig input')
+        }
+        def encoding = java.nio.charset.StandardCharsets.ISO_8859_1
+        def original = new String(staged.bytes, encoding)
+        def changed = original.replace('BuildConfig.java', 'BuildConfig.javx')
+        if (changed == original) throw new GradleException('No SourceFile constant found')
+        staged.bytes = changed.getBytes(encoding)
+    } as org.gradle.api.Action)
+}

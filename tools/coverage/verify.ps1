@@ -57,7 +57,10 @@ param(
     [string]$InitialMainCommit,
 
     [Parameter(Mandatory = $false)]
-    [switch]$TargetBaselineRefresh
+    [switch]$TargetBaselineRefresh,
+
+    [Parameter(Mandatory = $false)]
+    [switch]$ComparisonOnlyTransformedTarget
 )
 
 $ErrorActionPreference = "Stop"
@@ -154,6 +157,9 @@ if (-not (Test-Path $manifestPath)) {
 
 try {
     $manifest = Read-SafeJson -Path $manifestPath
+    if ($ComparisonOnlyTransformedTarget -and $manifest.purpose -cne 'Candidate') {
+        throw 'Comparison-only transformed-target mode is available only for a Candidate run.'
+    }
     $trustedHarnessRoot = [System.IO.Path]::GetFullPath((Join-Path $ScriptDir '../..'))
     $schemaExcludedModulePaths = @()
     $schemaRemovedProofPath = Join-Path $RunBundle 'removed-module-proof.json'
@@ -909,6 +915,12 @@ if ($manifest.purpose -eq "Comparison" -or $manifest.purpose -eq "Candidate") {
     }
 }
 
+if ($TargetBaselineRefresh -and $ComparisonOnlyTransformedTarget) {
+    $reasons += 'Target refresh verification and transformed-target comparison-only mode cannot be combined'
+    $regressionPassed = $false
+    $regressionStatus = 'Failed'
+    $comparisonCompatibility = 'Incompatible'
+}
 if ($TargetBaselineRefresh -and ($manifest.purpose -cne 'Comparison' -or $ComparisonBundle)) {
     $reasons += 'Target baseline refresh verification requires a Comparison run without a comparison bundle'
     $regressionPassed = $false
@@ -963,7 +975,9 @@ if ($ComparisonBundle) {
         $regressionPassed = $false
         $reasons += "Comparison baseline manifest is missing"
     } else {
-        $baselineValidation = Test-TrustedComparisonManifest -CandidateManifest $manifest -BaselineManifest $compManifest -AcceptedBaselineIndex $acceptedIndex -Policy $policy
+        $baselineValidation = Test-TrustedComparisonManifest -CandidateManifest $manifest -BaselineManifest $compManifest `
+            -AcceptedBaselineIndex $acceptedIndex -Policy $policy -ComparisonOnlyTransformedTarget:$ComparisonOnlyTransformedTarget `
+            -RemovedModulePaths $removedModulePaths
         if (-not $baselineValidation.IsValid) {
             $comparisonCompatibility = "Incompatible"
             $regressionPassed = $false
@@ -1071,13 +1085,18 @@ if ($TargetBaselineRefresh) {
     if (-not $baselineRefreshReady) { $reasons += @($refreshErrors) }
 }
 
-# Reject incomplete run even if counters exceed floors
-$overallSuccess = (-not $TargetBaselineRefresh -and $finalFloorsStatus -eq "Passed" -and $isCollectionComplete -and $isTestsPassed -and $isRegressionPassed)
+# Reject incomplete run even if counters exceed floors. A comparison-only result
+# can pass the measured candidate-vs-target checks without becoming an integration pass.
+$comparisonOnlySuccess = $ComparisonOnlyTransformedTarget -and -not $TargetBaselineRefresh -and
+    $isCollectionComplete -and $isTestsPassed -and $finalFloorsStatus -eq 'Passed' -and
+    $comparisonCompatibility -eq 'Compatible' -and $regressionStatus -eq 'Passed' -and $reasons.Count -eq 0
+$overallSuccess = (-not $TargetBaselineRefresh -and -not $ComparisonOnlyTransformedTarget -and
+    $finalFloorsStatus -eq "Passed" -and $isCollectionComplete -and $isTestsPassed -and $isRegressionPassed)
 
 $manifestDigest = Get-FileSha256 -Path $manifestPath
 
 $decisionObject = [PSCustomObject]@{
-    decision_type = if ($TargetBaselineRefresh) { 'TargetBaselineRefresh' } else { 'CandidateIntegration' }
+    decision_type = if ($TargetBaselineRefresh) { 'TargetBaselineRefresh' } elseif ($ComparisonOnlyTransformedTarget) { 'TransformedTargetComparisonOnly' } else { 'CandidateIntegration' }
     run_id = $manifest.run_id
     policy_id = $policy.policy_id
     manifest_digest = $manifestDigest
@@ -1090,9 +1109,12 @@ $decisionObject = [PSCustomObject]@{
         regression = $regressionStatus
         baseline_refresh = if ($TargetBaselineRefresh -and $baselineRefreshReady) { 'Eligible' } elseif ($TargetBaselineRefresh) { 'Failed' } else { 'NotApplicable' }
         publication = if ($manifest.decisions -and $manifest.decisions.publication) { $manifest.decisions.publication } else { "Pending" }
-        integration = if ($TargetBaselineRefresh -or $overallSuccess) { "Unverified" } else { "Failed" }
+        integration = if ($TargetBaselineRefresh -or $ComparisonOnlyTransformedTarget -or $overallSuccess) { "Unverified" } else { "Failed" }
     }
     baseline_refresh_ready = $baselineRefreshReady
+    comparison_only = [bool]$ComparisonOnlyTransformedTarget
+    comparison_result = if (-not $ComparisonOnlyTransformedTarget) { 'NotApplicable' } elseif ($comparisonOnlySuccess) { 'Passed' } else { 'Failed' }
+    promotion_eligible = (-not $ComparisonOnlyTransformedTarget -and $overallSuccess)
     overall_passed = $overallSuccess
     unmet_reasons = $reasons
     modules = $moduleDecisions
@@ -1133,9 +1155,11 @@ $mdContent = @"
 - **Manifest Digest**: $manifestDigest
 - **Policy**: $($policy.policy_id)
 - **Evaluated**: $($decisionObject.evaluated_at)
-- **Overall Result**: $(if ($overallSuccess) { "✓ PASS" } else { "✗ FAIL" })
+- **Overall Result**: $(if ($comparisonOnlySuccess) { "✓ COMPARISON PASS — NOT INTEGRATION ACCEPTANCE" } elseif ($overallSuccess) { "✓ PASS" } else { "✗ FAIL" })
 - **Decision Type**: $($decisionObject.decision_type)
 - **Target Refresh Eligibility**: $($decisionObject.decisions.baseline_refresh)
+- **Comparison Result**: $($decisionObject.comparison_result)
+- **Promotion Eligible**: $($decisionObject.promotion_eligible)
 
 ## Decisions
 | Dimension | Status |
@@ -1159,6 +1183,10 @@ Write-Host "Verification complete. Decision written to $decisionJsonPath and $de
 
 if ($TargetBaselineRefresh) {
     if (-not $baselineRefreshReady) { exit 1 }
+    exit 0
+}
+if ($ComparisonOnlyTransformedTarget) {
+    if (-not $comparisonOnlySuccess) { exit 1 }
     exit 0
 }
 if (-not $overallSuccess) {

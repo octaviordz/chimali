@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory = $true)][string]$EvidenceRoot,
     [Parameter(Mandatory = $true)][string]$CandidateBundle,
-    [Parameter(Mandatory = $true)][string]$ExpectedTargetCommit
+    [Parameter(Mandatory = $true)][string]$ExpectedTargetCommit,
+    [Parameter(Mandatory = $false)][switch]$ComparisonOnlyTransformedTarget
 )
 
 $ErrorActionPreference = 'Stop'
@@ -18,6 +19,13 @@ try {
     $indexPath = Join-Path (Join-Path $root 'baselines') 'current.json'
     if (-not (Test-Path -LiteralPath $indexPath -PathType Leaf)) { throw 'Accepted baseline index is missing from the trusted evidence checkout' }
     $index = Read-SafeJson -Path $indexPath
+    $isTransformedAcceptedBaseline = [string]$index.provenance -ceq 'TransformedTargetComparison'
+    if ($isTransformedAcceptedBaseline -and -not $ComparisonOnlyTransformedTarget) {
+        throw 'Transformed accepted baseline requires explicit comparison-only resolution'
+    }
+    if ($ComparisonOnlyTransformedTarget -and -not $isTransformedAcceptedBaseline) {
+        throw 'Comparison-only transformed-target resolution requires TransformedTargetComparison provenance'
+    }
     $relativeBundle = [string]$index.bundle_path
     if ([string]::IsNullOrWhiteSpace($relativeBundle) -or [System.IO.Path]::IsPathRooted($relativeBundle) -or $relativeBundle -match '(^|[/\\])\.\.([/\\]|$)') {
         throw 'Accepted baseline bundle_path is not a contained relative path'
@@ -109,6 +117,8 @@ try {
         target_commit = $ExpectedTargetCommit
         run_id = [string]$index.run_id
         bundle_digest = $bundleDigest
+        provenance = [string]$index.provenance
+        comparison_only = [bool]$ComparisonOnlyTransformedTarget
     } | ConvertTo-Json -Depth 6 -Compress
     exit 0
 } catch {

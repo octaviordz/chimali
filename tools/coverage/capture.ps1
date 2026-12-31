@@ -614,6 +614,17 @@ New-Item -ItemType Directory -Path $modulesDir -Force | Out-Null
 # Check if Gradle canonical counters were emitted
 $gradleCountersFile = Join-Path $RepositoryRoot "build/reports/hdk-coverage/counters.json"
 $gradleCanonicalCounters = if (Test-Path $gradleCountersFile) { Read-SafeJson -Path $gradleCountersFile } else { $null }
+$gradleReportInputsFile = Join-Path $RepositoryRoot "build/reports/hdk-coverage/report-inputs.json"
+$gradleReportInputsDigest = $null
+if ($gradleCanonicalCounters) {
+    if (-not (Test-Path -LiteralPath $gradleReportInputsFile -PathType Leaf)) {
+        throw 'Gradle report-input provenance is missing; refusing to seal a capture without exact compiled class inputs.'
+    }
+    $gradleReportInputsDigest = Get-FileSha256 -Path $gradleReportInputsFile
+    if ([string]$gradleCanonicalCounters.report_inputs_digest -cne $gradleReportInputsDigest) {
+        throw 'Gradle report-input provenance digest disagrees with canonical counters.'
+    }
+}
 $workloadIdentity = if ($gradleCanonicalCounters) { $gradleCanonicalCounters.workload } else { $null }
 if ($workloadIdentity) {
     foreach ($counterModule in @($gradleCanonicalCounters.modules)) {
@@ -872,6 +883,7 @@ foreach ($modPath in $modulePathsToCapture) {
         }
         report_digest = $reportDigest
         class_inventory_digest = $classInvDigest
+        class_input_digest = if ($mEntry) { [string]$mEntry.class_input_digest } else { '' }
         execution_files = if ($mEntry) { @($mEntry.execution_files) } else { @() }
         execution_compatibility = if ($mEntry) { $mEntry.execution_compatibility } else { $null }
     }
@@ -1144,12 +1156,58 @@ $inventoryPath = Join-Path $runDir "inventory.json"
 if ($gradleProductionInventory -and (Test-Path -LiteralPath $gradleInventoryFile)) {
     Copy-Item -LiteralPath $gradleInventoryFile -Destination $inventoryPath
 }
+$reportInputsPath = Join-Path $runDir 'report-inputs.json'
+if ($gradleCanonicalCounters -and (Test-Path -LiteralPath $gradleReportInputsFile -PathType Leaf)) {
+    Copy-Item -LiteralPath $gradleReportInputsFile -Destination $reportInputsPath
+    if ((Get-FileSha256 -Path $reportInputsPath) -cne $gradleReportInputsDigest) {
+        throw 'Sealed report-input provenance changed while being copied into the capture bundle.'
+    }
+}
+$compiledInputSnapshot = Join-Path $RepositoryRoot 'build/reports/hdk-coverage/compiled-inputs'
+$sourceInputSnapshot = Join-Path $RepositoryRoot 'build/reports/hdk-coverage/source-inputs'
+if ($gradleCanonicalCounters -and (Test-Path -LiteralPath $compiledInputSnapshot -PathType Container)) {
+    Add-Type -AssemblyName System.IO.Compression
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $compiledInputArchive = Join-Path $runDir 'compiled-class-inputs.zip'
+    if (Test-Path -LiteralPath $compiledInputArchive) { Remove-Item -LiteralPath $compiledInputArchive -Force }
+    $archive = [System.IO.Compression.ZipFile]::Open($compiledInputArchive, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        Get-ChildItem -LiteralPath $compiledInputSnapshot -Recurse -File | ForEach-Object {
+            $relative = [System.IO.Path]::GetRelativePath($RepositoryRoot, $_.FullName).Replace('\', '/')
+            $entry = $archive.CreateEntry($relative, [System.IO.Compression.CompressionLevel]::Optimal)
+            $entryStream = $entry.Open()
+            try {
+                $sourceStream = [System.IO.File]::OpenRead($_.FullName)
+                try { $sourceStream.CopyTo($entryStream) } finally { $sourceStream.Dispose() }
+            } finally { $entryStream.Dispose() }
+        }
+    } finally { $archive.Dispose() }
+}
+if ($gradleCanonicalCounters -and (Test-Path -LiteralPath $sourceInputSnapshot -PathType Container)) {
+    Add-Type -AssemblyName System.IO.Compression
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $sourceInputArchive = Join-Path $runDir 'source-inputs.zip'
+    if (Test-Path -LiteralPath $sourceInputArchive) { Remove-Item -LiteralPath $sourceInputArchive -Force }
+    $archive = [System.IO.Compression.ZipFile]::Open($sourceInputArchive, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        Get-ChildItem -LiteralPath $sourceInputSnapshot -Recurse -File | ForEach-Object {
+            $relative = [System.IO.Path]::GetRelativePath($RepositoryRoot, $_.FullName).Replace('\', '/')
+            $entry = $archive.CreateEntry($relative, [System.IO.Compression.CompressionLevel]::Optimal)
+            $entryStream = $entry.Open()
+            try {
+                $sourceStream = [System.IO.File]::OpenRead($_.FullName)
+                try { $sourceStream.CopyTo($entryStream) } finally { $sourceStream.Dispose() }
+            } finally { $entryStream.Dispose() }
+        }
+    } finally { $archive.Dispose() }
+}
 
 $countersData = [PSCustomObject]@{
     schema_version = "1.0"
     policy_id = "chimali-coverage-v1"
     analyzer_identity = "jacoco-0.8.15"
     inventory_digest = if ($gradleCanonicalCounters) { $gradleCanonicalCounters.inventory_digest } else { "" }
+    report_inputs_digest = if ($gradleCanonicalCounters) { $gradleCanonicalCounters.report_inputs_digest } else { "" }
     modules = $moduleCountersList
     repository = [PSCustomObject]@{
         instruction = [PSCustomObject]@{
@@ -1163,6 +1221,7 @@ $countersData = [PSCustomObject]@{
             total = [System.Numerics.BigInteger]::Parse(([string]$repoBranchCov), [Globalization.CultureInfo]::InvariantCulture) + [System.Numerics.BigInteger]::Parse(([string]$repoBranchMis), [Globalization.CultureInfo]::InvariantCulture)
         }
         report_digest = $repoReportDigest
+        class_input_digest = if ($gradleCanonicalCounters) { $gradleCanonicalCounters.repository.class_input_digest } else { '' }
         execution_files = @(
             foreach ($executionFile in @($executionFilesEvidence | Where-Object { [string]$_.scope -ceq ':repository' })) {
                 [PSCustomObject]@{
@@ -1178,6 +1237,26 @@ $countersData = [PSCustomObject]@{
     }
     measurement_runtime = if ($gradleCanonicalCounters) { $gradleCanonicalCounters.measurement_runtime } else { $null }
     zero_count_proofs = $zeroCountProofs
+}
+
+if ($gradleCanonicalCounters -and $gradleProductionInventory -and (Test-Path -LiteralPath $reportInputsPath -PathType Leaf)) {
+    try {
+        $boundArtifactPaths = @('report-inputs.json', 'compiled-class-inputs.zip', 'source-inputs.zip', 'reports/repository.xml') + @($countersData.modules | ForEach-Object { "reports/modules/$($_.module_path.Replace(':', '_').TrimStart('_')).xml" })
+        $boundArtifacts = foreach ($artifactPath in $boundArtifactPaths) {
+            $fullArtifactPath = Join-Path $runDir $artifactPath
+            if (-not (Test-Path -LiteralPath $fullArtifactPath -PathType Leaf)) { throw "Required report-input artifact is missing: $artifactPath" }
+            [PSCustomObject]@{ path = $artifactPath; sha256 = Get-FileSha256 -Path $fullArtifactPath }
+        }
+        $inputValidation = Test-ReportInputInventory -BundlePath $runDir -Manifest ([PSCustomObject]@{ artifacts = @($boundArtifacts) }) `
+            -Counters $countersData -Inventory $gradleProductionInventory
+        if (-not $inputValidation.IsValid) { throw ($inputValidation.Errors -join '; ') }
+    } catch {
+        $canonicalEvidenceValid = $false
+        $canonicalEvidenceErrors += "Compiled report-input provenance validation failed: $($_.Exception.Message)"
+    }
+} else {
+    $canonicalEvidenceValid = $false
+    $canonicalEvidenceErrors += 'Compiled report-input provenance, production inventory, or canonical counters are missing'
 }
 
 $captureCounterValidation = Test-ComparisonModuleAccounting -Modules @($countersData.modules) -RequiredModulePaths @($policy.tier1_modules + $policy.tier2_gated_modules) -Label 'Captured run'
