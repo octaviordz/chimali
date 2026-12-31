@@ -1,3 +1,14 @@
+## Archived T123 harness and baseline UI repairs
+
+| Former branch | Local archival tag | Exact commit |
+| --- | --- | --- |
+| codex/unvetted/chimali-t123-harness-fix-e4-preserved | archive/feature065/t123-harness-fix-e4-e3712ebb | e3712ebbc3a539a0fbafbfc8d1950e15f6588c17 |
+| codex/coverage-ui-test-fixes-99b2 | archive/feature065/coverage-ui-test-fixes-99b2-7cd184c3 | 7cd184c3a343851757fc562750813c0136936927 |
+
+The older T123 harness used optional removal and fingerprint rules. The follow-up uses candidate-bound removal proof and reads workload evidence from the sealed manifest. The baseline UI notification test now reports a fixed failure message while retaining the asynchronous cleanup assertion. Android device-test compilation passed; no device was connected.
+
+The T189 report-input provenance worktree contains an uncommitted evidence-index edit. Keep that branch and checkout for the separately reviewed harness. The app exclusion branch retains an alternate Android runner filter location that still requires a connected capture to validate against the current harness. The candidate 3b preservation branch retains its dedicated T122 prose-scrubber instrumentation and original evidence. Keep both pending focused device validation.
+
 ## Archived remaining Feature 065 branches
 
 The first five tips are ancestors of the follow-up branch. The T168 remediation branch adds only spec and evidence files. The T162 tag preserves the exact historical transformed target; the follow-up uses the same AGP version.

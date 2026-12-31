@@ -88,11 +88,8 @@ class Fido2AuthNotificationPrivacyDeviceTest {
 
             clearStaleAuthenticationRequestNotification(context)
 
-            val remainingAuthenticationNotifications =
-                notificationManager.activeNotifications.filter { it.id == AUTH_REQUEST_NOTIFICATION_ID }
             assertTrue(
-                "Fresh-process cleanup left notifications active: " +
-                    remainingAuthenticationNotifications.joinToString { "${it.packageName}/${it.id}/${it.tag}" },
+                "Fresh-process cleanup left the synthetic notification active",
                 awaitAuthenticationNotification(notificationManager, shouldBeActive = false),
             )
         } finally {
