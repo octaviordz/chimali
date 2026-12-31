@@ -377,15 +377,6 @@ function Invoke-BoundedAdb {
     }
 }
 
-$changedPathsFile = $null
-if (-not [string]::IsNullOrWhiteSpace($TargetRevision)) {
-    $changedPathsFile = Join-Path $runDir 'changed-paths.txt'
-    try {
-        $changedPaths = @(Get-GitChangedPaths -RepositoryRoot $RepositoryRoot -TargetRevision $TargetRevision -SourceRevision $SourceRevision)
-        Write-ChangedPathReceipt -Path $changedPathsFile -TargetCommit $TargetRevision -SourceCommit $SourceRevision -ChangedPaths $changedPaths
-    } catch { Write-CoverageError "Could not create exact changed-path receipt: $_"; exit 2 }
-}
-
 try {
     $null = Invoke-BoundedAdb -Arguments @('start-server') -TimeoutSeconds 10
     for ($attempt = 0; $attempt -lt 10 -and -not $deviceOnline; $attempt++) {
@@ -428,6 +419,15 @@ New-Item -ItemType Directory -Path $runDir -Force | Out-Null
 $reportsDir = Join-Path $runDir "reports"
 New-Item -ItemType Directory -Path $reportsDir -Force | Out-Null
 
+$changedPathsFile = $null
+if (-not [string]::IsNullOrWhiteSpace($TargetRevision)) {
+    $changedPathsFile = Join-Path $runDir 'changed-paths.txt'
+    try {
+        $changedPaths = @(Get-GitChangedPaths -RepositoryRoot $RepositoryRoot -TargetRevision $TargetRevision -SourceRevision $SourceRevision)
+        Write-ChangedPathReceipt -Path $changedPathsFile -TargetCommit $TargetRevision -SourceCommit $SourceRevision -ChangedPaths $changedPaths
+    } catch { Write-CoverageError "Could not create exact changed-path receipt: $_"; exit 2 }
+}
+
 $startTimeUtc = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
 Write-Host "Starting coverage capture run $runId (Purpose: $Purpose) at $startTimeUtc..." -ForegroundColor Cyan
 
@@ -447,7 +447,6 @@ $resolvedAgpReportPath = Join-Path $runDir 'toolchain-resolution.txt'
 $resolvedAgpVersion = $null
 $fidoNotTestFile = $null
 $fidoNotTestFileRemote = $null
-$fidoNotTestFileStageRemote = $null
 $fidoNotTestPackageId = $null
 if (-not $SkipExecution) {
     Push-Location $RepositoryRoot
@@ -523,7 +522,6 @@ if (-not $SkipExecution) {
         $packageLine = $badging | Where-Object { $_ -match "^package: name='([^']+)'" } | Select-Object -First 1
         if (-not $packageLine -or $packageLine -notmatch "^package: name='([^']+)'") { throw 'Could not determine the FIDO2 test APK package ID.' }
         $testPackageId = $Matches[1]
-        $fidoNotTestPackageId = $testPackageId
         $testInstallOutput = @(Invoke-BoundedAdb -Arguments @('-s', $DeviceSerial, 'install', '-r', '-t', $testApkPath) -TimeoutSeconds 120)
         if (($testInstallOutput -join "`n") -notmatch '(?m)^Success$') {
             throw "Android did not confirm installing the FIDO2 device-test package before staging its filter file: $($testInstallOutput -join "`n")"
@@ -532,14 +530,10 @@ if (-not $SkipExecution) {
         $classExclusions = @($coveragePolicy.required_workload.routine_device_test_class_exclusions.PSObject.Properties[':feature:fido2'].Value | ForEach-Object { $_.class_name })
         $fidoNotTestFile = Join-Path $runDir 'fido2-not-tests.txt'
         Set-Content -LiteralPath $fidoNotTestFile -Value $classExclusions -Encoding Ascii
-        # Stage through /data/local/tmp, then copy as the debuggable test package
-        # into private app storage. API 35 scoped-storage policy denies an app
-        # process access to files adb push creates under /sdcard/Android/data.
-        $fidoNotTestFileRemote = "/data/data/$testPackageId/files/chimali-coverage-not-tests.txt"
-        $fidoNotTestFileStageRemote = "/data/local/tmp/chimali-coverage-not-tests-$runId.txt"
-        $null = Invoke-BoundedAdb -Arguments @('-s', $DeviceSerial, 'push', $fidoNotTestFile, $fidoNotTestFileStageRemote) -TimeoutSeconds 20
-        $null = Invoke-BoundedAdb -Arguments @('-s', $DeviceSerial, 'shell', 'run-as', $testPackageId, 'mkdir', '-p', "/data/data/$testPackageId/files") -TimeoutSeconds 10
-        $null = Invoke-BoundedAdb -Arguments @('-s', $DeviceSerial, 'shell', 'run-as', $testPackageId, 'cp', $fidoNotTestFileStageRemote, $fidoNotTestFileRemote) -TimeoutSeconds 10
+        # The file must survive the instrumentation APK reinstall.
+        $fidoNotTestFileRemote = "/data/local/tmp/chimali-coverage-not-tests-$runId.txt"
+        $null = Invoke-BoundedAdb -Arguments @('-s', $DeviceSerial, 'push', $fidoNotTestFile, $fidoNotTestFileRemote) -TimeoutSeconds 20
+        $null = Invoke-BoundedAdb -Arguments @('-s', $DeviceSerial, 'shell', 'chmod', '644', $fidoNotTestFileRemote) -TimeoutSeconds 10
         $remoteFilterStatus = @(Invoke-BoundedAdb -Arguments @('-s', $DeviceSerial, 'shell', 'run-as', $testPackageId, 'cat', $fidoNotTestFileRemote) -TimeoutSeconds 10)
         $remoteFilterLines = @($remoteFilterStatus | ForEach-Object { ([string]$_).Trim() } | Where-Object { $_ -ne '' })
         $filtersMatch = $remoteFilterLines.Count -eq $classExclusions.Count
@@ -547,10 +541,13 @@ if (-not $SkipExecution) {
             if ($remoteFilterLines[$filterIndex] -cne $classExclusions[$filterIndex]) { $filtersMatch = $false }
         }
         if (-not $filtersMatch) {
-            throw "The FIDO2 notTestFile could not be verified in private test-package storage: $($remoteFilterStatus -join "`n")"
+            throw "The FIDO2 notTestFile could not be verified from /data/local/tmp: $($remoteFilterStatus -join "`n")"
         }
-        $null = Invoke-BoundedAdb -Arguments @('-s', $DeviceSerial, 'shell', 'rm', '-f', $fidoNotTestFileStageRemote) -TimeoutSeconds 10
     } catch {
+        if ($fidoNotTestFileRemote) {
+            try { $null = Invoke-BoundedAdb -Arguments @('-s', $DeviceSerial, 'shell', 'rm', '-f', $fidoNotTestFileRemote) -TimeoutSeconds 10 }
+            catch { Write-Warning "Could not remove the temporary Android test-filter file after failed preparation: $_" }
+        }
         Write-CoverageError "Could not install and reset only the shrunkDebug test package before capture: $_"
         exit 2
     } finally {
@@ -594,12 +591,8 @@ if (-not $SkipExecution) {
         }
     } finally {
         if ($fidoNotTestFileRemote) {
-            try { $null = Invoke-BoundedAdb -Arguments @('-s', $DeviceSerial, 'shell', 'run-as', $fidoNotTestPackageId, 'rm', '-f', $fidoNotTestFileRemote) -TimeoutSeconds 10 }
+            try { $null = Invoke-BoundedAdb -Arguments @('-s', $DeviceSerial, 'shell', 'rm', '-f', $fidoNotTestFileRemote) -TimeoutSeconds 10 }
             catch { Write-Warning "Could not remove the temporary Android test-filter file: $_" }
-        }
-        if ($fidoNotTestFileStageRemote) {
-            try { $null = Invoke-BoundedAdb -Arguments @('-s', $DeviceSerial, 'shell', 'rm', '-f', $fidoNotTestFileStageRemote) -TimeoutSeconds 10 }
-            catch { Write-Warning "Could not remove the staged Android test-filter file: $_" }
         }
         Pop-Location
     }
