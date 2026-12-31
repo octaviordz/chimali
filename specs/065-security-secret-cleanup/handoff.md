@@ -1,3 +1,17 @@
+## Archived Feature 065 November 22 candidate branch
+
+The annotated tag `archive/feature065/candidate-20261122b-c27cb48b` preserves
+`c27cb48ba887f2db5d6a325cc6c6039688478a1a`, including the committed
+candidate audit evidence and both earlier tooling commits. The follow-up
+validator handles source examples and rejects duplicate or conflicting
+artifact purposes. Its coverage policy explicitly excludes the historical
+diagnostic and audit roots. Use the tag for the original candidate records.
+
+The local candidate branch was deleted after verifying the tag. The
+`feature065-3b349c90` worktree remains detached at the tagged commit with
+its ignored build outputs intact.
+
+
 ## Archived Feature 065 candidate 70
 
 The annotated tag `archive/feature065/sec065-candidate-70-e70363d9`
