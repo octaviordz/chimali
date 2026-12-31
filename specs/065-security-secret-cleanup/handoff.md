@@ -1,3 +1,13 @@
+## Archived T123 removed-module coverage candidate
+
+The local tag `archive/feature065/t123-removed-module-scope-143a4810`
+preserves `143a48102d96e3079d1f15f1c4ab9bc4b3d99602` and its committed
+evidence. The follow-up ports receipt binding for APK preparation and
+target refresh review and publication. It retains its existing
+proof-bound module removal and baseline fingerprint format. All 17
+publication lifecycle fixtures passed with the receipt changes.
+
+
 ## Archived T123 e4 coverage candidate
 
 The local tag `archive/feature065/t123-e4-coverage-20261127-e1877e1e`

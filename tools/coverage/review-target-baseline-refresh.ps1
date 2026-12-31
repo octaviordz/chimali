@@ -163,7 +163,7 @@ try {
     } else {
         New-Item -ItemType Directory -Path $verificationDirectory -Force | Out-Null
         $verifyOutput = @(& pwsh -NoProfile -ExecutionPolicy Bypass -File $trustedVerifier -RunBundle $RunBundle -PolicyPath $trustedPolicy `
-            -OutputDirectory $verificationDirectory -TargetBaselineRefresh 2>&1)
+            -ChangedPathsFile (Join-Path $RunBundle 'changed-paths.txt') -OutputDirectory $verificationDirectory -TargetBaselineRefresh 2>&1)
         $verifyExit = $LASTEXITCODE
         if ($verifyExit -ne 0 -or -not (Test-Path -LiteralPath $decisionPath -PathType Leaf)) {
             throw "Trusted target refresh verification failed: $($verifyOutput -join ' ')"

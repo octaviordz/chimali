@@ -377,6 +377,15 @@ function Invoke-BoundedAdb {
     }
 }
 
+$changedPathsFile = $null
+if (-not [string]::IsNullOrWhiteSpace($TargetRevision)) {
+    $changedPathsFile = Join-Path $runDir 'changed-paths.txt'
+    try {
+        $changedPaths = @(Get-GitChangedPaths -RepositoryRoot $RepositoryRoot -TargetRevision $TargetRevision -SourceRevision $SourceRevision)
+        Write-ChangedPathReceipt -Path $changedPathsFile -TargetCommit $TargetRevision -SourceCommit $SourceRevision -ChangedPaths $changedPaths
+    } catch { Write-CoverageError "Could not create exact changed-path receipt: $_"; exit 2 }
+}
+
 try {
     $null = Invoke-BoundedAdb -Arguments @('start-server') -TimeoutSeconds 10
     for ($attempt = 0; $attempt -lt 10 -and -not $deviceOnline; $attempt++) {
@@ -454,6 +463,11 @@ if (-not $SkipExecution) {
         $prepareArgs = @('--no-configuration-cache', '-I', $initScript)
         $prepareArgs += @('--project-prop', "coverageHarnessRoot=$HarnessRoot")
         if ($removedModuleProofValidated) { $prepareArgs += @('--project-prop', "coverageRemovedModulePaths=$($removedModulePaths -join ',')") }
+        if ($changedPathsFile) {
+            $prepareArgs += @('--project-prop', "coverageChangedPathsFile=$changedPathsFile")
+            $prepareArgs += @('--project-prop', "coverageChangedPathsTarget=$TargetRevision")
+            $prepareArgs += @('--project-prop', "coverageChangedPathsSource=$SourceRevision")
+        }
         $prepareArgs += @('--project-prop', 'kotlin.compiler.execution.strategy=in-process')
         Write-Host 'Resolving and recording the actual Android Gradle Plugin classpath...' -ForegroundColor Cyan
         $resolutionArgs = @('--no-configuration-cache', '--console=plain', 'buildEnvironment')
@@ -552,15 +566,6 @@ if (-not $SkipExecution) {
         }
         Pop-Location
     }
-}
-
-$changedPathsFile = $null
-if (-not [string]::IsNullOrWhiteSpace($TargetRevision)) {
-    $changedPathsFile = Join-Path $runDir 'changed-paths.txt'
-    try {
-        $changedPaths = @(Get-GitChangedPaths -RepositoryRoot $RepositoryRoot -TargetRevision $TargetRevision -SourceRevision $SourceRevision)
-        Write-ChangedPathReceipt -Path $changedPathsFile -TargetCommit $TargetRevision -SourceCommit $SourceRevision -ChangedPaths $changedPaths
-    } catch { Write-CoverageError "Could not create exact changed-path receipt: $_"; exit 2 }
 }
 
 # 5. Execute Gradle Workload (if not skipped)

@@ -542,7 +542,7 @@ if ($RefreshAcceptedTarget) {
         New-Item -ItemType Directory -Path $verifyRoot -Force | Out-Null
         try {
             $verifyOutput = @(& pwsh -NoProfile -ExecutionPolicy Bypass -File $trustedVerifier -RunBundle $RunBundle `
-                -PolicyPath $trustedPolicy -OutputDirectory $verifyRoot -TargetBaselineRefresh 2>&1)
+                -PolicyPath $trustedPolicy -ChangedPathsFile (Join-Path $RunBundle 'changed-paths.txt') -OutputDirectory $verifyRoot -TargetBaselineRefresh 2>&1)
             $verifyExit = $LASTEXITCODE
             $decisionPath = Join-Path $verifyRoot 'decision.json'
             if ($verifyExit -ne 0 -or -not (Test-Path -LiteralPath $decisionPath -PathType Leaf)) {

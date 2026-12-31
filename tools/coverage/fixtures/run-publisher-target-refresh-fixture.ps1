@@ -190,8 +190,11 @@ try {
     New-Item -ItemType Directory -Path $harnessCoverage -Force | Out-Null
     [System.IO.File]::WriteAllText((Join-Path $harnessCoverage 'policy.json'),'{}',[System.Text.UTF8Encoding]::new($false))
     $verifier = @'
-param([string]$RunBundle,[string]$PolicyPath,[string]$OutputDirectory,[switch]$TargetBaselineRefresh)
+param([string]$RunBundle,[string]$PolicyPath,[string]$ChangedPathsFile,[string]$OutputDirectory,[switch]$TargetBaselineRefresh)
 $ErrorActionPreference = 'Stop'
+if ($ChangedPathsFile -cne (Join-Path $RunBundle 'changed-paths.txt') -or -not (Test-Path -LiteralPath $ChangedPathsFile -PathType Leaf)) {
+    throw 'Target refresh must pass the sealed changed-path receipt to the verifier.'
+}
 $manifestPath = Join-Path $RunBundle 'manifest.json'
 $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
 if ($manifest.git.target_transform) {
@@ -241,6 +244,9 @@ exit 0
         $manifest | Add-Member -MemberType NoteProperty -Name toolchain -Value ([PSCustomObject]@{ android_gradle_plugin = '9.5.1'; android_gradle_plugin_resolution_artifact = 'toolchain-resolution.txt' }) -Force
         $manifest.artifacts = @([PSCustomObject]@{ path = 'toolchain-resolution.txt'; sha256 = Get-FileSha256 -Path $resolutionPath })
     }
+    $changedPathsReceipt = Join-Path $bundle 'changed-paths.txt'
+    Write-ChangedPathReceipt -Path $changedPathsReceipt -TargetCommit $targetCommit -SourceCommit $testedCommit -ChangedPaths @()
+    $manifest.artifacts += [PSCustomObject]@{ path = 'changed-paths.txt'; sha256 = Get-FileSha256 -Path $changedPathsReceipt }
     $manifest | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $bundle 'manifest.json') -Encoding utf8
     [System.IO.File]::WriteAllText((Join-Path $bundle 'summary.md'),'owner-reviewed refreshed target',[System.Text.UTF8Encoding]::new($false))
 
