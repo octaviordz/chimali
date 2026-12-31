@@ -1,3 +1,33 @@
+## T189 transformed-target capture ready for review
+
+Run 7314d068-c7dc-4c65-a0ef-966e378aee3a used emulator-5554 (sec065_candidate3b_aosp35, API 35, x86_64)
+and clean harness commit 67f5738bc49dfc002497a9360a6a545d98f214e1.
+Protected main f1fd56baf8641cea99edc7fafa8725fdda21044c and tested
+commit 7b9636c3d3f95443af0a5bdab6a2aa20089a9ab6 are bound separately
+by the single-file AGP 9.5.1 transform.
+
+Bundle: D:/temp/t189-port-device-validation/target/7314d068-c7dc-4c65-a0ef-966e378aee3a
+Bundle SHA-256: b7a4df1f8bb1327d3b90a7c2ea152e39b14edf06bc320c914d48242942bd0c17
+Manifest SHA-256: 9ca90068fc4d3313a95f1b2087b00f99f53dfbccddea6d3a1fd6675c45155711
+Decision: D:/temp/t189-port-device-validation/target-verification/decision.json
+Decision SHA-256: 4b1de372bf9a99e7af73b483a6ea5fc43542365e6c7167e576102603f9b11738
+
+Collection, 1,347 tests across 219 suites, and floors passed. The
+verifier marks the refresh eligible and publication pending. Review
+the sealed source/class snapshots, report inputs, changed-path receipt,
+and verification decision for this exact run. Obtain separate authenticated
+owner/admin acceptance before guarded publication and archive read-back.
+Capture and compare the candidate against that accepted run afterward.
+
+The alternate runner filter survived reinstall and the test UID read it;
+the runner excluded the named class in the focused probe. Both T122
+diagnostic variants passed 1/1 with no skips. Logs and JUnit XML are in
+D:/temp/t189-port-device-validation. The first target attempt stopped before workload because
+the receipt was created before the run directory; commit 67f5738 fixes
+the ordering and uses the validated filter staging. No old branch was
+removed and publication, comparison and T189 closure remain pending.
+
+
 ## T189 harness port to the follow-up branch
 
 Ported compiler source and class snapshots, the shared JaCoCo denominator,
