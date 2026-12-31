@@ -1,3 +1,12 @@
+## Archived T123 e4 coverage candidate
+
+The local tag `archive/feature065/t123-e4-coverage-20261127-e1877e1e`
+preserves `e1877e1e99b0e98b7f85c6950d23664da56d945d` and its committed
+candidate evidence. The follow-up incorporates the order-independent
+exclusion receipt check from `e4c64e94`. The current AGP 9.5.1 tooling
+and routine test scope supersede the historical AGP pin and app filter.
+
+
 ## Archived T123 device assertion candidate
 
 The annotated tag `archive/feature065/t123-coverage-5148-b128336f` preserves

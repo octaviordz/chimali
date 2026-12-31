@@ -1410,8 +1410,8 @@ function Test-WorkloadTaskInventory {
                   @($Policy.required_workload.routine_device_test_class_exclusions.':feature:fido2' | ForEach-Object { [string]$_.class_name }))
             } else { @() }
             $expectedAppliedExclusions = @($sourceOptionalExclusions | Where-Object { $_ -in $actualExcludedClasses })
-            $actualExclusionKey = [string](@($actualExcludedClasses) -join "`n")
-            $expectedExclusionKey = [string](@($expectedAppliedExclusions) -join "`n")
+            $actualExclusionKey = [string](@($actualExcludedClasses | Sort-Object -CaseSensitive) -join "`n")
+            $expectedExclusionKey = [string](@($expectedAppliedExclusions | Sort-Object -CaseSensitive) -join "`n")
             if (-not $record.PSObject.Properties['excluded_test_classes'] -or
                 @($actualExcludedClasses | Sort-Object -Unique).Count -ne $actualExcludedClasses.Count -or
                 $actualExclusionKey -cne $expectedExclusionKey) {
