@@ -54,6 +54,8 @@ class ConfiguredFidoDiagnosticPrivacyTest {
             null,
             "SEC065 run=$runId seed=$marker; adjacent-password=$marker\nmultiline-suffix=$marker",
         )
+        Logger.log(Severity.Info, "Fido2", null, "SEC065 prose run=$runId password is $marker and-more=$marker")
+        Logger.log(Severity.Warn, "Fido2", null, "SEC065 prose run=$runId seed was $marker; suffix=$marker")
         val syntheticThrowable =
             IllegalStateException("password=$marker", IllegalArgumentException("seed=$marker")).apply {
                 stackTrace = arrayOf(StackTraceElement(marker, marker, "$marker.kt", 999))
@@ -82,6 +84,8 @@ class ConfiguredFidoDiagnosticPrivacyTest {
                 "Sensitive synthetic values must not reach the configured local file",
                 appended.contains(marker),
             )
+            assertTrue(appended.contains("prose run=$runId password=[REDACTED]"))
+            assertTrue(appended.contains("prose run=$runId seed=[REDACTED]"))
             val logcatOutput = instrumentation.readFilteredLogcat(runId)
             assertTrue(
                 "INFO diagnostics must reach Logcat in redacted form",
@@ -91,6 +95,8 @@ class ConfiguredFidoDiagnosticPrivacyTest {
                 "WARN diagnostics must reach Logcat in redacted form",
                 logcatOutput.contains("run=$runId seed=[REDACTED]"),
             )
+            assertTrue(logcatOutput.contains("prose run=$runId password=[REDACTED]"))
+            assertTrue(logcatOutput.contains("prose run=$runId seed=[REDACTED]"))
             assertFalse("Logcat must not contain the synthetic marker", logcatOutput.contains(marker))
         } else {
             val startupDeadline = System.currentTimeMillis() + LOCAL_LOG_STARTUP_TIMEOUT_MILLIS
@@ -117,6 +123,8 @@ class ConfiguredFidoDiagnosticPrivacyTest {
                 appended.contains("[throwable details omitted]"),
             )
             assertFalse("Release app-private output must not contain the synthetic marker", appended.contains(marker))
+            assertTrue(appended.contains("prose run=$runId password=[REDACTED]"))
+            assertTrue(appended.contains("prose run=$runId seed=[REDACTED]"))
             val logcatOutput = instrumentation.readFilteredLogcat(runId)
             assertFalse("Release FIDO diagnostics must not reach Logcat", logcatOutput.contains(runId))
             assertFalse("Release Logcat must not contain the synthetic marker", logcatOutput.contains(marker))

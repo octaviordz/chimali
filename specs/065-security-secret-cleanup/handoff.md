@@ -1,3 +1,25 @@
+## Review of the three retained branches
+
+- `codex/t189-report-input-provenance` remains at `79d9b065`. Its evidence
+  index is tracked there, and the worktree had no staged, unstaged, or
+  untracked files at intake. The previously reported local edit was absent,
+  so no backup of that edit could be made. The retained harness passed 35
+  report-input provenance checks and 34 schema fixtures. Its compiler source
+  snapshots and report-input verification are still absent from the follow-up
+  and need a coordinated port that preserves current receipt binding and
+  baseline compatibility.
+- `codex/coverage-app-device-class-exclusions` retains a staging alternative
+  for the Android runner filter. The current app tests use a different routine
+  scope. Validate the alternate filter with the current policy and a connected
+  API 35 capture before changing the harness.
+- `codex/unvetted/sec065-preserve-feature065-candidate-3b349c` retains the
+  original T122 diagnostic and evidence. Its prose password and seed cases
+  now extend the follow-up's configured-writer test, covering private-file
+  output and the debug Logcat boundary. The app instrumentation compiled and
+  the focused scrubber host tests passed. Android instrumentation execution
+  remains pending a connected device.
+
+
 ## Archived T123 harness and baseline UI repairs
 
 | Former branch | Local archival tag | Exact commit |
