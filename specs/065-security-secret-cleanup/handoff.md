@@ -1,3 +1,25 @@
+## Archived filter and T122 candidate branches
+
+| Former branch | Local archival tag | Exact commit |
+| --- | --- | --- |
+| codex/coverage-app-device-class-exclusions | archive/feature065/coverage-app-device-class-exclusions-f5868abf | f5868abf57e9229e21a524ecaf0c2102fc8510bd |
+| codex/unvetted/sec065-preserve-feature065-candidate-3b349c | archive/feature065/candidate-3b349c-t122-evidence-4b1680ac | 4b1680ac5c258878fccd223589cea05a573301d7 |
+
+The filter port was validated by the reinstall probe and the complete target
+capture on API 35. The T122 prose cases passed in diagnosticDebug and
+diagnosticRelease on the same emulator. The tags preserve the original
+candidate trees and committed evidence.
+
+Independent review of exact target run 7314d068 is pending. The compact
+packet and instructions are at:
+
+D:/temp/t189-port-device-validation/target-review-7314d068.zip
+SHA-256: 0e259f63237a0ddd8caf66de63d6bb5b66a38142c7bc9c5ee73e3489fb100f56
+
+Review uses the full separate bundle listed below. The candidate capture
+with removed-module treatment requires the published target inventory and
+counters. The old T189 harness branch remains available pending that gate.
+
 ## T189 transformed-target capture ready for review
 
 Run 7314d068-c7dc-4c65-a0ef-966e378aee3a used emulator-5554 (sec065_candidate3b_aosp35, API 35, x86_64)
