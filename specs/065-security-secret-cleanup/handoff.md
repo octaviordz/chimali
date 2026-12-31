@@ -1,3 +1,17 @@
+## Archived remaining Feature 065 branches
+
+The first five tips are ancestors of the follow-up branch. The T168 remediation branch adds only spec and evidence files. The T162 tag preserves the exact historical transformed target; the follow-up uses the same AGP version.
+
+| Former branch | Local archival tag | Exact commit |
+| --- | --- | --- |
+| codex/sec065-t168-credentialid-validation | archive/feature065/t168-credentialid-validation-c90dcff6 | c90dcff66996510ae0f74a2b2fbf94654fe0fc55 |
+| codex/sec065-t168-crypto-api-contracts | archive/feature065/t168-crypto-api-contracts-0679bab8 | 0679bab8dd466e0756a4056c13f7d5e6040d8e49 |
+| codex/sec065-t168-trim-os-callback | archive/feature065/t168-trim-os-callback-8acf9d0f | 8acf9d0f29aabc2223abe07c7fa1676b2fef682b |
+| codex/t189-consent-registration-fix | archive/feature065/t189-consent-registration-fix-5e1a51dc | 5e1a51dcc3f596cfb893f6177d5b914079ed129f |
+| security_secret_cleanup_t005 | archive/feature065/t005-security-secret-cleanup-78812e4d | 78812e4d0a2d4ff422e03cd71611d6eb4ab4c57d |
+| codex/sec065-t168-remediation | archive/feature065/t168-remediation-8bb35f48 | 8bb35f48ddc22ba7531604a4b56b5ff3442dd38a |
+| codex/unvetted/sec065-t162-target-agp951 | archive/feature065/t162-target-agp951-7b9636c3 | 7b9636c3d3f95443af0a5bdab6a2aa20089a9ab6 |
+
 ## Archived T123 removed-module coverage candidate
 
 The local tag `archive/feature065/t123-removed-module-scope-143a4810`
