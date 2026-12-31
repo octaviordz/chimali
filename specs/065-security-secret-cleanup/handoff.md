@@ -1,3 +1,13 @@
+## Archived T123 device assertion candidate
+
+The annotated tag `archive/feature065/t123-coverage-5148-b128336f` preserves
+`b128336f311be4d0d04752dde09abb4cbf5eb103`. The branch's one unique commit
+changed seven FIDO2 files. The follow-up already carries the accessibility
+semantics, empty-state assertion and one-shot Compose teardown fixes, and
+uses a valid replacement registration fixture. No changes were ported.
+The former candidate worktree was already absent when checked.
+
+
 ## Archived Feature 065 November 22 candidate branch
 
 The annotated tag `archive/feature065/candidate-20261122b-c27cb48b` preserves
