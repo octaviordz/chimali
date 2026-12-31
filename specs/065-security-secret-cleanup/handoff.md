@@ -1,3 +1,19 @@
+## Archived Feature 065 candidate 70
+
+The annotated tag `archive/feature065/sec065-candidate-70-e70363d9`
+preserves commit `e70363d947cf8245d59dd750fe6294daf93f0a21` and tree
+`b747e9416aa3f8e4b15e1e7a47862649e86e01f6`. Use the tag to recover the
+exact source and committed T116/T123 validation and capture records under
+`specs/065-security-secret-cleanup/evidence/`, including the
+`t123-candidate70-preflight-20261127/` and
+`t123-candidate70-incomplete-run-b5b8e6c9-20261127/` directories.
+
+The branch review found no verified changes to port into
+`codex/r5-fido-cleanup-followup`. Its 59 focused host tests and 569
+coverage-policy fixtures passed. Those results apply to the follow-up
+branch. The tag preserves the historical candidate and its evidence.
+
+
 ## Archived T188 reconnect callback candidate
 
 The annotated tag `archive/feature065/t188-reconnect-callback-assertions-0b139441`
